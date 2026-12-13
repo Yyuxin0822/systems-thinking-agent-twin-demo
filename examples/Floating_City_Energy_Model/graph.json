@@ -1,0 +1,364 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "fc63-city",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "City",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      },
+      {
+        "$dtId": "fc63-pv",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Roof PV",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      },
+      {
+        "$dtId": "fc63-shore-pv",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Shore PV",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      },
+      {
+        "$dtId": "fc63-network",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Power Link",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      },
+      {
+        "$dtId": "fc63-battery",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Battery",
+        "system": "fc63-energy-12000",
+        "stock": {
+          "storedElectricity": {
+            "value": 10.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "fc63-hp",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Heat Pumps",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      },
+      {
+        "$dtId": "fc63-tanks",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Hot Tanks",
+        "system": "fc63-energy-12000",
+        "stock": {
+          "containedWater": {
+            "value": 250000.0,
+            "unit": "kg"
+          },
+          "storedHeat": {
+            "value": 11.611111111,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "fc63-buildings",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Buildings",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      },
+      {
+        "$dtId": "fc63-utilities",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Utilities",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      },
+      {
+        "$dtId": "fc63-aux",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Plant Aux",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      },
+      {
+        "$dtId": "fc63-courts",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Shade Courts",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      },
+      {
+        "$dtId": "fc63-grid",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Grid Station",
+        "system": "fc63-energy-12000",
+        "stock": {}
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "fc63-roof-power",
+        "$sourceId": "fc63-pv",
+        "$targetId": "fc63-network",
+        "$relationshipName": "flowsTo",
+        "name": "PV electricity",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "electricity": {
+            "value": 5460.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-shore-power",
+        "$sourceId": "fc63-shore-pv",
+        "$targetId": "fc63-network",
+        "$relationshipName": "flowsTo",
+        "name": "PV electricity",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "electricity": {
+            "value": 23400.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-charge",
+        "$sourceId": "fc63-network",
+        "$targetId": "fc63-battery",
+        "$relationshipName": "flowsTo",
+        "name": "Battery charge",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "electricity": {
+            "value": 2190.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-discharge",
+        "$sourceId": "fc63-battery",
+        "$targetId": "fc63-network",
+        "$relationshipName": "flowsTo",
+        "name": "Battery discharge",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "electricity": {
+            "value": 1861.5,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-building-power",
+        "$sourceId": "fc63-network",
+        "$targetId": "fc63-buildings",
+        "$relationshipName": "flowsTo",
+        "name": "Building electricity",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "electricity": {
+            "value": 14700.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-hp-power",
+        "$sourceId": "fc63-network",
+        "$targetId": "fc63-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Heat-pump electricity",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "electricity": {
+            "value": 7378.4,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-utility-power",
+        "$sourceId": "fc63-network",
+        "$targetId": "fc63-utilities",
+        "$relationshipName": "flowsTo",
+        "name": "Utility electricity",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "electricity": {
+            "value": 1200.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-aux-power",
+        "$sourceId": "fc63-network",
+        "$targetId": "fc63-aux",
+        "$relationshipName": "flowsTo",
+        "name": "Auxiliary electricity",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "electricity": {
+            "value": 400.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-space-heat",
+        "$sourceId": "fc63-hp",
+        "$targetId": "fc63-buildings",
+        "$relationshipName": "flowsTo",
+        "name": "Space heat",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "heat": {
+            "value": 10500.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-cooling",
+        "$sourceId": "fc63-buildings",
+        "$targetId": "fc63-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Heat removed",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "heat": {
+            "value": 6300.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-tank-charge",
+        "$sourceId": "fc63-hp",
+        "$targetId": "fc63-tanks",
+        "$relationshipName": "flowsTo",
+        "name": "Tank heat charge",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "heat": {
+            "value": 8935.2,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-hot-water",
+        "$sourceId": "fc63-tanks",
+        "$targetId": "fc63-buildings",
+        "$relationshipName": "flowsTo",
+        "name": "Hot-water heat",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "heat": {
+            "value": 8760.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-net-grid",
+        "$sourceId": "fc63-network",
+        "$targetId": "fc63-grid",
+        "$relationshipName": "flowsTo",
+        "name": "Net grid exchange",
+        "system": "fc63-energy-12000",
+        "flow": {
+          "netElectricity": {
+            "value": 4275.9,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$relationshipId": "fc63-contains-pv",
+        "$sourceId": "fc63-city",
+        "$targetId": "fc63-pv",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "fc63-contains-battery",
+        "$sourceId": "fc63-city",
+        "$targetId": "fc63-battery",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "fc63-contains-hp",
+        "$sourceId": "fc63-city",
+        "$targetId": "fc63-hp",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "fc63-contains-tanks",
+        "$sourceId": "fc63-city",
+        "$targetId": "fc63-tanks",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "fc63-contains-buildings",
+        "$sourceId": "fc63-city",
+        "$targetId": "fc63-buildings",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "fc63-contains-utilities",
+        "$sourceId": "fc63-city",
+        "$targetId": "fc63-utilities",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "fc63-contains-aux",
+        "$sourceId": "fc63-city",
+        "$targetId": "fc63-aux",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "fc63-contains-courts",
+        "$sourceId": "fc63-city",
+        "$targetId": "fc63-courts",
+        "$relationshipName": "contains"
+      }
+    ]
+  }
+}

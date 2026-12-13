@@ -1,0 +1,1097 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "fc63-energy-12000",
+  "brief": {
+    "city_area_ha": 6.3,
+    "population": 12000,
+    "location": "unspecified"
+  },
+  "accounting": {
+    "period": {
+      "id": "design_year_1",
+      "duration_days": 365,
+      "start": "design_year_start",
+      "end": "design_year_end",
+      "interpretation": "Synthetic 365-day operating year; no calendar or location implied."
+    },
+    "goal": "renewable AC electricity exceeds all modeled operating electricity and electrical losses over one year",
+    "design_margin_fraction": 0.1,
+    "city_boundary": "6.3 ha floating platforms only",
+    "project_boundary": "city plus dedicated 18 MWp onshore PV and connection infrastructure",
+    "renewable_attributes": "Must be retained exclusively; no duplicate claims or unbundled certificate substitute modeled.",
+    "excluded_services": [
+      "construction and embodied energy",
+      "offsite transport/ferries",
+      "industrial production",
+      "energy-intensive indoor agriculture"
+    ],
+    "thermal_accounting": "Thermal exchanges are separately balanced; ambient heat is not added to the renewable-electricity numerator.",
+    "metering": "PV generation is AC after plant inverter/system losses; 2% network loss is additional. Net grid flow is exports minus imports.",
+    "scope_limit": "Operational annual energy concept, not proof of autonomy, life-cycle positivity or floating-city constructibility."
+  },
+  "schema_limitations": [
+    "Agreed stock/flow maps contain only numeric value and unit. Timing, carrier, capacity, evidence and boundary status are in this linked ledger.",
+    "Natural sunlight/ambient-air exchanges have no physical asset twin endpoint: boundary_transfers records them without invented resource/loss nodes.",
+    "Unknown quantities remain unresolved records; absent stock maps are not zero stocks.",
+    "The tanks contain a sealed buffer-water mass: thermal transfer to domestic hot water crosses a heat exchanger; potable mass flows belong to a future water model."
+  ],
+  "assumptions": {
+    "scenario_id": "fc63-energy-12000",
+    "status": "concept_design_assumptions_not_site_simulation",
+    "population": 12000,
+    "city_area_m2": 63000,
+    "floor_area_m2_per_person": 35,
+    "building_footprint_m2": 35000,
+    "public_space_m2": 17000,
+    "planted_courts_m2": 6000,
+    "utility_compound_m2": 5000,
+    "non_hvac_electricity_kwh_m2_year": 35,
+    "space_heat_kwh_thermal_m2_year": 25,
+    "cooling_kwh_thermal_m2_year": 15,
+    "hot_water_kwh_thermal_person_day": 2,
+    "heating_seasonal_cop": 3.5,
+    "cooling_seasonal_cop": 4.5,
+    "hot_water_seasonal_cop": 3,
+    "hot_water_tank_loss_fraction_of_delivery": 0.02,
+    "municipal_electricity_mwh_year": 1200,
+    "plant_auxiliary_electricity_mwh_year": 400,
+    "onsite_pv_mwp_dc": 4.2,
+    "offsite_pv_mwp_dc": 18,
+    "pv_module_kwp_m2": 0.2,
+    "pv_yield_kwh_kwp_year": 1300,
+    "pv_plane_irradiance_kwh_m2_year": 1600,
+    "offsite_pv_land_m2": 300000,
+    "battery_nameplate_mwh": 20,
+    "battery_power_mw": 5,
+    "battery_initial_stored_mwh": 10,
+    "battery_minimum_soc": 0.1,
+    "battery_maximum_soc": 0.9,
+    "battery_charge_mwh_day": 6,
+    "battery_round_trip_efficiency": 0.85,
+    "network_loss_fraction_of_pv_generation": 0.02,
+    "thermal_tank_volume_m3": 250,
+    "water_density_kg_m3": 1000,
+    "water_specific_heat_kj_kg_k": 4.18,
+    "thermal_tank_reference_c": 20,
+    "thermal_tank_initial_c": 60,
+    "thermal_tank_minimum_c": 45,
+    "thermal_tank_maximum_c": 65,
+    "critical_load_mw": 1,
+    "assumed_peak_electricity_mw": 10,
+    "city_link_mva": 15,
+    "shore_hub_mva": 25,
+    "peak_space_heat_w_m2": 40,
+    "peak_cooling_w_m2": 35,
+    "hot_water_plant_mw_thermal": 4,
+    "design_surplus_fraction": 0.1,
+    "days_per_year": 365,
+    "hours_per_year": 8760
+  },
+  "asset_records": [
+    {
+      "twin_id": "fc63-city",
+      "description": "Assembly of the floating platforms, buildings and onsite infrastructure.",
+      "role": "process",
+      "boundary_status": "city",
+      "balance_scope": "containment_only_do_not_double_count_children",
+      "capacities_and_design_parameters": {
+        "site_area": {
+          "value": 63000.0,
+          "unit": "m2"
+        },
+        "population": {
+          "value": 12000.0,
+          "unit": "person"
+        }
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-pv",
+      "description": "PV modules and inverters on roofs and circulation canopies.",
+      "role": "input",
+      "boundary_status": "city",
+      "balance_scope": "modeled",
+      "capacities_and_design_parameters": {
+        "dc_capacity": {
+          "value": 4.2,
+          "unit": "MWp"
+        },
+        "module_area": {
+          "value": 21000.0,
+          "unit": "m2"
+        },
+        "roof_module_area": {
+          "value": 18000.0,
+          "unit": "m2"
+        },
+        "canopy_module_area": {
+          "value": 3000.0,
+          "unit": "m2"
+        },
+        "ac_yield": {
+          "value": 1300.0,
+          "unit": "kWh/kWp/year"
+        }
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-shore-pv",
+      "description": "Dedicated project-owned onshore PV plant with its generation attributes retained.",
+      "role": "input",
+      "boundary_status": "outside_city_inside_project",
+      "balance_scope": "modeled",
+      "capacities_and_design_parameters": {
+        "dc_capacity": {
+          "value": 18.0,
+          "unit": "MWp"
+        },
+        "module_area": {
+          "value": 90000.0,
+          "unit": "m2"
+        },
+        "land_reservation": {
+          "value": 300000.0,
+          "unit": "m2"
+        },
+        "ac_yield": {
+          "value": 1300.0,
+          "unit": "kWh/kWp/year"
+        }
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-network",
+      "description": "Identifiable assembly of shore switchgear, submarine cable, city switchgear and distribution conductors.",
+      "role": "process",
+      "boundary_status": "straddles_city_inside_project",
+      "balance_scope": "modeled",
+      "capacities_and_design_parameters": {
+        "city_link": {
+          "value": 15.0,
+          "unit": "MVA"
+        },
+        "shore_hub": {
+          "value": 25.0,
+          "unit": "MVA"
+        },
+        "assumed_city_peak": {
+          "value": 10.0,
+          "unit": "MW"
+        },
+        "loss_allowance_basis": "2% of annual PV AC production; not a cable/load-flow calculation"
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-battery",
+      "description": "Stationary battery racks, enclosures and bidirectional converters.",
+      "role": "process",
+      "boundary_status": "city",
+      "balance_scope": "modeled",
+      "capacities_and_design_parameters": {
+        "nameplate_energy": {
+          "value": 20.0,
+          "unit": "MWh"
+        },
+        "converter_power": {
+          "value": 5.0,
+          "unit": "MW"
+        },
+        "minimum_stored_energy": {
+          "value": 2.0,
+          "unit": "MWh"
+        },
+        "maximum_stored_energy": {
+          "value": 18.0,
+          "unit": "MWh"
+        },
+        "round_trip_efficiency": {
+          "value": 0.85,
+          "unit": "fraction"
+        },
+        "reserved_compound_area": {
+          "value": 1000.0,
+          "unit": "m2"
+        }
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-hp",
+      "description": "Distributed reversible air-source heat-pump/chiller units and dedicated hot-water heat-pump units.",
+      "role": "process",
+      "boundary_status": "city",
+      "balance_scope": "modeled",
+      "capacities_and_design_parameters": {
+        "space_heating": {
+          "value": 16.8,
+          "unit": "MW_thermal"
+        },
+        "space_cooling": {
+          "value": 14.7,
+          "unit": "MW_thermal"
+        },
+        "hot_water_heating": {
+          "value": 4.0,
+          "unit": "MW_thermal"
+        },
+        "seasonal_heating_cop": {
+          "value": 3.5,
+          "unit": "MWh_thermal/MWh_electric"
+        },
+        "seasonal_cooling_cop": {
+          "value": 4.5,
+          "unit": "MWh_thermal/MWh_electric"
+        },
+        "seasonal_hot_water_cop": {
+          "value": 3.0,
+          "unit": "MWh_thermal/MWh_electric"
+        },
+        "coincidence_and_extreme_temperature_capacity": "unresolved"
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-tanks",
+      "description": "Distributed sealed buffer-water tanks and heat exchangers serving domestic hot water.",
+      "role": "process",
+      "boundary_status": "city",
+      "balance_scope": "modeled",
+      "capacities_and_design_parameters": {
+        "water_volume": {
+          "value": 250.0,
+          "unit": "m3"
+        },
+        "temperature_at_snapshot": {
+          "value": 60.0,
+          "unit": "degC"
+        },
+        "energy_reference_temperature": {
+          "value": 20.0,
+          "unit": "degC"
+        },
+        "minimum_operating_temperature": {
+          "value": 45.0,
+          "unit": "degC"
+        },
+        "maximum_operating_temperature": {
+          "value": 65.0,
+          "unit": "degC"
+        },
+        "usable_heat_over_operating_band": {
+          "value": 5.805555556,
+          "unit": "MWh"
+        }
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-buildings",
+      "description": "Occupied building assemblies, equipment and domestic hot-water heat exchangers.",
+      "role": "output",
+      "boundary_status": "city",
+      "balance_scope": "modeled",
+      "capacities_and_design_parameters": {
+        "gross_floor_area": {
+          "value": 420000.0,
+          "unit": "m2"
+        },
+        "building_footprint": {
+          "value": 35000.0,
+          "unit": "m2"
+        },
+        "mean_storeys": {
+          "value": 12.0,
+          "unit": "storey"
+        },
+        "annual_non_hvac_eui": {
+          "value": 35.0,
+          "unit": "kWh/m2/year"
+        }
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-utilities",
+      "description": "Water-treatment equipment, wastewater equipment and municipal pumps serving the city.",
+      "role": "output",
+      "boundary_status": "city",
+      "balance_scope": "modeled",
+      "capacities_and_design_parameters": {
+        "annual_electricity_budget": {
+          "value": 1200.0,
+          "unit": "MWh/year"
+        },
+        "treatment_processes_and_peak_capacities": "unresolved; municipal allowance does not establish water-system feasibility"
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-aux",
+      "description": "Heat-distribution pumps, controls, metering equipment and energy-management controller hardware.",
+      "role": "process",
+      "boundary_status": "city",
+      "balance_scope": "modeled",
+      "capacities_and_design_parameters": {
+        "annual_electricity_budget": {
+          "value": 400.0,
+          "unit": "MWh/year"
+        }
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-courts",
+      "description": "Planted courtyard assemblies within the floating platform footprint.",
+      "role": "process",
+      "boundary_status": "city",
+      "balance_scope": "unquantified_supporting_asset_no_energy_credit",
+      "capacities_and_design_parameters": {
+        "planting_area": {
+          "value": 6000.0,
+          "unit": "m2"
+        }
+      },
+      "status": "proposed",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    },
+    {
+      "twin_id": "fc63-grid",
+      "description": "External utility substation receiving net project exports and supplying temporal deficits.",
+      "role": "output",
+      "boundary_status": "outside_project",
+      "balance_scope": "net_exchange_port_only",
+      "capacities_and_design_parameters": {},
+      "status": "external_existing_asset_to_be_identified",
+      "unknown_material_stocks": "Bills of materials are unresolved; not represented as zero."
+    }
+  ],
+  "stock_records": [
+    {
+      "twin_id": "fc63-battery",
+      "stock_key": "storedElectricity",
+      "value": 10.0,
+      "unit": "MWh",
+      "reference_time": "design_year_start",
+      "end_value": 10.0,
+      "end_reference_time": "design_year_end",
+      "delta": 0.0,
+      "evidence": "assumed initial condition; equal year-end state is an annual balance constraint"
+    },
+    {
+      "twin_id": "fc63-tanks",
+      "stock_key": "containedWater",
+      "value": 250000.0,
+      "unit": "kg",
+      "reference_time": "design_year_start",
+      "end_value": 250000.0,
+      "end_reference_time": "design_year_end",
+      "delta": 0.0,
+      "evidence": "assumed initial condition; equal year-end state is an annual balance constraint"
+    },
+    {
+      "twin_id": "fc63-tanks",
+      "stock_key": "storedHeat",
+      "value": 11.611111111,
+      "unit": "MWh",
+      "reference_time": "design_year_start",
+      "end_value": 11.611111111,
+      "end_reference_time": "design_year_end",
+      "delta": 0.0,
+      "evidence": "assumed initial condition; equal year-end state is an annual balance constraint"
+    }
+  ],
+  "flow_records": [
+    {
+      "source_twin": "fc63-pv",
+      "relationship_id": "fc63-roof-power",
+      "target_twin": "fc63-network",
+      "flow_key": "electricity",
+      "value": 5460.0,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "4.2 MWp * assumed AC yield"
+    },
+    {
+      "source_twin": "fc63-shore-pv",
+      "relationship_id": "fc63-shore-power",
+      "target_twin": "fc63-network",
+      "flow_key": "electricity",
+      "value": 23400.0,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "18 MWp * assumed AC yield"
+    },
+    {
+      "source_twin": "fc63-network",
+      "relationship_id": "fc63-charge",
+      "target_twin": "fc63-battery",
+      "flow_key": "electricity",
+      "value": 2190.0,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "assumed 6 MWh/day charge throughput"
+    },
+    {
+      "source_twin": "fc63-battery",
+      "relationship_id": "fc63-discharge",
+      "target_twin": "fc63-network",
+      "flow_key": "electricity",
+      "value": 1861.5,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "charge * 0.85 round-trip efficiency"
+    },
+    {
+      "source_twin": "fc63-network",
+      "relationship_id": "fc63-building-power",
+      "target_twin": "fc63-buildings",
+      "flow_key": "electricity",
+      "value": 14700.0,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "calculated"
+    },
+    {
+      "source_twin": "fc63-network",
+      "relationship_id": "fc63-hp-power",
+      "target_twin": "fc63-hp",
+      "flow_key": "electricity",
+      "value": 7378.4,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "calculated"
+    },
+    {
+      "source_twin": "fc63-network",
+      "relationship_id": "fc63-utility-power",
+      "target_twin": "fc63-utilities",
+      "flow_key": "electricity",
+      "value": 1200.0,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "budget assumption"
+    },
+    {
+      "source_twin": "fc63-network",
+      "relationship_id": "fc63-aux-power",
+      "target_twin": "fc63-aux",
+      "flow_key": "electricity",
+      "value": 400.0,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "budget assumption"
+    },
+    {
+      "source_twin": "fc63-hp",
+      "relationship_id": "fc63-space-heat",
+      "target_twin": "fc63-buildings",
+      "flow_key": "heat",
+      "value": 10500.0,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "calculated"
+    },
+    {
+      "source_twin": "fc63-buildings",
+      "relationship_id": "fc63-cooling",
+      "target_twin": "fc63-hp",
+      "flow_key": "heat",
+      "value": 6300.0,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "cooling is heat moving FROM buildings"
+    },
+    {
+      "source_twin": "fc63-hp",
+      "relationship_id": "fc63-tank-charge",
+      "target_twin": "fc63-tanks",
+      "flow_key": "heat",
+      "value": 8935.2,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "calculated"
+    },
+    {
+      "source_twin": "fc63-tanks",
+      "relationship_id": "fc63-hot-water",
+      "target_twin": "fc63-buildings",
+      "flow_key": "heat",
+      "value": 8760.0,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_total",
+      "evidence": "calculated"
+    },
+    {
+      "source_twin": "fc63-network",
+      "relationship_id": "fc63-net-grid",
+      "target_twin": "fc63-grid",
+      "flow_key": "netElectricity",
+      "value": 4275.9,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "aggregation": "annual_net_export",
+      "evidence": "exports minus imports; gross imports and exports unresolved without hourly dispatch"
+    }
+  ],
+  "boundary_transfers": [
+    {
+      "id": "roof-irradiance",
+      "asset_twin": "fc63-pv",
+      "direction": "in",
+      "external_domain": "incident sunlight",
+      "value": 33600.0,
+      "unit": "MWh",
+      "carrier": "solar_radiation",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "assumed 1600 kWh/m2/year * module area",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "roof-non-electric",
+      "asset_twin": "fc63-pv",
+      "direction": "out",
+      "external_domain": "reflected sunlight and dissipated heat",
+      "value": 28140.0,
+      "unit": "MWh",
+      "carrier": "thermal_and_radiant_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "calculated energy-balance residual",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "shore-irradiance",
+      "asset_twin": "fc63-shore-pv",
+      "direction": "in",
+      "external_domain": "incident sunlight",
+      "value": 144000.0,
+      "unit": "MWh",
+      "carrier": "solar_radiation",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "assumed 1600 kWh/m2/year * module area",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "shore-non-electric",
+      "asset_twin": "fc63-shore-pv",
+      "direction": "out",
+      "external_domain": "reflected sunlight and dissipated heat",
+      "value": 120600.0,
+      "unit": "MWh",
+      "carrier": "thermal_and_radiant_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "calculated energy-balance residual",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "hp-ambient-in",
+      "asset_twin": "fc63-hp",
+      "direction": "in",
+      "external_domain": "outdoor air",
+      "value": 13456.8,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "heating outputs minus heating electricity; separate from cooling mode",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "hp-rejection",
+      "asset_twin": "fc63-hp",
+      "direction": "out",
+      "external_domain": "outdoor air",
+      "value": 7700.0,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "heat removed from buildings plus cooling electricity",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "tank-loss",
+      "asset_twin": "fc63-tanks",
+      "direction": "out",
+      "external_domain": "ambient environment",
+      "value": 175.2,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "assumed 2% of delivered domestic hot-water heat",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "battery-loss",
+      "asset_twin": "fc63-battery",
+      "direction": "out",
+      "external_domain": "ambient environment",
+      "value": 328.5,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "charge minus discharge under equal beginning/end stored energy",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "network-loss",
+      "asset_twin": "fc63-network",
+      "direction": "out",
+      "external_domain": "ambient environment",
+      "value": 577.2,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "screening allowance: 2% of PV generation, not hourly power-flow loss",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "aux-release",
+      "asset_twin": "fc63-aux",
+      "direction": "out",
+      "external_domain": "ambient environment",
+      "value": 400.0,
+      "unit": "MWh",
+      "carrier": "thermal_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "calculated energy-balance residual",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "utilities-release",
+      "asset_twin": "fc63-utilities",
+      "direction": "out",
+      "external_domain": "water and ambient environment",
+      "value": 1200.0,
+      "unit": "MWh",
+      "carrier": "thermal_and_other_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "aggregate dissipation closure; process/material enthalpy not separately characterized",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "building-release",
+      "asset_twin": "fc63-buildings",
+      "direction": "out",
+      "external_domain": "air, wastewater and surrounding environment",
+      "value": 27660.0,
+      "unit": "MWh",
+      "carrier": "thermal_and_other_energy",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "residual after explicit HVAC extraction; not an envelope or comfort simulation",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    },
+    {
+      "id": "grid-net",
+      "asset_twin": "fc63-grid",
+      "direction": "out",
+      "external_domain": "upstream electricity network",
+      "value": 4275.9,
+      "unit": "MWh",
+      "carrier": "electricity",
+      "period_id": "design_year_1",
+      "time_basis": "total_per_365_day_year",
+      "evidence": "same annual net exchange, no duplicated generation credit",
+      "schema_route": "ledger boundary_transfers extension; no artificial resource or loss twin"
+    }
+  ],
+  "heat_pump_mode_breakdown_mwh_year": {
+    "space_heating": {
+      "electricity_in": 3000.0,
+      "ambient_heat_in": 7500.0,
+      "heat_out": 10500.0
+    },
+    "hot_water": {
+      "electricity_in": 2978.4,
+      "ambient_heat_in": 5956.800000000001,
+      "heat_out": 8935.2
+    },
+    "cooling": {
+      "electricity_in": 1400.0,
+      "heat_removed_in": 6300.0,
+      "heat_rejected_out": 7700.0
+    }
+  },
+  "asset_energy_balances": [
+    {
+      "twin_id": "fc63-aux",
+      "input_mwh": 400.0,
+      "output_mwh": 400.0,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": 0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    },
+    {
+      "twin_id": "fc63-battery",
+      "input_mwh": 2190.0,
+      "output_mwh": 2190.0,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": 0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    },
+    {
+      "twin_id": "fc63-buildings",
+      "input_mwh": 33960.0,
+      "output_mwh": 33960.0,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": 0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    },
+    {
+      "twin_id": "fc63-grid",
+      "input_mwh": 4275.9,
+      "output_mwh": 4275.9,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": 0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    },
+    {
+      "twin_id": "fc63-hp",
+      "input_mwh": 27135.199999999997,
+      "output_mwh": 27135.2,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": -0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    },
+    {
+      "twin_id": "fc63-network",
+      "input_mwh": 30721.5,
+      "output_mwh": 30721.500000000004,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": -0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    },
+    {
+      "twin_id": "fc63-pv",
+      "input_mwh": 33600.0,
+      "output_mwh": 33600.0,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": 0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    },
+    {
+      "twin_id": "fc63-shore-pv",
+      "input_mwh": 144000.0,
+      "output_mwh": 144000.0,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": 0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    },
+    {
+      "twin_id": "fc63-tanks",
+      "input_mwh": 8935.2,
+      "output_mwh": 8935.2,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": 0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    },
+    {
+      "twin_id": "fc63-utilities",
+      "input_mwh": 1200.0,
+      "output_mwh": 1200.0,
+      "assumed_delta_energy_stock_mwh": 0.0,
+      "residual_mwh": 0.0,
+      "pass": true,
+      "meaning": "arithmetic closure under stated assumptions; not independent performance validation"
+    }
+  ],
+  "results": {
+    "floor_area_m2": 420000,
+    "mean_storeys": 12.0,
+    "city_density_people_per_ha": 1904.7619047619048,
+    "electricity_demand_mwh_year": 23678.4,
+    "electricity_per_person_kwh_year": 1973.2,
+    "average_electricity_mw": 2.703013698630137,
+    "onsite_pv_mwh_year": 5460.0,
+    "offsite_pv_mwh_year": 23400,
+    "total_pv_mwh_year": 28860.0,
+    "battery_loss_mwh_year": 328.5,
+    "network_loss_mwh_year": 577.2,
+    "net_export_mwh_year": 4275.899999999999,
+    "net_surplus_fraction": 0.18058230285830118,
+    "onsite_generation_fraction_of_demand_before_losses": 0.2305899047232921,
+    "city_only_net_import_mwh_year_with_local_loss_allowance": 18656.100000000002,
+    "break_even_yield_kwh_kwp_year": 1103.4611141753999,
+    "ten_percent_margin_yield_kwh_kwp_year": 1212.2972972972975,
+    "minimum_offsite_pv_mwp_for_ten_percent_margin": 16.502307692307696,
+    "all_platform_pv_mwh_year_geometric_screen": 16380.0,
+    "tank_heat_stock_mwh": 11.611111111111109,
+    "tank_usable_heat_mwh": 5.8055555555555545,
+    "battery_backup_hours_at_initial_soc": 7.228122854517624,
+    "battery_backup_hours_at_maximum_soc": 14.456245709035247,
+    "space_heat_electricity_mwh": 3000.0,
+    "cooling_electricity_mwh": 1400.0,
+    "dhw_electricity_mwh": 2978.4,
+    "heating_electricity_saved_vs_resistance_mwh": 13456.800000000001,
+    "heat_demand_mwh": 10500.0,
+    "cooling_demand_mwh": 6300.0,
+    "hot_water_delivered_mwh": 8760.0
+  },
+  "sensitivity": [
+    {
+      "id": "base",
+      "yield_kwh_kwp_year": 1300,
+      "demand_multiplier": 1.0,
+      "generation_mwh": 28860.0,
+      "demand_mwh": 23678.4,
+      "battery_loss_mwh": 328.5,
+      "network_loss_mwh": 577.2,
+      "net_export_mwh": 4275.9,
+      "surplus_fraction_of_demand": 0.180582,
+      "net_positive": true,
+      "ten_percent_margin": true,
+      "limitation": "one-variable screening; battery throughput held fixed; no hourly dispatch"
+    },
+    {
+      "id": "solar_minus_10_percent",
+      "yield_kwh_kwp_year": 1170,
+      "demand_multiplier": 1.0,
+      "generation_mwh": 25974.0,
+      "demand_mwh": 23678.4,
+      "battery_loss_mwh": 328.5,
+      "network_loss_mwh": 519.48,
+      "net_export_mwh": 1447.62,
+      "surplus_fraction_of_demand": 0.061137,
+      "net_positive": true,
+      "ten_percent_margin": false,
+      "limitation": "one-variable screening; battery throughput held fixed; no hourly dispatch"
+    },
+    {
+      "id": "low_solar",
+      "yield_kwh_kwp_year": 1000,
+      "demand_multiplier": 1.0,
+      "generation_mwh": 22200.0,
+      "demand_mwh": 23678.4,
+      "battery_loss_mwh": 328.5,
+      "network_loss_mwh": 444.0,
+      "net_export_mwh": -2250.9,
+      "surplus_fraction_of_demand": -0.095061,
+      "net_positive": false,
+      "ten_percent_margin": false,
+      "limitation": "one-variable screening; battery throughput held fixed; no hourly dispatch"
+    },
+    {
+      "id": "high_solar",
+      "yield_kwh_kwp_year": 1600,
+      "demand_multiplier": 1.0,
+      "generation_mwh": 35520.0,
+      "demand_mwh": 23678.4,
+      "battery_loss_mwh": 328.5,
+      "network_loss_mwh": 710.4,
+      "net_export_mwh": 10802.7,
+      "surplus_fraction_of_demand": 0.456226,
+      "net_positive": true,
+      "ten_percent_margin": true,
+      "limitation": "one-variable screening; battery throughput held fixed; no hourly dispatch"
+    },
+    {
+      "id": "demand_plus_25_percent",
+      "yield_kwh_kwp_year": 1300,
+      "demand_multiplier": 1.25,
+      "generation_mwh": 28860.0,
+      "demand_mwh": 29598.0,
+      "battery_loss_mwh": 328.5,
+      "network_loss_mwh": 577.2,
+      "net_export_mwh": -1643.7,
+      "surplus_fraction_of_demand": -0.055534,
+      "net_positive": false,
+      "ten_percent_margin": false,
+      "limitation": "one-variable screening; battery throughput held fixed; no hourly dispatch"
+    }
+  ],
+  "revision": {
+    "initial_candidate": "4.2 MWp onsite PV only",
+    "result": "fails annual net-positive electricity goal",
+    "selected_candidate": "efficient electric buildings, 4.2 MWp onsite PV, 18 MWp onshore PV, 5 MW/20 MWh battery, 250 m3 hot-water buffers",
+    "method": "manual screening and joint adjustment of demand, area and generation; no optimization solver or cost-optimality claim"
+  },
+  "corrective_sizing_options": {
+    "offsite_pv_mwp_at_1000_yield_for_ten_percent_margin": 22.713000000000005,
+    "offsite_pv_mwp_at_25_percent_higher_demand_for_ten_percent_margin": 21.613422291993725,
+    "interpretation": "Conditional resizing calculations, not selected or constructed assets. Additional external land would be required."
+  },
+  "unresolved": [
+    {
+      "id": "weather",
+      "status": "unresolved",
+      "quantity": "site weather and shading; measured/simulated annual PV yield",
+      "affected_check": "generation reliability"
+    },
+    {
+      "id": "gross-grid",
+      "status": "unresolved",
+      "twin_id": "fc63-network",
+      "quantity": "annual gross grid imports, exports and hourly dispatch",
+      "affected_check": "self-sufficiency, peak and resilience"
+    },
+    {
+      "id": "load-profile",
+      "status": "unresolved",
+      "quantity": "hourly demand, occupancy, actual floor area, climate and municipal process loads",
+      "affected_check": "annual demand and peak coincidence"
+    },
+    {
+      "id": "marine-structure",
+      "status": "unresolved",
+      "quantity": "hull displacement, stability, platform mass, equipment mass, moorings, wind/wave exposure",
+      "affected_check": "floating-city structural feasibility"
+    },
+    {
+      "id": "shore-parcel",
+      "status": "unresolved",
+      "quantity": "available 30 ha offsite parcel, cable route and utility connection",
+      "affected_check": "external dependency and spatial feasibility"
+    },
+    {
+      "id": "materials",
+      "status": "unresolved",
+      "quantity": "incorporated material stocks in all infrastructure; material mass and embodied energy",
+      "affected_check": "life-cycle energy and carbon; excluded from operational goal"
+    },
+    {
+      "id": "green-stocks",
+      "status": "unresolved",
+      "twin_id": "fc63-courts",
+      "quantity": "biomass, soil mass, irrigation, evapotranspiration and cooling effect",
+      "affected_check": "green-infrastructure metabolism; no energy credit assigned"
+    },
+    {
+      "id": "water",
+      "status": "unresolved",
+      "quantity": "potable/wastewater throughput, desalination requirement and municipal pumping head",
+      "affected_check": "municipal electricity allowance; water service balance outside scope"
+    },
+    {
+      "id": "economics",
+      "status": "unresolved",
+      "quantity": "marine installation cost, tariffs, export revenue, finance, O&M and household affordability",
+      "affected_check": "economic feasibility and optimum size"
+    },
+    {
+      "id": "social-environmental",
+      "status": "unresolved",
+      "quantity": "access to shore land, ecological impacts, distribution of benefits, noise and emergency access",
+      "affected_check": "social and environmental feasibility"
+    },
+    {
+      "id": "hourly-resilience",
+      "status": "unresolved",
+      "quantity": "storm/outage duration, critical-load profile and state of charge at outage",
+      "affected_check": "reliable backup; full-city islanding not demonstrated"
+    },
+    {
+      "id": "stock-closure",
+      "status": "assumed_not_measured",
+      "quantity": "equal beginning/end energy stocks for annual non-storage assets; battery/tank equal end state",
+      "affected_check": "annual energy accounting"
+    }
+  ],
+  "sources": [
+    {
+      "id": "IEA-HP",
+      "title": "IEA, The Future of Heat Pumps: How a heat pump works (2022)",
+      "url": "https://www.iea.org/reports/the-future-of-heat-pumps/how-a-heat-pump-works",
+      "use": "Heat-transfer principle and generic COP context. Does not verify the selected seasonal COPs."
+    },
+    {
+      "id": "ATB-BESS",
+      "title": "NREL 2024 Annual Technology Baseline: Commercial Battery Storage",
+      "url": "https://atb.nrel.gov/electricity/2024/commercial_battery_storage",
+      "use": "85% representative round-trip efficiency; no manufacturer guarantee or cost estimate."
+    },
+    {
+      "id": "PVWATTS",
+      "title": "PVWatts cautions for interpreting results",
+      "url": "https://pvwatts.nlr.gov/docs/en/help_results_interpret.php",
+      "use": "Weather, shading and degradation uncertainty; no PVWatts simulation was run."
+    },
+    {
+      "id": "LBNL-LAND",
+      "title": "Bolinger and Bolinger, Land Requirements for Utility-Scale PV (2022)",
+      "url": "https://emp.lbl.gov/webinar/land-requirements-utility-scale-pv",
+      "use": "Land-use density depends on layout and technology; chosen 30 ha is a planning reservation, not a surveyed parcel or quoted benchmark."
+    },
+    {
+      "id": "DOE-MARINE",
+      "title": "DOE: Managing and Mitigating Solar PV Corrosion",
+      "url": "https://www.energy.gov/cmei/femp/managing-and-mitigating-solar-pv-corrosion",
+      "use": "Marine exposure requires corrosion-specific design and maintenance."
+    },
+    {
+      "id": "AZURE",
+      "title": "Microsoft Learn: Use Azure Digital Twins Explorer",
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer",
+      "use": "JSON graph import/export and model upload workflow."
+    }
+  ]
+}

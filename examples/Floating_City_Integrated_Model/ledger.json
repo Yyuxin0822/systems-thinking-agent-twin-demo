@@ -1,0 +1,2911 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "floating-city-integrated-12000",
+  "period": {
+    "id": "design_year_1",
+    "duration_days": 365,
+    "start": "design_year_start",
+    "end": "design_year_end"
+  },
+  "brief": {
+    "population": 12000,
+    "city_area_ha": 6.3,
+    "location": "unspecified"
+  },
+  "boundaries": {
+    "city": "6.3 ha floating platforms",
+    "project": "city plus dedicated farms, PV, utility hub and allocated processing/freight assets",
+    "supporting_land_ha_known": 1390.3677777777775,
+    "land_limit": "Existing regional manufacturing and disposal land are not quantified. Farm buffers include reservoir area; no double counting.",
+    "scope": "Operational five-system boundary includes allocated farm/factory/freight electricity. Passenger transport, construction, embodied supply-chain energy and chemical production remain excluded."
+  },
+  "goal_definitions": {
+    "energy": "annual renewable electricity > all modeled operating electricity plus network/battery losses; 10% design margin",
+    "water": "zero imported municipal freshwater, 50 m3/day useful potable export, and irrigation reuse; a service-surplus goal, NOT demonstrated net-positive watershed/ecosystem impact",
+    "food": "at least 2400 kcal/person/day planning consumption and edible supply export 10% of city procurement; achieved only with external farms; nutritional completeness unverified",
+    "waste": "at least 90% city municipal solid waste routed to verified reuse, recycling and beneficial biological treatment; not zero waste and excludes brine, construction and farm-field residues",
+    "materials": "70% recycled feed fraction for modeled operational new goods plus direct repair/reuse; initial/lifecycle material positivity unresolved"
+  },
+  "schema_limitations": [
+    "Agreed value/unit maps have no time, capacity, evidence or boundary fields: this linked ledger is required.",
+    "Boundary records capture natural inputs, losses and unsecured inputs without inventing abstract twins.",
+    "Multiple keys can describe overlapping properties of a stream (wetMass, drySolids, nutrients); never sum these as independent mass.",
+    "Some units share dimensions but different meanings: food kcal and operational MWh are not combined for the electricity KPI.",
+    "Unknown stocks are absent and listed unresolved; absent is not zero. Equal year-end stock is an annual accounting condition, not dynamic proof."
+  ],
+  "assumptions": {
+    "population": 12000,
+    "city_area_m2": 63000,
+    "days": 365,
+    "gfa_m2": 420000,
+    "daily_diet_kcal_person": 2400,
+    "city_food_loss_fraction": 0.1,
+    "food_export_fraction_of_city_supply": 0.1,
+    "farm_food_processing_loss_fraction": 0.05,
+    "consumed_food_t_year": {
+      "grain": 1300,
+      "pulses": 750,
+      "oil": 280,
+      "roots": 700,
+      "produce": 2000
+    },
+    "food_kcal_kg": {
+      "grain": 3500,
+      "pulses": 3400,
+      "oil": 8840,
+      "roots": 770,
+      "produce": 400
+    },
+    "food_protein_fraction": {
+      "grain": 0.1,
+      "pulses": 0.22,
+      "oil": 0,
+      "roots": 0.02,
+      "produce": 0.01
+    },
+    "food_fat_fraction": {
+      "grain": 0.02,
+      "pulses": 0.02,
+      "oil": 1,
+      "roots": 0.001,
+      "produce": 0.002
+    },
+    "farm_net_yield_t_ha_year": {
+      "grain": 6,
+      "pulses": 3,
+      "oil": 0.8,
+      "roots": 25,
+      "produce": 25
+    },
+    "farm_gross_land_multiplier": 1.2,
+    "garden_area_m2": 4000,
+    "garden_yield_kg_m2_year": 15,
+    "garden_water_l_kg": 20,
+    "garden_electricity_kwh_kg": 1.5,
+    "garden_leafy_kcal_kg": 200,
+    "farm_rainfall_m_year": 0.8,
+    "farm_et_m_year": 0.52,
+    "farm_irrigation_m3_ha_year": 1200,
+    "reservoir_evaporation_m3_year": 25000,
+    "farm_reservoir_capacity_m3": 500000,
+    "farm_reservoir_start_stock_m3": 300000,
+    "household_potable_m3_day": 840,
+    "household_reuse_m3_day": 360,
+    "court_irrigation_m3_day": 30,
+    "public_cleaning_m3_day": 13,
+    "household_sewer_return_fraction": 0.9,
+    "ww_reclaimed_recovery_fraction": 0.98,
+    "ww_sludge_water_m3_day": 12,
+    "ww_sludge_dry_kg_person_day": 0.07,
+    "distribution_loss_fraction": 0.03,
+    "potable_export_m3_day": 50,
+    "city_rainfall_m_year": 1.0,
+    "rain_roof_area_m2": 35000,
+    "rain_capture_fraction": 0.8,
+    "ro_recovery_fraction": 0.45,
+    "ro_product_capacity_m3_day": 1200,
+    "seawater_salt_kg_m3": 35,
+    "product_salt_kg_m3": 0.2,
+    "ro_kwh_m3_product": 3.5,
+    "ww_kwh_m3_influent": 0.8,
+    "water_distribution_kwh_m3": 0.25,
+    "rain_treatment_kwh_m3": 0.1,
+    "nonfood_discard_t_year": 1899.3529411764703,
+    "court_green_waste_t_year": 60,
+    "dry_recyclables_t_year": 1500,
+    "reusable_goods_t_year": 250,
+    "organics_capture_fraction": 0.98,
+    "recyclables_capture_fraction": 0.98,
+    "sorter_product_yield": 0.97,
+    "repair_product_yield": 0.95,
+    "organics_water_fraction": 0.7,
+    "sludge_vs_fraction_dry": 0.7,
+    "organics_vs_fraction_dry": 0.85,
+    "methane_nm3_kg_vs_fed": 0.28,
+    "biogas_methane_volume_fraction": 0.6,
+    "methane_lhv_kwh_nm3": 9.97,
+    "methane_density_kg_nm3": 0.716,
+    "co2_density_kg_nm3": 1.977,
+    "methane_leak_fraction": 0.01,
+    "boiler_efficiency": 0.85,
+    "digester_heat_mwh_year": 300,
+    "food_process_heat_mwh_year": 600,
+    "sludge_n_fraction_dry": 0.04,
+    "sludge_p_fraction_dry": 0.02,
+    "organics_p_fraction_wet": 0.0012,
+    "prunings_n_fraction_wet": 0.01,
+    "digester_n_retention": 0.95,
+    "fertilizer_n_first_year_availability": 0.5,
+    "fertilizer_p_first_year_availability": 0.7,
+    "farm_n_demand_kg_ha_year": 120,
+    "farm_p_demand_kg_ha_year": 20,
+    "goods_recycled_content": 0.7,
+    "factory_yield": 0.95,
+    "rooftop_pv_mwp": 4.2,
+    "shore_pv_mwp": 21,
+    "pv_yield_kwh_kwp_year": 1300,
+    "pv_kwp_m2": 0.2,
+    "shore_pv_land_ha_mwp": 1.67,
+    "network_loss_fraction": 0.02,
+    "battery_charge_mwh_day": 6,
+    "battery_rte": 0.85,
+    "battery_initial_mwh": 10,
+    "battery_capacity_mwh": 20,
+    "battery_power_mw": 5,
+    "base_non_hvac_mwh_year": 14700,
+    "base_hp_mwh_year": 7378.4,
+    "base_aux_mwh_year": 400,
+    "farm_field_electricity_kwh_ha_year": 150,
+    "farm_irrigation_kwh_m3": 0.35,
+    "food_handling_kwh_t": 80,
+    "digester_kwh_t_wet": 12,
+    "collection_kwh_t": 20,
+    "sorting_kwh_t": 40,
+    "repair_kwh_t": 400,
+    "factory_kwh_t_processed": 1000,
+    "freight_mwh_year": 500,
+    "shore_utility_hub_land_ha": 2,
+    "solid_waste_t_year": 2518.241830065359
+  },
+  "results": {
+    "food_city_supply_t_year": 5588.888888888889,
+    "food_consumed_t_year": 5030,
+    "food_exports_t_year": 558.8888888888889,
+    "food_city_kcal_year": 12114888888.888887,
+    "food_consumed_kcal_year": 10903400000.0,
+    "food_exports_kcal_year": 1212688888.8888888,
+    "food_consumed_kcal_person_day": 2489.360730593607,
+    "food_protein_g_person_day": 75.11415525114155,
+    "food_fat_g_person_day": 74.36073059360731,
+    "food_waste_t_year": 558.8888888888887,
+    "garden_food_t_year": 60.0,
+    "farm_net_food_t_year": 6087.777777777777,
+    "farm_gross_food_t_year": 6408.187134502924,
+    "food_processing_residue_t_year": 320.4093567251466,
+    "farm_productive_ha": 1127.748148148148,
+    "farm_gross_ha": 1353.2977777777776,
+    "farm_area_by_crop_ha": {
+      "grain": 264.8148148148148,
+      "pulses": 305.55555555555554,
+      "oil": 427.7777777777777,
+      "roots": 34.222222222222214,
+      "produce": 95.37777777777778
+    },
+    "potable_product_m3_day": 920.9151249823472,
+    "potable_export_m3_day": 50.0,
+    "ro_seawater_m3_day": 2046.478055516327,
+    "ro_brine_m3_day": 1125.5629305339799,
+    "ro_brine_salt_kg_m3": 63.472727272727276,
+    "reclaimed_m3_day": 1058.4,
+    "farm_reuse_m3_day": 719.6484112413501,
+    "rain_captured_m3_year": 28000.0,
+    "ww_influent_m3_day": 1080.0,
+    "farm_irrigation_m3_year": 1353297.7777777775,
+    "farm_runoff_capture_m3_year": 1115626.1076746848,
+    "farm_rain_m3_year": 9021985.185185185,
+    "farm_et_m3_year": 5864290.370370369,
+    "farm_other_drainage_m3_year": 3392235.3738067974,
+    "waste_generated_t_year": 2518.241830065359,
+    "waste_diversion_fraction": 0.9013872631335796,
+    "city_residual_t_year": 248.33071895424814,
+    "ad_organics_t_year": 606.511111111111,
+    "recycled_output_t_year": 1425.8999999999999,
+    "reused_t_year": 237.5,
+    "new_goods_t_year": 1661.8529411764703,
+    "virgin_feedstock_t_year": 524.7956656346751,
+    "secondary_export_t_year": 201.37678018575866,
+    "factory_reject_t_year": 87.465944272446,
+    "ad_feed_t_year": 5613.520467836258,
+    "methane_nm3_year": 126275.72140350881,
+    "methane_leak_t_year": 0.904134165249123,
+    "digestate_t_year": 5355.342057736275,
+    "biogas_heat_mwh_year": 1059.4223650236952,
+    "biogas_heat_used_mwh_year": 900,
+    "biogas_heat_surplus_mwh_year": 159.4223650236952,
+    "digestate_n_t_year": 20.866804444444448,
+    "digestate_p_t_year": 7.24430456140351,
+    "first_year_available_n_t": 10.433402222222224,
+    "first_year_available_p_t": 5.0710131929824565,
+    "farm_n_requirement_t_year": 135.32977777777776,
+    "farm_p_requirement_t_year": 22.55496296296296,
+    "farm_additional_n_supply_required_t_year": 124.89637555555554,
+    "farm_additional_p_supply_required_t_year": 17.483949769980505,
+    "electricity_loads_mwh_year": {
+      "buildings": 14700,
+      "hp": 7378.4,
+      "aux": 400,
+      "ro": 1176.4690721649486,
+      "ww": 315.36,
+      "fresh": 84.03350515463917,
+      "reuse": 103.579,
+      "rain": 2.8,
+      "garden": 90.0,
+      "farms": 642.8164444444443,
+      "food": 517.4549707602339,
+      "digester": 67.3622456140351,
+      "collection": 50.36483660130718,
+      "sorter": 58.8,
+      "repair": 100.0,
+      "factory": 1749.3188854489163,
+      "freight": 500
+    },
+    "electricity_demand_mwh_year": 27936.758960188527,
+    "pv_generation_mwh_year": 32760.0,
+    "battery_loss_mwh_year": 328.5,
+    "network_loss_mwh_year": 655.2,
+    "net_electricity_export_mwh_year": 3839.5410398114736,
+    "energy_surplus_fraction": 0.13743688182594976,
+    "shore_pv_ha": 35.07
+  },
+  "asset_records": [
+    {
+      "twin_id": "fc63x-city",
+      "asset_description": "Floating platforms, buildings and their onsite infrastructure.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "area": {
+          "value": 63000.0,
+          "unit": "m2"
+        },
+        "residents": {
+          "value": 12000.0,
+          "unit": "person"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-buildings",
+      "asset_description": "Occupied building assemblies, household fixtures and equipment.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "floor_area": {
+          "value": 420000.0,
+          "unit": "m2"
+        },
+        "footprint": {
+          "value": 35000.0,
+          "unit": "m2"
+        },
+        "mean_storeys": {
+          "value": 12.0,
+          "unit": "storey"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-pv",
+      "asset_description": "Rooftop and canopy modules and inverters.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "dc_power": {
+          "value": 4.2,
+          "unit": "MWp"
+        },
+        "module_area": {
+          "value": 21000.0,
+          "unit": "m2"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-shore-pv",
+      "asset_description": "Dedicated onshore PV plant, retaining its generation attributes.",
+      "location": "shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "dc_power": {
+          "value": 21.0,
+          "unit": "MWp"
+        },
+        "land": {
+          "value": 35.07,
+          "unit": "ha"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-network",
+      "asset_description": "Submarine cable, shore hub and city distribution switchgear.",
+      "location": "city_and_shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "city_link": {
+          "value": 15.0,
+          "unit": "MVA"
+        },
+        "shore_hub": {
+          "value": 30.0,
+          "unit": "MVA"
+        },
+        "status": "placeholder; no load flow or contingency sizing"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-battery",
+      "asset_description": "Battery racks, enclosures and bidirectional converters.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "energy": {
+          "value": 20.0,
+          "unit": "MWh"
+        },
+        "power": {
+          "value": 5.0,
+          "unit": "MW"
+        },
+        "minimum_stock": {
+          "value": 2.0,
+          "unit": "MWh"
+        },
+        "maximum_stock": {
+          "value": 18.0,
+          "unit": "MWh"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-hp",
+      "asset_description": "Reversible air-source units and domestic hot-water heat pumps.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "space_heat": {
+          "value": 16.8,
+          "unit": "MW_thermal"
+        },
+        "cooling": {
+          "value": 14.7,
+          "unit": "MW_thermal"
+        },
+        "hot_water": {
+          "value": 4.0,
+          "unit": "MW_thermal"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-hot-tanks",
+      "asset_description": "Sealed hot-water buffer tanks and heat exchangers.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "volume": {
+          "value": 250.0,
+          "unit": "m3"
+        },
+        "snapshot_temperature": {
+          "value": 60.0,
+          "unit": "degC"
+        },
+        "reference_temperature": {
+          "value": 20.0,
+          "unit": "degC"
+        },
+        "usable_45_to_65_C": {
+          "value": 5.805555556,
+          "unit": "MWh"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-aux",
+      "asset_description": "Circulation pumps, sensors, controls and energy-management controller hardware.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {},
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-courts",
+      "asset_description": "Planted court assemblies, irrigation emitters and public cleaning equipment.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "planting_area": {
+          "value": 6000.0,
+          "unit": "m2"
+        },
+        "cleaning_area": "part of 17,000 m2 public circulation; no double land allocation"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-grid",
+      "asset_description": "Utility substation for gross imports and exports; annual net exchange only is quantified.",
+      "location": "outside_project",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {},
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-ro",
+      "asset_description": "Seawater intake, pretreatment, RO, remineralization and disinfection plant.",
+      "location": "shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "product_capacity": {
+          "value": 1200.0,
+          "unit": "m3/day"
+        },
+        "configuration": "3 x 600 m3/day skids, two duty and one standby; intake and quality sizing unverified"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-fresh",
+      "asset_description": "Potable reservoirs, city day tanks and distribution pumps.",
+      "location": "city_and_shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "total_volume": {
+          "value": 3000.0,
+          "unit": "m3"
+        },
+        "city_volume": {
+          "value": 600.0,
+          "unit": "m3"
+        },
+        "city_snapshot_water": {
+          "value": 450.0,
+          "unit": "m3"
+        },
+        "shore_volume": {
+          "value": 2400.0,
+          "unit": "m3"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-rain",
+      "asset_description": "Roof collectors, first-flush devices, treatment and rainwater tank.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "tank_capacity": {
+          "value": 500.0,
+          "unit": "m3"
+        },
+        "roof_catchment": {
+          "value": 35000.0,
+          "unit": "m2"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-ww",
+      "asset_description": "Wastewater collection, nutrient treatment, membrane filtration, disinfection and sludge handling.",
+      "location": "shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "capacity": {
+          "value": 1500.0,
+          "unit": "m3/day"
+        },
+        "configuration": "3 x 750 m3/day treatment trains, two duty, one standby; removal and pathogen targets unresolved"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-reuse",
+      "asset_description": "Reclaimed-water reservoirs, separate pipe network and pumping.",
+      "location": "city_and_shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "capacity": {
+          "value": 1000.0,
+          "unit": "m3"
+        },
+        "city_day_tank_capacity": {
+          "value": 300.0,
+          "unit": "m3"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-reservoir",
+      "asset_description": "Covered where practical or managed open irrigation reservoir and collection works.",
+      "location": "regional_farms",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "capacity": {
+          "value": 500000.0,
+          "unit": "m3"
+        },
+        "approx_water_area_at_4m": {
+          "value": 12.5,
+          "unit": "ha"
+        },
+        "land_accounting": "within farm 20% buffer/rotation reservation"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-garden",
+      "asset_description": "Sunlit seasonal growing beds, passive shelters and irrigation loops; no LED growing rooms.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "growing_area": {
+          "value": 4000.0,
+          "unit": "m2"
+        },
+        "roof_allocation": "separate from 18,000 m2 roof PV; canopy PV uses another 3,000 m2"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-farms",
+      "asset_description": "Identifiable contracted cereal, pulse, oilseed, root and produce fields with electric equipment.",
+      "location": "regional_farms",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "productive_area": {
+          "value": 1127.748148148,
+          "unit": "ha"
+        },
+        "gross_area": {
+          "value": 1353.297777778,
+          "unit": "ha"
+        },
+        "gross_includes": "20% additional rotation, reservoir and ecological buffers"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-food",
+      "asset_description": "Food-processing, distribution and cold-store buildings.",
+      "location": "city_and_shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "storage_capacity": {
+          "value": 300.0,
+          "unit": "t"
+        },
+        "city_food_stock": {
+          "value": 40.0,
+          "unit": "t"
+        },
+        "shore_food_stock": {
+          "value": 180.0,
+          "unit": "t"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-collection",
+      "asset_description": "Segregated collection bays and sealed containers at the service dock.",
+      "location": "city",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "capacity": {
+          "value": 30.0,
+          "unit": "t"
+        },
+        "normal_daily_throughput": {
+          "value": 6.899292685,
+          "unit": "t/day"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-sorter",
+      "asset_description": "Dry-recyclables sorting and baling equipment.",
+      "location": "shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "throughput_capacity": {
+          "value": 10.0,
+          "unit": "t/day"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-repair",
+      "asset_description": "Repair workshops and component reuse store.",
+      "location": "city_and_shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "working_capacity": {
+          "value": 50.0,
+          "unit": "t"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-factory",
+      "asset_description": "Dedicated allocation of regional remanufacturing and materials-processing assets.",
+      "location": "regional_industry",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "recycled_content_target": {
+          "value": 0.7,
+          "unit": "fraction"
+        },
+        "grade_compatibility": "unresolved; aggregate mass screen does not prove interchangeable materials"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-digester",
+      "asset_description": "Two mesophilic digesters, receiving tanks, gas holder and gas conditioning.",
+      "location": "shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "reactor_volume": {
+          "value": 600.0,
+          "unit": "m3"
+        },
+        "configuration": "2 x 300 m3; nominal 25-day HRT requires about 385 m3",
+        "receiving_capacity": {
+          "value": 25.0,
+          "unit": "t/day"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-boiler",
+      "asset_description": "Biogas-fired hot-water boiler and short local process-heat pipe loop.",
+      "location": "shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "thermal_power": {
+          "value": 0.5,
+          "unit": "MW_thermal"
+        },
+        "efficiency": {
+          "value": 0.85,
+          "unit": "fraction"
+        }
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-digestate",
+      "asset_description": "Covered digestate storage, sanitation and land-application equipment.",
+      "location": "shore",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "storage_capacity": {
+          "value": 2500.0,
+          "unit": "m3"
+        },
+        "release_condition": "pathogens, contaminants, salinity and agronomic suitability must pass before application"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-freight",
+      "asset_description": "Allocated electric cargo vessels and delivery vehicles.",
+      "location": "city_and_region",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {
+        "annual_electricity_budget": {
+          "value": 500.0,
+          "unit": "MWh/year"
+        },
+        "route_and_fleet_sizing": "unresolved"
+      },
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-market",
+      "asset_description": "Receiving food cooperative warehouse for contracted edible surplus.",
+      "location": "outside_project",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {},
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-water-recipient",
+      "asset_description": "Receiving utility reservoir for beneficial freshwater exports.",
+      "location": "outside_project",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {},
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-buyers",
+      "asset_description": "Receiving warehouses and processors for surplus secondary materials.",
+      "location": "outside_project",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {},
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    },
+    {
+      "twin_id": "fc63x-disposal",
+      "asset_description": "Permitted regional disposal facility for unavoidable residuals and rejects.",
+      "location": "outside_project",
+      "status": "proposed_or_dedicated_allocation_not_secured",
+      "capacities": {},
+      "unquantified_stock": "Construction materials and equipment mass are unresolved unless specifically populated."
+    }
+  ],
+  "stock_records": [
+    {
+      "twin_id": "fc63x-battery",
+      "stock_key": "storedEnergy",
+      "value": 10.0,
+      "unit": "MWh",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 10.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-hot-tanks",
+      "stock_key": "waterMass",
+      "value": 250000.0,
+      "unit": "kg",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 250000.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-hot-tanks",
+      "stock_key": "storedHeat",
+      "value": 11.611111111,
+      "unit": "MWh",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 11.611111111,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-fresh",
+      "stock_key": "storedWater",
+      "value": 1800.0,
+      "unit": "m3",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 1800.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-fresh",
+      "stock_key": "dissolvedSalt",
+      "value": 0.36,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 0.36,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-rain",
+      "stock_key": "storedWater",
+      "value": 200.0,
+      "unit": "m3",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 200.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-reuse",
+      "stock_key": "storedWater",
+      "value": 500.0,
+      "unit": "m3",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 500.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-reservoir",
+      "stock_key": "storedWater",
+      "value": 300000.0,
+      "unit": "m3",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 300000.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-garden",
+      "stock_key": "nutrientSolution",
+      "value": 40.0,
+      "unit": "m3",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 40.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-food",
+      "stock_key": "edibleFood",
+      "value": 220.0,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 220.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-collection",
+      "stock_key": "heldWaste",
+      "value": 15.0,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 15.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-sorter",
+      "stock_key": "heldRecyclables",
+      "value": 10.0,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 10.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-repair",
+      "stock_key": "heldGoods",
+      "value": 20.0,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 20.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-factory",
+      "stock_key": "finishedGoods",
+      "value": 40.0,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 40.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-digester",
+      "stock_key": "heldSlurry",
+      "value": 500.0,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 500.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-digester",
+      "stock_key": "heldMethane",
+      "value": 80.0,
+      "unit": "Nm3",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 80.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-digestate",
+      "stock_key": "wetDigestate",
+      "value": 1000.0,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 1000.0,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-digestate",
+      "stock_key": "totalNitrogen",
+      "value": 3.896446617,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 3.896446617,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    },
+    {
+      "twin_id": "fc63x-digestate",
+      "stock_key": "totalPhosphorus",
+      "value": 1.352724902,
+      "unit": "t",
+      "reference_time": "design_year_start",
+      "end_reference_time": "design_year_end",
+      "end_value": 1.352724902,
+      "delta": 0.0,
+      "evidence": "explicit design snapshot assumption; periodic annual state, not a measurement"
+    }
+  ],
+  "flow_records": [
+    {
+      "source_twin": "fc63x-pv",
+      "relationship_id": "fc63x-pv-power",
+      "target_twin": "fc63x-network",
+      "flow_key": "electricity",
+      "value": 5460.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-shore-pv",
+      "relationship_id": "fc63x-shore-power",
+      "target_twin": "fc63x-network",
+      "flow_key": "electricity",
+      "value": 27300.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-battery-charge",
+      "target_twin": "fc63x-battery",
+      "flow_key": "electricity",
+      "value": 2190.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-battery",
+      "relationship_id": "fc63x-battery-discharge",
+      "target_twin": "fc63x-network",
+      "flow_key": "electricity",
+      "value": 1861.5,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-buildings",
+      "target_twin": "fc63x-buildings",
+      "flow_key": "electricity",
+      "value": 14700.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-hp",
+      "target_twin": "fc63x-hp",
+      "flow_key": "electricity",
+      "value": 7378.4,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-aux",
+      "target_twin": "fc63x-aux",
+      "flow_key": "electricity",
+      "value": 400.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-ro",
+      "target_twin": "fc63x-ro",
+      "flow_key": "electricity",
+      "value": 1176.469072165,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-ww",
+      "target_twin": "fc63x-ww",
+      "flow_key": "electricity",
+      "value": 315.36,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-fresh",
+      "target_twin": "fc63x-fresh",
+      "flow_key": "electricity",
+      "value": 84.033505155,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-reuse",
+      "target_twin": "fc63x-reuse",
+      "flow_key": "electricity",
+      "value": 103.579,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-rain",
+      "target_twin": "fc63x-rain",
+      "flow_key": "electricity",
+      "value": 2.8,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-garden",
+      "target_twin": "fc63x-garden",
+      "flow_key": "electricity",
+      "value": 90.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-farms",
+      "target_twin": "fc63x-farms",
+      "flow_key": "electricity",
+      "value": 642.816444444,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-food",
+      "target_twin": "fc63x-food",
+      "flow_key": "electricity",
+      "value": 517.45497076,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-digester",
+      "target_twin": "fc63x-digester",
+      "flow_key": "electricity",
+      "value": 67.362245614,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-collection",
+      "target_twin": "fc63x-collection",
+      "flow_key": "electricity",
+      "value": 50.364836601,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-sorter",
+      "target_twin": "fc63x-sorter",
+      "flow_key": "electricity",
+      "value": 58.8,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-repair",
+      "target_twin": "fc63x-repair",
+      "flow_key": "electricity",
+      "value": 100.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-factory",
+      "target_twin": "fc63x-factory",
+      "flow_key": "electricity",
+      "value": 1749.318885449,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-power-freight",
+      "target_twin": "fc63x-freight",
+      "flow_key": "electricity",
+      "value": 500.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-network",
+      "relationship_id": "fc63x-grid-net",
+      "target_twin": "fc63x-grid",
+      "flow_key": "netElectricity",
+      "value": 3839.541039811,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "exports_minus_imports",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-hp",
+      "relationship_id": "fc63x-space-heat",
+      "target_twin": "fc63x-buildings",
+      "flow_key": "heat",
+      "value": 10500.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-buildings",
+      "relationship_id": "fc63x-cooling",
+      "target_twin": "fc63x-hp",
+      "flow_key": "heat",
+      "value": 6300.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-hp",
+      "relationship_id": "fc63x-hot-charge",
+      "target_twin": "fc63x-hot-tanks",
+      "flow_key": "heat",
+      "value": 8935.2,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-hot-tanks",
+      "relationship_id": "fc63x-hot-delivery",
+      "target_twin": "fc63x-buildings",
+      "flow_key": "heat",
+      "value": 8760.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-digester",
+      "relationship_id": "fc63x-gas",
+      "target_twin": "fc63x-boiler",
+      "flow_key": "methane",
+      "value": 125012.964189474,
+      "unit": "Nm3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-digester",
+      "relationship_id": "fc63x-gas",
+      "target_twin": "fc63x-boiler",
+      "flow_key": "fuelEnergy",
+      "value": 1246.379252969,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-digester",
+      "relationship_id": "fc63x-gas",
+      "target_twin": "fc63x-boiler",
+      "flow_key": "gasMass",
+      "value": 255.940683169,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-boiler",
+      "relationship_id": "fc63x-ad-heat",
+      "target_twin": "fc63x-digester",
+      "flow_key": "heat",
+      "value": 300.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-boiler",
+      "relationship_id": "fc63x-food-heat",
+      "target_twin": "fc63x-food",
+      "flow_key": "heat",
+      "value": 600.0,
+      "unit": "MWh",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-ro",
+      "relationship_id": "fc63x-fresh-product",
+      "target_twin": "fc63x-fresh",
+      "flow_key": "water",
+      "value": 336134.020618557,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-ro",
+      "relationship_id": "fc63x-fresh-product",
+      "target_twin": "fc63x-fresh",
+      "flow_key": "dissolvedSalt",
+      "value": 67.226804124,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-fresh",
+      "relationship_id": "fc63x-potable-house",
+      "target_twin": "fc63x-buildings",
+      "flow_key": "water",
+      "value": 306600.0,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-fresh",
+      "relationship_id": "fc63x-potable-garden",
+      "target_twin": "fc63x-garden",
+      "flow_key": "water",
+      "value": 1200.0,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-fresh",
+      "relationship_id": "fc63x-potable-export",
+      "target_twin": "fc63x-water-recipient",
+      "flow_key": "water",
+      "value": 18250.0,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-buildings",
+      "relationship_id": "fc63x-sewer",
+      "target_twin": "fc63x-ww",
+      "flow_key": "water",
+      "value": 394200.0,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-ww",
+      "relationship_id": "fc63x-reclaimed",
+      "target_twin": "fc63x-reuse",
+      "flow_key": "water",
+      "value": 386316.0,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-rain",
+      "relationship_id": "fc63x-rainwater",
+      "target_twin": "fc63x-reuse",
+      "flow_key": "water",
+      "value": 28000.0,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-reuse",
+      "relationship_id": "fc63x-reuse-house",
+      "target_twin": "fc63x-buildings",
+      "flow_key": "water",
+      "value": 131400.0,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-reuse",
+      "relationship_id": "fc63x-reuse-courts",
+      "target_twin": "fc63x-courts",
+      "flow_key": "water",
+      "value": 15695.0,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-reuse",
+      "relationship_id": "fc63x-farm-reuse",
+      "target_twin": "fc63x-reservoir",
+      "flow_key": "water",
+      "value": 262671.670103093,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-farms",
+      "relationship_id": "fc63x-farm-runoff",
+      "target_twin": "fc63x-reservoir",
+      "flow_key": "water",
+      "value": 1115626.107674685,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-reservoir",
+      "relationship_id": "fc63x-irrigation",
+      "target_twin": "fc63x-farms",
+      "flow_key": "water",
+      "value": 1353297.777777778,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-ww",
+      "relationship_id": "fc63x-sludge",
+      "target_twin": "fc63x-digester",
+      "flow_key": "wetMass",
+      "value": 4686.6,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-ww",
+      "relationship_id": "fc63x-sludge",
+      "target_twin": "fc63x-digester",
+      "flow_key": "containedWater",
+      "value": 4380.0,
+      "unit": "m3",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-ww",
+      "relationship_id": "fc63x-sludge",
+      "target_twin": "fc63x-digester",
+      "flow_key": "drySolids",
+      "value": 306.6,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-ww",
+      "relationship_id": "fc63x-sludge",
+      "target_twin": "fc63x-digester",
+      "flow_key": "totalNitrogen",
+      "value": 12.264,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-ww",
+      "relationship_id": "fc63x-sludge",
+      "target_twin": "fc63x-digester",
+      "flow_key": "totalPhosphorus",
+      "value": 6.132,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-farms",
+      "relationship_id": "fc63x-harvest",
+      "target_twin": "fc63x-food",
+      "flow_key": "foodMass",
+      "value": 6408.187134503,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "net crop yields divided by 95% postharvest retention; field production is an assumed source term"
+    },
+    {
+      "source_twin": "fc63x-garden",
+      "relationship_id": "fc63x-garden-harvest",
+      "target_twin": "fc63x-food",
+      "flow_key": "foodMass",
+      "value": 60.0,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-garden",
+      "relationship_id": "fc63x-garden-harvest",
+      "target_twin": "fc63x-food",
+      "flow_key": "dietaryEnergy",
+      "value": 12000000.0,
+      "unit": "kcal",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-food",
+      "relationship_id": "fc63x-food-house",
+      "target_twin": "fc63x-buildings",
+      "flow_key": "foodMass",
+      "value": 5588.888888889,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-food",
+      "relationship_id": "fc63x-food-house",
+      "target_twin": "fc63x-buildings",
+      "flow_key": "dietaryEnergy",
+      "value": 12114888888.888887,
+      "unit": "kcal",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-food",
+      "relationship_id": "fc63x-food-export",
+      "target_twin": "fc63x-market",
+      "flow_key": "foodMass",
+      "value": 558.888888889,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-food",
+      "relationship_id": "fc63x-food-export",
+      "target_twin": "fc63x-market",
+      "flow_key": "dietaryEnergy",
+      "value": 1212688888.8888888,
+      "unit": "kcal",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-food",
+      "relationship_id": "fc63x-food-residue",
+      "target_twin": "fc63x-digester",
+      "flow_key": "wetMass",
+      "value": 320.409356725,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-food",
+      "relationship_id": "fc63x-food-residue",
+      "target_twin": "fc63x-digester",
+      "flow_key": "totalNitrogen",
+      "value": 3.381146199,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-food",
+      "relationship_id": "fc63x-food-residue",
+      "target_twin": "fc63x-digester",
+      "flow_key": "totalPhosphorus",
+      "value": 0.384491228,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-buildings",
+      "relationship_id": "fc63x-house-waste",
+      "target_twin": "fc63x-collection",
+      "flow_key": "wetMass",
+      "value": 2458.241830065,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-buildings",
+      "relationship_id": "fc63x-house-waste",
+      "target_twin": "fc63x-collection",
+      "flow_key": "foodWaste",
+      "value": 558.888888889,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-buildings",
+      "relationship_id": "fc63x-house-waste",
+      "target_twin": "fc63x-collection",
+      "flow_key": "nonfoodGoods",
+      "value": 1899.352941176,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-courts",
+      "relationship_id": "fc63x-green-waste",
+      "target_twin": "fc63x-collection",
+      "flow_key": "wetMass",
+      "value": 60.0,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-collection",
+      "relationship_id": "fc63x-organics",
+      "target_twin": "fc63x-digester",
+      "flow_key": "wetMass",
+      "value": 606.511111111,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-collection",
+      "relationship_id": "fc63x-organics",
+      "target_twin": "fc63x-digester",
+      "flow_key": "totalNitrogen",
+      "value": 6.319911111,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-collection",
+      "relationship_id": "fc63x-organics",
+      "target_twin": "fc63x-digester",
+      "flow_key": "totalPhosphorus",
+      "value": 0.727813333,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-collection",
+      "relationship_id": "fc63x-dry-recycling",
+      "target_twin": "fc63x-sorter",
+      "flow_key": "materialMass",
+      "value": 1470.0,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-collection",
+      "relationship_id": "fc63x-repairables",
+      "target_twin": "fc63x-repair",
+      "flow_key": "materialMass",
+      "value": 250.0,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-collection",
+      "relationship_id": "fc63x-collection-residual",
+      "target_twin": "fc63x-disposal",
+      "flow_key": "wetMass",
+      "value": 191.730718954,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-sorter",
+      "relationship_id": "fc63x-recycled-output",
+      "target_twin": "fc63x-factory",
+      "flow_key": "materialMass",
+      "value": 1425.9,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-sorter",
+      "relationship_id": "fc63x-sort-reject",
+      "target_twin": "fc63x-disposal",
+      "flow_key": "materialMass",
+      "value": 44.1,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-repair",
+      "relationship_id": "fc63x-reused",
+      "target_twin": "fc63x-buildings",
+      "flow_key": "materialMass",
+      "value": 237.5,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-repair",
+      "relationship_id": "fc63x-repair-reject",
+      "target_twin": "fc63x-disposal",
+      "flow_key": "materialMass",
+      "value": 12.5,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-factory",
+      "relationship_id": "fc63x-goods",
+      "target_twin": "fc63x-buildings",
+      "flow_key": "materialMass",
+      "value": 1661.852941176,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-factory",
+      "relationship_id": "fc63x-secondary-export",
+      "target_twin": "fc63x-buyers",
+      "flow_key": "materialMass",
+      "value": 201.376780186,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-factory",
+      "relationship_id": "fc63x-factory-reject",
+      "target_twin": "fc63x-disposal",
+      "flow_key": "materialMass",
+      "value": 87.465944272,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-digester",
+      "relationship_id": "fc63x-digestate",
+      "target_twin": "fc63x-digestate",
+      "flow_key": "wetMass",
+      "value": 5355.342057736,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-digester",
+      "relationship_id": "fc63x-digestate",
+      "target_twin": "fc63x-digestate",
+      "flow_key": "totalNitrogen",
+      "value": 20.866804444,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-digester",
+      "relationship_id": "fc63x-digestate",
+      "target_twin": "fc63x-digestate",
+      "flow_key": "totalPhosphorus",
+      "value": 7.244304561,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "calculated from explicit concept assumptions"
+    },
+    {
+      "source_twin": "fc63x-digestate",
+      "relationship_id": "fc63x-nutrient-return",
+      "target_twin": "fc63x-farms",
+      "flow_key": "wetMass",
+      "value": 5355.342057736,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "conditional on sanitation, contaminant testing, storage and agronomic approval; not verified fertilizer suitability"
+    },
+    {
+      "source_twin": "fc63x-digestate",
+      "relationship_id": "fc63x-nutrient-return",
+      "target_twin": "fc63x-farms",
+      "flow_key": "totalNitrogen",
+      "value": 20.866804444,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "conditional on sanitation, contaminant testing, storage and agronomic approval; not verified fertilizer suitability"
+    },
+    {
+      "source_twin": "fc63x-digestate",
+      "relationship_id": "fc63x-nutrient-return",
+      "target_twin": "fc63x-farms",
+      "flow_key": "totalPhosphorus",
+      "value": 7.244304561,
+      "unit": "t",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "aggregation": "annual_total",
+      "evidence": "conditional on sanitation, contaminant testing, storage and agronomic approval; not verified fertilizer suitability"
+    }
+  ],
+  "boundary_transfers": [
+    {
+      "id": "solar-roof-radiation",
+      "asset_twin": "fc63x-pv",
+      "direction": "in",
+      "quantity_key": "radiation",
+      "value": 33600.0,
+      "unit": "MWh",
+      "external_domain_or_conversion": "incident sunlight",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "solar-roof-rejection-radiantAndThermalEnergy",
+      "asset_twin": "fc63x-pv",
+      "direction": "out",
+      "quantity_key": "radiantAndThermalEnergy",
+      "value": 28140.0,
+      "unit": "MWh",
+      "external_domain_or_conversion": "unconverted sunlight and heat",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "solar-shore-radiation",
+      "asset_twin": "fc63x-shore-pv",
+      "direction": "in",
+      "quantity_key": "radiation",
+      "value": 168000.0,
+      "unit": "MWh",
+      "external_domain_or_conversion": "incident sunlight",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "solar-shore-rejection-radiantAndThermalEnergy",
+      "asset_twin": "fc63x-shore-pv",
+      "direction": "out",
+      "quantity_key": "radiantAndThermalEnergy",
+      "value": 140700.0,
+      "unit": "MWh",
+      "external_domain_or_conversion": "unconverted sunlight and heat",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "battery-loss-heat",
+      "asset_twin": "fc63x-battery",
+      "direction": "out",
+      "quantity_key": "heat",
+      "value": 328.5,
+      "unit": "MWh",
+      "external_domain_or_conversion": "ambient heat",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "network-loss-heat",
+      "asset_twin": "fc63x-network",
+      "direction": "out",
+      "quantity_key": "heat",
+      "value": 655.2,
+      "unit": "MWh",
+      "external_domain_or_conversion": "2% screening electrical loss; no power-flow calculation",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "hp-ambient-heat",
+      "asset_twin": "fc63x-hp",
+      "direction": "in",
+      "quantity_key": "heat",
+      "value": 13456.8,
+      "unit": "MWh",
+      "external_domain_or_conversion": "outdoor air in heating modes",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "hp-cooling-rejection-heat",
+      "asset_twin": "fc63x-hp",
+      "direction": "out",
+      "quantity_key": "heat",
+      "value": 7700.0,
+      "unit": "MWh",
+      "external_domain_or_conversion": "outdoor air in cooling mode",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "tank-heat-loss-heat",
+      "asset_twin": "fc63x-hot-tanks",
+      "direction": "out",
+      "quantity_key": "heat",
+      "value": 175.2,
+      "unit": "MWh",
+      "external_domain_or_conversion": "ambient heat",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "boiler-loss-heat",
+      "asset_twin": "fc63x-boiler",
+      "direction": "out",
+      "quantity_key": "heat",
+      "value": 346.379252969,
+      "unit": "MWh",
+      "external_domain_or_conversion": "stack losses and unused heat; no net-positive credit",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "biogas-leak-methane",
+      "asset_twin": "fc63x-digester",
+      "direction": "out",
+      "quantity_key": "methane",
+      "value": 1262.757214035,
+      "unit": "Nm3",
+      "external_domain_or_conversion": "fugitive methane; explicitly not zero emissions",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "biogas-leak-methaneMass",
+      "asset_twin": "fc63x-digester",
+      "direction": "out",
+      "quantity_key": "methaneMass",
+      "value": 0.904134165,
+      "unit": "t",
+      "external_domain_or_conversion": "fugitive methane; explicitly not zero emissions",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "ad-ammonia-nitrogen",
+      "asset_twin": "fc63x-digester",
+      "direction": "out",
+      "quantity_key": "nitrogen",
+      "value": 1.098252865,
+      "unit": "t",
+      "external_domain_or_conversion": "assumed volatilized nitrogen; mitigation needed",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "ad-ammonia-ammoniaMass",
+      "asset_twin": "fc63x-digester",
+      "direction": "out",
+      "quantity_key": "ammoniaMass",
+      "value": 1.333592765,
+      "unit": "t",
+      "external_domain_or_conversion": "assumed volatilized nitrogen; mitigation needed",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "boiler-oxygen-oxygenMass",
+      "asset_twin": "fc63x-boiler",
+      "direction": "in",
+      "quantity_key": "oxygenMass",
+      "value": 358.037129439,
+      "unit": "t",
+      "external_domain_or_conversion": "combustion oxygen; inert air not represented",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "boiler-flue-carbonDioxide",
+      "asset_twin": "fc63x-boiler",
+      "direction": "out",
+      "quantity_key": "carbonDioxide",
+      "value": 412.581927299,
+      "unit": "t",
+      "external_domain_or_conversion": "biogenic combustion products; not a full lifecycle GHG assessment",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "boiler-flue-waterVapor",
+      "asset_twin": "fc63x-boiler",
+      "direction": "out",
+      "quantity_key": "waterVapor",
+      "value": 201.395885309,
+      "unit": "t",
+      "external_domain_or_conversion": "biogenic combustion products; not a full lifecycle GHG assessment",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "seawater-water",
+      "asset_twin": "fc63x-ro",
+      "direction": "in",
+      "quantity_key": "water",
+      "value": 746964.490263459,
+      "unit": "m3",
+      "external_domain_or_conversion": "marine intake",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "seawater-dissolvedSalt",
+      "asset_twin": "fc63x-ro",
+      "direction": "in",
+      "quantity_key": "dissolvedSalt",
+      "value": 26143.757159221,
+      "unit": "t",
+      "external_domain_or_conversion": "marine intake",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "brine-water",
+      "asset_twin": "fc63x-ro",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 410830.469644903,
+      "unit": "m3",
+      "external_domain_or_conversion": "marine brine outfall; dispersion and ecological acceptability untested",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "brine-dissolvedSalt",
+      "asset_twin": "fc63x-ro",
+      "direction": "out",
+      "quantity_key": "dissolvedSalt",
+      "value": 26076.530355097,
+      "unit": "t",
+      "external_domain_or_conversion": "marine brine outfall; dispersion and ecological acceptability untested",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "fresh-loss-water",
+      "asset_twin": "fc63x-fresh",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 10084.020618557,
+      "unit": "m3",
+      "external_domain_or_conversion": "distribution loss",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "house-water-loss-water",
+      "asset_twin": "fc63x-buildings",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 43800.0,
+      "unit": "m3",
+      "external_domain_or_conversion": "non-sewer household water loss",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "ww-evap-water",
+      "asset_twin": "fc63x-ww",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 3504.0,
+      "unit": "m3",
+      "external_domain_or_conversion": "evaporation and unreturned process water",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "rain-catch-water",
+      "asset_twin": "fc63x-rain",
+      "direction": "in",
+      "quantity_key": "water",
+      "value": 28000.0,
+      "unit": "m3",
+      "external_domain_or_conversion": "captured roof rainfall; 20% first-flush/uncollected rainfall is outside this managed-water balance",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "reuse-loss-water",
+      "asset_twin": "fc63x-reuse",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 4549.329896907,
+      "unit": "m3",
+      "external_domain_or_conversion": "non-potable network loss",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "courts-water-use-water",
+      "asset_twin": "fc63x-courts",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 15695.0,
+      "unit": "m3",
+      "external_domain_or_conversion": "evapotranspiration and uncollected cleaning water",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "garden-water-use-water",
+      "asset_twin": "fc63x-garden",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 1200.0,
+      "unit": "m3",
+      "external_domain_or_conversion": "combined evapotranspiration, purge and crop-bound water; split unresolved",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "farm-rain-water",
+      "asset_twin": "fc63x-farms",
+      "direction": "in",
+      "quantity_key": "water",
+      "value": 9021985.185185185,
+      "unit": "m3",
+      "external_domain_or_conversion": "rain falling on productive fields",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "farm-et-water",
+      "asset_twin": "fc63x-farms",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 5864290.370370369,
+      "unit": "m3",
+      "external_domain_or_conversion": "assumed annual evapotranspiration",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "farm-other-drainage-water",
+      "asset_twin": "fc63x-farms",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 3392235.373806797,
+      "unit": "m3",
+      "external_domain_or_conversion": "uncaptured drainage/recharge residual; not simulated",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "farm-crop-moisture-water",
+      "asset_twin": "fc63x-farms",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 3131.111111111,
+      "unit": "m3",
+      "external_domain_or_conversion": "water incorporated in net harvested foods; not subsequently traced in managed-water loops",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "reservoir-evap-water",
+      "asset_twin": "fc63x-reservoir",
+      "direction": "out",
+      "quantity_key": "water",
+      "value": 25000.0,
+      "unit": "m3",
+      "external_domain_or_conversion": "reservoir evaporation allowance",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "virgin-material-materialMass",
+      "asset_twin": "fc63x-factory",
+      "direction": "in",
+      "quantity_key": "materialMass",
+      "value": 524.795665635,
+      "unit": "t",
+      "external_domain_or_conversion": "required external virgin industrial feedstocks; extraction impacts excluded",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "assumption_or_calculation",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "additional-nutrients-availableNitrogenRequired",
+      "asset_twin": "fc63x-farms",
+      "direction": "in",
+      "quantity_key": "availableNitrogenRequired",
+      "value": 124.896375556,
+      "unit": "t",
+      "external_domain_or_conversion": "additional nutrient supply requirement from soil, fixation and/or imported amendments; no supplier or sustainable soil budget established",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "unsecured_design_requirement",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    },
+    {
+      "id": "additional-nutrients-availablePhosphorusRequired",
+      "asset_twin": "fc63x-farms",
+      "direction": "in",
+      "quantity_key": "availablePhosphorusRequired",
+      "value": 17.48394977,
+      "unit": "t",
+      "external_domain_or_conversion": "additional nutrient supply requirement from soil, fixation and/or imported amendments; no supplier or sustainable soil budget established",
+      "period_id": "design_year_1",
+      "time_basis": "total_over_365_days",
+      "evidence_status": "unsecured_design_requirement",
+      "schema_route": "linked ledger; not an abstract-resource twin"
+    }
+  ],
+  "crop_breakdown": {
+    "net_to_food_hub_t_year": {
+      "grain": 1588.8888888888887,
+      "pulses": 916.6666666666666,
+      "oil": 342.2222222222222,
+      "roots": 855.5555555555554,
+      "produce": 2384.4444444444443
+    },
+    "gross_to_food_hub_t_year": {
+      "grain": 1672.5146198830407,
+      "pulses": 964.9122807017544,
+      "oil": 360.2339181286549,
+      "roots": 900.5847953216373,
+      "produce": 2509.941520467836
+    },
+    "productive_area_ha": {
+      "grain": 264.8148148148148,
+      "pulses": 305.55555555555554,
+      "oil": 427.7777777777777,
+      "roots": 34.222222222222214,
+      "produce": 95.37777777777778
+    },
+    "yields_note": "Net edible-commodity yields are explicit design assumptions, including processed oil rather than raw oilseed. They require local agronomic evidence."
+  },
+  "conversion_records": {
+    "city_food_consumption_t_year": 5030,
+    "city_food_consumed_kcal_year": 10903400000.0,
+    "methane_formation_nm3_year": 126275.72140350881,
+    "digester_volatile_solids_t_year": 450.98471929824575,
+    "digester_n_input_t_year": 21.965057309941525,
+    "digester_p_input_t_year": 7.24430456140351,
+    "farm_available_n_budget_t_year": 135.32977777777776,
+    "farm_available_p_budget_t_year": 22.55496296296296
+  },
+  "validation": [
+    {
+      "check": "project operational electricity",
+      "unit": "MWh",
+      "input": 32760.0,
+      "output": 32760.0,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "battery",
+      "unit": "MWh",
+      "input": 2190,
+      "output": 2190.0,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "heat pumps",
+      "unit": "MWh",
+      "input": 27135.199999999997,
+      "output": 27135.2,
+      "delta_stock": 0.0,
+      "residual": -3.637978807091713e-12,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "hot tanks",
+      "unit": "MWh",
+      "input": 8935.2,
+      "output": 8935.2,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "biogas boiler useful energy",
+      "unit": "MWh",
+      "input": 1246.3792529690531,
+      "output": 1246.3792529690531,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "biogas boiler combustion mass",
+      "unit": "t",
+      "input": 613.9778126081405,
+      "output": 613.9778126081407,
+      "delta_stock": 0.0,
+      "residual": -1.1368683772161603e-13,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "RO water volume",
+      "unit": "m3",
+      "input": 746964.4902634594,
+      "output": 746964.4902634594,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "incompressible screening volume balance; no detailed density model"
+    },
+    {
+      "check": "RO dissolved salt",
+      "unit": "t",
+      "input": 26143.75715922108,
+      "output": 26143.75715922108,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "freshwater tanks",
+      "unit": "m3",
+      "input": 336134.0206185567,
+      "output": 336134.0206185567,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "household pipe water",
+      "unit": "m3",
+      "input": 438000,
+      "output": 438000.0,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "wastewater water fraction",
+      "unit": "m3",
+      "input": 394200.0,
+      "output": 394200.0,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "reuse tanks",
+      "unit": "m3",
+      "input": 414316.0,
+      "output": 414316.0,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "farm reservoir",
+      "unit": "m3",
+      "input": 1378297.7777777775,
+      "output": 1378297.7777777775,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "farm water",
+      "unit": "m3",
+      "input": 10375282.962962963,
+      "output": 10375282.962962963,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "prescribed annual hydrologic budget; seasonality and digestate moisture omitted"
+    },
+    {
+      "check": "food hub harvested-food mass",
+      "unit": "t",
+      "input": 6468.187134502924,
+      "output": 6468.187134502924,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "city food allocation",
+      "unit": "t",
+      "input": 5588.888888888889,
+      "output": 5588.888888888889,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "food-use accounting; not human whole-body mass balance"
+    },
+    {
+      "check": "city food dietary energy",
+      "unit": "kcal",
+      "input": 12114888888.888887,
+      "output": 12114888888.88889,
+      "delta_stock": 0.0,
+      "residual": -1.9073486328125e-06,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "solid-waste collection",
+      "unit": "t",
+      "input": 2518.241830065359,
+      "output": 2518.241830065359,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "sorting",
+      "unit": "t",
+      "input": 1470.0,
+      "output": 1470.0,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "repair",
+      "unit": "t",
+      "input": 250,
+      "output": 250.0,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "city nonfood goods stock",
+      "unit": "t",
+      "input": 1899.3529411764703,
+      "output": 1899.3529411764703,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "manufacturers",
+      "unit": "t",
+      "input": 1950.695665634675,
+      "output": 1950.695665634675,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "digester wet mass",
+      "unit": "t",
+      "input": 5613.520467836258,
+      "output": 5613.520467836258,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "aggregate wet mass; elemental carbon, reaction water and feed chemical energy not resolved"
+    },
+    {
+      "check": "digester nitrogen",
+      "unit": "t",
+      "input": 21.965057309941525,
+      "output": 21.965057309941525,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    },
+    {
+      "check": "digester phosphorus",
+      "unit": "t",
+      "input": 7.24430456140351,
+      "output": 7.24430456140351,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "assumed all input P retained in digestate; not measured"
+    },
+    {
+      "check": "material chain virgin/residual balance",
+      "unit": "t",
+      "input": 524.7956656346751,
+      "output": 524.7956656346751,
+      "delta_stock": 0.0,
+      "residual": 0.0,
+      "pass": true,
+      "scope": "annual arithmetic balance"
+    }
+  ],
+  "sensitivity": [
+    {
+      "case": "base",
+      "net_electricity_mwh_year": 3839.5410398114727,
+      "net_positive": true,
+      "ten_percent_margin": true
+    },
+    {
+      "case": "solar_minus_10_percent",
+      "net_electricity_mwh_year": 629.0610398114732,
+      "net_positive": true,
+      "ten_percent_margin": false
+    },
+    {
+      "case": "load_plus_25_percent",
+      "net_electricity_mwh_year": -3144.6487002356625,
+      "net_positive": false,
+      "ten_percent_margin": false
+    },
+    {
+      "case": "combined_low_solar_high_load",
+      "net_electricity_mwh_year": -6355.128700235662,
+      "net_positive": false,
+      "ten_percent_margin": false
+    },
+    {
+      "case": "farm_yield_minus_20_percent",
+      "food_available_t_year": 4930.222222222222,
+      "city_supply_required_t_year": 5588.888888888889,
+      "shortfall_after_canceling_exports_t_year": 658.666666666667,
+      "interpretation": "fixed crop mix and area; city loss allowance retained; imported food or reduced losses needed"
+    },
+    {
+      "case": "garden_energy_25_kwh_kg",
+      "extra_electricity_mwh_year": 1410.0,
+      "net_electricity_mwh_year": 2429.5410398114736,
+      "interpretation": "illustrates climate-controlled greenhouse energy risk; design uses passive seasonal growing"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "climate",
+      "status": "unresolved",
+      "affected_check": "Site, solar/weather series, seasonal crop yield, irrigation timing and greenhouse climate control. Crop yields and diet coefficients are screening assumptions."
+    },
+    {
+      "id": "food-nutrition",
+      "status": "unresolved",
+      "affected_check": "Full diet design, micronutrients, digestibility, individual needs, preferences and purchased supplements are unresolved. Calorie/protein/fat screen is not complete nutritional adequacy."
+    },
+    {
+      "id": "food-farm-production",
+      "status": "unresolved",
+      "affected_check": "Photosynthetic carbon and oxygen, oilseed co-products, field residues, soil-carbon change and field-stage losses are not fully quantified. Food yield starts at the net edible commodity boundary."
+    },
+    {
+      "id": "water-quality",
+      "status": "unresolved",
+      "affected_check": "Potable and reclaimed microbial/chemical treatment targets, agricultural reuse suitability, disinfection residuals, antiscalant and membrane replacement, brine dispersion and bypass conditions."
+    },
+    {
+      "id": "water-seasonality",
+      "status": "unresolved",
+      "affected_check": "Reservoir routing, drought reliability, crop-specific effective rainfall/ET and seasonal treated-water demand. Digestate moisture and food-bound water are not fully traced in the managed-water loops."
+    },
+    {
+      "id": "nutrients",
+      "status": "unresolved",
+      "affected_check": "Whole-farm N/P balances, fixation, soil fertility, salts and contaminant accumulation. Digestate only supplies part of the agronomic nutrient budget."
+    },
+    {
+      "id": "materials",
+      "status": "unresolved",
+      "affected_check": "Initial building/platform bills of materials, incorporated material stocks, embodied energy/carbon, service lives, durability and end-of-life recovery. Net-positive lifecycle materials is unproven."
+    },
+    {
+      "id": "materials-grades",
+      "status": "unresolved",
+      "affected_check": "70% recycled input is an aggregate procurement target; material-grade compatibility and markets must be secured. Virgin inputs remain."
+    },
+    {
+      "id": "waste",
+      "status": "unresolved",
+      "affected_check": "Actual waste composition, capture and reject rates, hazardous/e-waste separation, biosolids/digestate suitability, methane control and residual disposal contracts."
+    },
+    {
+      "id": "physical-structure",
+      "status": "unresolved",
+      "affected_check": "12-storey average building massing, hull displacement, stability, mooring, storm exposure, battery/tank loads and service dock handling are not designed."
+    },
+    {
+      "id": "hourly-energy",
+      "status": "unresolved",
+      "affected_check": "8760-hour load/weather/storage simulation, peak grid import/export, electrical protection, outage duration and storm reserves."
+    },
+    {
+      "id": "cost-and-SEE",
+      "status": "unresolved",
+      "affected_check": "Site-dependent costs, O&M staffing, tariff and export value, agricultural land and water rights, ecological effects, local acceptance and equitable service prices."
+    },
+    {
+      "id": "external-assets",
+      "status": "unresolved",
+      "affected_check": "Offsite farms, PV land, utility hub, manufacturers, receiving customers and disposal facility are proposed allocations; none are secured."
+    },
+    {
+      "id": "scope",
+      "status": "unresolved",
+      "affected_check": "Operational five-system boundary includes allocated farm/factory/freight electricity. Passenger transport, construction, embodied supply-chain energy and chemical production remain excluded."
+    }
+  ],
+  "revision": {
+    "reference": "15% city food losses and 10% postharvest losses; 1433 ha gross farm allocation",
+    "selected": "10% city food losses and 5% postharvest losses; approximately 1353 ha farms; 21 MWp external PV covers expanded loads",
+    "method": "manual balance-driven revision across food, waste, nutrients, land, water and energy; no cost-optimization solver",
+    "complexity_control": "shared shore wastewater/digestion/food heat hub; seasonal sunlight-grown vegetables; no LED farms, hydrogen train or duplicated small incinerator"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "WHO (2020), Domestic water quantity, service level and health",
+      "url": "https://www.who.int/publications/i/item/9789240015241",
+      "use": "Domestic service context; 100 L/person/day is a design assumption, not a universal minimum."
+    },
+    {
+      "id": "S2",
+      "title": "IEA (2026), Wired for water: How electrification is transforming desalination",
+      "url": "https://www.iea.org/commentaries/wired-for-water-how-electrification-is-transforming-desalination",
+      "use": "SWRO indicative total electricity 2.5-6 kWh/m3; selected 3.5 is a screening assumption."
+    },
+    {
+      "id": "S3",
+      "title": "US EPA, Reusing Water for Agricultural Activities Resources",
+      "url": "https://www.epa.gov/waterreuse/reusing-water-agricultural-activities-resources",
+      "use": "Treatment and end-use compatibility; no site-specific compliance determination."
+    },
+    {
+      "id": "S4",
+      "title": "US EPA, Wasted Food Scale",
+      "url": "https://www.epa.gov/sustainable-management-food/wasted-food-scale",
+      "use": "Prevention and human food use precede digestion; no incentives to create waste for fuel."
+    },
+    {
+      "id": "S5",
+      "title": "US EPA, Basic Information about Anaerobic Digestion",
+      "url": "https://www.epa.gov/anaerobic-digestion/basic-information-about-anaerobic-digestion",
+      "use": "Co-digestion of food waste and sewage sludge; biogas and digestate outputs. Selected yields are assumptions."
+    },
+    {
+      "id": "S6",
+      "title": "Barbosa et al. (2015), Comparison of land, water, and energy requirements of lettuce",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4483736/",
+      "use": "Study reports about 41 kg/m2/year, 20 L/kg and 25 kWh/kg for controlled hydroponic lettuce. Does NOT validate the chosen passive-garden yield or low electricity budget."
+    },
+    {
+      "id": "S7",
+      "title": "FAO, Crop irrigation water requirements",
+      "url": "https://www.fao.org/aquastat/en/data-analysis/irrig-water-use/irrig-water-requirement/",
+      "use": "Irrigation depends on crop ET, effective rainfall and soil-water changes; annual assumed budget is not daily irrigation verification."
+    },
+    {
+      "id": "S8",
+      "title": "NREL 2024 ATB, Commercial Battery Storage",
+      "url": "https://atb.nrel.gov/electricity/2024/commercial_battery_storage",
+      "use": "85% representative round-trip efficiency."
+    },
+    {
+      "id": "S9",
+      "title": "IEA, How a heat pump works",
+      "url": "https://www.iea.org/reports/the-future-of-heat-pumps/how-a-heat-pump-works",
+      "use": "Heat-transfer accounting; selected COPs remain assumptions."
+    },
+    {
+      "id": "S10",
+      "title": "PVWatts, Cautions for interpreting results",
+      "url": "https://pvwatts.nlr.gov/docs/en/help_results_interpret.php",
+      "use": "Weather, shading and degradation uncertainty. No weather model was run."
+    },
+    {
+      "id": "S11",
+      "title": "Microsoft Learn, Use Azure Digital Twins Explorer",
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer",
+      "use": "DTDL v2 model upload and JSON graph import/export."
+    }
+  ]
+}

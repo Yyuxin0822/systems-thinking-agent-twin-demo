@@ -1,0 +1,4117 @@
+{
+  "title": "Detention pond: illustrative metabolism model",
+  "date": "2026-11-01",
+  "status": "concept only; no site-specific compliance claim",
+  "boundary": {
+    "design_site_m2": 100000,
+    "pond_footprint_included_in_site_m2": 5000,
+    "accounting_window_h": [
+      0,
+      96
+    ],
+    "storm_window_h": [
+      0,
+      24
+    ],
+    "reference_clock": "hours since start of each independent hypothetical storm",
+    "rainfall": "External boundary flux; no abstract atmosphere or rainfall twin is created.",
+    "baseline": "dp-pre is an alternative land-cover scenario, not an additional 10 ha contributing area."
+  },
+  "assets": [
+    {
+      "twin_id": "dp-hard",
+      "name": "Roofs & paving",
+      "model": "dtmi:environmental:InputTwin;3",
+      "boundary": "inside",
+      "description": "6 ha connected impervious asset assembly; assumed CN 98"
+    },
+    {
+      "twin_id": "dp-land",
+      "name": "Landscape",
+      "model": "dtmi:environmental:InputTwin;3",
+      "boundary": "inside",
+      "description": "3.5 ha residential landscape; assumed CN 74"
+    },
+    {
+      "twin_id": "dp-pond",
+      "name": "Pond",
+      "model": "dtmi:environmental:ProcessTwin;3",
+      "boundary": "inside",
+      "description": "Excavated vegetated basin with sediment bay; 0.5 ha footprint"
+    },
+    {
+      "twin_id": "dp-outlet",
+      "name": "Outlet",
+      "model": "dtmi:environmental:ProcessTwin;3",
+      "boundary": "inside",
+      "description": "Two-level outlet chamber, screen, and discharge pipe"
+    },
+    {
+      "twin_id": "dp-spill",
+      "name": "Spillway",
+      "model": "dtmi:environmental:ProcessTwin;3",
+      "boundary": "inside",
+      "description": "3 m emergency overflow crest at 2.5 m above basin bottom"
+    },
+    {
+      "twin_id": "dp-reach",
+      "name": "Receiving swale",
+      "model": "dtmi:environmental:OutputTwin;3",
+      "boundary": "outside",
+      "description": "Proposed receiving swale/reach; alignment and capacity unresolved"
+    },
+    {
+      "twin_id": "dp-pre",
+      "name": "Existing meadow",
+      "model": "dtmi:environmental:InputTwin;3",
+      "boundary": "counterfactual baseline",
+      "description": "Assumed 10 ha existing meadow; replaced by proposed development, CN 71"
+    }
+  ],
+  "assumptions": {
+    "rainfall_depths_mm": {
+      "2y": 75,
+      "10y": 110,
+      "100y": 160
+    },
+    "rainfall_frequency_status": "Assumed labels, NOT location-derived frequency estimates",
+    "hyetograph": "40% in central hour; 30% in adjacent five hours; 30% in remaining 18 hours; peak hour centered at hour 12",
+    "soil_group": "C assumed",
+    "antecedent_condition": "average",
+    "pre_cover": "meadow assumed",
+    "curve_numbers": {
+      "pre": 71,
+      "hard": 98,
+      "land": 74
+    },
+    "concentration_time_min": {
+      "pre": 30,
+      "post": 15
+    },
+    "initial_pond_water_m3": 0,
+    "pond_rainfall": "All rain on the entire 5000 m2 pond footprint delivered directly without losses: conservative simplification for access strip and slopes.",
+    "pond_loss_credit": "No pond infiltration or evaporation credited; modeled as zero, not a measurement.",
+    "tailwater": "Free discharge assumed; downstream backwater and pipe entrance/exit losses unmodeled.",
+    "inlet": "All generated runoff assumed captured and conveyed; network surcharge and surface bypass unmodeled."
+  },
+  "design": {
+    "bottom_length_m": 70.0,
+    "bottom_width_m": 20.0,
+    "side_slope_HV": 4.0,
+    "operational_depth_m": 2.5,
+    "rim_depth_m": 3.0,
+    "net_storage_factor": 0.9,
+    "orifice_width_m": 0.2,
+    "orifice_height_m": 0.2,
+    "discharge_coefficient": 0.62,
+    "upper_weir_width_m": 0.43,
+    "upper_weir_crest_m": 1.1,
+    "emergency_weir_width_m": 3.0,
+    "emergency_weir_crest_m": 2.5,
+    "weir_coefficient_SI": 1.7,
+    "outer_footprint_m": [
+      100,
+      50
+    ],
+    "rim_dimensions_m": [
+      94,
+      44
+    ],
+    "perimeter_access_m": 3,
+    "geometry_storage_m3_at_2p5m": 6083.333333333333,
+    "net_storage_m3_at_2p5m": 5475.0,
+    "capacity_derating_fraction": 0.1,
+    "capacity_derating_reason": "Concept allowance for sediment, grading, structure displacement; not a measured stock.",
+    "sediment_bay_plan_m": [
+      8,
+      8
+    ],
+    "sediment_bay_storage_credit_m3": 0,
+    "outlet_pipe_concept_diameter_m": 0.9,
+    "outlet_pipe_assumed_slope": 0.01,
+    "outlet_pipe_Manning_n": 0.013,
+    "outlet_pipe_full_flow_Manning_m3s": 1.8103111515224857
+  },
+  "quantities": [
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_initial_2y",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "at_hour": 0
+      },
+      "meaning": "Pond water initial snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_peak_2y",
+      "value": 2299.6094601936356,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "at_hour": 12.766666666666667
+      },
+      "meaning": "Pond water peak snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_final_2y",
+      "value": 0.8216313733061108,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "at_hour": 96
+      },
+      "meaning": "Pond water final snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_peak_2y",
+      "value": 0.49475954179853576,
+      "unit": "m3/s",
+      "scenario": "2y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_volume_2y",
+      "value": 4147.145574582653,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_peak_2y",
+      "value": 0.12574600892399657,
+      "unit": "m3/s",
+      "scenario": "2y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_volume_2y",
+      "value": 780.9010569110907,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_peak_2y",
+      "value": 0.20385854797647146,
+      "unit": "m3/s",
+      "scenario": "2y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_volume_2y",
+      "value": 5302.22500012044,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_peak_2y",
+      "value": 0.20385854797647146,
+      "unit": "m3/s",
+      "scenario": "2y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_volume_2y",
+      "value": 5302.22500012044,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_peak_2y",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "2y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_volume_2y",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_peak_2y",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "2y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_volume_2y",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_peak_2y",
+      "value": 0.2643404284322855,
+      "unit": "m3/s",
+      "scenario": "2y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_volume_2y",
+      "value": 1862.77935544579,
+      "unit": "m3",
+      "scenario": "2y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_initial_10y",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "at_hour": 0
+      },
+      "meaning": "Pond water initial snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_peak_10y",
+      "value": 3348.984248486153,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "at_hour": 12.683333333333334
+      },
+      "meaning": "Pond water peak snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_final_10y",
+      "value": 0.8554382826838898,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "at_hour": 96
+      },
+      "meaning": "Pond water final snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_peak_10y",
+      "value": 0.7295656665834991,
+      "unit": "m3/s",
+      "scenario": "10y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_volume_10y",
+      "value": 6240.899658039424,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_peak_10y",
+      "value": 0.25410536432777453,
+      "unit": "m3/s",
+      "scenario": "10y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_volume_10y",
+      "value": 1638.5025425925899,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_peak_10y",
+      "value": 0.5418339758105571,
+      "unit": "m3/s",
+      "scenario": "10y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_volume_10y",
+      "value": 8428.546762349333,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_peak_10y",
+      "value": 0.5418339758105571,
+      "unit": "m3/s",
+      "scenario": "10y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_volume_10y",
+      "value": 8428.546762349333,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_peak_10y",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "10y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_volume_10y",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_peak_10y",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "10y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_volume_10y",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_peak_10y",
+      "value": 0.5925098767947474,
+      "unit": "m3/s",
+      "scenario": "10y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_volume_10y",
+      "value": 4127.359828175171,
+      "unit": "m3",
+      "scenario": "10y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_initial_100y",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "at_hour": 0
+      },
+      "meaning": "Pond water initial snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_peak_100y",
+      "value": 4652.519324867567,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "at_hour": 12.65
+      },
+      "meaning": "Pond water peak snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_final_100y",
+      "value": 0.8948338326705739,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "at_hour": 96
+      },
+      "meaning": "Pond water final snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_peak_100y",
+      "value": 1.0639805674020597,
+      "unit": "m3/s",
+      "scenario": "100y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_volume_100y",
+      "value": 9236.597370119884,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_peak_100y",
+      "value": 0.45264232376592606,
+      "unit": "m3/s",
+      "scenario": "100y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_volume_100y",
+      "value": 3056.4466530631616,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_peak_100y",
+      "value": 1.0458644647060444,
+      "unit": "m3/s",
+      "scenario": "100y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_volume_100y",
+      "value": 13092.14918935036,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_peak_100y",
+      "value": 1.0458644647060444,
+      "unit": "m3/s",
+      "scenario": "100y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_volume_100y",
+      "value": 13092.14918935036,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_peak_100y",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "100y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_volume_100y",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_peak_100y",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "100y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_volume_100y",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_peak_100y",
+      "value": 1.1278334373245025,
+      "unit": "m3/s",
+      "scenario": "100y",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_volume_100y",
+      "value": 7979.82856426348,
+      "unit": "m3",
+      "scenario": "100y",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_initial_rain_plus20",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "at_hour": 0
+      },
+      "meaning": "Pond water initial snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_peak_rain_plus20",
+      "value": 5439.303656637209,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "at_hour": 12.633333333333333
+      },
+      "meaning": "Pond water peak snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_final_rain_plus20",
+      "value": 0.9168801012583566,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "at_hour": 96
+      },
+      "meaning": "Pond water final snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_peak_rain_plus20",
+      "value": 1.2777311859395584,
+      "unit": "m3/s",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_volume_rain_plus20",
+      "value": 11154.995002429494,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_peak_rain_plus20",
+      "value": 0.582966395779619,
+      "unit": "m3/s",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_volume_rain_plus20",
+      "value": 4030.0912888756625,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_peak_rain_plus20",
+      "value": 1.366389970976113,
+      "unit": "m3/s",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_volume_rain_plus20",
+      "value": 16144.169411203904,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_peak_rain_plus20",
+      "value": 1.366389970976113,
+      "unit": "m3/s",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_volume_rain_plus20",
+      "value": 16144.169411203904,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_peak_rain_plus20",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_volume_rain_plus20",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_peak_rain_plus20",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_volume_rain_plus20",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_peak_rain_plus20",
+      "value": 1.4894594407899444,
+      "unit": "m3/s",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_volume_rain_plus20",
+      "value": 10664.401492129547,
+      "unit": "m3",
+      "scenario": "rain_plus20",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_initial_half_blocked",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "at_hour": 0
+      },
+      "meaning": "Pond water initial snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_peak_half_blocked",
+      "value": 5754.676495389517,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "at_hour": 12.683333333333334
+      },
+      "meaning": "Pond water peak snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_final_half_blocked",
+      "value": 4.12031503819823,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "at_hour": 96
+      },
+      "meaning": "Pond water final snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_peak_half_blocked",
+      "value": 1.0639805674020597,
+      "unit": "m3/s",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_volume_half_blocked",
+      "value": 9236.597370119884,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_peak_half_blocked",
+      "value": 0.45264232376592606,
+      "unit": "m3/s",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_volume_half_blocked",
+      "value": 3056.4466530631616,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_peak_half_blocked",
+      "value": 0.7481795186320752,
+      "unit": "m3/s",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_volume_half_blocked",
+      "value": 12988.991487505033,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_peak_half_blocked",
+      "value": 0.7481795186320752,
+      "unit": "m3/s",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_volume_half_blocked",
+      "value": 12988.991487505033,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_peak_half_blocked",
+      "value": 0.12697980335018222,
+      "unit": "m3/s",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_volume_half_blocked",
+      "value": 99.93222063981261,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_peak_half_blocked",
+      "value": 0.12697980335018222,
+      "unit": "m3/s",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_volume_half_blocked",
+      "value": 99.93222063981261,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_peak_half_blocked",
+      "value": 1.1278334373245025,
+      "unit": "m3/s",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_volume_half_blocked",
+      "value": 7979.82856426348,
+      "unit": "m3",
+      "scenario": "half_blocked",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_initial_initial_0p5m",
+      "value": 713.4,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "at_hour": 0
+      },
+      "meaning": "Pond water initial snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_peak_initial_0p5m",
+      "value": 4655.971398148251,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "at_hour": 12.65
+      },
+      "meaning": "Pond water peak snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_final_initial_0p5m",
+      "value": 0.8948348686183387,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "at_hour": 96
+      },
+      "meaning": "Pond water final snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_peak_initial_0p5m",
+      "value": 1.0639805674020597,
+      "unit": "m3/s",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_volume_initial_0p5m",
+      "value": 9236.597370119884,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_peak_initial_0p5m",
+      "value": 0.45264232376592606,
+      "unit": "m3/s",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_volume_initial_0p5m",
+      "value": 3056.4466530631616,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_peak_initial_0p5m",
+      "value": 1.0472540752012338,
+      "unit": "m3/s",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_volume_initial_0p5m",
+      "value": 13805.549188314419,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_peak_initial_0p5m",
+      "value": 1.0472540752012338,
+      "unit": "m3/s",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_volume_initial_0p5m",
+      "value": 13805.549188314419,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_peak_initial_0p5m",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_volume_initial_0p5m",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_peak_initial_0p5m",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_volume_initial_0p5m",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_peak_initial_0p5m",
+      "value": 1.1278334373245025,
+      "unit": "m3/s",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_volume_initial_0p5m",
+      "value": 7979.82856426348,
+      "unit": "m3",
+      "scenario": "initial_0p5m",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_initial_front_loaded",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "at_hour": 0
+      },
+      "meaning": "Pond water initial snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_peak_front_loaded",
+      "value": 4270.316921141799,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "at_hour": 3.6666666666666665
+      },
+      "meaning": "Pond water peak snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_final_front_loaded",
+      "value": 0.8671581232986438,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "at_hour": 96
+      },
+      "meaning": "Pond water final snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_peak_front_loaded",
+      "value": 1.0620919781271436,
+      "unit": "m3/s",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_volume_front_loaded",
+      "value": 9236.59737012014,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_peak_front_loaded",
+      "value": 0.3937122319213912,
+      "unit": "m3/s",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_volume_front_loaded",
+      "value": 3056.446653063289,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_peak_front_loaded",
+      "value": 0.8933158013910589,
+      "unit": "m3/s",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_volume_front_loaded",
+      "value": 13092.176865060133,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_peak_front_loaded",
+      "value": 0.8933158013910589,
+      "unit": "m3/s",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_volume_front_loaded",
+      "value": 13092.176865060133,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_peak_front_loaded",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_volume_front_loaded",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_peak_front_loaded",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_volume_front_loaded",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_peak_front_loaded",
+      "value": 0.9120943472942588,
+      "unit": "m3/s",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_volume_front_loaded",
+      "value": 7979.828564263831,
+      "unit": "m3",
+      "scenario": "front_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_initial_back_loaded",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "at_hour": 0
+      },
+      "meaning": "Pond water initial snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_peak_back_loaded",
+      "value": 4836.6609965535345,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "at_hour": 21.65
+      },
+      "meaning": "Pond water peak snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-pond",
+      "map": "stock",
+      "key": "water_final_back_loaded",
+      "value": 0.98046541234224,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "at_hour": 96
+      },
+      "meaning": "Pond water final snapshot",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_peak_back_loaded",
+      "value": 1.0649003903546486,
+      "unit": "m3/s",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-hardIn",
+      "map": "flow",
+      "key": "water_volume_back_loaded",
+      "value": 9236.597370119636,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_peak_back_loaded",
+      "value": 0.4915816100213972,
+      "unit": "m3/s",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-landIn",
+      "map": "flow",
+      "key": "water_volume_back_loaded",
+      "value": 3056.446653063039,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_peak_back_loaded",
+      "value": 1.1202359948654448,
+      "unit": "m3/s",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-controlled",
+      "map": "flow",
+      "key": "water_volume_back_loaded",
+      "value": 13092.063557770332,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_peak_back_loaded",
+      "value": 1.1202359948654448,
+      "unit": "m3/s",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-discharge",
+      "map": "flow",
+      "key": "water_volume_back_loaded",
+      "value": 13092.063557770332,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_peak_back_loaded",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-overflow",
+      "map": "flow",
+      "key": "water_volume_back_loaded",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_peak_back_loaded",
+      "value": 0.0,
+      "unit": "m3/s",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-spillDischarge",
+      "map": "flow",
+      "key": "water_volume_back_loaded",
+      "value": 0.0,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_peak_back_loaded",
+      "value": 1.274920531211792,
+      "unit": "m3/s",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "statistic": "maximum interval-average rate",
+        "window_h": [
+          0,
+          96
+        ],
+        "interval_s": 60
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    },
+    {
+      "target": "dp-baseline",
+      "map": "flow",
+      "key": "water_volume_back_loaded",
+      "value": 7979.828564263144,
+      "unit": "m3",
+      "scenario": "back_loaded",
+      "time_basis": {
+        "integrated_window_h": [
+          0,
+          96
+        ]
+      },
+      "meaning": "Water transfer; baseline edge belongs only to pre-development scenario",
+      "basis": "calculated from assumptions; calculations.py"
+    }
+  ],
+  "boundary_fluxes": [
+    {
+      "scenario": "2y",
+      "source": "external atmosphere",
+      "destination": "dp-hard",
+      "name": "precipitation",
+      "value": 4500.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "2y",
+      "source": "dp-hard",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 352.85442541734665,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "2y",
+      "source": "external atmosphere",
+      "destination": "dp-land",
+      "name": "precipitation",
+      "value": 2625.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "2y",
+      "source": "dp-land",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 1844.0989430889094,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "2y",
+      "source": "external atmosphere",
+      "destination": "dp-pond",
+      "name": "precipitation",
+      "value": 375.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "2y",
+      "source": "external atmosphere",
+      "destination": "dp-pre",
+      "name": "precipitation",
+      "value": 7500.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "2y",
+      "source": "dp-pre",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 5637.22064455421,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "10y",
+      "source": "external atmosphere",
+      "destination": "dp-hard",
+      "name": "precipitation",
+      "value": 6600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "10y",
+      "source": "dp-hard",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 359.10034196057586,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "10y",
+      "source": "external atmosphere",
+      "destination": "dp-land",
+      "name": "precipitation",
+      "value": 3850.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "10y",
+      "source": "dp-land",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 2211.4974574074104,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "10y",
+      "source": "external atmosphere",
+      "destination": "dp-pond",
+      "name": "precipitation",
+      "value": 550.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "10y",
+      "source": "external atmosphere",
+      "destination": "dp-pre",
+      "name": "precipitation",
+      "value": 11000.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "10y",
+      "source": "dp-pre",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 6872.640171824829,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "100y",
+      "source": "external atmosphere",
+      "destination": "dp-hard",
+      "name": "precipitation",
+      "value": 9600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "100y",
+      "source": "dp-hard",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 363.40262988011636,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "100y",
+      "source": "external atmosphere",
+      "destination": "dp-land",
+      "name": "precipitation",
+      "value": 5600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "100y",
+      "source": "dp-land",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 2543.5533469368384,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "100y",
+      "source": "external atmosphere",
+      "destination": "dp-pond",
+      "name": "precipitation",
+      "value": 800.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "100y",
+      "source": "external atmosphere",
+      "destination": "dp-pre",
+      "name": "precipitation",
+      "value": 16000.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "100y",
+      "source": "dp-pre",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 8020.17143573652,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "rain_plus20",
+      "source": "external atmosphere",
+      "destination": "dp-hard",
+      "name": "precipitation",
+      "value": 11520.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "rain_plus20",
+      "source": "dp-hard",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 365.004997570506,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "rain_plus20",
+      "source": "external atmosphere",
+      "destination": "dp-land",
+      "name": "precipitation",
+      "value": 6720.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "rain_plus20",
+      "source": "dp-land",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 2689.9087111243375,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "rain_plus20",
+      "source": "external atmosphere",
+      "destination": "dp-pond",
+      "name": "precipitation",
+      "value": 960.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "rain_plus20",
+      "source": "external atmosphere",
+      "destination": "dp-pre",
+      "name": "precipitation",
+      "value": 19200.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "rain_plus20",
+      "source": "dp-pre",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 8535.598507870453,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "half_blocked",
+      "source": "external atmosphere",
+      "destination": "dp-hard",
+      "name": "precipitation",
+      "value": 9600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "half_blocked",
+      "source": "dp-hard",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 363.40262988011636,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "half_blocked",
+      "source": "external atmosphere",
+      "destination": "dp-land",
+      "name": "precipitation",
+      "value": 5600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "half_blocked",
+      "source": "dp-land",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 2543.5533469368384,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "half_blocked",
+      "source": "external atmosphere",
+      "destination": "dp-pond",
+      "name": "precipitation",
+      "value": 800.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "half_blocked",
+      "source": "external atmosphere",
+      "destination": "dp-pre",
+      "name": "precipitation",
+      "value": 16000.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "half_blocked",
+      "source": "dp-pre",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 8020.17143573652,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "initial_0p5m",
+      "source": "external atmosphere",
+      "destination": "dp-hard",
+      "name": "precipitation",
+      "value": 9600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "initial_0p5m",
+      "source": "dp-hard",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 363.40262988011636,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "initial_0p5m",
+      "source": "external atmosphere",
+      "destination": "dp-land",
+      "name": "precipitation",
+      "value": 5600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "initial_0p5m",
+      "source": "dp-land",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 2543.5533469368384,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "initial_0p5m",
+      "source": "external atmosphere",
+      "destination": "dp-pond",
+      "name": "precipitation",
+      "value": 800.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "initial_0p5m",
+      "source": "external atmosphere",
+      "destination": "dp-pre",
+      "name": "precipitation",
+      "value": 16000.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "initial_0p5m",
+      "source": "dp-pre",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 8020.17143573652,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "front_loaded",
+      "source": "external atmosphere",
+      "destination": "dp-hard",
+      "name": "precipitation",
+      "value": 9600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "front_loaded",
+      "source": "dp-hard",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 363.4026298798599,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "front_loaded",
+      "source": "external atmosphere",
+      "destination": "dp-land",
+      "name": "precipitation",
+      "value": 5600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "front_loaded",
+      "source": "dp-land",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 2543.553346936711,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "front_loaded",
+      "source": "external atmosphere",
+      "destination": "dp-pond",
+      "name": "precipitation",
+      "value": 800.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "front_loaded",
+      "source": "external atmosphere",
+      "destination": "dp-pre",
+      "name": "precipitation",
+      "value": 16000.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "front_loaded",
+      "source": "dp-pre",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 8020.171435736169,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "back_loaded",
+      "source": "external atmosphere",
+      "destination": "dp-hard",
+      "name": "precipitation",
+      "value": 9600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "back_loaded",
+      "source": "dp-hard",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 363.40262988036375,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "back_loaded",
+      "source": "external atmosphere",
+      "destination": "dp-land",
+      "name": "precipitation",
+      "value": 5600.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "back_loaded",
+      "source": "dp-land",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 2543.553346936961,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    },
+    {
+      "scenario": "back_loaded",
+      "source": "external atmosphere",
+      "destination": "dp-pond",
+      "name": "precipitation",
+      "value": 800.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "back_loaded",
+      "source": "external atmosphere",
+      "destination": "dp-pre",
+      "name": "precipitation",
+      "value": 16000.0,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "scenario": "back_loaded",
+      "source": "dp-pre",
+      "destination": "unresolved soil/interception/evaporation pathways",
+      "name": "CN_lumped_abstraction",
+      "value": 8020.171435736856,
+      "unit": "m3",
+      "time_basis": {
+        "window_h": [
+          0,
+          96
+        ]
+      },
+      "note": "Model remainder. Infiltration, interception and other retained/lost water are not separately resolved; not credited as water reuse."
+    }
+  ],
+  "balances": [
+    {
+      "scenario": "2y",
+      "asset": "dp-hard",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 4500.0,
+      "runoff_m3": 4147.145574582653,
+      "lumped_abstraction_m3": 352.85442541734665,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "2y",
+      "asset": "dp-land",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 2625.0,
+      "runoff_m3": 780.9010569110907,
+      "lumped_abstraction_m3": 1844.0989430889094,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "2y",
+      "asset": "dp-pre",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 7500.0,
+      "runoff_m3": 1862.77935544579,
+      "lumped_abstraction_m3": 5637.22064455421,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "2y",
+      "asset": "dp-pond",
+      "initial_m3": 0.0,
+      "inflow_m3": 5303.046631493746,
+      "outflow_m3": 5302.22500012044,
+      "final_m3": 0.8216313733061108,
+      "residual_m3": -5.749845044533686e-13,
+      "window_h": [
+        0,
+        96
+      ],
+      "pass_absolute_1em6_m3": true
+    },
+    {
+      "scenario": "2y",
+      "asset": "dp-pond",
+      "window_h": [
+        0,
+        12.766666666666667
+      ],
+      "initial_m3": 0.0,
+      "inflow_m3": 3422.5157160934127,
+      "outflow_m3": 1122.9062558997757,
+      "final_m3": 2299.6094601936356,
+      "residual_m3": 1.3642420526593924e-12
+    },
+    {
+      "scenario": "10y",
+      "asset": "dp-hard",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 6600.0,
+      "runoff_m3": 6240.899658039424,
+      "lumped_abstraction_m3": 359.10034196057586,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "10y",
+      "asset": "dp-land",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 3850.0,
+      "runoff_m3": 1638.5025425925899,
+      "lumped_abstraction_m3": 2211.4974574074104,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "10y",
+      "asset": "dp-pre",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 11000.0,
+      "runoff_m3": 4127.359828175171,
+      "lumped_abstraction_m3": 6872.640171824829,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "10y",
+      "asset": "dp-pond",
+      "initial_m3": 0.0,
+      "inflow_m3": 8429.402200632014,
+      "outflow_m3": 8428.546762349333,
+      "final_m3": 0.8554382826838898,
+      "residual_m3": -3.3375524566281456e-12,
+      "window_h": [
+        0,
+        96
+      ],
+      "pass_absolute_1em6_m3": true
+    },
+    {
+      "scenario": "10y",
+      "asset": "dp-pond",
+      "window_h": [
+        0,
+        12.683333333333334
+      ],
+      "initial_m3": 0.0,
+      "inflow_m3": 5370.2289225201075,
+      "outflow_m3": 2021.244674033953,
+      "final_m3": 3348.984248486153,
+      "residual_m3": 1.8189894035458565e-12
+    },
+    {
+      "scenario": "100y",
+      "asset": "dp-hard",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 9600.0,
+      "runoff_m3": 9236.597370119884,
+      "lumped_abstraction_m3": 363.40262988011636,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "100y",
+      "asset": "dp-land",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 5600.0,
+      "runoff_m3": 3056.4466530631616,
+      "lumped_abstraction_m3": 2543.5533469368384,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "100y",
+      "asset": "dp-pre",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 16000.0,
+      "runoff_m3": 7979.82856426348,
+      "lumped_abstraction_m3": 8020.17143573652,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "100y",
+      "asset": "dp-pond",
+      "initial_m3": 0.0,
+      "inflow_m3": 13093.044023183042,
+      "outflow_m3": 13092.14918935036,
+      "final_m3": 0.8948338326705739,
+      "residual_m3": 1.0314082921070167e-11,
+      "window_h": [
+        0,
+        96
+      ],
+      "pass_absolute_1em6_m3": true
+    },
+    {
+      "scenario": "100y",
+      "asset": "dp-pond",
+      "window_h": [
+        0,
+        12.65
+      ],
+      "initial_m3": 0.0,
+      "inflow_m3": 8333.113951516914,
+      "outflow_m3": 3680.594626649344,
+      "final_m3": 4652.519324867567,
+      "residual_m3": 3.637978807091713e-12
+    },
+    {
+      "scenario": "rain_plus20",
+      "asset": "dp-hard",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 11520.0,
+      "runoff_m3": 11154.995002429494,
+      "lumped_abstraction_m3": 365.004997570506,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "rain_plus20",
+      "asset": "dp-land",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 6720.0,
+      "runoff_m3": 4030.0912888756625,
+      "lumped_abstraction_m3": 2689.9087111243375,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "rain_plus20",
+      "asset": "dp-pre",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 19200.0,
+      "runoff_m3": 10664.401492129547,
+      "lumped_abstraction_m3": 8535.598507870453,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "rain_plus20",
+      "asset": "dp-pond",
+      "initial_m3": 0.0,
+      "inflow_m3": 16145.086291305151,
+      "outflow_m3": 16144.169411203904,
+      "final_m3": 0.9168801012583566,
+      "residual_m3": -1.0913381309762826e-11,
+      "window_h": [
+        0,
+        96
+      ],
+      "pass_absolute_1em6_m3": true
+    },
+    {
+      "scenario": "rain_plus20",
+      "asset": "dp-pond",
+      "window_h": [
+        0,
+        12.633333333333333
+      ],
+      "initial_m3": 0.0,
+      "inflow_m3": 10261.008885546296,
+      "outflow_m3": 4821.705228909088,
+      "final_m3": 5439.303656637209,
+      "residual_m3": -9.094947017729282e-13
+    },
+    {
+      "scenario": "half_blocked",
+      "asset": "dp-hard",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 9600.0,
+      "runoff_m3": 9236.597370119884,
+      "lumped_abstraction_m3": 363.40262988011636,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "half_blocked",
+      "asset": "dp-land",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 5600.0,
+      "runoff_m3": 3056.4466530631616,
+      "lumped_abstraction_m3": 2543.5533469368384,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "half_blocked",
+      "asset": "dp-pre",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 16000.0,
+      "runoff_m3": 7979.82856426348,
+      "lumped_abstraction_m3": 8020.17143573652,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "half_blocked",
+      "asset": "dp-pond",
+      "initial_m3": 0.0,
+      "inflow_m3": 13093.044023183042,
+      "outflow_m3": 13088.923708144846,
+      "final_m3": 4.12031503819823,
+      "residual_m3": -2.971844992316619e-12,
+      "window_h": [
+        0,
+        96
+      ],
+      "pass_absolute_1em6_m3": true
+    },
+    {
+      "scenario": "half_blocked",
+      "asset": "dp-pond",
+      "window_h": [
+        0,
+        12.683333333333334
+      ],
+      "initial_m3": 0.0,
+      "inflow_m3": 8447.968868364831,
+      "outflow_m3": 2693.29237297532,
+      "final_m3": 5754.676495389517,
+      "residual_m3": -6.366462912410498e-12
+    },
+    {
+      "scenario": "initial_0p5m",
+      "asset": "dp-hard",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 9600.0,
+      "runoff_m3": 9236.597370119884,
+      "lumped_abstraction_m3": 363.40262988011636,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "initial_0p5m",
+      "asset": "dp-land",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 5600.0,
+      "runoff_m3": 3056.4466530631616,
+      "lumped_abstraction_m3": 2543.5533469368384,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "initial_0p5m",
+      "asset": "dp-pre",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 16000.0,
+      "runoff_m3": 7979.82856426348,
+      "lumped_abstraction_m3": 8020.17143573652,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "initial_0p5m",
+      "asset": "dp-pond",
+      "initial_m3": 713.4,
+      "inflow_m3": 13093.044023183042,
+      "outflow_m3": 13805.549188314419,
+      "final_m3": 0.8948348686183387,
+      "residual_m3": 4.299449685163381e-12,
+      "window_h": [
+        0,
+        96
+      ],
+      "pass_absolute_1em6_m3": true
+    },
+    {
+      "scenario": "initial_0p5m",
+      "asset": "dp-pond",
+      "window_h": [
+        0,
+        12.65
+      ],
+      "initial_m3": 713.4,
+      "inflow_m3": 8333.113951516914,
+      "outflow_m3": 4390.54255336866,
+      "final_m3": 4655.971398148251,
+      "residual_m3": 2.7284841053187847e-12
+    },
+    {
+      "scenario": "front_loaded",
+      "asset": "dp-hard",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 9600.0,
+      "runoff_m3": 9236.59737012014,
+      "lumped_abstraction_m3": 363.4026298798599,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "front_loaded",
+      "asset": "dp-land",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 5600.0,
+      "runoff_m3": 3056.446653063289,
+      "lumped_abstraction_m3": 2543.553346936711,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "front_loaded",
+      "asset": "dp-pre",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 16000.0,
+      "runoff_m3": 7979.828564263831,
+      "lumped_abstraction_m3": 8020.171435736169,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "front_loaded",
+      "asset": "dp-pond",
+      "initial_m3": 0.0,
+      "inflow_m3": 13093.044023183429,
+      "outflow_m3": 13092.176865060133,
+      "final_m3": 0.8671581232986438,
+      "residual_m3": -2.9769520182298947e-12,
+      "window_h": [
+        0,
+        96
+      ],
+      "pass_absolute_1em6_m3": true
+    },
+    {
+      "scenario": "front_loaded",
+      "asset": "dp-pond",
+      "window_h": [
+        0,
+        3.6666666666666665
+      ],
+      "initial_m3": 0.0,
+      "inflow_m3": 6233.75500146306,
+      "outflow_m3": 1963.4380803212623,
+      "final_m3": 4270.316921141799,
+      "residual_m3": -1.8189894035458565e-12
+    },
+    {
+      "scenario": "back_loaded",
+      "asset": "dp-hard",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 9600.0,
+      "runoff_m3": 9236.597370119636,
+      "lumped_abstraction_m3": 363.40262988036375,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "back_loaded",
+      "asset": "dp-land",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 5600.0,
+      "runoff_m3": 3056.446653063039,
+      "lumped_abstraction_m3": 2543.553346936961,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "back_loaded",
+      "asset": "dp-pre",
+      "check": "Event rainfall-runoff accounting only, not resolved soil-water balance",
+      "rainfall_m3": 16000.0,
+      "runoff_m3": 7979.828564263144,
+      "lumped_abstraction_m3": 8020.171435736856,
+      "residual_m3": 0.0,
+      "window_h": [
+        0,
+        96
+      ],
+      "physical_stock_change": "unresolved within lumped abstractions"
+    },
+    {
+      "scenario": "back_loaded",
+      "asset": "dp-pond",
+      "initial_m3": 0.0,
+      "inflow_m3": 13093.044023182674,
+      "outflow_m3": 13092.063557770332,
+      "final_m3": 0.98046541234224,
+      "residual_m3": -4.39648317751562e-13,
+      "window_h": [
+        0,
+        96
+      ],
+      "pass_absolute_1em6_m3": true
+    },
+    {
+      "scenario": "back_loaded",
+      "asset": "dp-pond",
+      "window_h": [
+        0,
+        21.65
+      ],
+      "initial_m3": 0.0,
+      "inflow_m3": 10548.247627483179,
+      "outflow_m3": 5711.586630929642,
+      "final_m3": 4836.6609965535345,
+      "residual_m3": 2.7284841053187847e-12
+    }
+  ],
+  "unresolved": [
+    {
+      "target": "site",
+      "quantity_or_requirement": "Local storm depths, required durations, and temporal distributions",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "Recurrence labels and compliance unresolved"
+    },
+    {
+      "target": "dp-pre",
+      "quantity_or_requirement": "Existing ground cover, soils and flow paths",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "Allowable pre-development peak uncertain"
+    },
+    {
+      "target": "dp-pond",
+      "quantity_or_requirement": "Survey, groundwater, bedrock and geotechnical stability",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "3 m excavated basin and gravity drainage unverified"
+    },
+    {
+      "target": "dp-pond",
+      "quantity_or_requirement": "Sediment, biomass and construction material stocks",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "Unquantified; no pollutant-removal or embodied-carbon claim"
+    },
+    {
+      "target": "dp-hard",
+      "quantity_or_requirement": "Inlet and pipe network capacities, bypass paths",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "100% capture assumption unverified"
+    },
+    {
+      "target": "dp-outlet",
+      "quantity_or_requirement": "Detailed chamber geometry, tailwater and pipe HGL",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "Ideal outlet rating unverified in field"
+    },
+    {
+      "target": "dp-spill",
+      "quantity_or_requirement": "Emergency design event, erosion resistance, overflow route",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "3 m crest is conceptual; blocked-outlet safety incomplete"
+    },
+    {
+      "target": "dp-reach",
+      "quantity_or_requirement": "Receiving capacity, erosion limits and background flow",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "Downstream flood/erosion effects unverified"
+    },
+    {
+      "target": "site",
+      "quantity_or_requirement": "Local setbacks, access widths, safety benches, fencing and permits",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "Nominal area fit is not regulatory approval"
+    },
+    {
+      "target": "site",
+      "quantity_or_requirement": "Construction rates and maintenance budget",
+      "value": null,
+      "status": "unresolved",
+      "affected_check": "Economic comparison qualitative only"
+    }
+  ],
+  "scenarios": {
+    "2y": {
+      "depth_mm": 75,
+      "dt_s": 60,
+      "storm_center_h": 12.0,
+      "pre_peak_m3s": 0.2643404284322855,
+      "pre_volume_m3": 1862.77935544579,
+      "inflow_peak_m3s": 0.6612631270408118,
+      "inflow_volume_m3": 5303.046631493746,
+      "hard_volume_m3": 4147.145574582653,
+      "land_volume_m3": 780.9010569110907,
+      "direct_volume_m3": 375.0,
+      "out_peak_m3s": 0.20385854797647146,
+      "primary_peak_m3s": 0.20385854797647146,
+      "out_volume_m3": 5302.22500012044,
+      "primary_volume_m3": 5302.22500012044,
+      "spill_volume_m3": 0.0,
+      "spill_peak_m3s": 0.0,
+      "storage_peak_m3": 2299.6094601936356,
+      "depth_peak_m": 1.3324790645304483,
+      "peak_time_h": 12.766666666666667,
+      "initial_storage_m3": 0.0,
+      "final_storage_m3": 0.8216313733061108,
+      "final_depth_m": 0.0006519784401368912,
+      "peak_cumulative_in_m3": 3422.5157160934127,
+      "peak_cumulative_out_m3": 1122.9062558997757,
+      "mass_residual_m3": -5.749845044533686e-13,
+      "hours_after_rain_to_10mm": 16.166666666666664,
+      "peak_limit_pass": true,
+      "operational_storage_pass": true,
+      "rim_freeboard_m": 1.6675209354695517
+    },
+    "10y": {
+      "depth_mm": 110,
+      "dt_s": 60,
+      "storm_center_h": 12.0,
+      "pre_peak_m3s": 0.5925098767947474,
+      "pre_volume_m3": 4127.359828175171,
+      "inflow_peak_m3s": 1.0439273430043463,
+      "inflow_volume_m3": 8429.402200632014,
+      "hard_volume_m3": 6240.899658039424,
+      "land_volume_m3": 1638.5025425925899,
+      "direct_volume_m3": 550.0,
+      "out_peak_m3s": 0.5418339758105571,
+      "primary_peak_m3s": 0.5418339758105571,
+      "out_volume_m3": 8428.546762349333,
+      "primary_volume_m3": 8428.546762349333,
+      "spill_volume_m3": 0.0,
+      "spill_peak_m3s": 0.0,
+      "storage_peak_m3": 3348.984248486153,
+      "depth_peak_m": 1.7689393640992523,
+      "peak_time_h": 12.683333333333334,
+      "initial_storage_m3": 0.0,
+      "final_storage_m3": 0.8554382826838898,
+      "final_depth_m": 0.0006788003538937793,
+      "peak_cumulative_in_m3": 5370.2289225201075,
+      "peak_cumulative_out_m3": 2021.244674033953,
+      "mass_residual_m3": -3.3375524566281456e-12,
+      "hours_after_rain_to_10mm": 17.666666666666664,
+      "peak_limit_pass": true,
+      "operational_storage_pass": true,
+      "rim_freeboard_m": 1.2310606359007477
+    },
+    "100y": {
+      "depth_mm": 160,
+      "dt_s": 60,
+      "storm_center_h": 12.0,
+      "pre_peak_m3s": 1.1278334373245025,
+      "pre_volume_m3": 7979.82856426348,
+      "inflow_peak_m3s": 1.6050801065563036,
+      "inflow_volume_m3": 13093.044023183042,
+      "hard_volume_m3": 9236.597370119884,
+      "land_volume_m3": 3056.4466530631616,
+      "direct_volume_m3": 800.0,
+      "out_peak_m3s": 1.0458644647060444,
+      "primary_peak_m3s": 1.0458644647060444,
+      "out_volume_m3": 13092.14918935036,
+      "primary_volume_m3": 13092.14918935036,
+      "spill_volume_m3": 0.0,
+      "spill_peak_m3s": 0.0,
+      "storage_peak_m3": 4652.519324867567,
+      "depth_peak_m": 2.2362051621741403,
+      "peak_time_h": 12.65,
+      "initial_storage_m3": 0.0,
+      "final_storage_m3": 0.8948338326705739,
+      "final_depth_m": 0.0007100556973728282,
+      "peak_cumulative_in_m3": 8333.113951516914,
+      "peak_cumulative_out_m3": 3680.594626649344,
+      "mass_residual_m3": 1.0314082921070167e-11,
+      "hours_after_rain_to_10mm": 19.299999999999997,
+      "peak_limit_pass": true,
+      "operational_storage_pass": true,
+      "rim_freeboard_m": 0.7637948378258597
+    },
+    "rain_plus20": {
+      "depth_mm": 192,
+      "dt_s": 60,
+      "storm_center_h": 12.0,
+      "pre_peak_m3s": 1.4894594407899444,
+      "pre_volume_m3": 10664.401492129547,
+      "inflow_peak_m3s": 1.9673217387426927,
+      "inflow_volume_m3": 16145.086291305151,
+      "hard_volume_m3": 11154.995002429494,
+      "land_volume_m3": 4030.0912888756625,
+      "direct_volume_m3": 960.0,
+      "out_peak_m3s": 1.366389970976113,
+      "primary_peak_m3s": 1.366389970976113,
+      "out_volume_m3": 16144.169411203904,
+      "primary_volume_m3": 16144.169411203904,
+      "spill_volume_m3": 0.0,
+      "spill_peak_m3s": 0.0,
+      "storage_peak_m3": 5439.303656637209,
+      "depth_peak_m": 2.4889650286223466,
+      "peak_time_h": 12.633333333333333,
+      "initial_storage_m3": 0.0,
+      "final_storage_m3": 0.9168801012583566,
+      "final_depth_m": 0.0007275459892287137,
+      "peak_cumulative_in_m3": 10261.008885546296,
+      "peak_cumulative_out_m3": 4821.705228909088,
+      "mass_residual_m3": -1.0913381309762826e-11,
+      "hours_after_rain_to_10mm": 20.166666666666664,
+      "peak_limit_pass": true,
+      "operational_storage_pass": true,
+      "rim_freeboard_m": 0.5110349713776534
+    },
+    "half_blocked": {
+      "depth_mm": 160,
+      "dt_s": 60,
+      "storm_center_h": 12.0,
+      "pre_peak_m3s": 1.1278334373245025,
+      "pre_volume_m3": 7979.82856426348,
+      "inflow_peak_m3s": 1.6050801065563036,
+      "inflow_volume_m3": 13093.044023183042,
+      "hard_volume_m3": 9236.597370119884,
+      "land_volume_m3": 3056.4466530631616,
+      "direct_volume_m3": 800.0,
+      "out_peak_m3s": 0.8751593219822574,
+      "primary_peak_m3s": 0.7481795186320752,
+      "out_volume_m3": 13088.923708144846,
+      "primary_volume_m3": 12988.991487505033,
+      "spill_volume_m3": 99.93222063981261,
+      "spill_peak_m3s": 0.12697980335018222,
+      "storage_peak_m3": 5754.676495389517,
+      "depth_peak_m": 2.5852660771062532,
+      "peak_time_h": 12.683333333333334,
+      "initial_storage_m3": 0.0,
+      "final_storage_m3": 4.12031503819823,
+      "final_depth_m": 0.0032673450629952324,
+      "peak_cumulative_in_m3": 8447.968868364831,
+      "peak_cumulative_out_m3": 2693.29237297532,
+      "mass_residual_m3": -2.971844992316619e-12,
+      "hours_after_rain_to_10mm": 43.25,
+      "peak_limit_pass": true,
+      "operational_storage_pass": false,
+      "rim_freeboard_m": 0.4147339228937468
+    },
+    "initial_0p5m": {
+      "depth_mm": 160,
+      "dt_s": 60,
+      "storm_center_h": 12.0,
+      "pre_peak_m3s": 1.1278334373245025,
+      "pre_volume_m3": 7979.82856426348,
+      "inflow_peak_m3s": 1.6050801065563036,
+      "inflow_volume_m3": 13093.044023183042,
+      "hard_volume_m3": 9236.597370119884,
+      "land_volume_m3": 3056.4466530631616,
+      "direct_volume_m3": 800.0,
+      "out_peak_m3s": 1.0472540752012338,
+      "primary_peak_m3s": 1.0472540752012338,
+      "out_volume_m3": 13805.549188314419,
+      "primary_volume_m3": 13805.549188314419,
+      "spill_volume_m3": 0.0,
+      "spill_peak_m3s": 0.0,
+      "storage_peak_m3": 4655.971398148251,
+      "depth_peak_m": 2.2373567674367374,
+      "peak_time_h": 12.65,
+      "initial_storage_m3": 713.4,
+      "final_storage_m3": 0.8948348686183387,
+      "final_depth_m": 0.0007100565192365682,
+      "peak_cumulative_in_m3": 8333.113951516914,
+      "peak_cumulative_out_m3": 4390.54255336866,
+      "mass_residual_m3": 4.299449685163381e-12,
+      "hours_after_rain_to_10mm": 19.299999999999997,
+      "peak_limit_pass": true,
+      "operational_storage_pass": true,
+      "rim_freeboard_m": 0.7626432325632626
+    },
+    "front_loaded": {
+      "depth_mm": 160,
+      "dt_s": 60,
+      "storm_center_h": 3.0,
+      "pre_peak_m3s": 0.9120943472942588,
+      "pre_volume_m3": 7979.828564263831,
+      "inflow_peak_m3s": 1.5428823553539943,
+      "inflow_volume_m3": 13093.044023183429,
+      "hard_volume_m3": 9236.59737012014,
+      "land_volume_m3": 3056.446653063289,
+      "direct_volume_m3": 800.0,
+      "out_peak_m3s": 0.8933158013910589,
+      "primary_peak_m3s": 0.8933158013910589,
+      "out_volume_m3": 13092.176865060133,
+      "primary_volume_m3": 13092.176865060133,
+      "spill_volume_m3": 0.0,
+      "spill_peak_m3s": 0.0,
+      "storage_peak_m3": 4270.316921141799,
+      "depth_peak_m": 2.106139156534828,
+      "peak_time_h": 3.6666666666666665,
+      "initial_storage_m3": 0.0,
+      "final_storage_m3": 0.8671581232986438,
+      "final_depth_m": 0.0006880987062128478,
+      "peak_cumulative_in_m3": 6233.75500146306,
+      "peak_cumulative_out_m3": 1963.4380803212623,
+      "mass_residual_m3": -2.9769520182298947e-12,
+      "hours_after_rain_to_10mm": 18.166666666666664,
+      "peak_limit_pass": true,
+      "operational_storage_pass": true,
+      "rim_freeboard_m": 0.893860843465172
+    },
+    "back_loaded": {
+      "depth_mm": 160,
+      "dt_s": 60,
+      "storm_center_h": 21.0,
+      "pre_peak_m3s": 1.274920531211792,
+      "pre_volume_m3": 7979.828564263144,
+      "inflow_peak_m3s": 1.6453708892649346,
+      "inflow_volume_m3": 13093.044023182674,
+      "hard_volume_m3": 9236.597370119636,
+      "land_volume_m3": 3056.446653063039,
+      "direct_volume_m3": 800.0,
+      "out_peak_m3s": 1.1202359948654448,
+      "primary_peak_m3s": 1.1202359948654448,
+      "out_volume_m3": 13092.063557770332,
+      "primary_volume_m3": 13092.063557770332,
+      "spill_volume_m3": 0.0,
+      "spill_peak_m3s": 0.0,
+      "storage_peak_m3": 4836.6609965535345,
+      "depth_peak_m": 2.297083802846132,
+      "peak_time_h": 21.65,
+      "initial_storage_m3": 0.0,
+      "final_storage_m3": 0.98046541234224,
+      "final_depth_m": 0.0007779910631502341,
+      "peak_cumulative_in_m3": 10548.247627483179,
+      "peak_cumulative_out_m3": 5711.586630929642,
+      "mass_residual_m3": -4.39648317751562e-13,
+      "hours_after_rain_to_10mm": 22.5,
+      "peak_limit_pass": true,
+      "operational_storage_pass": true,
+      "rim_freeboard_m": 0.702916197153868
+    }
+  },
+  "sources": [
+    {
+      "title": "USACE, HEC-HMS Technical Reference Manual: CN Tables",
+      "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/cn-tables"
+    },
+    {
+      "title": "USACE, SCS Curve Number Loss Model",
+      "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/canopy-surface-infiltration-and-runoff-volume/infiltration/scs-curve-number-loss-model"
+    },
+    {
+      "title": "USACE, SCS Unit Hydrograph Model",
+      "url": "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/transform/scs-unit-hydrograph-model"
+    },
+    {
+      "title": "FHWA (2024), HEC-22, Urban Drainage Design, 4th ed., Chapter 10",
+      "url": "https://www.fhwa.dot.gov/engineering/hydraulics/pubs/hif24006.pdf"
+    },
+    {
+      "title": "Microsoft Learn, Use Azure Digital Twins Explorer: Import/export graph",
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph"
+    }
+  ],
+  "schema_notes": [
+    "Unchanged bundled DTDL v2 definitions, model version ;3.",
+    "Map schema stores only value and unit. Timing, scenarios, capacities and evidence reside here.",
+    "Different keys are snapshots/statistics from independent scenarios; never add peak stocks or peak rates.",
+    "Boundary rainfall and lumped CN abstractions are numeric linked flow records, not artificial asset twins.",
+    "Conveyance storage is neglected in routing, not asserted to be physically absent."
+  ],
+  "validation": {
+    "azure_import": "not performed",
+    "official_DTDL_parser": "not run",
+    "local_checks": "see validation.json"
+  },
+  "asset_processes": {
+    "dp-hard": {
+      "receives": "Rainfall",
+      "transforms": "Partitions rainfall into runoff and CN abstractions",
+      "accumulates": "Temporary surface/conveyance water not independently resolved",
+      "releases": "Runoff to pond; lumped abstractions to unresolved pathways"
+    },
+    "dp-land": {
+      "receives": "Rainfall",
+      "transforms": "Partitions rainfall into runoff and CN abstractions",
+      "accumulates": "Soil and surface water, biomass: unquantified physical stocks",
+      "releases": "Runoff to pond; lumped abstractions to unresolved pathways"
+    },
+    "dp-pond": {
+      "receives": "Hardscape runoff, landscape runoff and direct precipitation",
+      "transforms": "Attenuates hydrograph through changing water stock",
+      "accumulates": "Water quantified; sediment and vegetation unquantified",
+      "releases": "Controlled outlet and emergency overflow"
+    },
+    "dp-outlet": {
+      "receives": "Controlled pond discharge",
+      "transforms": "Restricts discharge as a function of head",
+      "accumulates": "Internal conveyance water neglected in routing; physical stock unquantified",
+      "releases": "Water to receiving swale"
+    },
+    "dp-spill": {
+      "receives": "Pond overflow above 2.5 m",
+      "transforms": "Conveys emergency discharge",
+      "accumulates": "Internal conveyance water neglected in routing; physical stock unquantified",
+      "releases": "Water to receiving swale"
+    },
+    "dp-reach": {
+      "receives": "Outlet and spillway discharges plus unknown external background flow",
+      "transforms": "Downstream transport not modeled",
+      "accumulates": "Water stock unresolved",
+      "releases": "Downstream discharge unresolved; model ends at its inlet"
+    },
+    "dp-pre": {
+      "receives": "Rainfall in pre-development scenario only",
+      "transforms": "Baseline rainfall-runoff transformation",
+      "accumulates": "Soil/surface water stocks unquantified",
+      "releases": "Counterfactual runoff to receiving swale and lumped CN abstractions"
+    }
+  }
+}
