@@ -1,0 +1,2200 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@id": "dtmi:environmental:Twin;3",
+      "@type": "Interface",
+      "@context": "dtmi:dtdl:context;2",
+      "displayName": "Twin",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string"
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "quantity",
+              "schema": {
+                "@type": "Object",
+                "fields": [
+                  {
+                    "name": "value",
+                    "schema": "double"
+                  },
+                  {
+                    "name": "unit",
+                    "schema": "string"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string"
+        },
+        {
+          "@type": "Relationship",
+          "name": "contains",
+          "target": "dtmi:environmental:Twin;3"
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:environmental:Twin;3",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string"
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "quantityName",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "quantity",
+                  "schema": {
+                    "@type": "Object",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "schema": "double"
+                      },
+                      {
+                        "name": "unit",
+                        "schema": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "dtmi:environmental:InputTwin;3",
+      "@type": "Interface",
+      "@context": "dtmi:dtdl:context;2",
+      "displayName": "InputTwin",
+      "extends": "dtmi:environmental:Twin;3"
+    },
+    {
+      "@id": "dtmi:environmental:ProcessTwin;3",
+      "@type": "Interface",
+      "@context": "dtmi:dtdl:context;2",
+      "displayName": "ProcessTwin",
+      "extends": "dtmi:environmental:Twin;3"
+    },
+    {
+      "@id": "dtmi:environmental:OutputTwin;3",
+      "@type": "Interface",
+      "@context": "dtmi:dtdl:context;2",
+      "displayName": "OutputTwin",
+      "extends": "dtmi:environmental:Twin;3"
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "FCE-FloatingCityPlatforms",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Floating city platforms (6.3 ha, 12,000 people)",
+        "system": "Energy; Water; Waste; Food; Materials",
+        "stock": {
+          "materialHullConcrete_start": {
+            "value": 132300.0,
+            "unit": "t"
+          },
+          "materialHullConcrete_end": {
+            "value": 132300.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-PlatformPV",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Rooftop and canopy PV arrays on the platforms (5.29 MWp)",
+        "system": "Electricity",
+        "stock": {
+          "materialModulesAndMounting_start": {
+            "value": 343.9,
+            "unit": "t"
+          },
+          "materialModulesAndMounting_end": {
+            "value": 343.9,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-FloatingPVArray",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Floating PV outpost array beside the platforms (10 MWp, ~10 ha water)",
+        "system": "Electricity",
+        "stock": {
+          "materialModulesAndFloats_start": {
+            "value": 1450.0,
+            "unit": "t"
+          },
+          "materialModulesAndFloats_end": {
+            "value": 1450.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-OffshoreWindTurbine",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Dedicated offshore wind turbine with export cable (8 MW, off-site)",
+        "system": "Electricity",
+        "stock": {
+          "materialTurbineAndFoundation_start": {
+            "value": 2500.0,
+            "unit": "t"
+          },
+          "materialTurbineAndFoundation_end": {
+            "value": 2500.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-HarborWaterBody",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Harbor seawater body (heat source and sink)",
+        "system": "Thermal; Water"
+      },
+      {
+        "$dtId": "FCE-Microgrid",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Platform microgrid: main switchgear, feeders, energy management system",
+        "system": "Electricity"
+      },
+      {
+        "$dtId": "FCE-BatteryStorage",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "LFP battery energy storage (40 MWh / 10 MW)",
+        "system": "Electricity",
+        "stock": {
+          "storedElectricity_start": {
+            "value": 20.0,
+            "unit": "MWh"
+          },
+          "storedElectricity_end": {
+            "value": 4.0,
+            "unit": "MWh"
+          },
+          "materialBatteryContainers_start": {
+            "value": 400.0,
+            "unit": "t"
+          },
+          "materialBatteryContainers_end": {
+            "value": 400.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-SeawaterHeatPumpStation",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Seawater-source heat pump and chiller energy centre (8 MW_th heat / 7 MW_th cooling)",
+        "system": "Thermal"
+      },
+      {
+        "$dtId": "FCE-HotWaterStorageTank",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Hot-water thermal storage tank in hull void (2,000 m3, 60 C)",
+        "system": "Thermal",
+        "stock": {
+          "storedHeat_start": {
+            "value": 34.9,
+            "unit": "MWh_th"
+          },
+          "storedHeat_end": {
+            "value": 0.0,
+            "unit": "MWh_th"
+          },
+          "storedWater": {
+            "value": 2000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-ChilledWaterStorageTank",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Chilled-water thermal storage tank in hull void (3,000 m3)",
+        "system": "Thermal",
+        "stock": {
+          "storedCoolingEnergy_start": {
+            "value": 13.9,
+            "unit": "MWh_th"
+          },
+          "storedCoolingEnergy_end": {
+            "value": 27.7,
+            "unit": "MWh_th"
+          },
+          "storedWater": {
+            "value": 3000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-BuildingStock",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "All-electric building stock (189,000 m2 GFA)",
+        "system": "Energy; Water; Waste; Food; Materials",
+        "stock": {
+          "materialBuildingFabric_start": {
+            "value": 132300.0,
+            "unit": "t"
+          },
+          "materialBuildingFabric_end": {
+            "value": 132300.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-WaterWorks",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Water works: desalination, purification, reclamation and wastewater plants",
+        "system": "Energy; Water"
+      },
+      {
+        "$dtId": "FCE-MobilityChargingDepot",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Electric ferry, shuttle and micromobility charging depot",
+        "system": "Electricity"
+      },
+      {
+        "$dtId": "FCE-PlatformMarineSystems",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Platform marine and public-realm systems (ballast pumps, lighting, comms)",
+        "system": "Electricity"
+      },
+      {
+        "$dtId": "FCE-MainlandGrid",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Mainland utility grid via link-span cable (off-site, 12 MW interconnection)",
+        "system": "Electricity"
+      },
+      {
+        "$dtId": "FCE-RainCatchmentSurfaces",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Roofs, PV canopies and decks as rain catchment (6.3 ha)",
+        "system": "Water"
+      },
+      {
+        "$dtId": "FCE-RainwaterCisterns",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Rainwater cisterns in hull voids (5,000 m3)",
+        "system": "Water",
+        "stock": {
+          "storedRainwater_start": {
+            "value": 2500.0,
+            "unit": "m3"
+          },
+          "storedRainwater_end": {
+            "value": 0.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-SeawaterDesalinationPlant",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Seawater reverse-osmosis desalination plant (700 m3/day)",
+        "system": "Water"
+      },
+      {
+        "$dtId": "FCE-PotableWaterWorks",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Potable treatment works and reservoir (3,000 m3)",
+        "system": "Water",
+        "stock": {
+          "storedPotableWater_start": {
+            "value": 3000.0,
+            "unit": "m3"
+          },
+          "storedPotableWater_end": {
+            "value": 3000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-GreywaterReclamationPlant",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Greywater membrane-bioreactor reclamation plant (720 m3/day)",
+        "system": "Water"
+      },
+      {
+        "$dtId": "FCE-AdvancedWaterPurificationPlant",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Advanced purification plant for potable reuse (600 m3/day feed)",
+        "system": "Water"
+      },
+      {
+        "$dtId": "FCE-WastewaterResourceRecoveryPlant",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Blackwater treatment and resource recovery plant (760 m3/day)",
+        "system": "Water; Waste"
+      },
+      {
+        "$dtId": "FCE-FloatingTreatmentWetlands",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Floating treatment wetlands beside the platforms (0.6 ha)",
+        "system": "Water",
+        "stock": {
+          "retainedWater": {
+            "value": 3000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-ReclaimedWaterReservoir",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Reclaimed-water reservoir in hull voids (2,000 m3)",
+        "system": "Water",
+        "stock": {
+          "storedReclaimedWater_start": {
+            "value": 1000.0,
+            "unit": "m3"
+          },
+          "storedReclaimedWater_end": {
+            "value": 2000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-PlatformGreenspace",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Platform gardens, green decks and urban farm beds (0.95 ha)",
+        "system": "Water; Waste; Food"
+      },
+      {
+        "$dtId": "FCE-MainlandWaterNetwork",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Mainland water network: reclaimed-water main and potable backup main (off-site)",
+        "system": "Water"
+      },
+      {
+        "$dtId": "FCE-ResourceRecoveryCentre",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Resource recovery centre: collection dock, sorting, digestion, CHP and composting",
+        "system": "Waste"
+      },
+      {
+        "$dtId": "FCE-MaterialsRecoveryFacility",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Materials recovery facility with residual sorting line (20 t/day)",
+        "system": "Waste",
+        "stock": {
+          "baledRecyclables_start": {
+            "value": 0.0,
+            "unit": "t"
+          },
+          "baledRecyclables_end": {
+            "value": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-AnaerobicDigester",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Anaerobic co-digester (1,000 m3, 25-day retention)",
+        "system": "Waste; Food",
+        "stock": {
+          "digesterContents_start": {
+            "value": 706.4,
+            "unit": "t"
+          },
+          "digesterContents_end": {
+            "value": 706.4,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-BiogasCHPUnit",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Biogas holder (1,500 m3) and CHP unit (158 kW electric)",
+        "system": "Waste",
+        "stock": {
+          "storedBiogas_start": {
+            "value": 0.0,
+            "unit": "m3"
+          },
+          "storedBiogas_end": {
+            "value": 0.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-DigestateCompostingHall",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Digestate dewatering and composting hall (60-day maturation)",
+        "system": "Waste",
+        "stock": {
+          "maturingCompost_start": {
+            "value": 257.6,
+            "unit": "t"
+          },
+          "maturingCompost_end": {
+            "value": 258.1,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-HarborDebrisCollectors",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Harbor debris skimmers and sea-bins around the platforms",
+        "system": "Waste"
+      },
+      {
+        "$dtId": "FCE-MainlandOrganicsDepot",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Mainland port and fish-market organic waste depot (off-site)",
+        "system": "Waste"
+      },
+      {
+        "$dtId": "FCE-MainlandRecyclingMarkets",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Mainland recycling and compost markets (off-site)",
+        "system": "Waste"
+      },
+      {
+        "$dtId": "FCE-MainlandDisposalFacility",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Mainland waste incinerator and landfill (off-site)",
+        "system": "Waste"
+      },
+      {
+        "$dtId": "FCE-FloatingGreenhouses",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Floating hydroponic greenhouse outposts (2 ha, beside the platforms)",
+        "system": "Food"
+      },
+      {
+        "$dtId": "FCE-OceanFarmLonglines",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Mussel and kelp longline farm (20 ha of sea, beside the platforms)",
+        "system": "Food",
+        "stock": {
+          "standingMussels_start": {
+            "value": 99.2,
+            "unit": "t"
+          },
+          "standingMussels_end": {
+            "value": 99.2,
+            "unit": "t"
+          },
+          "standingKelp_start": {
+            "value": 143.9,
+            "unit": "t"
+          },
+          "standingKelp_end": {
+            "value": 143.9,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-FoodHub",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Food hub: market hall, cold and dry stores, processing kitchens, workboat dock",
+        "system": "Food",
+        "stock": {
+          "vegetableInventory_start": {
+            "value": 0.0,
+            "unit": "t"
+          },
+          "seaweedInventory_start": {
+            "value": 0.0,
+            "unit": "t"
+          },
+          "shellfishInventory_start": {
+            "value": 39.6,
+            "unit": "t"
+          },
+          "vegetableInventory_end": {
+            "value": 0.0,
+            "unit": "t"
+          },
+          "seaweedInventory_end": {
+            "value": 0.0,
+            "unit": "t"
+          },
+          "shellfishInventory_end": {
+            "value": 39.6,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-MainlandFoodNetwork",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Mainland food supply chain and markets (off-site)",
+        "system": "Food"
+      },
+      {
+        "$dtId": "FCE-ReuseAndFabricationWorkshop",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Reuse, repair and fabrication workshop with component store and materials-passport register",
+        "system": "Materials",
+        "stock": {
+          "materialComponentInventory_start": {
+            "value": 249.3,
+            "unit": "t"
+          },
+          "materialComponentInventory_end": {
+            "value": 249.3,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-ShellAndMineralWorks",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Shell and mineral aggregate works",
+        "system": "Materials"
+      },
+      {
+        "$dtId": "FCE-MineralAccretionFrames",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Electro-accretion frames hung under the outposts (5,000 m2 of mesh)",
+        "system": "Materials",
+        "stock": {
+          "materialAccretedMineral_start": {
+            "value": 50.0,
+            "unit": "t"
+          },
+          "materialAccretedMineral_end": {
+            "value": 50.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-MainlandMaterialsSuppliers",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Mainland goods and building-material suppliers (off-site)",
+        "system": "Materials"
+      },
+      {
+        "$dtId": "FCE-FloatingOutposts",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Floating outpost cluster around the platforms (32.6 ha of water)",
+        "system": "Energy; Water; Food; Materials"
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-PlatformPV",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-PlatformPV",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-Microgrid",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-Microgrid",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-BatteryStorage",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-BatteryStorage",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-SeawaterHeatPumpStation",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-SeawaterHeatPumpStation",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-BuildingStock",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-WaterWorks",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-WaterWorks",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-MobilityChargingDepot",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-MobilityChargingDepot",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-PlatformMarineSystems",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-PlatformMarineSystems",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-SeawaterHeatPumpStation-contains-HotWaterStorageTank",
+        "$sourceId": "FCE-SeawaterHeatPumpStation",
+        "$targetId": "FCE-HotWaterStorageTank",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-SeawaterHeatPumpStation-contains-ChilledWaterStorageTank",
+        "$sourceId": "FCE-SeawaterHeatPumpStation",
+        "$targetId": "FCE-ChilledWaterStorageTank",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-PlatformPV-Microgrid-pvSupply",
+        "$sourceId": "FCE-PlatformPV",
+        "$targetId": "FCE-Microgrid",
+        "$relationshipName": "flowsTo",
+        "name": "pvSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 6348.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingPVArray-Microgrid-floatingPvSupply",
+        "$sourceId": "FCE-FloatingPVArray",
+        "$targetId": "FCE-Microgrid",
+        "$relationshipName": "flowsTo",
+        "name": "floatingPvSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 11773.8,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-OffshoreWindTurbine-Microgrid-windSupply",
+        "$sourceId": "FCE-OffshoreWindTurbine",
+        "$targetId": "FCE-Microgrid",
+        "$relationshipName": "flowsTo",
+        "name": "windSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 20393.3,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MainlandGrid-Microgrid-gridImport",
+        "$sourceId": "FCE-MainlandGrid",
+        "$targetId": "FCE-Microgrid",
+        "$relationshipName": "flowsTo",
+        "name": "gridImport",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 1486.3,
+            "unit": "MWh/yr"
+          },
+          "peakPower": {
+            "value": 4.6,
+            "unit": "MW"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-MainlandGrid-gridExport",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-MainlandGrid",
+        "$relationshipName": "flowsTo",
+        "name": "gridExport",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 13323.8,
+            "unit": "MWh/yr"
+          },
+          "peakPower": {
+            "value": 12.0,
+            "unit": "MW"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-BatteryStorage-batteryCharge",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-BatteryStorage",
+        "$relationshipName": "flowsTo",
+        "name": "batteryCharge",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 3350.5,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BatteryStorage-Microgrid-batteryDischarge",
+        "$sourceId": "FCE-BatteryStorage",
+        "$targetId": "FCE-Microgrid",
+        "$relationshipName": "flowsTo",
+        "name": "batteryDischarge",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 3039.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-BuildingStock-buildingSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "buildingSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 14802.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-WaterWorks-waterWorksSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-WaterWorks",
+        "$relationshipName": "flowsTo",
+        "name": "waterWorksSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 1494.7,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-MobilityChargingDepot-chargingSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-MobilityChargingDepot",
+        "$relationshipName": "flowsTo",
+        "name": "chargingSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 3000.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-PlatformMarineSystems-platformSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-PlatformMarineSystems",
+        "$relationshipName": "flowsTo",
+        "name": "platformSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 1000.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-SeawaterHeatPumpStation-heatPumpSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-SeawaterHeatPumpStation",
+        "$relationshipName": "flowsTo",
+        "name": "heatPumpSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricityForHeating": {
+            "value": 4017.8,
+            "unit": "MWh/yr"
+          },
+          "electricityForCooling": {
+            "value": 1169.8,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BiogasCHPUnit-Microgrid-chpSupply",
+        "$sourceId": "FCE-BiogasCHPUnit",
+        "$targetId": "FCE-Microgrid",
+        "$relationshipName": "flowsTo",
+        "name": "chpSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 1265.1,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BiogasCHPUnit-HotWaterStorageTank-chpHeat",
+        "$sourceId": "FCE-BiogasCHPUnit",
+        "$targetId": "FCE-HotWaterStorageTank",
+        "$relationshipName": "flowsTo",
+        "name": "chpHeat",
+        "system": "Thermal",
+        "flow": {
+          "heat": {
+            "value": 1403.8,
+            "unit": "MWh_th/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-ResourceRecoveryCentre-resourceCentreSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-ResourceRecoveryCentre",
+        "$relationshipName": "flowsTo",
+        "name": "resourceCentreSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 442.2,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-HarborWaterBody-SeawaterHeatPumpStation-seawaterHeatExtraction",
+        "$sourceId": "FCE-HarborWaterBody",
+        "$targetId": "FCE-SeawaterHeatPumpStation",
+        "$relationshipName": "flowsTo",
+        "name": "seawaterHeatExtraction",
+        "system": "Thermal",
+        "flow": {
+          "ambientHeat": {
+            "value": 9240.8,
+            "unit": "MWh_th/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-SeawaterHeatPumpStation-HotWaterStorageTank-heatProduction",
+        "$sourceId": "FCE-SeawaterHeatPumpStation",
+        "$targetId": "FCE-HotWaterStorageTank",
+        "$relationshipName": "flowsTo",
+        "name": "heatProduction",
+        "system": "Thermal",
+        "flow": {
+          "heat": {
+            "value": 13258.6,
+            "unit": "MWh_th/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-HotWaterStorageTank-BuildingStock-heatDelivery",
+        "$sourceId": "FCE-HotWaterStorageTank",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "heatDelivery",
+        "system": "Thermal",
+        "flow": {
+          "spaceHeating": {
+            "value": 4725.0,
+            "unit": "MWh_th/yr"
+          },
+          "domesticHotWater": {
+            "value": 8148.7,
+            "unit": "MWh_th/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-HotWaterStorageTank-FloatingGreenhouses-greenhouseHeating",
+        "$sourceId": "FCE-HotWaterStorageTank",
+        "$targetId": "FCE-FloatingGreenhouses",
+        "$relationshipName": "flowsTo",
+        "name": "greenhouseHeating",
+        "system": "Thermal",
+        "flow": {
+          "heat": {
+            "value": 1000.0,
+            "unit": "MWh_th/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-FloatingGreenhouses-greenhouseSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-FloatingGreenhouses",
+        "$relationshipName": "flowsTo",
+        "name": "greenhouseSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 400.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-FoodHub-foodHubSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-FoodHub",
+        "$relationshipName": "flowsTo",
+        "name": "foodHubSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 230.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-ReuseAndFabricationWorkshop-workshopSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-ReuseAndFabricationWorkshop",
+        "$relationshipName": "flowsTo",
+        "name": "workshopSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 150.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-ShellAndMineralWorks-mineralWorksSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-ShellAndMineralWorks",
+        "$relationshipName": "flowsTo",
+        "name": "mineralWorksSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 20.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-Microgrid-MineralAccretionFrames-accretionSupply",
+        "$sourceId": "FCE-Microgrid",
+        "$targetId": "FCE-MineralAccretionFrames",
+        "$relationshipName": "flowsTo",
+        "name": "accretionSupply",
+        "system": "Electricity",
+        "flow": {
+          "electricity": {
+            "value": 100.0,
+            "unit": "MWh/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BuildingStock-ChilledWaterStorageTank-coolingReturn",
+        "$sourceId": "FCE-BuildingStock",
+        "$targetId": "FCE-ChilledWaterStorageTank",
+        "$relationshipName": "flowsTo",
+        "name": "coolingReturn",
+        "system": "Thermal",
+        "flow": {
+          "heatRemovedFromBuildings": {
+            "value": 6615.0,
+            "unit": "MWh_th/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ChilledWaterStorageTank-SeawaterHeatPumpStation-chillerLoad",
+        "$sourceId": "FCE-ChilledWaterStorageTank",
+        "$targetId": "FCE-SeawaterHeatPumpStation",
+        "$relationshipName": "flowsTo",
+        "name": "chillerLoad",
+        "system": "Thermal",
+        "flow": {
+          "heat": {
+            "value": 7019.0,
+            "unit": "MWh_th/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-SeawaterHeatPumpStation-HarborWaterBody-heatRejection",
+        "$sourceId": "FCE-SeawaterHeatPumpStation",
+        "$targetId": "FCE-HarborWaterBody",
+        "$relationshipName": "flowsTo",
+        "name": "heatRejection",
+        "system": "Thermal",
+        "flow": {
+          "rejectedHeat": {
+            "value": 8188.8,
+            "unit": "MWh_th/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-RainCatchmentSurfaces",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-RainCatchmentSurfaces",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-RainwaterCisterns",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-RainwaterCisterns",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-ReclaimedWaterReservoir",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-ReclaimedWaterReservoir",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-PlatformGreenspace",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-PlatformGreenspace",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-WaterWorks-contains-SeawaterDesalinationPlant",
+        "$sourceId": "FCE-WaterWorks",
+        "$targetId": "FCE-SeawaterDesalinationPlant",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-WaterWorks-contains-PotableWaterWorks",
+        "$sourceId": "FCE-WaterWorks",
+        "$targetId": "FCE-PotableWaterWorks",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-WaterWorks-contains-GreywaterReclamationPlant",
+        "$sourceId": "FCE-WaterWorks",
+        "$targetId": "FCE-GreywaterReclamationPlant",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-WaterWorks-contains-AdvancedWaterPurificationPlant",
+        "$sourceId": "FCE-WaterWorks",
+        "$targetId": "FCE-AdvancedWaterPurificationPlant",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-WaterWorks-contains-WastewaterResourceRecoveryPlant",
+        "$sourceId": "FCE-WaterWorks",
+        "$targetId": "FCE-WastewaterResourceRecoveryPlant",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-RainCatchmentSurfaces-RainwaterCisterns-rainHarvest",
+        "$sourceId": "FCE-RainCatchmentSurfaces",
+        "$targetId": "FCE-RainwaterCisterns",
+        "$relationshipName": "flowsTo",
+        "name": "rainHarvest",
+        "system": "Water",
+        "flow": {
+          "rainwater": {
+            "value": 71777.5,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-RainwaterCisterns-PotableWaterWorks-rainSupply",
+        "$sourceId": "FCE-RainwaterCisterns",
+        "$targetId": "FCE-PotableWaterWorks",
+        "$relationshipName": "flowsTo",
+        "name": "rainSupply",
+        "system": "Water",
+        "flow": {
+          "rainwater": {
+            "value": 74277.5,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-RainwaterCisterns-HarborWaterBody-cisternOverflow",
+        "$sourceId": "FCE-RainwaterCisterns",
+        "$targetId": "FCE-HarborWaterBody",
+        "$relationshipName": "flowsTo",
+        "name": "cisternOverflow",
+        "system": "Water",
+        "flow": {
+          "rainwater": {
+            "value": 0.0,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-HarborWaterBody-SeawaterDesalinationPlant-seawaterIntake",
+        "$sourceId": "FCE-HarborWaterBody",
+        "$targetId": "FCE-SeawaterDesalinationPlant",
+        "$relationshipName": "flowsTo",
+        "name": "seawaterIntake",
+        "system": "Water",
+        "flow": {
+          "seawater": {
+            "value": 292742.5,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-SeawaterDesalinationPlant-PotableWaterWorks-desalinatedSupply",
+        "$sourceId": "FCE-SeawaterDesalinationPlant",
+        "$targetId": "FCE-PotableWaterWorks",
+        "$relationshipName": "flowsTo",
+        "name": "desalinatedSupply",
+        "system": "Water",
+        "flow": {
+          "desalinatedWater": {
+            "value": 131734.1,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-SeawaterDesalinationPlant-HarborWaterBody-brineReturn",
+        "$sourceId": "FCE-SeawaterDesalinationPlant",
+        "$targetId": "FCE-HarborWaterBody",
+        "$relationshipName": "flowsTo",
+        "name": "brineReturn",
+        "system": "Water",
+        "flow": {
+          "brine": {
+            "value": 161008.4,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-AdvancedWaterPurificationPlant-PotableWaterWorks-purifiedSupply",
+        "$sourceId": "FCE-AdvancedWaterPurificationPlant",
+        "$targetId": "FCE-PotableWaterWorks",
+        "$relationshipName": "flowsTo",
+        "name": "purifiedSupply",
+        "system": "Water",
+        "flow": {
+          "purifiedWater": {
+            "value": 152881.9,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-AdvancedWaterPurificationPlant-HarborWaterBody-concentrateReturn",
+        "$sourceId": "FCE-AdvancedWaterPurificationPlant",
+        "$targetId": "FCE-HarborWaterBody",
+        "$relationshipName": "flowsTo",
+        "name": "concentrateReturn",
+        "system": "Water",
+        "flow": {
+          "concentrate": {
+            "value": 38220.5,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MainlandWaterNetwork-PotableWaterWorks-potableImport",
+        "$sourceId": "FCE-MainlandWaterNetwork",
+        "$targetId": "FCE-PotableWaterWorks",
+        "$relationshipName": "flowsTo",
+        "name": "potableImport",
+        "system": "Water",
+        "flow": {
+          "potableWater": {
+            "value": 0.0,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-PotableWaterWorks-BuildingStock-potableSupply",
+        "$sourceId": "FCE-PotableWaterWorks",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "potableSupply",
+        "system": "Water",
+        "flow": {
+          "potableWater": {
+            "value": 350400.0,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-PotableWaterWorks-WastewaterResourceRecoveryPlant-filterBackwash",
+        "$sourceId": "FCE-PotableWaterWorks",
+        "$targetId": "FCE-WastewaterResourceRecoveryPlant",
+        "$relationshipName": "flowsTo",
+        "name": "filterBackwash",
+        "system": "Water",
+        "flow": {
+          "backwash": {
+            "value": 1485.5,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BuildingStock-GreywaterReclamationPlant-greywaterCollection",
+        "$sourceId": "FCE-BuildingStock",
+        "$targetId": "FCE-GreywaterReclamationPlant",
+        "$relationshipName": "flowsTo",
+        "name": "greywaterCollection",
+        "system": "Water",
+        "flow": {
+          "greywater": {
+            "value": 227760.0,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BuildingStock-WastewaterResourceRecoveryPlant-blackwaterCollection",
+        "$sourceId": "FCE-BuildingStock",
+        "$targetId": "FCE-WastewaterResourceRecoveryPlant",
+        "$relationshipName": "flowsTo",
+        "name": "blackwaterCollection",
+        "system": "Water",
+        "flow": {
+          "blackwater": {
+            "value": 219438.0,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-GreywaterReclamationPlant-AdvancedWaterPurificationPlant-purificationFeed",
+        "$sourceId": "FCE-GreywaterReclamationPlant",
+        "$targetId": "FCE-AdvancedWaterPurificationPlant",
+        "$relationshipName": "flowsTo",
+        "name": "purificationFeed",
+        "system": "Water",
+        "flow": {
+          "reclaimedGreywater": {
+            "value": 191102.4,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-GreywaterReclamationPlant-ReclaimedWaterReservoir-greywaterSurplus",
+        "$sourceId": "FCE-GreywaterReclamationPlant",
+        "$targetId": "FCE-ReclaimedWaterReservoir",
+        "$relationshipName": "flowsTo",
+        "name": "greywaterSurplus",
+        "system": "Water",
+        "flow": {
+          "reclaimedGreywater": {
+            "value": 25269.6,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-GreywaterReclamationPlant-WastewaterResourceRecoveryPlant-membraneReject",
+        "$sourceId": "FCE-GreywaterReclamationPlant",
+        "$targetId": "FCE-WastewaterResourceRecoveryPlant",
+        "$relationshipName": "flowsTo",
+        "name": "membraneReject",
+        "system": "Water",
+        "flow": {
+          "reject": {
+            "value": 11388.0,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-WastewaterResourceRecoveryPlant-AnaerobicDigester-sludgeWater",
+        "$sourceId": "FCE-WastewaterResourceRecoveryPlant",
+        "$targetId": "FCE-AnaerobicDigester",
+        "$relationshipName": "flowsTo",
+        "name": "sludgeWater",
+        "system": "Water; Waste",
+        "flow": {
+          "waterInSludge": {
+            "value": 7214.1,
+            "unit": "m3/yr"
+          },
+          "thickenedSludge": {
+            "value": 7214.1,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-DigestateCompostingHall-WastewaterResourceRecoveryPlant-centrateReturn",
+        "$sourceId": "FCE-DigestateCompostingHall",
+        "$targetId": "FCE-WastewaterResourceRecoveryPlant",
+        "$relationshipName": "flowsTo",
+        "name": "centrateReturn",
+        "system": "Water; Waste",
+        "flow": {
+          "centrate": {
+            "value": 8159.5,
+            "unit": "m3/yr"
+          },
+          "centrateMass": {
+            "value": 8159.5,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-WastewaterResourceRecoveryPlant-FloatingTreatmentWetlands-effluentPolishing",
+        "$sourceId": "FCE-WastewaterResourceRecoveryPlant",
+        "$targetId": "FCE-FloatingTreatmentWetlands",
+        "$relationshipName": "flowsTo",
+        "name": "effluentPolishing",
+        "system": "Water",
+        "flow": {
+          "treatedEffluent": {
+            "value": 233256.9,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingTreatmentWetlands-ReclaimedWaterReservoir-polishedSupply",
+        "$sourceId": "FCE-FloatingTreatmentWetlands",
+        "$targetId": "FCE-ReclaimedWaterReservoir",
+        "$relationshipName": "flowsTo",
+        "name": "polishedSupply",
+        "system": "Water",
+        "flow": {
+          "polishedWater": {
+            "value": 236371.5,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReclaimedWaterReservoir-BuildingStock-nonPotableSupply",
+        "$sourceId": "FCE-ReclaimedWaterReservoir",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "nonPotableSupply",
+        "system": "Water",
+        "flow": {
+          "nonPotableWater": {
+            "value": 131400.0,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReclaimedWaterReservoir-PlatformGreenspace-irrigation",
+        "$sourceId": "FCE-ReclaimedWaterReservoir",
+        "$targetId": "FCE-PlatformGreenspace",
+        "$relationshipName": "flowsTo",
+        "name": "irrigation",
+        "system": "Water",
+        "flow": {
+          "nonPotableWater": {
+            "value": 35107.9,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReclaimedWaterReservoir-MainlandWaterNetwork-reclaimedExport",
+        "$sourceId": "FCE-ReclaimedWaterReservoir",
+        "$targetId": "FCE-MainlandWaterNetwork",
+        "$relationshipName": "flowsTo",
+        "name": "reclaimedExport",
+        "system": "Water",
+        "flow": {
+          "reclaimedWater": {
+            "value": 91974.5,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReclaimedWaterReservoir-HarborWaterBody-reservoirOverflow",
+        "$sourceId": "FCE-ReclaimedWaterReservoir",
+        "$targetId": "FCE-HarborWaterBody",
+        "$relationshipName": "flowsTo",
+        "name": "reservoirOverflow",
+        "system": "Water",
+        "flow": {
+          "polishedWater": {
+            "value": 2158.7,
+            "unit": "m3/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-ResourceRecoveryCentre",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-ResourceRecoveryCentre",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-ResourceRecoveryCentre-contains-MaterialsRecoveryFacility",
+        "$sourceId": "FCE-ResourceRecoveryCentre",
+        "$targetId": "FCE-MaterialsRecoveryFacility",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-ResourceRecoveryCentre-contains-AnaerobicDigester",
+        "$sourceId": "FCE-ResourceRecoveryCentre",
+        "$targetId": "FCE-AnaerobicDigester",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-ResourceRecoveryCentre-contains-BiogasCHPUnit",
+        "$sourceId": "FCE-ResourceRecoveryCentre",
+        "$targetId": "FCE-BiogasCHPUnit",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-ResourceRecoveryCentre-contains-DigestateCompostingHall",
+        "$sourceId": "FCE-ResourceRecoveryCentre",
+        "$targetId": "FCE-DigestateCompostingHall",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-BuildingStock-AnaerobicDigester-foodWasteCollection",
+        "$sourceId": "FCE-BuildingStock",
+        "$targetId": "FCE-AnaerobicDigester",
+        "$relationshipName": "flowsTo",
+        "name": "foodWasteCollection",
+        "system": "Waste",
+        "flow": {
+          "foodWaste": {
+            "value": 1158.6,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BuildingStock-ShellAndMineralWorks-shellCollection",
+        "$sourceId": "FCE-BuildingStock",
+        "$targetId": "FCE-ShellAndMineralWorks",
+        "$relationshipName": "flowsTo",
+        "name": "shellCollection",
+        "system": "Waste",
+        "flow": {
+          "shells": {
+            "value": 86.7,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BuildingStock-MaterialsRecoveryFacility-dryWasteCollection",
+        "$sourceId": "FCE-BuildingStock",
+        "$targetId": "FCE-MaterialsRecoveryFacility",
+        "$relationshipName": "flowsTo",
+        "name": "dryWasteCollection",
+        "system": "Waste",
+        "flow": {
+          "sourceSeparatedRecyclables": {
+            "value": 1742.4,
+            "unit": "t/yr"
+          },
+          "mixedResidualWaste": {
+            "value": 2137.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-HarborDebrisCollectors-MaterialsRecoveryFacility-debrisLanding",
+        "$sourceId": "FCE-HarborDebrisCollectors",
+        "$targetId": "FCE-MaterialsRecoveryFacility",
+        "$relationshipName": "flowsTo",
+        "name": "debrisLanding",
+        "system": "Waste",
+        "flow": {
+          "marineDebris": {
+            "value": 100.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MaterialsRecoveryFacility-MainlandRecyclingMarkets-recyclablesShipment",
+        "$sourceId": "FCE-MaterialsRecoveryFacility",
+        "$targetId": "FCE-MainlandRecyclingMarkets",
+        "$relationshipName": "flowsTo",
+        "name": "recyclablesShipment",
+        "system": "Waste",
+        "flow": {
+          "baledRecyclables": {
+            "value": 1777.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MaterialsRecoveryFacility-AnaerobicDigester-organicFines",
+        "$sourceId": "FCE-MaterialsRecoveryFacility",
+        "$targetId": "FCE-AnaerobicDigester",
+        "$relationshipName": "flowsTo",
+        "name": "organicFines",
+        "system": "Waste",
+        "flow": {
+          "organicFines": {
+            "value": 427.4,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MaterialsRecoveryFacility-MainlandDisposalFacility-residualShipment",
+        "$sourceId": "FCE-MaterialsRecoveryFacility",
+        "$targetId": "FCE-MainlandDisposalFacility",
+        "$relationshipName": "flowsTo",
+        "name": "residualShipment",
+        "system": "Waste",
+        "flow": {
+          "residualWaste": {
+            "value": 1775.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MainlandOrganicsDepot-AnaerobicDigester-organicsIntake",
+        "$sourceId": "FCE-MainlandOrganicsDepot",
+        "$targetId": "FCE-AnaerobicDigester",
+        "$relationshipName": "flowsTo",
+        "name": "organicsIntake",
+        "system": "Waste",
+        "flow": {
+          "externalOrganicWaste": {
+            "value": 2600.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingGreenhouses-AnaerobicDigester-cropResidues",
+        "$sourceId": "FCE-FloatingGreenhouses",
+        "$targetId": "FCE-AnaerobicDigester",
+        "$relationshipName": "flowsTo",
+        "name": "cropResidues",
+        "system": "Waste",
+        "flow": {
+          "cropResidues": {
+            "value": 112.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FoodHub-AnaerobicDigester-spoiledProduce",
+        "$sourceId": "FCE-FoodHub",
+        "$targetId": "FCE-AnaerobicDigester",
+        "$relationshipName": "flowsTo",
+        "name": "spoiledProduce",
+        "system": "Waste",
+        "flow": {
+          "spoiledProduce": {
+            "value": 13.6,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-AnaerobicDigester-BiogasCHPUnit-biogasSupply",
+        "$sourceId": "FCE-AnaerobicDigester",
+        "$targetId": "FCE-BiogasCHPUnit",
+        "$relationshipName": "flowsTo",
+        "name": "biogasSupply",
+        "system": "Waste",
+        "flow": {
+          "biogas": {
+            "value": 701.8,
+            "unit": "t/yr"
+          },
+          "biogasVolume": {
+            "value": 584864.3,
+            "unit": "m3/yr"
+          },
+          "biogasEnergy": {
+            "value": 3614.5,
+            "unit": "MWh_fuel/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-AnaerobicDigester-DigestateCompostingHall-digestate",
+        "$sourceId": "FCE-AnaerobicDigester",
+        "$targetId": "FCE-DigestateCompostingHall",
+        "$relationshipName": "flowsTo",
+        "name": "digestate",
+        "system": "Waste",
+        "flow": {
+          "digestate": {
+            "value": 10823.9,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BiogasCHPUnit-AnaerobicDigester-digesterHeating",
+        "$sourceId": "FCE-BiogasCHPUnit",
+        "$targetId": "FCE-AnaerobicDigester",
+        "$relationshipName": "flowsTo",
+        "name": "digesterHeating",
+        "system": "Waste",
+        "flow": {
+          "heat": {
+            "value": 403.4,
+            "unit": "MWh_th/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-PlatformGreenspace-DigestateCompostingHall-gardenWaste",
+        "$sourceId": "FCE-PlatformGreenspace",
+        "$targetId": "FCE-DigestateCompostingHall",
+        "$relationshipName": "flowsTo",
+        "name": "gardenWaste",
+        "system": "Waste",
+        "flow": {
+          "gardenWaste": {
+            "value": 7.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-DigestateCompostingHall-PlatformGreenspace-compostUse",
+        "$sourceId": "FCE-DigestateCompostingHall",
+        "$targetId": "FCE-PlatformGreenspace",
+        "$relationshipName": "flowsTo",
+        "name": "compostUse",
+        "system": "Waste",
+        "flow": {
+          "compost": {
+            "value": 23.5,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-DigestateCompostingHall-MainlandRecyclingMarkets-compostShipment",
+        "$sourceId": "FCE-DigestateCompostingHall",
+        "$targetId": "FCE-MainlandRecyclingMarkets",
+        "$relationshipName": "flowsTo",
+        "name": "compostShipment",
+        "system": "Waste",
+        "flow": {
+          "compost": {
+            "value": 1578.9,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-FoodHub",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-FoodHub",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingGreenhouses-FoodHub-greenhouseHarvest",
+        "$sourceId": "FCE-FloatingGreenhouses",
+        "$targetId": "FCE-FoodHub",
+        "$relationshipName": "flowsTo",
+        "name": "greenhouseHarvest",
+        "system": "Food",
+        "flow": {
+          "veg": {
+            "value": 448.0,
+            "unit": "t/yr"
+          },
+          "foodEnergy": {
+            "value": 112.0,
+            "unit": "Gcal/yr"
+          },
+          "protein": {
+            "value": 5.4,
+            "unit": "t_protein/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-PlatformGreenspace-FoodHub-gardenHarvest",
+        "$sourceId": "FCE-PlatformGreenspace",
+        "$targetId": "FCE-FoodHub",
+        "$relationshipName": "flowsTo",
+        "name": "gardenHarvest",
+        "system": "Food",
+        "flow": {
+          "veg": {
+            "value": 6.0,
+            "unit": "t/yr"
+          },
+          "foodEnergy": {
+            "value": 1.5,
+            "unit": "Gcal/yr"
+          },
+          "protein": {
+            "value": 0.1,
+            "unit": "t_protein/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-OceanFarmLonglines-FoodHub-oceanHarvest",
+        "$sourceId": "FCE-OceanFarmLonglines",
+        "$targetId": "FCE-FoodHub",
+        "$relationshipName": "flowsTo",
+        "name": "oceanHarvest",
+        "system": "Food",
+        "flow": {
+          "shellfish": {
+            "value": 400.0,
+            "unit": "t/yr"
+          },
+          "seaweed": {
+            "value": 570.8,
+            "unit": "t/yr"
+          },
+          "foodEnergy": {
+            "value": 331.4,
+            "unit": "Gcal/yr"
+          },
+          "protein": {
+            "value": 21.6,
+            "unit": "t_protein/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MainlandFoodNetwork-FoodHub-foodImport",
+        "$sourceId": "FCE-MainlandFoodNetwork",
+        "$targetId": "FCE-FoodHub",
+        "$relationshipName": "flowsTo",
+        "name": "foodImport",
+        "system": "Food",
+        "flow": {
+          "veg": {
+            "value": 1136.4,
+            "unit": "t/yr"
+          },
+          "seaweed": {
+            "value": 28.2,
+            "unit": "t/yr"
+          },
+          "shellfish": {
+            "value": 81.2,
+            "unit": "t/yr"
+          },
+          "foodEnergy": {
+            "value": 8967.8,
+            "unit": "Gcal/yr"
+          },
+          "protein": {
+            "value": 354.5,
+            "unit": "t_protein/yr"
+          },
+          "otherFood": {
+            "value": 5062.8,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FoodHub-MainlandFoodNetwork-foodExport",
+        "$sourceId": "FCE-FoodHub",
+        "$targetId": "FCE-MainlandFoodNetwork",
+        "$relationshipName": "flowsTo",
+        "name": "foodExport",
+        "system": "Food",
+        "flow": {
+          "veg": {
+            "value": 0.0,
+            "unit": "t/yr"
+          },
+          "seaweed": {
+            "value": 489.5,
+            "unit": "t/yr"
+          },
+          "shellfish": {
+            "value": 240.3,
+            "unit": "t/yr"
+          },
+          "foodEnergy": {
+            "value": 262.1,
+            "unit": "Gcal/yr"
+          },
+          "protein": {
+            "value": 15.5,
+            "unit": "t_protein/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FoodHub-BuildingStock-foodSupply",
+        "$sourceId": "FCE-FoodHub",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "foodSupply",
+        "system": "Food",
+        "flow": {
+          "veg": {
+            "value": 1576.8,
+            "unit": "t/yr"
+          },
+          "seaweed": {
+            "value": 109.5,
+            "unit": "t/yr"
+          },
+          "shellfish": {
+            "value": 240.9,
+            "unit": "t/yr"
+          },
+          "foodEnergy": {
+            "value": 9147.2,
+            "unit": "Gcal/yr"
+          },
+          "protein": {
+            "value": 365.9,
+            "unit": "t_protein/yr"
+          },
+          "otherFood": {
+            "value": 5062.8,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-ReuseAndFabricationWorkshop",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-ReuseAndFabricationWorkshop",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingCityPlatforms-contains-ShellAndMineralWorks",
+        "$sourceId": "FCE-FloatingCityPlatforms",
+        "$targetId": "FCE-ShellAndMineralWorks",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-MainlandMaterialsSuppliers-BuildingStock-goodsAndMaterialsImport",
+        "$sourceId": "FCE-MainlandMaterialsSuppliers",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "goodsAndMaterialsImport",
+        "system": "Materials",
+        "flow": {
+          "consumerGoodsAndPackaging": {
+            "value": 3741.0,
+            "unit": "t/yr"
+          },
+          "durableGoods": {
+            "value": 216.0,
+            "unit": "t/yr"
+          },
+          "maintenanceMaterials": {
+            "value": 590.9,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MainlandMaterialsSuppliers-ReuseAndFabricationWorkshop-equipmentReplacement",
+        "$sourceId": "FCE-MainlandMaterialsSuppliers",
+        "$targetId": "FCE-ReuseAndFabricationWorkshop",
+        "$relationshipName": "flowsTo",
+        "name": "equipmentReplacement",
+        "system": "Materials",
+        "flow": {
+          "replacementEquipment": {
+            "value": 98.4,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BuildingStock-ReuseAndFabricationWorkshop-takeOut",
+        "$sourceId": "FCE-BuildingStock",
+        "$targetId": "FCE-ReuseAndFabricationWorkshop",
+        "$relationshipName": "flowsTo",
+        "name": "takeOut",
+        "system": "Materials",
+        "flow": {
+          "durableGoods": {
+            "value": 360.0,
+            "unit": "t/yr"
+          },
+          "constructionTakeOut": {
+            "value": 1058.4,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReuseAndFabricationWorkshop-BuildingStock-reuseReturn",
+        "$sourceId": "FCE-ReuseAndFabricationWorkshop",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "reuseReturn",
+        "system": "Materials",
+        "flow": {
+          "repairedGoods": {
+            "value": 144.0,
+            "unit": "t/yr"
+          },
+          "reclaimedComponents": {
+            "value": 317.5,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReuseAndFabricationWorkshop-MainlandRecyclingMarkets-secondaryMaterials",
+        "$sourceId": "FCE-ReuseAndFabricationWorkshop",
+        "$targetId": "FCE-MainlandRecyclingMarkets",
+        "$relationshipName": "flowsTo",
+        "name": "secondaryMaterials",
+        "system": "Materials",
+        "flow": {
+          "durables": {
+            "value": 162.0,
+            "unit": "t/yr"
+          },
+          "constructionMaterials": {
+            "value": 582.1,
+            "unit": "t/yr"
+          },
+          "endOfLifeEquipment": {
+            "value": 88.6,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReuseAndFabricationWorkshop-MainlandDisposalFacility-workshopResidual",
+        "$sourceId": "FCE-ReuseAndFabricationWorkshop",
+        "$targetId": "FCE-MainlandDisposalFacility",
+        "$relationshipName": "flowsTo",
+        "name": "workshopResidual",
+        "system": "Materials",
+        "flow": {
+          "residual": {
+            "value": 222.6,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MineralAccretionFrames-ShellAndMineralWorks-mineralHarvest",
+        "$sourceId": "FCE-MineralAccretionFrames",
+        "$targetId": "FCE-ShellAndMineralWorks",
+        "$relationshipName": "flowsTo",
+        "name": "mineralHarvest",
+        "system": "Materials",
+        "flow": {
+          "accretedMineral": {
+            "value": 100.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ShellAndMineralWorks-BuildingStock-aggregateSupply",
+        "$sourceId": "FCE-ShellAndMineralWorks",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "aggregateSupply",
+        "system": "Materials",
+        "flow": {
+          "shellAndMineralAggregate": {
+            "value": 150.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ShellAndMineralWorks-MainlandRecyclingMarkets-aggregateExport",
+        "$sourceId": "FCE-ShellAndMineralWorks",
+        "$targetId": "FCE-MainlandRecyclingMarkets",
+        "$relationshipName": "flowsTo",
+        "name": "aggregateExport",
+        "system": "Materials",
+        "flow": {
+          "shellAndMineralAggregate": {
+            "value": 27.4,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingOutposts-contains-FloatingPVArray",
+        "$sourceId": "FCE-FloatingOutposts",
+        "$targetId": "FCE-FloatingPVArray",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingOutposts-contains-FloatingTreatmentWetlands",
+        "$sourceId": "FCE-FloatingOutposts",
+        "$targetId": "FCE-FloatingTreatmentWetlands",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingOutposts-contains-FloatingGreenhouses",
+        "$sourceId": "FCE-FloatingOutposts",
+        "$targetId": "FCE-FloatingGreenhouses",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingOutposts-contains-OceanFarmLonglines",
+        "$sourceId": "FCE-FloatingOutposts",
+        "$targetId": "FCE-OceanFarmLonglines",
+        "$relationshipName": "contains"
+      },
+      {
+        "$relationshipId": "FCE-rel-FloatingOutposts-contains-MineralAccretionFrames",
+        "$sourceId": "FCE-FloatingOutposts",
+        "$targetId": "FCE-MineralAccretionFrames",
+        "$relationshipName": "contains"
+      }
+    ]
+  }
+}

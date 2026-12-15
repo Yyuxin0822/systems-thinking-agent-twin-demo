@@ -1,0 +1,637 @@
+{
+  "design": "Net-positive waste system for a 6.3 ha floating city of 12,000 people",
+  "idPrefix": "FCE-",
+  "system": "Waste",
+  "goal": {
+    "resource": "municipal solid waste and sewage sludge, in wet tonnes",
+    "criterion": {
+      "A_resourcePositive": "tonnes recovered for use (recyclables + compost) exceed tonnes sent to disposal",
+      "B_netDisposalBurden": "tonnes of outside waste taken in and recovered (mainland organics + harbor debris) exceed tonnes the city sends to mainland disposal, in a typical and a stress year",
+      "C_strict": "as B but counting only harbor debris, because Korean food waste is already recycled rather than landfilled",
+      "D_energy": "biogas CHP electricity exceeds the electricity used by collection and treatment"
+    },
+    "note": "the brief does not define net-positive for waste; A, B and D are met, C is not",
+    "accountingPeriod": "one design year, 365 daily steps after a warm-up year",
+    "boundary": "the platforms. Mainland depot, markets and disposal facility are outside; harbor debris is collected from outside.",
+    "scope": "municipal waste and sewage sludge; bulky, construction and hazardous waste, and nutrient and contaminant loads, are excluded"
+  },
+  "assumptions": [
+    {
+      "item": "Waste generation",
+      "value": 1.17,
+      "unit": "kg/person/day",
+      "status": "evidence",
+      "basis": "Korean average for 2023, National Institute of Environmental Research (Korea Herald, 2026); Busan is reported below the national average"
+    },
+    {
+      "item": "Food waste share",
+      "value": 0.27,
+      "status": "evidence",
+      "basis": "about 27 % of municipal waste (Korean Ministry of Environment figure via Wikipedia)"
+    },
+    {
+      "item": "Recyclables share and capture rates",
+      "value": "recyclables 40 %; capture 90 % food, 85 % recyclables; sorting recovers 88 %",
+      "status": "assumption",
+      "basis": "context: Korea recycles about 59 % of household waste"
+    },
+    {
+      "item": "Residual sorting",
+      "value": "20 % to digester as organic fines, 10 % as recyclables",
+      "status": "assumption"
+    },
+    {
+      "item": "Food waste biogas yield",
+      "value": "642 m3 per tonne volatile solids x 0.85, 62 % methane",
+      "status": "evidence",
+      "basis": "Banks et al., source-segregated food waste digester; 0.85 derating assumed"
+    },
+    {
+      "item": "Sludge and fines biogas yield",
+      "value": "405 and 300 m3 per tonne volatile solids",
+      "status": "assumption"
+    },
+    {
+      "item": "CHP efficiency",
+      "value": "35 % electric, 50 % heat",
+      "status": "evidence",
+      "basis": "supplier figures (ENER-G leaflet)"
+    },
+    {
+      "item": "Collection electricity",
+      "value": 10,
+      "unit": "kWh/t",
+      "status": "assumption",
+      "basis": "electric carts; pneumatic variant assumed 80 kWh/t. A life-cycle study found pneumatic collection needs about 5x the energy of door-to-door"
+    },
+    {
+      "item": "Treatment electricity",
+      "value": "sorting 30, digestion and dewatering 20, composting 15 kWh/t",
+      "status": "assumption"
+    },
+    {
+      "item": "Harbor debris",
+      "value": 100,
+      "unit": "t/yr",
+      "status": "assumption",
+      "basis": "no local data found"
+    },
+    {
+      "item": "Solids contents",
+      "value": "food 24 %, fines 40 %, sludge 4.4 %, dewatered cake 25 %",
+      "status": "assumption"
+    },
+    {
+      "item": "Mass mapping",
+      "value": "1 m3 of sludge or centrate = 1 t",
+      "status": "assumption"
+    }
+  ],
+  "capacities": [
+    {
+      "twin": "FCE-AnaerobicDigester",
+      "capacity": 1000,
+      "unit": "m3",
+      "basis": "contents about 706 t at 25-day retention"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "capacity": 0.45,
+      "unit": "MW fuel input",
+      "electric": 158,
+      "electricUnit": "kW",
+      "holder": 1500,
+      "holderUnit": "m3"
+    },
+    {
+      "twin": "FCE-MaterialsRecoveryFacility",
+      "capacity": 20,
+      "unit": "t/day"
+    },
+    {
+      "twin": "FCE-DigestateCompostingHall",
+      "capacity": 10,
+      "unit": "t/day cake"
+    }
+  ],
+  "stocks": [
+    {
+      "twin": "FCE-MaterialsRecoveryFacility",
+      "stockKey": "baledRecyclables_start",
+      "value": 0.0,
+      "unit": "t",
+      "referenceTime": "design year day 0 (1 Jan 00:00), after one warm-up year",
+      "basis": "daily simulation, synthetic design year"
+    },
+    {
+      "twin": "FCE-MaterialsRecoveryFacility",
+      "stockKey": "baledRecyclables_end",
+      "value": 0.0,
+      "unit": "t",
+      "referenceTime": "design year day 365 (31 Dec 24:00)",
+      "basis": "daily simulation, synthetic design year"
+    },
+    {
+      "twin": "FCE-AnaerobicDigester",
+      "stockKey": "digesterContents_start",
+      "value": 706.4,
+      "unit": "t",
+      "referenceTime": "design year day 0 (1 Jan 00:00), after one warm-up year",
+      "basis": "daily simulation, synthetic design year"
+    },
+    {
+      "twin": "FCE-AnaerobicDigester",
+      "stockKey": "digesterContents_end",
+      "value": 706.4,
+      "unit": "t",
+      "referenceTime": "design year day 365 (31 Dec 24:00)",
+      "basis": "daily simulation, synthetic design year"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "stockKey": "storedBiogas_start",
+      "value": 0.0,
+      "unit": "m3",
+      "referenceTime": "design year day 0 (1 Jan 00:00), after one warm-up year",
+      "basis": "daily simulation, synthetic design year"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "stockKey": "storedBiogas_end",
+      "value": 0.0,
+      "unit": "m3",
+      "referenceTime": "design year day 365 (31 Dec 24:00)",
+      "basis": "daily simulation, synthetic design year"
+    },
+    {
+      "twin": "FCE-DigestateCompostingHall",
+      "stockKey": "maturingCompost_start",
+      "value": 257.6,
+      "unit": "t",
+      "referenceTime": "design year day 0 (1 Jan 00:00), after one warm-up year",
+      "basis": "daily simulation, synthetic design year"
+    },
+    {
+      "twin": "FCE-DigestateCompostingHall",
+      "stockKey": "maturingCompost_end",
+      "value": 258.1,
+      "unit": "t",
+      "referenceTime": "design year day 365 (31 Dec 24:00)",
+      "basis": "daily simulation, synthetic design year"
+    }
+  ],
+  "flows": [
+    {
+      "relationship": "FCE-rel-BuildingStock-AnaerobicDigester-foodWasteCollection",
+      "source": "FCE-BuildingStock",
+      "target": "FCE-AnaerobicDigester",
+      "flowKey": "foodWaste",
+      "value": 1158.6,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "27 % of waste, 90 % captured (assumed capture)"
+    },
+    {
+      "relationship": "FCE-rel-BuildingStock-ShellAndMineralWorks-shellCollection",
+      "source": "FCE-BuildingStock",
+      "target": "FCE-ShellAndMineralWorks",
+      "flowKey": "shells",
+      "value": 86.7,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "from the coupled materials model: 60 % of shells from shellfish eaten in the city (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-BuildingStock-MaterialsRecoveryFacility-dryWasteCollection",
+      "source": "FCE-BuildingStock",
+      "target": "FCE-MaterialsRecoveryFacility",
+      "flowKey": "sourceSeparatedRecyclables",
+      "value": 1742.4,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "recyclables 40 % of waste, 85 % captured; remainder mixed (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-BuildingStock-MaterialsRecoveryFacility-dryWasteCollection",
+      "source": "FCE-BuildingStock",
+      "target": "FCE-MaterialsRecoveryFacility",
+      "flowKey": "mixedResidualWaste",
+      "value": 2137.0,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "recyclables 40 % of waste, 85 % captured; remainder mixed (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-HarborDebrisCollectors-MaterialsRecoveryFacility-debrisLanding",
+      "source": "FCE-HarborDebrisCollectors",
+      "target": "FCE-MaterialsRecoveryFacility",
+      "flowKey": "marineDebris",
+      "value": 100.0,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "assumed 100 t/yr; no local data"
+    },
+    {
+      "relationship": "FCE-rel-MaterialsRecoveryFacility-MainlandRecyclingMarkets-recyclablesShipment",
+      "source": "FCE-MaterialsRecoveryFacility",
+      "target": "FCE-MainlandRecyclingMarkets",
+      "flowKey": "baledRecyclables",
+      "value": 1777.0,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "daily simulation, synthetic design year; weekly shipments"
+    },
+    {
+      "relationship": "FCE-rel-MaterialsRecoveryFacility-AnaerobicDigester-organicFines",
+      "source": "FCE-MaterialsRecoveryFacility",
+      "target": "FCE-AnaerobicDigester",
+      "flowKey": "organicFines",
+      "value": 427.4,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "20 % of mixed residual (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-MaterialsRecoveryFacility-MainlandDisposalFacility-residualShipment",
+      "source": "FCE-MaterialsRecoveryFacility",
+      "target": "FCE-MainlandDisposalFacility",
+      "flowKey": "residualWaste",
+      "value": 1775.0,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "daily simulation, synthetic design year"
+    },
+    {
+      "relationship": "FCE-rel-MainlandOrganicsDepot-AnaerobicDigester-organicsIntake",
+      "source": "FCE-MainlandOrganicsDepot",
+      "target": "FCE-AnaerobicDigester",
+      "flowKey": "externalOrganicWaste",
+      "value": 2600.0,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "design choice: 2,600 t/yr, sized to exceed stress-year disposal"
+    },
+    {
+      "relationship": "FCE-rel-WastewaterResourceRecoveryPlant-AnaerobicDigester-sludgeWater",
+      "source": "FCE-WastewaterResourceRecoveryPlant",
+      "target": "FCE-AnaerobicDigester",
+      "flowKey": "thickenedSludge",
+      "value": 7214.1,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "mass of the sludge stream; 4.4 % solids assumed; volume key waterInSludge is held by the water ledger"
+    },
+    {
+      "relationship": "FCE-rel-FloatingGreenhouses-AnaerobicDigester-cropResidues",
+      "source": "FCE-FloatingGreenhouses",
+      "target": "FCE-AnaerobicDigester",
+      "flowKey": "cropResidues",
+      "value": 112.0,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "from the coupled food model: 20 % of greenhouse yield (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-FoodHub-AnaerobicDigester-spoiledProduce",
+      "source": "FCE-FoodHub",
+      "target": "FCE-AnaerobicDigester",
+      "flowKey": "spoiledProduce",
+      "value": 13.6,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "from the coupled food model: 3 % of local vegetables (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-AnaerobicDigester-BiogasCHPUnit-biogasSupply",
+      "source": "FCE-AnaerobicDigester",
+      "target": "FCE-BiogasCHPUnit",
+      "flowKey": "biogas",
+      "value": 701.8,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "yield per tonne volatile solids; 1.2 kg/m3 and 6.18 kWh/m3 at 62 % methane"
+    },
+    {
+      "relationship": "FCE-rel-AnaerobicDigester-BiogasCHPUnit-biogasSupply",
+      "source": "FCE-AnaerobicDigester",
+      "target": "FCE-BiogasCHPUnit",
+      "flowKey": "biogasVolume",
+      "value": 584864.3,
+      "unit": "m3/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "yield per tonne volatile solids; 1.2 kg/m3 and 6.18 kWh/m3 at 62 % methane"
+    },
+    {
+      "relationship": "FCE-rel-AnaerobicDigester-BiogasCHPUnit-biogasSupply",
+      "source": "FCE-AnaerobicDigester",
+      "target": "FCE-BiogasCHPUnit",
+      "flowKey": "biogasEnergy",
+      "value": 3614.5,
+      "unit": "MWh_fuel/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "yield per tonne volatile solids; 1.2 kg/m3 and 6.18 kWh/m3 at 62 % methane"
+    },
+    {
+      "relationship": "FCE-rel-AnaerobicDigester-DigestateCompostingHall-digestate",
+      "source": "FCE-AnaerobicDigester",
+      "target": "FCE-DigestateCompostingHall",
+      "flowKey": "digestate",
+      "value": 10823.9,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "daily simulation, synthetic design year"
+    },
+    {
+      "relationship": "FCE-rel-BiogasCHPUnit-AnaerobicDigester-digesterHeating",
+      "source": "FCE-BiogasCHPUnit",
+      "target": "FCE-AnaerobicDigester",
+      "flowKey": "heat",
+      "value": 403.4,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "35 kWh_th per tonne of feed (heating 15 to 38 C plus 30 % losses)"
+    },
+    {
+      "relationship": "FCE-rel-PlatformGreenspace-DigestateCompostingHall-gardenWaste",
+      "source": "FCE-PlatformGreenspace",
+      "target": "FCE-DigestateCompostingHall",
+      "flowKey": "gardenWaste",
+      "value": 7.0,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "assumed 1.5 kg/m2/yr"
+    },
+    {
+      "relationship": "FCE-rel-DigestateCompostingHall-WastewaterResourceRecoveryPlant-centrateReturn",
+      "source": "FCE-DigestateCompostingHall",
+      "target": "FCE-WastewaterResourceRecoveryPlant",
+      "flowKey": "centrateMass",
+      "value": 8159.5,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "mass of the dewatering liquor; volume key centrate is held by the water ledger"
+    },
+    {
+      "relationship": "FCE-rel-DigestateCompostingHall-PlatformGreenspace-compostUse",
+      "source": "FCE-DigestateCompostingHall",
+      "target": "FCE-PlatformGreenspace",
+      "flowKey": "compost",
+      "value": 23.5,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "assumed 5 kg/m2/yr on 9,450 m2"
+    },
+    {
+      "relationship": "FCE-rel-DigestateCompostingHall-MainlandRecyclingMarkets-compostShipment",
+      "source": "FCE-DigestateCompostingHall",
+      "target": "FCE-MainlandRecyclingMarkets",
+      "flowKey": "compost",
+      "value": 1578.9,
+      "unit": "t/yr",
+      "timeBasis": "total over design year (365 days)",
+      "basis": "daily simulation, synthetic design year"
+    }
+  ],
+  "otherQuantities": [
+    {
+      "twin": "FCE-BuildingStock",
+      "key": "wasteGenerated",
+      "value": 5124.6,
+      "unit": "t/yr",
+      "note": "gain: 1.17 kg/person/day"
+    },
+    {
+      "twin": "FCE-DigestateCompostingHall",
+      "key": "compostingMassLoss",
+      "value": 1068.6,
+      "unit": "t/yr",
+      "note": "loss to atmosphere: water vapour and CO2, assumed 40 % of input"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "key": "biogasBurned",
+      "value": 584864.3,
+      "unit": "m3/yr",
+      "note": "leaves as exhaust gas"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "key": "biogasFlared",
+      "value": 0.0,
+      "unit": "m3/yr",
+      "note": "holder full"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "key": "fuelEnergyBurned",
+      "value": 3614.5,
+      "unit": "MWh_fuel/yr",
+      "note": "biogas energy converted"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "key": "electricityGenerated",
+      "value": 1265.1,
+      "unit": "MWh/yr",
+      "note": "35 % of fuel; recorded as chpSupply in the energy system"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "key": "heatRecovered",
+      "value": 1807.2,
+      "unit": "MWh_th/yr",
+      "note": "50 % of fuel"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "key": "heatAvailableForDistrictTank",
+      "value": 1403.8,
+      "unit": "MWh_th/yr",
+      "note": "heat recovered minus digester heating; energy ledger records what the tank accepted"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "key": "conversionLoss",
+      "value": 542.2,
+      "unit": "MWh_fuel/yr",
+      "note": "15 % of fuel"
+    }
+  ],
+  "electricityByStep_MWh_per_yr": {
+    "collection": 52.2,
+    "sorting": 119.4,
+    "digestionAndDewatering": 230.5,
+    "composting": 40.1
+  },
+  "kpi": {
+    "generated_t": 5124.6,
+    "recovered_t": 3379.4,
+    "disposal_t": 1775.0,
+    "externalIntake_t": 2700.0,
+    "netDisposalBurdenRemoved_t": 925.0,
+    "strictNet_t": -1675.0,
+    "diversionOfCityWaste": 0.667,
+    "centreElectricity_MWh": 442.2,
+    "chpElectricity_MWh": 1265.1,
+    "chpMinusCentre_MWh": 822.9
+  },
+  "coupling": {
+    "energy": {
+      "chpElectricityToMicrogrid_MWh": 1265.1,
+      "chpHeatAcceptedByTank_MWh_th": 1403.8,
+      "chpHeatNotAccepted_MWh_th": 0.0,
+      "resourceCentreElectricity_MWh": 442.2,
+      "energyNetExport_MWh": {
+        "beforeWaste": 11844.8,
+        "afterWasteOnly": 12921.6,
+        "withAllFourSystems": 11837.4,
+        "stressWithAllFourSystems": 2625.1
+      },
+      "note": "about 60 % of the biogas comes from imported mainland organics, so that share of CHP output is imported energy in feedstock form"
+    },
+    "water": {
+      "sludgeToDigester_m3": 7214.1,
+      "centrateReturned_m3": 8159.5,
+      "waterNetExport_m3": {
+        "beforeWaste": 84434.7,
+        "afterWaste": 91974.5
+      },
+      "waterElectricity_MWh": {
+        "beforeWaste": 1483.1,
+        "afterWaste": 1494.7
+      }
+    },
+    "sharedAssets": [
+      "FCE-BuildingStock",
+      "FCE-WastewaterResourceRecoveryPlant",
+      "FCE-PlatformGreenspace",
+      "FCE-Microgrid",
+      "FCE-HotWaterStorageTank",
+      "FCE-FloatingCityPlatforms"
+    ]
+  },
+  "variants": [
+    {
+      "variant": "W_selected",
+      "generated_t": 5124.6,
+      "disposal_t": 1775.0,
+      "recyclables_t": 1777.0,
+      "compost_t": 1602.4,
+      "externalIntake_t": 2700.0,
+      "netDisposalBurdenRemoved_t": 925.0,
+      "strictNet_t": -1675.0,
+      "diversionOfCityWaste": 0.667,
+      "chpElectricity_MWh": 1265.1,
+      "centreElectricity_MWh": 442.2,
+      "biogasFlared_m3": 0.0
+    },
+    {
+      "variant": "W_stress",
+      "generated_t": 5893.3,
+      "disposal_t": 2347.2,
+      "recyclables_t": 1779.1,
+      "compost_t": 1727.5,
+      "externalIntake_t": 2700.0,
+      "netDisposalBurdenRemoved_t": 352.8,
+      "strictNet_t": -2247.2,
+      "diversionOfCityWaste": 0.614,
+      "chpElectricity_MWh": 1298.2,
+      "centreElectricity_MWh": 479.1,
+      "biogasFlared_m3": 0.0
+    },
+    {
+      "variant": "W_no_external_organics",
+      "generated_t": 5124.6,
+      "disposal_t": 1775.0,
+      "recyclables_t": 1777.0,
+      "compost_t": 1037.0,
+      "externalIntake_t": 100.0,
+      "netDisposalBurdenRemoved_t": -1675.0,
+      "strictNet_t": -1675.0,
+      "diversionOfCityWaste": 0.667,
+      "chpElectricity_MWh": 587.4,
+      "centreElectricity_MWh": 376.1,
+      "biogasFlared_m3": 0.0
+    },
+    {
+      "variant": "W_pneumatic_collection",
+      "generated_t": 5124.6,
+      "disposal_t": 1775.0,
+      "recyclables_t": 1777.0,
+      "compost_t": 1602.4,
+      "externalIntake_t": 2700.0,
+      "netDisposalBurdenRemoved_t": 925.0,
+      "strictNet_t": -1675.0,
+      "diversionOfCityWaste": 0.667,
+      "chpElectricity_MWh": 1265.1,
+      "centreElectricity_MWh": 807.9,
+      "biogasFlared_m3": 0.0
+    },
+    {
+      "variant": "W_no_residual_sorting",
+      "generated_t": 5124.6,
+      "disposal_t": 2416.0,
+      "recyclables_t": 1563.3,
+      "compost_t": 1297.0,
+      "externalIntake_t": 2700.0,
+      "netDisposalBurdenRemoved_t": 284.0,
+      "strictNet_t": -2316.0,
+      "diversionOfCityWaste": 0.542,
+      "chpElectricity_MWh": 1198.5,
+      "centreElectricity_MWh": 426.0,
+      "biogasFlared_m3": 0.0
+    }
+  ],
+  "unresolved": [
+    {
+      "item": "Whether mainland organics intake displaces disposal",
+      "affects": "criterion B; food waste landfilling is banned in Korea and most is already recycled",
+      "status": "unresolved: criterion C fails without it"
+    },
+    {
+      "item": "Harbor debris quantity",
+      "affects": "criteria B and C",
+      "status": "unresolved: 100 t/yr is a placeholder"
+    },
+    {
+      "item": "Compost quality and legal use when sewage sludge is co-digested",
+      "affects": "1,560 t/yr compost export; separate digesters may be required",
+      "status": "unresolved"
+    },
+    {
+      "item": "Nutrient (N, P) and contaminant balances; ammonia load of centrate on the wastewater plant",
+      "affects": "water treatment sizing",
+      "status": "not modeled"
+    },
+    {
+      "item": "Greenspace mass balance",
+      "affects": "compost in, garden waste out",
+      "status": "not balanced: plant growth and soil stock not modeled; living biomass stock not quantified"
+    },
+    {
+      "item": "Odour, gas safety and space for a digester and gas holder on a dense platform",
+      "affects": "siting; a floating outpost may be needed",
+      "status": "untested"
+    },
+    {
+      "item": "Barge or truck logistics for about 16 t/day in and out",
+      "affects": "mobility and energy systems",
+      "status": "not modeled"
+    },
+    {
+      "item": "Cost and market prices for recyclables and compost",
+      "affects": "economic check",
+      "status": "not estimated"
+    },
+    {
+      "item": "Bulky, construction, hazardous and e-waste",
+      "affects": "scope",
+      "status": "excluded"
+    },
+    {
+      "item": "Exhaust and atmospheric losses",
+      "affects": "graph completeness",
+      "status": "schema limitation: no receiving asset twin, held in otherQuantities"
+    }
+  ]
+}

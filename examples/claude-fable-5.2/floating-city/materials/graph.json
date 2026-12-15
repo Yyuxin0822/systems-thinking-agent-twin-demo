@@ -1,0 +1,364 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@id": "dtmi:environmental:Twin;3",
+      "@type": "Interface",
+      "@context": "dtmi:dtdl:context;2",
+      "displayName": "Twin",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string"
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "quantity",
+              "schema": {
+                "@type": "Object",
+                "fields": [
+                  {
+                    "name": "value",
+                    "schema": "double"
+                  },
+                  {
+                    "name": "unit",
+                    "schema": "string"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string"
+        },
+        {
+          "@type": "Relationship",
+          "name": "contains",
+          "target": "dtmi:environmental:Twin;3"
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:environmental:Twin;3",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string"
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "quantityName",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "quantity",
+                  "schema": {
+                    "@type": "Object",
+                    "fields": [
+                      {
+                        "name": "value",
+                        "schema": "double"
+                      },
+                      {
+                        "name": "unit",
+                        "schema": "string"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "dtmi:environmental:InputTwin;3",
+      "@type": "Interface",
+      "@context": "dtmi:dtdl:context;2",
+      "displayName": "InputTwin",
+      "extends": "dtmi:environmental:Twin;3"
+    },
+    {
+      "@id": "dtmi:environmental:ProcessTwin;3",
+      "@type": "Interface",
+      "@context": "dtmi:dtdl:context;2",
+      "displayName": "ProcessTwin",
+      "extends": "dtmi:environmental:Twin;3"
+    },
+    {
+      "@id": "dtmi:environmental:OutputTwin;3",
+      "@type": "Interface",
+      "@context": "dtmi:dtdl:context;2",
+      "displayName": "OutputTwin",
+      "extends": "dtmi:environmental:Twin;3"
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "FCE-BuildingStock",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "All-electric building stock (189,000 m2 GFA)",
+        "system": "Energy; Water; Waste; Food; Materials",
+        "stock": {
+          "materialBuildingFabric_start": {
+            "value": 132300.0,
+            "unit": "t"
+          },
+          "materialBuildingFabric_end": {
+            "value": 132300.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-MainlandRecyclingMarkets",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Mainland recycling and compost markets (off-site)",
+        "system": "Waste"
+      },
+      {
+        "$dtId": "FCE-MainlandDisposalFacility",
+        "$metadata": {
+          "$model": "dtmi:environmental:OutputTwin;3"
+        },
+        "name": "Mainland waste incinerator and landfill (off-site)",
+        "system": "Waste"
+      },
+      {
+        "$dtId": "FCE-ReuseAndFabricationWorkshop",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Reuse, repair and fabrication workshop with component store and materials-passport register",
+        "system": "Materials",
+        "stock": {
+          "materialComponentInventory_start": {
+            "value": 249.3,
+            "unit": "t"
+          },
+          "materialComponentInventory_end": {
+            "value": 249.3,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-ShellAndMineralWorks",
+        "$metadata": {
+          "$model": "dtmi:environmental:ProcessTwin;3"
+        },
+        "name": "Shell and mineral aggregate works",
+        "system": "Materials"
+      },
+      {
+        "$dtId": "FCE-MineralAccretionFrames",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Electro-accretion frames hung under the outposts (5,000 m2 of mesh)",
+        "system": "Materials",
+        "stock": {
+          "materialAccretedMineral_start": {
+            "value": 50.0,
+            "unit": "t"
+          },
+          "materialAccretedMineral_end": {
+            "value": 50.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "FCE-MainlandMaterialsSuppliers",
+        "$metadata": {
+          "$model": "dtmi:environmental:InputTwin;3"
+        },
+        "name": "Mainland goods and building-material suppliers (off-site)",
+        "system": "Materials"
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "FCE-rel-MainlandMaterialsSuppliers-BuildingStock-goodsAndMaterialsImport",
+        "$sourceId": "FCE-MainlandMaterialsSuppliers",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "goodsAndMaterialsImport",
+        "system": "Materials",
+        "flow": {
+          "consumerGoodsAndPackaging": {
+            "value": 3741.0,
+            "unit": "t/yr"
+          },
+          "durableGoods": {
+            "value": 216.0,
+            "unit": "t/yr"
+          },
+          "maintenanceMaterials": {
+            "value": 590.9,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MainlandMaterialsSuppliers-ReuseAndFabricationWorkshop-equipmentReplacement",
+        "$sourceId": "FCE-MainlandMaterialsSuppliers",
+        "$targetId": "FCE-ReuseAndFabricationWorkshop",
+        "$relationshipName": "flowsTo",
+        "name": "equipmentReplacement",
+        "system": "Materials",
+        "flow": {
+          "replacementEquipment": {
+            "value": 98.4,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-BuildingStock-ReuseAndFabricationWorkshop-takeOut",
+        "$sourceId": "FCE-BuildingStock",
+        "$targetId": "FCE-ReuseAndFabricationWorkshop",
+        "$relationshipName": "flowsTo",
+        "name": "takeOut",
+        "system": "Materials",
+        "flow": {
+          "durableGoods": {
+            "value": 360.0,
+            "unit": "t/yr"
+          },
+          "constructionTakeOut": {
+            "value": 1058.4,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReuseAndFabricationWorkshop-BuildingStock-reuseReturn",
+        "$sourceId": "FCE-ReuseAndFabricationWorkshop",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "reuseReturn",
+        "system": "Materials",
+        "flow": {
+          "repairedGoods": {
+            "value": 144.0,
+            "unit": "t/yr"
+          },
+          "reclaimedComponents": {
+            "value": 317.5,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReuseAndFabricationWorkshop-MainlandRecyclingMarkets-secondaryMaterials",
+        "$sourceId": "FCE-ReuseAndFabricationWorkshop",
+        "$targetId": "FCE-MainlandRecyclingMarkets",
+        "$relationshipName": "flowsTo",
+        "name": "secondaryMaterials",
+        "system": "Materials",
+        "flow": {
+          "durables": {
+            "value": 162.0,
+            "unit": "t/yr"
+          },
+          "constructionMaterials": {
+            "value": 582.1,
+            "unit": "t/yr"
+          },
+          "endOfLifeEquipment": {
+            "value": 88.6,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ReuseAndFabricationWorkshop-MainlandDisposalFacility-workshopResidual",
+        "$sourceId": "FCE-ReuseAndFabricationWorkshop",
+        "$targetId": "FCE-MainlandDisposalFacility",
+        "$relationshipName": "flowsTo",
+        "name": "workshopResidual",
+        "system": "Materials",
+        "flow": {
+          "residual": {
+            "value": 222.6,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-MineralAccretionFrames-ShellAndMineralWorks-mineralHarvest",
+        "$sourceId": "FCE-MineralAccretionFrames",
+        "$targetId": "FCE-ShellAndMineralWorks",
+        "$relationshipName": "flowsTo",
+        "name": "mineralHarvest",
+        "system": "Materials",
+        "flow": {
+          "accretedMineral": {
+            "value": 100.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ShellAndMineralWorks-BuildingStock-aggregateSupply",
+        "$sourceId": "FCE-ShellAndMineralWorks",
+        "$targetId": "FCE-BuildingStock",
+        "$relationshipName": "flowsTo",
+        "name": "aggregateSupply",
+        "system": "Materials",
+        "flow": {
+          "shellAndMineralAggregate": {
+            "value": 150.0,
+            "unit": "t/yr"
+          }
+        }
+      },
+      {
+        "$relationshipId": "FCE-rel-ShellAndMineralWorks-MainlandRecyclingMarkets-aggregateExport",
+        "$sourceId": "FCE-ShellAndMineralWorks",
+        "$targetId": "FCE-MainlandRecyclingMarkets",
+        "$relationshipName": "flowsTo",
+        "name": "aggregateExport",
+        "system": "Materials",
+        "flow": {
+          "shellAndMineralAggregate": {
+            "value": 27.4,
+            "unit": "t/yr"
+          }
+        }
+      }
+    ]
+  }
+}

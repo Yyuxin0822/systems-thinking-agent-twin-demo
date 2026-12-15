@@ -1,0 +1,878 @@
+{
+  "design": "Net-positive energy system for a 6.3 ha floating city of 12,000 people",
+  "idPrefix": "FCE-",
+  "goal": {
+    "resource": "electricity (all-electric city; site energy)",
+    "criterion": "annual electricity exported across the boundary exceeds annual electricity imported, in a typical year and in the stress year",
+    "accountingPeriod": "one design year, 8,760 hourly steps (synthetic weather and load shapes)",
+    "boundary": "the 6.3 ha platforms plus two dedicated generation assets outside the platforms (floating PV array, offshore wind turbine). Mainland grid and harbor water body are outside the boundary; exchanges with them are recorded as flows.",
+    "scope": "operational energy only; embodied energy, food production and construction are excluded"
+  },
+  "boundaryStatus": {
+    "FCE-FloatingPVArray": "outside the 6.3 ha, inside the accounting boundary",
+    "FCE-OffshoreWindTurbine": "off-site, inside the accounting boundary",
+    "FCE-MainlandGrid": "outside the boundary (role recorded as Output; also supplies imports)",
+    "FCE-HarborWaterBody": "outside the boundary (environmental heat source and sink)"
+  },
+  "assumptions": [
+    {
+      "item": "Setting",
+      "value": "Busan North Port, Korea (35.1 N)",
+      "status": "assumption",
+      "basis": "brief gives no location; 6.3 ha / 12,000 people matches the published OCEANIX Busan prototype"
+    },
+    {
+      "item": "PV specific yield",
+      "value": 1200,
+      "unit": "kWh/kWp/yr",
+      "status": "evidence",
+      "basis": "Kim, Shin & Yoon (2014): 1,193.5 kWh/kWp/yr for Busan on a horizontal plane"
+    },
+    {
+      "item": "PV seasonal shape",
+      "value": "spring 5.33, summer 5.29, autumn 3.67, winter 3.25 kWh/kW/day (ratios only)",
+      "status": "evidence",
+      "basis": "profilesolar.com Busan page (NASA POWER)"
+    },
+    {
+      "item": "Wind capacity factor",
+      "value": 0.3,
+      "status": "assumption",
+      "basis": "no measured value found for the Busan coast; stress case uses 0.25"
+    },
+    {
+      "item": "Gross floor area",
+      "value": 189000,
+      "unit": "m2",
+      "status": "assumption",
+      "basis": "FAR 3.0 = 50 % coverage x 6 levels; published concept is low-rise"
+    },
+    {
+      "item": "Lighting, appliances, cooking",
+      "value": "950 kWh/person/yr residential + 60 kWh/m2/yr on 30 % non-residential GFA",
+      "status": "assumption",
+      "basis": "benchmark: Korean household electricity 1,354 kWh/person in 2016 (Statista)"
+    },
+    {
+      "item": "Cooling demand",
+      "value": 35,
+      "unit": "kWh_th/m2/yr",
+      "status": "assumption",
+      "basis": "cross-check: KEPCO per-capita cooling electricity 191.5 kWh (Korea Herald, 2026)"
+    },
+    {
+      "item": "Space heating demand",
+      "value": 25,
+      "unit": "kWh_th/m2/yr",
+      "status": "assumption",
+      "basis": "high-performance envelope"
+    },
+    {
+      "item": "Domestic hot water",
+      "value": "40 L/person/day heated by 40 K",
+      "status": "assumption"
+    },
+    {
+      "item": "Water works electricity",
+      "value": "taken from the coupled water model (ledger-water.json)",
+      "status": "calculation",
+      "basis": "replaces the earlier 150 L/person/day x 4.5 kWh/m3 placeholder (2,957 MWh/yr)"
+    },
+    {
+      "item": "Mobility charging",
+      "value": 250,
+      "unit": "kWh/person/yr",
+      "status": "assumption"
+    },
+    {
+      "item": "Platform marine systems",
+      "value": 1000,
+      "unit": "MWh/yr",
+      "status": "assumption"
+    },
+    {
+      "item": "Heat pump COP",
+      "value": "heating and hot water 3.3; cooling 6.0",
+      "status": "assumption"
+    },
+    {
+      "item": "Losses",
+      "value": "distribution 3 %; battery 95 % one-way; thermal network 5 %; tank 0.02 %/h; floating PV cable 1 %; wind cable 3 %",
+      "status": "assumption"
+    },
+    {
+      "item": "Floating PV density",
+      "value": 1.0,
+      "unit": "MWp/ha",
+      "status": "assumption"
+    },
+    {
+      "item": "Weather and load time series",
+      "value": "synthetic hourly shapes scaled to the annual totals above",
+      "status": "assumption",
+      "basis": "not measured data; see simulate.py"
+    }
+  ],
+  "capacities": [
+    {
+      "twin": "FCE-PlatformPV",
+      "capacity": 5.29,
+      "unit": "MWp",
+      "basis": "roofs 31500 m2 x 65 % usable + canopies over 15 % of open deck = 25,200 m2 x 0.21 kWp/m2"
+    },
+    {
+      "twin": "FCE-FloatingPVArray",
+      "capacity": 10.0,
+      "unit": "MWp",
+      "basis": "about 10 ha of water at an assumed 1 MWp/ha"
+    },
+    {
+      "twin": "FCE-OffshoreWindTurbine",
+      "capacity": 8.0,
+      "unit": "MW",
+      "basis": "one turbine; capacity factor 0.30 assumed, no site data"
+    },
+    {
+      "twin": "FCE-BatteryStorage",
+      "capacity": 40.0,
+      "unit": "MWh",
+      "power": 10.0,
+      "powerUnit": "MW",
+      "basis": "usable 10-100 % state of charge"
+    },
+    {
+      "twin": "FCE-HotWaterStorageTank",
+      "capacity": 69.8,
+      "unit": "MWh_th",
+      "basis": "2,000 m3, 30 K usable"
+    },
+    {
+      "twin": "FCE-ChilledWaterStorageTank",
+      "capacity": 27.9,
+      "unit": "MWh_th",
+      "basis": "3,000 m3, 8 K usable"
+    },
+    {
+      "twin": "FCE-SeawaterHeatPumpStation",
+      "capacity": 8.0,
+      "unit": "MW_th heating",
+      "coolingCapacity": 7.0,
+      "coolingUnit": "MW_th",
+      "basis": "simulated peaks 8.0 / 7.0 MW_th; sized for stress case"
+    },
+    {
+      "twin": "FCE-MainlandGrid",
+      "capacity": 12.0,
+      "unit": "MW interconnection",
+      "basis": "assumed link rating"
+    }
+  ],
+  "stocks": [
+    {
+      "twin": "FCE-BatteryStorage",
+      "stockKey": "storedElectricity_start",
+      "value": 20.0,
+      "unit": "MWh",
+      "referenceTime": "design year hour 0 (1 Jan 00:00)",
+      "basis": "assumed 50 % state of charge"
+    },
+    {
+      "twin": "FCE-BatteryStorage",
+      "stockKey": "storedElectricity_end",
+      "value": 4.0,
+      "unit": "MWh",
+      "referenceTime": "design year hour 8760 (31 Dec 24:00)",
+      "basis": "hourly simulation result"
+    },
+    {
+      "twin": "FCE-HotWaterStorageTank",
+      "stockKey": "storedHeat_start",
+      "value": 34.9,
+      "unit": "MWh_th",
+      "referenceTime": "design year hour 0 (1 Jan 00:00)",
+      "basis": "assumed 50 % charged"
+    },
+    {
+      "twin": "FCE-HotWaterStorageTank",
+      "stockKey": "storedHeat_end",
+      "value": 0.0,
+      "unit": "MWh_th",
+      "referenceTime": "design year hour 8760 (31 Dec 24:00)",
+      "basis": "hourly simulation result"
+    },
+    {
+      "twin": "FCE-HotWaterStorageTank",
+      "stockKey": "storedWater",
+      "value": 2000.0,
+      "unit": "m3",
+      "referenceTime": "constant through design year",
+      "basis": "tank fill volume; capacity = 2,000 m3 x 1.163 kWh/m3K x 30 K"
+    },
+    {
+      "twin": "FCE-ChilledWaterStorageTank",
+      "stockKey": "storedCoolingEnergy_start",
+      "value": 13.9,
+      "unit": "MWh_th",
+      "referenceTime": "design year hour 0 (1 Jan 00:00)",
+      "basis": "assumed 50 % charged"
+    },
+    {
+      "twin": "FCE-ChilledWaterStorageTank",
+      "stockKey": "storedCoolingEnergy_end",
+      "value": 27.7,
+      "unit": "MWh_th",
+      "referenceTime": "design year hour 8760 (31 Dec 24:00)",
+      "basis": "hourly simulation result"
+    },
+    {
+      "twin": "FCE-ChilledWaterStorageTank",
+      "stockKey": "storedWater",
+      "value": 3000.0,
+      "unit": "m3",
+      "referenceTime": "constant through design year",
+      "basis": "tank fill volume; capacity = 3,000 m3 x 1.163 kWh/m3K x 8 K"
+    }
+  ],
+  "flows": [
+    {
+      "relationship": "FCE-rel-PlatformPV-Microgrid-pvSupply",
+      "source": "FCE-PlatformPV",
+      "target": "FCE-Microgrid",
+      "flowKey": "electricity",
+      "value": 6348.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year"
+    },
+    {
+      "relationship": "FCE-rel-FloatingPVArray-Microgrid-floatingPvSupply",
+      "source": "FCE-FloatingPVArray",
+      "target": "FCE-Microgrid",
+      "flowKey": "electricity",
+      "value": 11773.8,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year; net of 1 % cable loss and curtailment"
+    },
+    {
+      "relationship": "FCE-rel-OffshoreWindTurbine-Microgrid-windSupply",
+      "source": "FCE-OffshoreWindTurbine",
+      "target": "FCE-Microgrid",
+      "flowKey": "electricity",
+      "value": 20393.3,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year; net of 3 % export-cable loss"
+    },
+    {
+      "relationship": "FCE-rel-MainlandGrid-Microgrid-gridImport",
+      "source": "FCE-MainlandGrid",
+      "target": "FCE-Microgrid",
+      "flowKey": "electricity",
+      "value": 1486.3,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year"
+    },
+    {
+      "relationship": "FCE-rel-MainlandGrid-Microgrid-gridImport",
+      "source": "FCE-MainlandGrid",
+      "target": "FCE-Microgrid",
+      "flowKey": "peakPower",
+      "value": 4.6,
+      "unit": "MW",
+      "timeBasis": "maximum hourly mean within design year",
+      "basis": "hourly simulation, synthetic design year"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-MainlandGrid-gridExport",
+      "source": "FCE-Microgrid",
+      "target": "FCE-MainlandGrid",
+      "flowKey": "electricity",
+      "value": 13323.8,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year; capped at 12 MW link"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-MainlandGrid-gridExport",
+      "source": "FCE-Microgrid",
+      "target": "FCE-MainlandGrid",
+      "flowKey": "peakPower",
+      "value": 12.0,
+      "unit": "MW",
+      "timeBasis": "maximum hourly mean within design year",
+      "basis": "hourly simulation, synthetic design year; capped at 12 MW link"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-BatteryStorage-batteryCharge",
+      "source": "FCE-Microgrid",
+      "target": "FCE-BatteryStorage",
+      "flowKey": "electricity",
+      "value": 3350.5,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year"
+    },
+    {
+      "relationship": "FCE-rel-BatteryStorage-Microgrid-batteryDischarge",
+      "source": "FCE-BatteryStorage",
+      "target": "FCE-Microgrid",
+      "flowKey": "electricity",
+      "value": 3039.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-BuildingStock-buildingSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-BuildingStock",
+      "flowKey": "electricity",
+      "value": 14802.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "demand assumption: lighting, appliances, cooking, ventilation"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-WaterWorks-waterWorksSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-WaterWorks",
+      "flowKey": "electricity",
+      "value": 1494.7,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "from the coupled water model (ledger-water.json, electricityByPlant)"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-MobilityChargingDepot-chargingSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-MobilityChargingDepot",
+      "flowKey": "electricity",
+      "value": 3000.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "demand assumption: 250 kWh/person/yr"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-PlatformMarineSystems-platformSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-PlatformMarineSystems",
+      "flowKey": "electricity",
+      "value": 1000.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "demand assumption"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-SeawaterHeatPumpStation-heatPumpSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-SeawaterHeatPumpStation",
+      "flowKey": "electricityForHeating",
+      "value": 4017.8,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year; COP 3.3 heating/DHW, COP 6.0 cooling (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-SeawaterHeatPumpStation-heatPumpSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-SeawaterHeatPumpStation",
+      "flowKey": "electricityForCooling",
+      "value": 1169.8,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year; COP 3.3 heating/DHW, COP 6.0 cooling (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-BiogasCHPUnit-Microgrid-chpSupply",
+      "source": "FCE-BiogasCHPUnit",
+      "target": "FCE-Microgrid",
+      "flowKey": "electricity",
+      "value": 1265.1,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "from the coupled waste model (ledger-waste.json); part of the feedstock is imported mainland organic waste"
+    },
+    {
+      "relationship": "FCE-rel-BiogasCHPUnit-HotWaterStorageTank-chpHeat",
+      "source": "FCE-BiogasCHPUnit",
+      "target": "FCE-HotWaterStorageTank",
+      "flowKey": "heat",
+      "value": 1403.8,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "CHP heat left after digester heating, as accepted by the tank in the hourly simulation"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-ResourceRecoveryCentre-resourceCentreSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-ResourceRecoveryCentre",
+      "flowKey": "electricity",
+      "value": 442.2,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "from the coupled waste model: collection, sorting, digestion, composting"
+    },
+    {
+      "relationship": "FCE-rel-HarborWaterBody-SeawaterHeatPumpStation-seawaterHeatExtraction",
+      "source": "FCE-HarborWaterBody",
+      "target": "FCE-SeawaterHeatPumpStation",
+      "flowKey": "ambientHeat",
+      "value": 9240.8,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "heat made minus compressor electricity"
+    },
+    {
+      "relationship": "FCE-rel-SeawaterHeatPumpStation-HotWaterStorageTank-heatProduction",
+      "source": "FCE-SeawaterHeatPumpStation",
+      "target": "FCE-HotWaterStorageTank",
+      "flowKey": "heat",
+      "value": 13258.6,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year"
+    },
+    {
+      "relationship": "FCE-rel-HotWaterStorageTank-BuildingStock-heatDelivery",
+      "source": "FCE-HotWaterStorageTank",
+      "target": "FCE-BuildingStock",
+      "flowKey": "spaceHeating",
+      "value": 4725.0,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "demand assumption; delivered after 5 % network loss"
+    },
+    {
+      "relationship": "FCE-rel-HotWaterStorageTank-BuildingStock-heatDelivery",
+      "source": "FCE-HotWaterStorageTank",
+      "target": "FCE-BuildingStock",
+      "flowKey": "domesticHotWater",
+      "value": 8148.7,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "demand assumption; delivered after 5 % network loss"
+    },
+    {
+      "relationship": "FCE-rel-HotWaterStorageTank-FloatingGreenhouses-greenhouseHeating",
+      "source": "FCE-HotWaterStorageTank",
+      "target": "FCE-FloatingGreenhouses",
+      "flowKey": "heat",
+      "value": 1000.0,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "from the coupled food model: 50 kWh_th/m2/yr, winter-shaped (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-FloatingGreenhouses-greenhouseSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-FloatingGreenhouses",
+      "flowKey": "electricity",
+      "value": 400.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "from the coupled food model: 20 kWh/m2/yr (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-FoodHub-foodHubSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-FoodHub",
+      "flowKey": "electricity",
+      "value": 230.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "from the coupled food model: cold chain, kitchens, workboat charging (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-ReuseAndFabricationWorkshop-workshopSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-ReuseAndFabricationWorkshop",
+      "flowKey": "electricity",
+      "value": 150.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "from the coupled materials model (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-ShellAndMineralWorks-mineralWorksSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-ShellAndMineralWorks",
+      "flowKey": "electricity",
+      "value": 20.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "from the coupled materials model (assumed)"
+    },
+    {
+      "relationship": "FCE-rel-Microgrid-MineralAccretionFrames-accretionSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-MineralAccretionFrames",
+      "flowKey": "electricity",
+      "value": 100.0,
+      "unit": "MWh/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "from the coupled materials model: 1 kg accreted per kWh"
+    },
+    {
+      "relationship": "FCE-rel-BuildingStock-ChilledWaterStorageTank-coolingReturn",
+      "source": "FCE-BuildingStock",
+      "target": "FCE-ChilledWaterStorageTank",
+      "flowKey": "heatRemovedFromBuildings",
+      "value": 6615.0,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "cooling demand assumption; heat physically flows from buildings to the chilled loop"
+    },
+    {
+      "relationship": "FCE-rel-ChilledWaterStorageTank-SeawaterHeatPumpStation-chillerLoad",
+      "source": "FCE-ChilledWaterStorageTank",
+      "target": "FCE-SeawaterHeatPumpStation",
+      "flowKey": "heat",
+      "value": 7019.0,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "hourly simulation, synthetic design year"
+    },
+    {
+      "relationship": "FCE-rel-SeawaterHeatPumpStation-HarborWaterBody-heatRejection",
+      "source": "FCE-SeawaterHeatPumpStation",
+      "target": "FCE-HarborWaterBody",
+      "flowKey": "rejectedHeat",
+      "value": 8188.8,
+      "unit": "MWh_th/yr",
+      "timeBasis": "total over design year (8,760 h)",
+      "basis": "chiller load plus compressor electricity"
+    }
+  ],
+  "grossGeneration": [
+    {
+      "twin": "FCE-PlatformPV",
+      "key": "grossGeneration",
+      "value": 6348.0,
+      "unit": "MWh/yr"
+    },
+    {
+      "twin": "FCE-FloatingPVArray",
+      "key": "grossGeneration",
+      "value": 12000.0,
+      "unit": "MWh/yr"
+    },
+    {
+      "twin": "FCE-OffshoreWindTurbine",
+      "key": "grossGeneration",
+      "value": 21024.0,
+      "unit": "MWh/yr"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "key": "grossGeneration",
+      "value": 1265.1,
+      "unit": "MWh/yr"
+    }
+  ],
+  "lossesAndGains": [
+    {
+      "twin": "FCE-Microgrid",
+      "key": "distributionAndConversionLoss",
+      "value": 804.8,
+      "unit": "MWh/yr",
+      "destination": "ambient air (no receiving asset twin)",
+      "basis": "assumed 3 % of delivered electricity"
+    },
+    {
+      "twin": "FCE-BatteryStorage",
+      "key": "roundTripLoss",
+      "value": 327.5,
+      "unit": "MWh/yr",
+      "destination": "ambient air (no receiving asset twin)",
+      "basis": "assumed 95 % one-way efficiency"
+    },
+    {
+      "twin": "FCE-FloatingPVArray",
+      "key": "cableLoss",
+      "value": 120.0,
+      "unit": "MWh/yr",
+      "destination": "seawater/ambient",
+      "basis": "assumed 1 %"
+    },
+    {
+      "twin": "FCE-FloatingPVArray",
+      "key": "curtailedGeneration",
+      "value": 106.2,
+      "unit": "MWh/yr",
+      "destination": "not generated",
+      "basis": "hourly simulation, synthetic design year; export above 12 MW link"
+    },
+    {
+      "twin": "FCE-OffshoreWindTurbine",
+      "key": "exportCableLoss",
+      "value": 630.7,
+      "unit": "MWh/yr",
+      "destination": "seawater/ambient",
+      "basis": "assumed 3 %"
+    },
+    {
+      "twin": "FCE-HotWaterStorageTank",
+      "key": "networkHeatLoss",
+      "value": 730.2,
+      "unit": "MWh_th/yr",
+      "destination": "ambient",
+      "basis": "assumed 5 % of tank discharge"
+    },
+    {
+      "twin": "FCE-HotWaterStorageTank",
+      "key": "tankStandingLoss",
+      "value": 93.4,
+      "unit": "MWh_th/yr",
+      "destination": "ambient",
+      "basis": "assumed 0.02 %/h of stored heat"
+    },
+    {
+      "twin": "FCE-BiogasCHPUnit",
+      "key": "chpHeatNotAccepted",
+      "value": 0.0,
+      "unit": "MWh_th/yr",
+      "destination": "ambient (tank full)",
+      "basis": "hourly simulation, synthetic design year"
+    },
+    {
+      "twin": "FCE-ChilledWaterStorageTank",
+      "key": "networkHeatGain",
+      "value": 348.2,
+      "unit": "MWh_th/yr",
+      "destination": "from ambient into chilled loop",
+      "basis": "assumed 5 % of tank discharge"
+    },
+    {
+      "twin": "FCE-ChilledWaterStorageTank",
+      "key": "tankStandingGain",
+      "value": 42.0,
+      "unit": "MWh_th/yr",
+      "destination": "from ambient into tank",
+      "basis": "assumed 0.02 %/h of stored cooling energy"
+    }
+  ],
+  "demandTotals": {
+    "electricityEndUse_MWh": 26826.5,
+    "perCapita_kWh": 2236,
+    "coolingDemand_MWh_th": 6615.0,
+    "spaceHeatingDemand_MWh_th": 4725.0,
+    "hotWaterDemand_MWh_th": 8148.7,
+    "waterVolume_m3": 516907.9
+  },
+  "kpi": {
+    "netExport_MWh": 11837.4,
+    "exportToImportRatio": 8.96,
+    "netSurplusShareOfConsumption": 0.441,
+    "selfSufficiency": 0.946,
+    "onPlatformPvShareOfConsumption": 0.237,
+    "peakLoad_MW": 7.06,
+    "peakImport_MW": 4.65,
+    "peakExport_MW": 12.0
+  },
+  "spatial": {
+    "platformArea_m2": 63000,
+    "peoplePerHectare": 1905,
+    "grossFloorAreaPerPerson_m2": 15.75,
+    "platformPvArea_m2": 25200,
+    "platformPvShareOfPlatformArea": 0.4,
+    "floatingPvWaterArea_ha": 10.0,
+    "floatingPvAreaRelativeToPlatforms": 1.59,
+    "thermalStorageWaterMass_t": 5000
+  },
+  "variants": [
+    {
+      "variant": "R_selected",
+      "windMW": 8.0,
+      "floatingPvMWp": 10.0,
+      "batteryMWh": 40.0,
+      "consumptionMWh": 26826.5,
+      "grossGenerationMWh": 40637.1,
+      "importMWh": 1486.3,
+      "exportMWh": 13323.8,
+      "curtailedMWh": 106.2,
+      "netExportMWh": 11837.4,
+      "selfSufficiency": 0.946,
+      "batteryEquivalentCycles": 89,
+      "unmetThermalMWh_th": 0.0
+    },
+    {
+      "variant": "R_stress",
+      "windMW": 8.0,
+      "floatingPvMWp": 10.0,
+      "batteryMWh": 40.0,
+      "consumptionMWh": 30748.0,
+      "grossGenerationMWh": 35298.3,
+      "importMWh": 4694.0,
+      "exportMWh": 7319.1,
+      "curtailedMWh": 20.9,
+      "netExportMWh": 2625.1,
+      "selfSufficiency": 0.852,
+      "batteryEquivalentCycles": 89,
+      "unmetThermalMWh_th": 0.0
+    },
+    {
+      "variant": "B0_initial",
+      "windMW": 6.0,
+      "floatingPvMWp": 9.0,
+      "batteryMWh": 40.0,
+      "consumptionMWh": 26823.8,
+      "grossGenerationMWh": 34181.1,
+      "importMWh": 2238.0,
+      "exportMWh": 7858.3,
+      "curtailedMWh": 10.6,
+      "netExportMWh": 5620.2,
+      "selfSufficiency": 0.919,
+      "batteryEquivalentCycles": 97,
+      "unmetThermalMWh_th": 0.0
+    },
+    {
+      "variant": "B0_initial_stress",
+      "windMW": 6.0,
+      "floatingPvMWp": 9.0,
+      "batteryMWh": 40.0,
+      "consumptionMWh": 30741.5,
+      "grossGenerationMWh": 29838.3,
+      "importMWh": 6144.8,
+      "exportMWh": 3510.5,
+      "curtailedMWh": 0.4,
+      "netExportMWh": -2634.3,
+      "selfSufficiency": 0.806,
+      "batteryEquivalentCycles": 81,
+      "unmetThermalMWh_th": 0.0
+    },
+    {
+      "variant": "A_pv_only",
+      "windMW": 0.0,
+      "floatingPvMWp": 27.5,
+      "batteryMWh": 40.0,
+      "consumptionMWh": 26823.2,
+      "grossGenerationMWh": 40613.1,
+      "importMWh": 2196.4,
+      "exportMWh": 12180.9,
+      "curtailedMWh": 1842.8,
+      "netExportMWh": 9984.5,
+      "selfSufficiency": 0.92,
+      "batteryEquivalentCycles": 229,
+      "unmetThermalMWh_th": 0.0
+    },
+    {
+      "variant": "R_bess20",
+      "windMW": 8.0,
+      "floatingPvMWp": 10.0,
+      "batteryMWh": 20.0,
+      "consumptionMWh": 26826.5,
+      "grossGenerationMWh": 40637.1,
+      "importMWh": 2165.1,
+      "exportMWh": 14067.5,
+      "curtailedMWh": 106.2,
+      "netExportMWh": 11902.3,
+      "selfSufficiency": 0.922,
+      "batteryEquivalentCycles": 138,
+      "unmetThermalMWh_th": 0.0
+    },
+    {
+      "variant": "R_no_thermal_shift",
+      "windMW": 8.0,
+      "floatingPvMWp": 10.0,
+      "batteryMWh": 40.0,
+      "consumptionMWh": 26800.1,
+      "grossGenerationMWh": 40637.1,
+      "importMWh": 1961.6,
+      "exportMWh": 13713.0,
+      "curtailedMWh": 106.9,
+      "netExportMWh": 11751.4,
+      "selfSufficiency": 0.929,
+      "batteryEquivalentCycles": 119,
+      "unmetThermalMWh_th": 0.0
+    },
+    {
+      "variant": "R_seed2",
+      "windMW": 8.0,
+      "floatingPvMWp": 10.0,
+      "batteryMWh": 40.0,
+      "consumptionMWh": 26827.7,
+      "grossGenerationMWh": 40637.1,
+      "importMWh": 1555.3,
+      "exportMWh": 13359.3,
+      "curtailedMWh": 119.2,
+      "netExportMWh": 11803.9,
+      "selfSufficiency": 0.944,
+      "batteryEquivalentCycles": 94,
+      "unmetThermalMWh_th": 0.0
+    },
+    {
+      "variant": "R_wind_outage_year",
+      "windMW": 0.0,
+      "floatingPvMWp": 10.0,
+      "batteryMWh": 40.0,
+      "consumptionMWh": 26817.3,
+      "grossGenerationMWh": 19613.1,
+      "importMWh": 8974.2,
+      "exportMWh": 495.4,
+      "curtailedMWh": 0.0,
+      "netExportMWh": -8478.8,
+      "selfSufficiency": 0.675,
+      "batteryEquivalentCycles": 99,
+      "unmetThermalMWh_th": 0.0
+    },
+    {
+      "variant": "R_without_integrated_controls",
+      "windMW": 8.0,
+      "floatingPvMWp": 10.0,
+      "batteryMWh": 40.0,
+      "consumptionMWh": 26992.0,
+      "grossGenerationMWh": 40637.1,
+      "importMWh": 1530.7,
+      "exportMWh": 13185.4,
+      "curtailedMWh": 96.2,
+      "netExportMWh": 11654.6,
+      "selfSufficiency": 0.945,
+      "batteryEquivalentCycles": 95,
+      "unmetThermalMWh_th": 0.0
+    }
+  ],
+  "unresolved": [
+    {
+      "item": "Wind resource at the turbine site",
+      "affects": "net-positive margin; wind supplies about half of generation",
+      "status": "unresolved: needs measured or reanalysis wind data"
+    },
+    {
+      "item": "Turbine location, consenting and cable route",
+      "affects": "feasibility of the off-site asset",
+      "status": "unresolved"
+    },
+    {
+      "item": "Floating PV survivability under typhoon waves and port navigation limits",
+      "affects": "10 ha floating array",
+      "status": "untested"
+    },
+    {
+      "item": "Hull buoyancy and stability with 5,000 t of thermal-storage water and battery mass",
+      "affects": "storage placement",
+      "status": "untested"
+    },
+    {
+      "item": "Capital cost, levelised cost and tariff/export rules",
+      "affects": "economic check",
+      "status": "not estimated; no defensible cost data gathered"
+    },
+    {
+      "item": "Embodied energy and carbon of platforms and equipment",
+      "affects": "life-cycle net-positive claim",
+      "status": "not assessed (operational scope only)"
+    },
+    {
+      "item": "Electrical losses to ambient air",
+      "affects": "graph completeness",
+      "status": "schema limitation: losses have no receiving asset twin, so they are held in lossesAndGains linked by twin ID; a Twin-level loss map would be the needed extension"
+    },
+    {
+      "item": "Stock reference times and flow time bases",
+      "affects": "graph interpretation",
+      "status": "schema limitation: quantity objects carry only value and unit, so times are held in this ledger"
+    }
+  ]
+}

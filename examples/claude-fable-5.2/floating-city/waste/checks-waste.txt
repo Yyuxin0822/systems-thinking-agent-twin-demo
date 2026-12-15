@@ -1,0 +1,26 @@
+PASS ledger flows == graph flows | 21 flow quantities
+PASS ledger stocks == graph stocks | 8 stock quantities
+PASS all endpoints exist
+PASS balance: BuildingStock (waste) | residual -0.10 t/yr
+PASS balance: MaterialsRecoveryFacility | residual +0.00 t/yr
+PASS balance: AnaerobicDigester (mass) | residual +0.00 t/yr
+PASS balance: DigestateCompostingHall | residual -0.10 t/yr
+PASS balance: BiogasCHPUnit (gas volume) | residual +0.00 m3/yr
+PASS balance: BiogasCHPUnit (energy) | residual +0.00 MWh/yr
+PASS balance: BiogasCHPUnit (heat) | residual +0.00 MWh_th/yr
+PASS balance: whole boundary (mass) | residual -0.20 t/yr
+  in 15171 = out 15171 + stock change +0 t/yr
+PASS A resource-positive: recovered > disposal | 3379 vs 1775 t/yr
+PASS B outside waste taken in > disposal, typical year | 2700 - 1775 = +925 t/yr
+PASS B outside waste taken in > disposal, stress year | +353 t/yr
+PASS D CHP electricity > centre electricity | 1265 vs 442 MWh/yr
+FAIL C strict: harbor debris alone > disposal | -1675 t/yr
+FAIL zero waste to disposal | 1775 t/yr; 67% of city waste diverted
+PASS coupling: CHP electricity equals energy graph
+PASS coupling: centre electricity equals energy graph
+PASS coupling: CHP heat = tank accepted + not accepted | accepted 1404, not accepted 0 MWh_th/yr
+PASS coupling: sludge equals water graph | 7214 t vs 7214 m3
+PASS coupling: centrate equals water graph
+PASS coupling: energy still net-positive (typical, stress) | +11837 / +2625 MWh/yr
+PASS coupling: water still net-positive (typical, dry) | +91974 / +106934 m3/yr
+SOME CHECKS FAILED (see above)

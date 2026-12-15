@@ -1,0 +1,622 @@
+{
+  "design": "Integrated energy, water, waste, food and materials systems for a 6.3 ha floating city of 12,000 people",
+  "idPrefix": "FCE-",
+  "method": "five coupled models run to a consistent state (water and waste iterate on sludge and return liquor; energy takes every other system load and the CHP output), then one graph and five system ledgers are rebuilt; this ledger holds only cross-system records",
+  "scorecard": [
+    {
+      "system": "Energy",
+      "netPositive": true,
+      "typical": "+11837 MWh/yr",
+      "stress": "+2625 MWh/yr",
+      "condition": "needs 10 MWp floating PV and one 8 MW offshore turbine outside the platforms"
+    },
+    {
+      "system": "Water",
+      "netPositive": true,
+      "typical": "+91974 m3/yr",
+      "stress": "+106934 m3/yr",
+      "condition": "needs desalination, potable reuse of greywater, and a mainland user for the reclaimed water"
+    },
+    {
+      "system": "Waste",
+      "netPositive": "only if imported mainland organics count",
+      "typical": "+925 t/yr",
+      "stress": "+353 t/yr",
+      "condition": "strict reading -1675 t/yr; 1775 t/yr still disposed"
+    },
+    {
+      "system": "Food",
+      "netPositive": false,
+      "typical": "4.8% of food energy, 7.3% of protein, 20.2% of mass grown",
+      "stress": "3.4% of food energy in a poor harvest",
+      "condition": "net exporter of seaweed and shellfish only"
+    },
+    {
+      "system": "Materials",
+      "netPositive": false,
+      "typical": "-2009 t/yr (secondary export minus virgin import)",
+      "stress": "not run",
+      "condition": "recovers 3249 t against 1998 t disposed; circular input rate 11.6%"
+    }
+  ],
+  "exchanges": [
+    {
+      "from": "Energy",
+      "to": "Water",
+      "stream": "electricity for treatment and pumping",
+      "relationship": "FCE-rel-Microgrid-WaterWorks-waterWorksSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-WaterWorks",
+      "quantities": {
+        "electricity": {
+          "value": 1494.7,
+          "unit": "MWh/yr"
+        }
+      }
+    },
+    {
+      "from": "Energy",
+      "to": "Waste",
+      "stream": "electricity for collection, sorting, digestion, composting",
+      "relationship": "FCE-rel-Microgrid-ResourceRecoveryCentre-resourceCentreSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-ResourceRecoveryCentre",
+      "quantities": {
+        "electricity": {
+          "value": 442.2,
+          "unit": "MWh/yr"
+        }
+      }
+    },
+    {
+      "from": "Energy",
+      "to": "Food",
+      "stream": "electricity for greenhouses",
+      "relationship": "FCE-rel-Microgrid-FloatingGreenhouses-greenhouseSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-FloatingGreenhouses",
+      "quantities": {
+        "electricity": {
+          "value": 400.0,
+          "unit": "MWh/yr"
+        }
+      }
+    },
+    {
+      "from": "Energy",
+      "to": "Food",
+      "stream": "electricity for cold chain, kitchens, workboats",
+      "relationship": "FCE-rel-Microgrid-FoodHub-foodHubSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-FoodHub",
+      "quantities": {
+        "electricity": {
+          "value": 230.0,
+          "unit": "MWh/yr"
+        }
+      }
+    },
+    {
+      "from": "Energy",
+      "to": "Food",
+      "stream": "winter heat from the district hot-water tank",
+      "relationship": "FCE-rel-HotWaterStorageTank-FloatingGreenhouses-greenhouseHeating",
+      "source": "FCE-HotWaterStorageTank",
+      "target": "FCE-FloatingGreenhouses",
+      "quantities": {
+        "heat": {
+          "value": 1000.0,
+          "unit": "MWh_th/yr"
+        }
+      }
+    },
+    {
+      "from": "Energy",
+      "to": "Materials",
+      "stream": "electricity for the workshop",
+      "relationship": "FCE-rel-Microgrid-ReuseAndFabricationWorkshop-workshopSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-ReuseAndFabricationWorkshop",
+      "quantities": {
+        "electricity": {
+          "value": 150.0,
+          "unit": "MWh/yr"
+        }
+      }
+    },
+    {
+      "from": "Energy",
+      "to": "Materials",
+      "stream": "electricity for the mineral works",
+      "relationship": "FCE-rel-Microgrid-ShellAndMineralWorks-mineralWorksSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-ShellAndMineralWorks",
+      "quantities": {
+        "electricity": {
+          "value": 20.0,
+          "unit": "MWh/yr"
+        }
+      }
+    },
+    {
+      "from": "Energy",
+      "to": "Materials",
+      "stream": "electricity for mineral accretion",
+      "relationship": "FCE-rel-Microgrid-MineralAccretionFrames-accretionSupply",
+      "source": "FCE-Microgrid",
+      "target": "FCE-MineralAccretionFrames",
+      "quantities": {
+        "electricity": {
+          "value": 100.0,
+          "unit": "MWh/yr"
+        }
+      }
+    },
+    {
+      "from": "Waste",
+      "to": "Energy",
+      "stream": "biogas CHP electricity",
+      "relationship": "FCE-rel-BiogasCHPUnit-Microgrid-chpSupply",
+      "source": "FCE-BiogasCHPUnit",
+      "target": "FCE-Microgrid",
+      "quantities": {
+        "electricity": {
+          "value": 1265.1,
+          "unit": "MWh/yr"
+        }
+      }
+    },
+    {
+      "from": "Waste",
+      "to": "Energy",
+      "stream": "biogas CHP heat into the district tank",
+      "relationship": "FCE-rel-BiogasCHPUnit-HotWaterStorageTank-chpHeat",
+      "source": "FCE-BiogasCHPUnit",
+      "target": "FCE-HotWaterStorageTank",
+      "quantities": {
+        "heat": {
+          "value": 1403.8,
+          "unit": "MWh_th/yr"
+        }
+      }
+    },
+    {
+      "from": "Water",
+      "to": "Waste",
+      "stream": "sewage sludge to the digester (one stream, volume and mass keys)",
+      "relationship": "FCE-rel-WastewaterResourceRecoveryPlant-AnaerobicDigester-sludgeWater",
+      "source": "FCE-WastewaterResourceRecoveryPlant",
+      "target": "FCE-AnaerobicDigester",
+      "quantities": {
+        "waterInSludge": {
+          "value": 7214.1,
+          "unit": "m3/yr"
+        },
+        "thickenedSludge": {
+          "value": 7214.1,
+          "unit": "t/yr"
+        }
+      }
+    },
+    {
+      "from": "Waste",
+      "to": "Water",
+      "stream": "dewatering liquor back to wastewater treatment (one stream, volume and mass keys)",
+      "relationship": "FCE-rel-DigestateCompostingHall-WastewaterResourceRecoveryPlant-centrateReturn",
+      "source": "FCE-DigestateCompostingHall",
+      "target": "FCE-WastewaterResourceRecoveryPlant",
+      "quantities": {
+        "centrate": {
+          "value": 8159.5,
+          "unit": "m3/yr"
+        },
+        "centrateMass": {
+          "value": 8159.5,
+          "unit": "t/yr"
+        }
+      }
+    },
+    {
+      "from": "Water",
+      "to": "Food",
+      "stream": "reclaimed water to gardens and farm beds",
+      "relationship": "FCE-rel-ReclaimedWaterReservoir-PlatformGreenspace-irrigation",
+      "source": "FCE-ReclaimedWaterReservoir",
+      "target": "FCE-PlatformGreenspace",
+      "quantities": {
+        "nonPotableWater": {
+          "value": 35107.9,
+          "unit": "m3/yr"
+        }
+      }
+    },
+    {
+      "from": "Food",
+      "to": "Waste",
+      "stream": "food to buildings; 1,384 t/yr of it becomes food waste",
+      "relationship": "FCE-rel-FoodHub-BuildingStock-foodSupply",
+      "source": "FCE-FoodHub",
+      "target": "FCE-BuildingStock",
+      "quantities": {
+        "veg": {
+          "value": 1576.8,
+          "unit": "t/yr"
+        },
+        "seaweed": {
+          "value": 109.5,
+          "unit": "t/yr"
+        },
+        "shellfish": {
+          "value": 240.9,
+          "unit": "t/yr"
+        },
+        "foodEnergy": {
+          "value": 9147.2,
+          "unit": "Gcal/yr"
+        },
+        "protein": {
+          "value": 365.9,
+          "unit": "t_protein/yr"
+        },
+        "otherFood": {
+          "value": 5062.8,
+          "unit": "t/yr"
+        }
+      }
+    },
+    {
+      "from": "Food",
+      "to": "Waste",
+      "stream": "greenhouse residues to the digester",
+      "relationship": "FCE-rel-FloatingGreenhouses-AnaerobicDigester-cropResidues",
+      "source": "FCE-FloatingGreenhouses",
+      "target": "FCE-AnaerobicDigester",
+      "quantities": {
+        "cropResidues": {
+          "value": 112.0,
+          "unit": "t/yr"
+        }
+      }
+    },
+    {
+      "from": "Food",
+      "to": "Waste",
+      "stream": "spoiled produce to the digester",
+      "relationship": "FCE-rel-FoodHub-AnaerobicDigester-spoiledProduce",
+      "source": "FCE-FoodHub",
+      "target": "FCE-AnaerobicDigester",
+      "quantities": {
+        "spoiledProduce": {
+          "value": 13.6,
+          "unit": "t/yr"
+        }
+      }
+    },
+    {
+      "from": "Waste",
+      "to": "Food",
+      "stream": "compost to gardens and farm beds",
+      "relationship": "FCE-rel-DigestateCompostingHall-PlatformGreenspace-compostUse",
+      "source": "FCE-DigestateCompostingHall",
+      "target": "FCE-PlatformGreenspace",
+      "quantities": {
+        "compost": {
+          "value": 23.5,
+          "unit": "t/yr"
+        }
+      }
+    },
+    {
+      "from": "Water",
+      "to": "Food",
+      "stream": "vegetables from irrigated beds",
+      "relationship": "FCE-rel-PlatformGreenspace-FoodHub-gardenHarvest",
+      "source": "FCE-PlatformGreenspace",
+      "target": "FCE-FoodHub",
+      "quantities": {
+        "veg": {
+          "value": 6.0,
+          "unit": "t/yr"
+        },
+        "foodEnergy": {
+          "value": 1.5,
+          "unit": "Gcal/yr"
+        },
+        "protein": {
+          "value": 0.1,
+          "unit": "t_protein/yr"
+        }
+      }
+    },
+    {
+      "from": "Waste",
+      "to": "Materials",
+      "stream": "shells diverted from food waste to the mineral works",
+      "relationship": "FCE-rel-BuildingStock-ShellAndMineralWorks-shellCollection",
+      "source": "FCE-BuildingStock",
+      "target": "FCE-ShellAndMineralWorks",
+      "quantities": {
+        "shells": {
+          "value": 86.7,
+          "unit": "t/yr"
+        }
+      }
+    },
+    {
+      "from": "Waste",
+      "to": "Materials",
+      "stream": "municipal recyclables: counted once, in both the waste and materials scorecards",
+      "relationship": "FCE-rel-MaterialsRecoveryFacility-MainlandRecyclingMarkets-recyclablesShipment",
+      "source": "FCE-MaterialsRecoveryFacility",
+      "target": "FCE-MainlandRecyclingMarkets",
+      "quantities": {
+        "baledRecyclables": {
+          "value": 1777.0,
+          "unit": "t/yr"
+        }
+      }
+    },
+    {
+      "from": "Materials",
+      "to": "Waste",
+      "stream": "consumer goods and packaging; 3,741 t/yr leave as municipal waste",
+      "relationship": "FCE-rel-MainlandMaterialsSuppliers-BuildingStock-goodsAndMaterialsImport",
+      "source": "FCE-MainlandMaterialsSuppliers",
+      "target": "FCE-BuildingStock",
+      "quantities": {
+        "consumerGoodsAndPackaging": {
+          "value": 3741.0,
+          "unit": "t/yr"
+        },
+        "durableGoods": {
+          "value": 216.0,
+          "unit": "t/yr"
+        },
+        "maintenanceMaterials": {
+          "value": 590.9,
+          "unit": "t/yr"
+        }
+      }
+    }
+  ],
+  "electricityBudget_MWh_per_yr": {
+    "generation": {
+      "platformPV": 6348.0,
+      "floatingPV": 12000.0,
+      "offshoreWind": 21024.0,
+      "biogasCHP": 1265.1
+    },
+    "endUseBySystem": {
+      "buildingsLightingAppliances": 14802.0,
+      "heatingAndCooling": 5187.6,
+      "mobilityCharging": 3000.0,
+      "platformMarineSystems": 1000.0,
+      "water": 1494.7,
+      "waste": 442.2,
+      "food": 630.0,
+      "materials": 270.0
+    },
+    "endUseTotal": 26826.5,
+    "supportSystemsShare": 0.106,
+    "gridImport": 1486.3,
+    "gridExport": 13323.8,
+    "netExport": 11837.4
+  },
+  "heatBudget_MWh_th_per_yr": {
+    "toBuildings": 12873.7,
+    "toGreenhouses": 1000.0,
+    "fromHeatPumps": 13258.6,
+    "fromBiogasCHP": 1403.8,
+    "chpHeatRejected": 0.0
+  },
+  "integrationRevisions": [
+    {
+      "revision": "CHP heat given priority in the district hot-water tank (one day of headroom kept)",
+      "effect": {
+        "chpHeatRejected_MWh_th": {
+          "before": 539.4,
+          "after": 0.0
+        },
+        "heatPumpElectricity_MWh": {
+          "before": 4183.3,
+          "after": 4017.8
+        }
+      }
+    },
+    {
+      "revision": "desalination, purification and mineral accretion run in surplus hours (storage already exists: 3 days of potable water)",
+      "effect": {
+        "gridImport_MWh": {
+          "before": 1530.7,
+          "after": 1486.3
+        },
+        "peakImport_MW": {
+          "before": 4.44,
+          "after": 4.65
+        }
+      }
+    },
+    {
+      "revision": "both controls together",
+      "effect": {
+        "energyNetExport_MWh": {
+          "before": 11654.6,
+          "after": 11837.4
+        }
+      }
+    },
+    {
+      "revision": "sludge and return liquor each held as one relationship with a volume key (water ledger) and a mass key (waste ledger)",
+      "effect": "removes two duplicate relationships from the graph"
+    },
+    {
+      "revision": "outposts grouped under one assembly twin",
+      "effect": "containment now covers every asset beside the platforms"
+    },
+    {
+      "revision": "hull deepened to 7.5 m (made in the materials step)",
+      "effect": "freeboard 2.38 m with all five systems aboard"
+    }
+  ],
+  "doubleCountingAudit": [
+    {
+      "item": "Biogas CHP electricity counted as local generation",
+      "finding": "54% of the biogas comes from imported mainland organics",
+      "adjusted": {
+        "chpFromImportedFeedstock_MWh": 677.6,
+        "energyNetExportExcludingIt_MWh": 11159.8
+      }
+    },
+    {
+      "item": "Municipal recyclables",
+      "finding": "the same 1,777 t/yr appears in the waste scorecard (recovered) and the materials scorecard (secondary export); it is one graph relationship and must not be added across systems"
+    },
+    {
+      "item": "Municipal residual",
+      "finding": "the same 1,775 t/yr is in waste disposal and inside materials disposal (1,998 t/yr)"
+    },
+    {
+      "item": "Harbor debris",
+      "finding": "100 t/yr counts toward waste reading B; its recovered 30 t also counts toward materials reading E"
+    },
+    {
+      "item": "Food waste",
+      "finding": "1,384 t/yr is a food-system output and a waste-system input: one stream, recorded as a waste relationship and as a food ledger quantity"
+    },
+    {
+      "item": "Compost",
+      "finding": "counted as waste recovery only; not counted as food or materials output"
+    },
+    {
+      "item": "Reclaimed water",
+      "finding": "irrigation (to gardens) and export are separate relationships from the same reservoir; greenhouses use their own roof rain and draw nothing"
+    },
+    {
+      "item": "Stored water",
+      "finding": "counted as water stocks and, once, as a 15,000 t buoyancy load (design capacity, not the simulated fill)"
+    },
+    {
+      "item": "Sea area",
+      "finding": "accretion frames hang under existing outposts and add no area"
+    }
+  ],
+  "sharedAssetsAndCompetingDemands": {
+    "platformSurface_m2": {
+      "roofsWithPV": 20475,
+      "roofsOther": 11025,
+      "gardensAndFarmBeds": 9450,
+      "pavedDeckUnderPVCanopies": 4725,
+      "pavedDeckOpen": 17325,
+      "total": 63000,
+      "note": "roofs and paved deck also serve as rain catchment; PV and rain harvesting share roofs without conflict; gardens compete with PV canopies for open deck"
+    },
+    "plantFloorArea_m2": {
+      "energyCentreAndBattery": 2500,
+      "waterWorks": 3000,
+      "resourceRecoveryCentre": 4000,
+      "foodHub": 3000,
+      "workshopAndMineralWorks": 2500,
+      "total": 15000,
+      "status": "assumption; not allocated in the 189,000 m2 floor area. If taken from it, floor area per person falls from 15.75 to 14.5 m2; otherwise it must fit in the hull"
+    },
+    "floatingAreaOutsidePlatforms_ha": {
+      "floatingPV": 10.0,
+      "treatmentWetlands": 0.6,
+      "greenhouses": 2.0,
+      "oceanFarm": 20.0,
+      "total": 32.6,
+      "ratioToPlatforms": 5.2
+    },
+    "hull": {
+      "loads": [
+        {
+          "item": "hull",
+          "mass_t": 132300.0
+        },
+        {
+          "item": "buildings",
+          "mass_t": 132300.0
+        },
+        {
+          "item": "storedWater",
+          "mass_t": 15000.0
+        },
+        {
+          "item": "liveLoadBuildings",
+          "mass_t": 28350.0
+        },
+        {
+          "item": "liveLoadDecks",
+          "mass_t": 12600.0
+        },
+        {
+          "item": "soil",
+          "mass_t": 6048.0
+        },
+        {
+          "item": "plantAndEquipment",
+          "mass_t": 3743.8
+        }
+      ],
+      "draft_m": 5.12,
+      "freeboard_m": 2.38
+    },
+    "districtHotWaterTank": "serves buildings and greenhouses; receives heat-pump and CHP heat",
+    "anaerobicDigester": "serves food waste, sewage sludge, crop residues and imported organics; the sludge share may restrict compost use",
+    "harbor": {
+      "receives_m3_per_yr": {
+        "brine": 161008.4,
+        "purificationConcentrate": 38220.5,
+        "polishedOverflow": 2158.7
+      },
+      "supplies": "seawater for desalination, heat for heat pumps, minerals for accretion, and growing water for mussels and kelp",
+      "conflict": "brine and concentrate are returned to the same water the ocean farm grows food in; not modeled"
+    }
+  },
+  "mainlandDependencies": {
+    "links": [
+      "12 MW grid link",
+      "potable backup main and reclaimed-water main",
+      "organics depot",
+      "recycling and compost markets",
+      "disposal facility",
+      "food supply chain",
+      "goods and building-material suppliers"
+    ],
+    "freight_t_per_yr": {
+      "in": {
+        "food": 6308.6,
+        "mainlandOrganics": 2600.0,
+        "goodsAndMaterials": 4646.3
+      },
+      "out": {
+        "secondaryMaterials": 2637.1,
+        "compost": 1578.9,
+        "food": 729.7,
+        "disposal": 1997.6
+      },
+      "inTotal": 13554.9,
+      "outTotal": 6943.3,
+      "tonnesPerDayBothWays": 56.2
+    },
+    "note": "freight energy and berth capacity are not modeled; mobility charging (3,000 MWh/yr) was sized for people, not freight"
+  },
+  "combinedStress": {
+    "energy": "+2625 MWh/yr with solar -10 %, wind capacity factor 0.25, demand +15 % and dry-year water electricity",
+    "water": "+106934 m3/yr",
+    "waste": "+353 t/yr (reading B)",
+    "food": "3.4% of food energy; shellfish surplus +39 t/yr",
+    "singleTurbineOutageYear": "-8479 MWh/yr",
+    "limit": "stress cases were run per system with shared loads passed through; a single correlated event (for example a typhoon hitting PV, turbine, greenhouses and ocean farm together) was not simulated"
+  },
+  "unresolvedAcrossSystems": [
+    "Wind resource and the single-turbine dependency: wind supplies about half of generation and one outage year turns the energy balance negative",
+    "32.6 ha of floating structures in a working port: navigation, typhoon survivability and consent are untested for every outpost",
+    "Harbor water quality: brine, concentrate and effluent nutrients are returned to the water that supplies desalination and grows shellfish and kelp; no salt, nutrient or pathogen balance exists",
+    "Hull design: first-order buoyancy only; stability, trim and plant space inside the hull are untested",
+    "Mainland counterparts: users for 92,000 m3/yr of reclaimed water and 1,580 t/yr of compost, and a source of 2,600 t/yr of organics, are assumed",
+    "Potable reuse and sludge co-digestion: regulatory acceptance is assumed",
+    "Cost, labour and embodied carbon: not estimated in any system",
+    "Carbon and nutrients are not modeled as resources; a sixth ledger would be needed to claim climate or nutrient neutrality"
+  ]
+}
