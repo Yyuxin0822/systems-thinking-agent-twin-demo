@@ -210,6 +210,23 @@
      }
     },
     {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
      "@type": "Relationship",
      "name": "boundaryExchange",
      "target": "dtmi:com:example:Twin;2",
@@ -260,6 +277,26 @@
       }
      ]
     }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
    ]
   }
  ],
@@ -273,6 +310,33 @@
     "spaceExtent": "the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; floating solar, wind turbine, sea farm, reef frames and every mainland asset are outside",
     "period": "typical year, 1 January 00:00 to 31 December 24:00 (365 days), in full operation, with maintenance at long-run average rates",
     "isEnvironment": true,
+    "boundarySystemDefinition": {
+     "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+     },
+     "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+     },
+     "waste": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     },
+     "food": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     },
+     "materials": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     }
+    },
     "stockIds": {
      "fc2e-s-battery": true,
      "fc2e-s-hot": true,

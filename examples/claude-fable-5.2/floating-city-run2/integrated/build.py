@@ -149,6 +149,12 @@ rels.append({'$relationshipId': PFX + 'bounded', '$sourceId': PFX + 'platforms',
 boundary = {'$dtId': PFX + 'boundary', '$metadata': {'$model': NS + 'SpatiotemporalBoundary;2'},
             'spaceExtent': 'the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; floating solar, wind turbine, sea farm, reef frames and every mainland asset are outside',
             'period': PERIOD, 'isEnvironment': True,
+            'boundarySystemDefinition': {
+                'energy': {'flowUnit': 'MWh/year', 'stockUnit': 'MWh', 'flowToStockFactor': 1.0},
+                'water': {'flowUnit': 'm3/year', 'stockUnit': 'm3', 'flowToStockFactor': 1.0},
+                'waste': {'flowUnit': 't/year', 'stockUnit': 't', 'flowToStockFactor': 1.0},
+                'food': {'flowUnit': 't/year', 'stockUnit': 't', 'flowToStockFactor': 1.0},
+                'materials': {'flowUnit': 't/year', 'stockUnit': 't', 'flowToStockFactor': 1.0}},
             'stockIds': {s: True for s, m in stock_meta.items() if m['asset'] in onsite},
             'flowIds': {f: True for f, m in flow_meta.items() if m['source'] in onsite or m['target'] in onsite}}
 order = [PFX + 'platforms'] + sorted(c for c in twins if c in onsite and c != PFX + 'platforms') + sorted(c for c in twins if c not in onsite)

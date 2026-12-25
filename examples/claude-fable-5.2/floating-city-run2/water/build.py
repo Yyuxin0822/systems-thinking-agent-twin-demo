@@ -134,6 +134,7 @@ onsite = {t['$dtId'] for t in twins if t['_onsite']}
 boundary = {'$dtId': PFX + 'boundary', '$metadata': {'$model': NS + 'SpatiotemporalBoundary;2'},
             'spaceExtent': 'the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; the harbour water, the Busan city water main and the North Port reclaimed water main are outside',
             'period': PERIOD, 'isEnvironment': True,
+            'boundarySystemDefinition': {'water': {'flowUnit': 'm3/year', 'stockUnit': 'm3', 'flowToStockFactor': 1.0}},
             'stockIds': {s: True for s in stock_meta},
             'flowIds': {f: True for f, m in flow_meta.items() if m['source'] in onsite or m['target'] in onsite}}
 for t in twins: t.pop('_onsite')

@@ -210,6 +210,23 @@
      }
     },
     {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
      "@type": "Relationship",
      "name": "boundaryExchange",
      "target": "dtmi:com:example:Twin;2",
@@ -260,6 +277,26 @@
       }
      ]
     }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
    ]
   }
  ],
@@ -273,6 +310,13 @@
     "spaceExtent": "the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; the sea farm off Gijang, the wholesale markets and the seaweed buyers are outside",
     "period": "typical year, 1 January 00:00 to 31 December 24:00 (365 days), first full operating year",
     "isEnvironment": true,
+    "boundarySystemDefinition": {
+     "food": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     }
+    },
     "stockIds": {
      "fc2f-s-hub": true
     },

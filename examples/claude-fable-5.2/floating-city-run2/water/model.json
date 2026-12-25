@@ -206,6 +206,23 @@
         }
       },
       {
+        "@type": "Property",
+        "name": "boundarySystemDefinition",
+        "writable": true,
+        "comment": "One entry per system asked for, with its most common units.",
+        "schema": {
+          "@type": "Map",
+          "mapKey": {
+            "name": "system",
+            "schema": "string"
+          },
+          "mapValue": {
+            "name": "definition",
+            "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+          }
+        }
+      },
+      {
         "@type": "Relationship",
         "name": "boundaryExchange",
         "target": "dtmi:com:example:Twin;2",
@@ -253,6 +270,26 @@
             "name": "unit",
             "schema": "string",
             "writable": true
+          }
+        ]
+      }
+    ],
+    "schemas": [
+      {
+        "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+        "@type": "Object",
+        "fields": [
+          {
+            "name": "flowUnit",
+            "schema": "string"
+          },
+          {
+            "name": "stockUnit",
+            "schema": "string"
+          },
+          {
+            "name": "flowToStockFactor",
+            "schema": "double"
           }
         ]
       }

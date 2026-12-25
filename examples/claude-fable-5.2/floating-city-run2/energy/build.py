@@ -122,6 +122,7 @@ PERIOD = 'typical weather year, 1 January 00:00 to 31 December 24:00 (8,760 h), 
 boundary = {'$dtId': PFX + 'boundary', '$metadata': {'$model': NS + 'SpatiotemporalBoundary;2'},
             'spaceExtent': 'the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; floating solar, wind turbine and shore substation are outside',
             'period': PERIOD, 'isEnvironment': True,
+            'boundarySystemDefinition': {'energy': {'flowUnit': 'MWh/year', 'stockUnit': 'MWh', 'flowToStockFactor': 1.0}},
             'stockIds': {k: True for k in stock_meta}, 'flowIds': {k: True for k in flow_meta}}
 twins.insert(0, boundary)
 

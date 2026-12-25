@@ -100,7 +100,9 @@ onsite = {t['$dtId'] for t in twins if t['_onsite']}
 onsite_stocks = {sid for t in twins if t['_onsite'] for sid in t.get('stock', {})}
 boundary = {'$dtId': PFX + 'boundary', '$metadata': {'$model': NS + 'SpatiotemporalBoundary;2'},
             'spaceExtent': 'the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; the reef frames on the harbour bed, suppliers, reprocessors and disposal sites are outside',
-            'period': PERIOD, 'isEnvironment': True, 'stockIds': {x: True for x in onsite_stocks},
+            'period': PERIOD, 'isEnvironment': True,
+            'boundarySystemDefinition': {'materials': {'flowUnit': 't/year', 'stockUnit': 't', 'flowToStockFactor': 1.0}},
+            'stockIds': {x: True for x in onsite_stocks},
             'flowIds': {f: True for f, m in flow_meta.items() if m['source'] in onsite or m['target'] in onsite}}
 for t in twins: t.pop('_onsite')
 json.dump({'digitalTwinsFileInfo': {'fileVersion': '1.0.0'}, 'digitalTwinsModels': MODELS,

@@ -31,7 +31,7 @@ bnd = [t for t in TW if t['$metadata']['$model'].endswith('SpatiotemporalBoundar
 chk('exactly one boundary, isEnvironment true', len(bnd) == 1 and bnd[0]['isEnvironment'] is True)
 B = bnd[0]; assets = [t for t in TW if t is not B]
 allowed_t = {'$dtId', '$metadata', 'name', 'system', 'stock'}
-chk('twins have only declared properties', all(set(t) <= allowed_t for t in assets) and set(B) <= {'$dtId', '$metadata', 'spaceExtent', 'period', 'isEnvironment', 'stockIds', 'flowIds'})
+chk('twins have only declared properties', all(set(t) <= allowed_t for t in assets) and set(B) <= {'$dtId', '$metadata', 'spaceExtent', 'period', 'isEnvironment', 'boundarySystemDefinition', 'stockIds', 'flowIds'})
 chk('no abstract twins (every twin name is a physical asset)', all(isinstance(t.get('name'), str) and t['name'] for t in assets), '; '.join(t['$dtId'][len(PFX):] for t in assets))
 rid = [r['$relationshipId'] for r in RL]
 chk('relationship IDs unique', len(rid) == len(set(rid)), '%d relationships' % len(rid))
@@ -65,6 +65,14 @@ chk('exchange values finite and nonnegative', all(isinstance(r['value'], float) 
 chk('boundary stockIds = all on-site stocks', B['stockIds'] == {k: True for k, v in stocks.items() if v['asset'] in inside})
 chk('boundary flowIds = all flows with an end inside', B['flowIds'] == {k: True for k, v in flows.items() if v['src'] in inside or v['dst'] in inside})
 su = L['systemUnits']
+BD = B['boundarySystemDefinition']; REQ = ['energy']
+top = lambda xs: [u for u in set(xs) if xs.count(u) == max(map(xs.count, xs))]
+chk('one boundarySystemDefinition entry per requested system', set(BD) == set(REQ) and all(set(v) == {'flowUnit', 'stockUnit', 'flowToStockFactor'} and isinstance(v['flowToStockFactor'], float) for v in BD.values()), ', '.join(BD))
+sysof = {t['$dtId']: t.get('system') for t in assets}
+for s in REQ:
+    chk('boundarySystemDefinition %s uses its most common units' % s, BD[s]['flowUnit'] in top([v['unit'] for v in flows.values() if s in (sysof[v['src']], sysof[v['dst']])])
+        and BD[s]['stockUnit'] in top([v['unit'] for v in stocks.values() if sysof[v['asset']] == s]), '%(flowUnit)s, %(stockUnit)s, factor %(flowToStockFactor)g' % BD[s])
+chk('boundarySystemDefinition agrees with ledger systemUnits where both name a system', all(su[s]['flow'] == BD[s]['flowUnit'] and su[s]['stock'] == BD[s]['stockUnit'] for s in BD if s in su))
 chk('one flow unit and stock unit per system', all(v['unit'] == su[v['system']]['flow'] for v in flows.values()) and all(r['unit'] == su[r['system']]['flow'] for r in X)
     and all(v['unit'] == 'MWh' for v in stocks.values()))
 
