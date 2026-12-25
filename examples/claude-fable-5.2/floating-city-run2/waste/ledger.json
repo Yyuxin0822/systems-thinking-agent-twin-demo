@@ -1,0 +1,834 @@
+{
+ "title": "Floating city run 2: waste ledger",
+ "brief": "Design a net-positive waste system for this city (a floating city occupying 6.3 hectares and supporting 12,000 people).",
+ "idPrefix": "FC2S-",
+ "period": "typical year, 1 January 00:00 to 31 December 24:00 (365 days), first full operating year",
+ "setting": "ASSUMPTION carried over from the energy and water designs: moored in Busan North Port, Korea, bridged to shore.",
+ "systemUnits": {
+  "material": {
+   "flow": "t/year",
+   "stock": "t",
+   "note": "wet mass of every waste, gas and product stream"
+  },
+  "fuel energy": {
+   "flow": "MWh/year",
+   "stock": "MWh",
+   "note": "lower heating value of biogas; no stock"
+  },
+  "electricity": {
+   "flow": "MWh/year",
+   "stock": "MWh",
+   "note": "no stock"
+  },
+  "heat": {
+   "flow": "MWh/year",
+   "stock": "MWh",
+   "note": "no stock"
+  }
+ },
+ "conversions": [
+  "Every on-site waste asset: mass in - mass out = closing stock - opening stock, in wet tonnes over the year.",
+  "Digester: feed = biogas + digestate + screenings. Biogas mass = volume x (62 % methane at 0.716 kg/m3 + 38 % carbon dioxide at 1.977 kg/m3).",
+  "Engine, first law: biogas fuel energy = electricity + heat to digester + surplus heat + exhaust loss. Its gas mass leaves as flue gas; combustion air is left out on both sides.",
+  "Electricity: each hall's electricity ends as heat through one boundary exchange; the switchgear passes the surplus to the rest of the city."
+ ],
+ "goalsAndKpis": [
+  {
+   "id": "K1",
+   "goal": "net-positive waste",
+   "definition": "waste taken in from the mainland and recovered on the platforms minus residual waste the city sends to mainland disposal, over the year. Above zero, Busan disposes of less waste because the city exists.",
+   "target": "> 0; design target >= +10 % of the city's own waste",
+   "value": 1340.0,
+   "unit": "t/year",
+   "percentOfCityWaste": 34.492,
+   "status": "pass",
+   "dependsOn": "3250 t/year of food waste supplied by the North Port district (ASSUMPTION, see unresolved fc2s-u-outside-supply)",
+   "note": "counted on truck loads actually shipped; the two sides are different wastes (food waste in, mixed residual out), compared by wet mass"
+  },
+  {
+   "id": "K2",
+   "goal": "net-positive in a hard year",
+   "definition": "K1 with city waste +15 %, food separation 80 %, recovery hall rejects 25 %, sorting line recovery 10 %, biogas yield -15 % and outside supply -20 %",
+   "target": "> 0",
+   "value": 120.0,
+   "unit": "t/year",
+   "percentOfCityWaste": 2.686,
+   "status": "pass"
+  },
+  {
+   "id": "K3",
+   "goal": "the city's own waste kept out of disposal",
+   "definition": "share of city waste plus sewage sludge that does not leave as residual",
+   "target": ">= 60 %",
+   "value": 60.007,
+   "stressYear": 52.7,
+   "unit": "%",
+   "status": "pass",
+   "note": "on its own the city sends 1910 t/year to disposal; the hard year gives 52.7 %"
+  },
+  {
+   "id": "K4",
+   "goal": "waste plant powers itself",
+   "definition": "biogas electricity minus all waste plant electricity; the energy design allowed the waste plant no electricity",
+   "target": ">= 0 MWh/year",
+   "value": 611.982,
+   "stressYear": 337.686,
+   "unit": "MWh/year",
+   "status": "pass"
+  },
+  {
+   "id": "K5",
+   "goal": "bridge traffic",
+   "definition": "truck loads a day over the bridge, in and out, averaged over the year",
+   "target": "<= 4",
+   "value": 2.64,
+   "unit": "loads/day",
+   "status": "pass"
+  },
+  {
+   "id": "K6",
+   "goal": "fits the water design",
+   "definition": "peak daily press liquor against the spare capacity of the water reclamation plant (288 m3/day)",
+   "target": "<= 288 t/day",
+   "value": 8.129,
+   "unit": "t/day",
+   "status": "pass",
+   "note": "volume only; the liquor's ammonia load on the plant is not modelled"
+  },
+  {
+   "id": "K7",
+   "goal": "digester loading",
+   "definition": "organic loading rate and retention time",
+   "target": "<= 3.5 kg volatile solids/m3/day and >= 30 days",
+   "value": 2.919,
+   "retentionDays": 30.232,
+   "unit": "kg/m3/day",
+   "status": "pass"
+  },
+  {
+   "id": "K8",
+   "goal": "neighbours, odour and safety (qualitative)",
+   "criterion": "outside waste arrives only in sealed tankers to an enclosed hall under negative pressure; gas plant set apart from homes",
+   "evidence": "design intent only; no odour, explosion-zone or traffic study, no consultation",
+   "status": "untested"
+  },
+  {
+   "id": "K9",
+   "goal": "products are really used",
+   "criterion": "reprocessors recycle the bales and compost meets quality rules; Korean food waste carries 3-4 % salt (S1)",
+   "status": "not modelled"
+  }
+ ],
+ "design": {
+  "summary": "Three-bin collection. Food waste, sewage sludge and 3250 t/year of food waste from the North Port district go to an anaerobic digester; biogas runs an engine; digestate is pressed and composted. Recyclables are sorted and baled. General waste passes a sorting line; the residual goes to the Busan incineration plant.",
+  "capacities": {
+   "FC2S-digester": {
+    "volume": "700 m3",
+    "peakFeed": "13.0 t/day",
+    "loading": "2.92 kg volatile solids/m3/day",
+    "retention": "30.2 days"
+   },
+   "FC2S-biogas-engine": {
+    "electric": "140 kW",
+    "sizing": "annual output over 8,000 running hours"
+   },
+   "FC2S-recovery-hall": {
+    "throughput": "3.5 t/day"
+   },
+   "FC2S-transfer-station": {
+    "throughput": "6.0 t/day"
+   },
+   "FC2S-compost-hall": {
+    "cake": "3.3 t/day",
+    "residence": "45 days"
+   }
+  },
+  "cityWasteKgPerPersonDay": {
+   "general": 0.4045841392649903,
+   "food": 0.25411992263056093,
+   "recyclables": 0.22827852998065765,
+   "total": 0.887
+  },
+  "space": {
+   "digester_m2": 175.0,
+   "organics_hall_m2": 325.018,
+   "mrf_m2": 520.139,
+   "transfer_m2": 250.0,
+   "total_m2": 1270.157,
+   "hull_share_pct": 2.016
+  },
+  "electricityMWh": {
+   "generated": 1073.662,
+   "digester": 291.497,
+   "compost": 35.859,
+   "mrf": 41.64,
+   "transfer": 92.684,
+   "used": 461.68,
+   "net": 611.982
+  },
+  "heatMWh": {
+   "made": 1271.442,
+   "digester": 208.806,
+   "surplus": 1062.636,
+   "engine_loss": 480.322
+  },
+  "truckLoadsPerYear": 963.68,
+  "selection": {
+   "options": 34,
+   "feasible_count": 7,
+   "rule": "feasible = outside waste recovered minus residual sent to disposal >= +10 % of city waste in the typical year and > 0 in the hard year, the waste plant makes at least the electricity it uses, at most 4 truck loads a day over the bridge, digester liquor within the water plant headroom; then fewest truck loads",
+   "first_pass": {
+    "external_t": 2250,
+    "sortline": true,
+    "net_pct": 10.038652021576654,
+    "stress_net_t": -639.9999999999902,
+    "loads_per_day": 2.0436876284524077
+   },
+   "chosen": {
+    "external_t": 3250,
+    "sortline": true,
+    "net_pct": 34.491778740800854,
+    "stress_net_t": 120.00000000000773,
+    "loads_per_day": 2.640217994323499
+   }
+  }
+ },
+ "stocks": {
+  "fc2s-s-digester": {
+   "quantityName": "digesting slurry held in the tank",
+   "opening": 700.0,
+   "closing": 700.0,
+   "unit": "t",
+   "capacity": "700 t",
+   "basis": "tank kept full; 1 t per m3 (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  },
+  "fc2s-s-compost": {
+   "quantityName": "pressed digestate maturing into compost",
+   "opening": 145.03,
+   "closing": 143.183,
+   "unit": "t",
+   "capacity": "200 t",
+   "basis": "simulated; 45 days in the hall; opening set at 45 days of the first day's input (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  },
+  "fc2s-s-bales": {
+   "quantityName": "baled paper, plastics, metal and glass awaiting a truck",
+   "opening": 10.0,
+   "closing": 5.821,
+   "unit": "t",
+   "capacity": "40 t",
+   "basis": "simulated; a 20 t load leaves when one is ready; opening 10 t (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  },
+  "fc2s-s-containers": {
+   "quantityName": "compacted residual waste awaiting a truck",
+   "opening": 5.0,
+   "closing": 9.27,
+   "unit": "t",
+   "capacity": "20 t",
+   "basis": "simulated; a 10 t container leaves when full; opening 5 t (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  }
+ },
+ "flows": {
+  "fc2s-f-m-food": {
+   "source": "FC2S-buildings",
+   "target": "FC2S-digester",
+   "system": "material",
+   "quantityName": "separated food waste",
+   "value": 1113.045,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.254 kg/person/day (Korea 2019), 88.8 % of food waste put in the food bin"
+  },
+  "fc2s-f-m-recyclables": {
+   "source": "FC2S-buildings",
+   "target": "FC2S-recovery-hall",
+   "system": "material",
+   "quantityName": "separated recyclables",
+   "value": 999.86,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.228 kg/person/day (Korea 2019)"
+  },
+  "fc2s-f-m-general": {
+   "source": "FC2S-buildings",
+   "target": "FC2S-transfer-station",
+   "system": "material",
+   "quantityName": "bagged general waste",
+   "value": 1772.079,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.405 kg/person/day (Korea 2019); holds 140 t of unseparated food"
+  },
+  "fc2s-f-m-outside-food": {
+   "source": "FC2S-district-kitchens",
+   "target": "FC2S-digester",
+   "system": "material",
+   "quantityName": "food waste from the mainland",
+   "value": 3250.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "design choice from the option scan: 3250 t/year by truck over the bridge"
+  },
+  "fc2s-f-m-sludge": {
+   "source": "FC2S-reclamation-plant",
+   "target": "FC2S-digester",
+   "system": "material",
+   "quantityName": "dewatered sewage sludge cake",
+   "value": 495.232,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "water design: 396.186 t water at 20 % solids"
+  },
+  "fc2s-f-m-biogas": {
+   "source": "FC2S-digester",
+   "target": "FC2S-biogas-engine",
+   "system": "material",
+   "quantityName": "biogas",
+   "value": 546.299,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "457085 m3 at 62 % methane; 642 m3 per t volatile solids for food waste, 350 for sludge"
+  },
+  "fc2s-f-m-digestate": {
+   "source": "FC2S-digester",
+   "target": "FC2S-compost-hall",
+   "system": "material",
+   "quantityName": "digestate",
+   "value": 4093.826,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "feed minus biogas mass"
+  },
+  "fc2s-f-m-food-rejects": {
+   "source": "FC2S-digester",
+   "target": "FC2S-transfer-station",
+   "system": "material",
+   "quantityName": "screenings from food waste",
+   "value": 218.152,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "5 % of food waste received (ASSUMPTION)"
+  },
+  "fc2s-f-m-liquor": {
+   "source": "FC2S-compost-hall",
+   "target": "FC2S-reclamation-plant",
+   "system": "material",
+   "quantityName": "press liquor",
+   "value": 2898.513,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "digestate minus cake at 25 % solids; peak 8.1 t/day"
+  },
+  "fc2s-f-m-compost-gardens": {
+   "source": "FC2S-compost-hall",
+   "target": "FC2S-rain-gardens",
+   "system": "material",
+   "quantityName": "compost",
+   "value": 31.5,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "5 kg/m2/year on 6,300 m2 (ASSUMPTION)"
+  },
+  "fc2s-f-m-compost-export": {
+   "source": "FC2S-compost-hall",
+   "target": "FC2S-compost-users",
+   "system": "material",
+   "quantityName": "compost",
+   "value": 686.796,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "compost made minus the rain gardens' share"
+  },
+  "fc2s-f-m-sorted": {
+   "source": "FC2S-transfer-station",
+   "target": "FC2S-recovery-hall",
+   "system": "material",
+   "quantityName": "recyclables pulled from general waste",
+   "value": 265.812,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "15 % of general waste (ASSUMPTION)"
+  },
+  "fc2s-f-m-mrf-rejects": {
+   "source": "FC2S-recovery-hall",
+   "target": "FC2S-transfer-station",
+   "system": "material",
+   "quantityName": "recovery hall rejects",
+   "value": 189.851,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "15 % of material entering the hall (ASSUMPTION)"
+  },
+  "fc2s-f-m-bales": {
+   "source": "FC2S-recovery-hall",
+   "target": "FC2S-reprocessors",
+   "system": "material",
+   "quantityName": "baled recyclables",
+   "value": 1080.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "54 truck loads of 20 t"
+  },
+  "fc2s-f-m-residual": {
+   "source": "FC2S-transfer-station",
+   "target": "FC2S-incinerator",
+   "system": "material",
+   "quantityName": "residual waste for disposal",
+   "value": 1910.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "191 containers of 10 t"
+  },
+  "fc2s-f-fu-biogas": {
+   "source": "FC2S-digester",
+   "target": "FC2S-biogas-engine",
+   "system": "fuel energy",
+   "quantityName": "biogas lower heating value",
+   "value": 2825.426,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "methane volume x 9.97 kWh/m3"
+  },
+  "fc2s-f-el-engine": {
+   "source": "FC2S-biogas-engine",
+   "target": "FC2S-switchgear",
+   "system": "electricity",
+   "quantityName": "biogas electricity",
+   "value": 1073.662,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "38 % of fuel energy (ASSUMPTION)"
+  },
+  "fc2s-f-ht-digester": {
+   "source": "FC2S-biogas-engine",
+   "target": "FC2S-digester",
+   "system": "heat",
+   "quantityName": "engine heat for the digester",
+   "value": 208.806,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "45 kWh per tonne fed (ASSUMPTION)"
+  },
+  "fc2s-f-el-digester": {
+   "source": "FC2S-switchgear",
+   "target": "FC2S-digester",
+   "system": "electricity",
+   "quantityName": "collection, screening, mixing and gas handling electricity",
+   "value": 291.497,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "60 kWh per tonne received (ASSUMPTION)"
+  },
+  "fc2s-f-el-compost-hall": {
+   "source": "FC2S-switchgear",
+   "target": "FC2S-compost-hall",
+   "system": "electricity",
+   "quantityName": "press, aeration and odour control electricity",
+   "value": 35.859,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "30 kWh per tonne of cake (ASSUMPTION)"
+  },
+  "fc2s-f-el-recovery-hall": {
+   "source": "FC2S-switchgear",
+   "target": "FC2S-recovery-hall",
+   "system": "electricity",
+   "quantityName": "collection, belts and baler electricity",
+   "value": 41.64,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "25 kWh per tonne sorted and 10 kWh per tonne collected (ASSUMPTION)"
+  },
+  "fc2s-f-el-transfer-station": {
+   "source": "FC2S-switchgear",
+   "target": "FC2S-transfer-station",
+   "system": "electricity",
+   "quantityName": "collection, sorting line and compactor electricity",
+   "value": 92.684,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "30 kWh per tonne sorted, 10 collected, 10 compacted (ASSUMPTION)"
+  }
+ },
+ "boundaryExchanges": {
+  "FC2S-x-m-goods-in": {
+   "asset": "FC2S-buildings",
+   "direction": "inflow",
+   "system": "material",
+   "quantityName": "goods, packaging and food that become waste",
+   "value": 3884.984,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "set equal to the waste the buildings put out; what enters the city belongs to the food and materials systems"
+  },
+  "FC2S-x-m-flue-gas": {
+   "asset": "FC2S-biogas-engine",
+   "direction": "outflow",
+   "system": "material",
+   "quantityName": "biogas burned and released as flue gas",
+   "value": 546.299,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "gas mass only; combustion air is not counted on either side"
+  },
+  "FC2S-x-m-compost-loss": {
+   "asset": "FC2S-compost-hall",
+   "direction": "outflow",
+   "system": "material",
+   "quantityName": "water vapour and carbon dioxide lost in composting",
+   "value": 478.864,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "40 % of the cake mass (ASSUMPTION)"
+  },
+  "FC2S-x-ht-digester-loss": {
+   "asset": "FC2S-digester",
+   "direction": "outflow",
+   "system": "heat",
+   "quantityName": "digester heat lost with digestate and through the tank",
+   "value": 208.806,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all heating ends as low-grade loss"
+  },
+  "FC2S-x-ht-engine-surplus": {
+   "asset": "FC2S-biogas-engine",
+   "direction": "outflow",
+   "system": "heat",
+   "quantityName": "recovered engine heat not used by the waste plant",
+   "value": 1062.636,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "45 % of fuel energy minus digester heating; rejected at the radiator unless the district heat network takes it"
+  },
+  "FC2S-x-ht-engine-loss": {
+   "asset": "FC2S-biogas-engine",
+   "direction": "outflow",
+   "system": "heat",
+   "quantityName": "engine exhaust and casing heat",
+   "value": 480.322,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "17 % of fuel energy"
+  },
+  "FC2S-x-el-digester-use": {
+   "asset": "FC2S-digester",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 291.497,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat"
+  },
+  "FC2S-x-el-compost-hall-use": {
+   "asset": "FC2S-compost-hall",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 35.859,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat"
+  },
+  "FC2S-x-el-recovery-hall-use": {
+   "asset": "FC2S-recovery-hall",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 41.64,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat"
+  },
+  "FC2S-x-el-transfer-station-use": {
+   "asset": "FC2S-transfer-station",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 92.684,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat"
+  },
+  "FC2S-x-el-surplus": {
+   "asset": "FC2S-switchgear",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "surplus biogas electricity passed to the city's other loads",
+   "value": 611.982,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "engine output minus waste plant use; the receiving loads are in the energy design"
+  }
+ },
+ "offsiteRecords": [],
+ "unresolved": [
+  {
+   "id": "fc2s-u-outside-supply",
+   "asset": "FC2S-district-kitchens",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "food waste the district can and will send",
+   "unit": "t/year",
+   "reason": "no survey or contract; K1 rests on it. Without it the city is net-negative by 1750 t/year"
+  },
+  {
+   "id": "fc2s-u-displaced-treatment",
+   "asset": "FC2S-district-kitchens",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "how that food waste is treated today",
+   "unit": "t/year",
+   "reason": "Korea already recycles most separated food waste into feed, compost or biogas, so taking it may displace recycling rather than disposal; K1 then overstates the benefit"
+  },
+  {
+   "id": "fc2s-u-reprocessing-yield",
+   "asset": "FC2S-reprocessors",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "share of bales actually recycled",
+   "unit": "t/year",
+   "reason": "reprocessor losses are outside the model"
+  },
+  {
+   "id": "fc2s-u-compost-quality",
+   "asset": "FC2S-compost-users",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "compost accepted, given its salt content",
+   "unit": "t/year",
+   "reason": "no compost quality model"
+  },
+  {
+   "id": "fc2s-u-water-plant-balance",
+   "asset": "FC2S-reclamation-plant",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "sewage solids and water entering the plant",
+   "unit": "t/year",
+   "reason": "closed in the water design in m3; here the plant only hands over sludge and receives liquor"
+  },
+  {
+   "id": "fc2s-u-garden-uptake",
+   "asset": "FC2S-rain-gardens",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "compost decomposed or built into soil",
+   "unit": "t/year",
+   "reason": "soil carbon and plant growth are not modelled"
+  },
+  {
+   "id": "fc2s-u-engine-air",
+   "asset": "FC2S-biogas-engine",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "combustion air",
+   "unit": "t/year",
+   "reason": "left out on both sides of the engine mass balance"
+  },
+  {
+   "id": "fc2s-u-waste-energy",
+   "asset": "FC2S-digester",
+   "direction": "inflow",
+   "system": "fuel energy",
+   "quantity": "chemical energy in the waste fed",
+   "unit": "MWh/year",
+   "reason": "heating value of the feed is not estimated, so the digester fuel-energy balance is incomplete"
+  },
+  {
+   "id": "fc2s-u-greenhouse-gas",
+   "asset": "FC2S-biogas-engine",
+   "direction": "outflow",
+   "system": "greenhouse gases",
+   "quantity": "methane slip, flue carbon dioxide and avoided emissions",
+   "unit": "t CO2e/year",
+   "reason": "not modelled"
+  },
+  {
+   "id": "fc2s-u-bulky-and-construction",
+   "asset": "FC2S-buildings",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "bulky, hazardous, electronic and construction waste",
+   "unit": "t/year",
+   "reason": "not in the municipal figures used; left to the materials system"
+  }
+ ],
+ "schemaLimitations": [
+  "Capacities, daily peaks and truck counts have no field in the model; they are in design.capacities and each flow's basis.",
+  "A relationship carries one system, so biogas runs on two links between digester and engine: its mass and its fuel energy.",
+  "The switchgear, the water reclamation plant and the rain gardens are assets of the energy and water designs repeated here under waste IDs so the graph imports on its own; an integrated model should merge them.",
+  "Surplus electricity and surplus heat leave through boundary exchanges because their users are assets of the energy design, not of this graph.",
+  "Stocks of materials built into the plant are outside this single-system waste model."
+ ],
+ "assumptions": [
+  {
+   "item": "city waste",
+   "value": "0.887 kg/person/day: general 0.405, food 0.254, recyclables 0.228",
+   "type": "evidence and assumption",
+   "source": "S1",
+   "note": "Korea 2019 tonnes/day divided by a recalled population of 51.7 million; no waste prevention is credited; +20 % is tested"
+  },
+  {
+   "item": "food separation",
+   "value": "88.8 %",
+   "type": "evidence",
+   "source": "S1"
+  },
+  {
+   "item": "food waste solids",
+   "value": "18 % solids, 90 % of them volatile",
+   "type": "evidence and assumption",
+   "source": "S1 (80-85 % water)"
+  },
+  {
+   "item": "biogas",
+   "value": "642 m3 per t volatile solids at 62 % methane for food waste; 350 for sludge",
+   "type": "evidence and assumption",
+   "source": "S2; sludge figure assumed",
+   "note": "gives 104 m3 per wet tonne of food waste"
+  },
+  {
+   "item": "sludge",
+   "value": "495 t/year of cake at 20 % solids",
+   "type": "calculation",
+   "source": "S3"
+  },
+  {
+   "item": "rejects and recovery",
+   "value": "food screenings 5 %, recovery hall rejects 15 %, sorting line recovers 15 % of general waste",
+   "type": "assumption"
+  },
+  {
+   "item": "digestate and compost",
+   "value": "cake 25 % solids, 40 % mass loss in composting, 45 days",
+   "type": "assumption"
+  },
+  {
+   "item": "engine",
+   "value": "38 % electricity, 45 % heat",
+   "type": "assumption"
+  },
+  {
+   "item": "electricity use",
+   "value": "10 collection, 50 digestion, 30 composting, 25 sorting, 30 sorting line, 10 compaction kWh/t",
+   "type": "assumption"
+  },
+  {
+   "item": "trucks",
+   "value": "5 t food waste, 20 t bales, 10 t residual, 10 t compost per load; limit 4 loads/day",
+   "type": "assumption"
+  },
+  {
+   "item": "hard year",
+   "value": "{\"gen_scale\": 1.15, \"separation\": 0.8, \"mrf_residue\": 0.25, \"sort_recovery\": 0.1, \"yield_scale\": 0.85, \"external_scale\": 0.8}",
+   "type": "assumption"
+  }
+ ],
+ "sources": {
+  "S1": "Lee, Shurson, Oh & Jang 2024, The management of food waste recycling for a sustainable future: a case study on South Korea, Sustainability 16(2) 854 (2019: general 20,917, food 13,138, recyclables 11,802 t/day; separation 88.8 %; moisture 80-85 %; salt 3-4 %): https://www.mdpi.com/2071-1050/16/2/854",
+  "S2": "Banks, Chesshire, Heaven & Arnold 2011, Anaerobic digestion of source-segregated domestic food waste, Bioresource Technology 102(2) 612-620 (642 m3 biogas per t volatile solids, 62 % methane): https://eprints.soton.ac.uk/184679/",
+  "S3": "Water design for the same city: ../water/ledger.json (sludge water FC2W-x-w-sludge-water 396.186 m3/year at 20 % solids; reclamation plant 1,500 m3/day, peak day 1,212 m3)",
+  "S4": "Energy design for the same city: ../energy/ledger.json (no electricity was set aside for a waste plant)"
+ },
+ "crossSystem": {
+  "energy": "The engine adds 612 MWh/year of electricity to the city after the waste plant's own use and has 1063 MWh/year of spare heat that the district hot water tanks could take. Neither is in the energy design. Nothing in ../energy was changed.",
+  "water": "Takes the water plant's 495 t/year of sludge cake and returns 2899 t/year of press liquor (peak 8.1 t/day against 288 m3/day spare). Gives the rain gardens 31.5 t/year of compost. Nothing in ../water was changed."
+ },
+ "validation": {
+  "physical": "check.py closes wet mass on the buildings, digester, engine, composting hall, recovery hall and transfer station and across the boundary, energy on the engine, heat on the digester and electricity on the switchgear and each hall; see checks.txt",
+  "performanceEvidence": "city waste 0.89 kg/person/day from national tonnages; biogas 104 m3 per wet tonne of food waste from the cited full-scale yield at Korean moisture; digester loading 2.92 kg/m3/day. No measured site data, vendor model or process simulation was used.",
+  "stressYear": {
+   "definition": {
+    "gen_scale": 1.15,
+    "separation": 0.8,
+    "mrf_residue": 0.25,
+    "sort_recovery": 0.1,
+    "yield_scale": 0.85,
+    "external_scale": 0.8
+   },
+   "net": 120.0,
+   "netPct": 2.686,
+   "disposal": 2480.0,
+   "diversionPct": 52.7,
+   "electricityNetMWh": 337.686
+  },
+  "sensitivity": {
+   "no_outside_food_waste": {
+    "net_t": -1750.0,
+    "net_pct": -45.045,
+    "disposal_t": 1750.0,
+    "diversion_pct": 60.007,
+    "el_net_mwh": 74.971,
+    "loads_per_day": 0.702
+   },
+   "outside_supply_minus_30pct": {
+    "net_t": 405.0,
+    "net_pct": 10.425,
+    "disposal_t": 1870.0,
+    "diversion_pct": 60.007,
+    "el_net_mwh": 450.878,
+    "loads_per_day": 2.061
+   },
+   "city_waste_plus_20pct": {
+    "net_t": 990.0,
+    "net_pct": 21.236,
+    "disposal_t": 2260.0,
+    "diversion_pct": 59.239,
+    "el_net_mwh": 622.336,
+    "loads_per_day": 2.774
+   },
+   "food_separation_70pct": {
+    "net_t": 1140.0,
+    "net_pct": 29.344,
+    "disposal_t": 2110.0,
+    "diversion_pct": 55.582,
+    "el_net_mwh": 560.326,
+    "loads_per_day": 2.69
+   },
+   "recovery_hall_rejects_30pct": {
+    "net_t": 1150.0,
+    "net_pct": 29.601,
+    "disposal_t": 2100.0,
+    "diversion_pct": 55.673,
+    "el_net_mwh": 610.083,
+    "loads_per_day": 2.665
+   },
+   "no_sorting_line": {
+    "net_t": 1110.0,
+    "net_pct": 28.572,
+    "disposal_t": 2140.0,
+    "diversion_pct": 54.849,
+    "el_net_mwh": 672.188,
+    "loads_per_day": 2.67
+   },
+   "biogas_yield_minus_30pct": {
+    "net_t": 1340.0,
+    "net_pct": 34.492,
+    "disposal_t": 1910.0,
+    "diversion_pct": 60.007,
+    "el_net_mwh": 270.216,
+    "loads_per_day": 2.748
+   }
+  },
+  "spatial": "the waste plant takes 1270 m2 of hull (2.0 % of the platforms). Hull layout, headroom for the digester, buoyancy and separation distances from homes are not checked.",
+  "socioEconomic": "no cost was estimated; options were ranked by truck loads over the bridge. Gate fees, contracts, odour, safety zoning, law on moving waste onto the platforms and residents' acceptance are not assessed.",
+  "notDone": [
+   "official DTDL parser validation",
+   "Azure Digital Twins import",
+   "treatment process model",
+   "odour and safety studies",
+   "greenhouse gas account",
+   "cost estimate",
+   "hull structure and buoyancy"
+  ]
+ }
+}

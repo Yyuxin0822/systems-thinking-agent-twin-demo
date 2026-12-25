@@ -1,0 +1,80 @@
+== Structure and model references ==
+PASS          graph carries the agreed model definitions unchanged
+PASS          file envelope version 1.0.0
+PASS          twin IDs unique and prefixed | 15 twins
+PASS          every twin uses an exact model ID
+PASS          exactly one boundary, isEnvironment true
+PASS          twins have only declared properties
+PASS          every twin is a named physical asset | platforms; buildings; digester; biogas-engine; compost-hall; recovery-hall; transfer-station; reclamation-plant; rain-gardens; switchgear; district-kitchens; reprocessors; compost-users; incinerator
+PASS          relationship IDs unique | 43 relationships
+PASS          relationship endpoints exist
+PASS          relationship names declared
+PASS          flowsTo properties as declared
+PASS          boundaryExchange properties as declared
+PASS          containment and boundedBy carry no custom properties
+PASS          site twin bounded by the boundary; containment is one level, no cycles
+PASS          boundary exchanges run from the boundary to on-site assets
+PASS          site twin holds no stocks or flows
+PASS          flow entries well formed: name, positive finite value, unit | 22 flows
+PASS          stock entries well formed: name, opening, closing, unit | 4 stocks
+PASS          stock and flow IDs unique across the graph
+PASS          exchange values finite and positive | 11 exchanges
+PASS          boundary stockIds = all on-site stocks
+PASS          boundary flowIds = all flows with an end inside
+PASS          one flow unit and stock unit per system
+PASS          stocks sit on assets, not on the site twin or off-site twins
+
+== Ledger and results agreement ==
+PASS          ledger flows match graph
+PASS          ledger stocks match graph
+PASS          ledger exchanges match graph
+PASS          every stock has opening and closing times and a capacity in the ledger
+PASS          stock levels within capacity
+PASS          unresolved records carry id, asset, direction, system, quantity, unit and reason | 10 records
+PASS          graph flows equal simulation results | 12 flows compared
+PASS          ledger K1 equals outside waste minus residual in the graph | 1340.000 t
+
+== Balances (total over the year; inflow - outflow = closing stock - opening stock) ==
+PASS          wet mass: buildings | in 3884.984, out 3884.984, stock change +0.000, residual +0.0000 t
+PASS          wet mass: digester: feed = biogas + digestate + screenings | in 4858.277, out 4858.277, stock change +0.000, residual +0.0000 t
+PASS          wet mass: engine: biogas = flue gas | in 546.299, out 546.299, stock change +0.000, residual +0.0000 t
+PASS          wet mass: press and composting hall | in 4093.826, out 4095.673, stock change -1.847, residual -0.0000 t
+PASS          wet mass: recovery hall | in 1265.672, out 1269.851, stock change -4.179, residual -0.0000 t
+PASS          wet mass: transfer station | in 2180.082, out 2175.812, stock change +4.270, residual -0.0000 t
+PASS          engine first law: fuel energy = electricity + heat + loss | in 2825.426, out 2825.426, stock change +0.000, residual -0.0000 MWh
+PASS          heat: digester | in 208.806, out 208.806, stock change +0.000, residual +0.0000 MWh
+PASS          electricity: switchgear | in 1073.662, out 1073.662, stock change +0.000, residual +0.0000 MWh
+PASS          electricity: digester | in 291.497, out 291.497, stock change +0.000, residual +0.0000 MWh
+PASS          electricity: compost hall | in 35.859, out 35.859, stock change +0.000, residual +0.0000 MWh
+PASS          electricity: recovery hall | in 41.640, out 41.640, stock change +0.000, residual +0.0000 MWh
+PASS          electricity: transfer station | in 92.684, out 92.684, stock change +0.000, residual +0.0000 MWh
+PASS          whole waste system: city waste + outside food waste + sludge = bales + compost + liquor + residual + gas + composting loss + stock change | in 7630.216, out 7631.972, stock change -1.756, residual +0.0000 t
+PASS          city waste = 12,000 people x national kg/person/day x 365 | 3884.984 t
+PASS          digestate cake + liquor = digestate
+NOT CHECKED   mass on the water reclamation plant and rain gardens (closed in the water design, uptake unresolved); fuel energy on the digester (energy in the feed unresolved); combustion air; balances of the four off-site twins
+
+== Performance against evidence and requirements ==
+PASS          city waste per person within 0.8-1.2 kg/day | 0.887 kg
+PASS          biogas mass below the volatile solids fed | 546 t gas
+PASS          methane energy per m3 of biogas = 62 % x 9.97 kWh | 6.18 kWh/m3
+PASS          K1 net-positive, typical year, >= +10 % | +1340 t, +34.5 % of city waste
+PASS          K2 net-positive, hard year | +120 t, +2.7 %
+PASS          K3 at least 60 % of own waste kept out of disposal, typical year | 60.0 %
+EXPECTED FAIL K3 at least 60 % of own waste kept out of disposal, hard year | 52.7 %
+PASS          K4 waste plant makes at least the electricity it uses (typical and hard year) | +612 and +338 MWh
+PASS          K5 at most 4 truck loads a day over the bridge | 2.64
+PASS          K6 press liquor within the water plant spare capacity | peak 8.1 of 288 t/day
+PASS          K7 digester loading <= 3.5 kg/m3/day and retention >= 30 days | 2.92 kg/m3/day, 30.2 days
+PASS          engine heat covers digester heating | 1063 MWh spare
+PASS          waste plant takes under 5 % of the hull area | 1270 m2, 2.0 %
+UNTESTED      K8 odour, safety and neighbours; K9 reprocessing yield and compost quality; whether the outside food waste is displaced from recycling rather than disposal
+EXPECTED FAIL sensitivity no_outside_food_waste stays net-positive | -1750 t (-45.0 %), disposal 1750 t
+PASS          sensitivity outside_supply_minus_30pct stays net-positive | +405 t (+10.4 %), disposal 1870 t
+PASS          sensitivity city_waste_plus_20pct stays net-positive | +990 t (+21.2 %), disposal 2260 t
+PASS          sensitivity food_separation_70pct stays net-positive | +1140 t (+29.3 %), disposal 2110 t
+PASS          sensitivity recovery_hall_rejects_30pct stays net-positive | +1150 t (+29.6 %), disposal 2100 t
+PASS          sensitivity no_sorting_line stays net-positive | +1110 t (+28.6 %), disposal 2140 t
+PASS          sensitivity biogas_yield_minus_30pct stays net-positive | +1340 t (+34.5 %), disposal 1910 t
+
+NOT DONE: official DTDL parser validation; import into Azure Digital Twins; process, odour, safety and greenhouse gas studies; cost; hull structure and buoyancy.
+RESULT: 0 unexpected failure(s)

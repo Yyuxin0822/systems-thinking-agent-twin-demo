@@ -1,0 +1,966 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId as flowsTo_id.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "FC2S-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; the North Port district, the reprocessors, the compost users and the incineration plant are outside",
+    "period": "typical year, 1 January 00:00 to 31 December 24:00 (365 days), first full operating year",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2s-s-digester": true,
+     "fc2s-s-compost": true,
+     "fc2s-s-bales": true,
+     "fc2s-s-containers": true
+    },
+    "flowIds": {
+     "fc2s-f-m-food": true,
+     "fc2s-f-m-recyclables": true,
+     "fc2s-f-m-general": true,
+     "fc2s-f-m-outside-food": true,
+     "fc2s-f-m-sludge": true,
+     "fc2s-f-m-biogas": true,
+     "fc2s-f-m-digestate": true,
+     "fc2s-f-m-food-rejects": true,
+     "fc2s-f-m-liquor": true,
+     "fc2s-f-m-compost-gardens": true,
+     "fc2s-f-m-compost-export": true,
+     "fc2s-f-m-sorted": true,
+     "fc2s-f-m-mrf-rejects": true,
+     "fc2s-f-m-bales": true,
+     "fc2s-f-m-residual": true,
+     "fc2s-f-fu-biogas": true,
+     "fc2s-f-el-engine": true,
+     "fc2s-f-ht-digester": true,
+     "fc2s-f-el-digester": true,
+     "fc2s-f-el-compost-hall": true,
+     "fc2s-f-el-recovery-hall": true,
+     "fc2s-f-el-transfer-station": true
+    }
+   },
+   {
+    "$dtId": "FC2S-platforms",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platforms (three linked platforms, 6.3 ha)",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2S-buildings",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "City buildings and their three-bin waste rooms (12,000 people)",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2S-digester",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Food waste reception, screening and anaerobic digester in the hull (700 m3)",
+    "system": "waste",
+    "stock": {
+     "fc2s-s-digester": {
+      "quantityName": "digesting slurry held in the tank",
+      "opening": 700.0,
+      "closing": 700.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2S-biogas-engine",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Biogas engine with heat recovery (140 kW electric)",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2S-compost-hall",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Digestate press and enclosed composting hall",
+    "system": "waste",
+    "stock": {
+     "fc2s-s-compost": {
+      "quantityName": "pressed digestate maturing into compost",
+      "opening": 145.03,
+      "closing": 143.183,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2S-recovery-hall",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Materials recovery hall with sorting belts and baler",
+    "system": "waste",
+    "stock": {
+     "fc2s-s-bales": {
+      "quantityName": "baled paper, plastics, metal and glass awaiting a truck",
+      "opening": 10.0,
+      "closing": 5.821,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2S-transfer-station",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "General waste sorting line, compactor and container bay",
+    "system": "waste",
+    "stock": {
+     "fc2s-s-containers": {
+      "quantityName": "compacted residual waste awaiting a truck",
+      "opening": 5.0,
+      "closing": 9.27,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2S-reclamation-plant",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Membrane bioreactor water reclamation plant (water design asset FC2W-reclamation-plant)",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2S-rain-gardens",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Rain gardens on deck (water design asset FC2W-rain-gardens, 6,300 m2)",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2S-switchgear",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Platform 22.9 kV switchgear ring and transformers (energy design asset FC2E-switchgear)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2S-district-kitchens",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "North Port district restaurants, markets and their food waste collection trucks",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2S-reprocessors",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland paper, plastics, metal and glass reprocessors",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2S-compost-users",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland farms and landscapers taking compost",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2S-incinerator",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Busan municipal waste incineration plant",
+    "system": "waste"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "FC2S-x-m-goods-in",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-buildings",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "material",
+    "quantityName": "goods, packaging and food that become waste",
+    "value": 3884.984,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-food",
+    "$sourceId": "FC2S-buildings",
+    "$targetId": "FC2S-digester",
+    "$relationshipName": "flowsTo",
+    "name": "Buildings to digester",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-food": {
+      "quantityName": "separated food waste",
+      "value": 1113.045,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-recyclables",
+    "$sourceId": "FC2S-buildings",
+    "$targetId": "FC2S-recovery-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Buildings to recovery hall",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-recyclables": {
+      "quantityName": "separated recyclables",
+      "value": 999.86,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-general",
+    "$sourceId": "FC2S-buildings",
+    "$targetId": "FC2S-transfer-station",
+    "$relationshipName": "flowsTo",
+    "name": "Buildings to transfer station",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-general": {
+      "quantityName": "bagged general waste",
+      "value": 1772.079,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-outside-food",
+    "$sourceId": "FC2S-district-kitchens",
+    "$targetId": "FC2S-digester",
+    "$relationshipName": "flowsTo",
+    "name": "North Port district to digester",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-outside-food": {
+      "quantityName": "food waste from the mainland",
+      "value": 3250.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-sludge",
+    "$sourceId": "FC2S-reclamation-plant",
+    "$targetId": "FC2S-digester",
+    "$relationshipName": "flowsTo",
+    "name": "Water plant to digester",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-sludge": {
+      "quantityName": "dewatered sewage sludge cake",
+      "value": 495.232,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-biogas",
+    "$sourceId": "FC2S-digester",
+    "$targetId": "FC2S-biogas-engine",
+    "$relationshipName": "flowsTo",
+    "name": "Digester to engine (gas mass)",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-biogas": {
+      "quantityName": "biogas",
+      "value": 546.299,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-digestate",
+    "$sourceId": "FC2S-digester",
+    "$targetId": "FC2S-compost-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Digester to press",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-digestate": {
+      "quantityName": "digestate",
+      "value": 4093.826,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-food-rejects",
+    "$sourceId": "FC2S-digester",
+    "$targetId": "FC2S-transfer-station",
+    "$relationshipName": "flowsTo",
+    "name": "Digester screen to transfer station",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-food-rejects": {
+      "quantityName": "screenings from food waste",
+      "value": 218.152,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-x-m-flue-gas",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-biogas-engine",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "material",
+    "quantityName": "biogas burned and released as flue gas",
+    "value": 546.299,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-liquor",
+    "$sourceId": "FC2S-compost-hall",
+    "$targetId": "FC2S-reclamation-plant",
+    "$relationshipName": "flowsTo",
+    "name": "Press to water plant",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-liquor": {
+      "quantityName": "press liquor",
+      "value": 2898.513,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-compost-gardens",
+    "$sourceId": "FC2S-compost-hall",
+    "$targetId": "FC2S-rain-gardens",
+    "$relationshipName": "flowsTo",
+    "name": "Composting hall to rain gardens",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-compost-gardens": {
+      "quantityName": "compost",
+      "value": 31.5,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-compost-export",
+    "$sourceId": "FC2S-compost-hall",
+    "$targetId": "FC2S-compost-users",
+    "$relationshipName": "flowsTo",
+    "name": "Composting hall to mainland users",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-compost-export": {
+      "quantityName": "compost",
+      "value": 686.796,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-x-m-compost-loss",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-compost-hall",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "material",
+    "quantityName": "water vapour and carbon dioxide lost in composting",
+    "value": 478.864,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-sorted",
+    "$sourceId": "FC2S-transfer-station",
+    "$targetId": "FC2S-recovery-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Sorting line to recovery hall",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-sorted": {
+      "quantityName": "recyclables pulled from general waste",
+      "value": 265.812,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-mrf-rejects",
+    "$sourceId": "FC2S-recovery-hall",
+    "$targetId": "FC2S-transfer-station",
+    "$relationshipName": "flowsTo",
+    "name": "Recovery hall to transfer station",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-mrf-rejects": {
+      "quantityName": "recovery hall rejects",
+      "value": 189.851,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-bales",
+    "$sourceId": "FC2S-recovery-hall",
+    "$targetId": "FC2S-reprocessors",
+    "$relationshipName": "flowsTo",
+    "name": "Recovery hall to reprocessors",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-bales": {
+      "quantityName": "baled recyclables",
+      "value": 1080.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-m-residual",
+    "$sourceId": "FC2S-transfer-station",
+    "$targetId": "FC2S-incinerator",
+    "$relationshipName": "flowsTo",
+    "name": "Transfer station to incinerator",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-residual": {
+      "quantityName": "residual waste for disposal",
+      "value": 1910.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-fu-biogas",
+    "$sourceId": "FC2S-digester",
+    "$targetId": "FC2S-biogas-engine",
+    "$relationshipName": "flowsTo",
+    "name": "Digester to engine (fuel energy)",
+    "system": "fuel energy",
+    "flow": {
+     "fc2s-f-fu-biogas": {
+      "quantityName": "biogas lower heating value",
+      "value": 2825.426,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-el-engine",
+    "$sourceId": "FC2S-biogas-engine",
+    "$targetId": "FC2S-switchgear",
+    "$relationshipName": "flowsTo",
+    "name": "Engine to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-engine": {
+      "quantityName": "biogas electricity",
+      "value": 1073.662,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-ht-digester",
+    "$sourceId": "FC2S-biogas-engine",
+    "$targetId": "FC2S-digester",
+    "$relationshipName": "flowsTo",
+    "name": "Engine to digester",
+    "system": "heat",
+    "flow": {
+     "fc2s-f-ht-digester": {
+      "quantityName": "engine heat for the digester",
+      "value": 208.806,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-x-ht-digester-loss",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-digester",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "digester heat lost with digestate and through the tank",
+    "value": 208.806,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2S-x-ht-engine-surplus",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-biogas-engine",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "recovered engine heat not used by the waste plant",
+    "value": 1062.636,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2S-x-ht-engine-loss",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-biogas-engine",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "engine exhaust and casing heat",
+    "value": 480.322,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-el-digester",
+    "$sourceId": "FC2S-switchgear",
+    "$targetId": "FC2S-digester",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to digester",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-digester": {
+      "quantityName": "collection, screening, mixing and gas handling electricity",
+      "value": 291.497,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-x-el-digester-use",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-digester",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 291.497,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-el-compost-hall",
+    "$sourceId": "FC2S-switchgear",
+    "$targetId": "FC2S-compost-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to compost hall",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-compost-hall": {
+      "quantityName": "press, aeration and odour control electricity",
+      "value": 35.859,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-x-el-compost-hall-use",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-compost-hall",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 35.859,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-el-recovery-hall",
+    "$sourceId": "FC2S-switchgear",
+    "$targetId": "FC2S-recovery-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to recovery hall",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-recovery-hall": {
+      "quantityName": "collection, belts and baler electricity",
+      "value": 41.64,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-x-el-recovery-hall-use",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-recovery-hall",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 41.64,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2S-rel-f-el-transfer-station",
+    "$sourceId": "FC2S-switchgear",
+    "$targetId": "FC2S-transfer-station",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to transfer station",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-transfer-station": {
+      "quantityName": "collection, sorting line and compactor electricity",
+      "value": 92.684,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2S-x-el-transfer-station-use",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-transfer-station",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 92.684,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2S-x-el-surplus",
+    "$sourceId": "FC2S-boundary",
+    "$targetId": "FC2S-switchgear",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "surplus biogas electricity passed to the city's other loads",
+    "value": 611.982,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2S-in-buildings",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-buildings",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2S-in-digester",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-digester",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2S-in-biogas-engine",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-biogas-engine",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2S-in-compost-hall",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-compost-hall",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2S-in-recovery-hall",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-recovery-hall",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2S-in-transfer-station",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-transfer-station",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2S-in-reclamation-plant",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-reclamation-plant",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2S-in-rain-gardens",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-rain-gardens",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2S-in-switchgear",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-switchgear",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2S-bounded",
+    "$sourceId": "FC2S-platforms",
+    "$targetId": "FC2S-boundary",
+    "$relationshipName": "boundedBy"
+   }
+  ]
+ }
+}
