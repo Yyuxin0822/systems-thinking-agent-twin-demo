@@ -1,0 +1,261 @@
+[
+  {
+    "@context": "dtmi:dtdl:context;2",
+    "@type": "Interface",
+    "@id": "dtmi:com:example:Twin;2",
+    "displayName": "Twin",
+    "comment": "Assign globally unique stockId and flowId keys across the graph.",
+    "contents": [
+      {
+        "@type": "Property",
+        "name": "name",
+        "schema": "string",
+        "writable": true
+      },
+      {
+        "@type": "Property",
+        "name": "system",
+        "schema": "string",
+        "writable": true
+      },
+      {
+        "@type": "Property",
+        "name": "stock",
+        "writable": true,
+        "schema": {
+          "@type": "Map",
+          "mapKey": {
+            "name": "stockId",
+            "schema": "string"
+          },
+          "mapValue": {
+            "name": "record",
+            "schema": "dtmi:com:example:StockRecord;2"
+          }
+        }
+      },
+      {
+        "@type": "Relationship",
+        "name": "spatiallyContains",
+        "target": "dtmi:com:example:Twin;2"
+      },
+      {
+        "@type": "Relationship",
+        "name": "boundedBy",
+        "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+        "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+      },
+      {
+        "@type": "Relationship",
+        "name": "flowsTo",
+        "target": "dtmi:com:example:Twin;2",
+        "comment": "Use a globally unique $relationshipId as flowsTo_id.",
+        "properties": [
+          {
+            "@type": "Property",
+            "name": "name",
+            "schema": "string",
+            "writable": true
+          },
+          {
+            "@type": "Property",
+            "name": "system",
+            "schema": "string",
+            "writable": true
+          },
+          {
+            "@type": "Property",
+            "name": "flow",
+            "writable": true,
+            "schema": {
+              "@type": "Map",
+              "mapKey": {
+                "name": "flowId",
+                "schema": "string"
+              },
+              "mapValue": {
+                "name": "record",
+                "schema": "dtmi:com:example:Quantity;2"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "schemas": [
+      {
+        "@id": "dtmi:com:example:StockRecord;2",
+        "@type": "Object",
+        "fields": [
+          {
+            "name": "quantityName",
+            "schema": "string"
+          },
+          {
+            "name": "opening",
+            "schema": "double"
+          },
+          {
+            "name": "closing",
+            "schema": "double"
+          },
+          {
+            "name": "unit",
+            "schema": "string"
+          }
+        ]
+      },
+      {
+        "@id": "dtmi:com:example:Quantity;2",
+        "@type": "Object",
+        "fields": [
+          {
+            "name": "quantityName",
+            "schema": "string"
+          },
+          {
+            "name": "value",
+            "schema": "double"
+          },
+          {
+            "name": "unit",
+            "schema": "string"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@context": "dtmi:dtdl:context;2",
+    "@type": "Interface",
+    "@id": "dtmi:com:example:InputTwin;2",
+    "displayName": "Input Twin",
+    "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+    "@context": "dtmi:dtdl:context;2",
+    "@type": "Interface",
+    "@id": "dtmi:com:example:ProcessTwin;2",
+    "displayName": "Process Twin",
+    "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+    "@context": "dtmi:dtdl:context;2",
+    "@type": "Interface",
+    "@id": "dtmi:com:example:OutputTwin;2",
+    "displayName": "Output Twin",
+    "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+    "@context": "dtmi:dtdl:context;2",
+    "@type": "Interface",
+    "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+    "displayName": "Spatiotemporal Boundary",
+    "comment": "Use the boundary's $dtId as boundary_id.",
+    "contents": [
+      {
+        "@type": "Property",
+        "name": "spaceExtent",
+        "schema": "string",
+        "writable": true
+      },
+      {
+        "@type": "Property",
+        "name": "period",
+        "schema": "string",
+        "writable": true
+      },
+      {
+        "@type": "Property",
+        "name": "isEnvironment",
+        "schema": "boolean",
+        "writable": true
+      },
+      {
+        "@type": "Property",
+        "name": "stockIds",
+        "writable": true,
+        "comment": "Set selected stock IDs to true. Omit all others.",
+        "schema": {
+          "@type": "Map",
+          "mapKey": {
+            "name": "stockId",
+            "schema": "string"
+          },
+          "mapValue": {
+            "name": "included",
+            "schema": "boolean"
+          }
+        }
+      },
+      {
+        "@type": "Property",
+        "name": "flowIds",
+        "writable": true,
+        "comment": "Set selected flow IDs to true. Omit all others.",
+        "schema": {
+          "@type": "Map",
+          "mapKey": {
+            "name": "flowId",
+            "schema": "string"
+          },
+          "mapValue": {
+            "name": "included",
+            "schema": "boolean"
+          }
+        }
+      },
+      {
+        "@type": "Relationship",
+        "name": "boundaryExchange",
+        "target": "dtmi:com:example:Twin;2",
+        "comment": "Use $relationshipId as exchange_id within this boundary.",
+        "properties": [
+          {
+            "@type": "Property",
+            "name": "direction",
+            "writable": true,
+            "schema": {
+              "@type": "Enum",
+              "valueSchema": "string",
+              "enumValues": [
+                {
+                  "name": "inflow",
+                  "enumValue": "inflow"
+                },
+                {
+                  "name": "outflow",
+                  "enumValue": "outflow"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "Property",
+            "name": "system",
+            "schema": "string",
+            "writable": true
+          },
+          {
+            "@type": "Property",
+            "name": "quantityName",
+            "schema": "string",
+            "writable": true
+          },
+          {
+            "@type": "Property",
+            "name": "value",
+            "schema": "double",
+            "writable": true
+          },
+          {
+            "@type": "Property",
+            "name": "unit",
+            "schema": "string",
+            "writable": true
+          }
+        ]
+      }
+    ]
+  }
+]

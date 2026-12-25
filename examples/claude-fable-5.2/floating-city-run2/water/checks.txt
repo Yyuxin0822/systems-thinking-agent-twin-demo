@@ -1,0 +1,110 @@
+== Structure and model references ==
+PASS          graph carries the agreed model definitions unchanged
+PASS          file envelope version 1.0.0
+PASS          twin IDs unique and prefixed | 17 twins
+PASS          every twin uses an exact model ID
+PASS          exactly one boundary, isEnvironment true
+PASS          twins have only declared properties
+PASS          every twin is a named physical asset | platforms; roof-catchment; rain-cistern; seawater-intake; swro-plant; potable-works; potable-reservoirs; pipe-network; buildings; reclamation-plant; reclaimed-tanks; rain-gardens; outfall; switchgear; busan-mains; port-reclaimed-main
+PASS          relationship IDs unique | 57 relationships
+PASS          relationship endpoints exist
+PASS          relationship names declared
+PASS          flowsTo properties as declared
+PASS          boundaryExchange properties as declared
+PASS          containment and boundedBy carry no custom properties
+PASS          site twin bounded by the boundary; containment is one level, no cycles
+PASS          boundary exchanges run from the boundary to on-site assets
+PASS          site twin holds no stocks or flows
+PASS          flow entries well formed: name, positive finite value, unit | 25 flows
+PASS          stock entries well formed: name, opening, closing, unit | 4 stocks
+PASS          stock and flow IDs unique across the graph
+PASS          exchange values finite and positive | 18 exchanges
+PASS          boundary stockIds = all on-site stocks
+PASS          boundary flowIds = all flows with an end inside
+PASS          one flow unit and stock unit per system
+PASS          stocks sit on assets, not on the site twin or off-site twins
+
+== Ledger and results agreement ==
+PASS          ledger flows match graph
+PASS          ledger stocks match graph
+PASS          ledger exchanges match graph
+PASS          every stock has opening and closing times and a capacity in the ledger
+PASS          stock levels within capacity
+PASS          unresolved records carry id, asset, direction, system, quantity, unit and reason | 8 records
+PASS          graph flows equal simulation results | 14 flows compared
+PASS          ledger K1 equals export minus mains in the graph | 85415.694 m3
+
+== Balances (total over the year; inflow - outflow = closing stock - opening stock) ==
+PASS          water: roofs and canopies | in 60702.950, out 60702.950, stock change +0.000, residual +0.0000 m3
+PASS          water: rain cistern | in 51661.949, out 52161.949, stock change -500.000, residual +0.0000 m3
+PASS          water: seawater intake | in 553512.427, out 553512.427, stock change +0.000, residual +0.0000 m3
+PASS          water: reverse osmosis plant | in 553512.427, out 553512.427, stock change +0.000, residual +0.0000 m3
+PASS          water: drinking water works | in 288790.900, out 288790.900, stock change +0.000, residual +0.0000 m3
+PASS          water: drinking water reservoirs | in 288989.691, out 288989.691, stock change +0.000, residual +0.0000 m3
+PASS          water: pipe network | in 452240.592, out 452240.592, stock change +0.000, residual +0.0000 m3
+PASS          water: buildings | in 438000.000, out 438000.000, stock change +0.000, residual +0.0000 m3
+PASS          water: reclamation plant | in 396185.515, out 396185.516, stock change +0.000, residual -0.0010 m3
+PASS          water: reclaimed water tanks | in 395789.330, out 395789.330, stock change +0.000, residual +0.0000 m3
+PASS          water: rain gardens and deck | in 39323.350, out 39149.939, stock change +173.411, residual +0.0000 m3
+PASS          water: outfall | in 449370.264, out 449370.264, stock change +0.000, residual +0.0000 m3
+PASS          salt: seawater intake | in 18819.423, out 18819.423, stock change +0.000, residual +0.0000 t
+PASS          salt: reverse osmosis plant | in 18819.423, out 18819.422, stock change +0.000, residual +0.0010 t
+PASS          salt: outfall | in 18817.167, out 18817.168, stock change +0.000, residual -0.0010 t
+PASS          electricity: reverse osmosis plant | in 871.782, out 871.782, stock change +0.000, residual +0.0000 MWh
+PASS          electricity: drinking water works | in 55.262, out 55.262, stock change +0.000, residual +0.0000 MWh
+PASS          electricity: reclamation plant | in 340.720, out 340.720, stock change +0.000, residual +0.0000 MWh
+PASS          electricity: reclaimed water station | in 50.170, out 50.170, stock change +0.000, residual +0.0000 MWh
+PASS          whole boundary water: rain + seawater + mains = evaporation + drainage + leakage + sludge + outfall + export + stock change | in 655028.833, out 655355.423, stock change -326.589, residual -0.0010 m3
+PASS          rain on roofs, canopies, gardens and deck = rain depth x 63,000 m2 | 99332.100 m3
+PASS          reverse osmosis recovery 45 % | 0.4500
+PASS          wastewater = 90 % of water delivered to buildings
+PASS          water delivered to buildings = 12,000 people x 100 L x 365 days | 438000.000 m3
+NOT CHECKED   salt on the drinking water works, reservoirs, buildings, reclamation plant and reclaimed tanks (downstream salt unresolved); electricity on the switchgear (closed in the energy design); balances of the two off-site twins
+
+== Performance against evidence and requirements ==
+PASS          realised roof runoff coefficient within 0.80-0.90 | 0.851
+PASS          brine salinity as expected for 45 % recovery of 34 kg/m3 seawater (60-63 kg/m3) | 61.6 kg/m3
+PASS          garden evapotranspiration below the reference | 640 of 800 mm
+PASS          peak simulated day within firm reverse osmosis capacity (one train out) | 1039 of 1040 m3/day
+PASS          peak simulated day within reclamation plant capacity | 1212 of 1500 m3/day
+PASS          K1 net-positive, typical year, >= +10 % | +85416 m3, +19.5 % of delivered water
+PASS          K2 net-positive, hard year | +71654 m3, +14.9 %
+PASS          K3 self-supply >= 99 %, typical year | 99.52 %
+EXPECTED FAIL K3 self-supply >= 99 %, hard year | 96.79 %
+PASS          K4 no unmet drinking or reclaimed water, export delivered every day (typical and hard year)
+PASS          K5 72 h cut-off, typical year | margin 303 m3 of 2577 needed
+PASS          K5 72 h cut-off, hard year | margin 45 m3 of 2835 needed
+PASS          K6 electricity within the energy design budget, typical year | 1317.9 of 1394.6 MWh
+EXPECTED FAIL K6 electricity within the energy design budget, hard year | 1440.4 of 1394.6 MWh
+PASS          K7 at least half of reclaimed water is reused | 63.4 %
+PASS          K8 at least 70 % of roof runoff becomes drinking water | 76.9 %
+PASS          K8 at least 90 % of deck runoff filtered (daily totals only) | 100 %
+UNTESTED      K9 harbour salinity: outfall leaves at 41.9 kg/m3 against 34 in the harbour; mixing in the harbour is not modelled
+UNTESTED      K10 acceptance of reclaimed water for laundry; K11 nutrient and pathogen loads
+PASS          no drinking water made from wastewater in the chosen design
+PASS          water plant and tanks take under 10 % of the hull area | 2867 m2, 4.6 %
+PASS          sensitivity demand_plus_25pct stays net-positive | +84071 m3 (+15.4 %), mains 3529 m3
+PASS          sensitivity demand_at_korean_metered_166_L stays net-positive | +11507 m3 (+1.6 %), mains 76093 m3
+PASS          sensitivity rain_minus_35pct stays net-positive | +84895 m3 (+19.4 %), mains 2705 m3
+EXPECTED FAIL sensitivity no_shore_offtake stays net-positive | -2184 m3 (-0.5 %), mains 2184 m3
+PASS          sensitivity export_all_surplus stays net-positive | +230222 m3 (+52.6 %), mains 2184 m3
+PASS          sensitivity intake_closed_20_days stays net-positive | +74107 m3 (+16.9 %), mains 13493 m3
+PASS          sensitivity network_leakage_10pct stays net-positive | +85082 m3 (+19.4 %), mains 2518 m3
+PASS          sensitivity desalination_at_4.5_kWh_m3 stays net-positive | +85416 m3 (+19.5 %), mains 2184 m3
+PASS          sensitivity no_cistern stays net-positive | +83485 m3 (+19.1 %), mains 4115 m3
+PASS          sensitivity laundry_on_drinking_water stays net-positive | +84476 m3 (+19.3 %), mains 3124 m3
+PASS          sensitivity half_of_drinking_water_from_wastewater stays net-positive | +66657 m3 (+15.2 %), mains 518 m3
+EXPECTED FAIL sensitivity demand_plus_25pct stays within the electricity budget | +275.2 MWh against budget
+EXPECTED FAIL sensitivity demand_at_korean_metered_166_L stays within the electricity budget | +602.6 MWh against budget
+PASS          sensitivity rain_minus_35pct stays within the electricity budget | -50.5 MWh against budget
+PASS          sensitivity no_shore_offtake stays within the electricity budget | -94.2 MWh against budget
+PASS          sensitivity export_all_surplus stays within the electricity budget | -47.7 MWh against budget
+PASS          sensitivity intake_closed_20_days stays within the electricity budget | -116.2 MWh against budget
+EXPECTED FAIL sensitivity network_leakage_10pct stays within the electricity budget | +6.7 MWh against budget
+EXPECTED FAIL sensitivity desalination_at_4.5_kWh_m3 stays within the electricity budget | +172.4 MWh against budget
+EXPECTED FAIL sensitivity no_cistern stays within the electricity budget | +35.0 MWh against budget
+EXPECTED FAIL sensitivity laundry_on_drinking_water stays within the electricity budget | +138.1 MWh against budget
+PASS          sensitivity half_of_drinking_water_from_wastewater stays within the electricity budget | -341.3 MWh against budget
+
+NOT DONE: official DTDL parser validation; import into Azure Digital Twins; hydraulic, treatment-process, outfall-mixing and sub-daily storm models; cost; hull structure and buoyancy.
+RESULT: 0 unexpected failure(s)

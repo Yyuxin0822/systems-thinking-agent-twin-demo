@@ -1,0 +1,1262 @@
+{
+ "title": "Floating city run 2: water ledger",
+ "brief": "Design a net-positive water system for this city (a floating city occupying 6.3 hectares and supporting 12,000 people).",
+ "idPrefix": "FC2W-",
+ "period": "typical weather year, 1 January 00:00 to 31 December 24:00 (365 days), first full operating year",
+ "setting": "ASSUMPTION carried over from the energy design: moored in Busan North Port, Korea, bridged to shore. Roof area, canopy area, people and the 100 L/person/day demand are the energy design's.",
+ "systemUnits": {
+  "water": {
+   "flow": "m3/year",
+   "stock": "m3",
+   "note": "all water qualities by volume; mixing volumes are added, density differences under 3 % are ignored"
+  },
+  "salt": {
+   "flow": "t/year",
+   "stock": "t",
+   "note": "dissolved salt; no stock; tracked only around desalination and the outfall"
+  },
+  "electricity": {
+   "flow": "MWh/year",
+   "stock": "MWh",
+   "note": "no stock in this system"
+  }
+ },
+ "conversions": [
+  "Every water asset: inflows - outflows = closing stock - opening stock, in m3 over the year.",
+  "Reverse osmosis: seawater feed = desalinated water / 0.45; brine = feed - desalinated water; salt in feed = salt in desalinated water + salt in brine.",
+  "Buildings: wastewater = 90 % of delivered water; the rest leaves as vapour, in people and in goods.",
+  "Electricity: each plant's electricity ends as heat or pressure loss through one boundary exchange."
+ ],
+ "goalsAndKpis": [
+  {
+   "id": "K1",
+   "goal": "net-positive water",
+   "definition": "reclaimed water delivered to the mainland for use there minus city mains water drawn from the mainland, over the year. Seawater and rain are not counted as mainland freshwater.",
+   "target": "> 0; design target >= +10 % of water delivered to buildings",
+   "value": 85415.694,
+   "unit": "m3/year",
+   "percentOfDelivered": 19.501,
+   "status": "pass",
+   "dependsOn": "an on-shore user taking 240 m3/day of reclaimed water every day (ASSUMPTION, see unresolved fc2w-u-offtake)",
+   "note": "the two sides differ in quality: the export is non-drinking reclaimed water, the import is drinking water; K1 compares volumes"
+  },
+  {
+   "id": "K2",
+   "goal": "net-positive in a hard year",
+   "definition": "K1 with rain -35 %, demand +10 % and the seawater intake shut for 20 days",
+   "target": "> 0",
+   "value": 71654.275,
+   "unit": "m3/year",
+   "percentOfDelivered": 14.872,
+   "status": "pass"
+  },
+  {
+   "id": "K3",
+   "goal": "self-supply",
+   "definition": "share of water put into the two pipe networks that does not come from the city mains",
+   "target": ">= 99 %",
+   "value": 99.517,
+   "unit": "%",
+   "stressYear": 96.794,
+   "status": "pass",
+   "note": "the hard year gives 96.8 %, below the target"
+  },
+  {
+   "id": "K4",
+   "goal": "no unmet drinking water",
+   "definition": "drinking water demand not supplied, typical and hard year",
+   "target": "0 m3",
+   "value": 0.0,
+   "stressYear": 0.0,
+   "unit": "m3/year",
+   "status": "pass"
+  },
+  {
+   "id": "K5",
+   "goal": "72-hour cut-off",
+   "definition": "seawater intake and bridge mains both shut, no rain counted: reservoirs carry full drinking water demand for 72 h from any day of the year",
+   "target": "margin >= 0 m3",
+   "value": 302.86,
+   "stressYear": 45.146,
+   "unit": "m3",
+   "status": "pass"
+  },
+  {
+   "id": "K6",
+   "goal": "stay inside the electricity fixed in the energy design",
+   "definition": "electricity used by all water plant against the 1,394.6 MWh/year the energy design gave its water plant",
+   "target": "<= 1394.6 MWh/year",
+   "value": 1317.933,
+   "stressYear": 1440.394,
+   "unit": "MWh/year",
+   "status": "pass",
+   "note": "the hard year needs 1440.4 MWh, 45.8 MWh over; the energy design's poor-year surplus is 838 MWh"
+  },
+  {
+   "id": "K7",
+   "goal": "water used more than once",
+   "definition": "share of treated wastewater that is reused in the city or on shore",
+   "target": ">= 50 %",
+   "value": 63.317,
+   "unit": "%",
+   "reclaimedShareOfDeliveredPct": 36.0,
+   "status": "pass"
+  },
+  {
+   "id": "K8",
+   "goal": "rain put to use and cleaned",
+   "definition": "share of roof runoff used as drinking water; share of deck runoff filtered through rain gardens before the harbour",
+   "target": ">= 70 % and >= 90 %",
+   "value": 76.866,
+   "deckRunoffFilteredPct": 100.0,
+   "unit": "%",
+   "status": "pass",
+   "note": "deck filtering is checked on daily totals only; short intense bursts are not modelled"
+  },
+  {
+   "id": "K9",
+   "goal": "harbour salinity",
+   "definition": "salt concentration of the blended outfall; a science panel for California recommends no more than 5 % above background 100 m from the outfall (S3)",
+   "value": 41.875,
+   "unit": "kg/m3",
+   "brineBeforeBlending": 61.573,
+   "dilutionNeededBlended": 4.632,
+   "dilutionNeededBrineAlone": 16.219,
+   "status": "untested",
+   "note": "blending cuts the dilution the diffuser must achieve from 16.2 to 4.6 times; the diffuser and harbour mixing are not modelled"
+  },
+  {
+   "id": "K10",
+   "goal": "public acceptance and health (qualitative)",
+   "criterion": "no drinking water is made from wastewater; reclaimed water serves only toilets, laundry, cleaning, irrigation and shore users; drinking and reclaimed pipes are separate",
+   "evidence": "design rule applied in the option scan; Korean law and residents' acceptance of reclaimed water for laundry were not checked",
+   "status": "criterion met by design; acceptance untested"
+  },
+  {
+   "id": "K11",
+   "goal": "nutrients and pathogens to the harbour",
+   "criterion": "nitrogen, phosphorus and pathogen loads in the surplus reclaimed water and cistern overflow",
+   "status": "not modelled"
+  }
+ ],
+ "design": {
+  "summary": "Drinking water from roof rain and seawater reverse osmosis; all wastewater treated in a membrane bioreactor; reclaimed water for toilets, laundry, cleaning and irrigation through a second pipe network; 240 m3/day of reclaimed water piped to shore; the remaining reclaimed water dilutes the brine at the outfall; rain gardens filter deck runoff; city mains only as back-up.",
+  "capacities": {
+   "FC2W-roof-catchment": {
+    "area": "31500 m2 roofs + 7000 m2 canopies"
+   },
+   "FC2W-rain-cistern": {
+    "volume": "1000 m3"
+   },
+   "FC2W-swro-plant": {
+    "installed": "1560 m3/day in three trains",
+    "firm": "1040 m3/day with one train out",
+    "recovery": "45 %",
+    "peakDaySimulated": "1039 m3",
+    "sizing": "peak-day drinking water demand (season 1.08 x peak day 1.2) / 0.97"
+   },
+   "FC2W-potable-works": {
+    "rainFiltration": "800 m3/day"
+   },
+   "FC2W-potable-reservoirs": {
+    "volume": "3600 m3",
+    "sizing": "smallest 100 m3 step passing the 72 h cut-off in the typical and the hard year"
+   },
+   "FC2W-reclamation-plant": {
+    "capacity": "1500 m3/day",
+    "peakDaySimulated": "1212 m3"
+   },
+   "FC2W-reclaimed-tanks": {
+    "volume": "1500 m3",
+    "exportPumps": "240 m3/day"
+   },
+   "FC2W-rain-gardens": {
+    "planted": "6300 m2",
+    "paved": "18200 m2",
+    "soilWater": "100 mm",
+    "dailyFilterCapacity": "300 mm (ASSUMPTION)"
+   },
+   "FC2W-busan-mains": {
+    "connection": "1500 m3/day"
+   }
+  },
+  "endUsesLitresPerPersonDay": {
+   "drinkingWater": {
+    "bathing": 30.0,
+    "basins": 9.0,
+    "kitchen and drinking": 16.0,
+    "shops and services": 9.0
+   },
+   "reclaimedWater": {
+    "toilets": 18.0,
+    "laundry": 14.0,
+    "cleaning": 4.0
+   }
+  },
+  "areas": {
+   "roofs_m2": 31500.0,
+   "canopies_m2": 7000.0,
+   "gardens_m2": 6300.0,
+   "open_paved_deck_m2": 18200.0,
+   "total_m2": 63000.0
+  },
+  "space": {
+   "tanks_m2": 2033.333,
+   "swro_m2": 234.0,
+   "mbr_m2": 600.0,
+   "hull_total_m2": 2867.333,
+   "hull_share_pct": 4.551,
+   "deck_gardens_m2": 6300.0,
+   "stored_water_t_full": 6100.0
+  },
+  "electricityMWh": {
+   "swro": 871.782,
+   "potable_works": 55.262,
+   "reclamation": 340.72,
+   "reclaimed_station": 50.17,
+   "total": 1317.933
+  },
+  "selection": {
+   "cheapest_feasible": {
+    "cistern_m3": 250,
+    "laundry_reclaimed": true,
+    "electricity_mwh": 1384.6817606925547,
+    "rank_cost_usd": 232079.07838677816
+   },
+   "chosen": {
+    "cistern_m3": 1000,
+    "laundry_reclaimed": true,
+    "electricity_mwh": 1317.933342561036,
+    "rank_cost_usd": 239248.99774051362
+   },
+   "rule": "feasible = net export to the mainland >= +10 % of delivered water in the typical year and > 0 in the stress year, no unmet drinking water, electricity within the 1,394.6 MWh fixed in the energy design, and no drinking water made from wastewater; revision = also within that budget in a dry year (rain -35 %), then least electricity among options costing at most 5 % more than the cheapest",
+   "feasible_count": 8,
+   "robust_count": 8,
+   "options": 54
+  },
+  "monthly": [
+   {
+    "month": 1.0,
+    "rain_mm": 34.5,
+    "pot_to_bld": 22243.823,
+    "rec_to_bld": 12512.15,
+    "rain_product": 1494.092,
+    "swro": 21437.683,
+    "mains": 0.0,
+    "cis_overflow": 0.0,
+    "export": 7440.0,
+    "surplus": 10920.929,
+    "irrigation": 0.0,
+    "garden_et": 178.684,
+    "garden_filtered": 361.725
+   },
+   {
+    "month": 2.0,
+    "rain_mm": 49.6,
+    "pot_to_bld": 20091.195,
+    "rec_to_bld": 11301.297,
+    "rain_product": 1052.033,
+    "swro": 19660.539,
+    "mains": 0.0,
+    "cis_overflow": 457.583,
+    "export": 6720.0,
+    "surplus": 9852.282,
+    "irrigation": 0.0,
+    "garden_et": 210.55,
+    "garden_filtered": 866.235
+   },
+   {
+    "month": 3.0,
+    "rain_mm": 89.7,
+    "pot_to_bld": 22722.184,
+    "rec_to_bld": 12781.229,
+    "rain_product": 2397.485,
+    "swro": 21027.447,
+    "mains": 0.0,
+    "cis_overflow": 341.775,
+    "export": 7440.0,
+    "surplus": 11370.851,
+    "irrigation": 0.0,
+    "garden_et": 292.061,
+    "garden_filtered": 1607.599
+   },
+   {
+    "month": 4.0,
+    "rain_mm": 140.9,
+    "pot_to_bld": 22683.607,
+    "rec_to_bld": 12759.529,
+    "rain_product": 3719.434,
+    "swro": 19665.727,
+    "mains": 0.0,
+    "cis_overflow": 670.823,
+    "export": 7200.0,
+    "surplus": 11653.734,
+    "irrigation": 0.0,
+    "garden_et": 412.974,
+    "garden_filtered": 2633.21
+   },
+   {
+    "month": 5.0,
+    "rain_mm": 155.9,
+    "pot_to_bld": 24157.27,
+    "rec_to_bld": 13588.464,
+    "rain_product": 3636.122,
+    "swro": 21268.28,
+    "mains": 0.0,
+    "cis_overflow": 1280.005,
+    "export": 7440.0,
+    "surplus": 12622.447,
+    "irrigation": 0.0,
+    "garden_et": 477.742,
+    "garden_filtered": 2918.884
+   },
+   {
+    "month": 6.0,
+    "rain_mm": 188.4,
+    "pot_to_bld": 24072.399,
+    "rec_to_bld": 13540.724,
+    "rain_product": 3976.464,
+    "swro": 20840.442,
+    "mains": 0.0,
+    "cis_overflow": 2074.84,
+    "export": 7200.0,
+    "surplus": 12815.528,
+    "irrigation": 0.0,
+    "garden_et": 457.149,
+    "garden_filtered": 3718.19
+   },
+   {
+    "month": 7.0,
+    "rain_mm": 326.8,
+    "pot_to_bld": 25592.355,
+    "rec_to_bld": 14395.7,
+    "rain_product": 7207.127,
+    "swro": 19176.744,
+    "mains": 0.0,
+    "cis_overflow": 3285.776,
+    "export": 7440.0,
+    "surplus": 14007.076,
+    "irrigation": 0.0,
+    "garden_et": 463.369,
+    "garden_filtered": 6721.15
+   },
+   {
+    "month": 8.0,
+    "rain_mm": 266.5,
+    "pot_to_bld": 25831.536,
+    "rec_to_bld": 14530.239,
+    "rain_product": 5715.902,
+    "swro": 18730.242,
+    "mains": 2184.306,
+    "cis_overflow": 2856.302,
+    "export": 7440.0,
+    "surplus": 14120.78,
+    "irrigation": 0.0,
+    "garden_et": 484.825,
+    "garden_filtered": 5389.345
+   },
+   {
+    "month": 9.0,
+    "rain_mm": 160.6,
+    "pot_to_bld": 24072.399,
+    "rec_to_bld": 13540.724,
+    "rain_product": 3980.101,
+    "swro": 20836.805,
+    "mains": 0.0,
+    "cis_overflow": 1063.36,
+    "export": 7200.0,
+    "surplus": 12813.119,
+    "irrigation": 0.0,
+    "garden_et": 351.536,
+    "garden_filtered": 3151.248
+   },
+   {
+    "month": 10.0,
+    "rain_mm": 79.6,
+    "pot_to_bld": 23918.089,
+    "rec_to_bld": 13453.925,
+    "rain_product": 2084.605,
+    "swro": 22573.219,
+    "mains": 0.0,
+    "cis_overflow": 421.176,
+    "export": 7440.0,
+    "surplus": 12333.158,
+    "irrigation": 0.0,
+    "garden_et": 318.494,
+    "garden_filtered": 1406.24
+   },
+   {
+    "month": 11.0,
+    "rain_mm": 50.4,
+    "pot_to_bld": 22452.141,
+    "rec_to_bld": 12629.33,
+    "rain_product": 1492.935,
+    "swro": 21653.602,
+    "mains": 0.0,
+    "cis_overflow": 0.0,
+    "export": 7200.0,
+    "surplus": 11337.92,
+    "irrigation": 0.0,
+    "garden_et": 224.179,
+    "garden_filtered": 863.326
+   },
+   {
+    "month": 12.0,
+    "rain_mm": 33.8,
+    "pot_to_bld": 22483.003,
+    "rec_to_bld": 12646.689,
+    "rain_product": 968.493,
+    "swro": 22209.861,
+    "mains": 0.0,
+    "cis_overflow": 0.0,
+    "export": 7440.0,
+    "surplus": 11090.605,
+    "irrigation": 0.0,
+    "garden_et": 161.085,
+    "garden_filtered": 512.01
+   }
+  ]
+ },
+ "stocks": {
+  "fc2w-s-cistern": {
+   "quantityName": "stored rainwater",
+   "opening": 500.0,
+   "closing": 0.0,
+   "unit": "m3",
+   "capacity": "1000 m3",
+   "basis": "simulated level; opening set at 50 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  },
+  "fc2w-s-reservoir": {
+   "quantityName": "stored drinking water",
+   "opening": 3060.0,
+   "closing": 3060.0,
+   "unit": "m3",
+   "capacity": "3600 m3",
+   "basis": "simulated level; held at 85 %, mains water called in below 80 %",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  },
+  "fc2w-s-reclaimed": {
+   "quantityName": "stored reclaimed water",
+   "opening": 1200.0,
+   "closing": 1200.0,
+   "unit": "m3",
+   "capacity": "1500 m3",
+   "basis": "simulated level; held at 80 %",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  },
+  "fc2w-s-soil": {
+   "quantityName": "plant-available soil water in the rain gardens",
+   "opening": 441.0,
+   "closing": 614.411,
+   "unit": "m3",
+   "capacity": "630 m3 (100 mm over the planted area)",
+   "basis": "simulated soil water; opening set at 70 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  }
+ },
+ "flows": {
+  "fc2w-f-w-roof-runoff": {
+   "source": "FC2W-roof-catchment",
+   "target": "FC2W-rain-cistern",
+   "system": "water",
+   "quantityName": "roof runoff",
+   "value": 51661.949,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "daily simulation; runoff coefficient 0.85"
+  },
+  "fc2w-f-w-rain-draw": {
+   "source": "FC2W-rain-cistern",
+   "target": "FC2W-potable-works",
+   "system": "water",
+   "quantityName": "raw rainwater",
+   "value": 39710.308,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "daily simulation; rain is used first, up to 800 m3/day"
+  },
+  "fc2w-f-w-sea-feed": {
+   "source": "FC2W-seawater-intake",
+   "target": "FC2W-swro-plant",
+   "system": "water",
+   "quantityName": "seawater feed",
+   "value": 553512.427,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "desalinated water / 0.45 recovery"
+  },
+  "fc2w-f-w-permeate": {
+   "source": "FC2W-swro-plant",
+   "target": "FC2W-potable-works",
+   "system": "water",
+   "quantityName": "desalinated water",
+   "value": 249080.592,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "daily simulation; fills what rain does not"
+  },
+  "fc2w-f-w-brine": {
+   "source": "FC2W-swro-plant",
+   "target": "FC2W-outfall",
+   "system": "water",
+   "quantityName": "brine",
+   "value": 304431.835,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "feed minus desalinated water; 61.6 kg/m3 salt"
+  },
+  "fc2w-f-w-backwash": {
+   "source": "FC2W-potable-works",
+   "target": "FC2W-reclamation-plant",
+   "system": "water",
+   "quantityName": "filter backwash water",
+   "value": 1985.515,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "5 % of rainwater drawn (ASSUMPTION)"
+  },
+  "fc2w-f-w-treated": {
+   "source": "FC2W-potable-works",
+   "target": "FC2W-potable-reservoirs",
+   "system": "water",
+   "quantityName": "drinking water",
+   "value": 286805.385,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "37725 m3 from rain and 249081 m3 desalinated"
+  },
+  "fc2w-f-w-mains": {
+   "source": "FC2W-busan-mains",
+   "target": "FC2W-potable-reservoirs",
+   "system": "water",
+   "quantityName": "city mains water",
+   "value": 2184.306,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "called in while the seawater intake is shut for 5 days in August (ASSUMPTION)"
+  },
+  "fc2w-f-w-pot-net": {
+   "source": "FC2W-potable-reservoirs",
+   "target": "FC2W-pipe-network",
+   "system": "water",
+   "quantityName": "drinking water",
+   "value": 288989.691,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "building demand / (1 - 3 % leakage)"
+  },
+  "fc2w-f-w-pot-bld": {
+   "source": "FC2W-pipe-network",
+   "target": "FC2W-buildings",
+   "system": "water",
+   "quantityName": "drinking water",
+   "value": 280320.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "64 L/person/day: bathing, basins, kitchen, other"
+  },
+  "fc2w-f-w-rec-net": {
+   "source": "FC2W-reclaimed-tanks",
+   "target": "FC2W-pipe-network",
+   "system": "water",
+   "quantityName": "reclaimed water",
+   "value": 163250.901,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "building use / (1 - 3 % leakage) plus irrigation and deck washing"
+  },
+  "fc2w-f-w-rec-bld": {
+   "source": "FC2W-pipe-network",
+   "target": "FC2W-buildings",
+   "system": "water",
+   "quantityName": "reclaimed water",
+   "value": 157680.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "36 L/person/day: toilets, laundry, cleaning"
+  },
+  "fc2w-f-w-irrigation": {
+   "source": "FC2W-pipe-network",
+   "target": "FC2W-rain-gardens",
+   "system": "water",
+   "quantityName": "reclaimed water for irrigation and deck washing",
+   "value": 694.2,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "0 m3 irrigation when soil water falls below 40 %, 694 m3 deck washing on dry days"
+  },
+  "fc2w-f-w-wastewater": {
+   "source": "FC2W-buildings",
+   "target": "FC2W-reclamation-plant",
+   "system": "water",
+   "quantityName": "wastewater",
+   "value": 394200.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "90 % of delivered water (as in the energy design)"
+  },
+  "fc2w-f-w-mbr-permeate": {
+   "source": "FC2W-reclamation-plant",
+   "target": "FC2W-reclaimed-tanks",
+   "system": "water",
+   "quantityName": "reclaimed water",
+   "value": 395789.33,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "plant inflow minus water in sludge"
+  },
+  "fc2w-f-w-export": {
+   "source": "FC2W-reclaimed-tanks",
+   "target": "FC2W-port-reclaimed-main",
+   "system": "water",
+   "quantityName": "reclaimed water sent to shore",
+   "value": 87600.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "design choice: 240 m3/day, 20 % of city demand, every day"
+  },
+  "fc2w-f-w-surplus": {
+   "source": "FC2W-reclaimed-tanks",
+   "target": "FC2W-outfall",
+   "system": "water",
+   "quantityName": "surplus reclaimed water",
+   "value": 144938.429,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "what is left after building use, irrigation and export; dilutes the brine"
+  },
+  "fc2w-f-s-sea-feed": {
+   "source": "FC2W-seawater-intake",
+   "target": "FC2W-swro-plant",
+   "system": "salt",
+   "quantityName": "salt in seawater feed",
+   "value": 18819.423,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "34 kg/m3 (ASSUMPTION)"
+  },
+  "fc2w-f-s-permeate": {
+   "source": "FC2W-swro-plant",
+   "target": "FC2W-potable-works",
+   "system": "salt",
+   "quantityName": "salt in desalinated water",
+   "value": 74.724,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.3 kg/m3 (ASSUMPTION)"
+  },
+  "fc2w-f-s-brine": {
+   "source": "FC2W-swro-plant",
+   "target": "FC2W-outfall",
+   "system": "salt",
+   "quantityName": "salt in brine",
+   "value": 18744.698,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "salt in feed minus salt in desalinated water"
+  },
+  "fc2w-f-s-surplus": {
+   "source": "FC2W-reclaimed-tanks",
+   "target": "FC2W-outfall",
+   "system": "salt",
+   "quantityName": "salt in surplus reclaimed water",
+   "value": 72.469,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.5 kg/m3 (ASSUMPTION)"
+  },
+  "fc2w-f-e-swro-plant": {
+   "source": "FC2W-switchgear",
+   "target": "FC2W-swro-plant",
+   "system": "electricity",
+   "quantityName": "desalination electricity",
+   "value": 871.782,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "3.5 kWh per m3 desalinated, intake pumps and pretreatment included"
+  },
+  "fc2w-f-e-potable-works": {
+   "source": "FC2W-switchgear",
+   "target": "FC2W-potable-works",
+   "system": "electricity",
+   "quantityName": "drinking water works electricity",
+   "value": 55.262,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "0.30 kWh per m3 of rain filtered and 0.15 kWh per m3 pumped into the mains (ASSUMPTION)"
+  },
+  "fc2w-f-e-reclamation-plant": {
+   "source": "FC2W-switchgear",
+   "target": "FC2W-reclamation-plant",
+   "system": "electricity",
+   "quantityName": "wastewater treatment electricity",
+   "value": 340.72,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "0.76 kWh/m3 membrane bioreactor plus 0.10 kWh/m3 sewage lift"
+  },
+  "fc2w-f-e-reclaimed-tanks": {
+   "source": "FC2W-switchgear",
+   "target": "FC2W-reclaimed-tanks",
+   "system": "electricity",
+   "quantityName": "reclaimed water pumping and disinfection electricity",
+   "value": 50.17,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "0.20 kWh per m3 into the mains and 0.20 kWh per m3 pumped to shore (ASSUMPTION)"
+  }
+ },
+ "boundaryExchanges": {
+  "FC2W-x-w-rain-roofs": {
+   "asset": "FC2W-roof-catchment",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "rain on roofs and canopies",
+   "value": 60702.95,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "1576.7 mm on 38500 m2 (Busan 1991-2020 normal)"
+  },
+  "FC2W-x-w-roof-loss": {
+   "asset": "FC2W-roof-catchment",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "rain lost to wetting, evaporation and first flush",
+   "value": 9041.001,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "first 1 mm of each rain day plus 10 % of the rest (ASSUMPTION)"
+  },
+  "FC2W-x-w-cistern-overflow": {
+   "asset": "FC2W-rain-cistern",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "cistern overflow to the harbour",
+   "value": 12451.641,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "daily simulation; cistern full"
+  },
+  "FC2W-x-w-sea-intake": {
+   "asset": "FC2W-seawater-intake",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "seawater drawn from the harbour",
+   "value": 553512.427,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "desalinated water / 0.45 recovery"
+  },
+  "FC2W-x-w-pipe-leak": {
+   "asset": "FC2W-pipe-network",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "pipe leakage drained to the harbour",
+   "value": 13546.392,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "3 % of water entering each network (ASSUMPTION)"
+  },
+  "FC2W-x-w-buildings-consumed": {
+   "asset": "FC2W-buildings",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water evaporated, drunk or carried out of buildings",
+   "value": 43800.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "10 % of delivered water (ASSUMPTION)"
+  },
+  "FC2W-x-w-sludge-water": {
+   "asset": "FC2W-reclamation-plant",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water in dewatered sludge cake",
+   "value": 396.186,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "0.25 kg dry solids per m3 at 20 % solids (ASSUMPTION); cake leaves with the solid waste"
+  },
+  "FC2W-x-w-outfall": {
+   "asset": "FC2W-outfall",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "blended brine and reclaimed water discharged to the harbour",
+   "value": 449370.264,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "brine plus surplus; 41.9 kg/m3 salt"
+  },
+  "FC2W-x-w-rain-deck": {
+   "asset": "FC2W-rain-gardens",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "rain on the gardens and open deck",
+   "value": 38629.15,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "1576.7 mm on 24500 m2"
+  },
+  "FC2W-x-w-deck-loss": {
+   "asset": "FC2W-rain-gardens",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "evaporation from wet paving",
+   "value": 4968.128,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "first 1 mm of each rain day, 10 % of the rest, and all washing water (ASSUMPTION)"
+  },
+  "FC2W-x-w-garden-et": {
+   "asset": "FC2W-rain-gardens",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "evapotranspiration from the rain gardens",
+   "value": 4032.649,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "crop factor 0.8 x Makkink reference evapotranspiration, limited by soil water; 640 mm"
+  },
+  "FC2W-x-w-garden-drain": {
+   "asset": "FC2W-rain-gardens",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "soil-filtered drainage to the harbour",
+   "value": 30149.162,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "water above soil capacity, passed through the planted soil"
+  },
+  "FC2W-x-s-sea-intake": {
+   "asset": "FC2W-seawater-intake",
+   "direction": "inflow",
+   "system": "salt",
+   "quantityName": "salt in seawater drawn",
+   "value": 18819.423,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "34 kg/m3 (ASSUMPTION)"
+  },
+  "FC2W-x-s-outfall": {
+   "asset": "FC2W-outfall",
+   "direction": "outflow",
+   "system": "salt",
+   "quantityName": "salt discharged to the harbour",
+   "value": 18817.168,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "brine salt plus surplus reclaimed water salt"
+  },
+  "FC2W-x-e-swro-plant-use": {
+   "asset": "FC2W-swro-plant",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat and pressure loss",
+   "value": 871.782,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat or pressure loss"
+  },
+  "FC2W-x-e-potable-works-use": {
+   "asset": "FC2W-potable-works",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat and pressure loss",
+   "value": 55.262,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat or pressure loss"
+  },
+  "FC2W-x-e-reclamation-plant-use": {
+   "asset": "FC2W-reclamation-plant",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat and pressure loss",
+   "value": 340.72,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat or pressure loss"
+  },
+  "FC2W-x-e-reclaimed-tanks-use": {
+   "asset": "FC2W-reclaimed-tanks",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat and pressure loss",
+   "value": 50.17,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat or pressure loss"
+  }
+ },
+ "offsiteRecords": [],
+ "unresolved": [
+  {
+   "id": "fc2w-u-offtake",
+   "asset": "FC2W-port-reclaimed-main",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "reclaimed water actually used on shore",
+   "unit": "m3/year",
+   "reason": "no user or demand survey; K1 rests on 240 m3/day being taken every day. Without it the city is net-negative by the mains back-up alone (-2184 m3/year)"
+  },
+  {
+   "id": "fc2w-u-mains-upstream",
+   "asset": "FC2W-busan-mains",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "water entering the city main upstream",
+   "unit": "m3/year",
+   "reason": "the mainland network is outside the model, so this off-site twin's balance is not closed"
+  },
+  {
+   "id": "fc2w-u-garden-overflow",
+   "asset": "FC2W-rain-gardens",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "unfiltered overflow in intense bursts",
+   "unit": "m3/year",
+   "reason": "the daily simulation gives none (no day exceeds 300 mm over the gardens); sub-daily storms need a storm model, so the filtered share is incomplete"
+  },
+  {
+   "id": "fc2w-u-salt-downstream",
+   "asset": "FC2W-potable-works",
+   "direction": "outflow",
+   "system": "salt",
+   "quantity": "salt carried on through reservoirs, buildings, the reclamation plant and the reclaimed tanks",
+   "unit": "t/year",
+   "reason": "salts added by remineralisation and by use are not estimated; the salt balance closes only on the intake, the reverse osmosis plant and the outfall"
+  },
+  {
+   "id": "fc2w-u-nutrients",
+   "asset": "FC2W-outfall",
+   "direction": "outflow",
+   "system": "nitrogen and phosphorus",
+   "quantity": "nutrient load discharged",
+   "unit": "t/year",
+   "reason": "no treatment process model; K11 is incomplete"
+  },
+  {
+   "id": "fc2w-u-switchgear-supply",
+   "asset": "FC2W-switchgear",
+   "direction": "inflow",
+   "system": "electricity",
+   "quantity": "electricity arriving at the switchgear",
+   "unit": "MWh/year",
+   "reason": "generation belongs to the energy design (../energy); the switchgear balance is closed there, not here"
+  },
+  {
+   "id": "fc2w-u-heat-pump-seawater",
+   "asset": "FC2W-outfall",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "seawater returned by the energy centre heat pumps, which could dilute the brine further",
+   "unit": "m3/year",
+   "reason": "the energy design records heat, not seawater flow; left for the integrated model"
+  },
+  {
+   "id": "fc2w-u-hot-water",
+   "asset": "FC2W-buildings",
+   "direction": "inflow",
+   "system": "heat",
+   "quantity": "heat in hot water and heat recoverable from wastewater",
+   "unit": "MWh/year",
+   "reason": "hot water heat is in the energy design; wastewater heat recovery was not assessed"
+  }
+ ],
+ "schemaLimitations": [
+  "Capacities, peak daily flows and concentrations have no field in the model; they are in design.capacities and in each flow's basis.",
+  "A relationship carries one system, so water and its salt run on separate flowsTo links between the same assets.",
+  "boundaryExchange carries a single value; opening and closing stock times are in the ledger, not the graph.",
+  "The switchgear is an energy-design asset repeated here under a water ID so the graph imports on its own; an integrated model should merge FC2W-switchgear into FC2E-switchgear.",
+  "The simulated garden overflow is zero; it is left out of the graph and recorded under unresolved rather than exported as a zero.",
+  "Stocks of materials built into the infrastructure (membranes, tanks, pipes) are outside this single-system water model."
+ ],
+ "assumptions": [
+  {
+   "item": "demand",
+   "value": "100 L/person/day delivered to buildings, 438,000 m3/year",
+   "type": "assumption",
+   "source": "energy design",
+   "note": "Korean homes meter 166 L/person/day (S2). At that level the city is net-positive by only 1.6 % and draws 76093 m3 of mains water, because the plant is sized for 100 L"
+  },
+  {
+   "item": "end uses",
+   "value": "64 L drinking water, 36 L reclaimed water per person per day",
+   "type": "assumption",
+   "source": "S2 shares (toilet 25 %, laundry 20 %) scaled for efficient fixtures"
+  },
+  {
+   "item": "rain",
+   "value": "1,576.7 mm/year, 99 rain days, monthly normals",
+   "type": "evidence",
+   "source": "S1",
+   "note": "daily depths are synthetic (gamma, fixed seed) scaled to each monthly normal"
+  },
+  {
+   "item": "evapotranspiration",
+   "value": "800 mm/year reference (Makkink)",
+   "type": "calculation",
+   "note": "from the energy design's monthly irradiation and air temperature"
+  },
+  {
+   "item": "roof runoff",
+   "value": "first 1 mm lost, 90 % of the rest; realised coefficient 0.85",
+   "type": "assumption"
+  },
+  {
+   "item": "desalination",
+   "value": "45 % recovery; 3.5 kWh/m3; seawater 34 kg/m3; desalinated water 0.3 kg/m3",
+   "type": "evidence and assumption",
+   "source": "S4 (energy), recovery and salinities assumed"
+  },
+  {
+   "item": "wastewater treatment",
+   "value": "0.76 kWh/m3 membrane bioreactor + 0.10 lift",
+   "type": "evidence and assumption",
+   "source": "S5"
+  },
+  {
+   "item": "other electricity",
+   "value": "rain filtration 0.30, network pumping 0.15, disinfection 0.05, pumping to shore 0.20 kWh/m3",
+   "type": "assumption",
+   "note": "pressure boosting inside buildings is counted in building electricity"
+  },
+  {
+   "item": "leakage",
+   "value": "3 % of water entering each network",
+   "type": "assumption",
+   "note": "10 % is tested"
+  },
+  {
+   "item": "seawater intake closure",
+   "value": "5 days in August in the typical year, 20 days in the hard year",
+   "type": "assumption",
+   "note": "algal bloom, spill or maintenance"
+  },
+  {
+   "item": "export to shore",
+   "value": "240 m3/day (20 % of demand)",
+   "type": "design choice",
+   "note": "see unresolved fc2w-u-offtake"
+  },
+  {
+   "item": "hard year",
+   "value": "rain -35 %, demand +10 %, intake shut 20 days",
+   "type": "assumption"
+  },
+  {
+   "item": "ranking cost",
+   "value": "tank 24 USD/m3/yr, electricity 0.10 USD/kWh, desalination consumables 0.25 USD/m3, rain plant 19,200 USD/yr + 0.05 USD/m3",
+   "type": "assumption",
+   "note": "used only to rank options; not a cost estimate"
+  },
+  {
+   "item": "space",
+   "value": "tanks 3 m deep, reverse osmosis 0.15 and bioreactor 0.40 m2 per m3/day",
+   "type": "assumption"
+  }
+ ],
+ "sources": {
+  "S1": "Korea Meteorological Administration 1991-2020 normals for Busan, as tabulated in the Busan weatherbox: https://wiki.riteme.site/wiki/Template:Busan_weatherbox",
+  "S2": "Kim, Lee, Kim & Jung 2008, End-use analysis of household water by metering, KSCE J. Civil and Environmental Engineering Research 28(5B) 595-601 (165.8 L/person/day; toilet 25 %, washing machine 20 %, kitchen 19 %, bath 16 %, washbasin 10 %): https://koreascience.kr/article/JAKO200830265652194.page",
+  "S3": "Jenkins et al. 2012, Management of brine discharges to coastal waters, SCCWRP Technical Report 694 (5 % salinity rise at 100 m recommended; co-disposal with wastewater among preferred methods): https://www.waterboards.ca.gov/water_issues/programs/ocean/desalination/docs/dpr.pdf",
+  "S4": "Kim et al. 2020, Frontiers in Sustainable Cities, seawater RO energy use (3.5-4.5 kWh/m3), as used in the energy design: https://www.frontiersin.org/journals/sustainable-cities/articles/10.3389/frsc.2020.00009/full",
+  "S5": "Open University membrane bioreactor worked example (0.76 kWh/m3), as used in the energy design: https://www.open.edu/openlearncreate/mod/resource/view.php?id=162554",
+  "S6": "Energy design for the same city: ../energy/ledger.json (water plant electricity FC2E-x-el-water-use 1,394.592 MWh/year; areas, people, climate inputs)"
+ },
+ "crossSystem": {
+  "energy": {
+   "budgetMWh": 1394.592,
+   "usedMWh": 1317.933,
+   "headroomMWh": 76.659,
+   "note": "The energy design assumed half of drinking water would be made from wastewater. This design does not; it stays inside the same electricity by using roof rain and by putting laundry on reclaimed water. Nothing in ../energy was changed."
+  },
+  "waste": "dewatered sludge cake (about 495 t/year at 20 % solids) leaves to the solid waste system, which is not designed here"
+ },
+ "validation": {
+  "physical": "check.py closes the water balance on every on-site asset and across the boundary, salt on the intake, reverse osmosis plant and outfall, and electricity on each plant; see checks.txt",
+  "performanceEvidence": "realised roof runoff coefficient 0.85; brine 61.6 kg/m3 at 45 % recovery; garden evapotranspiration 640 mm against 800 mm reference; 3.01 kWh per m3 delivered. No measured site data, vendor model or process simulation was used.",
+  "stressYear": {
+   "definition": {
+    "rain_scale": 0.65,
+    "demand_scale": 1.1,
+    "closure_days": 20
+   },
+   "net": 71654.275,
+   "netPct": 14.872,
+   "mains": 15945.725,
+   "electricityMWh": 1440.394,
+   "selfSupplyPct": 96.794,
+   "unmetDrinkingWater": 0.0
+  },
+  "cutoff72h": {
+   "typical": {
+    "start_day": 227,
+    "start_level_m3": 2880.0,
+    "need_m3": 2577.140256352925,
+    "margin_m3": 302.859743647075,
+    "hours": 72,
+    "pass": true
+   },
+   "stressYear": {
+    "start_day": 226,
+    "start_level_m3": 2880.0,
+    "need_m3": 2834.8542819882177,
+    "margin_m3": 45.145718011782265,
+    "hours": 72,
+    "pass": true
+   }
+  },
+  "sensitivity": {
+   "demand_plus_25pct": {
+    "net_m3": 84071.418,
+    "net_pct": 15.356,
+    "mains_m3": 3528.582,
+    "export_m3": 87600.0,
+    "electricity_mwh": 1669.812,
+    "over_energy_budget_mwh": 275.22,
+    "unmet_potable_m3": 0.0,
+    "unmet_reclaimed_m3": 0.0,
+    "export_shortfall_m3": 0.0,
+    "max_swro_day": 1040.0,
+    "swro_firm_m3d": 1040.0
+   },
+   "demand_at_korean_metered_166_L": {
+    "net_m3": 11506.788,
+    "net_pct": 1.585,
+    "mains_m3": 76093.212,
+    "export_m3": 87600.0,
+    "electricity_mwh": 1997.151,
+    "over_energy_budget_mwh": 602.559,
+    "unmet_potable_m3": 0.0,
+    "unmet_reclaimed_m3": 0.0,
+    "export_shortfall_m3": 0.0,
+    "max_swro_day": 1040.0,
+    "swro_firm_m3d": 1040.0
+   },
+   "rain_minus_35pct": {
+    "net_m3": 84894.753,
+    "net_pct": 19.382,
+    "mains_m3": 2705.247,
+    "export_m3": 87600.0,
+    "electricity_mwh": 1344.103,
+    "over_energy_budget_mwh": -50.489,
+    "unmet_potable_m3": 0.0,
+    "unmet_reclaimed_m3": 0.0,
+    "export_shortfall_m3": 0.0,
+    "max_swro_day": 1039.047,
+    "swro_firm_m3d": 1040.0
+   },
+   "no_shore_offtake": {
+    "net_m3": -2184.306,
+    "net_pct": -0.499,
+    "mains_m3": 2184.306,
+    "export_m3": 0.0,
+    "electricity_mwh": 1300.413,
+    "over_energy_budget_mwh": -94.179,
+    "unmet_potable_m3": 0.0,
+    "unmet_reclaimed_m3": 0.0,
+    "export_shortfall_m3": 0.0,
+    "max_swro_day": 1039.047,
+    "swro_firm_m3d": 1040.0
+   },
+   "export_all_surplus": {
+    "net_m3": 230222.136,
+    "net_pct": 52.562,
+    "mains_m3": 2184.306,
+    "export_m3": 232406.441,
+    "electricity_mwh": 1346.895,
+    "over_energy_budget_mwh": -47.697,
+    "unmet_potable_m3": 0.0,
+    "unmet_reclaimed_m3": 0.0,
+    "export_shortfall_m3": 8493.559,
+    "max_swro_day": 1039.047,
+    "swro_firm_m3d": 1040.0
+   },
+   "intake_closed_20_days": {
+    "net_m3": 74107.261,
+    "net_pct": 16.919,
+    "mains_m3": 13492.739,
+    "export_m3": 87600.0,
+    "electricity_mwh": 1278.354,
+    "over_energy_budget_mwh": -116.238,
+    "unmet_potable_m3": 0.0,
+    "unmet_reclaimed_m3": 0.0,
+    "export_shortfall_m3": 0.0,
+    "max_swro_day": 1007.23,
+    "swro_firm_m3d": 1040.0
+   },
+   "network_leakage_10pct": {
+    "net_m3": 85081.621,
+    "net_pct": 19.425,
+    "mains_m3": 2518.379,
+    "export_m3": 87600.0,
+    "electricity_mwh": 1401.334,
+    "over_energy_budget_mwh": 6.742,
+    "unmet_potable_m3": 0.0,
+    "unmet_reclaimed_m3": 0.0,
+    "export_shortfall_m3": 0.0,
+    "max_swro_day": 1040.0,
+    "swro_firm_m3d": 1040.0
+   },
+   "desalination_at_4.5_kWh_m3": {
+    "net_m3": 85415.694,
+    "net_pct": 19.501,
+    "mains_m3": 2184.306,
+    "export_m3": 87600.0,
+    "electricity_mwh": 1567.014,
+    "over_energy_budget_mwh": 172.422,
+    "unmet_potable_m3": 0.0,
+    "unmet_reclaimed_m3": 0.0,
+    "export_shortfall_m3": 0.0,
+    "max_swro_day": 1039.047,
+    "swro_firm_m3d": 1040.0
+   },
+   "no_cistern": {
+    "net_m3": 83484.766,
+    "net_pct": 19.06,
+    "mains_m3": 4115.234,
+    "export_m3": 87600.0,
+    "electricity_mwh": 1429.591,
+    "over_energy_budget_mwh": 34.999,
+    "swro_m3": 284874.457
+   },
+   "laundry_on_drinking_water": {
+    "net_m3": 84476.112,
+    "net_pct": 19.287,
+    "mains_m3": 3123.888,
+    "export_m3": 87600.0,
+    "electricity_mwh": 1532.742,
+    "over_energy_budget_mwh": 138.15,
+    "swro_m3": 311357.505
+   },
+   "half_of_drinking_water_from_wastewater": {
+    "net_m3": 66656.804,
+    "net_pct": 15.218,
+    "mains_m3": 517.642,
+    "export_m3": 67174.446,
+    "electricity_mwh": 1053.253,
+    "over_energy_budget_mwh": -341.339,
+    "swro_m3": 117532.862
+   }
+  },
+  "spatial": "water plant and tanks take 2867 m2 of hull (4.6 % of the platforms) and hold up to 6100 t of water; rain gardens take 6300 m2 of deck. Areas add up to the 63,000 m2 of platforms. Hull layout, buoyancy and trim are not checked.",
+  "socioEconomic": "cost was used only to rank 54 options; the cheapest feasible option (250 m3 cistern) left under 1 % electricity headroom and was replaced. Law, tariffs, the shore user, residents' acceptance and operating skills are not assessed.",
+  "notDone": [
+   "official DTDL parser validation",
+   "Azure Digital Twins import",
+   "hydraulic network model and hourly peaks",
+   "treatment process and water quality model",
+   "outfall dilution model",
+   "sub-daily storm model",
+   "cost estimate",
+   "hull structure and buoyancy",
+   "embodied water and materials"
+  ]
+ }
+}
