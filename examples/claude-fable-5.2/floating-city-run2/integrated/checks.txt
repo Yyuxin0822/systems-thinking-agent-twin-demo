@@ -1,0 +1,144 @@
+== Structure and model references ==
+PASS          graph carries the agreed model definitions unchanged
+PASS          file envelope version 1.0.0
+PASS          twin IDs unique and prefixed | 51 twins
+PASS          every twin uses an exact model ID
+PASS          exactly one boundary, isEnvironment true
+PASS          twins have only declared properties
+PASS          every twin is a named physical asset | 50 assets
+PASS          relationship IDs unique | 183 relationships
+PASS          relationship endpoints exist
+PASS          relationship names declared
+PASS          flowsTo properties as declared
+PASS          boundaryExchange properties as declared
+PASS          containment and boundedBy carry no custom properties
+PASS          site twin bounded by the boundary; containment is one level, no cycles
+PASS          boundary exchanges run from the boundary to on-site assets
+PASS          site twin holds no stocks or flows
+PASS          flow entries well formed: name, positive finite value, unit | 98 flows
+PASS          stock entries well formed: name, opening, closing, unit | 18 stocks
+PASS          stock and flow IDs unique across the graph
+PASS          exchange values finite and positive | 52 exchanges
+PASS          boundary stockIds = all on-site stocks
+PASS          boundary flowIds = all flows with an end inside
+PASS          one flow unit and stock unit per system
+PASS          stocks sit on assets, not on the site twin; the only off-site stock is the reef deposit, kept out of the boundary
+
+== Ledger and results agreement ==
+PASS          ledger flows match graph
+PASS          ledger stocks match graph
+PASS          ledger exchanges match graph
+PASS          every stock has opening and closing times and a capacity in the ledger
+PASS          stock levels within capacity
+PASS          unresolved records carry id, asset, direction, system, quantity, unit and reason | 41 records
+
+== Merge: shared assets and double counting ==
+PASS          every single-design asset is in the merged graph once; placeholders are gone | 70 single-design twins -> 50 assets; 8 merged, 3 placeholders dropped
+PASS          every single-design transfer is kept unchanged, changed with a reason, or dropped with a reason | 157 transfers in five designs; 9 dropped, 9 changed, 1 added; 149 in the merged graph
+PASS          double count: food waste (food design) = food waste collected (waste design) | food 1253.400 t; waste design city waste 3884.984 t less packaging and goods 2631.554 t
+PASS          double count: bales (materials design) = bales (waste design) | 1080.0 t
+PASS          double count: sludge cake (waste design) holds the sludge water the water design sent out | cake 495.232 t, of which water 396.186 m3
+PASS          water plant electricity fits inside the allowance the energy design gave it | 1320.4 of 1394.6 MWh
+PASS          spare electricity the waste design passed out now arrives at the switchgear as engine output less waste plant loads | 611.982 MWh
+PASS          spare electricity assumed by the materials design is still there | assumed 4315.3, found 4312.8 MWh (the difference is treating the press liquor)
+
+== Balances for every on-site asset (total over the year; inflow - outflow = closing stock - opening stock) ==
+PASS          buildings: food + material | in 10400.570, out 10400.600, stock change +0.000, residual -0.030 | food and material together; 0.03 t rounding between the food and waste designs
+PASS          reclamation-plant: water + material | in 399084.028, out 399183.075, stock change +0.000, residual -99.047 | water and press liquor in, reclaimed water and sludge cake out; residual is the 99.046 t of sewage solids not recorded on the way in
+PASS          biogas-engine: energy | in 2825.426, out 2825.426, stock change +0.000, residual +0.000 | biogas energy in, electricity and heat out
+PASS          roof-pv: energy | in 27129.375, out 27129.375, stock change +0.000, residual +0.000 | sunlight in, electricity and unconverted sunlight out
+PASS          canopy-pv: energy | in 9275.000, out 9275.000, stock change +0.000, residual +0.000 | sunlight in, electricity and unconverted sunlight out
+PASS          energy-centre: electricity + heat taken from seawater and from the chilled loop = heat delivered and rejected | in 13336.416 + 6665.046, out 20001.462, residual +0.000 MWh
+PASS          battery: electricity | in 4120.554, out 4144.554, stock change -24.000, residual +0.0000 MWh
+PASS          berth-chargers: electricity | in 600.000, out 600.000, stock change +0.000, residual +0.0000 MWh
+PASS          biogas-engine: material | in 546.299, out 546.299, stock change +0.000, residual +0.0000 t
+PASS          buildings: cooling | in 6300.000, out 6300.000, stock change +0.000, residual +0.0000 MWh
+PASS          buildings: electricity | in 14400.000, out 14400.000, stock change +0.000, residual +0.0000 MWh
+PASS          buildings: food energy | in 9762.720, out 9762.720, stock change +0.000, residual +0.0000 Gcal
+PASS          buildings: heat | in 10980.000, out 10980.000, stock change +0.000, residual +0.0000 MWh
+PASS          buildings: water | in 438000.000, out 438000.000, stock change +0.000, residual +0.0000 m3
+PASS          chilled-tanks: cooling | in 6665.046, out 6651.147, stock change +13.899, residual +0.0000 MWh
+PASS          city-plant: material | in 170.331, out 170.331, stock change +0.000, residual +0.0000 t
+PASS          compost-hall: electricity | in 35.859, out 35.859, stock change +0.000, residual +0.0000 MWh
+PASS          compost-hall: material | in 4093.826, out 4095.673, stock change -1.847, residual -0.0000 t
+PASS          digester: electricity | in 291.497, out 291.497, stock change +0.000, residual +0.0000 MWh
+PASS          digester: heat | in 208.806, out 208.806, stock change +0.000, residual +0.0000 MWh
+PASS          digester: material | in 4858.277, out 4858.277, stock change +0.000, residual +0.0000 t
+PASS          greenhouses: electricity | in 80.000, out 80.000, stock change +0.000, residual +0.0000 MWh
+PASS          greenhouses: heat | in 800.000, out 800.000, stock change +0.000, residual +0.0000 MWh
+PASS          greenhouses: water | in 4080.000, out 4080.000, stock change +0.000, residual +0.0000 m3
+PASS          hot-tanks: heat | in 11856.934, out 11874.455, stock change -17.521, residual -0.0000 MWh
+PASS          hulls: material | in 80.325, out 80.325, stock change +0.000, residual +0.0000 t
+PASS          market-hall: food | in 6071.400, out 6071.400, stock change +0.000, residual +0.0000 t
+PASS          market-hall: food energy | in 9762.720, out 9762.720, stock change +0.000, residual +0.0000 Gcal
+PASS          materials-bank: material | in 2779.476, out 2779.476, stock change +0.000, residual +0.0000 t
+PASS          outfall: salt | in 18816.453, out 18816.454, stock change +0.000, residual -0.0010 t
+PASS          outfall: water | in 447942.515, out 447942.515, stock change +0.000, residual +0.0000 m3
+PASS          pipe-network: water | in 452240.592, out 452240.592, stock change +0.000, residual +0.0000 m3
+PASS          potable-reservoirs: water | in 288989.691, out 288989.691, stock change +0.000, residual +0.0000 m3
+PASS          potable-works: electricity | in 55.262, out 55.262, stock change +0.000, residual +0.0000 MWh
+PASS          potable-works: water | in 288790.900, out 288790.900, stock change +0.000, residual +0.0000 m3
+PASS          rain-cistern: water | in 51661.949, out 52161.949, stock change -500.000, residual +0.0000 m3
+PASS          rain-gardens: water | in 39323.350, out 39149.939, stock change +173.411, residual +0.0000 m3
+PASS          reclaimed-tanks: electricity | in 50.170, out 50.170, stock change +0.000, residual +0.0000 MWh
+PASS          reclaimed-tanks: water | in 398687.843, out 398687.844, stock change +0.000, residual -0.0010 m3
+PASS          reclamation-plant: electricity | in 343.212, out 343.212, stock change +0.000, residual +0.0000 MWh
+PASS          recovery-hall: electricity | in 41.640, out 41.640, stock change +0.000, residual +0.0000 MWh
+PASS          recovery-hall: material | in 1265.672, out 1269.851, stock change -4.179, residual -0.0000 t
+PASS          repair-centre: material | in 360.000, out 360.000, stock change +0.000, residual +0.0000 t
+PASS          roof-catchment: water | in 60702.950, out 60702.950, stock change +0.000, residual +0.0000 m3
+PASS          seawater-intake: salt | in 18819.423, out 18819.423, stock change +0.000, residual +0.0000 t
+PASS          seawater-intake: water | in 553512.427, out 553512.427, stock change +0.000, residual +0.0000 m3
+PASS          switchgear: electricity | in 33231.212, out 33231.211, stock change +0.000, residual +0.0010 MWh
+PASS          swro-plant: electricity | in 871.782, out 871.782, stock change +0.000, residual +0.0000 MWh
+PASS          swro-plant: salt | in 18819.423, out 18819.422, stock change +0.000, residual +0.0010 t
+PASS          swro-plant: water | in 553512.427, out 553512.427, stock change +0.000, residual +0.0000 m3
+PASS          thermal-network: cooling | in 6562.500, out 6562.500, stock change +0.000, residual +0.0000 MWh
+PASS          thermal-network: heat | in 11680.851, out 11680.851, stock change +0.000, residual +0.0000 MWh
+PASS          transfer-station: electricity | in 92.684, out 92.684, stock change +0.000, residual +0.0000 MWh
+PASS          transfer-station: material | in 2180.082, out 2175.812, stock change +4.270, residual -0.0000 t
+PASS          vertical-farm: electricity | in 149.250, out 149.250, stock change +0.000, residual +0.0000 MWh
+PASS          vertical-farm: water | in 246.263, out 246.263, stock change +0.000, residual +0.0000 m3
+OPEN          digester: fuel energy | in 0.000, out 2825.426, residual -2825.426 | biogas energy appears here; chemical energy in the waste fed is unresolved (fc2s-u-waste-energy)
+OPEN          greenhouses: food | in 0.000, out 272.000, residual -272.000 | crops grow from water, air and light; carbon fixed is unresolved (fc2f-u-carbon)
+OPEN          greenhouses: food energy | in 0.000, out 40.800, residual -40.800 | made from sunlight; not tracked
+OPEN          potable-works: salt | in 74.724, out 0.000, residual +74.724 | salt is not followed past the drinking water works (fc2w-u-salt-downstream)
+OPEN          rain-gardens: material | in 31.500, out 0.000, residual +31.500 | compost spread; decay and soil building unresolved (fc2s-u-garden-uptake)
+OPEN          reclaimed-tanks: salt | in 0.000, out 71.755, residual -71.755 | salt is not followed past the drinking water works (fc2w-u-salt-downstream)
+OPEN          vertical-farm: food | in 0.000, out 14.925, residual -14.925 | crops grow from water, air and light (fc2f-u-carbon)
+OPEN          vertical-farm: food energy | in 0.000, out 2.239, residual -2.239 | made from lamp light; not tracked
+
+== Whole boundary (everything crossing the platform edge) ==
+PASS          energy: electricity, heat, sunlight and biogas, with cooling delivered counted as heat taken in | in 66775.643 + 6665.046 removed by cooling, out 76307.635, stock change -41.521, residual -2825.425 MWh | residual equals the biogas energy made from waste, whose own energy content is unresolved
+PASS          water, material and food together (1 m3 = 1 t) | in 668102.066, out 668784.914, stock change -328.345, residual -354.503 t | residual equals three named gaps: +31.5 t compost into soil, -286.925 t crops grown, -99.046 t sewage solids
+PASS          salt | in 18819.423, out 18816.454, stock change +0.000, residual +2.969 t | residual equals salt not followed through the buildings
+INCOMPLETE    off-site assets (floating solar, wind turbine, sea farm, reef frames, mainland partners) are not balanced: what they take from sun, wind, sea and their own suppliers is unresolved
+
+== Combined performance ==
+PASS          I1 value equals export minus import in the graph
+PASS          I1 net-positive energy with every design connected, >= +10 % of consumption | +2612.8 MWh, +10.99 % (energy design alone +3855.9 MWh, +17.96 %)
+PASS          I2 net-positive water | +85416 m3
+PASS          I3 value equals outside waste minus all disposal in the graph | outside 3250 t, disposal 2371.9 t
+PASS          I3 net-positive waste with the materials residual included, >= +10 % of city waste | +878.1 t, +22.6 %
+PASS          I4 net-positive food | +5109 Gcal
+PASS          I5 net-positive materials | +274.1 t
+PASS          I6 hard year: spare electricity before the reef stays positive | 898 MWh
+EXPECTED FAIL I6 hard year: the reef can run at full rate | 898 MWh spare against 1700 MWh
+PASS          I6 hard year: water | +71654 m3
+EXPECTED FAIL I6 hard year: waste with the materials residual | -352 t (waste design alone +120 t)
+PASS          I6 hard year: food | +166 Gcal
+EXPECTED FAIL I6 hard year: materials | -465 t
+EXPECTED FAIL I7 net-positive inside the 6.3 ha | every design relies on an asset or partner outside the platforms
+PASS          I8 roofs: solar and greenhouses fit | 20475 + 8000 of 31500 m2 (90 %)
+PASS          I8 deck: canopies, rain gardens and paving add up to the open deck
+PASS          I8 hull floor: sized plant takes under 15 % | 5879 m2, 9.3 %; market hall, repair centre, materials bank and battery room are not sized
+PASS          I8 reclamation plant carries its peak day plus press liquor | 1220 of 1500 m3/day
+PASS          I8 reclaimed water: irrigation is met from the surplus | 4326 m3 taken, 143511 m3 still to the outfall
+PASS          I8 engine heat: greenhouse heat is met from spare heat | 800 of 1063 MWh
+PASS          I8 draft within the assumed 6.0 m | 5.77 m
+REPORTED      I9 bridge traffic: 7.3 truck loads a day from all designs; no city limit was set
+UNTESTED      I10 the five outside dependencies (shore water user, outside food waste, sea lease and seaweed buyers, reef permits, reprocessors) and acceptance by residents and harbour users
+UNTESTED      hourly electricity dispatch with the added loads; nutrient, carbon and cost accounts; harbour mixing of the outfall; coincidence of the hard years
+
+NOT DONE: official DTDL parser validation; import into Azure Digital Twins; any re-run of the five single-system simulations.
+RESULT: 0 unexpected failure(s)

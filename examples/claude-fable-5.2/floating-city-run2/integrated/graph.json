@@ -1,0 +1,3174 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId as flowsTo_id.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "FC2I-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; floating solar, wind turbine, sea farm, reef frames and every mainland asset are outside",
+    "period": "typical year, 1 January 00:00 to 31 December 24:00 (365 days), in full operation, with maintenance at long-run average rates",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2e-s-battery": true,
+     "fc2e-s-hot": true,
+     "fc2e-s-chilled": true,
+     "fc2w-s-cistern": true,
+     "fc2w-s-reservoir": true,
+     "fc2w-s-reclaimed": true,
+     "fc2w-s-soil": true,
+     "fc2s-s-digester": true,
+     "fc2s-s-compost": true,
+     "fc2s-s-bales": true,
+     "fc2s-s-containers": true,
+     "fc2f-s-hub": true,
+     "fc2m-s-hull": true,
+     "fc2m-s-structure": true,
+     "fc2m-s-fitout": true,
+     "fc2m-s-goods": true,
+     "fc2m-s-plant": true
+    },
+    "flowIds": {
+     "fc2e-f-el-roof": true,
+     "fc2e-f-el-canopy": true,
+     "fc2e-f-el-fpv": true,
+     "fc2e-f-el-wind": true,
+     "fc2e-f-el-import": true,
+     "fc2i-f-el-export": true,
+     "fc2e-f-el-charge": true,
+     "fc2e-f-el-discharge": true,
+     "fc2e-f-el-centre": true,
+     "fc2e-f-el-buildings": true,
+     "fc2e-f-el-chargers": true,
+     "fc2e-f-ht-centre": true,
+     "fc2e-f-ht-tanks": true,
+     "fc2e-f-ht-buildings": true,
+     "fc2e-f-cl-centre": true,
+     "fc2e-f-cl-tanks": true,
+     "fc2e-f-cl-buildings": true,
+     "fc2w-f-w-roof-runoff": true,
+     "fc2w-f-w-rain-draw": true,
+     "fc2w-f-w-sea-feed": true,
+     "fc2w-f-w-permeate": true,
+     "fc2w-f-w-brine": true,
+     "fc2w-f-w-backwash": true,
+     "fc2w-f-w-treated": true,
+     "fc2w-f-w-mains": true,
+     "fc2w-f-w-pot-net": true,
+     "fc2w-f-w-pot-bld": true,
+     "fc2w-f-w-rec-net": true,
+     "fc2w-f-w-rec-bld": true,
+     "fc2w-f-w-irrigation": true,
+     "fc2w-f-w-wastewater": true,
+     "fc2i-f-w-mbr-permeate": true,
+     "fc2w-f-w-export": true,
+     "fc2i-f-w-surplus": true,
+     "fc2w-f-s-sea-feed": true,
+     "fc2w-f-s-permeate": true,
+     "fc2w-f-s-brine": true,
+     "fc2i-f-s-surplus": true,
+     "fc2w-f-e-swro-plant": true,
+     "fc2w-f-e-potable-works": true,
+     "fc2i-f-e-reclamation-plant": true,
+     "fc2w-f-e-reclaimed-tanks": true,
+     "fc2s-f-m-food": true,
+     "fc2s-f-m-recyclables": true,
+     "fc2s-f-m-general": true,
+     "fc2s-f-m-outside-food": true,
+     "fc2s-f-m-sludge": true,
+     "fc2s-f-m-biogas": true,
+     "fc2s-f-m-digestate": true,
+     "fc2s-f-m-food-rejects": true,
+     "fc2s-f-m-liquor": true,
+     "fc2s-f-m-compost-gardens": true,
+     "fc2s-f-m-compost-export": true,
+     "fc2s-f-m-sorted": true,
+     "fc2s-f-m-mrf-rejects": true,
+     "fc2s-f-m-bales": true,
+     "fc2s-f-m-residual": true,
+     "fc2s-f-fu-biogas": true,
+     "fc2s-f-el-engine": true,
+     "fc2s-f-ht-digester": true,
+     "fc2s-f-el-digester": true,
+     "fc2s-f-el-compost-hall": true,
+     "fc2s-f-el-recovery-hall": true,
+     "fc2s-f-el-transfer-station": true,
+     "fc2f-f-greenhouse": true,
+     "fc2f-fe-greenhouse": true,
+     "fc2f-f-vertical-farm": true,
+     "fc2f-fe-vertical-farm": true,
+     "fc2f-f-sea-city": true,
+     "fc2f-fe-sea-city": true,
+     "fc2f-f-imports": true,
+     "fc2f-fe-imports": true,
+     "fc2f-f-supply": true,
+     "fc2f-fe-supply": true,
+     "fc2f-f-w-greenhouses": true,
+     "fc2f-f-el-greenhouses": true,
+     "fc2f-f-w-vertical-farm": true,
+     "fc2f-f-el-vertical-farm": true,
+     "fc2f-f-ht-greenhouses": true,
+     "fc2m-f-goods-primary": true,
+     "fc2m-f-goods-recycled": true,
+     "fc2m-f-discards": true,
+     "fc2m-f-reused": true,
+     "fc2m-f-repair-recycled": true,
+     "fc2m-f-repair-residual": true,
+     "fc2m-f-bought-primary": true,
+     "fc2m-f-bought-secondary": true,
+     "fc2m-f-install-hulls": true,
+     "fc2m-f-remove-hulls": true,
+     "fc2m-f-install-buildings": true,
+     "fc2m-f-remove-buildings": true,
+     "fc2m-f-install-city-plant": true,
+     "fc2m-f-remove-city-plant": true,
+     "fc2m-f-bank-recycled": true,
+     "fc2m-f-bank-residual": true,
+     "fc2m-f-el-accretion": true
+    }
+   },
+   {
+    "$dtId": "FC2I-platforms",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platforms (three linked platforms, 6.3 ha)",
+    "system": "city"
+   },
+   {
+    "$dtId": "FC2I-battery",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lithium iron phosphate battery in the hull (60 MWh, 15 MW)",
+    "system": "energy",
+    "stock": {
+     "fc2e-s-battery": {
+      "quantityName": "stored electricity",
+      "opening": 30.0,
+      "closing": 6.0,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-berth-chargers",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Ferry and shuttle chargers at the berths",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2I-biogas-engine",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Biogas engine with heat recovery (140 kW electric)",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2I-buildings",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "City buildings and their contents: homes, restaurants, shops and services (252,000 m2, 12,000 people)",
+    "system": "city",
+    "stock": {
+     "fc2m-s-structure": {
+      "quantityName": "building structure and envelope",
+      "opening": 164808.0,
+      "closing": 164808.0,
+      "unit": "t"
+     },
+     "fc2m-s-fitout": {
+      "quantityName": "building fit-out and services",
+      "opening": 25200.0,
+      "closing": 25200.0,
+      "unit": "t"
+     },
+     "fc2m-s-goods": {
+      "quantityName": "furniture, appliances and other durable goods",
+      "opening": 6000.0,
+      "closing": 6000.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-canopy-pv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Promenade and berth solar canopies (1.40 MWp)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2I-chilled-tanks",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Chilled water storage tanks in the hull (3,000 m3)",
+    "system": "energy",
+    "stock": {
+     "fc2e-s-chilled": {
+      "quantityName": "stored cooling below return temperature",
+      "opening": 14.0,
+      "closing": 27.899,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-city-plant",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Solar arrays, battery, tanks and process plant of the energy, water, waste and food designs",
+    "system": "materials",
+    "stock": {
+     "fc2m-s-plant": {
+      "quantityName": "equipment and tanks",
+      "opening": 3406.62,
+      "closing": 3406.62,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-compost-hall",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Digestate press and enclosed composting hall",
+    "system": "waste",
+    "stock": {
+     "fc2s-s-compost": {
+      "quantityName": "pressed digestate maturing into compost",
+      "opening": 145.03,
+      "closing": 143.183,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-digester",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Food waste reception, screening and anaerobic digester in the hull (700 m3)",
+    "system": "waste",
+    "stock": {
+     "fc2s-s-digester": {
+      "quantityName": "digesting slurry held in the tank",
+      "opening": 700.0,
+      "closing": 700.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-energy-centre",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Seawater heat pump energy centre (4.8 MW heat, 8.1 MW cooling)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2I-greenhouses",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop greenhouses on roofs left free of solar panels (8,000 m2)",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2I-hot-tanks",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Hot water storage tanks in the hull (2,000 m3)",
+    "system": "energy",
+    "stock": {
+     "fc2e-s-hot": {
+      "quantityName": "stored heat above return temperature",
+      "opening": 35.0,
+      "closing": 17.479,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-hulls",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Concrete platform hulls",
+    "system": "materials",
+    "stock": {
+     "fc2m-s-hull": {
+      "quantityName": "reinforced concrete in the hulls",
+      "opening": 160650.0,
+      "closing": 160650.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-market-hall",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Market hall with cold store and receiving dock",
+    "system": "food",
+    "stock": {
+     "fc2f-s-hub": {
+      "quantityName": "food held in the cold store",
+      "opening": 57.342,
+      "closing": 57.342,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-materials-bank",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Materials bank and maintenance yard for salvaged and incoming building materials",
+    "system": "materials"
+   },
+   {
+    "$dtId": "FC2I-outfall",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Brine blending chamber and harbour diffuser outfall",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2I-pipe-network",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Twin drinking water and reclaimed water mains in the service galleries",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2I-potable-reservoirs",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Drinking water reservoirs in the hull (3,600 m3)",
+    "system": "water",
+    "stock": {
+     "fc2w-s-reservoir": {
+      "quantityName": "stored drinking water",
+      "opening": 3060.0,
+      "closing": 3060.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-potable-works",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Drinking water works: rain ultrafiltration, remineralisation, UV and chlorine",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2I-rain-cistern",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Rainwater cistern in the hull (1,000 m3)",
+    "system": "water",
+    "stock": {
+     "fc2w-s-cistern": {
+      "quantityName": "stored rainwater",
+      "opening": 500.0,
+      "closing": 0.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-rain-gardens",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Rain gardens and open deck drainage (6,300 m2 planted, 18,200 m2 paved)",
+    "system": "water",
+    "stock": {
+     "fc2w-s-soil": {
+      "quantityName": "plant-available soil water in the rain gardens",
+      "opening": 441.0,
+      "closing": 614.411,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-reclaimed-tanks",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Reclaimed water tanks with UV, chlorine dosing and pump station (1,500 m3)",
+    "system": "water",
+    "stock": {
+     "fc2w-s-reclaimed": {
+      "quantityName": "stored reclaimed water",
+      "opening": 1200.0,
+      "closing": 1200.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-reclamation-plant",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Sewers and membrane bioreactor water reclamation plant (1,500 m3/day)",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2I-recovery-hall",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Materials recovery hall with sorting belts and baler",
+    "system": "waste",
+    "stock": {
+     "fc2s-s-bales": {
+      "quantityName": "baled paper, plastics, metal and glass awaiting a truck",
+      "opening": 10.0,
+      "closing": 5.821,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-repair-centre",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Repair and reuse centre with dismantling benches",
+    "system": "materials"
+   },
+   {
+    "$dtId": "FC2I-roof-catchment",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Roof and canopy rain collection surfaces with gutters and downpipes (38,500 m2)",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2I-roof-pv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop solar arrays (4.40 MWp)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2I-seawater-intake",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Screened seawater intake and feed pumps under the hull",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2I-switchgear",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Platform 22.9 kV switchgear ring and transformers",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2I-swro-plant",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Seawater reverse osmosis plant (three 520 m3/day trains, two on duty)",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2I-thermal-network",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "District hot and chilled water pipe network",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2I-transfer-station",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "General waste sorting line, compactor and container bay",
+    "system": "waste",
+    "stock": {
+     "fc2s-s-containers": {
+      "quantityName": "compacted residual waste awaiting a truck",
+      "opening": 5.0,
+      "closing": 9.27,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-vertical-farm",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Vertical farm in the podium (250 m2 of lit growing shelves)",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2I-busan-mains",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Busan city water main at the bridge landing",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2I-compost-users",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland farms and landscapers taking compost",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2I-disposal-sites",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Busan incineration plant and construction waste landfill",
+    "system": "materials"
+   },
+   {
+    "$dtId": "FC2I-district-kitchens",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "North Port district restaurants, markets and their food waste collection trucks",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2I-floating-pv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Floating solar outposts beside the platforms (8 MWp, 6.7 ha of water)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2I-incinerator",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Busan municipal waste incineration plant",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2I-manufacturers",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mainland manufacturers, retailers' suppliers and builders' merchants",
+    "system": "materials"
+   },
+   {
+    "$dtId": "FC2I-port-reclaimed-main",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "North Port reclaimed water main and its users on shore",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2I-reef-frames",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Mineral accretion reef frames on the harbour bed around the platforms (25,500 m2 of steel mesh)",
+    "system": "materials",
+    "stock": {
+     "fc2m-s-reef": {
+      "quantityName": "limestone grown on the mesh",
+      "opening": 0.0,
+      "closing": 765.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2I-reprocessors",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland paper, plastics, metal, glass and construction material reprocessors",
+    "system": "materials"
+   },
+   {
+    "$dtId": "FC2I-salvage-dealers",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mainland salvage yards and recycled-material suppliers",
+    "system": "materials"
+   },
+   {
+    "$dtId": "FC2I-sea-farm",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Leased sea mustard rope farm off the Gijang coast (1,225 ha)",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2I-seaweed-buyers",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland seaweed processors and buyers",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2I-shore-substation",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Mainland utility substation at Busan North Port",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2I-wholesale-markets",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Busan wholesale produce, grain, meat and fish markets",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2I-wind-turbine",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Offshore wind turbine off the Busan coast (4.44 MW)",
+    "system": "energy"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-roof",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-roof-pv",
+    "$targetId": "FC2I-switchgear",
+    "name": "Roof solar to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-roof": {
+      "quantityName": "solar electricity",
+      "value": 4953.139,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-canopy",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-canopy-pv",
+    "$targetId": "FC2I-switchgear",
+    "name": "Canopy solar to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-canopy": {
+      "quantityName": "solar electricity",
+      "value": 1575.238,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-fpv",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-floating-pv",
+    "$targetId": "FC2I-switchgear",
+    "name": "Floating solar to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-fpv": {
+      "quantityName": "solar electricity",
+      "value": 8962.635,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-wind",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-wind-turbine",
+    "$targetId": "FC2I-switchgear",
+    "name": "Wind turbine to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-wind": {
+      "quantityName": "wind electricity",
+      "value": 10863.206,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-import",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-shore-substation",
+    "$targetId": "FC2I-switchgear",
+    "name": "Shore to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-import": {
+      "quantityName": "imported electricity",
+      "value": 2278.734,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-export",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-shore-substation",
+    "name": "Switchgear to shore",
+    "system": "electricity",
+    "flow": {
+     "fc2i-f-el-export": {
+      "quantityName": "exported electricity",
+      "value": 4891.53,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-charge",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-battery",
+    "name": "Switchgear to battery",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-charge": {
+      "quantityName": "battery charging electricity",
+      "value": 4120.554,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-discharge",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-battery",
+    "$targetId": "FC2I-switchgear",
+    "name": "Battery to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-discharge": {
+      "quantityName": "battery discharge electricity",
+      "value": 3524.598,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-centre",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-energy-centre",
+    "name": "Switchgear to energy centre",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-centre": {
+      "quantityName": "heat pump and pump electricity",
+      "value": 5069.723,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-buildings",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-buildings",
+    "name": "Switchgear to buildings",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-buildings": {
+      "quantityName": "lighting, appliance and cooking electricity",
+      "value": 14400.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-el-chargers",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-berth-chargers",
+    "name": "Switchgear to chargers",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-chargers": {
+      "quantityName": "vessel and shuttle charging electricity",
+      "value": 600.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-x-el-switchgear-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-switchgear",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "distribution losses released as heat",
+    "value": 438.048,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-el-battery-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-battery",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "charge and discharge losses released as heat",
+    "value": 619.956,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-el-buildings-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-buildings",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat at end use",
+    "value": 14400.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-el-chargers-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-berth-chargers",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity leaving in vessel and vehicle batteries",
+    "value": 600.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-sr-roof-in",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-roof-pv",
+    "direction": "inflow",
+    "system": "solar radiation",
+    "quantityName": "solar irradiation on the arrays",
+    "value": 27129.375,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-sr-roof-out",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-roof-pv",
+    "direction": "outflow",
+    "system": "solar radiation",
+    "quantityName": "sunlight reflected or released as heat",
+    "value": 22176.236,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-sr-canopy-in",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-canopy-pv",
+    "direction": "inflow",
+    "system": "solar radiation",
+    "quantityName": "solar irradiation on the arrays",
+    "value": 9275.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-sr-canopy-out",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-canopy-pv",
+    "direction": "outflow",
+    "system": "solar radiation",
+    "quantityName": "sunlight reflected or released as heat",
+    "value": 7699.762,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-ht-centre",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-energy-centre",
+    "$targetId": "FC2I-hot-tanks",
+    "name": "Energy centre to hot tanks",
+    "system": "heat",
+    "flow": {
+     "fc2e-f-ht-centre": {
+      "quantityName": "heat pump heat at 60 C",
+      "value": 11856.934,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-ht-tanks",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-hot-tanks",
+    "$targetId": "FC2I-thermal-network",
+    "name": "Hot tanks to pipe network",
+    "system": "heat",
+    "flow": {
+     "fc2e-f-ht-tanks": {
+      "quantityName": "hot water heat",
+      "value": 11680.851,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-ht-buildings",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-thermal-network",
+    "$targetId": "FC2I-buildings",
+    "name": "Pipe network to buildings",
+    "system": "heat",
+    "flow": {
+     "fc2e-f-ht-buildings": {
+      "quantityName": "space heating and hot water heat",
+      "value": 10980.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-x-ht-seawater-in",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-energy-centre",
+    "direction": "inflow",
+    "system": "heat",
+    "quantityName": "heat drawn from seawater",
+    "value": 8266.693,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-ht-seawater-out",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-energy-centre",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "heat rejected to seawater",
+    "value": 8144.528,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-ht-tank-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-hot-tanks",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "tank standing heat loss",
+    "value": 193.604,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-ht-network-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-thermal-network",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "pipe heat loss",
+    "value": 700.851,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-ht-buildings-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-buildings",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "delivered heat lost through envelope and drains",
+    "value": 10980.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-cl-centre",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-energy-centre",
+    "$targetId": "FC2I-chilled-tanks",
+    "name": "Energy centre to chilled tanks",
+    "system": "cooling",
+    "flow": {
+     "fc2e-f-cl-centre": {
+      "quantityName": "chilled water cooling at 6 C",
+      "value": 6665.046,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-cl-tanks",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-chilled-tanks",
+    "$targetId": "FC2I-thermal-network",
+    "name": "Chilled tanks to pipe network",
+    "system": "cooling",
+    "flow": {
+     "fc2e-f-cl-tanks": {
+      "quantityName": "chilled water cooling",
+      "value": 6562.5,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-rel-f-cl-buildings",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-thermal-network",
+    "$targetId": "FC2I-buildings",
+    "name": "Pipe network to buildings",
+    "system": "cooling",
+    "flow": {
+     "fc2e-f-cl-buildings": {
+      "quantityName": "space cooling",
+      "value": 6300.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-e-x-cl-tank-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-chilled-tanks",
+    "direction": "outflow",
+    "system": "cooling",
+    "quantityName": "cooling lost to tank heat gain",
+    "value": 88.647,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-cl-network-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-thermal-network",
+    "direction": "outflow",
+    "system": "cooling",
+    "quantityName": "cooling lost to pipe heat gain",
+    "value": 262.5,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-e-x-cl-buildings-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-buildings",
+    "direction": "outflow",
+    "system": "cooling",
+    "quantityName": "cooling absorbed by building heat gains",
+    "value": 6300.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-rain-roofs",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-roof-catchment",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on roofs and canopies",
+    "value": 60702.95,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-roof-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-roof-catchment",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "rain lost to wetting, evaporation and first flush",
+    "value": 9041.001,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-roof-runoff",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-roof-catchment",
+    "$targetId": "FC2I-rain-cistern",
+    "name": "Roofs to cistern",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-roof-runoff": {
+      "quantityName": "roof runoff",
+      "value": 51661.949,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-cistern-overflow",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-rain-cistern",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "cistern overflow to the harbour",
+    "value": 12451.641,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-rain-draw",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-rain-cistern",
+    "$targetId": "FC2I-potable-works",
+    "name": "Cistern to drinking water works",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-rain-draw": {
+      "quantityName": "raw rainwater",
+      "value": 39710.308,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-sea-intake",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-seawater-intake",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "seawater drawn from the harbour",
+    "value": 553512.427,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-sea-feed",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-seawater-intake",
+    "$targetId": "FC2I-swro-plant",
+    "name": "Intake to reverse osmosis",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-sea-feed": {
+      "quantityName": "seawater feed",
+      "value": 553512.427,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-permeate",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-swro-plant",
+    "$targetId": "FC2I-potable-works",
+    "name": "Reverse osmosis to drinking water works",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-permeate": {
+      "quantityName": "desalinated water",
+      "value": 249080.592,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-brine",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-swro-plant",
+    "$targetId": "FC2I-outfall",
+    "name": "Reverse osmosis to outfall",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-brine": {
+      "quantityName": "brine",
+      "value": 304431.835,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-backwash",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-potable-works",
+    "$targetId": "FC2I-reclamation-plant",
+    "name": "Drinking water works to sewer",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-backwash": {
+      "quantityName": "filter backwash water",
+      "value": 1985.515,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-treated",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-potable-works",
+    "$targetId": "FC2I-potable-reservoirs",
+    "name": "Drinking water works to reservoirs",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-treated": {
+      "quantityName": "drinking water",
+      "value": 286805.385,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-mains",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-busan-mains",
+    "$targetId": "FC2I-potable-reservoirs",
+    "name": "Shore mains to reservoirs",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-mains": {
+      "quantityName": "city mains water",
+      "value": 2184.306,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-pot-net",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-potable-reservoirs",
+    "$targetId": "FC2I-pipe-network",
+    "name": "Reservoirs to drinking water mains",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-pot-net": {
+      "quantityName": "drinking water",
+      "value": 288989.691,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-pot-bld",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-pipe-network",
+    "$targetId": "FC2I-buildings",
+    "name": "Drinking water mains to buildings",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-pot-bld": {
+      "quantityName": "drinking water",
+      "value": 280320.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-rec-net",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-reclaimed-tanks",
+    "$targetId": "FC2I-pipe-network",
+    "name": "Reclaimed tanks to reclaimed water mains",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-rec-net": {
+      "quantityName": "reclaimed water",
+      "value": 163250.901,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-rec-bld",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-pipe-network",
+    "$targetId": "FC2I-buildings",
+    "name": "Reclaimed water mains to buildings",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-rec-bld": {
+      "quantityName": "reclaimed water",
+      "value": 157680.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-irrigation",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-pipe-network",
+    "$targetId": "FC2I-rain-gardens",
+    "name": "Reclaimed water mains to gardens and deck",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-irrigation": {
+      "quantityName": "reclaimed water for irrigation and deck washing",
+      "value": 694.2,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-pipe-leak",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-pipe-network",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "pipe leakage drained to the harbour",
+    "value": 13546.392,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-wastewater",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-buildings",
+    "$targetId": "FC2I-reclamation-plant",
+    "name": "Buildings to sewers",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-wastewater": {
+      "quantityName": "wastewater",
+      "value": 394200.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-buildings-consumed",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-buildings",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "water evaporated, drunk or carried out of buildings",
+    "value": 43800.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-mbr-permeate",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-reclamation-plant",
+    "$targetId": "FC2I-reclaimed-tanks",
+    "name": "Reclamation plant to reclaimed tanks",
+    "system": "water",
+    "flow": {
+     "fc2i-f-w-mbr-permeate": {
+      "quantityName": "reclaimed water",
+      "value": 398687.843,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-export",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-reclaimed-tanks",
+    "$targetId": "FC2I-port-reclaimed-main",
+    "name": "Reclaimed tanks to North Port main",
+    "system": "water",
+    "flow": {
+     "fc2w-f-w-export": {
+      "quantityName": "reclaimed water sent to shore",
+      "value": 87600.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-w-surplus",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-reclaimed-tanks",
+    "$targetId": "FC2I-outfall",
+    "name": "Reclaimed tanks to outfall",
+    "system": "water",
+    "flow": {
+     "fc2i-f-w-surplus": {
+      "quantityName": "surplus reclaimed water",
+      "value": 143510.68,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-x-w-outfall",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-outfall",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "blended brine and reclaimed water discharged to the harbour",
+    "value": 447942.515,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-rain-deck",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-rain-gardens",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on the gardens and open deck",
+    "value": 38629.15,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-deck-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-rain-gardens",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation from wet paving",
+    "value": 4968.128,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-garden-et",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-rain-gardens",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration from the rain gardens",
+    "value": 4032.649,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-x-w-garden-drain",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-rain-gardens",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "soil-filtered drainage to the harbour",
+    "value": 30149.162,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-x-s-sea-intake",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-seawater-intake",
+    "direction": "inflow",
+    "system": "salt",
+    "quantityName": "salt in seawater drawn",
+    "value": 18819.423,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-s-sea-feed",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-seawater-intake",
+    "$targetId": "FC2I-swro-plant",
+    "name": "Intake to reverse osmosis (salt)",
+    "system": "salt",
+    "flow": {
+     "fc2w-f-s-sea-feed": {
+      "quantityName": "salt in seawater feed",
+      "value": 18819.423,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-s-permeate",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-swro-plant",
+    "$targetId": "FC2I-potable-works",
+    "name": "Reverse osmosis to drinking water works (salt)",
+    "system": "salt",
+    "flow": {
+     "fc2w-f-s-permeate": {
+      "quantityName": "salt in desalinated water",
+      "value": 74.724,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-s-brine",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-swro-plant",
+    "$targetId": "FC2I-outfall",
+    "name": "Reverse osmosis to outfall (salt)",
+    "system": "salt",
+    "flow": {
+     "fc2w-f-s-brine": {
+      "quantityName": "salt in brine",
+      "value": 18744.698,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-s-surplus",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-reclaimed-tanks",
+    "$targetId": "FC2I-outfall",
+    "name": "Reclaimed tanks to outfall (salt)",
+    "system": "salt",
+    "flow": {
+     "fc2i-f-s-surplus": {
+      "quantityName": "salt in surplus reclaimed water",
+      "value": 71.755,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-x-s-outfall",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-outfall",
+    "direction": "outflow",
+    "system": "salt",
+    "quantityName": "salt discharged to the harbour",
+    "value": 18816.454,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-e-swro-plant",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-swro-plant",
+    "name": "Switchgear to reverse osmosis",
+    "system": "electricity",
+    "flow": {
+     "fc2w-f-e-swro-plant": {
+      "quantityName": "desalination electricity",
+      "value": 871.782,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-x-e-swro-plant-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-swro-plant",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat and pressure loss",
+    "value": 871.782,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-e-potable-works",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-potable-works",
+    "name": "Switchgear to drinking water works",
+    "system": "electricity",
+    "flow": {
+     "fc2w-f-e-potable-works": {
+      "quantityName": "drinking water works electricity",
+      "value": 55.262,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-x-e-potable-works-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-potable-works",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat and pressure loss",
+    "value": 55.262,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-e-reclamation-plant",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-reclamation-plant",
+    "name": "Switchgear to reclamation plant",
+    "system": "electricity",
+    "flow": {
+     "fc2i-f-e-reclamation-plant": {
+      "quantityName": "wastewater treatment electricity",
+      "value": 343.212,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-x-e-reclamation-plant-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-reclamation-plant",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat and pressure loss",
+    "value": 343.212,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-w-rel-f-e-reclaimed-tanks",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-reclaimed-tanks",
+    "name": "Switchgear to reclaimed water station",
+    "system": "electricity",
+    "flow": {
+     "fc2w-f-e-reclaimed-tanks": {
+      "quantityName": "reclaimed water pumping and disinfection electricity",
+      "value": 50.17,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-w-x-e-reclaimed-tanks-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-reclaimed-tanks",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat and pressure loss",
+    "value": 50.17,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-food",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-buildings",
+    "$targetId": "FC2I-digester",
+    "name": "Buildings to digester",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-food": {
+      "quantityName": "separated food waste",
+      "value": 1113.045,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-recyclables",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-buildings",
+    "$targetId": "FC2I-recovery-hall",
+    "name": "Buildings to recovery hall",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-recyclables": {
+      "quantityName": "separated recyclables",
+      "value": 999.86,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-general",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-buildings",
+    "$targetId": "FC2I-transfer-station",
+    "name": "Buildings to transfer station",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-general": {
+      "quantityName": "bagged general waste",
+      "value": 1772.079,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-outside-food",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-district-kitchens",
+    "$targetId": "FC2I-digester",
+    "name": "North Port district to digester",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-outside-food": {
+      "quantityName": "food waste from the mainland",
+      "value": 3250.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-sludge",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-reclamation-plant",
+    "$targetId": "FC2I-digester",
+    "name": "Water plant to digester",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-sludge": {
+      "quantityName": "dewatered sewage sludge cake",
+      "value": 495.232,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-biogas",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-digester",
+    "$targetId": "FC2I-biogas-engine",
+    "name": "Digester to engine (gas mass)",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-biogas": {
+      "quantityName": "biogas",
+      "value": 546.299,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-digestate",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-digester",
+    "$targetId": "FC2I-compost-hall",
+    "name": "Digester to press",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-digestate": {
+      "quantityName": "digestate",
+      "value": 4093.826,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-food-rejects",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-digester",
+    "$targetId": "FC2I-transfer-station",
+    "name": "Digester screen to transfer station",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-food-rejects": {
+      "quantityName": "screenings from food waste",
+      "value": 218.152,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-x-m-flue-gas",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-biogas-engine",
+    "direction": "outflow",
+    "system": "material",
+    "quantityName": "biogas burned and released as flue gas",
+    "value": 546.299,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-liquor",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-compost-hall",
+    "$targetId": "FC2I-reclamation-plant",
+    "name": "Press to water plant",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-liquor": {
+      "quantityName": "press liquor",
+      "value": 2898.513,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-compost-gardens",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-compost-hall",
+    "$targetId": "FC2I-rain-gardens",
+    "name": "Composting hall to rain gardens",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-compost-gardens": {
+      "quantityName": "compost",
+      "value": 31.5,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-compost-export",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-compost-hall",
+    "$targetId": "FC2I-compost-users",
+    "name": "Composting hall to mainland users",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-compost-export": {
+      "quantityName": "compost",
+      "value": 686.796,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-x-m-compost-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-compost-hall",
+    "direction": "outflow",
+    "system": "material",
+    "quantityName": "water vapour and carbon dioxide lost in composting",
+    "value": 478.864,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-sorted",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-transfer-station",
+    "$targetId": "FC2I-recovery-hall",
+    "name": "Sorting line to recovery hall",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-sorted": {
+      "quantityName": "recyclables pulled from general waste",
+      "value": 265.812,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-mrf-rejects",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-recovery-hall",
+    "$targetId": "FC2I-transfer-station",
+    "name": "Recovery hall to transfer station",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-mrf-rejects": {
+      "quantityName": "recovery hall rejects",
+      "value": 189.851,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-bales",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-recovery-hall",
+    "$targetId": "FC2I-reprocessors",
+    "name": "Recovery hall to reprocessors",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-bales": {
+      "quantityName": "baled recyclables",
+      "value": 1080.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-m-residual",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-transfer-station",
+    "$targetId": "FC2I-incinerator",
+    "name": "Transfer station to incinerator",
+    "system": "material",
+    "flow": {
+     "fc2s-f-m-residual": {
+      "quantityName": "residual waste for disposal",
+      "value": 1910.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-fu-biogas",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-digester",
+    "$targetId": "FC2I-biogas-engine",
+    "name": "Digester to engine (fuel energy)",
+    "system": "fuel energy",
+    "flow": {
+     "fc2s-f-fu-biogas": {
+      "quantityName": "biogas lower heating value",
+      "value": 2825.426,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-el-engine",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-biogas-engine",
+    "$targetId": "FC2I-switchgear",
+    "name": "Engine to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-engine": {
+      "quantityName": "biogas electricity",
+      "value": 1073.662,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-ht-digester",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-biogas-engine",
+    "$targetId": "FC2I-digester",
+    "name": "Engine to digester",
+    "system": "heat",
+    "flow": {
+     "fc2s-f-ht-digester": {
+      "quantityName": "engine heat for the digester",
+      "value": 208.806,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-x-ht-digester-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-digester",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "digester heat lost with digestate and through the tank",
+    "value": 208.806,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-x-ht-engine-surplus",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-biogas-engine",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "recovered engine heat not used by the waste plant",
+    "value": 262.636,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-s-x-ht-engine-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-biogas-engine",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "engine exhaust and casing heat",
+    "value": 480.322,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-el-digester",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-digester",
+    "name": "Switchgear to digester",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-digester": {
+      "quantityName": "collection, screening, mixing and gas handling electricity",
+      "value": 291.497,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-x-el-digester-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-digester",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 291.497,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-el-compost-hall",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-compost-hall",
+    "name": "Switchgear to compost hall",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-compost-hall": {
+      "quantityName": "press, aeration and odour control electricity",
+      "value": 35.859,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-x-el-compost-hall-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-compost-hall",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 35.859,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-el-recovery-hall",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-recovery-hall",
+    "name": "Switchgear to recovery hall",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-recovery-hall": {
+      "quantityName": "collection, belts and baler electricity",
+      "value": 41.64,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-x-el-recovery-hall-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-recovery-hall",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 41.64,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-s-rel-f-el-transfer-station",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-transfer-station",
+    "name": "Switchgear to transfer station",
+    "system": "electricity",
+    "flow": {
+     "fc2s-f-el-transfer-station": {
+      "quantityName": "collection, sorting line and compactor electricity",
+      "value": 92.684,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-s-x-el-transfer-station-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-transfer-station",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 92.684,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-greenhouse",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-greenhouses",
+    "$targetId": "FC2I-market-hall",
+    "name": "Greenhouses to market hall",
+    "system": "food",
+    "flow": {
+     "fc2f-f-greenhouse": {
+      "quantityName": "greenhouse vegetables",
+      "value": 272.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-fe-greenhouse",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-greenhouses",
+    "$targetId": "FC2I-market-hall",
+    "name": "Greenhouses to market hall (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-greenhouse": {
+      "quantityName": "food energy in greenhouse vegetables",
+      "value": 40.8,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-vertical-farm",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-vertical-farm",
+    "$targetId": "FC2I-market-hall",
+    "name": "Vertical farm to market hall",
+    "system": "food",
+    "flow": {
+     "fc2f-f-vertical-farm": {
+      "quantityName": "vertical farm leafy greens",
+      "value": 14.925,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-fe-vertical-farm",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-vertical-farm",
+    "$targetId": "FC2I-market-hall",
+    "name": "Vertical farm to market hall (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-vertical-farm": {
+      "quantityName": "food energy in vertical farm leafy greens",
+      "value": 2.239,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-sea-city",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-sea-farm",
+    "$targetId": "FC2I-market-hall",
+    "name": "Sea farm to market hall",
+    "system": "food",
+    "flow": {
+     "fc2f-f-sea-city": {
+      "quantityName": "sea mustard for the city",
+      "value": 87.6,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-fe-sea-city",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-sea-farm",
+    "$targetId": "FC2I-market-hall",
+    "name": "Sea farm to market hall (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-sea-city": {
+      "quantityName": "food energy in sea mustard for the city",
+      "value": 39.42,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-sea-export",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-sea-farm",
+    "$targetId": "FC2I-seaweed-buyers",
+    "name": "Sea farm to mainland buyers",
+    "system": "food",
+    "flow": {
+     "fc2f-f-sea-export": {
+      "quantityName": "sea mustard sold on the mainland",
+      "value": 32864.9,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-fe-sea-export",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-sea-farm",
+    "$targetId": "FC2I-seaweed-buyers",
+    "name": "Sea farm to mainland buyers (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-sea-export": {
+      "quantityName": "food energy in sea mustard sold on the mainland",
+      "value": 14789.205,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-imports",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-wholesale-markets",
+    "$targetId": "FC2I-market-hall",
+    "name": "Wholesale markets to market hall",
+    "system": "food",
+    "flow": {
+     "fc2f-f-imports": {
+      "quantityName": "food bought from the mainland",
+      "value": 5696.875,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-fe-imports",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-wholesale-markets",
+    "$targetId": "FC2I-market-hall",
+    "name": "Wholesale markets to market hall (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-imports": {
+      "quantityName": "food energy in food bought from the mainland",
+      "value": 9680.261,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-supply",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-market-hall",
+    "$targetId": "FC2I-buildings",
+    "name": "Market hall to buildings",
+    "system": "food",
+    "flow": {
+     "fc2f-f-supply": {
+      "quantityName": "food supplied to homes, restaurants and shops",
+      "value": 6071.4,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-fe-supply",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-market-hall",
+    "$targetId": "FC2I-buildings",
+    "name": "Market hall to buildings (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-supply": {
+      "quantityName": "food energy in food supplied to homes, restaurants and shops",
+      "value": 9762.72,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-x-f-eaten",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-buildings",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "food eaten; leaves as breath, heat and to the sewer",
+    "value": 4818.0,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "FC2I-f-x-fe-eaten",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-buildings",
+    "direction": "outflow",
+    "system": "food energy",
+    "quantityName": "food energy eaten and metabolised",
+    "value": 8760.0,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-w-greenhouses",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-reclaimed-tanks",
+    "$targetId": "FC2I-greenhouses",
+    "name": "Reclaimed tanks to greenhouses",
+    "system": "water",
+    "flow": {
+     "fc2f-f-w-greenhouses": {
+      "quantityName": "reclaimed water for irrigation",
+      "value": 4080.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-x-w-greenhouses-produce",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-greenhouses",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "water built into produce",
+    "value": 258.4,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-f-x-w-greenhouses-transpired",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-greenhouses",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "water transpired and vented",
+    "value": 3821.6,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-el-greenhouses",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-greenhouses",
+    "name": "Switchgear to greenhouses",
+    "system": "electricity",
+    "flow": {
+     "fc2f-f-el-greenhouses": {
+      "quantityName": "greenhouses electricity",
+      "value": 80.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-x-el-greenhouses-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-greenhouses",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 80.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-w-vertical-farm",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-reclaimed-tanks",
+    "$targetId": "FC2I-vertical-farm",
+    "name": "Reclaimed tanks to vertical farm",
+    "system": "water",
+    "flow": {
+     "fc2f-f-w-vertical-farm": {
+      "quantityName": "reclaimed water for irrigation",
+      "value": 246.263,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-x-w-vertical-farm-produce",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-vertical-farm",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "water built into produce",
+    "value": 14.179,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-f-x-w-vertical-farm-transpired",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-vertical-farm",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "water transpired and vented",
+    "value": 232.084,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-el-vertical-farm",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-vertical-farm",
+    "name": "Switchgear to vertical farm",
+    "system": "electricity",
+    "flow": {
+     "fc2f-f-el-vertical-farm": {
+      "quantityName": "vertical farm electricity",
+      "value": 149.25,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-x-el-vertical-farm-use",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-vertical-farm",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 149.25,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-f-rel-f-ht-greenhouses",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-biogas-engine",
+    "$targetId": "FC2I-greenhouses",
+    "name": "Biogas engine to greenhouses",
+    "system": "heat",
+    "flow": {
+     "fc2f-f-ht-greenhouses": {
+      "quantityName": "spare engine heat for winter heating",
+      "value": 800.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-f-x-ht-greenhouses-loss",
+    "$relationshipName": "boundaryExchange",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-greenhouses",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "heat lost through the glazing",
+    "value": 800.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-goods",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-manufacturers",
+    "$targetId": "FC2I-buildings",
+    "name": "Suppliers to buildings",
+    "system": "material",
+    "flow": {
+     "fc2m-f-goods-primary": {
+      "quantityName": "primary material in new goods and packaging",
+      "value": 2278.043,
+      "unit": "t/year"
+     },
+     "fc2m-f-goods-recycled": {
+      "quantityName": "recycled material in new goods and packaging",
+      "value": 569.511,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-discards",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-buildings",
+    "$targetId": "FC2I-repair-centre",
+    "name": "Buildings to repair centre",
+    "system": "material",
+    "flow": {
+     "fc2m-f-discards": {
+      "quantityName": "discarded durable goods",
+      "value": 360.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-reused",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-repair-centre",
+    "$targetId": "FC2I-buildings",
+    "name": "Repair centre to buildings",
+    "system": "material",
+    "flow": {
+     "fc2m-f-reused": {
+      "quantityName": "repaired goods put back into use",
+      "value": 144.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-repair-recycled",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-repair-centre",
+    "$targetId": "FC2I-reprocessors",
+    "name": "Repair centre to reprocessors",
+    "system": "material",
+    "flow": {
+     "fc2m-f-repair-recycled": {
+      "quantityName": "dismantled parts and materials",
+      "value": 151.2,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-repair-residual",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-repair-centre",
+    "$targetId": "FC2I-disposal-sites",
+    "name": "Repair centre to disposal",
+    "system": "material",
+    "flow": {
+     "fc2m-f-repair-residual": {
+      "quantityName": "unrecoverable goods",
+      "value": 64.8,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-bought-primary",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-manufacturers",
+    "$targetId": "FC2I-materials-bank",
+    "name": "Builders' merchants to materials bank",
+    "system": "material",
+    "flow": {
+     "fc2m-f-bought-primary": {
+      "quantityName": "primary building materials",
+      "value": 238.241,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-bought-secondary",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-salvage-dealers",
+    "$targetId": "FC2I-materials-bank",
+    "name": "Salvage dealers to materials bank",
+    "system": "material",
+    "flow": {
+     "fc2m-f-bought-secondary": {
+      "quantityName": "reclaimed and recycled building materials",
+      "value": 952.963,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-install-hulls",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-materials-bank",
+    "$targetId": "FC2I-hulls",
+    "name": "Materials bank to hulls",
+    "system": "material",
+    "flow": {
+     "fc2m-f-install-hulls": {
+      "quantityName": "hull repair material installed",
+      "value": 80.325,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-remove-hulls",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-hulls",
+    "$targetId": "FC2I-materials-bank",
+    "name": "Hulls to materials bank",
+    "system": "material",
+    "flow": {
+     "fc2m-f-remove-hulls": {
+      "quantityName": "material removed in maintenance",
+      "value": 80.325,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-install-buildings",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-materials-bank",
+    "$targetId": "FC2I-buildings",
+    "name": "Materials bank to buildings",
+    "system": "material",
+    "flow": {
+     "fc2m-f-install-buildings": {
+      "quantityName": "fit-out and structure replacement installed",
+      "value": 1337.616,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-remove-buildings",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-buildings",
+    "$targetId": "FC2I-materials-bank",
+    "name": "Buildings to materials bank",
+    "system": "material",
+    "flow": {
+     "fc2m-f-remove-buildings": {
+      "quantityName": "material removed in maintenance",
+      "value": 1337.616,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-install-city-plant",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-materials-bank",
+    "$targetId": "FC2I-city-plant",
+    "name": "Materials bank to city plant",
+    "system": "material",
+    "flow": {
+     "fc2m-f-install-city-plant": {
+      "quantityName": "replacement equipment installed",
+      "value": 170.331,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-remove-city-plant",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-city-plant",
+    "$targetId": "FC2I-materials-bank",
+    "name": "City plant to materials bank",
+    "system": "material",
+    "flow": {
+     "fc2m-f-remove-city-plant": {
+      "quantityName": "material removed in maintenance",
+      "value": 170.331,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-bank-recycled",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-materials-bank",
+    "$targetId": "FC2I-reprocessors",
+    "name": "Materials bank to reprocessors",
+    "system": "material",
+    "flow": {
+     "fc2m-f-bank-recycled": {
+      "quantityName": "removed material sent for recycling",
+      "value": 794.136,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-bank-residual",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-materials-bank",
+    "$targetId": "FC2I-disposal-sites",
+    "name": "Materials bank to disposal",
+    "system": "material",
+    "flow": {
+     "fc2m-f-bank-residual": {
+      "quantityName": "removed material disposed of",
+      "value": 397.068,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-m-rel-accretion-power",
+    "$relationshipName": "flowsTo",
+    "$sourceId": "FC2I-switchgear",
+    "$targetId": "FC2I-reef-frames",
+    "name": "Switchgear to reef frames",
+    "system": "electricity",
+    "flow": {
+     "fc2m-f-el-accretion": {
+      "quantityName": "low-voltage electricity for mineral accretion",
+      "value": 1700.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2I-x-fe-food-waste",
+    "$sourceId": "FC2I-boundary",
+    "$targetId": "FC2I-buildings",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food energy",
+    "quantityName": "food energy leaving in food waste",
+    "value": 1002.72,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "FC2I-in-battery",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-battery",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-berth-chargers",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-berth-chargers",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-biogas-engine",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-biogas-engine",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-buildings",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-buildings",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-canopy-pv",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-canopy-pv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-chilled-tanks",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-chilled-tanks",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-city-plant",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-city-plant",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-compost-hall",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-compost-hall",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-digester",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-digester",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-energy-centre",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-energy-centre",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-greenhouses",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-greenhouses",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-hot-tanks",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-hot-tanks",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-hulls",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-hulls",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-market-hall",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-market-hall",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-materials-bank",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-materials-bank",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-outfall",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-outfall",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-pipe-network",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-pipe-network",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-potable-reservoirs",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-potable-reservoirs",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-potable-works",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-potable-works",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-rain-cistern",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-rain-cistern",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-rain-gardens",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-rain-gardens",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-reclaimed-tanks",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-reclaimed-tanks",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-reclamation-plant",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-reclamation-plant",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-recovery-hall",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-recovery-hall",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-repair-centre",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-repair-centre",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-roof-catchment",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-roof-catchment",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-roof-pv",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-roof-pv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-seawater-intake",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-seawater-intake",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-switchgear",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-switchgear",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-swro-plant",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-swro-plant",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-thermal-network",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-thermal-network",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-transfer-station",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-transfer-station",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-in-vertical-farm",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-vertical-farm",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2I-bounded",
+    "$sourceId": "FC2I-platforms",
+    "$targetId": "FC2I-boundary",
+    "$relationshipName": "boundedBy"
+   }
+  ]
+ }
+}

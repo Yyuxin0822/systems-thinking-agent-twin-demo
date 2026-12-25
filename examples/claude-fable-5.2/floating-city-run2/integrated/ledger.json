@@ -1,0 +1,2816 @@
+{
+ "title": "Floating city run 2: integrated ledger",
+ "brief": "Integrate the energy, water, waste, food and materials systems for the floating city (6.3 hectares, 12,000 people).",
+ "idPrefix": "FC2I-",
+ "period": "typical year, 1 January 00:00 to 31 December 24:00 (365 days), in full operation, with maintenance at long-run average rates",
+ "setting": "ASSUMPTION shared by all five designs: moored in Busan North Port, Korea, bridged to shore.",
+ "sourceDesigns": {
+  "energy": {
+   "folder": "../energy",
+   "twinPrefix": "FC2E-",
+   "title": "Floating city run 2: energy ledger"
+  },
+  "water": {
+   "folder": "../water",
+   "twinPrefix": "FC2W-",
+   "title": "Floating city run 2: water ledger"
+  },
+  "waste": {
+   "folder": "../waste",
+   "twinPrefix": "FC2S-",
+   "title": "Floating city run 2: waste ledger"
+  },
+  "food": {
+   "folder": "../food",
+   "twinPrefix": "FC2F-",
+   "title": "Floating city run 2: food ledger"
+  },
+  "materials": {
+   "folder": "../materials",
+   "twinPrefix": "FC2M-",
+   "title": "Floating city run 2: materials ledger"
+  }
+ },
+ "systemUnits": {
+  "electricity": {
+   "flow": "MWh/year",
+   "stock": "MWh"
+  },
+  "heat": {
+   "flow": "MWh/year",
+   "stock": "MWh"
+  },
+  "cooling": {
+   "flow": "MWh/year",
+   "stock": "MWh"
+  },
+  "solar radiation": {
+   "flow": "MWh/year",
+   "stock": "MWh"
+  },
+  "fuel energy": {
+   "flow": "MWh/year",
+   "stock": "MWh"
+  },
+  "water": {
+   "flow": "m3/year",
+   "stock": "m3"
+  },
+  "salt": {
+   "flow": "t/year",
+   "stock": "t"
+  },
+  "material": {
+   "flow": "t/year",
+   "stock": "t",
+   "note": "waste, goods, building materials, mineral"
+  },
+  "food": {
+   "flow": "t/year",
+   "stock": "t",
+   "note": "fresh mass"
+  },
+  "food energy": {
+   "flow": "Gcal/year",
+   "stock": "Gcal"
+  }
+ },
+ "conversions": [
+  "Flow, stock and exchange IDs keep their single-design IDs (fc2e-, fc2w-, fc2s-, fc2f-, fc2m-). A value that changed in the merge gets a new fc2i- ID and is listed under changedFromSingleDesigns.",
+  "Buildings: food and material are both tonnes and are balanced together, because food arrives as food and leaves partly as waste.",
+  "Water reclamation plant: water (m3) and material (t) are balanced together at 1 t = 1 m3, because sludge and press liquor cross between the two.",
+  "Switchgear: generation + import + battery discharge + biogas electricity = every load + export + battery charge + distribution loss."
+ ],
+ "mergedAssets": {
+  "FC2I-biogas-engine": [
+   "FC2S-biogas-engine",
+   "FC2F-biogas-engine"
+  ],
+  "FC2I-buildings": [
+   "FC2E-buildings",
+   "FC2W-buildings",
+   "FC2S-buildings",
+   "FC2F-buildings",
+   "FC2M-buildings"
+  ],
+  "FC2I-platforms": [
+   "FC2E-platforms",
+   "FC2W-platforms",
+   "FC2S-platforms",
+   "FC2F-platforms",
+   "FC2M-platforms"
+  ],
+  "FC2I-rain-gardens": [
+   "FC2W-rain-gardens",
+   "FC2S-rain-gardens"
+  ],
+  "FC2I-reclaimed-tanks": [
+   "FC2W-reclaimed-tanks",
+   "FC2F-reclaimed-tanks"
+  ],
+  "FC2I-reclamation-plant": [
+   "FC2W-reclamation-plant",
+   "FC2S-reclamation-plant"
+  ],
+  "FC2I-reprocessors": [
+   "FC2S-reprocessors",
+   "FC2M-reprocessors"
+  ],
+  "FC2I-switchgear": [
+   "FC2E-switchgear",
+   "FC2W-switchgear",
+   "FC2S-switchgear",
+   "FC2F-switchgear",
+   "FC2M-switchgear"
+  ]
+ },
+ "droppedPlaceholders": [
+  {
+   "design": "energy",
+   "twin": "water-plant",
+   "reason": "placeholder for the water design's plant; replaced by the seawater reverse osmosis plant, drinking water works, reclamation plant and reclaimed water station"
+  },
+  {
+   "design": "food",
+   "twin": "waste-rooms",
+   "reason": "placeholder for the waste design's digester and transfer station"
+  },
+  {
+   "design": "materials",
+   "twin": "waste-plant",
+   "reason": "placeholder for the waste design's recovery hall and transfer station"
+  }
+ ],
+ "droppedDoubleCounts": [
+  {
+   "relationship": "FC2E-rel-f-el-water",
+   "reason": "energy design's single allowance for the water plant; replaced by the water design's four electricity flows"
+  },
+  {
+   "relationship": "FC2E-x-el-water-use",
+   "reason": "goes with the allowance above"
+  },
+  {
+   "relationship": "FC2S-x-m-goods-in",
+   "reason": "the waste design let goods and food appear at the buildings; they now arrive through the food and materials flows"
+  },
+  {
+   "relationship": "FC2S-x-el-surplus",
+   "reason": "the waste design passed its spare electricity out of its graph; it now stays on the shared switchgear"
+  },
+  {
+   "relationship": "FC2W-x-w-sludge-water",
+   "reason": "the water in sludge cake now leaves inside the waste design's sludge flow to the digester"
+  },
+  {
+   "relationship": "FC2F-rel-f-waste",
+   "reason": "food waste is already carried by the waste design's flows from buildings to the digester and the transfer station"
+  },
+  {
+   "relationship": "FC2F-rel-fe-waste",
+   "reason": "its food energy is recorded once, as an outflow from the buildings"
+  },
+  {
+   "relationship": "FC2M-rel-packaging",
+   "reason": "packaging is already carried by the waste design's recyclables and general waste flows"
+  },
+  {
+   "relationship": "FC2M-rel-bales",
+   "reason": "bales are already carried by the waste design's flow from the recovery hall to reprocessors"
+  }
+ ],
+ "changedFromSingleDesigns": [
+  {
+   "id": "fc2i-f-el-export",
+   "was": "fc2e-f-el-export",
+   "design": "energy",
+   "oldValue": 6134.633,
+   "newValue": 4891.53,
+   "unit": "MWh/year",
+   "reason": "export after the water, waste, food and reef loads and the biogas engine are put on the switchgear; hourly dispatch was not re-run"
+  },
+  {
+   "id": "fc2i-f-w-mbr-permeate",
+   "was": "fc2w-f-w-mbr-permeate",
+   "design": "water",
+   "oldValue": 395789.33,
+   "newValue": 398687.843,
+   "unit": "m3/year",
+   "reason": "reclaimed water after the waste design's press liquor is added to the plant inflow (1 t taken as 1 m3)"
+  },
+  {
+   "id": "fc2i-f-w-surplus",
+   "was": "fc2w-f-w-surplus",
+   "design": "water",
+   "oldValue": 144938.429,
+   "newValue": 143510.68,
+   "unit": "m3/year",
+   "reason": "surplus reclaimed water after irrigation for the food design and the added press liquor"
+  },
+  {
+   "id": "FC2I-x-w-outfall",
+   "was": "FC2W-x-w-outfall",
+   "design": "water",
+   "oldValue": 449370.264,
+   "newValue": 447942.515,
+   "unit": "m3/year",
+   "reason": "brine plus the new surplus"
+  },
+  {
+   "id": "fc2i-f-s-surplus",
+   "was": "fc2w-f-s-surplus",
+   "design": "water",
+   "oldValue": 72.469,
+   "newValue": 71.755,
+   "unit": "t/year",
+   "reason": "0.5 kg/m3 on the new surplus"
+  },
+  {
+   "id": "FC2I-x-s-outfall",
+   "was": "FC2W-x-s-outfall",
+   "design": "water",
+   "oldValue": 18817.168,
+   "newValue": 18816.454,
+   "unit": "t/year",
+   "reason": "brine salt plus the new surplus salt"
+  },
+  {
+   "id": "fc2i-f-e-reclamation-plant",
+   "was": "fc2w-f-e-reclamation-plant",
+   "design": "water",
+   "oldValue": 340.72,
+   "newValue": 343.212,
+   "unit": "MWh/year",
+   "reason": "0.86 kWh/m3 on the added press liquor"
+  },
+  {
+   "id": "FC2I-x-e-reclamation-plant-use",
+   "was": "FC2W-x-e-reclamation-plant-use",
+   "design": "water",
+   "oldValue": 340.72,
+   "newValue": 343.212,
+   "unit": "MWh/year",
+   "reason": "0.86 kWh/m3 on the added press liquor"
+  },
+  {
+   "id": "FC2I-x-ht-engine-surplus",
+   "was": "FC2S-x-ht-engine-surplus",
+   "design": "waste",
+   "oldValue": 1062.636,
+   "newValue": 262.636,
+   "unit": "MWh/year",
+   "reason": "spare engine heat left after the greenhouses take theirs"
+  }
+ ],
+ "goalsAndKpis": [
+  {
+   "id": "I1",
+   "goal": "net-positive energy with every design connected",
+   "definition": "electricity exported to shore minus imported, with the water, waste, food and reef loads and the biogas engine on the switchgear",
+   "target": "> 0; >= +10 % of consumption",
+   "value": 2612.796,
+   "unit": "MWh/year",
+   "percentOfConsumption": 10.987,
+   "status": "pass",
+   "note": "the energy design alone gave +3856 MWh (18.0 %). The reef frames take 1700 MWh of the difference"
+  },
+  {
+   "id": "I2",
+   "goal": "net-positive water",
+   "definition": "as in the water design; unchanged by the merge",
+   "value": 85415.694,
+   "unit": "m3/year",
+   "percentOfDelivered": 19.501,
+   "status": "pass",
+   "dependsOn": "a shore user taking 240 m3/day of reclaimed water"
+  },
+  {
+   "id": "I3",
+   "goal": "net-positive waste with every design connected",
+   "definition": "outside waste recovered minus all residual sent to disposal, now including 462 t/year from the repair centre and materials bank",
+   "target": "> 0; >= +10 % of city waste",
+   "value": 878.132,
+   "unit": "t/year",
+   "percentOfCityWaste": 22.603,
+   "status": "pass",
+   "note": "the waste design alone gave +1340 t",
+   "dependsOn": "3,250 t/year of food waste from the North Port district"
+  },
+  {
+   "id": "I4",
+   "goal": "net-positive food",
+   "definition": "as in the food design; unchanged by the merge",
+   "value": 5108.944,
+   "unit": "Gcal/year",
+   "percentOfSupply": 52.331,
+   "status": "pass",
+   "dependsOn": "a 1,225 ha leased sea farm and buyers for its harvest"
+  },
+  {
+   "id": "I5",
+   "goal": "net-positive materials",
+   "definition": "as in the materials design; unchanged by the merge",
+   "value": 274.052,
+   "unit": "t/year",
+   "percentOfPrimaryDrawn": 10.891,
+   "status": "pass",
+   "dependsOn": "1,700 MWh/year of spare electricity for reef frames and reprocessors using all they receive"
+  },
+  {
+   "id": "I6",
+   "goal": "all five net-positive in a hard year at once",
+   "definition": "each design's hard year with the others connected",
+   "target": "all > 0",
+   "status": "fail",
+   "detail": {
+    "energy": "898 MWh spare before the reef; positive only if the reef is throttled",
+    "water": "+71654 m3",
+    "waste": "-352 t (the waste design alone gave +120 t; the materials residual of 472 t tips it)",
+    "food": "+166 Gcal",
+    "materials": "-465 t"
+   },
+   "note": "raising the outside food waste intake from 3,250 to 3,750 t/year would bring hard-year waste to about +28 t (from the waste design's scan); not applied here, because the saved designs are not to be changed"
+  },
+  {
+   "id": "I7",
+   "goal": "net-positive inside the 6.3 ha",
+   "definition": "every design relies on something outside the platforms or on an assumed partner",
+   "status": "fail",
+   "detail": {
+    "energy": "floating solar and a wind turbine",
+    "water": "a shore user of reclaimed water",
+    "waste": "outside food waste",
+    "food": "a sea farm 194 times the platform area",
+    "materials": "reef frames on the harbour bed"
+   }
+  },
+  {
+   "id": "I8",
+   "goal": "the designs fit together physically",
+   "definition": "roof, deck and hull areas, water plant capacity, spare heat, draft",
+   "status": "pass",
+   "detail": {
+    "roofs": "90 % used: 20475 m2 solar + 8000 m2 greenhouses of 31,500 m2",
+    "hull": "at least 5879 m2 (9.3 %) for water, waste, vertical farm and thermal tanks; market hall, repair centre, materials bank and battery room unsized",
+    "reclamationPlant": "peak 1220 of 1500 m3/day with press liquor",
+    "heat": "greenhouses take 800 of 1063 MWh spare",
+    "draft": "5.77 m against an assumed 6.0 m"
+   }
+  },
+  {
+   "id": "I9",
+   "goal": "bridge traffic (reported)",
+   "definition": "truck loads a day over the bridge from all designs, at 5 t for food, 10 t for goods and materials",
+   "value": 7.254,
+   "unit": "loads/day",
+   "status": "reported",
+   "note": "the waste design set itself a limit of 4 for its own 2.6; no limit was set for the city"
+  },
+  {
+   "id": "I10",
+   "goal": "people, partners and place (qualitative)",
+   "criterion": "the five outside dependencies are each plausible and acceptable to those affected",
+   "evidence": "none gathered in any design",
+   "status": "untested"
+  }
+ ],
+ "tradeOffs": [
+  "Electricity: the reef frames (materials) take 1700 MWh, cutting the city's margin from 19.5 % to 11.0 %. In a poor energy year only 898 MWh is spare, so the reef must slow down and materials turns net-negative.",
+  "Disposal: the materials design adds 462 t/year of residual. Waste stays net-positive in a typical year (+878 t) but not in a hard year (-352 t).",
+  "Roofs: solar and greenhouses together use 90 % of the roofs; neither can grow without the other shrinking.",
+  "Reclaimed water: irrigation takes 4326 m3 and press liquor adds 2899 m3, leaving 143511 m3 to dilute the brine; outfall salt moves from 41.9 to 42.0 kg/m3.",
+  "Spare engine heat: greenhouses take 800 MWh; 263 MWh is still rejected.",
+  "Outside area: 6.7 ha floating solar, 2.55 ha reef mesh and 1225 ha sea farm against 6.3 ha of platforms."
+ ],
+ "combined": {
+  "electricity": {
+   "export": 4891.53046624092,
+   "imported": 2278.734,
+   "net": 2612.79646624092,
+   "net_pct_of_consumption": 10.986739110026354,
+   "consumption": 23781.364425560227,
+   "energy_design_alone": {
+    "net": 3855.9,
+    "net_pct": 17.964,
+    "consumption": 21464.6
+   },
+   "loads_added": {
+    "water": 1320.4260641378344,
+    "water_allowance_removed": 1394.592,
+    "waste": 461.6803614223925,
+    "food": 229.25,
+    "reef": 1700.0
+   },
+   "biogas_generation": 1073.6618918011459,
+   "spare_in_poor_year_before_reef": 898.4912476271384
+  },
+  "water": {
+   "net_m3": 85415.69438224474,
+   "net_pct": 19.50130008727049,
+   "electricity": 1320.4260641378344,
+   "surplus_to_outfall": 143510.67982613848,
+   "outfall_salinity": 42.00640275750427,
+   "outfall_salinity_alone": 41.874527706137826,
+   "reclamation_peak_m3d": 1219.9226566151515,
+   "reclamation_capacity_m3d": 1500.0
+  },
+  "waste": {
+   "net_t": 878.1320000000087,
+   "net_pct": 22.603234812848534,
+   "alone_net_t": 1340.0000000000086,
+   "residual_from_materials": 461.868,
+   "hard_net_t": -351.58799999999223,
+   "hard_alone": 120.00000000000773,
+   "hard_residual_from_materials": 471.58799999999997,
+   "hard_net_if_3750_t_outside": 28.411999999998216
+  },
+  "food": {
+   "net_gcal": 5108.943750000002,
+   "net_pct": 52.331151052165815,
+   "hard_net_gcal": 166.10025000000132
+  },
+  "materials": {
+   "net_t": 274.05200000000013,
+   "net_pct": 10.891139473922662,
+   "hard_net_t": -464.5316800000005
+  },
+  "heat": {
+   "engine_spare": 1062.6360890620815,
+   "greenhouses": 800.0,
+   "left": 262.6360890620815
+  },
+  "bridge_loads": {
+   "waste": 963.6795679280772,
+   "food_bought": 1139.3750000000005,
+   "goods_and_building_materials_in": 403.8758,
+   "materials_out": 140.72039999999998,
+   "total": 2647.6507679280776,
+   "per_day": 7.253837720350898
+  },
+  "space": {
+   "hull_m2": {
+    "water": 2867.333333333333,
+    "waste": 1270.156821344463,
+    "vertical_farm": 75.0,
+    "hot_and_chilled_tanks": 1666.6666666666667,
+    "total": 5879.1568213444625,
+    "share_pct": 9.33199495451502
+   },
+   "roofs_m2": {
+    "total": 31500.0,
+    "solar": 20475.0,
+    "greenhouses": 8000.0,
+    "used_pct": 90.39682539682539
+   },
+   "deck_m2": {
+    "canopies": 7000.0,
+    "rain_gardens": 6300.0,
+    "paved": 18200.0,
+    "total": 31500.0
+   },
+   "outside_ha": {
+    "floating_solar": 6.667,
+    "reef_mesh": 2.55,
+    "sea_farm": 1225.0,
+    "platforms": 6.3
+   }
+  },
+  "draft_m": 5.771654974835463
+ },
+ "stocks": {
+  "fc2e-s-battery": {
+   "opening": 30.0,
+   "closing": 6.0,
+   "unit": "MWh",
+   "capacity": "60 MWh",
+   "basis": "simulated level; opening set at 50 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-battery",
+   "design": "energy",
+   "system": "electricity"
+  },
+  "fc2e-s-hot": {
+   "opening": 35.0,
+   "closing": 17.479,
+   "unit": "MWh",
+   "capacity": "70 MWh",
+   "basis": "simulated level; opening set at 50 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-hot-tanks",
+   "design": "energy",
+   "system": "heat"
+  },
+  "fc2e-s-chilled": {
+   "opening": 14.0,
+   "closing": 27.899,
+   "unit": "MWh",
+   "capacity": "28 MWh",
+   "basis": "simulated level; opening set at 50 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-chilled-tanks",
+   "design": "energy",
+   "system": "cooling"
+  },
+  "fc2w-s-cistern": {
+   "quantityName": "stored rainwater",
+   "opening": 500.0,
+   "closing": 0.0,
+   "unit": "m3",
+   "capacity": "1000 m3",
+   "basis": "simulated level; opening set at 50 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-rain-cistern",
+   "design": "water",
+   "system": "water"
+  },
+  "fc2w-s-reservoir": {
+   "quantityName": "stored drinking water",
+   "opening": 3060.0,
+   "closing": 3060.0,
+   "unit": "m3",
+   "capacity": "3600 m3",
+   "basis": "simulated level; held at 85 %, mains water called in below 80 %",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-potable-reservoirs",
+   "design": "water",
+   "system": "water"
+  },
+  "fc2w-s-reclaimed": {
+   "quantityName": "stored reclaimed water",
+   "opening": 1200.0,
+   "closing": 1200.0,
+   "unit": "m3",
+   "capacity": "1500 m3",
+   "basis": "simulated level; held at 80 %",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-reclaimed-tanks",
+   "design": "water",
+   "system": "water"
+  },
+  "fc2w-s-soil": {
+   "quantityName": "plant-available soil water in the rain gardens",
+   "opening": 441.0,
+   "closing": 614.411,
+   "unit": "m3",
+   "capacity": "630 m3 (100 mm over the planted area)",
+   "basis": "simulated soil water; opening set at 70 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-rain-gardens",
+   "design": "water",
+   "system": "water"
+  },
+  "fc2s-s-digester": {
+   "quantityName": "digesting slurry held in the tank",
+   "opening": 700.0,
+   "closing": 700.0,
+   "unit": "t",
+   "capacity": "700 t",
+   "basis": "tank kept full; 1 t per m3 (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-digester",
+   "design": "waste",
+   "system": "material"
+  },
+  "fc2s-s-compost": {
+   "quantityName": "pressed digestate maturing into compost",
+   "opening": 145.03,
+   "closing": 143.183,
+   "unit": "t",
+   "capacity": "200 t",
+   "basis": "simulated; 45 days in the hall; opening set at 45 days of the first day's input (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-compost-hall",
+   "design": "waste",
+   "system": "material"
+  },
+  "fc2s-s-bales": {
+   "quantityName": "baled paper, plastics, metal and glass awaiting a truck",
+   "opening": 10.0,
+   "closing": 5.821,
+   "unit": "t",
+   "capacity": "40 t",
+   "basis": "simulated; a 20 t load leaves when one is ready; opening 10 t (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-recovery-hall",
+   "design": "waste",
+   "system": "material"
+  },
+  "fc2s-s-containers": {
+   "quantityName": "compacted residual waste awaiting a truck",
+   "opening": 5.0,
+   "closing": 9.27,
+   "unit": "t",
+   "capacity": "20 t",
+   "basis": "simulated; a 10 t container leaves when full; opening 5 t (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-transfer-station",
+   "design": "waste",
+   "system": "material"
+  },
+  "fc2f-s-hub": {
+   "quantityName": "food held in the cold store",
+   "opening": 57.342,
+   "closing": 57.342,
+   "unit": "t",
+   "capacity": "120 t",
+   "basis": "three days of city supply plus salted sea mustard, which peaks at 108.7 t in May; simulated as a repeating yearly cycle",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-market-hall",
+   "design": "food",
+   "system": "food"
+  },
+  "fc2m-s-hull": {
+   "quantityName": "reinforced concrete in the hulls",
+   "opening": 160650.0,
+   "closing": 160650.0,
+   "unit": "t",
+   "capacity": "160650 t",
+   "basis": "63,000 m3 of concrete at 2.4 t/m3 plus 150 kg/m3 of steel (ASSUMPTION); as-built estimate; like-for-like replacement leaves it unchanged over the year",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-hulls",
+   "design": "materials",
+   "system": "material"
+  },
+  "fc2m-s-structure": {
+   "quantityName": "building structure and envelope",
+   "opening": 164808.0,
+   "closing": 164808.0,
+   "unit": "t",
+   "capacity": "164808 t",
+   "basis": "252,000 m2 x 654 kg/m2 (EVIDENCE median of 124 residential buildings); as-built estimate; like-for-like replacement leaves it unchanged over the year",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-buildings",
+   "design": "materials",
+   "system": "material"
+  },
+  "fc2m-s-fitout": {
+   "quantityName": "building fit-out and services",
+   "opening": 25200.0,
+   "closing": 25200.0,
+   "unit": "t",
+   "capacity": "25200 t",
+   "basis": "252,000 m2 x 100 kg/m2 (ASSUMPTION); as-built estimate; like-for-like replacement leaves it unchanged over the year",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-buildings",
+   "design": "materials",
+   "system": "material"
+  },
+  "fc2m-s-goods": {
+   "quantityName": "furniture, appliances and other durable goods",
+   "opening": 6000.0,
+   "closing": 6000.0,
+   "unit": "t",
+   "capacity": "6000 t",
+   "basis": "500 kg/person (ASSUMPTION); discards equal purchases plus reuse",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-buildings",
+   "design": "materials",
+   "system": "material"
+  },
+  "fc2m-s-plant": {
+   "quantityName": "equipment and tanks",
+   "opening": 3406.62,
+   "closing": 3406.62,
+   "unit": "t",
+   "capacity": "3407 t",
+   "basis": "5.8 MWp solar at 70 t/MWp, 60 MWh battery at 125 Wh/kg, 3,000 t other plant (ASSUMPTION); as-built estimate; like-for-like replacement leaves it unchanged over the year",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-city-plant",
+   "design": "materials",
+   "system": "material"
+  },
+  "fc2m-s-reef": {
+   "quantityName": "limestone grown on the mesh",
+   "opening": 0.0,
+   "closing": 765.0,
+   "unit": "t",
+   "capacity": "766 t",
+   "basis": "starts bare; 1700 MWh x 0.45 kg/kWh (EVIDENCE field test)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00",
+   "asset": "FC2I-reef-frames",
+   "design": "materials",
+   "system": "material"
+  }
+ },
+ "flows": {
+  "fc2e-f-el-roof": {
+   "source": "FC2I-roof-pv",
+   "target": "FC2I-switchgear",
+   "system": "electricity",
+   "value": 4953.139,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, AC at the platform bus",
+   "design": "energy"
+  },
+  "fc2e-f-el-canopy": {
+   "source": "FC2I-canopy-pv",
+   "target": "FC2I-switchgear",
+   "system": "electricity",
+   "value": 1575.238,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, AC at the platform bus",
+   "design": "energy"
+  },
+  "fc2e-f-el-fpv": {
+   "source": "FC2I-floating-pv",
+   "target": "FC2I-switchgear",
+   "system": "electricity",
+   "value": 8962.635,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, after 1.5 % cable loss",
+   "design": "energy"
+  },
+  "fc2e-f-el-wind": {
+   "source": "FC2I-wind-turbine",
+   "target": "FC2I-switchgear",
+   "system": "electricity",
+   "value": 10863.206,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, after 2 % cable loss",
+   "design": "energy"
+  },
+  "fc2e-f-el-import": {
+   "source": "FC2I-shore-substation",
+   "target": "FC2I-switchgear",
+   "system": "electricity",
+   "value": 2278.734,
+   "unit": "MWh/year",
+   "basis": "hourly shortfall after battery, 1620 h in the year",
+   "design": "energy"
+  },
+  "fc2i-f-el-export": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-shore-substation",
+   "system": "electricity",
+   "value": 4891.53,
+   "unit": "MWh/year",
+   "basis": "export after the water, waste, food and reef loads and the biogas engine are put on the switchgear; hourly dispatch was not re-run",
+   "design": "energy",
+   "changedFrom": "fc2e-f-el-export"
+  },
+  "fc2e-f-el-charge": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-battery",
+   "system": "electricity",
+   "value": 4120.554,
+   "unit": "MWh/year",
+   "basis": "hourly simulation",
+   "design": "energy"
+  },
+  "fc2e-f-el-discharge": {
+   "source": "FC2I-battery",
+   "target": "FC2I-switchgear",
+   "system": "electricity",
+   "value": 3524.598,
+   "unit": "MWh/year",
+   "basis": "hourly simulation",
+   "design": "energy"
+  },
+  "fc2e-f-el-centre": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-energy-centre",
+   "system": "electricity",
+   "value": 5069.723,
+   "unit": "MWh/year",
+   "basis": "compressors 3590.241 (heat) + 1109.042 (cooling) + pumps 370.440",
+   "design": "energy"
+  },
+  "fc2e-f-el-buildings": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-buildings",
+   "system": "electricity",
+   "value": 14400.0,
+   "unit": "MWh/year",
+   "basis": "1,200 kWh per person (ASSUMPTION)",
+   "design": "energy"
+  },
+  "fc2e-f-el-chargers": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-berth-chargers",
+   "system": "electricity",
+   "value": 600.0,
+   "unit": "MWh/year",
+   "basis": "ASSUMPTION 600 MWh/yr",
+   "design": "energy"
+  },
+  "fc2e-f-ht-centre": {
+   "source": "FC2I-energy-centre",
+   "target": "FC2I-hot-tanks",
+   "system": "heat",
+   "value": 11856.934,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, seasonal COP 3.30",
+   "design": "energy"
+  },
+  "fc2e-f-ht-tanks": {
+   "source": "FC2I-hot-tanks",
+   "target": "FC2I-thermal-network",
+   "system": "heat",
+   "value": 11680.851,
+   "unit": "MWh/year",
+   "basis": "hourly simulation",
+   "design": "energy"
+  },
+  "fc2e-f-ht-buildings": {
+   "source": "FC2I-thermal-network",
+   "target": "FC2I-buildings",
+   "system": "heat",
+   "value": 10980.0,
+   "unit": "MWh/year",
+   "basis": "space heating 3780 + hot water 7200",
+   "design": "energy"
+  },
+  "fc2e-f-cl-centre": {
+   "source": "FC2I-energy-centre",
+   "target": "FC2I-chilled-tanks",
+   "system": "cooling",
+   "value": 6665.046,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, seasonal COP 6.01",
+   "design": "energy"
+  },
+  "fc2e-f-cl-tanks": {
+   "source": "FC2I-chilled-tanks",
+   "target": "FC2I-thermal-network",
+   "system": "cooling",
+   "value": 6562.5,
+   "unit": "MWh/year",
+   "basis": "hourly simulation",
+   "design": "energy"
+  },
+  "fc2e-f-cl-buildings": {
+   "source": "FC2I-thermal-network",
+   "target": "FC2I-buildings",
+   "system": "cooling",
+   "value": 6300.0,
+   "unit": "MWh/year",
+   "basis": "25 kWh/m2 (ASSUMPTION)",
+   "design": "energy"
+  },
+  "fc2w-f-w-roof-runoff": {
+   "source": "FC2I-roof-catchment",
+   "target": "FC2I-rain-cistern",
+   "system": "water",
+   "quantityName": "roof runoff",
+   "value": 51661.949,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "daily simulation; runoff coefficient 0.85",
+   "design": "water"
+  },
+  "fc2w-f-w-rain-draw": {
+   "source": "FC2I-rain-cistern",
+   "target": "FC2I-potable-works",
+   "system": "water",
+   "quantityName": "raw rainwater",
+   "value": 39710.308,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "daily simulation; rain is used first, up to 800 m3/day",
+   "design": "water"
+  },
+  "fc2w-f-w-sea-feed": {
+   "source": "FC2I-seawater-intake",
+   "target": "FC2I-swro-plant",
+   "system": "water",
+   "quantityName": "seawater feed",
+   "value": 553512.427,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "desalinated water / 0.45 recovery",
+   "design": "water"
+  },
+  "fc2w-f-w-permeate": {
+   "source": "FC2I-swro-plant",
+   "target": "FC2I-potable-works",
+   "system": "water",
+   "quantityName": "desalinated water",
+   "value": 249080.592,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "daily simulation; fills what rain does not",
+   "design": "water"
+  },
+  "fc2w-f-w-brine": {
+   "source": "FC2I-swro-plant",
+   "target": "FC2I-outfall",
+   "system": "water",
+   "quantityName": "brine",
+   "value": 304431.835,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "feed minus desalinated water; 61.6 kg/m3 salt",
+   "design": "water"
+  },
+  "fc2w-f-w-backwash": {
+   "source": "FC2I-potable-works",
+   "target": "FC2I-reclamation-plant",
+   "system": "water",
+   "quantityName": "filter backwash water",
+   "value": 1985.515,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "5 % of rainwater drawn (ASSUMPTION)",
+   "design": "water"
+  },
+  "fc2w-f-w-treated": {
+   "source": "FC2I-potable-works",
+   "target": "FC2I-potable-reservoirs",
+   "system": "water",
+   "quantityName": "drinking water",
+   "value": 286805.385,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "37725 m3 from rain and 249081 m3 desalinated",
+   "design": "water"
+  },
+  "fc2w-f-w-mains": {
+   "source": "FC2I-busan-mains",
+   "target": "FC2I-potable-reservoirs",
+   "system": "water",
+   "quantityName": "city mains water",
+   "value": 2184.306,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "called in while the seawater intake is shut for 5 days in August (ASSUMPTION)",
+   "design": "water"
+  },
+  "fc2w-f-w-pot-net": {
+   "source": "FC2I-potable-reservoirs",
+   "target": "FC2I-pipe-network",
+   "system": "water",
+   "quantityName": "drinking water",
+   "value": 288989.691,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "building demand / (1 - 3 % leakage)",
+   "design": "water"
+  },
+  "fc2w-f-w-pot-bld": {
+   "source": "FC2I-pipe-network",
+   "target": "FC2I-buildings",
+   "system": "water",
+   "quantityName": "drinking water",
+   "value": 280320.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "64 L/person/day: bathing, basins, kitchen, other",
+   "design": "water"
+  },
+  "fc2w-f-w-rec-net": {
+   "source": "FC2I-reclaimed-tanks",
+   "target": "FC2I-pipe-network",
+   "system": "water",
+   "quantityName": "reclaimed water",
+   "value": 163250.901,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "building use / (1 - 3 % leakage) plus irrigation and deck washing",
+   "design": "water"
+  },
+  "fc2w-f-w-rec-bld": {
+   "source": "FC2I-pipe-network",
+   "target": "FC2I-buildings",
+   "system": "water",
+   "quantityName": "reclaimed water",
+   "value": 157680.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "36 L/person/day: toilets, laundry, cleaning",
+   "design": "water"
+  },
+  "fc2w-f-w-irrigation": {
+   "source": "FC2I-pipe-network",
+   "target": "FC2I-rain-gardens",
+   "system": "water",
+   "quantityName": "reclaimed water for irrigation and deck washing",
+   "value": 694.2,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "0 m3 irrigation when soil water falls below 40 %, 694 m3 deck washing on dry days",
+   "design": "water"
+  },
+  "fc2w-f-w-wastewater": {
+   "source": "FC2I-buildings",
+   "target": "FC2I-reclamation-plant",
+   "system": "water",
+   "quantityName": "wastewater",
+   "value": 394200.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "90 % of delivered water (as in the energy design)",
+   "design": "water"
+  },
+  "fc2i-f-w-mbr-permeate": {
+   "source": "FC2I-reclamation-plant",
+   "target": "FC2I-reclaimed-tanks",
+   "system": "water",
+   "quantityName": "reclaimed water",
+   "value": 398687.843,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "reclaimed water after the waste design's press liquor is added to the plant inflow (1 t taken as 1 m3)",
+   "design": "water",
+   "changedFrom": "fc2w-f-w-mbr-permeate"
+  },
+  "fc2w-f-w-export": {
+   "source": "FC2I-reclaimed-tanks",
+   "target": "FC2I-port-reclaimed-main",
+   "system": "water",
+   "quantityName": "reclaimed water sent to shore",
+   "value": 87600.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "design choice: 240 m3/day, 20 % of city demand, every day",
+   "design": "water"
+  },
+  "fc2i-f-w-surplus": {
+   "source": "FC2I-reclaimed-tanks",
+   "target": "FC2I-outfall",
+   "system": "water",
+   "quantityName": "surplus reclaimed water",
+   "value": 143510.68,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "surplus reclaimed water after irrigation for the food design and the added press liquor",
+   "design": "water",
+   "changedFrom": "fc2w-f-w-surplus"
+  },
+  "fc2w-f-s-sea-feed": {
+   "source": "FC2I-seawater-intake",
+   "target": "FC2I-swro-plant",
+   "system": "salt",
+   "quantityName": "salt in seawater feed",
+   "value": 18819.423,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "34 kg/m3 (ASSUMPTION)",
+   "design": "water"
+  },
+  "fc2w-f-s-permeate": {
+   "source": "FC2I-swro-plant",
+   "target": "FC2I-potable-works",
+   "system": "salt",
+   "quantityName": "salt in desalinated water",
+   "value": 74.724,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.3 kg/m3 (ASSUMPTION)",
+   "design": "water"
+  },
+  "fc2w-f-s-brine": {
+   "source": "FC2I-swro-plant",
+   "target": "FC2I-outfall",
+   "system": "salt",
+   "quantityName": "salt in brine",
+   "value": 18744.698,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "salt in feed minus salt in desalinated water",
+   "design": "water"
+  },
+  "fc2i-f-s-surplus": {
+   "source": "FC2I-reclaimed-tanks",
+   "target": "FC2I-outfall",
+   "system": "salt",
+   "quantityName": "salt in surplus reclaimed water",
+   "value": 71.755,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.5 kg/m3 on the new surplus",
+   "design": "water",
+   "changedFrom": "fc2w-f-s-surplus"
+  },
+  "fc2w-f-e-swro-plant": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-swro-plant",
+   "system": "electricity",
+   "quantityName": "desalination electricity",
+   "value": 871.782,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "3.5 kWh per m3 desalinated, intake pumps and pretreatment included",
+   "design": "water"
+  },
+  "fc2w-f-e-potable-works": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-potable-works",
+   "system": "electricity",
+   "quantityName": "drinking water works electricity",
+   "value": 55.262,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "0.30 kWh per m3 of rain filtered and 0.15 kWh per m3 pumped into the mains (ASSUMPTION)",
+   "design": "water"
+  },
+  "fc2i-f-e-reclamation-plant": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-reclamation-plant",
+   "system": "electricity",
+   "quantityName": "wastewater treatment electricity",
+   "value": 343.212,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "0.86 kWh/m3 on the added press liquor",
+   "design": "water",
+   "changedFrom": "fc2w-f-e-reclamation-plant"
+  },
+  "fc2w-f-e-reclaimed-tanks": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-reclaimed-tanks",
+   "system": "electricity",
+   "quantityName": "reclaimed water pumping and disinfection electricity",
+   "value": 50.17,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "0.20 kWh per m3 into the mains and 0.20 kWh per m3 pumped to shore (ASSUMPTION)",
+   "design": "water"
+  },
+  "fc2s-f-m-food": {
+   "source": "FC2I-buildings",
+   "target": "FC2I-digester",
+   "system": "material",
+   "quantityName": "separated food waste",
+   "value": 1113.045,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.254 kg/person/day (Korea 2019), 88.8 % of food waste put in the food bin",
+   "design": "waste"
+  },
+  "fc2s-f-m-recyclables": {
+   "source": "FC2I-buildings",
+   "target": "FC2I-recovery-hall",
+   "system": "material",
+   "quantityName": "separated recyclables",
+   "value": 999.86,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.228 kg/person/day (Korea 2019)",
+   "design": "waste"
+  },
+  "fc2s-f-m-general": {
+   "source": "FC2I-buildings",
+   "target": "FC2I-transfer-station",
+   "system": "material",
+   "quantityName": "bagged general waste",
+   "value": 1772.079,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.405 kg/person/day (Korea 2019); holds 140 t of unseparated food",
+   "design": "waste"
+  },
+  "fc2s-f-m-outside-food": {
+   "source": "FC2I-district-kitchens",
+   "target": "FC2I-digester",
+   "system": "material",
+   "quantityName": "food waste from the mainland",
+   "value": 3250.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "design choice from the option scan: 3250 t/year by truck over the bridge",
+   "design": "waste"
+  },
+  "fc2s-f-m-sludge": {
+   "source": "FC2I-reclamation-plant",
+   "target": "FC2I-digester",
+   "system": "material",
+   "quantityName": "dewatered sewage sludge cake",
+   "value": 495.232,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "water design: 396.186 t water at 20 % solids",
+   "design": "waste"
+  },
+  "fc2s-f-m-biogas": {
+   "source": "FC2I-digester",
+   "target": "FC2I-biogas-engine",
+   "system": "material",
+   "quantityName": "biogas",
+   "value": 546.299,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "457085 m3 at 62 % methane; 642 m3 per t volatile solids for food waste, 350 for sludge",
+   "design": "waste"
+  },
+  "fc2s-f-m-digestate": {
+   "source": "FC2I-digester",
+   "target": "FC2I-compost-hall",
+   "system": "material",
+   "quantityName": "digestate",
+   "value": 4093.826,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "feed minus biogas mass",
+   "design": "waste"
+  },
+  "fc2s-f-m-food-rejects": {
+   "source": "FC2I-digester",
+   "target": "FC2I-transfer-station",
+   "system": "material",
+   "quantityName": "screenings from food waste",
+   "value": 218.152,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "5 % of food waste received (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2s-f-m-liquor": {
+   "source": "FC2I-compost-hall",
+   "target": "FC2I-reclamation-plant",
+   "system": "material",
+   "quantityName": "press liquor",
+   "value": 2898.513,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "digestate minus cake at 25 % solids; peak 8.1 t/day",
+   "design": "waste"
+  },
+  "fc2s-f-m-compost-gardens": {
+   "source": "FC2I-compost-hall",
+   "target": "FC2I-rain-gardens",
+   "system": "material",
+   "quantityName": "compost",
+   "value": 31.5,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "5 kg/m2/year on 6,300 m2 (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2s-f-m-compost-export": {
+   "source": "FC2I-compost-hall",
+   "target": "FC2I-compost-users",
+   "system": "material",
+   "quantityName": "compost",
+   "value": 686.796,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "compost made minus the rain gardens' share",
+   "design": "waste"
+  },
+  "fc2s-f-m-sorted": {
+   "source": "FC2I-transfer-station",
+   "target": "FC2I-recovery-hall",
+   "system": "material",
+   "quantityName": "recyclables pulled from general waste",
+   "value": 265.812,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "15 % of general waste (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2s-f-m-mrf-rejects": {
+   "source": "FC2I-recovery-hall",
+   "target": "FC2I-transfer-station",
+   "system": "material",
+   "quantityName": "recovery hall rejects",
+   "value": 189.851,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "15 % of material entering the hall (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2s-f-m-bales": {
+   "source": "FC2I-recovery-hall",
+   "target": "FC2I-reprocessors",
+   "system": "material",
+   "quantityName": "baled recyclables",
+   "value": 1080.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "54 truck loads of 20 t",
+   "design": "waste"
+  },
+  "fc2s-f-m-residual": {
+   "source": "FC2I-transfer-station",
+   "target": "FC2I-incinerator",
+   "system": "material",
+   "quantityName": "residual waste for disposal",
+   "value": 1910.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "191 containers of 10 t",
+   "design": "waste"
+  },
+  "fc2s-f-fu-biogas": {
+   "source": "FC2I-digester",
+   "target": "FC2I-biogas-engine",
+   "system": "fuel energy",
+   "quantityName": "biogas lower heating value",
+   "value": 2825.426,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "methane volume x 9.97 kWh/m3",
+   "design": "waste"
+  },
+  "fc2s-f-el-engine": {
+   "source": "FC2I-biogas-engine",
+   "target": "FC2I-switchgear",
+   "system": "electricity",
+   "quantityName": "biogas electricity",
+   "value": 1073.662,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "38 % of fuel energy (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2s-f-ht-digester": {
+   "source": "FC2I-biogas-engine",
+   "target": "FC2I-digester",
+   "system": "heat",
+   "quantityName": "engine heat for the digester",
+   "value": 208.806,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "45 kWh per tonne fed (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2s-f-el-digester": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-digester",
+   "system": "electricity",
+   "quantityName": "collection, screening, mixing and gas handling electricity",
+   "value": 291.497,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "60 kWh per tonne received (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2s-f-el-compost-hall": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-compost-hall",
+   "system": "electricity",
+   "quantityName": "press, aeration and odour control electricity",
+   "value": 35.859,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "30 kWh per tonne of cake (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2s-f-el-recovery-hall": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-recovery-hall",
+   "system": "electricity",
+   "quantityName": "collection, belts and baler electricity",
+   "value": 41.64,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "25 kWh per tonne sorted and 10 kWh per tonne collected (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2s-f-el-transfer-station": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-transfer-station",
+   "system": "electricity",
+   "quantityName": "collection, sorting line and compactor electricity",
+   "value": 92.684,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "30 kWh per tonne sorted, 10 collected, 10 compacted (ASSUMPTION)",
+   "design": "waste"
+  },
+  "fc2f-f-greenhouse": {
+   "source": "FC2I-greenhouses",
+   "target": "FC2I-market-hall",
+   "system": "food",
+   "quantityName": "greenhouse vegetables",
+   "value": 272.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "34 kg/m2/year, 0.15 Gcal/t",
+   "design": "food"
+  },
+  "fc2f-fe-greenhouse": {
+   "source": "FC2I-greenhouses",
+   "target": "FC2I-market-hall",
+   "system": "food energy",
+   "quantityName": "food energy in greenhouse vegetables",
+   "value": 40.8,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "34 kg/m2/year, 0.15 Gcal/t",
+   "design": "food"
+  },
+  "fc2f-f-vertical-farm": {
+   "source": "FC2I-vertical-farm",
+   "target": "FC2I-market-hall",
+   "system": "food",
+   "quantityName": "vertical farm leafy greens",
+   "value": 14.925,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "59.7 kg per lit m2 per year, 0.15 Gcal/t",
+   "design": "food"
+  },
+  "fc2f-fe-vertical-farm": {
+   "source": "FC2I-vertical-farm",
+   "target": "FC2I-market-hall",
+   "system": "food energy",
+   "quantityName": "food energy in vertical farm leafy greens",
+   "value": 2.239,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "59.7 kg per lit m2 per year, 0.15 Gcal/t",
+   "design": "food"
+  },
+  "fc2f-f-sea-city": {
+   "source": "FC2I-sea-farm",
+   "target": "FC2I-market-hall",
+   "system": "food",
+   "quantityName": "sea mustard for the city",
+   "value": 87.6,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "20 g/person/day (ASSUMPTION), 0.45 Gcal/t",
+   "design": "food"
+  },
+  "fc2f-fe-sea-city": {
+   "source": "FC2I-sea-farm",
+   "target": "FC2I-market-hall",
+   "system": "food energy",
+   "quantityName": "food energy in sea mustard for the city",
+   "value": 39.42,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "20 g/person/day (ASSUMPTION), 0.45 Gcal/t",
+   "design": "food"
+  },
+  "fc2f-f-sea-export": {
+   "source": "FC2I-sea-farm",
+   "target": "FC2I-seaweed-buyers",
+   "system": "food",
+   "quantityName": "sea mustard sold on the mainland",
+   "value": 32864.9,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "1225 ha x 26.9 t/ha minus the city's share; landed on the mainland, not on the platforms",
+   "design": "food"
+  },
+  "fc2f-fe-sea-export": {
+   "source": "FC2I-sea-farm",
+   "target": "FC2I-seaweed-buyers",
+   "system": "food energy",
+   "quantityName": "food energy in sea mustard sold on the mainland",
+   "value": 14789.205,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "1225 ha x 26.9 t/ha minus the city's share; landed on the mainland, not on the platforms",
+   "design": "food"
+  },
+  "fc2f-f-imports": {
+   "source": "FC2I-wholesale-markets",
+   "target": "FC2I-market-hall",
+   "system": "food",
+   "quantityName": "food bought from the mainland",
+   "value": 5696.875,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "city supply minus what the city grows",
+   "design": "food"
+  },
+  "fc2f-fe-imports": {
+   "source": "FC2I-wholesale-markets",
+   "target": "FC2I-market-hall",
+   "system": "food energy",
+   "quantityName": "food energy in food bought from the mainland",
+   "value": 9680.261,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "city supply minus what the city grows",
+   "design": "food"
+  },
+  "fc2f-f-supply": {
+   "source": "FC2I-market-hall",
+   "target": "FC2I-buildings",
+   "system": "food",
+   "quantityName": "food supplied to homes, restaurants and shops",
+   "value": 6071.4,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "1.39 kg and 2229 kcal per person per day: eaten plus wasted",
+   "design": "food"
+  },
+  "fc2f-fe-supply": {
+   "source": "FC2I-market-hall",
+   "target": "FC2I-buildings",
+   "system": "food energy",
+   "quantityName": "food energy in food supplied to homes, restaurants and shops",
+   "value": 9762.72,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "1.39 kg and 2229 kcal per person per day: eaten plus wasted",
+   "design": "food"
+  },
+  "fc2f-f-w-greenhouses": {
+   "source": "FC2I-reclaimed-tanks",
+   "target": "FC2I-greenhouses",
+   "system": "water",
+   "quantityName": "reclaimed water for irrigation",
+   "value": 4080.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "15.0 L per kg of produce",
+   "design": "food"
+  },
+  "fc2f-f-el-greenhouses": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-greenhouses",
+   "system": "electricity",
+   "quantityName": "greenhouses electricity",
+   "value": 80.0,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "10 kWh/m2/year for pumps and fans (ASSUMPTION)",
+   "design": "food"
+  },
+  "fc2f-f-w-vertical-farm": {
+   "source": "FC2I-reclaimed-tanks",
+   "target": "FC2I-vertical-farm",
+   "system": "water",
+   "quantityName": "reclaimed water for irrigation",
+   "value": 246.263,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "16.5 L per kg of produce",
+   "design": "food"
+  },
+  "fc2f-f-el-vertical-farm": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-vertical-farm",
+   "system": "electricity",
+   "quantityName": "vertical farm electricity",
+   "value": 149.25,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "10 kWh per kg for lights, cooling and pumps",
+   "design": "food"
+  },
+  "fc2f-f-ht-greenhouses": {
+   "source": "FC2I-biogas-engine",
+   "target": "FC2I-greenhouses",
+   "system": "heat",
+   "quantityName": "spare engine heat for winter heating",
+   "value": 800.0,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "100 kWh/m2/year (ASSUMPTION)",
+   "design": "food"
+  },
+  "fc2m-f-goods-primary": {
+   "source": "FC2I-manufacturers",
+   "target": "FC2I-buildings",
+   "system": "material",
+   "quantityName": "primary material in new goods and packaging",
+   "value": 2278.043,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "80 % of new goods and packaging (ASSUMPTION 20 % recycled content)",
+   "design": "materials"
+  },
+  "fc2m-f-goods-recycled": {
+   "source": "FC2I-manufacturers",
+   "target": "FC2I-buildings",
+   "system": "material",
+   "quantityName": "recycled material in new goods and packaging",
+   "value": 569.511,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "20 % recycled content (ASSUMPTION)",
+   "design": "materials"
+  },
+  "fc2m-f-discards": {
+   "source": "FC2I-buildings",
+   "target": "FC2I-repair-centre",
+   "system": "material",
+   "quantityName": "discarded durable goods",
+   "value": 360.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "30 kg/person/year (ASSUMPTION)",
+   "design": "materials"
+  },
+  "fc2m-f-reused": {
+   "source": "FC2I-repair-centre",
+   "target": "FC2I-buildings",
+   "system": "material",
+   "quantityName": "repaired goods put back into use",
+   "value": 144.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "40 % of discards (ASSUMPTION)",
+   "design": "materials"
+  },
+  "fc2m-f-repair-recycled": {
+   "source": "FC2I-repair-centre",
+   "target": "FC2I-reprocessors",
+   "system": "material",
+   "quantityName": "dismantled parts and materials",
+   "value": 151.2,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "42 % of discards (ASSUMPTION)",
+   "design": "materials"
+  },
+  "fc2m-f-repair-residual": {
+   "source": "FC2I-repair-centre",
+   "target": "FC2I-disposal-sites",
+   "system": "material",
+   "quantityName": "unrecoverable goods",
+   "value": 64.8,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "18 % of discards (ASSUMPTION)",
+   "design": "materials"
+  },
+  "fc2m-f-bought-primary": {
+   "source": "FC2I-manufacturers",
+   "target": "FC2I-materials-bank",
+   "system": "material",
+   "quantityName": "primary building materials",
+   "value": 238.241,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "20 % of bought maintenance material",
+   "design": "materials"
+  },
+  "fc2m-f-bought-secondary": {
+   "source": "FC2I-salvage-dealers",
+   "target": "FC2I-materials-bank",
+   "system": "material",
+   "quantityName": "reclaimed and recycled building materials",
+   "value": 952.963,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "design rule: 80 % of bought maintenance material is secondary",
+   "design": "materials"
+  },
+  "fc2m-f-install-hulls": {
+   "source": "FC2I-materials-bank",
+   "target": "FC2I-hulls",
+   "system": "material",
+   "quantityName": "hull repair material installed",
+   "value": 80.325,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "0.05 % of hull mass a year (ASSUMPTION); a quarter of all installed material is salvage reused from the bank",
+   "design": "materials"
+  },
+  "fc2m-f-remove-hulls": {
+   "source": "FC2I-hulls",
+   "target": "FC2I-materials-bank",
+   "system": "material",
+   "quantityName": "material removed in maintenance",
+   "value": 80.325,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "equal to the material installed",
+   "design": "materials"
+  },
+  "fc2m-f-install-buildings": {
+   "source": "FC2I-materials-bank",
+   "target": "FC2I-buildings",
+   "system": "material",
+   "quantityName": "fit-out and structure replacement installed",
+   "value": 1337.616,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "fit-out over 25 years plus 0.2 % of structure a year (ASSUMPTION); a quarter of all installed material is salvage reused from the bank",
+   "design": "materials"
+  },
+  "fc2m-f-remove-buildings": {
+   "source": "FC2I-buildings",
+   "target": "FC2I-materials-bank",
+   "system": "material",
+   "quantityName": "material removed in maintenance",
+   "value": 1337.616,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "equal to the material installed",
+   "design": "materials"
+  },
+  "fc2m-f-install-city-plant": {
+   "source": "FC2I-materials-bank",
+   "target": "FC2I-city-plant",
+   "system": "material",
+   "quantityName": "replacement equipment installed",
+   "value": 170.331,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "plant mass over 20 years (ASSUMPTION); a quarter of all installed material is salvage reused from the bank",
+   "design": "materials"
+  },
+  "fc2m-f-remove-city-plant": {
+   "source": "FC2I-city-plant",
+   "target": "FC2I-materials-bank",
+   "system": "material",
+   "quantityName": "material removed in maintenance",
+   "value": 170.331,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "equal to the material installed",
+   "design": "materials"
+  },
+  "fc2m-f-bank-recycled": {
+   "source": "FC2I-materials-bank",
+   "target": "FC2I-reprocessors",
+   "system": "material",
+   "quantityName": "removed material sent for recycling",
+   "value": 794.136,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "50 % of removed material (ASSUMPTION)",
+   "design": "materials"
+  },
+  "fc2m-f-bank-residual": {
+   "source": "FC2I-materials-bank",
+   "target": "FC2I-disposal-sites",
+   "system": "material",
+   "quantityName": "removed material disposed of",
+   "value": 397.068,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "25 % of removed material (ASSUMPTION)",
+   "design": "materials"
+  },
+  "fc2m-f-el-accretion": {
+   "source": "FC2I-switchgear",
+   "target": "FC2I-reef-frames",
+   "system": "electricity",
+   "quantityName": "low-voltage electricity for mineral accretion",
+   "value": 1700.0,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "run on spare electricity only; 1700 of 4315 MWh spare in an ordinary year",
+   "design": "materials"
+  }
+ },
+ "boundaryExchanges": {
+  "FC2I-e-x-el-switchgear-loss": {
+   "asset": "FC2I-switchgear",
+   "direction": "outflow",
+   "system": "electricity",
+   "value": 438.048,
+   "unit": "MWh/year",
+   "basis": "2 % of delivered electricity (ASSUMPTION); value closes the bus balance",
+   "design": "energy"
+  },
+  "FC2I-e-x-el-battery-loss": {
+   "asset": "FC2I-battery",
+   "direction": "outflow",
+   "system": "electricity",
+   "value": 619.956,
+   "unit": "MWh/year",
+   "basis": "85 % round trip",
+   "design": "energy"
+  },
+  "FC2I-e-x-el-buildings-use": {
+   "asset": "FC2I-buildings",
+   "direction": "outflow",
+   "system": "electricity",
+   "value": 14400.0,
+   "unit": "MWh/year",
+   "basis": "all end-use electricity ends as low-grade heat",
+   "design": "energy"
+  },
+  "FC2I-e-x-el-chargers-use": {
+   "asset": "FC2I-berth-chargers",
+   "direction": "outflow",
+   "system": "electricity",
+   "value": 600.0,
+   "unit": "MWh/year",
+   "basis": "used off the platforms",
+   "design": "energy"
+  },
+  "FC2I-e-x-sr-roof-in": {
+   "asset": "FC2I-roof-pv",
+   "direction": "inflow",
+   "system": "solar radiation",
+   "value": 27129.375,
+   "unit": "MWh/year",
+   "basis": "20475 m2 x 1.325 MWh/m2/yr",
+   "design": "energy"
+  },
+  "FC2I-e-x-sr-roof-out": {
+   "asset": "FC2I-roof-pv",
+   "direction": "outflow",
+   "system": "solar radiation",
+   "value": 22176.236,
+   "unit": "MWh/year",
+   "basis": "irradiation minus electricity",
+   "design": "energy"
+  },
+  "FC2I-e-x-sr-canopy-in": {
+   "asset": "FC2I-canopy-pv",
+   "direction": "inflow",
+   "system": "solar radiation",
+   "value": 9275.0,
+   "unit": "MWh/year",
+   "basis": "7000 m2 x 1.325 MWh/m2/yr",
+   "design": "energy"
+  },
+  "FC2I-e-x-sr-canopy-out": {
+   "asset": "FC2I-canopy-pv",
+   "direction": "outflow",
+   "system": "solar radiation",
+   "value": 7699.762,
+   "unit": "MWh/year",
+   "basis": "irradiation minus electricity",
+   "design": "energy"
+  },
+  "FC2I-e-x-ht-seawater-in": {
+   "asset": "FC2I-energy-centre",
+   "direction": "inflow",
+   "system": "heat",
+   "value": 8266.693,
+   "unit": "MWh/year",
+   "basis": "heat made minus compressor electricity",
+   "design": "energy"
+  },
+  "FC2I-e-x-ht-seawater-out": {
+   "asset": "FC2I-energy-centre",
+   "direction": "outflow",
+   "system": "heat",
+   "value": 8144.528,
+   "unit": "MWh/year",
+   "basis": "cooling made plus chiller and pump electricity",
+   "design": "energy"
+  },
+  "FC2I-e-x-ht-tank-loss": {
+   "asset": "FC2I-hot-tanks",
+   "direction": "outflow",
+   "system": "heat",
+   "value": 193.604,
+   "unit": "MWh/year",
+   "basis": "about 1 % of stored heat per day (ASSUMPTION)",
+   "design": "energy"
+  },
+  "FC2I-e-x-ht-network-loss": {
+   "asset": "FC2I-thermal-network",
+   "direction": "outflow",
+   "system": "heat",
+   "value": 700.851,
+   "unit": "MWh/year",
+   "basis": "6 % of heat sent out (ASSUMPTION)",
+   "design": "energy"
+  },
+  "FC2I-e-x-ht-buildings-use": {
+   "asset": "FC2I-buildings",
+   "direction": "outflow",
+   "system": "heat",
+   "value": 10980.0,
+   "unit": "MWh/year",
+   "basis": "all delivered heat leaves the buildings within the year",
+   "design": "energy"
+  },
+  "FC2I-e-x-cl-tank-loss": {
+   "asset": "FC2I-chilled-tanks",
+   "direction": "outflow",
+   "system": "cooling",
+   "value": 88.647,
+   "unit": "MWh/year",
+   "basis": "about 1 % of stored cooling per day (ASSUMPTION)",
+   "design": "energy"
+  },
+  "FC2I-e-x-cl-network-loss": {
+   "asset": "FC2I-thermal-network",
+   "direction": "outflow",
+   "system": "cooling",
+   "value": 262.5,
+   "unit": "MWh/year",
+   "basis": "4 % of cooling sent out (ASSUMPTION)",
+   "design": "energy"
+  },
+  "FC2I-e-x-cl-buildings-use": {
+   "asset": "FC2I-buildings",
+   "direction": "outflow",
+   "system": "cooling",
+   "value": 6300.0,
+   "unit": "MWh/year",
+   "basis": "all delivered cooling is used within the year",
+   "design": "energy"
+  },
+  "FC2I-w-x-w-rain-roofs": {
+   "asset": "FC2I-roof-catchment",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "rain on roofs and canopies",
+   "value": 60702.95,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "1576.7 mm on 38500 m2 (Busan 1991-2020 normal)",
+   "design": "water"
+  },
+  "FC2I-w-x-w-roof-loss": {
+   "asset": "FC2I-roof-catchment",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "rain lost to wetting, evaporation and first flush",
+   "value": 9041.001,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "first 1 mm of each rain day plus 10 % of the rest (ASSUMPTION)",
+   "design": "water"
+  },
+  "FC2I-w-x-w-cistern-overflow": {
+   "asset": "FC2I-rain-cistern",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "cistern overflow to the harbour",
+   "value": 12451.641,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "daily simulation; cistern full",
+   "design": "water"
+  },
+  "FC2I-w-x-w-sea-intake": {
+   "asset": "FC2I-seawater-intake",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "seawater drawn from the harbour",
+   "value": 553512.427,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "desalinated water / 0.45 recovery",
+   "design": "water"
+  },
+  "FC2I-w-x-w-pipe-leak": {
+   "asset": "FC2I-pipe-network",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "pipe leakage drained to the harbour",
+   "value": 13546.392,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "3 % of water entering each network (ASSUMPTION)",
+   "design": "water"
+  },
+  "FC2I-w-x-w-buildings-consumed": {
+   "asset": "FC2I-buildings",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water evaporated, drunk or carried out of buildings",
+   "value": 43800.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "10 % of delivered water (ASSUMPTION)",
+   "design": "water"
+  },
+  "FC2I-x-w-outfall": {
+   "asset": "FC2I-outfall",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "blended brine and reclaimed water discharged to the harbour",
+   "value": 447942.515,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "brine plus the new surplus",
+   "design": "water",
+   "changedFrom": "FC2W-x-w-outfall"
+  },
+  "FC2I-w-x-w-rain-deck": {
+   "asset": "FC2I-rain-gardens",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "rain on the gardens and open deck",
+   "value": 38629.15,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "1576.7 mm on 24500 m2",
+   "design": "water"
+  },
+  "FC2I-w-x-w-deck-loss": {
+   "asset": "FC2I-rain-gardens",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "evaporation from wet paving",
+   "value": 4968.128,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "first 1 mm of each rain day, 10 % of the rest, and all washing water (ASSUMPTION)",
+   "design": "water"
+  },
+  "FC2I-w-x-w-garden-et": {
+   "asset": "FC2I-rain-gardens",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "evapotranspiration from the rain gardens",
+   "value": 4032.649,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "crop factor 0.8 x Makkink reference evapotranspiration, limited by soil water; 640 mm",
+   "design": "water"
+  },
+  "FC2I-w-x-w-garden-drain": {
+   "asset": "FC2I-rain-gardens",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "soil-filtered drainage to the harbour",
+   "value": 30149.162,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "water above soil capacity, passed through the planted soil",
+   "design": "water"
+  },
+  "FC2I-w-x-s-sea-intake": {
+   "asset": "FC2I-seawater-intake",
+   "direction": "inflow",
+   "system": "salt",
+   "quantityName": "salt in seawater drawn",
+   "value": 18819.423,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "34 kg/m3 (ASSUMPTION)",
+   "design": "water"
+  },
+  "FC2I-x-s-outfall": {
+   "asset": "FC2I-outfall",
+   "direction": "outflow",
+   "system": "salt",
+   "quantityName": "salt discharged to the harbour",
+   "value": 18816.454,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "brine salt plus the new surplus salt",
+   "design": "water",
+   "changedFrom": "FC2W-x-s-outfall"
+  },
+  "FC2I-w-x-e-swro-plant-use": {
+   "asset": "FC2I-swro-plant",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat and pressure loss",
+   "value": 871.782,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat or pressure loss",
+   "design": "water"
+  },
+  "FC2I-w-x-e-potable-works-use": {
+   "asset": "FC2I-potable-works",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat and pressure loss",
+   "value": 55.262,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat or pressure loss",
+   "design": "water"
+  },
+  "FC2I-x-e-reclamation-plant-use": {
+   "asset": "FC2I-reclamation-plant",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat and pressure loss",
+   "value": 343.212,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "0.86 kWh/m3 on the added press liquor",
+   "design": "water",
+   "changedFrom": "FC2W-x-e-reclamation-plant-use"
+  },
+  "FC2I-w-x-e-reclaimed-tanks-use": {
+   "asset": "FC2I-reclaimed-tanks",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat and pressure loss",
+   "value": 50.17,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat or pressure loss",
+   "design": "water"
+  },
+  "FC2I-s-x-m-flue-gas": {
+   "asset": "FC2I-biogas-engine",
+   "direction": "outflow",
+   "system": "material",
+   "quantityName": "biogas burned and released as flue gas",
+   "value": 546.299,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "gas mass only; combustion air is not counted on either side",
+   "design": "waste"
+  },
+  "FC2I-s-x-m-compost-loss": {
+   "asset": "FC2I-compost-hall",
+   "direction": "outflow",
+   "system": "material",
+   "quantityName": "water vapour and carbon dioxide lost in composting",
+   "value": 478.864,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "40 % of the cake mass (ASSUMPTION)",
+   "design": "waste"
+  },
+  "FC2I-s-x-ht-digester-loss": {
+   "asset": "FC2I-digester",
+   "direction": "outflow",
+   "system": "heat",
+   "quantityName": "digester heat lost with digestate and through the tank",
+   "value": 208.806,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all heating ends as low-grade loss",
+   "design": "waste"
+  },
+  "FC2I-x-ht-engine-surplus": {
+   "asset": "FC2I-biogas-engine",
+   "direction": "outflow",
+   "system": "heat",
+   "quantityName": "recovered engine heat not used by the waste plant",
+   "value": 262.636,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "spare engine heat left after the greenhouses take theirs",
+   "design": "waste",
+   "changedFrom": "FC2S-x-ht-engine-surplus"
+  },
+  "FC2I-s-x-ht-engine-loss": {
+   "asset": "FC2I-biogas-engine",
+   "direction": "outflow",
+   "system": "heat",
+   "quantityName": "engine exhaust and casing heat",
+   "value": 480.322,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "17 % of fuel energy",
+   "design": "waste"
+  },
+  "FC2I-s-x-el-digester-use": {
+   "asset": "FC2I-digester",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 291.497,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat",
+   "design": "waste"
+  },
+  "FC2I-s-x-el-compost-hall-use": {
+   "asset": "FC2I-compost-hall",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 35.859,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat",
+   "design": "waste"
+  },
+  "FC2I-s-x-el-recovery-hall-use": {
+   "asset": "FC2I-recovery-hall",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 41.64,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat",
+   "design": "waste"
+  },
+  "FC2I-s-x-el-transfer-station-use": {
+   "asset": "FC2I-transfer-station",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 92.684,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat",
+   "design": "waste"
+  },
+  "FC2I-f-x-f-eaten": {
+   "asset": "FC2I-buildings",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "food eaten; leaves as breath, heat and to the sewer",
+   "value": 4818.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "1.10 kg/person/day (ASSUMPTION)",
+   "design": "food"
+  },
+  "FC2I-f-x-fe-eaten": {
+   "asset": "FC2I-buildings",
+   "direction": "outflow",
+   "system": "food energy",
+   "quantityName": "food energy eaten and metabolised",
+   "value": 8760.0,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "2,000 kcal/person/day (ASSUMPTION)",
+   "design": "food"
+  },
+  "FC2I-f-x-w-greenhouses-produce": {
+   "asset": "FC2I-greenhouses",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water built into produce",
+   "value": 258.4,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "95 % of fresh mass (ASSUMPTION); leaves as food",
+   "design": "food"
+  },
+  "FC2I-f-x-w-greenhouses-transpired": {
+   "asset": "FC2I-greenhouses",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water transpired and vented",
+   "value": 3821.6,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "irrigation minus water in produce",
+   "design": "food"
+  },
+  "FC2I-f-x-el-greenhouses-use": {
+   "asset": "FC2I-greenhouses",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 80.0,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat",
+   "design": "food"
+  },
+  "FC2I-f-x-w-vertical-farm-produce": {
+   "asset": "FC2I-vertical-farm",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water built into produce",
+   "value": 14.179,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "95 % of fresh mass (ASSUMPTION); leaves as food",
+   "design": "food"
+  },
+  "FC2I-f-x-w-vertical-farm-transpired": {
+   "asset": "FC2I-vertical-farm",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water transpired and vented",
+   "value": 232.084,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "irrigation minus water in produce",
+   "design": "food"
+  },
+  "FC2I-f-x-el-vertical-farm-use": {
+   "asset": "FC2I-vertical-farm",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 149.25,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat",
+   "design": "food"
+  },
+  "FC2I-f-x-ht-greenhouses-loss": {
+   "asset": "FC2I-greenhouses",
+   "direction": "outflow",
+   "system": "heat",
+   "quantityName": "heat lost through the glazing",
+   "value": 800.0,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all heating ends as loss to the air",
+   "design": "food"
+  },
+  "FC2I-x-fe-food-waste": {
+   "asset": "FC2I-buildings",
+   "direction": "outflow",
+   "system": "food energy",
+   "quantityName": "food energy leaving in food waste",
+   "value": 1002.72,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "design": "integrated",
+   "basis": "1,253.4 t x 0.8 Gcal/t; the tonnes go to the digester and transfer station as waste; food energy is not followed through digestion"
+  }
+ },
+ "offsiteRecords": [
+  {
+   "id": "fc2e-o-fpv-irradiation",
+   "asset": "FC2E-floating-pv",
+   "direction": "inflow",
+   "system": "solar radiation",
+   "quantity": "solar irradiation on the arrays",
+   "value": 49302.326,
+   "unit": "MWh/year",
+   "basis": "37209 m2 of modules x 1.325 MWh/m2/yr",
+   "design": "energy"
+  },
+  {
+   "id": "fc2e-o-fpv-unconverted",
+   "asset": "FC2E-floating-pv",
+   "direction": "outflow",
+   "system": "solar radiation",
+   "quantity": "sunlight reflected, released as heat or lost in the cable",
+   "value": 40339.691,
+   "unit": "MWh/year",
+   "basis": "irradiation minus electricity delivered to the platform bus",
+   "design": "energy"
+  },
+  {
+   "id": "fc2m-o-mineral-from-seawater",
+   "asset": "FC2M-reef-frames",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "calcium carbonate deposited from seawater",
+   "value": 765.0,
+   "unit": "t/year",
+   "basis": "equal to the growth of the reef stock",
+   "design": "materials"
+  },
+  {
+   "id": "fc2m-o-accretion-heat",
+   "asset": "FC2M-reef-frames",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantity": "accretion electricity ending as heat and hydrogen",
+   "value": 1700.0,
+   "unit": "MWh/year",
+   "basis": "all electricity delivered",
+   "design": "materials"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "fc2e-u-building-gains",
+   "asset": "FC2I-buildings",
+   "direction": "inflow",
+   "system": "heat",
+   "quantity": "solar, occupant and ambient heat gains",
+   "unit": "MWh/year",
+   "reason": "needs a building thermal model; heating and cooling demands are set per m2 instead, so the whole-building heat balance is incomplete",
+   "design": "energy"
+  },
+  {
+   "id": "fc2e-u-wind-kinetic",
+   "asset": "FC2I-wind-turbine",
+   "direction": "inflow",
+   "system": "wind kinetic energy",
+   "quantity": "kinetic energy through the rotor",
+   "unit": "MWh/year",
+   "reason": "no rotor diameter or measured wind series; output is calibrated to a capacity factor, so the turbine balance is incomplete",
+   "design": "energy"
+  },
+  {
+   "id": "fc2e-u-export-cable-loss",
+   "asset": "FC2I-shore-substation",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantity": "loss in the shore cable and substation",
+   "unit": "MWh/year",
+   "reason": "cable length and voltage not set; import and export are metered at the platform bus",
+   "design": "energy"
+  },
+  {
+   "id": "fc2e-u-embodied-energy",
+   "asset": "FC2I-eneration and storage assets",
+   "direction": "stock",
+   "system": "embodied energy",
+   "quantity": "energy invested in making the equipment",
+   "unit": "MWh",
+   "reason": "not estimated; net-positive here is operational energy only. Reported energy payback for rooftop silicon PV in Europe is about 1 to 1.3 years (Fraunhofer ISE)",
+   "design": "energy"
+  },
+  {
+   "id": "fc2w-u-offtake",
+   "asset": "FC2I-port-reclaimed-main",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "reclaimed water actually used on shore",
+   "unit": "m3/year",
+   "reason": "no user or demand survey; K1 rests on 240 m3/day being taken every day. Without it the city is net-negative by the mains back-up alone (-2184 m3/year)",
+   "design": "water"
+  },
+  {
+   "id": "fc2w-u-mains-upstream",
+   "asset": "FC2I-busan-mains",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "water entering the city main upstream",
+   "unit": "m3/year",
+   "reason": "the mainland network is outside the model, so this off-site twin's balance is not closed",
+   "design": "water"
+  },
+  {
+   "id": "fc2w-u-garden-overflow",
+   "asset": "FC2I-rain-gardens",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "unfiltered overflow in intense bursts",
+   "unit": "m3/year",
+   "reason": "the daily simulation gives none (no day exceeds 300 mm over the gardens); sub-daily storms need a storm model, so the filtered share is incomplete",
+   "design": "water"
+  },
+  {
+   "id": "fc2w-u-salt-downstream",
+   "asset": "FC2I-potable-works",
+   "direction": "outflow",
+   "system": "salt",
+   "quantity": "salt carried on through reservoirs, buildings, the reclamation plant and the reclaimed tanks",
+   "unit": "t/year",
+   "reason": "salts added by remineralisation and by use are not estimated; the salt balance closes only on the intake, the reverse osmosis plant and the outfall",
+   "design": "water"
+  },
+  {
+   "id": "fc2w-u-nutrients",
+   "asset": "FC2I-outfall",
+   "direction": "outflow",
+   "system": "nitrogen and phosphorus",
+   "quantity": "nutrient load discharged",
+   "unit": "t/year",
+   "reason": "no treatment process model; K11 is incomplete",
+   "design": "water"
+  },
+  {
+   "id": "fc2w-u-heat-pump-seawater",
+   "asset": "FC2I-outfall",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "seawater returned by the energy centre heat pumps, which could dilute the brine further",
+   "unit": "m3/year",
+   "reason": "the energy design records heat, not seawater flow; left for the integrated model",
+   "design": "water"
+  },
+  {
+   "id": "fc2w-u-hot-water",
+   "asset": "FC2I-buildings",
+   "direction": "inflow",
+   "system": "heat",
+   "quantity": "heat in hot water and heat recoverable from wastewater",
+   "unit": "MWh/year",
+   "reason": "hot water heat is in the energy design; wastewater heat recovery was not assessed",
+   "design": "water"
+  },
+  {
+   "id": "fc2s-u-outside-supply",
+   "asset": "FC2I-district-kitchens",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "food waste the district can and will send",
+   "unit": "t/year",
+   "reason": "no survey or contract; K1 rests on it. Without it the city is net-negative by 1750 t/year",
+   "design": "waste"
+  },
+  {
+   "id": "fc2s-u-displaced-treatment",
+   "asset": "FC2I-district-kitchens",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "how that food waste is treated today",
+   "unit": "t/year",
+   "reason": "Korea already recycles most separated food waste into feed, compost or biogas, so taking it may displace recycling rather than disposal; K1 then overstates the benefit",
+   "design": "waste"
+  },
+  {
+   "id": "fc2s-u-reprocessing-yield",
+   "asset": "FC2I-reprocessors",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "share of bales actually recycled",
+   "unit": "t/year",
+   "reason": "reprocessor losses are outside the model",
+   "design": "waste"
+  },
+  {
+   "id": "fc2s-u-compost-quality",
+   "asset": "FC2I-compost-users",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "compost accepted, given its salt content",
+   "unit": "t/year",
+   "reason": "no compost quality model",
+   "design": "waste"
+  },
+  {
+   "id": "fc2s-u-garden-uptake",
+   "asset": "FC2I-rain-gardens",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "compost decomposed or built into soil",
+   "unit": "t/year",
+   "reason": "soil carbon and plant growth are not modelled",
+   "design": "waste"
+  },
+  {
+   "id": "fc2s-u-engine-air",
+   "asset": "FC2I-biogas-engine",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "combustion air",
+   "unit": "t/year",
+   "reason": "left out on both sides of the engine mass balance",
+   "design": "waste"
+  },
+  {
+   "id": "fc2s-u-waste-energy",
+   "asset": "FC2I-digester",
+   "direction": "inflow",
+   "system": "fuel energy",
+   "quantity": "chemical energy in the waste fed",
+   "unit": "MWh/year",
+   "reason": "heating value of the feed is not estimated, so the digester fuel-energy balance is incomplete",
+   "design": "waste"
+  },
+  {
+   "id": "fc2s-u-greenhouse-gas",
+   "asset": "FC2I-biogas-engine",
+   "direction": "outflow",
+   "system": "greenhouse gases",
+   "quantity": "methane slip, flue carbon dioxide and avoided emissions",
+   "unit": "t CO2e/year",
+   "reason": "not modelled",
+   "design": "waste"
+  },
+  {
+   "id": "fc2s-u-bulky-and-construction",
+   "asset": "FC2I-buildings",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "bulky, hazardous, electronic and construction waste",
+   "unit": "t/year",
+   "reason": "not in the municipal figures used; left to the materials system",
+   "design": "waste"
+  },
+  {
+   "id": "fc2f-u-sea-lease",
+   "asset": "FC2I-sea-farm",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "sea area that can be leased and its real yield",
+   "unit": "ha",
+   "reason": "no site survey, licence or carrying-capacity study; the yield is a 1980s national figure for sea mustard; K1 rests on it",
+   "design": "food"
+  },
+  {
+   "id": "fc2f-u-seaweed-market",
+   "asset": "FC2I-seaweed-buyers",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "sea mustard the market will take",
+   "unit": "t/year",
+   "reason": "no market study for 32865 t/year; unsold harvest would not count as food",
+   "design": "food"
+  },
+  {
+   "id": "fc2f-u-sea-inputs",
+   "asset": "FC2I-sea-farm",
+   "direction": "inflow",
+   "system": "nutrients and light",
+   "quantity": "nitrogen, phosphorus and sunlight taken up by the seaweed",
+   "unit": "t/year",
+   "reason": "not modelled, so the off-site farm's balance is not closed",
+   "design": "food"
+  },
+  {
+   "id": "fc2f-u-farm-nutrients",
+   "asset": "FC2I-greenhouses",
+   "direction": "inflow",
+   "system": "nutrients",
+   "quantity": "fertiliser for the greenhouses and vertical farm; the waste design's compost and press liquor could supply it",
+   "unit": "t/year",
+   "reason": "no nutrient model",
+   "design": "food"
+  },
+  {
+   "id": "fc2f-u-carbon",
+   "asset": "FC2I-greenhouses",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "carbon dioxide fixed into produce",
+   "unit": "t/year",
+   "reason": "about 5 % of produce mass is dry matter made from air; not estimated",
+   "design": "food"
+  },
+  {
+   "id": "fc2f-u-imports-upstream",
+   "asset": "FC2I-wholesale-markets",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "land, water and energy behind imported food",
+   "unit": "various",
+   "reason": "the mainland food chain is outside the model",
+   "design": "food"
+  },
+  {
+   "id": "fc2f-u-store-electricity",
+   "asset": "FC2I-market-hall",
+   "direction": "inflow",
+   "system": "electricity",
+   "quantity": "refrigeration electricity",
+   "unit": "MWh/year",
+   "reason": "taken as part of the shops and services electricity already in the energy design; not separated",
+   "design": "food"
+  },
+  {
+   "id": "fc2f-u-food-energy-stock",
+   "asset": "FC2I-market-hall",
+   "direction": "inflow",
+   "system": "food energy",
+   "quantity": "food energy held in the cold store",
+   "unit": "Gcal",
+   "reason": "the stock is recorded in tonnes only; it opens and closes at the same level, so the yearly balance is unaffected",
+   "design": "food"
+  },
+  {
+   "id": "fc2f-u-drinks",
+   "asset": "FC2I-buildings",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "drinks and water in cooking",
+   "unit": "t/year",
+   "reason": "left out of the food mass; drinking water is in the water design",
+   "design": "food"
+  },
+  {
+   "id": "fc2m-u-reprocessing-yield",
+   "asset": "FC2I-reprocessors",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "share of delivered material actually recycled",
+   "unit": "t/year",
+   "reason": "outside the model; at 85 % the balance falls to -30 t",
+   "design": "materials"
+  },
+  {
+   "id": "fc2m-u-accretion-yield",
+   "asset": "FC2I-reef-frames",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "real deposit per kWh, its strength and what it is worth as material",
+   "unit": "t/year",
+   "reason": "one field figure; the deposit stays on the reef as habitat and wave break and is not harvested, so counting it as material supplied is a judgment",
+   "design": "materials"
+  },
+  {
+   "id": "fc2m-u-construction",
+   "asset": "FC2I-hulls",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "material and waste of first building the city",
+   "unit": "t",
+   "reason": "outside the yearly period; the built stock is about 360065 t",
+   "design": "materials"
+  },
+  {
+   "id": "fc2m-u-suppliers-upstream",
+   "asset": "FC2I-manufacturers",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "ores, timber, oil and energy behind primary goods",
+   "unit": "t/year",
+   "reason": "the mainland supply chain is outside the model",
+   "design": "materials"
+  },
+  {
+   "id": "fc2m-u-stock-growth",
+   "asset": "FC2I-buildings",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "net growth of household goods in the first years",
+   "unit": "t/year",
+   "reason": "goods stock is held constant",
+   "design": "materials"
+  },
+  {
+   "id": "fc2m-u-critical-materials",
+   "asset": "FC2I-city-plant",
+   "direction": "outflow",
+   "system": "material",
+   "quantity": "battery, solar panel and membrane materials at end of life",
+   "unit": "t/year",
+   "reason": "counted by mass only; no recovery route by material",
+   "design": "materials"
+  },
+  {
+   "id": "fc2i-u-hourly-dispatch",
+   "asset": "FC2I-switchgear",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantity": "hour-by-hour import, export and battery use with the added loads and the biogas engine",
+   "unit": "MWh/year",
+   "design": "integrated",
+   "reason": "the energy design's hourly run was not repeated; the yearly change is put on export, battery flows and distribution loss are kept, and the reef is assumed to run only in surplus hours"
+  },
+  {
+   "id": "fc2i-u-sludge-solids",
+   "asset": "FC2I-reclamation-plant",
+   "direction": "inflow",
+   "system": "material",
+   "quantity": "dry solids arriving in wastewater that leave in the sludge cake",
+   "unit": "t/year",
+   "design": "integrated",
+   "reason": "wastewater is recorded as water only; the cake holds 99.046 t of solids beyond its 396.186 m3 of water, so the plant balance is checked on water and liquor only"
+  },
+  {
+   "id": "fc2i-u-liquor-ammonia",
+   "asset": "FC2I-reclamation-plant",
+   "direction": "inflow",
+   "system": "nitrogen",
+   "quantity": "ammonia load of the press liquor on the reclamation plant",
+   "unit": "t/year",
+   "design": "integrated",
+   "reason": "only its volume is carried"
+  },
+  {
+   "id": "fc2i-u-nutrient-loop",
+   "asset": "FC2I-compost-hall",
+   "direction": "outflow",
+   "system": "nutrients",
+   "quantity": "nitrogen and phosphorus in compost and liquor that could feed the greenhouses and the sea farm",
+   "unit": "t/year",
+   "design": "integrated",
+   "reason": "no design models nutrients"
+  },
+  {
+   "id": "fc2i-u-spare-heat",
+   "asset": "FC2I-hot-tanks",
+   "direction": "inflow",
+   "system": "heat",
+   "quantity": "spare engine heat the district hot water tanks could take",
+   "unit": "MWh/year",
+   "design": "integrated",
+   "reason": "263 MWh is still rejected; using it would cut heat pump electricity but needs the hourly energy run"
+  },
+  {
+   "id": "fc2i-u-unsized-floors",
+   "asset": "FC2I-market-hall",
+   "direction": "inflow",
+   "system": "space",
+   "quantity": "floor area of the market hall, repair centre, materials bank and battery room",
+   "unit": "m2",
+   "design": "integrated",
+   "reason": "not sized in any design, so the hull area total is a lower bound"
+  }
+ ],
+ "resolvedByMerging": [
+  "fc2m-u-switchgear-supply",
+  "fc2m-u-waste-plant-balance",
+  "fc2s-u-water-plant-balance",
+  "fc2w-u-switchgear-supply"
+ ],
+ "schemaLimitations": [
+  "A twin has one model, so an asset that is a source in one design and a user in another is typed ProcessTwin.",
+  "A twin has one system label; buildings and platforms are labelled city.",
+  "A relationship carries one system, so parallel links join the same two assets wherever several resources move between them.",
+  "The city-plant twin holds the equipment mass of assets that also appear as their own twins; it is a mass stock only and no flow is counted twice.",
+  "Capacities, areas, lifetimes and peaks have no field in the model; see each source design's ledger.",
+  "boundaryExchange can only point at an on-site asset; what off-site assets take from sun, wind and sea is in offsiteRecords and unresolved."
+ ],
+ "assumptions": [
+  {
+   "item": "all single-design assumptions",
+   "value": "see ../energy/ledger.json, ../water/ledger.json, ../waste/ledger.json, ../food/ledger.json, ../materials/ledger.json",
+   "type": "reference"
+  },
+  {
+   "item": "press liquor",
+   "value": "1 t = 1 m3 of water; treated at 0.86 kWh/m3; all of it becomes reclaimed water",
+   "type": "assumption"
+  },
+  {
+   "item": "electricity redistribution",
+   "value": "yearly net change put on export; import, battery flows and distribution loss unchanged",
+   "type": "assumption"
+  },
+  {
+   "item": "truck loads",
+   "value": "5 t for food, 10 t for goods and materials, waste as in the waste design",
+   "type": "assumption"
+  }
+ ],
+ "validation": {
+  "physical": "check.py recomputes every asset-and-system balance from the merged graph; see checks.txt. Balances that cannot close are listed with the reason.",
+  "crossChecks": "the same quantity in two designs is compared: food waste, packaging, sludge, bales, reclaimed water, spare heat and spare electricity",
+  "notRedone": "no single-design simulation was re-run; hard years are combined by adding the designs' own hard-year results, which assumes the bad conditions coincide",
+  "notDone": [
+   "official DTDL parser validation",
+   "Azure Digital Twins import",
+   "hourly energy dispatch with the added loads",
+   "nutrient, carbon and cost accounts across systems",
+   "any study of the five outside dependencies"
+  ]
+ }
+}
