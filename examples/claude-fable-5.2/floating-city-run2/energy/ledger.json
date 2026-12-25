@@ -1,0 +1,875 @@
+{
+ "title": "Floating city run 2: energy ledger",
+ "brief": "Design a net-positive energy system for a floating city occupying 6.3 hectares and supporting 12,000 people.",
+ "idPrefix": "FC2E-",
+ "period": "typical weather year, 1 January 00:00 to 31 December 24:00 (8,760 h), first full operating year",
+ "setting": "ASSUMPTION: moored in Busan North Port, Korea, bridged to shore (the OCEANIX Busan prototype has the same area and population).",
+ "systemUnits": {
+  "electricity": {
+   "flow": "MWh/year",
+   "stock": "MWh"
+  },
+  "heat": {
+   "flow": "MWh/year",
+   "stock": "MWh",
+   "note": "thermal"
+  },
+  "cooling": {
+   "flow": "MWh/year",
+   "stock": "MWh",
+   "note": "thermal; cooling is counted as a quantity of its own, in the direction of service"
+  },
+  "solar radiation": {
+   "flow": "MWh/year",
+   "stock": "MWh",
+   "note": "no stock"
+  }
+ },
+ "conversions": [
+  "Solar arrays: irradiation in (solar radiation) = electricity out + reflected/heat out.",
+  "Energy centre, first law: electricity in + seawater heat in + cooling made (heat taken from the chilled loop) = heat made + heat rejected to seawater.",
+  "Battery and tanks: inflow - outflow - loss = closing stock - opening stock, in MWh of the same system.",
+  "End users: delivered energy leaves each user through one boundary exchange per system."
+ ],
+ "goalsAndKpis": [
+  {
+   "id": "K1",
+   "goal": "net-positive energy",
+   "definition": "electricity exported to the shore substation minus electricity imported from it, over the year, with all demand electric and all generation renewable and dedicated to the city",
+   "target": "> 0; design target >= +10 % of consumption",
+   "value": 3855.9,
+   "unit": "MWh/year",
+   "percentOfConsumption": 17.964,
+   "status": "pass"
+  },
+  {
+   "id": "K1b",
+   "goal": "net-positive after stock change",
+   "definition": "K1 plus the change in battery stock",
+   "value": 3831.9,
+   "unit": "MWh/year",
+   "status": "pass"
+  },
+  {
+   "id": "K2",
+   "goal": "net-positive in a poor year",
+   "definition": "K1 with irradiation -8 %, wind speed -7 %, winter 1.5 K colder, summer 1.5 K hotter",
+   "target": "> 0",
+   "value": 838.35,
+   "unit": "MWh/year",
+   "percentOfConsumption": 3.828,
+   "status": "pass"
+  },
+  {
+   "id": "K3",
+   "goal": "self-sufficiency",
+   "definition": "share of the year's demand met without import, hour by hour",
+   "target": ">= 75 %",
+   "value": 89.596,
+   "unit": "%",
+   "status": "pass"
+  },
+  {
+   "id": "K4",
+   "goal": "net-positive within the 6.3 ha alone",
+   "definition": "roof and canopy generation as a share of demand",
+   "target": ">= 100 %",
+   "value": 29.807,
+   "unit": "%",
+   "status": "fail",
+   "note": "the platforms cannot carry enough solar area; the design depends on floating solar and a wind turbine outside the 6.3 ha"
+  },
+  {
+   "id": "K5",
+   "goal": "typhoon resilience, 48 h",
+   "definition": "critical load (30 % of building electricity, water plant, 25 % of heat pump load) carried for the worst 48 h with shore cable, wind and floating solar all lost; battery starts at 80 %",
+   "target": "no shortfall",
+   "value": 0.0,
+   "unit": "MWh short",
+   "status": "pass"
+  },
+  {
+   "id": "K6",
+   "goal": "typhoon resilience, 72 h (stretch)",
+   "definition": "as K5 over 72 h",
+   "target": "no shortfall",
+   "value": 8.207,
+   "unit": "MWh short",
+   "status": "fail",
+   "note": "first-pass requirement; no scanned battery up to 72 MWh met it, so 48 h was adopted"
+  },
+  {
+   "id": "K7",
+   "goal": "comfort and service",
+   "definition": "unmet heat, cooling or electricity in the typical and stress years",
+   "target": "0",
+   "value": 0.0,
+   "unit": "MWh",
+   "status": "pass"
+  },
+  {
+   "id": "K8",
+   "goal": "social and spatial fit",
+   "definition": "qualitative: sea-space use, views, navigation, fishing rights, roof competition with gardens",
+   "status": "not assessed",
+   "evidenceNeeded": "port authority zoning, navigation channels, fishery consultations, visual impact study"
+  }
+ ],
+ "design": {
+  "summary": "All-electric city. Roof and canopy solar on the platforms, floating solar outposts beside them, one offshore wind turbine, a battery, seawater heat pumps with hot and chilled water tanks, and a two-way cable to shore.",
+  "capacities": {
+   "FC2E-roof-pv": {
+    "power": "4.402 MWp",
+    "area": "20475 m2 of roof (65 % of roofs, roofs = half the platforms)"
+   },
+   "FC2E-canopy-pv": {
+    "power": "1.400 MWp",
+    "area": "7000 m2"
+   },
+   "FC2E-floating-pv": {
+    "power": "8 MWp",
+    "waterArea": "6.67 ha at 1.2 MWp/ha"
+   },
+   "FC2E-wind-turbine": {
+    "power": "4.44 MW",
+    "units": 1,
+    "capacityFactorNet": 0.279
+   },
+   "FC2E-battery": {
+    "energy": "60 MWh",
+    "power": "15 MW",
+    "minimumLevel": "10 %",
+    "roundTrip": "85 %"
+   },
+   "FC2E-energy-centre": {
+    "heat": "4.79 MW",
+    "cooling": "8.13 MW",
+    "seasonalCopHeat": 3.303,
+    "seasonalCopCooling": 6.01,
+    "sizing": "1.15 x ninth-highest hourly load"
+   },
+   "FC2E-hot-tanks": {
+    "energy": "70 MWh",
+    "volume": "2,000 m3 over 30 K"
+   },
+   "FC2E-chilled-tanks": {
+    "energy": "28 MWh",
+    "volume": "3,000 m3 over 8 K"
+   },
+   "FC2E-shore-substation": {
+    "cable": "12 MW two-way",
+    "peakImport": "4.21 MW",
+    "peakExport": "11.64 MW"
+   },
+   "FC2E-switchgear": {
+    "peakLoad": "5.08 MW"
+   }
+  },
+  "yearTotals": {
+   "unit": "MWh/year",
+   "generation": 26354.218,
+   "demandIncludingDistributionLoss": 21902.362,
+   "import": 2278.734,
+   "export": 6134.633,
+   "net": 3855.9,
+   "curtailed": 0.0,
+   "perPersonDemand": "1789 kWh/person/year"
+  },
+  "monthly": [
+   {
+    "month": 1,
+    "generation": 2150.122,
+    "load": 2123.38,
+    "imp": 170.41,
+    "exp": 155.797,
+    "pv": 991.829,
+    "wind": 1158.293
+   },
+   {
+    "month": 2,
+    "generation": 1857.757,
+    "load": 1880.517,
+    "imp": 374.34,
+    "exp": 302.587,
+    "pv": 1094.144,
+    "wind": 763.613
+   },
+   {
+    "month": 3,
+    "generation": 2340.083,
+    "load": 1968.098,
+    "imp": 206.989,
+    "exp": 480.442,
+    "pv": 1349.862,
+    "wind": 990.221
+   },
+   {
+    "month": 4,
+    "generation": 3002.257,
+    "load": 1716.383,
+    "imp": 0.0,
+    "exp": 1228.497,
+    "pv": 1658.621,
+    "wind": 1343.636
+   },
+   {
+    "month": 5,
+    "generation": 2118.675,
+    "load": 1664.716,
+    "imp": 63.965,
+    "exp": 497.935,
+    "pv": 1724.384,
+    "wind": 394.292
+   },
+   {
+    "month": 6,
+    "generation": 2138.203,
+    "load": 1603.489,
+    "imp": 37.089,
+    "exp": 489.701,
+    "pv": 1566.476,
+    "wind": 571.727
+   },
+   {
+    "month": 7,
+    "generation": 3047.089,
+    "load": 1793.182,
+    "imp": 10.429,
+    "exp": 1212.179,
+    "pv": 1489.081,
+    "wind": 1558.008
+   },
+   {
+    "month": 8,
+    "generation": 1970.208,
+    "load": 1956.838,
+    "imp": 268.423,
+    "exp": 205.152,
+    "pv": 1509.731,
+    "wind": 460.476
+   },
+   {
+    "month": 9,
+    "generation": 2326.437,
+    "load": 1766.524,
+    "imp": 75.136,
+    "exp": 647.857,
+    "pv": 1165.061,
+    "wind": 1161.376
+   },
+   {
+    "month": 10,
+    "generation": 2311.495,
+    "load": 1692.004,
+    "imp": 128.051,
+    "exp": 697.756,
+    "pv": 1158.494,
+    "wind": 1153.001
+   },
+   {
+    "month": 11,
+    "generation": 1659.986,
+    "load": 1728.001,
+    "imp": 318.425,
+    "exp": 205.35,
+    "pv": 952.85,
+    "wind": 707.136
+   },
+   {
+    "month": 12,
+    "generation": 1431.905,
+    "load": 2009.23,
+    "imp": 625.477,
+    "exp": 11.383,
+    "pv": 830.477,
+    "wind": 601.428
+   }
+  ],
+  "optionComparison": {
+   "rule": "cheapest scanned option with typical-year net export >= 10 % of consumption, stress-year net > 0, hourly self-sufficiency >= 75 %, floating PV water area <= 12.6 ha, and no critical-load shortfall in the worst 48 h islanded window",
+   "cheapestBeforeIslandTest": {
+    "fpv_mwp": 8,
+    "n_wind": 1,
+    "batt_mwh": 12,
+    "net_pct": 19.167,
+    "net": 4114.062,
+    "stress_net": 1083.197,
+    "self_suff": 82.378,
+    "imp": 3859.666,
+    "capex_musd": 37.416,
+    "fpv_water_ha": 6.667,
+    "curtailed": 0.0,
+    "peak_import_mw": 4.213,
+    "island48_shortfall_mwh": 25.534
+   },
+   "batterySizeVs48hShortfall": [
+    {
+     "batt_mwh": 12,
+     "shortfall48_mwh": 25.534
+    },
+    {
+     "batt_mwh": 24,
+     "shortfall48_mwh": 17.79
+    },
+    {
+     "batt_mwh": 36,
+     "shortfall48_mwh": 10.045
+    },
+    {
+     "batt_mwh": 48,
+     "shortfall48_mwh": 2.301
+    },
+    {
+     "batt_mwh": 60,
+     "shortfall48_mwh": 0.0
+    },
+    {
+     "batt_mwh": 72,
+     "shortfall48_mwh": 0.0
+    }
+   ],
+   "optionsScanned": 140,
+   "fullScan": "results.json > scan",
+   "costUseOnly": "capital cost of generation and battery, USD million, for ranking options; not a project budget",
+   "chosenCapexMusd": 49.08
+  },
+  "avoidedEmissions": {
+   "value": 1609.067,
+   "unit": "tCO2e/year",
+   "basis": "net export x 0.4173 tCO2e/MWh (Korea 2023)"
+  }
+ },
+ "stocks": {
+  "fc2e-s-battery": {
+   "opening": 30.0,
+   "closing": 6.0,
+   "unit": "MWh",
+   "capacity": "60 MWh",
+   "basis": "simulated level; opening set at 50 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  },
+  "fc2e-s-hot": {
+   "opening": 35.0,
+   "closing": 17.479,
+   "unit": "MWh",
+   "capacity": "70 MWh",
+   "basis": "simulated level; opening set at 50 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  },
+  "fc2e-s-chilled": {
+   "opening": 14.0,
+   "closing": 27.899,
+   "unit": "MWh",
+   "capacity": "28 MWh",
+   "basis": "simulated level; opening set at 50 % (ASSUMPTION)",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  }
+ },
+ "flows": {
+  "fc2e-f-el-roof": {
+   "source": "FC2E-roof-pv",
+   "target": "FC2E-switchgear",
+   "system": "electricity",
+   "value": 4953.139,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, AC at the platform bus"
+  },
+  "fc2e-f-el-canopy": {
+   "source": "FC2E-canopy-pv",
+   "target": "FC2E-switchgear",
+   "system": "electricity",
+   "value": 1575.238,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, AC at the platform bus"
+  },
+  "fc2e-f-el-fpv": {
+   "source": "FC2E-floating-pv",
+   "target": "FC2E-switchgear",
+   "system": "electricity",
+   "value": 8962.635,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, after 1.5 % cable loss"
+  },
+  "fc2e-f-el-wind": {
+   "source": "FC2E-wind-turbine",
+   "target": "FC2E-switchgear",
+   "system": "electricity",
+   "value": 10863.206,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, after 2 % cable loss"
+  },
+  "fc2e-f-el-import": {
+   "source": "FC2E-shore-substation",
+   "target": "FC2E-switchgear",
+   "system": "electricity",
+   "value": 2278.734,
+   "unit": "MWh/year",
+   "basis": "hourly shortfall after battery, 1620 h in the year"
+  },
+  "fc2e-f-el-export": {
+   "source": "FC2E-switchgear",
+   "target": "FC2E-shore-substation",
+   "system": "electricity",
+   "value": 6134.633,
+   "unit": "MWh/year",
+   "basis": "hourly surplus after battery, limited to the 12 MW cable"
+  },
+  "fc2e-f-el-charge": {
+   "source": "FC2E-switchgear",
+   "target": "FC2E-battery",
+   "system": "electricity",
+   "value": 4120.554,
+   "unit": "MWh/year",
+   "basis": "hourly simulation"
+  },
+  "fc2e-f-el-discharge": {
+   "source": "FC2E-battery",
+   "target": "FC2E-switchgear",
+   "system": "electricity",
+   "value": 3524.598,
+   "unit": "MWh/year",
+   "basis": "hourly simulation"
+  },
+  "fc2e-f-el-centre": {
+   "source": "FC2E-switchgear",
+   "target": "FC2E-energy-centre",
+   "system": "electricity",
+   "value": 5069.723,
+   "unit": "MWh/year",
+   "basis": "compressors 3590.241 (heat) + 1109.042 (cooling) + pumps 370.440"
+  },
+  "fc2e-f-el-buildings": {
+   "source": "FC2E-switchgear",
+   "target": "FC2E-buildings",
+   "system": "electricity",
+   "value": 14400.0,
+   "unit": "MWh/year",
+   "basis": "1,200 kWh per person (ASSUMPTION)"
+  },
+  "fc2e-f-el-water": {
+   "source": "FC2E-switchgear",
+   "target": "FC2E-water-plant",
+   "system": "electricity",
+   "value": 1394.592,
+   "unit": "MWh/year",
+   "basis": "100 L/person/day; half desalinated, half reused; 90 % returned as wastewater"
+  },
+  "fc2e-f-el-chargers": {
+   "source": "FC2E-switchgear",
+   "target": "FC2E-berth-chargers",
+   "system": "electricity",
+   "value": 600.0,
+   "unit": "MWh/year",
+   "basis": "ASSUMPTION 600 MWh/yr"
+  },
+  "fc2e-f-ht-centre": {
+   "source": "FC2E-energy-centre",
+   "target": "FC2E-hot-tanks",
+   "system": "heat",
+   "value": 11856.934,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, seasonal COP 3.30"
+  },
+  "fc2e-f-ht-tanks": {
+   "source": "FC2E-hot-tanks",
+   "target": "FC2E-thermal-network",
+   "system": "heat",
+   "value": 11680.851,
+   "unit": "MWh/year",
+   "basis": "hourly simulation"
+  },
+  "fc2e-f-ht-buildings": {
+   "source": "FC2E-thermal-network",
+   "target": "FC2E-buildings",
+   "system": "heat",
+   "value": 10980.0,
+   "unit": "MWh/year",
+   "basis": "space heating 3780 + hot water 7200"
+  },
+  "fc2e-f-cl-centre": {
+   "source": "FC2E-energy-centre",
+   "target": "FC2E-chilled-tanks",
+   "system": "cooling",
+   "value": 6665.046,
+   "unit": "MWh/year",
+   "basis": "hourly simulation, seasonal COP 6.01"
+  },
+  "fc2e-f-cl-tanks": {
+   "source": "FC2E-chilled-tanks",
+   "target": "FC2E-thermal-network",
+   "system": "cooling",
+   "value": 6562.5,
+   "unit": "MWh/year",
+   "basis": "hourly simulation"
+  },
+  "fc2e-f-cl-buildings": {
+   "source": "FC2E-thermal-network",
+   "target": "FC2E-buildings",
+   "system": "cooling",
+   "value": 6300.0,
+   "unit": "MWh/year",
+   "basis": "25 kWh/m2 (ASSUMPTION)"
+  }
+ },
+ "boundaryExchanges": {
+  "FC2E-x-el-switchgear-loss": {
+   "asset": "FC2E-switchgear",
+   "direction": "outflow",
+   "system": "electricity",
+   "value": 438.048,
+   "unit": "MWh/year",
+   "basis": "2 % of delivered electricity (ASSUMPTION); value closes the bus balance"
+  },
+  "FC2E-x-el-battery-loss": {
+   "asset": "FC2E-battery",
+   "direction": "outflow",
+   "system": "electricity",
+   "value": 619.956,
+   "unit": "MWh/year",
+   "basis": "85 % round trip"
+  },
+  "FC2E-x-el-buildings-use": {
+   "asset": "FC2E-buildings",
+   "direction": "outflow",
+   "system": "electricity",
+   "value": 14400.0,
+   "unit": "MWh/year",
+   "basis": "all end-use electricity ends as low-grade heat"
+  },
+  "FC2E-x-el-water-use": {
+   "asset": "FC2E-water-plant",
+   "direction": "outflow",
+   "system": "electricity",
+   "value": 1394.592,
+   "unit": "MWh/year",
+   "basis": "all end-use electricity ends as low-grade heat or pressure loss"
+  },
+  "FC2E-x-el-chargers-use": {
+   "asset": "FC2E-berth-chargers",
+   "direction": "outflow",
+   "system": "electricity",
+   "value": 600.0,
+   "unit": "MWh/year",
+   "basis": "used off the platforms"
+  },
+  "FC2E-x-sr-roof-in": {
+   "asset": "FC2E-roof-pv",
+   "direction": "inflow",
+   "system": "solar radiation",
+   "value": 27129.375,
+   "unit": "MWh/year",
+   "basis": "20475 m2 x 1.325 MWh/m2/yr"
+  },
+  "FC2E-x-sr-roof-out": {
+   "asset": "FC2E-roof-pv",
+   "direction": "outflow",
+   "system": "solar radiation",
+   "value": 22176.236,
+   "unit": "MWh/year",
+   "basis": "irradiation minus electricity"
+  },
+  "FC2E-x-sr-canopy-in": {
+   "asset": "FC2E-canopy-pv",
+   "direction": "inflow",
+   "system": "solar radiation",
+   "value": 9275.0,
+   "unit": "MWh/year",
+   "basis": "7000 m2 x 1.325 MWh/m2/yr"
+  },
+  "FC2E-x-sr-canopy-out": {
+   "asset": "FC2E-canopy-pv",
+   "direction": "outflow",
+   "system": "solar radiation",
+   "value": 7699.762,
+   "unit": "MWh/year",
+   "basis": "irradiation minus electricity"
+  },
+  "FC2E-x-ht-seawater-in": {
+   "asset": "FC2E-energy-centre",
+   "direction": "inflow",
+   "system": "heat",
+   "value": 8266.693,
+   "unit": "MWh/year",
+   "basis": "heat made minus compressor electricity"
+  },
+  "FC2E-x-ht-seawater-out": {
+   "asset": "FC2E-energy-centre",
+   "direction": "outflow",
+   "system": "heat",
+   "value": 8144.528,
+   "unit": "MWh/year",
+   "basis": "cooling made plus chiller and pump electricity"
+  },
+  "FC2E-x-ht-tank-loss": {
+   "asset": "FC2E-hot-tanks",
+   "direction": "outflow",
+   "system": "heat",
+   "value": 193.604,
+   "unit": "MWh/year",
+   "basis": "about 1 % of stored heat per day (ASSUMPTION)"
+  },
+  "FC2E-x-ht-network-loss": {
+   "asset": "FC2E-thermal-network",
+   "direction": "outflow",
+   "system": "heat",
+   "value": 700.851,
+   "unit": "MWh/year",
+   "basis": "6 % of heat sent out (ASSUMPTION)"
+  },
+  "FC2E-x-ht-buildings-use": {
+   "asset": "FC2E-buildings",
+   "direction": "outflow",
+   "system": "heat",
+   "value": 10980.0,
+   "unit": "MWh/year",
+   "basis": "all delivered heat leaves the buildings within the year"
+  },
+  "FC2E-x-cl-tank-loss": {
+   "asset": "FC2E-chilled-tanks",
+   "direction": "outflow",
+   "system": "cooling",
+   "value": 88.647,
+   "unit": "MWh/year",
+   "basis": "about 1 % of stored cooling per day (ASSUMPTION)"
+  },
+  "FC2E-x-cl-network-loss": {
+   "asset": "FC2E-thermal-network",
+   "direction": "outflow",
+   "system": "cooling",
+   "value": 262.5,
+   "unit": "MWh/year",
+   "basis": "4 % of cooling sent out (ASSUMPTION)"
+  },
+  "FC2E-x-cl-buildings-use": {
+   "asset": "FC2E-buildings",
+   "direction": "outflow",
+   "system": "cooling",
+   "value": 6300.0,
+   "unit": "MWh/year",
+   "basis": "all delivered cooling is used within the year"
+  }
+ },
+ "offsiteRecords": [
+  {
+   "id": "fc2e-o-fpv-irradiation",
+   "asset": "FC2E-floating-pv",
+   "direction": "inflow",
+   "system": "solar radiation",
+   "quantity": "solar irradiation on the arrays",
+   "value": 49302.326,
+   "unit": "MWh/year",
+   "basis": "37209 m2 of modules x 1.325 MWh/m2/yr"
+  },
+  {
+   "id": "fc2e-o-fpv-unconverted",
+   "asset": "FC2E-floating-pv",
+   "direction": "outflow",
+   "system": "solar radiation",
+   "quantity": "sunlight reflected, released as heat or lost in the cable",
+   "value": 40339.691,
+   "unit": "MWh/year",
+   "basis": "irradiation minus electricity delivered to the platform bus"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "fc2e-u-building-gains",
+   "asset": "FC2E-buildings",
+   "direction": "inflow",
+   "system": "heat",
+   "quantity": "solar, occupant and ambient heat gains",
+   "unit": "MWh/year",
+   "reason": "needs a building thermal model; heating and cooling demands are set per m2 instead, so the whole-building heat balance is incomplete"
+  },
+  {
+   "id": "fc2e-u-wind-kinetic",
+   "asset": "FC2E-wind-turbine",
+   "direction": "inflow",
+   "system": "wind kinetic energy",
+   "quantity": "kinetic energy through the rotor",
+   "unit": "MWh/year",
+   "reason": "no rotor diameter or measured wind series; output is calibrated to a capacity factor, so the turbine balance is incomplete"
+  },
+  {
+   "id": "fc2e-u-export-cable-loss",
+   "asset": "FC2E-shore-substation",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantity": "loss in the shore cable and substation",
+   "unit": "MWh/year",
+   "reason": "cable length and voltage not set; import and export are metered at the platform bus"
+  },
+  {
+   "id": "fc2e-u-embodied-energy",
+   "asset": "all generation and storage assets",
+   "direction": "stock",
+   "system": "embodied energy",
+   "quantity": "energy invested in making the equipment",
+   "unit": "MWh",
+   "reason": "not estimated; net-positive here is operational energy only. Reported energy payback for rooftop silicon PV in Europe is about 1 to 1.3 years (Fraunhofer ISE)"
+  }
+ ],
+ "schemaLimitations": [
+  "boundaryExchange can only point at an on-site asset, so resource inflows to the off-site floating solar and wind turbine are kept in offsiteRecords and unresolved, not in the graph.",
+  "Power ratings, storage capacities and peak flows have no field in the model; they are in design.capacities.",
+  "The shore substation both sends and receives; it is typed ProcessTwin because the model gives each twin one role. Its upstream grid is outside the model, so its own balance is not closed.",
+  "Stocks of materials built into the infrastructure are outside this single-system energy model."
+ ],
+ "assumptions": [
+  {
+   "item": "floor area",
+   "value": "252,000 m2 (floor-area ratio 4.0; 21 m2/person)",
+   "type": "assumption",
+   "note": "the published prototype lists 30,000-40,000 m2 of mixed-use programme per neighbourhood, which would be far less; +20 % floor area is tested"
+  },
+  {
+   "item": "building electricity",
+   "value": "1,200 kWh/person/yr",
+   "type": "assumption",
+   "note": "efficient appliances and induction cooking; +25 % is tested"
+  },
+  {
+   "item": "space heating / cooling",
+   "value": "15 / 25 kWh/m2/yr delivered",
+   "type": "assumption"
+  },
+  {
+   "item": "hot water",
+   "value": "600 kWh/person/yr",
+   "type": "assumption"
+  },
+  {
+   "item": "water plant",
+   "value": "3.5 kWh/m3 desalination, 1.5 reuse, 0.76 wastewater",
+   "type": "evidence",
+   "source": "S6, S7"
+  },
+  {
+   "item": "solar resource",
+   "value": "1,325 kWh/m2/yr horizontal, monthly values",
+   "type": "evidence",
+   "source": "S2",
+   "note": "simulated roof yield 1125 kWh/kWp against 1,193.5 kWh/kWp reported for horizontal arrays in Busan (S3)"
+  },
+  {
+   "item": "air temperature",
+   "value": "monthly normals",
+   "type": "assumption",
+   "note": "recalled climate normals, not re-fetched; weather data hosts were not reachable from the build environment"
+  },
+  {
+   "item": "sea temperature",
+   "value": "13.0-26.3 C by month",
+   "type": "evidence and assumption",
+   "source": "S8, S9",
+   "note": "September to December interpolated"
+  },
+  {
+   "item": "hourly weather",
+   "value": "synthetic",
+   "type": "assumption",
+   "note": "seeded random day-to-day cloud, temperature and wind persistence fitted to the monthly values; not measured hourly data"
+  },
+  {
+   "item": "wind",
+   "value": "capacity factor 0.285 before cable loss, 4.44 MW unit",
+   "type": "evidence",
+   "source": "S4",
+   "note": "seasonal shape (windier winter) is an assumption; typhoon shutdowns are not simulated in the annual run"
+  },
+  {
+   "item": "heat pump efficiency",
+   "value": "52 % / 55 % of the ideal cycle",
+   "type": "evidence",
+   "source": "S5",
+   "note": "gives seasonal COP 3.30 heating at 60 C and 6.01 cooling; field tests report 3.0-4.0 and 5.5"
+  },
+  {
+   "item": "battery",
+   "value": "85 % round trip, 4-hour",
+   "type": "evidence",
+   "source": "S10"
+  },
+  {
+   "item": "costs",
+   "value": "roof PV 1,100 and floating PV 1,600 USD/kWp (assumption); wind 3,450 USD/kW (S4); battery 243 USD/kWh (S10)",
+   "type": "mixed"
+  },
+  {
+   "item": "floating solar density",
+   "value": "1.2 MWp/ha",
+   "type": "assumption",
+   "source": "S11 gives 1.0 MWp/ha at 15 % modules"
+  }
+ ],
+ "sources": {
+  "S1": "UN-Habitat, OCEANIX Busan announcement (6.3 ha, 12,000 people, floating and rooftop PV): https://unhabitat.org/media/stories/un-habitat-and-partners-unveil-oceanix-busan-the-worlds-first-prototype-floating-city",
+  "S2": "Lee & Choi 2017, Sustainability 9(7) 1234, Table 3 Busan monthly irradiation: https://www.mdpi.com/2071-1050/9/7/1234/htm",
+  "S3": "Kim, Shin & Yoon 2014, building PV yield by city, Busan 1,193.5 kWh/kWp horizontal: https://koreascience.kr/article/JAKO201417638007229.pdf",
+  "S4": "Cheongsapo offshore wind project profile (40 MW, 9 turbines, 100,000 MWh, USD 138.02 m): https://www.power-technology.com/marketdata/cheongsapo-offshore-wind-power-project-south-korea",
+  "S5": "Kim et al. 2009, seawater source heat pump field test (COP 5.5 cooling, 4.0 heating, 3.0 at 60 C): https://koreascience.kr/article/CFKO200921140051334.page",
+  "S6": "Kim et al. 2020, Frontiers in Sustainable Cities, seawater RO energy use: https://www.frontiersin.org/journals/sustainable-cities/articles/10.3389/frsc.2020.00009/full",
+  "S7": "Open University membrane bioreactor worked example (0.76 kWh/m3): https://www.open.edu/openlearncreate/mod/resource/view.php?id=162554",
+  "S8": "Weather Atlas, Busan sea temperature (13.3 C February, 26.3 C August): https://weather-atlas.com/en/south-korea/busan-climate",
+  "S9": "Weather2Travel, Busan sea temperature by month: https://www.weather2travel.com/climate-guides/south-korea/busan.php",
+  "S10": "NREL, Cost Projections for Utility-Scale Battery Storage: 2025 Update: https://docs.nrel.gov/docs/fy25osti/93281.pdf",
+  "S11": "Liu & Wang 2024, Frontiers in Marine Science, offshore floating PV: https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1336783/full",
+  "S12": "Korea 2023 electricity emission factor 0.4173 tCO2e/MWh: https://www.kukinews.com/article/view/kuk202512180131",
+  "S13": "Fraunhofer ISE Photovoltaics Report (energy payback): https://www.ise.fraunhofer.de/content/dam/ise/de/documents/publications/studies/Photovoltaics-Report.pdf"
+ },
+ "validation": {
+  "physical": "check.py closes electricity, heat, cooling and solar balances for every on-site asset and the boundary; see checks.txt",
+  "performanceEvidence": "PV yield, wind capacity factor and heat pump COP are compared with the published values above; no measured site data or vendor model was used",
+  "stressYear": {
+   "net": 838.35,
+   "netPct": 3.828,
+   "selfSufficiencyPct": 85.042,
+   "definition": {
+    "ghi_scale": 0.92,
+    "wind_scale": 0.93,
+    "winter_dt": -1.5,
+    "summer_dt": 1.5
+   }
+  },
+  "sensitivity": {
+   "floor_area_plus_20pct": {
+    "net": 3336.425,
+    "net_pct": 15.18,
+    "self_sufficiency_pct": 88.727
+   },
+   "plug_load_plus_25pct": {
+    "net": 163.074,
+    "net_pct": 0.651,
+    "self_sufficiency_pct": 83.969
+   },
+   "wind_capacity_factor_0.24": {
+    "net": 2117.343,
+    "net_pct": 9.865,
+    "self_sufficiency_pct": 87.447
+   },
+   "no_wind_turbine": {
+    "net": -6979.638,
+    "net_pct": -32.535,
+    "self_sufficiency_pct": 66.436
+   },
+   "no_floating_pv": {
+    "net": -4751.469,
+    "net_pct": -22.151,
+    "self_sufficiency_pct": 70.45
+   }
+  },
+  "spatial": "roof arrays use 65 % of roofs, leaving 35 % for plant, access and gardens; floating solar takes 6.7 ha of water (about the platform area again); battery and tanks sit in hull voids, hull volume and stability not checked",
+  "socioEconomicEnvironmental": "capital cost used only to rank options; tariff, financing, permitting, shading of the seabed under floating solar, bird and noise effects of the turbine, and community acceptance are not assessed",
+  "notDone": [
+   "official DTDL parser validation",
+   "import into Azure Digital Twins",
+   "power-flow, protection and fault studies",
+   "mooring, wave and typhoon loading of floating solar",
+   "embodied energy and carbon",
+   "project cost and tariff"
+  ]
+ }
+}

@@ -1,0 +1,979 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "FC2E-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; floating solar, wind turbine and shore substation are outside",
+    "period": "typical weather year, 1 January 00:00 to 31 December 24:00 (8,760 h), first full operating year",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2e-s-battery": true,
+     "fc2e-s-hot": true,
+     "fc2e-s-chilled": true
+    },
+    "flowIds": {
+     "fc2e-f-el-roof": true,
+     "fc2e-f-el-canopy": true,
+     "fc2e-f-el-fpv": true,
+     "fc2e-f-el-wind": true,
+     "fc2e-f-el-import": true,
+     "fc2e-f-el-export": true,
+     "fc2e-f-el-charge": true,
+     "fc2e-f-el-discharge": true,
+     "fc2e-f-el-centre": true,
+     "fc2e-f-el-buildings": true,
+     "fc2e-f-el-water": true,
+     "fc2e-f-el-chargers": true,
+     "fc2e-f-ht-centre": true,
+     "fc2e-f-ht-tanks": true,
+     "fc2e-f-ht-buildings": true,
+     "fc2e-f-cl-centre": true,
+     "fc2e-f-cl-tanks": true,
+     "fc2e-f-cl-buildings": true
+    }
+   },
+   {
+    "$dtId": "FC2E-platforms",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platforms (three linked platforms, 6.3 ha)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-roof-pv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop solar arrays (4.40 MWp)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-canopy-pv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Promenade and berth solar canopies (1.40 MWp)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-switchgear",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Platform 22.9 kV switchgear ring and transformers",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-battery",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lithium iron phosphate battery in the hull (60 MWh, 15 MW)",
+    "system": "energy",
+    "stock": {
+     "fc2e-s-battery": {
+      "quantityName": "stored electricity",
+      "opening": 30.0,
+      "closing": 6.0,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2E-energy-centre",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Seawater heat pump energy centre (4.8 MW heat, 8.1 MW cooling)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-hot-tanks",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Hot water storage tanks in the hull (2,000 m3)",
+    "system": "energy",
+    "stock": {
+     "fc2e-s-hot": {
+      "quantityName": "stored heat above return temperature",
+      "opening": 35.0,
+      "closing": 17.479,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2E-chilled-tanks",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Chilled water storage tanks in the hull (3,000 m3)",
+    "system": "energy",
+    "stock": {
+     "fc2e-s-chilled": {
+      "quantityName": "stored cooling below return temperature",
+      "opening": 14.0,
+      "closing": 27.899,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2E-thermal-network",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "District hot and chilled water pipe network",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-buildings",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "City buildings (252,000 m2 homes, shops and services)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-water-plant",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Desalination, water reuse and wastewater plant",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-berth-chargers",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Ferry and shuttle chargers at the berths",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-floating-pv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Floating solar outposts beside the platforms (8 MWp, 6.7 ha of water)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-wind-turbine",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Offshore wind turbine off the Busan coast (4.44 MW)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2E-shore-substation",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Mainland utility substation at Busan North Port",
+    "system": "energy"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "FC2E-rel-f-el-roof",
+    "$sourceId": "FC2E-roof-pv",
+    "$targetId": "FC2E-switchgear",
+    "$relationshipName": "flowsTo",
+    "name": "Roof solar to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-roof": {
+      "quantityName": "solar electricity",
+      "value": 4953.139,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-canopy",
+    "$sourceId": "FC2E-canopy-pv",
+    "$targetId": "FC2E-switchgear",
+    "$relationshipName": "flowsTo",
+    "name": "Canopy solar to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-canopy": {
+      "quantityName": "solar electricity",
+      "value": 1575.238,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-fpv",
+    "$sourceId": "FC2E-floating-pv",
+    "$targetId": "FC2E-switchgear",
+    "$relationshipName": "flowsTo",
+    "name": "Floating solar to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-fpv": {
+      "quantityName": "solar electricity",
+      "value": 8962.635,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-wind",
+    "$sourceId": "FC2E-wind-turbine",
+    "$targetId": "FC2E-switchgear",
+    "$relationshipName": "flowsTo",
+    "name": "Wind turbine to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-wind": {
+      "quantityName": "wind electricity",
+      "value": 10863.206,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-import",
+    "$sourceId": "FC2E-shore-substation",
+    "$targetId": "FC2E-switchgear",
+    "$relationshipName": "flowsTo",
+    "name": "Shore to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-import": {
+      "quantityName": "imported electricity",
+      "value": 2278.734,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-export",
+    "$sourceId": "FC2E-switchgear",
+    "$targetId": "FC2E-shore-substation",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to shore",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-export": {
+      "quantityName": "exported electricity",
+      "value": 6134.633,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-charge",
+    "$sourceId": "FC2E-switchgear",
+    "$targetId": "FC2E-battery",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to battery",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-charge": {
+      "quantityName": "battery charging electricity",
+      "value": 4120.554,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-discharge",
+    "$sourceId": "FC2E-battery",
+    "$targetId": "FC2E-switchgear",
+    "$relationshipName": "flowsTo",
+    "name": "Battery to switchgear",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-discharge": {
+      "quantityName": "battery discharge electricity",
+      "value": 3524.598,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-centre",
+    "$sourceId": "FC2E-switchgear",
+    "$targetId": "FC2E-energy-centre",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to energy centre",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-centre": {
+      "quantityName": "heat pump and pump electricity",
+      "value": 5069.723,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-buildings",
+    "$sourceId": "FC2E-switchgear",
+    "$targetId": "FC2E-buildings",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to buildings",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-buildings": {
+      "quantityName": "lighting, appliance and cooking electricity",
+      "value": 14400.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-water",
+    "$sourceId": "FC2E-switchgear",
+    "$targetId": "FC2E-water-plant",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to water plant",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-water": {
+      "quantityName": "water treatment electricity",
+      "value": 1394.592,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-el-chargers",
+    "$sourceId": "FC2E-switchgear",
+    "$targetId": "FC2E-berth-chargers",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to chargers",
+    "system": "electricity",
+    "flow": {
+     "fc2e-f-el-chargers": {
+      "quantityName": "vessel and shuttle charging electricity",
+      "value": 600.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-x-el-switchgear-loss",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-switchgear",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "distribution losses released as heat",
+    "value": 438.048,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-el-battery-loss",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-battery",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "charge and discharge losses released as heat",
+    "value": 619.956,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-el-buildings-use",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-buildings",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat at end use",
+    "value": 14400.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-el-water-use",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-water-plant",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated in pumping and treatment",
+    "value": 1394.592,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-el-chargers-use",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-berth-chargers",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity leaving in vessel and vehicle batteries",
+    "value": 600.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-sr-roof-in",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-roof-pv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "solar radiation",
+    "quantityName": "solar irradiation on the arrays",
+    "value": 27129.375,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-sr-roof-out",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-roof-pv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "solar radiation",
+    "quantityName": "sunlight reflected or released as heat",
+    "value": 22176.236,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-sr-canopy-in",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-canopy-pv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "solar radiation",
+    "quantityName": "solar irradiation on the arrays",
+    "value": 9275.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-sr-canopy-out",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-canopy-pv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "solar radiation",
+    "quantityName": "sunlight reflected or released as heat",
+    "value": 7699.762,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-ht-centre",
+    "$sourceId": "FC2E-energy-centre",
+    "$targetId": "FC2E-hot-tanks",
+    "$relationshipName": "flowsTo",
+    "name": "Energy centre to hot tanks",
+    "system": "heat",
+    "flow": {
+     "fc2e-f-ht-centre": {
+      "quantityName": "heat pump heat at 60 C",
+      "value": 11856.934,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-ht-tanks",
+    "$sourceId": "FC2E-hot-tanks",
+    "$targetId": "FC2E-thermal-network",
+    "$relationshipName": "flowsTo",
+    "name": "Hot tanks to pipe network",
+    "system": "heat",
+    "flow": {
+     "fc2e-f-ht-tanks": {
+      "quantityName": "hot water heat",
+      "value": 11680.851,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-ht-buildings",
+    "$sourceId": "FC2E-thermal-network",
+    "$targetId": "FC2E-buildings",
+    "$relationshipName": "flowsTo",
+    "name": "Pipe network to buildings",
+    "system": "heat",
+    "flow": {
+     "fc2e-f-ht-buildings": {
+      "quantityName": "space heating and hot water heat",
+      "value": 10980.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-x-ht-seawater-in",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-energy-centre",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "heat",
+    "quantityName": "heat drawn from seawater",
+    "value": 8266.693,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-ht-seawater-out",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-energy-centre",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "heat rejected to seawater",
+    "value": 8144.528,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-ht-tank-loss",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-hot-tanks",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "tank standing heat loss",
+    "value": 193.604,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-ht-network-loss",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-thermal-network",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "pipe heat loss",
+    "value": 700.851,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-ht-buildings-use",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-buildings",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "delivered heat lost through envelope and drains",
+    "value": 10980.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-cl-centre",
+    "$sourceId": "FC2E-energy-centre",
+    "$targetId": "FC2E-chilled-tanks",
+    "$relationshipName": "flowsTo",
+    "name": "Energy centre to chilled tanks",
+    "system": "cooling",
+    "flow": {
+     "fc2e-f-cl-centre": {
+      "quantityName": "chilled water cooling at 6 C",
+      "value": 6665.046,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-cl-tanks",
+    "$sourceId": "FC2E-chilled-tanks",
+    "$targetId": "FC2E-thermal-network",
+    "$relationshipName": "flowsTo",
+    "name": "Chilled tanks to pipe network",
+    "system": "cooling",
+    "flow": {
+     "fc2e-f-cl-tanks": {
+      "quantityName": "chilled water cooling",
+      "value": 6562.5,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-rel-f-cl-buildings",
+    "$sourceId": "FC2E-thermal-network",
+    "$targetId": "FC2E-buildings",
+    "$relationshipName": "flowsTo",
+    "name": "Pipe network to buildings",
+    "system": "cooling",
+    "flow": {
+     "fc2e-f-cl-buildings": {
+      "quantityName": "space cooling",
+      "value": 6300.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2E-x-cl-tank-loss",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-chilled-tanks",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "cooling",
+    "quantityName": "cooling lost to tank heat gain",
+    "value": 88.647,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-cl-network-loss",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-thermal-network",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "cooling",
+    "quantityName": "cooling lost to pipe heat gain",
+    "value": 262.5,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-x-cl-buildings-use",
+    "$sourceId": "FC2E-boundary",
+    "$targetId": "FC2E-buildings",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "cooling",
+    "quantityName": "cooling absorbed by building heat gains",
+    "value": 6300.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2E-in-roof-pv",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-roof-pv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-canopy-pv",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-canopy-pv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-switchgear",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-switchgear",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-battery",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-battery",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-energy-centre",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-energy-centre",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-hot-tanks",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-hot-tanks",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-chilled-tanks",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-chilled-tanks",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-thermal-network",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-thermal-network",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-buildings",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-buildings",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-water-plant",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-water-plant",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-in-berth-chargers",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-berth-chargers",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2E-bounded",
+    "$sourceId": "FC2E-platforms",
+    "$targetId": "FC2E-boundary",
+    "$relationshipName": "boundedBy"
+   }
+  ]
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId as flowsTo_id.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

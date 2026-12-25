@@ -1,0 +1,93 @@
+== Structure and model references ==
+PASS          graph carries the agreed model definitions unchanged
+PASS          file envelope version 1.0.0
+PASS          twin IDs unique and prefixed | 16 twins
+PASS          every twin uses an exact model ID
+PASS          exactly one boundary, isEnvironment true
+PASS          twins have only declared properties
+PASS          no abstract twins (every twin name is a physical asset) | platforms; roof-pv; canopy-pv; switchgear; battery; energy-centre; hot-tanks; chilled-tanks; thermal-network; buildings; water-plant; berth-chargers; floating-pv; wind-turbine; shore-substation
+PASS          relationship IDs unique | 47 relationships
+PASS          relationship endpoints exist
+PASS          relationship names declared
+PASS          flowsTo properties as declared
+PASS          boundaryExchange properties as declared
+PASS          containment and boundedBy carry no custom properties
+PASS          site twin bounded by the boundary; containment is one level, no cycles
+PASS          boundary exchanges run from the boundary to on-site assets
+PASS          site twin holds no stocks or flows
+PASS          flow entry fc2e-f-el-roof well formed
+PASS          flow entry fc2e-f-el-canopy well formed
+PASS          flow entry fc2e-f-el-fpv well formed
+PASS          flow entry fc2e-f-el-wind well formed
+PASS          flow entry fc2e-f-el-import well formed
+PASS          flow entry fc2e-f-el-export well formed
+PASS          flow entry fc2e-f-el-charge well formed
+PASS          flow entry fc2e-f-el-discharge well formed
+PASS          flow entry fc2e-f-el-centre well formed
+PASS          flow entry fc2e-f-el-buildings well formed
+PASS          flow entry fc2e-f-el-water well formed
+PASS          flow entry fc2e-f-el-chargers well formed
+PASS          flow entry fc2e-f-ht-centre well formed
+PASS          flow entry fc2e-f-ht-tanks well formed
+PASS          flow entry fc2e-f-ht-buildings well formed
+PASS          flow entry fc2e-f-cl-centre well formed
+PASS          flow entry fc2e-f-cl-tanks well formed
+PASS          flow entry fc2e-f-cl-buildings well formed
+PASS          stock entry fc2e-s-battery well formed
+PASS          stock entry fc2e-s-hot well formed
+PASS          stock entry fc2e-s-chilled well formed
+PASS          stock and flow IDs unique across the graph | 18 flows, 3 stocks
+PASS          exchange values finite and nonnegative | 17 exchanges
+PASS          boundary stockIds = all on-site stocks
+PASS          boundary flowIds = all flows with an end inside
+PASS          one flow unit and stock unit per system
+
+== Ledger and results agreement ==
+PASS          ledger flows match graph
+PASS          ledger stocks match graph
+PASS          ledger exchanges match graph
+PASS          unresolved quantities are absent from the graph | 4 unresolved
+PASS          graph flows equal simulation totals | 16 flows compared
+PASS          stocks equal simulation opening and closing levels
+PASS          reported net equals export minus import in the graph | 3855.900
+
+== Balances (MWh over the year; inflow - outflow - stock change) ==
+PASS          roof solar: irradiation = electricity + unconverted | in 27129.375, out 27129.375, stock change +0.000, residual +0.0000
+PASS          canopy solar: irradiation = electricity + unconverted | in 9275.000, out 9275.000, stock change +0.000, residual +0.0000
+PASS          switchgear electricity | in 32157.550, out 32157.550, stock change +0.000, residual +0.0000
+PASS          battery electricity | in 4120.554, out 4144.554, stock change -24.000, residual +0.0000
+PASS          energy centre first law: electricity + seawater heat + cooling made = heat made + heat rejected | in 13336.416 + cooling 6665.046, out 20001.462, residual +0.0000
+PASS          hot tanks heat | in 11856.934, out 11874.455, stock change -17.521, residual -0.0000
+PASS          chilled tanks cooling | in 6665.046, out 6651.147, stock change +13.899, residual +0.0000
+PASS          pipe network heat | in 11680.851, out 11680.851, stock change +0.000, residual +0.0000
+PASS          pipe network cooling | in 6562.500, out 6562.500, stock change +0.000, residual +0.0000
+PASS          buildings electricity | in 14400.000, out 14400.000, stock change +0.000, residual +0.0000
+PASS          buildings heat | in 10980.000, out 10980.000, stock change +0.000, residual +0.0000
+PASS          buildings cooling | in 6300.000, out 6300.000, stock change +0.000, residual +0.0000
+PASS          water plant electricity | in 1394.592, out 1394.592, stock change +0.000, residual +0.0000
+PASS          berth chargers electricity | in 600.000, out 600.000, stock change +0.000, residual +0.0000
+PASS          whole boundary electricity: generation + import = export + end uses + losses + battery change | in 28632.952, out 28656.952, stock change -24.000, residual +0.0000
+NOT CHECKED   whole-building heat balance (heat gains unresolved), wind turbine and shore substation balances (off-site inputs unresolved)
+
+== Performance against evidence and requirements ==
+PASS          roof PV yield within 900-1,250 kWh/kWp (Busan reports 1,193.5 horizontal, 1,249 at 35 deg) | 1125 kWh/kWp
+PASS          wind capacity factor at or below the Cheongsapo figure 0.285 | 0.279 net of cable loss
+PASS          heating COP within field range 3.0-4.0 | 3.30
+PASS          cooling COP near field value 5.5 (within 4.5-6.5) | 6.01
+PASS          K1 net-positive, typical year, >= +10 % | +3856 MWh, +18.0 %
+PASS          K2 net-positive, stress year | +838 MWh, +3.8 %
+PASS          K3 self-sufficiency >= 75 % | 89.6 %
+EXPECTED FAIL K4 net-positive within the 6.3 ha alone | roofs and canopies give 29.8 % of demand
+PASS          K5 48 h islanded critical load | shortfall 0.0 MWh of 44.1
+EXPECTED FAIL K6 72 h islanded critical load (stretch) | shortfall 8.2 MWh of 67.9
+PASS          K7 no unmet heat, cooling or electricity (typical and stress)
+PASS          shore cable 12 MW not exceeded, nothing curtailed | peak import 4.21 MW, peak export 11.64 MW
+PASS          floating solar water area <= 12.6 ha | 6.7 ha
+PASS          sensitivity floor_area_plus_20pct stays net-positive | +3336 MWh (+15.2 %)
+PASS          sensitivity plug_load_plus_25pct stays net-positive | +163 MWh (+0.7 %)
+PASS          sensitivity wind_capacity_factor_0.24 stays net-positive | +2117 MWh (+9.9 %)
+EXPECTED FAIL sensitivity no_wind_turbine stays net-positive | -6980 MWh (-32.5 %)
+EXPECTED FAIL sensitivity no_floating_pv stays net-positive | -4751 MWh (-22.2 %)
+
+NOT DONE: official DTDL parser validation; import into Azure Digital Twins; power-flow, mooring, cost and embodied-energy studies.
+RESULT: 0 unexpected failure(s)
