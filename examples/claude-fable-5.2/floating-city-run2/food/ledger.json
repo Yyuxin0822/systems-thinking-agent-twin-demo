@@ -1,0 +1,844 @@
+{
+ "title": "Floating city run 2: food ledger",
+ "brief": "Design a net-positive food system for this city (a floating city occupying 6.3 hectares and supporting 12,000 people).",
+ "idPrefix": "FC2F-",
+ "period": "typical year, 1 January 00:00 to 31 December 24:00 (365 days), first full operating year",
+ "setting": "ASSUMPTION carried over from the other designs: moored in Busan North Port, Korea, bridged to shore.",
+ "systemUnits": {
+  "food": {
+   "flow": "t/year",
+   "stock": "t",
+   "note": "fresh mass"
+  },
+  "food energy": {
+   "flow": "Gcal/year",
+   "stock": "Gcal",
+   "note": "million kcal of food energy; no stock recorded"
+  },
+  "water": {
+   "flow": "m3/year",
+   "stock": "m3",
+   "note": "no stock"
+  },
+  "electricity": {
+   "flow": "MWh/year",
+   "stock": "MWh",
+   "note": "no stock"
+  },
+  "heat": {
+   "flow": "MWh/year",
+   "stock": "MWh",
+   "note": "no stock"
+  }
+ },
+ "conversions": [
+  "Every food transfer is recorded as fresh mass and as food energy on two links between the same assets.",
+  "Market hall and buildings: food in - food out = closing stock - opening stock, in tonnes and in Gcal.",
+  "Greenhouses and vertical farm: reclaimed water in = water built into produce + water transpired. Produce mass is made from that water and from air; no fresh-mass balance is drawn on a farm.",
+  "Electricity and heat for growing end as heat through one boundary exchange each."
+ ],
+ "goalsAndKpis": [
+  {
+   "id": "K1",
+   "goal": "net-positive food",
+   "definition": "food energy the city and its sea farm sell to the mainland minus food energy the city buys from the mainland, over the year",
+   "target": "> 0; design target >= +10 % of the city's food supply",
+   "value": 5108.944,
+   "unit": "Gcal/year",
+   "percentOfSupply": 52.331,
+   "status": "pass",
+   "dependsOn": "a 1225 ha leased sea farm, 194 times the platform area, and buyers for 32865 t/year of sea mustard (ASSUMPTION, see unresolved)",
+   "note": "the two sides are different foods: sea mustard out, the whole diet in. The city does not feed itself; it still buys 99.2 % of its food energy"
+  },
+  {
+   "id": "K2",
+   "goal": "net-positive in a hard year",
+   "definition": "K1 with sea farm yield -30 %, greenhouse yield -15 % and food demand +5 %",
+   "target": "> 0",
+   "value": 166.1,
+   "unit": "Gcal/year",
+   "percentOfSupply": 1.62,
+   "status": "pass"
+  },
+  {
+   "id": "K3",
+   "goal": "net-positive on the platforms alone",
+   "definition": "share of the city's food energy grown inside the 6.3 ha",
+   "target": ">= 100 %",
+   "value": 0.441,
+   "unit": "%",
+   "status": "fail"
+  },
+  {
+   "id": "K4",
+   "goal": "sea farm no larger than the water area the energy design allowed itself",
+   "definition": "sea farm area against 12.6 ha (twice the platforms)",
+   "target": "<= 12.6 ha",
+   "value": 1225.0,
+   "unit": "ha",
+   "status": "fail",
+   "note": "inside 12.6 ha the balance is -98 %"
+  },
+  {
+   "id": "K5",
+   "goal": "fresh vegetables grown on the platforms",
+   "definition": "greenhouse and vertical farm output against the city's vegetable and kimchi intake",
+   "target": ">= 20 %",
+   "value": 23.778,
+   "hardYear": 19.425,
+   "unit": "%",
+   "status": "pass",
+   "note": "the hard year gives 19.4 %"
+  },
+  {
+   "id": "K6",
+   "goal": "fits the waste engine's spare electricity",
+   "definition": "growing electricity against the biogas electricity left after the waste plant: 612 MWh typical, 338 MWh in the waste design's hard year",
+   "target": "<= 337.7 MWh/year",
+   "value": 229.25,
+   "unit": "MWh/year",
+   "status": "pass"
+  },
+  {
+   "id": "K7",
+   "goal": "fits the spare engine heat",
+   "definition": "greenhouse heating against the waste engine's spare heat",
+   "target": "<= 1,062.6 MWh/year",
+   "value": 800.0,
+   "unit": "MWh/year",
+   "status": "pass"
+  },
+  {
+   "id": "K8",
+   "goal": "fits the reclaimed water surplus",
+   "definition": "irrigation against reclaimed water the water design sends to the outfall",
+   "target": "<= 144,938 m3/year",
+   "value": 4326.262,
+   "unit": "m3/year",
+   "status": "pass"
+  },
+  {
+   "id": "K9",
+   "goal": "fits the roofs",
+   "definition": "greenhouse area against 75 % of the 11,025 m2 of roof left free of solar panels",
+   "target": "<= 8,269 m2",
+   "value": 8000.0,
+   "unit": "m2",
+   "status": "pass"
+  },
+  {
+   "id": "K10",
+   "goal": "diet, culture and neighbours (qualitative)",
+   "criterion": "residents keep an ordinary Korean diet; no one is asked to eat more seaweed; existing fishing and seaweed communities keep their grounds",
+   "evidence": "diet set from survey figures; sea-use rights, the seaweed market and food safety of reclaimed-water irrigation were not checked",
+   "status": "untested"
+  }
+ ],
+ "design": {
+  "summary": "Rooftop greenhouses and a small vertical farm grow about a quarter of the city's vegetables, using reclaimed water, spare biogas electricity and spare engine heat. A market hall with cold store receives all food. A 1225 ha leased sea mustard farm off Gijang sells its harvest on the mainland; that export is what makes the food-energy balance positive.",
+  "capacities": {
+   "FC2F-greenhouses": {
+    "area": "8000 m2",
+    "yield": "34 kg/m2/year"
+   },
+   "FC2F-vertical-farm": {
+    "litShelves": "250 m2",
+    "floor": "75 m2 on five tiers",
+    "yield": "59.7 kg/m2/year"
+   },
+   "FC2F-market-hall": {
+    "coldStore": "120 t",
+    "throughput": "16.6 t/day"
+   },
+   "FC2F-sea-farm": {
+    "area": "1225 ha",
+    "yield": "26.9 t/ha",
+    "harvest": "February to May",
+    "timesPlatformArea": 194.444
+   }
+  },
+  "diet": {
+   "eatenKgPerPersonDay": 1.1,
+   "eatenKcalPerPersonDay": 2000.0,
+   "suppliedKgPerPersonDay": 1.386,
+   "suppliedKcalPerPersonDay": 2228.932,
+   "vegetablesAndKimchiGramsPerPersonDay": 275.5
+  },
+  "selection": {
+   "options": 20,
+   "rule": "on the platforms: the greenhouse and vertical farm sizes that give the most vegetables while staying inside the waste engine's spare electricity (typical and hard year) and spare heat and using at most 75 % of the roof left free of solar panels; at sea: the smallest farm, in 25 ha steps, that makes food energy exported minus imported >= +10 % of the city's supply in a typical year and > 0 in a hard year",
+   "first_pass": {
+    "gh_m2": 8000.0,
+    "vf_m2": 500.0,
+    "electricity_mwh": 378.5,
+    "sea_ha_typical_only": 900.0
+   },
+   "chosen": {
+    "gh_m2": 8000.0,
+    "vf_m2": 250.0,
+    "sea_ha": 1225.0,
+    "electricity_mwh": 229.25
+   }
+  },
+  "monthly": [
+   {
+    "month": 1.0,
+    "greenhouse_t": 16.628,
+    "vertical_farm_t": 1.268,
+    "sea_harvest_t": 0.0,
+    "sea_to_city_t": 0.0,
+    "sea_export_t": 0.0,
+    "imports_t": 490.318,
+    "sea_stock_end_t": 0.0
+   },
+   {
+    "month": 2.0,
+    "greenhouse_t": 18.475,
+    "vertical_farm_t": 1.145,
+    "sea_harvest_t": 8238.125,
+    "sea_to_city_t": 21.9,
+    "sea_export_t": 8216.225,
+    "imports_t": 439.411,
+    "sea_stock_end_t": 15.18
+   },
+   {
+    "month": 3.0,
+    "greenhouse_t": 22.992,
+    "vertical_farm_t": 1.268,
+    "sea_harvest_t": 8238.125,
+    "sea_to_city_t": 21.9,
+    "sea_export_t": 8216.225,
+    "imports_t": 483.954,
+    "sea_stock_end_t": 29.64
+   },
+   {
+    "month": 4.0,
+    "greenhouse_t": 28.945,
+    "vertical_farm_t": 1.227,
+    "sea_harvest_t": 8238.125,
+    "sea_to_city_t": 21.9,
+    "sea_export_t": 8216.225,
+    "imports_t": 461.648,
+    "sea_stock_end_t": 44.34
+   },
+   {
+    "month": 5.0,
+    "greenhouse_t": 30.792,
+    "vertical_farm_t": 1.268,
+    "sea_harvest_t": 8238.125,
+    "sea_to_city_t": 21.9,
+    "sea_export_t": 8216.225,
+    "imports_t": 476.153,
+    "sea_stock_end_t": 58.8
+   },
+   {
+    "month": 6.0,
+    "greenhouse_t": 27.918,
+    "vertical_farm_t": 1.227,
+    "sea_harvest_t": 0.0,
+    "sea_to_city_t": 0.0,
+    "sea_export_t": 0.0,
+    "imports_t": 462.674,
+    "sea_stock_end_t": 51.6
+   },
+   {
+    "month": 7.0,
+    "greenhouse_t": 26.892,
+    "vertical_farm_t": 1.268,
+    "sea_harvest_t": 0.0,
+    "sea_to_city_t": 0.0,
+    "sea_export_t": 0.0,
+    "imports_t": 480.053,
+    "sea_stock_end_t": 44.16
+   },
+   {
+    "month": 8.0,
+    "greenhouse_t": 27.508,
+    "vertical_farm_t": 1.268,
+    "sea_harvest_t": 0.0,
+    "sea_to_city_t": 0.0,
+    "sea_export_t": 0.0,
+    "imports_t": 479.438,
+    "sea_stock_end_t": 36.72
+   },
+   {
+    "month": 9.0,
+    "greenhouse_t": 20.939,
+    "vertical_farm_t": 1.227,
+    "sea_harvest_t": 0.0,
+    "sea_to_city_t": 0.0,
+    "sea_export_t": 0.0,
+    "imports_t": 469.654,
+    "sea_stock_end_t": 29.52
+   },
+   {
+    "month": 10.0,
+    "greenhouse_t": 20.528,
+    "vertical_farm_t": 1.268,
+    "sea_harvest_t": 0.0,
+    "sea_to_city_t": 0.0,
+    "sea_export_t": 0.0,
+    "imports_t": 486.417,
+    "sea_stock_end_t": 22.08
+   },
+   {
+    "month": 11.0,
+    "greenhouse_t": 16.423,
+    "vertical_farm_t": 1.227,
+    "sea_harvest_t": 0.0,
+    "sea_to_city_t": 0.0,
+    "sea_export_t": 0.0,
+    "imports_t": 474.17,
+    "sea_stock_end_t": 14.88
+   },
+   {
+    "month": 12.0,
+    "greenhouse_t": 13.959,
+    "vertical_farm_t": 1.268,
+    "sea_harvest_t": 0.0,
+    "sea_to_city_t": 0.0,
+    "sea_export_t": 0.0,
+    "imports_t": 492.986,
+    "sea_stock_end_t": 7.44
+   }
+  ]
+ },
+ "stocks": {
+  "fc2f-s-hub": {
+   "quantityName": "food held in the cold store",
+   "opening": 57.342,
+   "closing": 57.342,
+   "unit": "t",
+   "capacity": "120 t",
+   "basis": "three days of city supply plus salted sea mustard, which peaks at 108.7 t in May; simulated as a repeating yearly cycle",
+   "openingAt": "1 January 00:00",
+   "closingAt": "31 December 24:00"
+  }
+ },
+ "flows": {
+  "fc2f-f-greenhouse": {
+   "source": "FC2F-greenhouses",
+   "target": "FC2F-market-hall",
+   "system": "food",
+   "quantityName": "greenhouse vegetables",
+   "value": 272.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "34 kg/m2/year, 0.15 Gcal/t"
+  },
+  "fc2f-fe-greenhouse": {
+   "source": "FC2F-greenhouses",
+   "target": "FC2F-market-hall",
+   "system": "food energy",
+   "quantityName": "food energy in greenhouse vegetables",
+   "value": 40.8,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "34 kg/m2/year, 0.15 Gcal/t"
+  },
+  "fc2f-f-vertical-farm": {
+   "source": "FC2F-vertical-farm",
+   "target": "FC2F-market-hall",
+   "system": "food",
+   "quantityName": "vertical farm leafy greens",
+   "value": 14.925,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "59.7 kg per lit m2 per year, 0.15 Gcal/t"
+  },
+  "fc2f-fe-vertical-farm": {
+   "source": "FC2F-vertical-farm",
+   "target": "FC2F-market-hall",
+   "system": "food energy",
+   "quantityName": "food energy in vertical farm leafy greens",
+   "value": 2.239,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "59.7 kg per lit m2 per year, 0.15 Gcal/t"
+  },
+  "fc2f-f-sea-city": {
+   "source": "FC2F-sea-farm",
+   "target": "FC2F-market-hall",
+   "system": "food",
+   "quantityName": "sea mustard for the city",
+   "value": 87.6,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "20 g/person/day (ASSUMPTION), 0.45 Gcal/t"
+  },
+  "fc2f-fe-sea-city": {
+   "source": "FC2F-sea-farm",
+   "target": "FC2F-market-hall",
+   "system": "food energy",
+   "quantityName": "food energy in sea mustard for the city",
+   "value": 39.42,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "20 g/person/day (ASSUMPTION), 0.45 Gcal/t"
+  },
+  "fc2f-f-sea-export": {
+   "source": "FC2F-sea-farm",
+   "target": "FC2F-seaweed-buyers",
+   "system": "food",
+   "quantityName": "sea mustard sold on the mainland",
+   "value": 32864.9,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "1225 ha x 26.9 t/ha minus the city's share; landed on the mainland, not on the platforms"
+  },
+  "fc2f-fe-sea-export": {
+   "source": "FC2F-sea-farm",
+   "target": "FC2F-seaweed-buyers",
+   "system": "food energy",
+   "quantityName": "food energy in sea mustard sold on the mainland",
+   "value": 14789.205,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "1225 ha x 26.9 t/ha minus the city's share; landed on the mainland, not on the platforms"
+  },
+  "fc2f-f-imports": {
+   "source": "FC2F-wholesale-markets",
+   "target": "FC2F-market-hall",
+   "system": "food",
+   "quantityName": "food bought from the mainland",
+   "value": 5696.875,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "city supply minus what the city grows"
+  },
+  "fc2f-fe-imports": {
+   "source": "FC2F-wholesale-markets",
+   "target": "FC2F-market-hall",
+   "system": "food energy",
+   "quantityName": "food energy in food bought from the mainland",
+   "value": 9680.261,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "city supply minus what the city grows"
+  },
+  "fc2f-f-supply": {
+   "source": "FC2F-market-hall",
+   "target": "FC2F-buildings",
+   "system": "food",
+   "quantityName": "food supplied to homes, restaurants and shops",
+   "value": 6071.4,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "1.39 kg and 2229 kcal per person per day: eaten plus wasted"
+  },
+  "fc2f-fe-supply": {
+   "source": "FC2F-market-hall",
+   "target": "FC2F-buildings",
+   "system": "food energy",
+   "quantityName": "food energy in food supplied to homes, restaurants and shops",
+   "value": 9762.72,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "1.39 kg and 2229 kcal per person per day: eaten plus wasted"
+  },
+  "fc2f-f-waste": {
+   "source": "FC2F-buildings",
+   "target": "FC2F-waste-rooms",
+   "system": "food",
+   "quantityName": "food waste",
+   "value": 1253.4,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "waste design: 1,113.0 t in food bins + 140.4 t in general bags; 0.8 Gcal/t (ASSUMPTION)"
+  },
+  "fc2f-fe-waste": {
+   "source": "FC2F-buildings",
+   "target": "FC2F-waste-rooms",
+   "system": "food energy",
+   "quantityName": "food energy in food waste",
+   "value": 1002.72,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "waste design: 1,113.0 t in food bins + 140.4 t in general bags; 0.8 Gcal/t (ASSUMPTION)"
+  },
+  "fc2f-f-w-greenhouses": {
+   "source": "FC2F-reclaimed-tanks",
+   "target": "FC2F-greenhouses",
+   "system": "water",
+   "quantityName": "reclaimed water for irrigation",
+   "value": 4080.0,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "15.0 L per kg of produce"
+  },
+  "fc2f-f-el-greenhouses": {
+   "source": "FC2F-switchgear",
+   "target": "FC2F-greenhouses",
+   "system": "electricity",
+   "quantityName": "greenhouses electricity",
+   "value": 80.0,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "10 kWh/m2/year for pumps and fans (ASSUMPTION)"
+  },
+  "fc2f-f-w-vertical-farm": {
+   "source": "FC2F-reclaimed-tanks",
+   "target": "FC2F-vertical-farm",
+   "system": "water",
+   "quantityName": "reclaimed water for irrigation",
+   "value": 246.263,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "16.5 L per kg of produce"
+  },
+  "fc2f-f-el-vertical-farm": {
+   "source": "FC2F-switchgear",
+   "target": "FC2F-vertical-farm",
+   "system": "electricity",
+   "quantityName": "vertical farm electricity",
+   "value": 149.25,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "10 kWh per kg for lights, cooling and pumps"
+  },
+  "fc2f-f-ht-greenhouses": {
+   "source": "FC2F-biogas-engine",
+   "target": "FC2F-greenhouses",
+   "system": "heat",
+   "quantityName": "spare engine heat for winter heating",
+   "value": 800.0,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "100 kWh/m2/year (ASSUMPTION)"
+  }
+ },
+ "boundaryExchanges": {
+  "FC2F-x-f-eaten": {
+   "asset": "FC2F-buildings",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "food eaten; leaves as breath, heat and to the sewer",
+   "value": 4818.0,
+   "unit": "t/year",
+   "period": "total over the year",
+   "basis": "1.10 kg/person/day (ASSUMPTION)"
+  },
+  "FC2F-x-fe-eaten": {
+   "asset": "FC2F-buildings",
+   "direction": "outflow",
+   "system": "food energy",
+   "quantityName": "food energy eaten and metabolised",
+   "value": 8760.0,
+   "unit": "Gcal/year",
+   "period": "total over the year",
+   "basis": "2,000 kcal/person/day (ASSUMPTION)"
+  },
+  "FC2F-x-w-greenhouses-produce": {
+   "asset": "FC2F-greenhouses",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water built into produce",
+   "value": 258.4,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "95 % of fresh mass (ASSUMPTION); leaves as food"
+  },
+  "FC2F-x-w-greenhouses-transpired": {
+   "asset": "FC2F-greenhouses",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water transpired and vented",
+   "value": 3821.6,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "irrigation minus water in produce"
+  },
+  "FC2F-x-el-greenhouses-use": {
+   "asset": "FC2F-greenhouses",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 80.0,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat"
+  },
+  "FC2F-x-w-vertical-farm-produce": {
+   "asset": "FC2F-vertical-farm",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water built into produce",
+   "value": 14.179,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "95 % of fresh mass (ASSUMPTION); leaves as food"
+  },
+  "FC2F-x-w-vertical-farm-transpired": {
+   "asset": "FC2F-vertical-farm",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water transpired and vented",
+   "value": 232.084,
+   "unit": "m3/year",
+   "period": "total over the year",
+   "basis": "irrigation minus water in produce"
+  },
+  "FC2F-x-el-vertical-farm-use": {
+   "asset": "FC2F-vertical-farm",
+   "direction": "outflow",
+   "system": "electricity",
+   "quantityName": "electricity dissipated as heat",
+   "value": 149.25,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all end-use electricity ends as low-grade heat"
+  },
+  "FC2F-x-ht-greenhouses-loss": {
+   "asset": "FC2F-greenhouses",
+   "direction": "outflow",
+   "system": "heat",
+   "quantityName": "heat lost through the glazing",
+   "value": 800.0,
+   "unit": "MWh/year",
+   "period": "total over the year",
+   "basis": "all heating ends as loss to the air"
+  }
+ },
+ "offsiteRecords": [],
+ "unresolved": [
+  {
+   "id": "fc2f-u-sea-lease",
+   "asset": "FC2F-sea-farm",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "sea area that can be leased and its real yield",
+   "unit": "ha",
+   "reason": "no site survey, licence or carrying-capacity study; the yield is a 1980s national figure for sea mustard; K1 rests on it"
+  },
+  {
+   "id": "fc2f-u-seaweed-market",
+   "asset": "FC2F-seaweed-buyers",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "sea mustard the market will take",
+   "unit": "t/year",
+   "reason": "no market study for 32865 t/year; unsold harvest would not count as food"
+  },
+  {
+   "id": "fc2f-u-sea-inputs",
+   "asset": "FC2F-sea-farm",
+   "direction": "inflow",
+   "system": "nutrients and light",
+   "quantity": "nitrogen, phosphorus and sunlight taken up by the seaweed",
+   "unit": "t/year",
+   "reason": "not modelled, so the off-site farm's balance is not closed"
+  },
+  {
+   "id": "fc2f-u-farm-nutrients",
+   "asset": "FC2F-greenhouses",
+   "direction": "inflow",
+   "system": "nutrients",
+   "quantity": "fertiliser for the greenhouses and vertical farm; the waste design's compost and press liquor could supply it",
+   "unit": "t/year",
+   "reason": "no nutrient model"
+  },
+  {
+   "id": "fc2f-u-carbon",
+   "asset": "FC2F-greenhouses",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "carbon dioxide fixed into produce",
+   "unit": "t/year",
+   "reason": "about 5 % of produce mass is dry matter made from air; not estimated"
+  },
+  {
+   "id": "fc2f-u-imports-upstream",
+   "asset": "FC2F-wholesale-markets",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "land, water and energy behind imported food",
+   "unit": "various",
+   "reason": "the mainland food chain is outside the model"
+  },
+  {
+   "id": "fc2f-u-store-electricity",
+   "asset": "FC2F-market-hall",
+   "direction": "inflow",
+   "system": "electricity",
+   "quantity": "refrigeration electricity",
+   "unit": "MWh/year",
+   "reason": "taken as part of the shops and services electricity already in the energy design; not separated"
+  },
+  {
+   "id": "fc2f-u-food-energy-stock",
+   "asset": "FC2F-market-hall",
+   "direction": "inflow",
+   "system": "food energy",
+   "quantity": "food energy held in the cold store",
+   "unit": "Gcal",
+   "reason": "the stock is recorded in tonnes only; it opens and closes at the same level, so the yearly balance is unaffected"
+  },
+  {
+   "id": "fc2f-u-drinks",
+   "asset": "FC2F-buildings",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "drinks and water in cooking",
+   "unit": "t/year",
+   "reason": "left out of the food mass; drinking water is in the water design"
+  }
+ ],
+ "schemaLimitations": [
+  "A relationship carries one system, so each food transfer runs on two links: fresh mass and food energy.",
+  "Capacities, yields, areas and harvest months have no field in the model; they are in design.capacities and each flow's basis.",
+  "The switchgear, reclaimed water tanks, biogas engine and waste rooms are assets of the other designs repeated here under food IDs so the graph imports on its own; an integrated model should merge them.",
+  "boundaryExchange can only point at an on-site asset, so what the off-site sea farm takes from the sea is under unresolved, not in the graph.",
+  "Stocks of materials built into the greenhouses and farm are outside this single-system food model."
+ ],
+ "assumptions": [
+  {
+   "item": "diet",
+   "value": "2,000 kcal and 1.10 kg of solid food eaten per person per day",
+   "type": "assumption",
+   "note": "the survey items listed in S2 sum to 0.83 kg; +15 % is tested"
+  },
+  {
+   "item": "vegetables",
+   "value": "158.2 g fresh vegetables + 117.3 g kimchi per person per day",
+   "type": "evidence",
+   "source": "S2"
+  },
+  {
+   "item": "food waste",
+   "value": "1,253.4 t/year at 0.8 Gcal/t",
+   "type": "calculation and assumption",
+   "source": "S4"
+  },
+  {
+   "item": "greenhouse",
+   "value": "34 kg/m2/year, 15 L/kg; electricity 10 and heat 100 kWh/m2/year",
+   "type": "evidence and assumption",
+   "source": "S1; electricity and heat assumed",
+   "note": "the yield is for Dutch lettuce; no Busan crop model"
+  },
+  {
+   "item": "vertical farm",
+   "value": "59.7 kg per lit m2 per year, 10 kWh/kg, 16.5 L/kg",
+   "type": "evidence",
+   "source": "S1"
+  },
+  {
+   "item": "food energy",
+   "value": "vegetables 0.15, sea mustard 0.45 Gcal/t",
+   "type": "assumption",
+   "note": "recalled food-table values"
+  },
+  {
+   "item": "sea farm",
+   "value": "26.9 t/ha, harvest February to May",
+   "type": "evidence and assumption",
+   "source": "S3",
+   "note": "the source does not say wet or dry; taken as wet"
+  },
+  {
+   "item": "city seaweed intake",
+   "value": "20 g wet per person per day",
+   "type": "assumption"
+  },
+  {
+   "item": "hard year",
+   "value": "{\"sea_scale\": 0.7, \"gh_scale\": 0.85, \"demand_scale\": 1.05}",
+   "type": "assumption"
+  }
+ ],
+ "sources": {
+  "S1": "Review of vertical farm and greenhouse lettuce performance, Agronomy for Sustainable Development 2025 (vertical farm mean 59.7 kg/m2/yr, 7.7-12.5 kWh/kg, median 60.7 g/L; unlit high-tech greenhouse about 34 kg/m2/yr, 68.5 g/L): https://link.springer.com/article/10.1007/s13593-025-01055-w",
+  "S2": "Lee, Duffey & Popkin, South Korean diet shifts 1998-2009 from the national nutrition survey (2009: fresh vegetables 158.2, kimchi 117.3, white rice 178.4 g/person/day): https://pmc.ncbi.nlm.nih.gov/articles/PMC3775464",
+  "S3": "FAO Regional Seafarming Resources Atlas, Republic of Korea, 1986-1988 figures (Undaria 26.9 t/ha on 11,369 ha, floating rope method): https://www.fao.org/4/AB708E/AB708E04.htm",
+  "S4": "Waste design for the same city: ../waste/ledger.json (food waste, biogas electricity surplus 612 MWh typical and 338 MWh hard year, spare heat 1,063 MWh)",
+  "S5": "Water design: ../water/ledger.json (surplus reclaimed water 144,938 m3/year). Energy design: ../energy/ledger.json (roofs 31,500 m2, 65 % under solar panels; 12.6 ha limit for floating solar)"
+ },
+ "crossSystem": {
+  "energy": "Uses 229 MWh/year of electricity that the energy design did not plan for; it is covered by the waste engine's surplus, even in that design's hard year. Greenhouses take 8000 m2 of roof the energy design left free. Nothing in ../energy was changed.",
+  "water": "Takes 4326 m3/year of the 144938 m3 of reclaimed water otherwise sent to the outfall. Greenhouse roofs still shed rain to the cistern. Nothing in ../water was changed.",
+  "waste": "Takes 800 of the 1063 MWh/year of spare engine heat. Sends the same 1253.4 t/year of food waste the waste design assumed. Nothing in ../waste was changed."
+ },
+ "validation": {
+  "physical": "check.py closes fresh mass and food energy on the market hall and the buildings and across the boundary, water on the greenhouses and vertical farm, and electricity and heat on each grower; see checks.txt",
+  "performanceEvidence": "supply works out at 1.39 kg and 2229 kcal per person per day; on-platform yields are literature means, not a Busan crop model; the sea farm yield is an old national average. No measured site data was used.",
+  "hardYear": {
+   "definition": {
+    "sea_scale": 0.7,
+    "gh_scale": 0.85,
+    "demand_scale": 1.05
+   },
+   "net": 166.1,
+   "netPct": 1.62,
+   "platformVegSharePct": 19.425
+  },
+  "sensitivity": {
+   "no_sea_farm": {
+    "net_gcal": -9719.681,
+    "net_pct": -99.559,
+    "import_t": 5784.475,
+    "export_t": 0.0,
+    "platform_veg_share_pct": 23.778,
+    "electricity_mwh": 229.25
+   },
+   "sea_farm_within_12.6_ha": {
+    "net_gcal": -9567.158,
+    "net_pct": -97.997,
+    "import_t": 5696.875,
+    "export_t": 251.34,
+    "platform_veg_share_pct": 23.778,
+    "electricity_mwh": 229.25
+   },
+   "sea_yield_minus_50pct": {
+    "net_gcal": -2305.369,
+    "net_pct": -23.614,
+    "import_t": 5696.875,
+    "export_t": 16388.65,
+    "platform_veg_share_pct": 23.778,
+    "electricity_mwh": 229.25
+   },
+   "sea_yield_doubled": {
+    "net_gcal": 19937.569,
+    "net_pct": 204.221,
+    "import_t": 5696.875,
+    "export_t": 65817.4,
+    "platform_veg_share_pct": 23.778,
+    "electricity_mwh": 229.25
+   },
+   "diet_plus_15pct": {
+    "net_gcal": 3644.536,
+    "net_pct": 32.462,
+    "import_t": 6594.445,
+    "export_t": 32851.76,
+    "platform_veg_share_pct": 20.676,
+    "electricity_mwh": 229.25
+   },
+   "no_vertical_farm": {
+    "net_gcal": 5106.705,
+    "net_pct": 52.308,
+    "import_t": 5711.8,
+    "export_t": 32864.9,
+    "platform_veg_share_pct": 22.541,
+    "electricity_mwh": 80.0
+   },
+   "no_greenhouses": {
+    "net_gcal": 5068.144,
+    "net_pct": 51.913,
+    "import_t": 5968.875,
+    "export_t": 32864.9,
+    "platform_veg_share_pct": 1.237,
+    "electricity_mwh": 149.25
+   }
+  },
+  "spatial": "greenhouses 8000 m2 of roof, vertical farm 75 m2 of floor; the sea farm is 1225 ha, 194 times the platforms. Roof loading, greenhouse shading of solar panels and the sea farm site are not checked.",
+  "socioEconomic": "no cost was estimated. Sea-use rights, effects on existing seaweed growers, the market for the harvest, food safety rules for reclaimed water and residents' food preferences are not assessed.",
+  "notDone": [
+   "official DTDL parser validation",
+   "Azure Digital Twins import",
+   "crop and seaweed growth models",
+   "nutrient balance",
+   "protein and micronutrient adequacy",
+   "cost estimate",
+   "structural check of roofs"
+  ]
+ }
+}

@@ -1,0 +1,845 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId as flowsTo_id.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "FC2F-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "the 6.3 ha of floating platforms in Busan North Port, hull to rooftop; the sea farm off Gijang, the wholesale markets and the seaweed buyers are outside",
+    "period": "typical year, 1 January 00:00 to 31 December 24:00 (365 days), first full operating year",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2f-s-hub": true
+    },
+    "flowIds": {
+     "fc2f-f-greenhouse": true,
+     "fc2f-fe-greenhouse": true,
+     "fc2f-f-vertical-farm": true,
+     "fc2f-fe-vertical-farm": true,
+     "fc2f-f-sea-city": true,
+     "fc2f-fe-sea-city": true,
+     "fc2f-f-imports": true,
+     "fc2f-fe-imports": true,
+     "fc2f-f-supply": true,
+     "fc2f-fe-supply": true,
+     "fc2f-f-waste": true,
+     "fc2f-fe-waste": true,
+     "fc2f-f-w-greenhouses": true,
+     "fc2f-f-el-greenhouses": true,
+     "fc2f-f-w-vertical-farm": true,
+     "fc2f-f-el-vertical-farm": true,
+     "fc2f-f-ht-greenhouses": true
+    }
+   },
+   {
+    "$dtId": "FC2F-platforms",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platforms (three linked platforms, 6.3 ha)",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2F-greenhouses",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop greenhouses on roofs left free of solar panels (8,000 m2)",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2F-vertical-farm",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Vertical farm in the podium (250 m2 of lit growing shelves)",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2F-market-hall",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Market hall with cold store and receiving dock",
+    "system": "food",
+    "stock": {
+     "fc2f-s-hub": {
+      "quantityName": "food held in the cold store",
+      "opening": 57.342,
+      "closing": 57.342,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "FC2F-buildings",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "City homes, restaurants and shops (12,000 people)",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2F-waste-rooms",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Food bins and waste rooms feeding the digester and transfer station (waste design assets)",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2F-reclaimed-tanks",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Reclaimed water tanks (water design asset FC2W-reclaimed-tanks)",
+    "system": "water"
+   },
+   {
+    "$dtId": "FC2F-biogas-engine",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Biogas engine with heat recovery (waste design asset FC2S-biogas-engine)",
+    "system": "waste"
+   },
+   {
+    "$dtId": "FC2F-switchgear",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Platform 22.9 kV switchgear ring and transformers (energy design asset FC2E-switchgear)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "FC2F-sea-farm",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Leased sea mustard rope farm off the Gijang coast (1,225 ha)",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2F-wholesale-markets",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Busan wholesale produce, grain, meat and fish markets",
+    "system": "food"
+   },
+   {
+    "$dtId": "FC2F-seaweed-buyers",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland seaweed processors and buyers",
+    "system": "food"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "FC2F-rel-f-greenhouse",
+    "$sourceId": "FC2F-greenhouses",
+    "$targetId": "FC2F-market-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Greenhouses to market hall",
+    "system": "food",
+    "flow": {
+     "fc2f-f-greenhouse": {
+      "quantityName": "greenhouse vegetables",
+      "value": 272.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-fe-greenhouse",
+    "$sourceId": "FC2F-greenhouses",
+    "$targetId": "FC2F-market-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Greenhouses to market hall (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-greenhouse": {
+      "quantityName": "food energy in greenhouse vegetables",
+      "value": 40.8,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-vertical-farm",
+    "$sourceId": "FC2F-vertical-farm",
+    "$targetId": "FC2F-market-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm to market hall",
+    "system": "food",
+    "flow": {
+     "fc2f-f-vertical-farm": {
+      "quantityName": "vertical farm leafy greens",
+      "value": 14.925,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-fe-vertical-farm",
+    "$sourceId": "FC2F-vertical-farm",
+    "$targetId": "FC2F-market-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm to market hall (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-vertical-farm": {
+      "quantityName": "food energy in vertical farm leafy greens",
+      "value": 2.239,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-sea-city",
+    "$sourceId": "FC2F-sea-farm",
+    "$targetId": "FC2F-market-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Sea farm to market hall",
+    "system": "food",
+    "flow": {
+     "fc2f-f-sea-city": {
+      "quantityName": "sea mustard for the city",
+      "value": 87.6,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-fe-sea-city",
+    "$sourceId": "FC2F-sea-farm",
+    "$targetId": "FC2F-market-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Sea farm to market hall (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-sea-city": {
+      "quantityName": "food energy in sea mustard for the city",
+      "value": 39.42,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-sea-export",
+    "$sourceId": "FC2F-sea-farm",
+    "$targetId": "FC2F-seaweed-buyers",
+    "$relationshipName": "flowsTo",
+    "name": "Sea farm to mainland buyers",
+    "system": "food",
+    "flow": {
+     "fc2f-f-sea-export": {
+      "quantityName": "sea mustard sold on the mainland",
+      "value": 32864.9,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-fe-sea-export",
+    "$sourceId": "FC2F-sea-farm",
+    "$targetId": "FC2F-seaweed-buyers",
+    "$relationshipName": "flowsTo",
+    "name": "Sea farm to mainland buyers (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-sea-export": {
+      "quantityName": "food energy in sea mustard sold on the mainland",
+      "value": 14789.205,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-imports",
+    "$sourceId": "FC2F-wholesale-markets",
+    "$targetId": "FC2F-market-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Wholesale markets to market hall",
+    "system": "food",
+    "flow": {
+     "fc2f-f-imports": {
+      "quantityName": "food bought from the mainland",
+      "value": 5696.875,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-fe-imports",
+    "$sourceId": "FC2F-wholesale-markets",
+    "$targetId": "FC2F-market-hall",
+    "$relationshipName": "flowsTo",
+    "name": "Wholesale markets to market hall (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-imports": {
+      "quantityName": "food energy in food bought from the mainland",
+      "value": 9680.261,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-supply",
+    "$sourceId": "FC2F-market-hall",
+    "$targetId": "FC2F-buildings",
+    "$relationshipName": "flowsTo",
+    "name": "Market hall to buildings",
+    "system": "food",
+    "flow": {
+     "fc2f-f-supply": {
+      "quantityName": "food supplied to homes, restaurants and shops",
+      "value": 6071.4,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-fe-supply",
+    "$sourceId": "FC2F-market-hall",
+    "$targetId": "FC2F-buildings",
+    "$relationshipName": "flowsTo",
+    "name": "Market hall to buildings (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-supply": {
+      "quantityName": "food energy in food supplied to homes, restaurants and shops",
+      "value": 9762.72,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-waste",
+    "$sourceId": "FC2F-buildings",
+    "$targetId": "FC2F-waste-rooms",
+    "$relationshipName": "flowsTo",
+    "name": "Buildings to food bins",
+    "system": "food",
+    "flow": {
+     "fc2f-f-waste": {
+      "quantityName": "food waste",
+      "value": 1253.4,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-rel-fe-waste",
+    "$sourceId": "FC2F-buildings",
+    "$targetId": "FC2F-waste-rooms",
+    "$relationshipName": "flowsTo",
+    "name": "Buildings to food bins (food energy)",
+    "system": "food energy",
+    "flow": {
+     "fc2f-fe-waste": {
+      "quantityName": "food energy in food waste",
+      "value": 1002.72,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-x-f-eaten",
+    "$sourceId": "FC2F-boundary",
+    "$targetId": "FC2F-buildings",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "food eaten; leaves as breath, heat and to the sewer",
+    "value": 4818.0,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "FC2F-x-fe-eaten",
+    "$sourceId": "FC2F-boundary",
+    "$targetId": "FC2F-buildings",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food energy",
+    "quantityName": "food energy eaten and metabolised",
+    "value": 8760.0,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-w-greenhouses",
+    "$sourceId": "FC2F-reclaimed-tanks",
+    "$targetId": "FC2F-greenhouses",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed tanks to greenhouses",
+    "system": "water",
+    "flow": {
+     "fc2f-f-w-greenhouses": {
+      "quantityName": "reclaimed water for irrigation",
+      "value": 4080.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-x-w-greenhouses-produce",
+    "$sourceId": "FC2F-boundary",
+    "$targetId": "FC2F-greenhouses",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "water built into produce",
+    "value": 258.4,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2F-x-w-greenhouses-transpired",
+    "$sourceId": "FC2F-boundary",
+    "$targetId": "FC2F-greenhouses",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "water transpired and vented",
+    "value": 3821.6,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-el-greenhouses",
+    "$sourceId": "FC2F-switchgear",
+    "$targetId": "FC2F-greenhouses",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to greenhouses",
+    "system": "electricity",
+    "flow": {
+     "fc2f-f-el-greenhouses": {
+      "quantityName": "greenhouses electricity",
+      "value": 80.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-x-el-greenhouses-use",
+    "$sourceId": "FC2F-boundary",
+    "$targetId": "FC2F-greenhouses",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 80.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-w-vertical-farm",
+    "$sourceId": "FC2F-reclaimed-tanks",
+    "$targetId": "FC2F-vertical-farm",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed tanks to vertical farm",
+    "system": "water",
+    "flow": {
+     "fc2f-f-w-vertical-farm": {
+      "quantityName": "reclaimed water for irrigation",
+      "value": 246.263,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-x-w-vertical-farm-produce",
+    "$sourceId": "FC2F-boundary",
+    "$targetId": "FC2F-vertical-farm",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "water built into produce",
+    "value": 14.179,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2F-x-w-vertical-farm-transpired",
+    "$sourceId": "FC2F-boundary",
+    "$targetId": "FC2F-vertical-farm",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "water transpired and vented",
+    "value": 232.084,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-el-vertical-farm",
+    "$sourceId": "FC2F-switchgear",
+    "$targetId": "FC2F-vertical-farm",
+    "$relationshipName": "flowsTo",
+    "name": "Switchgear to vertical farm",
+    "system": "electricity",
+    "flow": {
+     "fc2f-f-el-vertical-farm": {
+      "quantityName": "vertical farm electricity",
+      "value": 149.25,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-x-el-vertical-farm-use",
+    "$sourceId": "FC2F-boundary",
+    "$targetId": "FC2F-vertical-farm",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat",
+    "value": 149.25,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2F-rel-f-ht-greenhouses",
+    "$sourceId": "FC2F-biogas-engine",
+    "$targetId": "FC2F-greenhouses",
+    "$relationshipName": "flowsTo",
+    "name": "Biogas engine to greenhouses",
+    "system": "heat",
+    "flow": {
+     "fc2f-f-ht-greenhouses": {
+      "quantityName": "spare engine heat for winter heating",
+      "value": 800.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "FC2F-x-ht-greenhouses-loss",
+    "$sourceId": "FC2F-boundary",
+    "$targetId": "FC2F-greenhouses",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "heat",
+    "quantityName": "heat lost through the glazing",
+    "value": 800.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "FC2F-in-greenhouses",
+    "$sourceId": "FC2F-platforms",
+    "$targetId": "FC2F-greenhouses",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2F-in-vertical-farm",
+    "$sourceId": "FC2F-platforms",
+    "$targetId": "FC2F-vertical-farm",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2F-in-market-hall",
+    "$sourceId": "FC2F-platforms",
+    "$targetId": "FC2F-market-hall",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2F-in-buildings",
+    "$sourceId": "FC2F-platforms",
+    "$targetId": "FC2F-buildings",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2F-in-waste-rooms",
+    "$sourceId": "FC2F-platforms",
+    "$targetId": "FC2F-waste-rooms",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2F-in-reclaimed-tanks",
+    "$sourceId": "FC2F-platforms",
+    "$targetId": "FC2F-reclaimed-tanks",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2F-in-biogas-engine",
+    "$sourceId": "FC2F-platforms",
+    "$targetId": "FC2F-biogas-engine",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2F-in-switchgear",
+    "$sourceId": "FC2F-platforms",
+    "$targetId": "FC2F-switchgear",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "FC2F-bounded",
+    "$sourceId": "FC2F-platforms",
+    "$targetId": "FC2F-boundary",
+    "$relationshipName": "boundedBy"
+   }
+  ]
+ }
+}
