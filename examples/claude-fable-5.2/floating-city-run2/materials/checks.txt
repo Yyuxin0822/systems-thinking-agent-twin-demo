@@ -1,0 +1,69 @@
+== Structure and model references ==
+PASS          graph carries the agreed model definitions unchanged
+PASS          file envelope version 1.0.0
+PASS          twin IDs unique and prefixed | 14 twins
+PASS          every twin uses an exact model ID
+PASS          exactly one boundary, isEnvironment true
+PASS          twins have only declared properties
+PASS          every twin is a named physical asset | platforms; hulls; buildings; city-plant; repair-centre; materials-bank; waste-plant; switchgear; reef-frames; manufacturers; salvage-dealers; reprocessors; disposal-sites
+PASS          relationship IDs unique | 26 relationships
+PASS          relationship endpoints exist
+PASS          relationship names declared
+PASS          flowsTo properties as declared
+PASS          boundaryExchange properties as declared
+PASS          containment and boundedBy carry no custom properties
+PASS          site twin bounded by the boundary; containment is one level, no cycles
+PASS          boundary exchanges run from the boundary to on-site assets
+PASS          site twin holds no stocks or flows
+PASS          flow entries well formed: name, positive finite value, unit | 19 flows
+PASS          stock entries well formed: name, opening, closing, unit | 6 stocks
+PASS          stock and flow IDs unique across the graph
+PASS          exchange values finite and positive | 0 exchanges
+PASS          boundary stockIds = all on-site stocks
+PASS          boundary flowIds = all flows with an end inside
+PASS          one flow unit and stock unit per system
+PASS          stocks sit on assets, not on the site twin; the one off-site stock is the reef
+
+== Ledger and results agreement ==
+PASS          ledger flows match graph
+PASS          ledger stocks match graph
+PASS          ledger exchanges match graph
+PASS          every stock has opening and closing times and a capacity in the ledger
+PASS          stock levels within capacity
+PASS          unresolved records carry id, asset, direction, system, quantity, unit and reason | 8 records
+PASS          graph flows equal simulation results | 11 flows compared
+PASS          ledger K1 equals secondary returned + mineral grown - primary drawn in the graph | 274.052 t
+PASS          off-site records carry values and units | 2 records
+
+== Balances (total over the year; inflow - outflow = closing stock - opening stock) ==
+PASS          mass: hulls | in 80.325, out 80.325, stock change +0.000, residual +0.0000 t
+PASS          mass: buildings and their contents | in 4329.170, out 4329.170, stock change +0.000, residual +0.0000 t
+PASS          mass: city plant | in 170.331, out 170.331, stock change +0.000, residual +0.0000 t
+PASS          mass: repair centre | in 360.000, out 360.000, stock change +0.000, residual +0.0000 t
+PASS          mass: materials bank | in 2779.476, out 2779.476, stock change +0.000, residual +0.0000 t
+PASS          whole city: goods and building materials bought = packaging to the waste plant + material sent for recycling + residual + stock change | in 4038.758, out 4038.758, stock change +0.000, residual +0.0000 t
+PASS          reef stock growth = electricity x 0.45 kg/kWh, and equals the off-site seawater record | 765.0 t from 1700 MWh
+PASS          material installed in maintenance = material removed
+PASS          floating check recomputed from exported stocks | 5.77 m
+NOT CHECKED   mass on the waste plant (closed in the waste design); electricity on the switchgear (closed in the energy design); balances of the suppliers, reprocessors and disposal sites; material type by type
+
+== Performance against evidence and requirements ==
+PASS          built stock per person within 10-60 t | 30.0 t
+PASS          K1 net-positive, ordinary year, >= +10 % | +274 t, +10.9 % of primary material drawn
+EXPECTED FAIL K2 net-positive, hard year | -465 t, -16.3 %
+EXPECTED FAIL K3 net-positive without growing mineral | -491 t
+PASS          K4 energy margin of all five designs stays >= +10 % in an ordinary year | 1700 of 4315 MWh spare used, 12.2 % left
+PASS          K5 reef mesh no larger than the platforms | 25500 of 63000 m2
+PASS          K6 at least 70 % of discarded durables and removed material kept from disposal | 76.3 %
+PASS          K8 draft within the assumed hull | 5.77 of 6.0 m
+UNTESTED      K9 harbour use, ecology and supply of salvaged material; what reprocessors actually recycle; strength and value of the grown mineral
+EXPECTED FAIL sensitivity no_accretion stays net-positive | -491 t (-19.5 %)
+PASS          sensitivity accretion_at_laboratory_1.07_kg_kwh stays net-positive | +1328 t (+52.8 %)
+EXPECTED FAIL sensitivity secondary_share_40pct stays net-positive | -202 t (-6.8 %)
+EXPECTED FAIL sensitivity goods_plus_15pct stays net-positive | -45 t (-1.6 %)
+EXPECTED FAIL sensitivity goods_recycled_content_0 stays net-positive | -295 t (-9.6 %)
+PASS          sensitivity fitout_life_15_years stays net-positive | +509 t (+19.5 %)
+EXPECTED FAIL sensitivity reprocessors_recycle_85pct_of_what_they_get stays net-positive | -30 t (-1.2 %)
+
+NOT DONE: official DTDL parser validation; import into Azure Digital Twins; structural design; embodied carbon; construction phase; cost; harbour and ecology studies.
+RESULT: 0 unexpected failure(s)
