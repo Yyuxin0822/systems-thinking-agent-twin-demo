@@ -1,0 +1,761 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "glh_garden",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Public garden lake and shoreline restoration assembly",
+        "displayName": "Garden lake shore",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "glh_bank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Regraded native herbaceous bank assembly",
+        "displayName": "Native bank",
+        "system": "habitat",
+        "stock": {
+          "glh_s_bank": {
+            "quantityName": "Accepted native rooted planting units installed in bank",
+            "displayName": "Bank planting units",
+            "opening": 0.0,
+            "closing": 121385.0,
+            "unit": "planting_units"
+          },
+          "glh_s_blanket": {
+            "quantityName": "Installed biodegradable erosion blanket gross product area",
+            "displayName": "Installed blanket area",
+            "opening": 0.0,
+            "closing": 66762.0,
+            "unit": "m2_product"
+          }
+        }
+      },
+      {
+        "$dtId": "glh_bench",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Landward shallow emergent habitat bench assembly",
+        "displayName": "Shallow habitat bench",
+        "system": "habitat",
+        "stock": {
+          "glh_s_bench": {
+            "quantityName": "Accepted native rooted planting units installed in bench",
+            "displayName": "Bench planting units",
+            "opening": 0.0,
+            "closing": 44160.0,
+            "unit": "planting_units"
+          }
+        }
+      },
+      {
+        "$dtId": "glh_buffer",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Native upper-bank meadow buffer assembly",
+        "displayName": "Native meadow buffer",
+        "system": "habitat",
+        "stock": {
+          "glh_s_buffer": {
+            "quantityName": "Accepted native rooted planting units installed in buffer",
+            "displayName": "Buffer planting units",
+            "opening": 0.0,
+            "closing": 73600.0,
+            "unit": "planting_units"
+          }
+        }
+      },
+      {
+        "$dtId": "glh_toe",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Anchored biodegradable toe-module assembly",
+        "displayName": "Biodegradable toe",
+        "system": "toe_modules",
+        "stock": {
+          "glh_s_toe": {
+            "quantityName": "Installed 2 m biodegradable toe modules",
+            "displayName": "Installed toe modules",
+            "opening": 0.0,
+            "closing": 3680.0,
+            "unit": "modules"
+          }
+        }
+      },
+      {
+        "$dtId": "glh_cut",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Existing soil within the proposed excavation prism",
+        "displayName": "Bank excavation prism",
+        "system": "soil",
+        "stock": {
+          "glh_s_cut": {
+            "quantityName": "Soil occupying the calculated excavation prism",
+            "displayName": "Cut-prism soil",
+            "opening": 84272.0,
+            "closing": 0.0,
+            "unit": "m3_in_situ_equivalent"
+          }
+        }
+      },
+      {
+        "$dtId": "glh_staging",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered and bunded temporary soil staging bays",
+        "displayName": "Soil staging bays",
+        "system": "soil",
+        "stock": {
+          "glh_s_staging": {
+            "quantityName": "Excavated project soil in staging bays",
+            "displayName": "Staged excavated soil",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3_in_situ_equivalent"
+          }
+        }
+      },
+      {
+        "$dtId": "glh_lakes",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Existing garden lake water bodies and lake beds",
+        "displayName": "Garden lakes",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "glh_deferred",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Remaining turf bank reaches pending reach-specific design",
+        "displayName": "Deferred bank reaches",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "glh_equipment",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Temporary excavation and sediment-control equipment assembly",
+        "displayName": "Construction equipment",
+        "system": "soil",
+        "stock": {}
+      },
+      {
+        "$dtId": "glh_nursery",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Offsite regional-native plant nursery allocated project lot",
+        "displayName": "Native plant nursery",
+        "system": "habitat",
+        "stock": {
+          "glh_s_nursery": {
+            "quantityName": "Allocated accepted native rooted planting units",
+            "displayName": "Allocated planting units",
+            "opening": 239145.0,
+            "closing": 0.0,
+            "unit": "planting_units"
+          }
+        }
+      },
+      {
+        "$dtId": "glh_supplier",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Offsite erosion-control product supplier allocated project lot",
+        "displayName": "Erosion-control supplier",
+        "system": "toe_modules",
+        "stock": {
+          "glh_s_toe_supplier": {
+            "quantityName": "Allocated 2 m biodegradable toe modules",
+            "displayName": "Allocated toe modules",
+            "opening": 3680.0,
+            "closing": 0.0,
+            "unit": "modules"
+          },
+          "glh_s_blanket_supplier": {
+            "quantityName": "Allocated biodegradable erosion blanket product area",
+            "displayName": "Allocated blanket area",
+            "opening": 66762.0,
+            "closing": 0.0,
+            "unit": "m2_product"
+          }
+        }
+      },
+      {
+        "$dtId": "glh_receiver",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Offsite permitted soil receiving facility allocated project lot",
+        "displayName": "Soil receiving facility",
+        "system": "soil",
+        "stock": {
+          "glh_s_receiver": {
+            "quantityName": "Exported project soil accepted at receiving facility",
+            "displayName": "Received project soil",
+            "opening": 0.0,
+            "closing": 84272.0,
+            "unit": "m3_in_situ_equivalent"
+          }
+        }
+      },
+      {
+        "$dtId": "glh_returns",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Offsite nursery return and plant-residue receiving facility",
+        "displayName": "Plant returns facility",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "glh_boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "Existing 24 ha garden lakes, full 9.2 km shoreline and proposed landward work corridor; garden outer boundary and corridor fit unresolved",
+        "period": "C0-C1: before construction to commissioning of the full proposed package; calendar dates and duration unresolved",
+        "isEnvironment": true,
+        "stockIds": {
+          "glh_s_bank": true,
+          "glh_s_buffer": true,
+          "glh_s_bench": true,
+          "glh_s_cut": true,
+          "glh_s_staging": true,
+          "glh_s_toe": true,
+          "glh_s_blanket": true
+        },
+        "flowIds": {
+          "glh_f_bank": true,
+          "glh_f_buffer": true,
+          "glh_f_bench": true,
+          "glh_f_cut_stage": true,
+          "glh_f_stage_receiver": true,
+          "glh_f_toe": true,
+          "glh_f_blanket": true
+        },
+        "boundarySystemDefinition": {
+          "habitat": {
+            "flowUnit": "planting_units/period",
+            "stockUnit": "planting_units",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "glh_r_bank",
+        "$sourceId": "glh_nursery",
+        "$targetId": "glh_bank",
+        "$relationshipName": "flowsTo",
+        "name": "Accepted nursery planting units delivered and installed in bank",
+        "system": "habitat",
+        "flow": {
+          "glh_f_bank": {
+            "quantityName": "Accepted nursery planting units delivered and installed in bank",
+            "displayName": "Bank planting units",
+            "value": 121385.0,
+            "unit": "planting_units/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "glh_r_buffer",
+        "$sourceId": "glh_nursery",
+        "$targetId": "glh_buffer",
+        "$relationshipName": "flowsTo",
+        "name": "Accepted nursery planting units delivered and installed in buffer",
+        "system": "habitat",
+        "flow": {
+          "glh_f_buffer": {
+            "quantityName": "Accepted nursery planting units delivered and installed in buffer",
+            "displayName": "Buffer planting units",
+            "value": 73600.0,
+            "unit": "planting_units/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "glh_r_bench",
+        "$sourceId": "glh_nursery",
+        "$targetId": "glh_bench",
+        "$relationshipName": "flowsTo",
+        "name": "Accepted nursery planting units delivered and installed in bench",
+        "system": "habitat",
+        "flow": {
+          "glh_f_bench": {
+            "quantityName": "Accepted nursery planting units delivered and installed in bench",
+            "displayName": "Bench planting units",
+            "value": 44160.0,
+            "unit": "planting_units/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "glh_r_cut_stage",
+        "$sourceId": "glh_cut",
+        "$targetId": "glh_staging",
+        "$relationshipName": "flowsTo",
+        "name": "Excavated bank and bench soil to controlled staging",
+        "system": "soil",
+        "flow": {
+          "glh_f_cut_stage": {
+            "quantityName": "Excavated bank and bench soil to controlled staging",
+            "displayName": "Excavated soil",
+            "value": 84272.0,
+            "unit": "m3_in_situ_equivalent/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "glh_r_stage_receiver",
+        "$sourceId": "glh_staging",
+        "$targetId": "glh_receiver",
+        "$relationshipName": "flowsTo",
+        "name": "Project excavated soil exported to receiving facility",
+        "system": "soil",
+        "flow": {
+          "glh_f_stage_receiver": {
+            "quantityName": "Project excavated soil exported to receiving facility",
+            "displayName": "Exported soil",
+            "value": 84272.0,
+            "unit": "m3_in_situ_equivalent/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "glh_r_toe",
+        "$sourceId": "glh_supplier",
+        "$targetId": "glh_toe",
+        "$relationshipName": "flowsTo",
+        "name": "Toe modules delivered and installed",
+        "system": "toe_modules",
+        "flow": {
+          "glh_f_toe": {
+            "quantityName": "Toe modules delivered and installed",
+            "displayName": "Toe modules",
+            "value": 3680.0,
+            "unit": "modules/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "glh_r_blanket",
+        "$sourceId": "glh_supplier",
+        "$targetId": "glh_bank",
+        "$relationshipName": "flowsTo",
+        "name": "Gross biodegradable erosion blanket area delivered and incorporated",
+        "system": "blanket",
+        "flow": {
+          "glh_f_blanket": {
+            "quantityName": "Gross biodegradable erosion blanket area delivered and incorporated",
+            "displayName": "Blanket product area",
+            "value": 66762.0,
+            "unit": "m2_product/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "glh_bounded",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "glh_contains_glh_bank",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_bank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "glh_contains_glh_bench",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_bench",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "glh_contains_glh_buffer",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_buffer",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "glh_contains_glh_toe",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_toe",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "glh_contains_glh_cut",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_cut",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "glh_contains_glh_staging",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_staging",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "glh_contains_glh_lakes",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_lakes",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "glh_contains_glh_deferred",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_deferred",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "glh_contains_glh_equipment",
+        "$sourceId": "glh_garden",
+        "$targetId": "glh_equipment",
+        "$relationshipName": "spatiallyContains"
+      }
+    ]
+  }
+}
