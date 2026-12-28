@@ -1,0 +1,1379 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "ftp2-mat-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "Former fuel storage terminal site, 2.6 ha (26,000 m2), stepped rock benches on a rocky waterfront, humid subtropical climate",
+        "period": "2027-01-01/2028-06-30",
+        "isEnvironment": true,
+        "stockIds": {
+          "ftp2-mat-stock-S01": true,
+          "ftp2-mat-stock-S02": true,
+          "ftp2-mat-stock-S03": true,
+          "ftp2-mat-stock-S04": true,
+          "ftp2-mat-stock-S05": true,
+          "ftp2-mat-stock-S06": true,
+          "ftp2-mat-stock-S07": true,
+          "ftp2-mat-stock-S08": true,
+          "ftp2-mat-stock-S09": true,
+          "ftp2-mat-stock-S10": true,
+          "ftp2-mat-stock-S11": true,
+          "ftp2-mat-stock-S12": true,
+          "ftp2-mat-stock-S13": true,
+          "ftp2-mat-stock-S14": true,
+          "ftp2-mat-stock-S15": true,
+          "ftp2-mat-stock-S16": true,
+          "ftp2-mat-stock-S17": true,
+          "ftp2-mat-stock-S18": true,
+          "ftp2-mat-stock-S19": true,
+          "ftp2-mat-stock-S20": true,
+          "ftp2-mat-stock-S21": true,
+          "ftp2-mat-stock-S22": true,
+          "ftp2-mat-stock-S23": true,
+          "ftp2-mat-stock-S24": true,
+          "ftp2-mat-stock-S25": true
+        },
+        "flowIds": {
+          "ftp2-mat-flow-F01": true,
+          "ftp2-mat-flow-F02": true,
+          "ftp2-mat-flow-F03": true,
+          "ftp2-mat-flow-F04": true,
+          "ftp2-mat-flow-F05": true,
+          "ftp2-mat-flow-F06": true,
+          "ftp2-mat-flow-F07": true,
+          "ftp2-mat-flow-F08": true,
+          "ftp2-mat-flow-F09": true,
+          "ftp2-mat-flow-F10": true,
+          "ftp2-mat-flow-F11": true,
+          "ftp2-mat-flow-F12": true,
+          "ftp2-mat-flow-F13": true,
+          "ftp2-mat-flow-F14": true,
+          "ftp2-mat-flow-F15": true,
+          "ftp2-mat-flow-F16": true,
+          "ftp2-mat-flow-F17": true,
+          "ftp2-mat-flow-F18": true,
+          "ftp2-mat-flow-F19": true,
+          "ftp2-mat-flow-F20": true,
+          "ftp2-mat-flow-F21": true,
+          "ftp2-mat-flow-F22": true,
+          "ftp2-mat-flow-F23": true,
+          "ftp2-mat-flow-F24": true,
+          "ftp2-mat-flow-F25": true,
+          "ftp2-mat-flow-F26": true,
+          "ftp2-mat-flow-F27": true,
+          "ftp2-mat-flow-F28": true,
+          "ftp2-mat-flow-F29": true,
+          "ftp2-mat-flow-F30": true,
+          "ftp2-mat-flow-F31": true,
+          "ftp2-mat-flow-F32": true,
+          "ftp2-mat-flow-F33": true
+        },
+        "boundarySystemDefinition": {
+          "materials": {
+            "flowUnit": "t/period",
+            "stockUnit": "t",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Former fuel terminal park site (2.6 ha rocky waterfront)",
+        "displayName": "Terminal park site",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-rubble-stockpile",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Demolition rubble stockpile from terminal structures",
+        "displayName": "Demolition rubble pile",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S01": {
+            "quantityName": "Demolition rubble awaiting processing",
+            "displayName": "Demolition rubble",
+            "opening": 1450.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-contaminated-soil",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "In-situ contaminated soil layer over the cut rock benches",
+        "displayName": "Contaminated soil layer",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-crusher",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Mobile crushing and screening plant (temporary, on site)",
+        "displayName": "Mobile crusher + screen",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S24": {
+            "quantityName": "Material held in crushing plant and product bays",
+            "displayName": "Crusher work in progress",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-blending-pad",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "On-site soil blending pad (screen and windrow blender)",
+        "displayName": "Soil blending pad",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S25": {
+            "quantityName": "Material held on soil blending pad",
+            "displayName": "Blending pad stockpile",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-planted-terraces",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Planted terraces on the cut rock benches (11,000 m2)",
+        "displayName": "Planted terraces",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S02": {
+            "quantityName": "Reused subsoil placed in planted terraces",
+            "displayName": "Terrace subsoil",
+            "opening": 0.0,
+            "closing": 6240.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S03": {
+            "quantityName": "Manufactured topsoil placed in planted terraces",
+            "displayName": "Terrace topsoil",
+            "opening": 0.0,
+            "closing": 2860.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S04": {
+            "quantityName": "Recycled wood chip mulch on planted terraces",
+            "displayName": "Terrace mulch",
+            "opening": 0.0,
+            "closing": 288.75,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-lawn-terrace",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Lawn and event terrace (3,000 m2)",
+        "displayName": "Lawn terrace",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S05": {
+            "quantityName": "Recycled glass drainage layer under lawn",
+            "displayName": "Lawn drainage layer",
+            "opening": 0.0,
+            "closing": 675.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S06": {
+            "quantityName": "Reused subsoil placed in lawn terrace",
+            "displayName": "Lawn subsoil",
+            "opening": 0.0,
+            "closing": 720.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S07": {
+            "quantityName": "Manufactured topsoil placed in lawn terrace",
+            "displayName": "Lawn topsoil",
+            "opening": 0.0,
+            "closing": 585.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S08": {
+            "quantityName": "Separation geotextile under lawn terrace",
+            "displayName": "Lawn geotextile",
+            "opening": 0.0,
+            "closing": 0.75,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-rain-gardens",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Rain gardens at the terrace step toes (1,300 m2)",
+        "displayName": "Rain gardens",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S09": {
+            "quantityName": "Recycled glass drainage layer in rain gardens",
+            "displayName": "Rain garden drainage",
+            "opening": 0.0,
+            "closing": 292.5,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S10": {
+            "quantityName": "Bioretention media placed in rain gardens",
+            "displayName": "Bioretention media",
+            "opening": 0.0,
+            "closing": 877.5,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S11": {
+            "quantityName": "Separation geotextile in rain gardens",
+            "displayName": "Rain garden geotextile",
+            "opening": 0.0,
+            "closing": 0.325,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-paths-plazas",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Paths and plazas (5,200 m2)",
+        "displayName": "Paths and plazas",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S12": {
+            "quantityName": "Recycled concrete aggregate sub-base under paths and plazas",
+            "displayName": "Pavement sub-base",
+            "opening": 0.0,
+            "closing": 1560.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S13": {
+            "quantityName": "Self-binding crushed rubble gravel surface",
+            "displayName": "Gravel path surface",
+            "opening": 0.0,
+            "closing": 296.4,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S14": {
+            "quantityName": "Recycled-aggregate precast pavers",
+            "displayName": "Unit pavers",
+            "opening": 0.0,
+            "closing": 478.4,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S15": {
+            "quantityName": "Recycled glass sand paver bedding",
+            "displayName": "Paver bedding sand",
+            "opening": 0.0,
+            "closing": 124.8,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S16": {
+            "quantityName": "Separation geotextile under pavements",
+            "displayName": "Pavement geotextile",
+            "opening": 0.0,
+            "closing": 1.3,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-gabion-walls",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Gabion terrace seat and retaining walls (420 m)",
+        "displayName": "Gabion terrace walls",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S17": {
+            "quantityName": "Crushed rubble stone fill in gabion walls",
+            "displayName": "Gabion stone fill",
+            "opening": 0.0,
+            "closing": 504.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S18": {
+            "quantityName": "Steel wire gabion baskets",
+            "displayName": "Gabion baskets",
+            "opening": 0.0,
+            "closing": 4.725,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-pavilion-deck",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Park pavilion and overlook deck (300 m2)",
+        "displayName": "Pavilion and deck",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S19": {
+            "quantityName": "Recycled-aggregate concrete footings",
+            "displayName": "Concrete footings",
+            "opening": 0.0,
+            "closing": 144.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S20": {
+            "quantityName": "Structural steel frame, railings and deck substructure",
+            "displayName": "Structural steel",
+            "opening": 0.0,
+            "closing": 23.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S21": {
+            "quantityName": "Reclaimed timber deck, benches and cladding",
+            "displayName": "Reclaimed timber",
+            "opening": 0.0,
+            "closing": 26.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-play-area",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Play area (1,200 m2)",
+        "displayName": "Play area",
+        "system": "materials",
+        "stock": {
+          "ftp2-mat-stock-S22": {
+            "quantityName": "Recycled concrete aggregate sub-base under play area",
+            "displayName": "Play sub-base",
+            "opening": 0.0,
+            "closing": 240.0,
+            "unit": "t"
+          },
+          "ftp2-mat-stock-S23": {
+            "quantityName": "Engineered wood fibre play surfacing",
+            "displayName": "Play wood fibre",
+            "opening": 0.0,
+            "closing": 108.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2-mat-cd-yard",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Regional construction and demolition recycling yard (off site)",
+        "displayName": "C&D recycling yard",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-soil-depot",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Regional surplus excavated soil depot (off site, certified clean soil)",
+        "displayName": "Surplus soil depot",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-glass-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Glass recycling plant (off site, crushed glass aggregate and sand)",
+        "displayName": "Glass recycling plant",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-compost-facility",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Municipal green waste and wood recycling facility (off site)",
+        "displayName": "Compost + wood facility",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-paver-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Precast paver plant using recycled aggregate (off site)",
+        "displayName": "Precast paver plant",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-readymix-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Ready-mix concrete plant using recycled aggregate and slag binder (off site)",
+        "displayName": "Ready-mix plant",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-steel-recycler",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Electric-arc steel recycler and fabricator (off site)",
+        "displayName": "Steel recycler + fabricator",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-timber-yard",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Reclaimed timber salvage yard (off site)",
+        "displayName": "Timber salvage yard",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-geotextile-supplier",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Geosynthetics supplier (off site, new separation geotextile)",
+        "displayName": "Geotextile supplier",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-soil-treatment",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Licensed contaminated soil treatment facility (off site)",
+        "displayName": "Soil treatment facility",
+        "system": "materials"
+      },
+      {
+        "$dtId": "ftp2-mat-waste-facility",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Licensed waste facility for unusable demolition rejects (off site)",
+        "displayName": "Licensed waste facility",
+        "system": "materials"
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "ftp2-mat-rel-site-boundedBy",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-rubble-stockpile",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-rubble-stockpile",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-contaminated-soil",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-contaminated-soil",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-crusher",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-crusher",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-blending-pad",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-blending-pad",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-planted-terraces",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-planted-terraces",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-lawn-terrace",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-lawn-terrace",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-rain-gardens",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-rain-gardens",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-paths-plazas",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-paths-plazas",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-gabion-walls",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-gabion-walls",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-pavilion-deck",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-pavilion-deck",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-contains-play-area",
+        "$sourceId": "ftp2-mat-site",
+        "$targetId": "ftp2-mat-play-area",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-rubble-stockpile-to-crusher",
+        "$sourceId": "ftp2-mat-rubble-stockpile",
+        "$targetId": "ftp2-mat-crusher",
+        "$relationshipName": "flowsTo",
+        "name": "Demolition rubble pile to Mobile crusher + screen",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F01": {
+            "quantityName": "Demolition rubble fed to crushing plant",
+            "displayName": "Rubble to crusher",
+            "value": 1450.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-crusher-to-gabion-walls",
+        "$sourceId": "ftp2-mat-crusher",
+        "$targetId": "ftp2-mat-gabion-walls",
+        "$relationshipName": "flowsTo",
+        "name": "Mobile crusher + screen to Gabion terrace walls",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F02": {
+            "quantityName": "Coarse crushed rubble 75-150 mm for gabion fill",
+            "displayName": "Coarse gabion stone",
+            "value": 504.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-crusher-to-paths-plazas",
+        "$sourceId": "ftp2-mat-crusher",
+        "$targetId": "ftp2-mat-paths-plazas",
+        "$relationshipName": "flowsTo",
+        "name": "Mobile crusher + screen to Paths and plazas",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F03": {
+            "quantityName": "Graded crushed rubble 0-40 mm for pavement sub-base",
+            "displayName": "Site RCA sub-base",
+            "value": 526.35,
+            "unit": "t/period"
+          },
+          "ftp2-mat-flow-F04": {
+            "quantityName": "Crushed rubble fines 0-10 mm for self-binding gravel surface",
+            "displayName": "Self-binding gravel",
+            "value": 296.4,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-crusher-to-steel-recycler",
+        "$sourceId": "ftp2-mat-crusher",
+        "$targetId": "ftp2-mat-steel-recycler",
+        "$relationshipName": "flowsTo",
+        "name": "Mobile crusher + screen to Steel recycler + fabricator",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F05": {
+            "quantityName": "Recovered reinforcing steel sent for remelting",
+            "displayName": "Recovered rebar",
+            "value": 43.5,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-crusher-to-waste-facility",
+        "$sourceId": "ftp2-mat-crusher",
+        "$targetId": "ftp2-mat-waste-facility",
+        "$relationshipName": "flowsTo",
+        "name": "Mobile crusher + screen to Licensed waste facility",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F06": {
+            "quantityName": "Unusable or hydrocarbon-stained rejects to licensed disposal",
+            "displayName": "Rubble rejects",
+            "value": 72.5,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-cd-yard-to-paths-plazas",
+        "$sourceId": "ftp2-mat-cd-yard",
+        "$targetId": "ftp2-mat-paths-plazas",
+        "$relationshipName": "flowsTo",
+        "name": "C&D recycling yard to Paths and plazas",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F07": {
+            "quantityName": "Imported recycled concrete aggregate for pavement sub-base",
+            "displayName": "Imported RCA sub-base",
+            "value": 1033.65,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-cd-yard-to-play-area",
+        "$sourceId": "ftp2-mat-cd-yard",
+        "$targetId": "ftp2-mat-play-area",
+        "$relationshipName": "flowsTo",
+        "name": "C&D recycling yard to Play area",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F08": {
+            "quantityName": "Imported recycled concrete aggregate for play area sub-base",
+            "displayName": "Play sub-base RCA",
+            "value": 240.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-soil-depot-to-planted-terraces",
+        "$sourceId": "ftp2-mat-soil-depot",
+        "$targetId": "ftp2-mat-planted-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Surplus soil depot to Planted terraces",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F09": {
+            "quantityName": "Reused clean excavated subsoil for planted terraces",
+            "displayName": "Terrace subsoil",
+            "value": 6240.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-soil-depot-to-lawn-terrace",
+        "$sourceId": "ftp2-mat-soil-depot",
+        "$targetId": "ftp2-mat-lawn-terrace",
+        "$relationshipName": "flowsTo",
+        "name": "Surplus soil depot to Lawn terrace",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F10": {
+            "quantityName": "Reused clean excavated subsoil for lawn terrace",
+            "displayName": "Lawn subsoil",
+            "value": 720.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-soil-depot-to-blending-pad",
+        "$sourceId": "ftp2-mat-soil-depot",
+        "$targetId": "ftp2-mat-blending-pad",
+        "$relationshipName": "flowsTo",
+        "name": "Surplus soil depot to Soil blending pad",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F11": {
+            "quantityName": "Reused clean excavated soil as blending base",
+            "displayName": "Soil for blending",
+            "value": 2286.375,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-glass-plant-to-lawn-terrace",
+        "$sourceId": "ftp2-mat-glass-plant",
+        "$targetId": "ftp2-mat-lawn-terrace",
+        "$relationshipName": "flowsTo",
+        "name": "Glass recycling plant to Lawn terrace",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F12": {
+            "quantityName": "Crushed recycled glass drainage aggregate for lawn terrace",
+            "displayName": "Lawn drainage glass",
+            "value": 675.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-glass-plant-to-rain-gardens",
+        "$sourceId": "ftp2-mat-glass-plant",
+        "$targetId": "ftp2-mat-rain-gardens",
+        "$relationshipName": "flowsTo",
+        "name": "Glass recycling plant to Rain gardens",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F13": {
+            "quantityName": "Crushed recycled glass drainage aggregate for rain gardens",
+            "displayName": "Rain garden drainage",
+            "value": 292.5,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-glass-plant-to-blending-pad",
+        "$sourceId": "ftp2-mat-glass-plant",
+        "$targetId": "ftp2-mat-blending-pad",
+        "$relationshipName": "flowsTo",
+        "name": "Glass recycling plant to Soil blending pad",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F14": {
+            "quantityName": "Recycled glass sand for soil blends",
+            "displayName": "Glass sand for blending",
+            "value": 1215.5,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-glass-plant-to-paths-plazas",
+        "$sourceId": "ftp2-mat-glass-plant",
+        "$targetId": "ftp2-mat-paths-plazas",
+        "$relationshipName": "flowsTo",
+        "name": "Glass recycling plant to Paths and plazas",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F15": {
+            "quantityName": "Recycled glass sand for paver bedding",
+            "displayName": "Paver bedding sand",
+            "value": 124.8,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-compost-facility-to-blending-pad",
+        "$sourceId": "ftp2-mat-compost-facility",
+        "$targetId": "ftp2-mat-blending-pad",
+        "$relationshipName": "flowsTo",
+        "name": "Compost + wood facility to Soil blending pad",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F16": {
+            "quantityName": "Green waste compost for soil blends",
+            "displayName": "Compost for blending",
+            "value": 820.625,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-compost-facility-to-planted-terraces",
+        "$sourceId": "ftp2-mat-compost-facility",
+        "$targetId": "ftp2-mat-planted-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Compost + wood facility to Planted terraces",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F17": {
+            "quantityName": "Recycled wood chip mulch for planted terraces",
+            "displayName": "Wood chip mulch",
+            "value": 288.75,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-compost-facility-to-play-area",
+        "$sourceId": "ftp2-mat-compost-facility",
+        "$targetId": "ftp2-mat-play-area",
+        "$relationshipName": "flowsTo",
+        "name": "Compost + wood facility to Play area",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F18": {
+            "quantityName": "Recycled engineered wood fibre play surfacing",
+            "displayName": "Play wood fibre",
+            "value": 108.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-blending-pad-to-planted-terraces",
+        "$sourceId": "ftp2-mat-blending-pad",
+        "$targetId": "ftp2-mat-planted-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Soil blending pad to Planted terraces",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F19": {
+            "quantityName": "Manufactured topsoil blend for planted terraces",
+            "displayName": "Terrace topsoil blend",
+            "value": 2860.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-blending-pad-to-lawn-terrace",
+        "$sourceId": "ftp2-mat-blending-pad",
+        "$targetId": "ftp2-mat-lawn-terrace",
+        "$relationshipName": "flowsTo",
+        "name": "Soil blending pad to Lawn terrace",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F20": {
+            "quantityName": "Manufactured topsoil blend for lawn terrace",
+            "displayName": "Lawn topsoil blend",
+            "value": 585.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-blending-pad-to-rain-gardens",
+        "$sourceId": "ftp2-mat-blending-pad",
+        "$targetId": "ftp2-mat-rain-gardens",
+        "$relationshipName": "flowsTo",
+        "name": "Soil blending pad to Rain gardens",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F21": {
+            "quantityName": "Manufactured bioretention media for rain gardens",
+            "displayName": "Bioretention media",
+            "value": 877.5,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-paver-plant-to-paths-plazas",
+        "$sourceId": "ftp2-mat-paver-plant",
+        "$targetId": "ftp2-mat-paths-plazas",
+        "$relationshipName": "flowsTo",
+        "name": "Precast paver plant to Paths and plazas",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F22": {
+            "quantityName": "Precast pavers, recycled-content mass",
+            "displayName": "Pavers (recycled part)",
+            "value": 334.88,
+            "unit": "t/period"
+          },
+          "ftp2-mat-flow-F23": {
+            "quantityName": "Precast pavers, new-material mass",
+            "displayName": "Pavers (new part)",
+            "value": 143.52,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-readymix-plant-to-pavilion-deck",
+        "$sourceId": "ftp2-mat-readymix-plant",
+        "$targetId": "ftp2-mat-pavilion-deck",
+        "$relationshipName": "flowsTo",
+        "name": "Ready-mix plant to Pavilion and deck",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F24": {
+            "quantityName": "Footing concrete, recycled-content mass",
+            "displayName": "Concrete (recycled part)",
+            "value": 74.88,
+            "unit": "t/period"
+          },
+          "ftp2-mat-flow-F25": {
+            "quantityName": "Footing concrete, new-material mass",
+            "displayName": "Concrete (new part)",
+            "value": 69.12,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-steel-recycler-to-pavilion-deck",
+        "$sourceId": "ftp2-mat-steel-recycler",
+        "$targetId": "ftp2-mat-pavilion-deck",
+        "$relationshipName": "flowsTo",
+        "name": "Steel recycler + fabricator to Pavilion and deck",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F26": {
+            "quantityName": "Fabricated structural steel, recycled-content mass",
+            "displayName": "Steel (recycled part)",
+            "value": 20.7,
+            "unit": "t/period"
+          },
+          "ftp2-mat-flow-F27": {
+            "quantityName": "Fabricated structural steel, new-material mass",
+            "displayName": "Steel (new part)",
+            "value": 2.3,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-steel-recycler-to-gabion-walls",
+        "$sourceId": "ftp2-mat-steel-recycler",
+        "$targetId": "ftp2-mat-gabion-walls",
+        "$relationshipName": "flowsTo",
+        "name": "Steel recycler + fabricator to Gabion terrace walls",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F28": {
+            "quantityName": "Gabion basket wire, recycled-content mass",
+            "displayName": "Baskets (recycled part)",
+            "value": 4.2525,
+            "unit": "t/period"
+          },
+          "ftp2-mat-flow-F29": {
+            "quantityName": "Gabion basket wire, new-material mass",
+            "displayName": "Baskets (new part)",
+            "value": 0.4725,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-timber-yard-to-pavilion-deck",
+        "$sourceId": "ftp2-mat-timber-yard",
+        "$targetId": "ftp2-mat-pavilion-deck",
+        "$relationshipName": "flowsTo",
+        "name": "Timber salvage yard to Pavilion and deck",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F30": {
+            "quantityName": "Reclaimed hardwood for deck, benches and cladding",
+            "displayName": "Reclaimed timber",
+            "value": 26.0,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-geotextile-supplier-to-lawn-terrace",
+        "$sourceId": "ftp2-mat-geotextile-supplier",
+        "$targetId": "ftp2-mat-lawn-terrace",
+        "$relationshipName": "flowsTo",
+        "name": "Geotextile supplier to Lawn terrace",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F31": {
+            "quantityName": "New separation geotextile under lawn drainage layer",
+            "displayName": "Lawn geotextile",
+            "value": 0.75,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-geotextile-supplier-to-rain-gardens",
+        "$sourceId": "ftp2-mat-geotextile-supplier",
+        "$targetId": "ftp2-mat-rain-gardens",
+        "$relationshipName": "flowsTo",
+        "name": "Geotextile supplier to Rain gardens",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F32": {
+            "quantityName": "New separation geotextile under rain garden drainage layer",
+            "displayName": "Rain garden geotextile",
+            "value": 0.325,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-geotextile-supplier-to-paths-plazas",
+        "$sourceId": "ftp2-mat-geotextile-supplier",
+        "$targetId": "ftp2-mat-paths-plazas",
+        "$relationshipName": "flowsTo",
+        "name": "Geotextile supplier to Paths and plazas",
+        "system": "materials",
+        "flow": {
+          "ftp2-mat-flow-F33": {
+            "quantityName": "New separation geotextile under pavement sub-base",
+            "displayName": "Path geotextile",
+            "value": 1.3,
+            "unit": "t/period"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2-mat-rel-flow-contaminated-soil-to-soil-treatment",
+        "$sourceId": "ftp2-mat-contaminated-soil",
+        "$targetId": "ftp2-mat-soil-treatment",
+        "$relationshipName": "flowsTo",
+        "name": "Contaminated soil layer to Soil treatment facility (quantity unresolved, see ledger U01)",
+        "system": "materials"
+      },
+      {
+        "$relationshipId": "ftp2-mat-exch-X01",
+        "$sourceId": "ftp2-mat-boundary",
+        "$targetId": "ftp2-mat-crusher",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "materials",
+        "quantityName": "Dust, spillage and handling loss at crushing plant",
+        "displayName": "Crushing loss",
+        "value": 7.25,
+        "unit": "t/period"
+      }
+    ]
+  }
+}

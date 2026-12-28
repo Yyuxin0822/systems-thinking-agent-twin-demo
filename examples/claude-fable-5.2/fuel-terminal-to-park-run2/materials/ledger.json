@@ -1,0 +1,1617 @@
+{
+  "design": "Fuel terminal to park (run 2) - materials system",
+  "idPrefix": "ftp2-mat-",
+  "boundary": {
+    "id": "ftp2-mat-boundary",
+    "period": "2027-01-01/2028-06-30",
+    "periodBasis": "A: 18-month construction period; all flows are totals over this period; stocks: opening = start of period (after demolition, before site works), closing = park handover"
+  },
+  "systemUnits": {
+    "materials": {
+      "flowUnit": "t/period",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0,
+      "massBasis": "as-delivered moist mass"
+    }
+  },
+  "inputs": {
+    "given": {
+      "siteArea_m2": 26000.0,
+      "demolitionRubble_t": 1450.0,
+      "contaminatedSoilReusableAsBackfill": false
+    },
+    "landAllocation_m2": {
+      "planted_terraces": 11000.0,
+      "lawn_terrace": 3000.0,
+      "rain_gardens": 1300.0,
+      "paths_plazas": 5200.0,
+      "play_area": 1200.0,
+      "pavilion_deck": 300.0,
+      "retained_rock_shore": 4000.0
+    },
+    "layerDepth_m": {
+      "terrace_subsoil": 0.3,
+      "tree_extra_subsoil": 0.4,
+      "terrace_topsoil": 0.2,
+      "mulch": 0.075,
+      "lawn_drainage": 0.15,
+      "lawn_subsoil": 0.15,
+      "lawn_topsoil": 0.15,
+      "rain_drainage": 0.15,
+      "rain_media": 0.45,
+      "subbase": 0.15,
+      "selfbinding": 0.06,
+      "paver": 0.08,
+      "bedding": 0.03,
+      "play_subbase": 0.1,
+      "play_fibre": 0.3
+    },
+    "bulkDensity_t_per_m3": {
+      "subsoil": 1.6,
+      "topsoil": 1.3,
+      "biomedia": 1.5,
+      "drainage_glass": 1.5,
+      "rca_subbase": 2.0,
+      "selfbinding": 1.9,
+      "paver": 2.3,
+      "bedding": 1.6,
+      "gabion_fill": 1.6,
+      "mulch": 0.35,
+      "woodfibre": 0.3,
+      "concrete": 2.4,
+      "rubble_pile": 1.5
+    },
+    "rubbleFractions": {
+      "rebar": 0.03,
+      "rejects": 0.05,
+      "processLoss": 0.005
+    },
+    "recipesByMass": {
+      "topsoilBlend": {
+        "soil": 0.6,
+        "sand": 0.2,
+        "compost": 0.2
+      },
+      "bioretentionMedia": {
+        "soil": 0.25,
+        "sand": 0.6,
+        "compost": 0.15
+      }
+    },
+    "recycledContent": {
+      "pavers": 0.7,
+      "footingConcrete": 0.52,
+      "steel": 0.9
+    },
+    "other": {
+      "gabionLength_m": 420.0,
+      "gabionHeight_m": 1.0,
+      "gabionWidth_m": 0.75,
+      "basketWire_t_per_m3": 0.015,
+      "geotextile_t_per_m2": 0.00025,
+      "truckPayload_t": 20.0,
+      "footingConcrete_m3": 60.0
+    }
+  },
+  "derivedQuantities_t": {
+    "terrace_subsoil": 6240.0,
+    "terrace_topsoil": 2860.0,
+    "mulch": 288.75,
+    "lawn_drainage": 675.0,
+    "lawn_subsoil": 720.0,
+    "lawn_topsoil": 585.0,
+    "rain_drainage": 292.5,
+    "rain_media": 877.5,
+    "path_subbase": 1560.0,
+    "selfbinding": 296.4,
+    "pavers": 478.4,
+    "bedding": 124.8,
+    "gabion_volume_m3": 315.0,
+    "gabion_fill": 504.0,
+    "gabion_baskets": 4.725,
+    "concrete": 144.0,
+    "play_subbase": 240.0,
+    "play_fibre": 108.0,
+    "geo_lawn": 0.75,
+    "geo_rain": 0.325,
+    "geo_paths": 1.3,
+    "rebar": 43.5,
+    "rejects": 72.5,
+    "crush_loss": 7.25,
+    "rca_onsite": 1326.75,
+    "rca_to_subbase": 526.35,
+    "rca_import_paths": 1033.65,
+    "pad_soil": 2286.375,
+    "pad_sand": 1215.5,
+    "pad_compost": 820.625
+  },
+  "stocks": [
+    {
+      "stockId": "ftp2-mat-stock-S01",
+      "twin": "ftp2-mat-rubble-stockpile",
+      "quantityName": "Demolition rubble awaiting processing",
+      "opening": 1450.0,
+      "closing": 0.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [],
+      "outflowIds": [
+        "ftp2-mat-flow-F01"
+      ],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S02",
+      "twin": "ftp2-mat-planted-terraces",
+      "quantityName": "Reused subsoil placed in planted terraces",
+      "opening": 0.0,
+      "closing": 6240.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F09"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S03",
+      "twin": "ftp2-mat-planted-terraces",
+      "quantityName": "Manufactured topsoil placed in planted terraces",
+      "opening": 0.0,
+      "closing": 2860.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F19"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S04",
+      "twin": "ftp2-mat-planted-terraces",
+      "quantityName": "Recycled wood chip mulch on planted terraces",
+      "opening": 0.0,
+      "closing": 288.75,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F17"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S05",
+      "twin": "ftp2-mat-lawn-terrace",
+      "quantityName": "Recycled glass drainage layer under lawn",
+      "opening": 0.0,
+      "closing": 675.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F12"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S06",
+      "twin": "ftp2-mat-lawn-terrace",
+      "quantityName": "Reused subsoil placed in lawn terrace",
+      "opening": 0.0,
+      "closing": 720.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F10"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S07",
+      "twin": "ftp2-mat-lawn-terrace",
+      "quantityName": "Manufactured topsoil placed in lawn terrace",
+      "opening": 0.0,
+      "closing": 585.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F20"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S08",
+      "twin": "ftp2-mat-lawn-terrace",
+      "quantityName": "Separation geotextile under lawn terrace",
+      "opening": 0.0,
+      "closing": 0.75,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F31"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S09",
+      "twin": "ftp2-mat-rain-gardens",
+      "quantityName": "Recycled glass drainage layer in rain gardens",
+      "opening": 0.0,
+      "closing": 292.5,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F13"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S10",
+      "twin": "ftp2-mat-rain-gardens",
+      "quantityName": "Bioretention media placed in rain gardens",
+      "opening": 0.0,
+      "closing": 877.5,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F21"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S11",
+      "twin": "ftp2-mat-rain-gardens",
+      "quantityName": "Separation geotextile in rain gardens",
+      "opening": 0.0,
+      "closing": 0.325,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F32"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S12",
+      "twin": "ftp2-mat-paths-plazas",
+      "quantityName": "Recycled concrete aggregate sub-base under paths and plazas",
+      "opening": 0.0,
+      "closing": 1560.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F03",
+        "ftp2-mat-flow-F07"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S13",
+      "twin": "ftp2-mat-paths-plazas",
+      "quantityName": "Self-binding crushed rubble gravel surface",
+      "opening": 0.0,
+      "closing": 296.4,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F04"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S14",
+      "twin": "ftp2-mat-paths-plazas",
+      "quantityName": "Recycled-aggregate precast pavers",
+      "opening": 0.0,
+      "closing": 478.4,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F22",
+        "ftp2-mat-flow-F23"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S15",
+      "twin": "ftp2-mat-paths-plazas",
+      "quantityName": "Recycled glass sand paver bedding",
+      "opening": 0.0,
+      "closing": 124.8,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F15"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S16",
+      "twin": "ftp2-mat-paths-plazas",
+      "quantityName": "Separation geotextile under pavements",
+      "opening": 0.0,
+      "closing": 1.3,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F33"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S17",
+      "twin": "ftp2-mat-gabion-walls",
+      "quantityName": "Crushed rubble stone fill in gabion walls",
+      "opening": 0.0,
+      "closing": 504.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F02"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S18",
+      "twin": "ftp2-mat-gabion-walls",
+      "quantityName": "Steel wire gabion baskets",
+      "opening": 0.0,
+      "closing": 4.725,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F28",
+        "ftp2-mat-flow-F29"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S19",
+      "twin": "ftp2-mat-pavilion-deck",
+      "quantityName": "Recycled-aggregate concrete footings",
+      "opening": 0.0,
+      "closing": 144.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F24",
+        "ftp2-mat-flow-F25"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S20",
+      "twin": "ftp2-mat-pavilion-deck",
+      "quantityName": "Structural steel frame, railings and deck substructure",
+      "opening": 0.0,
+      "closing": 23.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F26",
+        "ftp2-mat-flow-F27"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S21",
+      "twin": "ftp2-mat-pavilion-deck",
+      "quantityName": "Reclaimed timber deck, benches and cladding",
+      "opening": 0.0,
+      "closing": 26.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F30"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S22",
+      "twin": "ftp2-mat-play-area",
+      "quantityName": "Recycled concrete aggregate sub-base under play area",
+      "opening": 0.0,
+      "closing": 240.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F08"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S23",
+      "twin": "ftp2-mat-play-area",
+      "quantityName": "Engineered wood fibre play surfacing",
+      "opening": 0.0,
+      "closing": 108.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F18"
+      ],
+      "outflowIds": [],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S24",
+      "twin": "ftp2-mat-crusher",
+      "quantityName": "Material held in crushing plant and product bays",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F01"
+      ],
+      "outflowIds": [
+        "ftp2-mat-flow-F02",
+        "ftp2-mat-flow-F03",
+        "ftp2-mat-flow-F04",
+        "ftp2-mat-flow-F05",
+        "ftp2-mat-flow-F06",
+        "ftp2-mat-exch-X01"
+      ],
+      "insideBoundary": true
+    },
+    {
+      "stockId": "ftp2-mat-stock-S25",
+      "twin": "ftp2-mat-blending-pad",
+      "quantityName": "Material held on soil blending pad",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t",
+      "openingAt": "2027-01-01",
+      "closingAt": "2028-06-30",
+      "inflowIds": [
+        "ftp2-mat-flow-F11",
+        "ftp2-mat-flow-F14",
+        "ftp2-mat-flow-F16"
+      ],
+      "outflowIds": [
+        "ftp2-mat-flow-F19",
+        "ftp2-mat-flow-F20",
+        "ftp2-mat-flow-F21"
+      ],
+      "insideBoundary": true
+    }
+  ],
+  "flows": [
+    {
+      "flowId": "ftp2-mat-flow-F01",
+      "from": "ftp2-mat-rubble-stockpile",
+      "to": "ftp2-mat-crusher",
+      "quantityName": "Demolition rubble fed to crushing plant",
+      "value": 1450.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "internal process feed",
+      "basis": "G: 1,450 t given",
+      "crossesBoundary": false
+    },
+    {
+      "flowId": "ftp2-mat-flow-F02",
+      "from": "ftp2-mat-crusher",
+      "to": "ftp2-mat-gabion-walls",
+      "quantityName": "Coarse crushed rubble 75-150 mm for gabion fill",
+      "value": 504.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "recovered from site demolition rubble",
+      "basis": "420 m x 1.0 m x 0.75 m x 1.6 t/m3",
+      "crossesBoundary": false
+    },
+    {
+      "flowId": "ftp2-mat-flow-F03",
+      "from": "ftp2-mat-crusher",
+      "to": "ftp2-mat-paths-plazas",
+      "quantityName": "Graded crushed rubble 0-40 mm for pavement sub-base",
+      "value": 526.35,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "recovered from site demolition rubble",
+      "basis": "site RCA remaining after gabion fill and gravel surface",
+      "crossesBoundary": false
+    },
+    {
+      "flowId": "ftp2-mat-flow-F04",
+      "from": "ftp2-mat-crusher",
+      "to": "ftp2-mat-paths-plazas",
+      "quantityName": "Crushed rubble fines 0-10 mm for self-binding gravel surface",
+      "value": 296.4,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "recovered from site demolition rubble",
+      "basis": "2,600 m2 x 0.06 m x 1.9 t/m3",
+      "crossesBoundary": false
+    },
+    {
+      "flowId": "ftp2-mat-flow-F05",
+      "from": "ftp2-mat-crusher",
+      "to": "ftp2-mat-steel-recycler",
+      "quantityName": "Recovered reinforcing steel sent for remelting",
+      "value": 43.5,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "leaves site for recycling or disposal",
+      "basis": "A: 3% of rubble mass",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F06",
+      "from": "ftp2-mat-crusher",
+      "to": "ftp2-mat-waste-facility",
+      "quantityName": "Unusable or hydrocarbon-stained rejects to licensed disposal",
+      "value": 72.5,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "leaves site for recycling or disposal",
+      "basis": "A: 5% of rubble mass",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F07",
+      "from": "ftp2-mat-cd-yard",
+      "to": "ftp2-mat-paths-plazas",
+      "quantityName": "Imported recycled concrete aggregate for pavement sub-base",
+      "value": 1033.65,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "sub-base demand minus site RCA",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F08",
+      "from": "ftp2-mat-cd-yard",
+      "to": "ftp2-mat-play-area",
+      "quantityName": "Imported recycled concrete aggregate for play area sub-base",
+      "value": 240.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "1,200 m2 x 0.10 m x 2.0 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F09",
+      "from": "ftp2-mat-soil-depot",
+      "to": "ftp2-mat-planted-terraces",
+      "quantityName": "Reused clean excavated subsoil for planted terraces",
+      "value": 6240.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "(11,000 m2 x 0.30 m + 1,500 m2 x 0.40 m) x 1.6 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F10",
+      "from": "ftp2-mat-soil-depot",
+      "to": "ftp2-mat-lawn-terrace",
+      "quantityName": "Reused clean excavated subsoil for lawn terrace",
+      "value": 720.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "3,000 m2 x 0.15 m x 1.6 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F11",
+      "from": "ftp2-mat-soil-depot",
+      "to": "ftp2-mat-blending-pad",
+      "quantityName": "Reused clean excavated soil as blending base",
+      "value": 2286.375,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "60% of topsoil blend + 25% of bioretention media",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F12",
+      "from": "ftp2-mat-glass-plant",
+      "to": "ftp2-mat-lawn-terrace",
+      "quantityName": "Crushed recycled glass drainage aggregate for lawn terrace",
+      "value": 675.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "3,000 m2 x 0.15 m x 1.5 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F13",
+      "from": "ftp2-mat-glass-plant",
+      "to": "ftp2-mat-rain-gardens",
+      "quantityName": "Crushed recycled glass drainage aggregate for rain gardens",
+      "value": 292.5,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "1,300 m2 x 0.15 m x 1.5 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F14",
+      "from": "ftp2-mat-glass-plant",
+      "to": "ftp2-mat-blending-pad",
+      "quantityName": "Recycled glass sand for soil blends",
+      "value": 1215.5,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "20% of topsoil blend + 60% of bioretention media",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F15",
+      "from": "ftp2-mat-glass-plant",
+      "to": "ftp2-mat-paths-plazas",
+      "quantityName": "Recycled glass sand for paver bedding",
+      "value": 124.8,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "2,600 m2 x 0.03 m x 1.6 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F16",
+      "from": "ftp2-mat-compost-facility",
+      "to": "ftp2-mat-blending-pad",
+      "quantityName": "Green waste compost for soil blends",
+      "value": 820.625,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "20% of topsoil blend + 15% of bioretention media",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F17",
+      "from": "ftp2-mat-compost-facility",
+      "to": "ftp2-mat-planted-terraces",
+      "quantityName": "Recycled wood chip mulch for planted terraces",
+      "value": 288.75,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "11,000 m2 x 0.075 m x 0.35 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F18",
+      "from": "ftp2-mat-compost-facility",
+      "to": "ftp2-mat-play-area",
+      "quantityName": "Recycled engineered wood fibre play surfacing",
+      "value": 108.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "1,200 m2 x 0.30 m x 0.30 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F19",
+      "from": "ftp2-mat-blending-pad",
+      "to": "ftp2-mat-planted-terraces",
+      "quantityName": "Manufactured topsoil blend for planted terraces",
+      "value": 2860.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "11,000 m2 x 0.20 m x 1.3 t/m3",
+      "crossesBoundary": false
+    },
+    {
+      "flowId": "ftp2-mat-flow-F20",
+      "from": "ftp2-mat-blending-pad",
+      "to": "ftp2-mat-lawn-terrace",
+      "quantityName": "Manufactured topsoil blend for lawn terrace",
+      "value": 585.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "3,000 m2 x 0.15 m x 1.3 t/m3",
+      "crossesBoundary": false
+    },
+    {
+      "flowId": "ftp2-mat-flow-F21",
+      "from": "ftp2-mat-blending-pad",
+      "to": "ftp2-mat-rain-gardens",
+      "quantityName": "Manufactured bioretention media for rain gardens",
+      "value": 877.5,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "1,300 m2 x 0.45 m x 1.5 t/m3",
+      "crossesBoundary": false
+    },
+    {
+      "flowId": "ftp2-mat-flow-F22",
+      "from": "ftp2-mat-paver-plant",
+      "to": "ftp2-mat-paths-plazas",
+      "quantityName": "Precast pavers, recycled-content mass",
+      "value": 334.88,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "A: 70% recycled content of 2,600 m2 x 0.08 m x 2.3 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F23",
+      "from": "ftp2-mat-paver-plant",
+      "to": "ftp2-mat-paths-plazas",
+      "quantityName": "Precast pavers, new-material mass",
+      "value": 143.52,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "new material",
+      "basis": "A: 30% new cement, sand, pigment",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F24",
+      "from": "ftp2-mat-readymix-plant",
+      "to": "ftp2-mat-pavilion-deck",
+      "quantityName": "Footing concrete, recycled-content mass",
+      "value": 74.88,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "A: 52% recycled content of 60 m3 x 2.4 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F25",
+      "from": "ftp2-mat-readymix-plant",
+      "to": "ftp2-mat-pavilion-deck",
+      "quantityName": "Footing concrete, new-material mass",
+      "value": 69.12,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "new material",
+      "basis": "A: 48% new cement, sand, water",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F26",
+      "from": "ftp2-mat-steel-recycler",
+      "to": "ftp2-mat-pavilion-deck",
+      "quantityName": "Fabricated structural steel, recycled-content mass",
+      "value": 20.7,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "A: 90% recycled content of 23 t",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F27",
+      "from": "ftp2-mat-steel-recycler",
+      "to": "ftp2-mat-pavilion-deck",
+      "quantityName": "Fabricated structural steel, new-material mass",
+      "value": 2.3,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "new material",
+      "basis": "A: 10% new metal and alloy",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F28",
+      "from": "ftp2-mat-steel-recycler",
+      "to": "ftp2-mat-gabion-walls",
+      "quantityName": "Gabion basket wire, recycled-content mass",
+      "value": 4.2525,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "A: 90% of 315 m3 x 0.015 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F29",
+      "from": "ftp2-mat-steel-recycler",
+      "to": "ftp2-mat-gabion-walls",
+      "quantityName": "Gabion basket wire, new-material mass",
+      "value": 0.4725,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "new material",
+      "basis": "A: 10% new metal and coating",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F30",
+      "from": "ftp2-mat-timber-yard",
+      "to": "ftp2-mat-pavilion-deck",
+      "quantityName": "Reclaimed hardwood for deck, benches and cladding",
+      "value": 26.0,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "off-site recycled or reused",
+      "basis": "D: 32.5 m3 x 0.8 t/m3",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F31",
+      "from": "ftp2-mat-geotextile-supplier",
+      "to": "ftp2-mat-lawn-terrace",
+      "quantityName": "New separation geotextile under lawn drainage layer",
+      "value": 0.75,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "new material",
+      "basis": "3,000 m2 x 250 g/m2",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F32",
+      "from": "ftp2-mat-geotextile-supplier",
+      "to": "ftp2-mat-rain-gardens",
+      "quantityName": "New separation geotextile under rain garden drainage layer",
+      "value": 0.325,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "new material",
+      "basis": "1,300 m2 x 250 g/m2",
+      "crossesBoundary": true
+    },
+    {
+      "flowId": "ftp2-mat-flow-F33",
+      "from": "ftp2-mat-geotextile-supplier",
+      "to": "ftp2-mat-paths-plazas",
+      "quantityName": "New separation geotextile under pavement sub-base",
+      "value": 1.3,
+      "unit": "t/period",
+      "period": "2027-01-01/2028-06-30",
+      "materialClass": "new material",
+      "basis": "5,200 m2 x 250 g/m2",
+      "crossesBoundary": true
+    }
+  ],
+  "boundaryExchanges": [
+    {
+      "exchangeId": "ftp2-mat-exch-X01",
+      "asset": "ftp2-mat-crusher",
+      "direction": "outflow",
+      "quantityName": "Dust, spillage and handling loss at crushing plant",
+      "value": 7.25,
+      "unit": "t/period",
+      "basis": "A: 0.5% of rubble mass"
+    }
+  ],
+  "capacities": [
+    {
+      "asset": "ftp2-mat-crusher",
+      "capacity": "A: 150 t/h mobile jaw crusher with 3-deck screen; 1,450 t needs about 10 operating hours (2 working days with set-up)",
+      "status": "assumption"
+    },
+    {
+      "asset": "ftp2-mat-blending-pad",
+      "capacity": "A: peak 25% of blend feed on pad = 1081 t; total throughput 4322.5 t",
+      "status": "assumption"
+    },
+    {
+      "asset": "ftp2-mat-soil-depot",
+      "capacity": "supply of certified clean surplus soil not confirmed (see U05)",
+      "status": "unresolved"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U01",
+      "asset": "ftp2-mat-contaminated-soil",
+      "direction": "outflow",
+      "system": "materials",
+      "quantity": "Contaminated original soil: in-situ stock, and its removal to the licensed soil treatment facility",
+      "unit": "t",
+      "reason": "The brief gives no extent, depth or concentration. Stock and flow are omitted from graph.json rather than set to zero. Planning range only (30-60% of site, 0.2-0.6 m deep, 1.7 t/m3): 2652 to 15912 t. Needs a site investigation.",
+      "affects": [
+        "contaminated soil layer balance (incomplete)",
+        "site boundary balance covers quantified materials only",
+        "outbound truck loads"
+      ]
+    },
+    {
+      "id": "U02",
+      "asset": "ftp2-mat-crusher",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Dust suppression water added at the crushing plant",
+      "unit": "t",
+      "reason": "Not estimated; masses are as-delivered and the 0.5% process loss is net of it.",
+      "affects": [
+        "crusher balance at moisture level"
+      ]
+    },
+    {
+      "id": "U03",
+      "asset": "all off-site twins",
+      "direction": "n/a",
+      "system": "transport",
+      "quantity": "Haul distances, tonne-km and transport or embodied carbon",
+      "unit": "t.km, t CO2e",
+      "reason": "No location or supplier data in the brief.",
+      "affects": [
+        "carbon performance not evaluated"
+      ]
+    },
+    {
+      "id": "U04",
+      "asset": "ftp2-mat-planted-terraces",
+      "direction": "n/a",
+      "system": "biomass",
+      "quantity": "Living plant biomass stock (trees, shrubs, meadow, turf)",
+      "unit": "t",
+      "reason": "Planting is outside the fill and construction material scope and was not quantified.",
+      "affects": [
+        "none of the reported material balances"
+      ]
+    },
+    {
+      "id": "U05",
+      "asset": "ftp2-mat-soil-depot",
+      "direction": "inflow",
+      "system": "materials",
+      "quantity": "Availability and contamination certification of 9246 t reused surplus soil within the period",
+      "unit": "t",
+      "reason": "Regional supply not evidenced. This is the largest single dependency of the design.",
+      "affects": [
+        "KPI-1 if new topsoil had to be substituted"
+      ]
+    },
+    {
+      "id": "U06",
+      "asset": "ftp2-mat-site",
+      "direction": "n/a",
+      "system": "materials",
+      "quantity": "Mass of retained in-situ rock benches, shoreline rock and any retained tank bases",
+      "unit": "t",
+      "reason": "Existing structure left in place with no transfer; not needed for any balance.",
+      "affects": []
+    },
+    {
+      "id": "U07",
+      "asset": "ftp2-mat-planted-terraces",
+      "direction": "inflow",
+      "system": "materials",
+      "quantity": "Annual mulch and compost top-up after handover",
+      "unit": "t/year",
+      "reason": "Falls after the accounting period; order of 25% of the mulch stock per year (about 72 t/year) is a typical maintenance allowance, not validated.",
+      "affects": [
+        "operational phase not modelled"
+      ]
+    }
+  ],
+  "schemaLimitations": [
+    "No field for material class (recycled / reused / new). Encoded by splitting each manufactured product into a recycled-content flow and a new-material flow, and recorded per flow in ledger.flows[].materialClass.",
+    "No field for area, thickness or density. Recorded in ledger.inputs and in each flow's basis.",
+    "No field for capacity. Recorded in ledger.capacities.",
+    "No field to mark a relationship as unquantified. The contaminated soil transfer is a flowsTo relationship without a flow map entry, cross-referenced to ledger.unresolved U01.",
+    "Suggested extension: optional string fields materialClass and basis on Quantity;2, and a capacity Map on Twin;2."
+  ],
+  "kpis": {
+    "totalPlaced_t": 16050.45,
+    "onSiteRubbleDerived_t": 1326.75,
+    "offSiteRecycledOrReused_t": 14505.912,
+    "newMaterial_t": 217.7875,
+    "KPI-1_recycledShareAll": 0.9864,
+    "KPI-2_recycledShareExclGrowingMedia": 0.9514,
+    "KPI-3_rubbleDiversion": 0.945,
+    "KPI-4_rubbleOnSiteReuse": 0.915,
+    "onSiteRubbleShareOfPlaced": 0.0827,
+    "imports_t": 14723.7,
+    "exportsAndLosses_t": 123.25,
+    "truckLoadsIn": 737,
+    "truckLoadsOutQuantified": 6,
+    "placedByAsset_t": {
+      "ftp2-mat-planted-terraces": 9388.75,
+      "ftp2-mat-lawn-terrace": 1980.75,
+      "ftp2-mat-rain-gardens": 1170.325,
+      "ftp2-mat-paths-plazas": 2460.9,
+      "ftp2-mat-gabion-walls": 508.725,
+      "ftp2-mat-pavilion-deck": 193.0,
+      "ftp2-mat-play-area": 348.0
+    }
+  },
+  "designRevision": {
+    "baseline": {
+      "total_placed_t": 21823.1,
+      "imported_t": 20496.4,
+      "new_material_t": 358.9,
+      "truck_loads_in": 1025
+    },
+    "revised": {
+      "total_placed_t": 16050.5,
+      "imported_t": 14723.7,
+      "new_material_t": 217.8,
+      "truck_loads_in": 737
+    },
+    "change_pct": {
+      "total_placed_t": -26.5,
+      "imported_t": -28.2,
+      "new_material_t": -39.3,
+      "truck_loads_in": -28.1
+    }
+  },
+  "checks": [
+    {
+      "id": "BAL-rubble-stockpile",
+      "perspective": "physical balance",
+      "check": "Demolition rubble pile: inflow - outflow = change in stock (t)",
+      "value": -1450.0,
+      "reference": -1450.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-crusher",
+      "perspective": "physical balance",
+      "check": "Mobile crusher + screen: inflow - outflow = change in stock (t)",
+      "value": 0.0,
+      "reference": 0.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-blending-pad",
+      "perspective": "physical balance",
+      "check": "Soil blending pad: inflow - outflow = change in stock (t)",
+      "value": 0.0,
+      "reference": 0.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-planted-terraces",
+      "perspective": "physical balance",
+      "check": "Planted terraces: inflow - outflow = change in stock (t)",
+      "value": 9388.75,
+      "reference": 9388.75,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-lawn-terrace",
+      "perspective": "physical balance",
+      "check": "Lawn terrace: inflow - outflow = change in stock (t)",
+      "value": 1980.75,
+      "reference": 1980.75,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-rain-gardens",
+      "perspective": "physical balance",
+      "check": "Rain gardens: inflow - outflow = change in stock (t)",
+      "value": 1170.325,
+      "reference": 1170.325,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-paths-plazas",
+      "perspective": "physical balance",
+      "check": "Paths and plazas: inflow - outflow = change in stock (t)",
+      "value": 2460.9,
+      "reference": 2460.9,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-gabion-walls",
+      "perspective": "physical balance",
+      "check": "Gabion terrace walls: inflow - outflow = change in stock (t)",
+      "value": 508.725,
+      "reference": 508.725,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-pavilion-deck",
+      "perspective": "physical balance",
+      "check": "Pavilion and deck: inflow - outflow = change in stock (t)",
+      "value": 193.0,
+      "reference": 193.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-play-area",
+      "perspective": "physical balance",
+      "check": "Play area: inflow - outflow = change in stock (t)",
+      "value": 348.0,
+      "reference": 348.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S01",
+      "perspective": "physical balance",
+      "check": "Demolition rubble: closing - opening = flows in - flows out (t)",
+      "value": -1450.0,
+      "reference": -1450.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S02",
+      "perspective": "physical balance",
+      "check": "Terrace subsoil: closing - opening = flows in - flows out (t)",
+      "value": 6240.0,
+      "reference": 6240.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S03",
+      "perspective": "physical balance",
+      "check": "Terrace topsoil: closing - opening = flows in - flows out (t)",
+      "value": 2860.0,
+      "reference": 2860.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S04",
+      "perspective": "physical balance",
+      "check": "Terrace mulch: closing - opening = flows in - flows out (t)",
+      "value": 288.75,
+      "reference": 288.75,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S05",
+      "perspective": "physical balance",
+      "check": "Lawn drainage layer: closing - opening = flows in - flows out (t)",
+      "value": 675.0,
+      "reference": 675.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S06",
+      "perspective": "physical balance",
+      "check": "Lawn subsoil: closing - opening = flows in - flows out (t)",
+      "value": 720.0,
+      "reference": 720.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S07",
+      "perspective": "physical balance",
+      "check": "Lawn topsoil: closing - opening = flows in - flows out (t)",
+      "value": 585.0,
+      "reference": 585.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S08",
+      "perspective": "physical balance",
+      "check": "Lawn geotextile: closing - opening = flows in - flows out (t)",
+      "value": 0.75,
+      "reference": 0.75,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S09",
+      "perspective": "physical balance",
+      "check": "Rain garden drainage: closing - opening = flows in - flows out (t)",
+      "value": 292.5,
+      "reference": 292.5,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S10",
+      "perspective": "physical balance",
+      "check": "Bioretention media: closing - opening = flows in - flows out (t)",
+      "value": 877.5,
+      "reference": 877.5,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S11",
+      "perspective": "physical balance",
+      "check": "Rain garden geotextile: closing - opening = flows in - flows out (t)",
+      "value": 0.325,
+      "reference": 0.325,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S12",
+      "perspective": "physical balance",
+      "check": "Pavement sub-base: closing - opening = flows in - flows out (t)",
+      "value": 1560.0,
+      "reference": 1560.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S13",
+      "perspective": "physical balance",
+      "check": "Gravel path surface: closing - opening = flows in - flows out (t)",
+      "value": 296.4,
+      "reference": 296.4,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S14",
+      "perspective": "physical balance",
+      "check": "Unit pavers: closing - opening = flows in - flows out (t)",
+      "value": 478.4,
+      "reference": 478.4,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S15",
+      "perspective": "physical balance",
+      "check": "Paver bedding sand: closing - opening = flows in - flows out (t)",
+      "value": 124.8,
+      "reference": 124.8,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S16",
+      "perspective": "physical balance",
+      "check": "Pavement geotextile: closing - opening = flows in - flows out (t)",
+      "value": 1.3,
+      "reference": 1.3,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S17",
+      "perspective": "physical balance",
+      "check": "Gabion stone fill: closing - opening = flows in - flows out (t)",
+      "value": 504.0,
+      "reference": 504.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S18",
+      "perspective": "physical balance",
+      "check": "Gabion baskets: closing - opening = flows in - flows out (t)",
+      "value": 4.725,
+      "reference": 4.725,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S19",
+      "perspective": "physical balance",
+      "check": "Concrete footings: closing - opening = flows in - flows out (t)",
+      "value": 144.0,
+      "reference": 144.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S20",
+      "perspective": "physical balance",
+      "check": "Structural steel: closing - opening = flows in - flows out (t)",
+      "value": 23.0,
+      "reference": 23.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S21",
+      "perspective": "physical balance",
+      "check": "Reclaimed timber: closing - opening = flows in - flows out (t)",
+      "value": 26.0,
+      "reference": 26.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S22",
+      "perspective": "physical balance",
+      "check": "Play sub-base: closing - opening = flows in - flows out (t)",
+      "value": 240.0,
+      "reference": 240.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S23",
+      "perspective": "physical balance",
+      "check": "Play wood fibre: closing - opening = flows in - flows out (t)",
+      "value": 108.0,
+      "reference": 108.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S24",
+      "perspective": "physical balance",
+      "check": "Crusher work in progress: closing - opening = flows in - flows out (t)",
+      "value": 0.0,
+      "reference": 0.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "STK-S25",
+      "perspective": "physical balance",
+      "check": "Blending pad stockpile: closing - opening = flows in - flows out (t)",
+      "value": 0.0,
+      "reference": 0.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-boundary",
+      "perspective": "physical balance",
+      "check": "Site boundary: opening stock + imports - exports - losses = closing stock (t, quantified materials)",
+      "value": 16050.45,
+      "reference": 16050.45,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-crusher-yield",
+      "perspective": "physical balance",
+      "check": "Crusher product fractions + rebar + rejects + loss = feed (t)",
+      "value": 1450.0,
+      "reference": 1450.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "BAL-topsoil-recipe",
+      "perspective": "physical balance",
+      "check": "Topsoil and bioretention recipe fractions each sum to 1",
+      "value": 2.0,
+      "reference": 2.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "KPI-sum",
+      "perspective": "physical balance",
+      "check": "On-site + off-site recycled + new material = total placed (t)",
+      "value": 16050.45,
+      "reference": 16050.45,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "KPI-1",
+      "perspective": "performance",
+      "check": "Recycled or reused share of all fill and construction material by mass (target >= 0.95)",
+      "value": 0.9864,
+      "reference": 0.95,
+      "comparison": "ge",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "KPI-2",
+      "perspective": "performance",
+      "check": "Recycled or reused share excluding growing media and mulch (target >= 0.90)",
+      "value": 0.9514,
+      "reference": 0.9,
+      "comparison": "ge",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "KPI-3",
+      "perspective": "performance",
+      "check": "Demolition rubble diverted from disposal: on-site reuse + steel recycling (target >= 0.90)",
+      "value": 0.945,
+      "reference": 0.9,
+      "comparison": "ge",
+      "status": "pass",
+      "note": "depends on assumed 5% reject rate; confirm by rubble testing"
+    },
+    {
+      "id": "KPI-4",
+      "perspective": "performance",
+      "check": "Demolition rubble reused on site as aggregate (target >= 0.85)",
+      "value": 0.915,
+      "reference": 0.85,
+      "comparison": "ge",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "KPI-5",
+      "perspective": "performance",
+      "check": "Contaminated original soil reused as backfill (t, target = 0)",
+      "value": 0.0,
+      "reference": 0.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": "no flow from the contaminated soil layer to any park asset exists in the graph"
+    },
+    {
+      "id": "KPI-6",
+      "perspective": "performance",
+      "check": "New quarried aggregate or new topsoil used as fill (t, target = 0)",
+      "value": 0.0,
+      "reference": 0.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": "all fill flows are class onsite or recycled; new material is limited to binder, alloy and geotextile"
+    },
+    {
+      "id": "SPA-area",
+      "perspective": "spatial",
+      "check": "Land allocation sums to site area (m2)",
+      "value": 26000.0,
+      "reference": 26000.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "SPA-pave",
+      "perspective": "spatial",
+      "check": "Paver + gravel areas = paths and plazas area (m2)",
+      "value": 5200.0,
+      "reference": 5200.0,
+      "comparison": "eq",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "SPA-laydown",
+      "perspective": "spatial",
+      "check": "Temporary works area (rubble pile, crusher, blending pad) fits within future paths and plazas area (m2)",
+      "value": 1546.4583,
+      "reference": 5200.0,
+      "comparison": "le",
+      "status": "pass",
+      "note": "works area later becomes paving; assumes phased soil delivery"
+    },
+    {
+      "id": "SPA-coarse",
+      "perspective": "performance",
+      "check": "Coarse 75-150 mm fraction required from crusher product (<= 0.40 of mineral product)",
+      "value": 0.3799,
+      "reference": 0.4,
+      "comparison": "le",
+      "status": "pass",
+      "note": "A: achievable with primary jaw crushing only; confirm by crushing trial"
+    },
+    {
+      "id": "STR-overturn",
+      "perspective": "physical law",
+      "check": "Gabion wall factor of safety against overturning (>= 2.0)",
+      "value": 4.5,
+      "reference": 2.0,
+      "comparison": "ge",
+      "status": "pass",
+      "note": "preliminary: phi 30 deg, 18 kN/m3 fill, no surcharge or water pressure"
+    },
+    {
+      "id": "STR-sliding",
+      "perspective": "physical law",
+      "check": "Gabion wall factor of safety against sliding on rock (>= 1.5)",
+      "value": 2.8008,
+      "reference": 1.5,
+      "comparison": "ge",
+      "status": "pass",
+      "note": "preliminary: base friction 35 deg on cut rock"
+    },
+    {
+      "id": "SEE-trucks",
+      "perspective": "socio-economic-environmental",
+      "check": "Average inbound truck loads per working day (<= 10; 22 working days per month over 18 months)",
+      "value": 1.8611,
+      "reference": 10.0,
+      "comparison": "le",
+      "status": "pass",
+      "note": "A: 20 t payload; barge delivery at the waterfront untested"
+    }
+  ],
+  "notTested": [
+    "Geotechnical design of walls and fills beyond the preliminary gabion check",
+    "Drainage and stormwater performance in humid subtropical rainfall",
+    "Leachate pH from recycled concrete aggregate near the waterfront",
+    "Plant performance of the manufactured soil blend",
+    "Gabion wire durability in salt spray",
+    "Cost",
+    "Official DTDL parser validation and import into Azure Digital Twins"
+  ]
+}
