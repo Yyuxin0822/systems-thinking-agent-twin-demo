@@ -1,0 +1,688 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "harbor-materials-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Harbor park site",
+        "displayName": "Harbor park site",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "harbor-materials-demolition",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Terminal demolition works",
+        "displayName": "Terminal demolition works",
+        "system": "materials",
+        "stock": {
+          "harbor-materials-s-mineral": {
+            "quantityName": "Mineral demolition stock",
+            "displayName": "Mineral demolition stock",
+            "opening": 19000.0,
+            "closing": 0.0,
+            "unit": "t"
+          },
+          "harbor-materials-s-steel": {
+            "quantityName": "Steel demolition stock",
+            "displayName": "Steel demolition stock",
+            "opening": 2000.0,
+            "closing": 0.0,
+            "unit": "t"
+          },
+          "harbor-materials-s-wood": {
+            "quantityName": "Timber demolition stock",
+            "displayName": "Timber demolition stock",
+            "opening": 1000.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "harbor-materials-yard",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered sorting yard",
+        "displayName": "Covered sorting yard",
+        "system": "materials",
+        "stock": {
+          "harbor-materials-s-yard": {
+            "quantityName": "Sorted solid inventory",
+            "displayName": "Sorted solid inventory",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "harbor-materials-landform",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Raised park landform",
+        "displayName": "Raised park landform",
+        "system": "materials",
+        "stock": {
+          "harbor-materials-s-landform": {
+            "quantityName": "Placed mineral aggregate",
+            "displayName": "Placed mineral aggregate",
+            "opening": 0.0,
+            "closing": 16000.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "harbor-materials-paths",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Park path subbase",
+        "displayName": "Park path subbase",
+        "system": "materials",
+        "stock": {
+          "harbor-materials-s-paths": {
+            "quantityName": "Placed path aggregate",
+            "displayName": "Placed path aggregate",
+            "opening": 0.0,
+            "closing": 1500.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "harbor-materials-steel",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Steel reuse project",
+        "displayName": "Steel reuse project",
+        "system": "materials",
+        "stock": {
+          "harbor-materials-s-steelreuse": {
+            "quantityName": "Reused steel components",
+            "displayName": "Reused steel components",
+            "opening": 0.0,
+            "closing": 2000.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "harbor-materials-wood",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Timber reuse workshop",
+        "displayName": "Timber reuse workshop",
+        "system": "materials",
+        "stock": {
+          "harbor-materials-s-woodreuse": {
+            "quantityName": "Reused timber components",
+            "displayName": "Reused timber components",
+            "opening": 0.0,
+            "closing": 600.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "harbor-materials-landfill",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Licensed disposal cells",
+        "displayName": "Licensed disposal cells",
+        "system": "materials",
+        "stock": {
+          "harbor-materials-s-disposal": {
+            "quantityName": "Disposed solid residues",
+            "displayName": "Disposed solid residues",
+            "opening": 0.0,
+            "closing": 1900.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "harbor-materials-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "26,000 m2 former harbor oil terminal site; off-site recovery and disposal dependencies shown outside containment",
+        "period": "One 12-month construction campaign; start and end dates unresolved",
+        "isEnvironment": true,
+        "stockIds": {
+          "harbor-materials-s-mineral": true,
+          "harbor-materials-s-steel": true,
+          "harbor-materials-s-wood": true,
+          "harbor-materials-s-yard": true,
+          "harbor-materials-s-landform": true,
+          "harbor-materials-s-paths": true
+        },
+        "flowIds": {
+          "harbor-materials-f-mineral": true,
+          "harbor-materials-f-steel": true,
+          "harbor-materials-f-wood": true,
+          "harbor-materials-f-landform": true,
+          "harbor-materials-f-paths": true,
+          "harbor-materials-f-steelreuse": true,
+          "harbor-materials-f-woodreuse": true,
+          "harbor-materials-f-mineralreject": true,
+          "harbor-materials-f-woodreject": true
+        },
+        "boundarySystemDefinition": {
+          "materials": {
+            "flowUnit": "t",
+            "stockUnit": "t",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "harbor-materials-r-mineral",
+        "$sourceId": "harbor-materials-demolition",
+        "$targetId": "harbor-materials-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Mineral rubble",
+        "system": "materials",
+        "flow": {
+          "harbor-materials-f-mineral": {
+            "quantityName": "Mineral rubble",
+            "displayName": "Mineral rubble",
+            "value": 19000.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "harbor-materials-r-steel",
+        "$sourceId": "harbor-materials-demolition",
+        "$targetId": "harbor-materials-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Dismantled steel",
+        "system": "materials",
+        "flow": {
+          "harbor-materials-f-steel": {
+            "quantityName": "Dismantled steel",
+            "displayName": "Dismantled steel",
+            "value": 2000.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "harbor-materials-r-wood",
+        "$sourceId": "harbor-materials-demolition",
+        "$targetId": "harbor-materials-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Dismantled timber",
+        "system": "materials",
+        "flow": {
+          "harbor-materials-f-wood": {
+            "quantityName": "Dismantled timber",
+            "displayName": "Dismantled timber",
+            "value": 1000.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "harbor-materials-r-landform",
+        "$sourceId": "harbor-materials-yard",
+        "$targetId": "harbor-materials-landform",
+        "$relationshipName": "flowsTo",
+        "name": "Certified landform fill",
+        "system": "materials",
+        "flow": {
+          "harbor-materials-f-landform": {
+            "quantityName": "Certified landform fill",
+            "displayName": "Certified landform fill",
+            "value": 16000.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "harbor-materials-r-paths",
+        "$sourceId": "harbor-materials-yard",
+        "$targetId": "harbor-materials-paths",
+        "$relationshipName": "flowsTo",
+        "name": "Certified path aggregate",
+        "system": "materials",
+        "flow": {
+          "harbor-materials-f-paths": {
+            "quantityName": "Certified path aggregate",
+            "displayName": "Certified path aggregate",
+            "value": 1500.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "harbor-materials-r-steelreuse",
+        "$sourceId": "harbor-materials-yard",
+        "$targetId": "harbor-materials-steel",
+        "$relationshipName": "flowsTo",
+        "name": "Direct reuse steel",
+        "system": "materials",
+        "flow": {
+          "harbor-materials-f-steelreuse": {
+            "quantityName": "Direct reuse steel",
+            "displayName": "Direct reuse steel",
+            "value": 2000.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "harbor-materials-r-woodreuse",
+        "$sourceId": "harbor-materials-yard",
+        "$targetId": "harbor-materials-wood",
+        "$relationshipName": "flowsTo",
+        "name": "Direct reuse timber",
+        "system": "materials",
+        "flow": {
+          "harbor-materials-f-woodreuse": {
+            "quantityName": "Direct reuse timber",
+            "displayName": "Direct reuse timber",
+            "value": 600.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "harbor-materials-r-mineralreject",
+        "$sourceId": "harbor-materials-yard",
+        "$targetId": "harbor-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Rejected mineral solids",
+        "system": "materials",
+        "flow": {
+          "harbor-materials-f-mineralreject": {
+            "quantityName": "Rejected mineral solids",
+            "displayName": "Rejected mineral solids",
+            "value": 1500.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "harbor-materials-r-woodreject",
+        "$sourceId": "harbor-materials-yard",
+        "$targetId": "harbor-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Rejected timber solids",
+        "system": "materials",
+        "flow": {
+          "harbor-materials-f-woodreject": {
+            "quantityName": "Rejected timber solids",
+            "displayName": "Rejected timber solids",
+            "value": 400.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "harbor-materials-contains-demolition",
+        "$sourceId": "harbor-materials-site",
+        "$targetId": "harbor-materials-demolition",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "harbor-materials-contains-yard",
+        "$sourceId": "harbor-materials-site",
+        "$targetId": "harbor-materials-yard",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "harbor-materials-contains-landform",
+        "$sourceId": "harbor-materials-site",
+        "$targetId": "harbor-materials-landform",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "harbor-materials-contains-paths",
+        "$sourceId": "harbor-materials-site",
+        "$targetId": "harbor-materials-paths",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "harbor-materials-bounded",
+        "$sourceId": "harbor-materials-site",
+        "$targetId": "harbor-materials-boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}
