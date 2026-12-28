@@ -1,0 +1,522 @@
+{
+  "case": "six-story-office/energy",
+  "designStatus": "First independent concept; conditional numerical target pass; feasibility not established",
+  "prompt": "Design an energy system that generates at least 105% of annual energy use on site for a six-story, 4,800 m² office building on a 940 m² site in a marine climate.",
+  "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+  "systemUnits": {},
+  "assets": {
+    "office-energy-site": {
+      "description": "940 square metre office site and six-story building assembly",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Process"
+    },
+    "office-energy-roof": {
+      "description": "Roof photovoltaic array with dedicated inverter assembly",
+      "boundaryStatus": "inside",
+      "capacity": {
+        "moduleArea_m2": 600,
+        "dc_kWp": 132,
+        "inverter_kWac": 120
+      },
+      "role": "Input"
+    },
+    "office-energy-facade": {
+      "description": "Facade photovoltaic array with dedicated inverter assembly",
+      "boundaryStatus": "inside",
+      "capacity": {
+        "moduleArea_m2": 500,
+        "dc_kWp": 110,
+        "inverter_kWac": 100
+      },
+      "role": "Input"
+    },
+    "office-energy-bus": {
+      "description": "Main electrical switchboard and revenue meter assembly",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Process"
+    },
+    "office-energy-battery": {
+      "description": "Lithium iron phosphate battery and bidirectional converter",
+      "boundaryStatus": "inside",
+      "capacity": {
+        "nominalEnergy_MWh": 0.1,
+        "usableEnergy_MWh": 0.08,
+        "power_kW": 50
+      },
+      "role": "Process"
+    },
+    "office-energy-grid": {
+      "description": "External electricity distribution network",
+      "boundaryStatus": "outside",
+      "capacity": null,
+      "role": "Input"
+    },
+    "office-energy-lights": {
+      "description": "LED lighting assembly serving the 4800 square metre office",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Output"
+    },
+    "office-energy-plugs": {
+      "description": "Office equipment assembly serving the 4800 square metre office",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Output"
+    },
+    "office-energy-fans": {
+      "description": "Ventilation fans assembly serving the 4800 square metre office",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Output"
+    },
+    "office-energy-heating": {
+      "description": "Space heat pumps assembly serving the 4800 square metre office",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Output"
+    },
+    "office-energy-cooling": {
+      "description": "Cooling equipment assembly serving the 4800 square metre office",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Output"
+    },
+    "office-energy-dhw": {
+      "description": "Hot water heat pumps assembly serving the 4800 square metre office",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Output"
+    },
+    "office-energy-lifts": {
+      "description": "Elevators assembly serving the 4800 square metre office",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Output"
+    },
+    "office-energy-controls": {
+      "description": "Pumps and controls assembly serving the 4800 square metre office",
+      "boundaryStatus": "inside",
+      "capacity": null,
+      "role": "Output"
+    }
+  },
+  "quantities": {
+    "office-energy-stored-electricity": {
+      "kind": "stock",
+      "quantityName": "Electrochemical energy stored in battery",
+      "displayName": "Stored energy",
+      "opening": 0.05,
+      "closing": 0.05,
+      "unit": "MWh",
+      "asset": "office-energy-battery",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Assumed periodic operating state, not a simulated dispatch result"
+    },
+    "office-energy-flow-roof": {
+      "kind": "flow",
+      "quantityName": "Roof AC generation",
+      "displayName": "Roof AC generation",
+      "value": 138.6,
+      "unit": "MWh/year",
+      "source": "office-energy-roof",
+      "destination": "office-energy-bus",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "132 kWp x 1050 kWh/kWp/year /1000; assumed net AC yield"
+    },
+    "office-energy-flow-facade": {
+      "kind": "flow",
+      "quantityName": "Facade AC generation",
+      "displayName": "Facade AC generation",
+      "value": 71.5,
+      "unit": "MWh/year",
+      "source": "office-energy-facade",
+      "destination": "office-energy-bus",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "110 kWp x 650 kWh/kWp/year /1000; assumed net AC yield"
+    },
+    "office-energy-flow-import": {
+      "kind": "flow",
+      "quantityName": "Grid import",
+      "displayName": "Grid import",
+      "value": 70,
+      "unit": "MWh/year",
+      "source": "office-energy-grid",
+      "destination": "office-energy-bus",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Illustrative annual dispatch assumption; no hourly simulation"
+    },
+    "office-energy-flow-export": {
+      "kind": "flow",
+      "quantityName": "Grid export",
+      "displayName": "Grid export",
+      "value": 86.1,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-grid",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Derived residual 210.1 +70 -192 -2"
+    },
+    "office-energy-flow-charge": {
+      "kind": "flow",
+      "quantityName": "Battery charge",
+      "displayName": "Battery charge",
+      "value": 20,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-battery",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Assumed annual AC charge throughput"
+    },
+    "office-energy-flow-discharge": {
+      "kind": "flow",
+      "quantityName": "Battery discharge",
+      "displayName": "Battery discharge",
+      "value": 18,
+      "unit": "MWh/year",
+      "source": "office-energy-battery",
+      "destination": "office-energy-bus",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "20 x 0.90 AC round-trip efficiency"
+    },
+    "office-energy-exchange-battery-loss": {
+      "kind": "exchange",
+      "asset": "office-energy-battery",
+      "direction": "outflow",
+      "quantityName": "Battery heat loss",
+      "displayName": "Battery heat loss",
+      "value": 2,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "20 -18; annual periodic state"
+    },
+    "office-energy-flow-lights": {
+      "kind": "flow",
+      "quantityName": "LED lighting input",
+      "displayName": "LED lighting input",
+      "value": 24,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-lights",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Design electricity budget; EUI component 5.0 kWh/m2/year"
+    },
+    "office-energy-exchange-lights-conversion": {
+      "kind": "exchange",
+      "asset": "office-energy-lights",
+      "direction": "outflow",
+      "quantityName": "LED lighting conversion",
+      "displayName": "LED lighting conversion",
+      "value": 24,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Electrical energy converted to thermal/mechanical output; tracks electrical-origin energy only, not complete thermal balance"
+    },
+    "office-energy-flow-plugs": {
+      "kind": "flow",
+      "quantityName": "Office equipment input",
+      "displayName": "Office equipment input",
+      "value": 57.6,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-plugs",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Design electricity budget; EUI component 12.0 kWh/m2/year"
+    },
+    "office-energy-exchange-plugs-conversion": {
+      "kind": "exchange",
+      "asset": "office-energy-plugs",
+      "direction": "outflow",
+      "quantityName": "Office equipment conversion",
+      "displayName": "Office equipment conversion",
+      "value": 57.6,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Electrical energy converted to thermal/mechanical output; tracks electrical-origin energy only, not complete thermal balance"
+    },
+    "office-energy-flow-fans": {
+      "kind": "flow",
+      "quantityName": "Ventilation fans input",
+      "displayName": "Ventilation fans input",
+      "value": 19.2,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-fans",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Design electricity budget; EUI component 4.0 kWh/m2/year"
+    },
+    "office-energy-exchange-fans-conversion": {
+      "kind": "exchange",
+      "asset": "office-energy-fans",
+      "direction": "outflow",
+      "quantityName": "Ventilation fans conversion",
+      "displayName": "Ventilation fans conversion",
+      "value": 19.2,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Electrical energy converted to thermal/mechanical output; tracks electrical-origin energy only, not complete thermal balance"
+    },
+    "office-energy-flow-heating": {
+      "kind": "flow",
+      "quantityName": "Space heat pumps input",
+      "displayName": "Space heat pumps input",
+      "value": 48,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-heating",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Design electricity budget; EUI component 10.0 kWh/m2/year"
+    },
+    "office-energy-exchange-heating-conversion": {
+      "kind": "exchange",
+      "asset": "office-energy-heating",
+      "direction": "outflow",
+      "quantityName": "Space heat pumps conversion",
+      "displayName": "Space heat pumps conversion",
+      "value": 48,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Electrical energy converted to thermal/mechanical output; tracks electrical-origin energy only, not complete thermal balance"
+    },
+    "office-energy-flow-cooling": {
+      "kind": "flow",
+      "quantityName": "Cooling equipment input",
+      "displayName": "Cooling equipment input",
+      "value": 14.4,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-cooling",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Design electricity budget; EUI component 3.0 kWh/m2/year"
+    },
+    "office-energy-exchange-cooling-conversion": {
+      "kind": "exchange",
+      "asset": "office-energy-cooling",
+      "direction": "outflow",
+      "quantityName": "Cooling equipment conversion",
+      "displayName": "Cooling equipment conversion",
+      "value": 14.4,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Electrical energy converted to thermal/mechanical output; tracks electrical-origin energy only, not complete thermal balance"
+    },
+    "office-energy-flow-dhw": {
+      "kind": "flow",
+      "quantityName": "Hot water heat pumps input",
+      "displayName": "Hot water heat pumps input",
+      "value": 9.6,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-dhw",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Design electricity budget; EUI component 2.0 kWh/m2/year"
+    },
+    "office-energy-exchange-dhw-conversion": {
+      "kind": "exchange",
+      "asset": "office-energy-dhw",
+      "direction": "outflow",
+      "quantityName": "Hot water heat pumps conversion",
+      "displayName": "Hot water heat pumps conversio",
+      "value": 9.6,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Electrical energy converted to thermal/mechanical output; tracks electrical-origin energy only, not complete thermal balance"
+    },
+    "office-energy-flow-lifts": {
+      "kind": "flow",
+      "quantityName": "Elevators input",
+      "displayName": "Elevators input",
+      "value": 9.6,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-lifts",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Design electricity budget; EUI component 2.0 kWh/m2/year"
+    },
+    "office-energy-exchange-lifts-conversion": {
+      "kind": "exchange",
+      "asset": "office-energy-lifts",
+      "direction": "outflow",
+      "quantityName": "Elevators conversion",
+      "displayName": "Elevators conversion",
+      "value": 9.6,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Electrical energy converted to thermal/mechanical output; tracks electrical-origin energy only, not complete thermal balance"
+    },
+    "office-energy-flow-controls": {
+      "kind": "flow",
+      "quantityName": "Pumps and controls input",
+      "displayName": "Pumps and controls input",
+      "value": 9.6,
+      "unit": "MWh/year",
+      "source": "office-energy-bus",
+      "destination": "office-energy-controls",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Design electricity budget; EUI component 2.0 kWh/m2/year"
+    },
+    "office-energy-exchange-controls-conversion": {
+      "kind": "exchange",
+      "asset": "office-energy-controls",
+      "direction": "outflow",
+      "quantityName": "Pumps and controls conversion",
+      "displayName": "Pumps and controls conversion",
+      "value": 9.6,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "Electrical energy converted to thermal/mechanical output; tracks electrical-origin energy only, not complete thermal balance"
+    },
+    "office-energy-exchange-roof-sun": {
+      "kind": "exchange",
+      "asset": "office-energy-roof",
+      "direction": "inflow",
+      "quantityName": "Roof solar irradiation",
+      "displayName": "Roof solar irradiation",
+      "value": 750,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "600 m2 x1250 kWh/m2/year /1000 assumed plane-of-array irradiation"
+    },
+    "office-energy-exchange-roof-loss": {
+      "kind": "exchange",
+      "asset": "office-energy-roof",
+      "direction": "outflow",
+      "quantityName": "Roof rejected solar energy",
+      "displayName": "Roof rejected solar energy",
+      "value": 611.4,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "750-138.6: optical, thermal and electrical losses combined"
+    },
+    "office-energy-exchange-facade-sun": {
+      "kind": "exchange",
+      "asset": "office-energy-facade",
+      "direction": "inflow",
+      "quantityName": "Facade solar irradiation",
+      "displayName": "Facade solar irradiation",
+      "value": 387.5,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "500 m2 x775 kWh/m2/year /1000 assumed weighted plane-of-array irradiation"
+    },
+    "office-energy-exchange-facade-loss": {
+      "kind": "exchange",
+      "asset": "office-energy-facade",
+      "direction": "outflow",
+      "quantityName": "Facade rejected solar energy",
+      "displayName": "Facade rejected solar energy",
+      "value": 316,
+      "unit": "MWh/year",
+      "period": "Representative 8760-hour operating year; opening t=0, closing t=8760 h",
+      "basis": "387.5-71.5: optical, thermal and electrical losses combined"
+    }
+  },
+  "unresolved": [
+    {
+      "id": "office-energy-unknown-ambient-heating",
+      "asset": "office-energy-heating",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Environmental and conditioned-space heat transfers",
+      "unit": "MWh/year",
+      "reason": "No weather file, thermal simulation or equipment performance curves; electrical budget does not resolve complete heat-pump thermodynamics",
+      "affectedCheck": "Full asset and building thermal balance incomplete"
+    },
+    {
+      "id": "office-energy-unknown-ambient-cooling",
+      "asset": "office-energy-cooling",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Environmental and conditioned-space heat transfers",
+      "unit": "MWh/year",
+      "reason": "No weather file, thermal simulation or equipment performance curves; electrical budget does not resolve complete heat-pump thermodynamics",
+      "affectedCheck": "Full asset and building thermal balance incomplete"
+    },
+    {
+      "id": "office-energy-unknown-ambient-dhw",
+      "asset": "office-energy-dhw",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Environmental and conditioned-space heat transfers",
+      "unit": "MWh/year",
+      "reason": "No weather file, thermal simulation or equipment performance curves; electrical budget does not resolve complete heat-pump thermodynamics",
+      "affectedCheck": "Full asset and building thermal balance incomplete"
+    },
+    {
+      "id": "site-weather",
+      "reason": "City, hemisphere, azimuths, shading and weather file unspecified; annual solar yield and EUI are design assumptions, not measured or simulated evidence."
+    },
+    {
+      "id": "dispatch",
+      "reason": "Hourly imports, exports, battery cycling, peak demand and export curtailment unresolved. Annual gross flows are illustrative."
+    },
+    {
+      "id": "structural",
+      "reason": "Roof loading, fire access, facade fixing, glazing/daylight, setbacks and grid interconnection require engineering review."
+    },
+    {
+      "id": "life-cycle",
+      "reason": "Embodied energy, capital cost, tariffs, replacement, fire safety and end-of-life quantities unresolved; outside operating-energy KPI."
+    },
+    {
+      "id": "stocks",
+      "reason": "Thermal and embodied-energy stocks not estimated; no fabricated zeros. Electrical balance assumes negligible annual change outside battery. Thermal balance incomplete."
+    }
+  ],
+  "schemaLimitations": [
+    "The agreed schema has no capacity, evidence or quantity timestamp fields; these are linked here by asset or quantity ID. No undeclared graph properties added.",
+    "Energy system pools joule-equivalent transfers; ledger distinguishes radiation, electricity and electrical-origin heat. Environmental heat is excluded from generation credit."
+  ],
+  "assumptions": {
+    "climate": "Unspecified marine climate; no specific city selected",
+    "building": {
+      "floorArea_m2": 4800,
+      "floors": 6,
+      "footprint_m2": 800,
+      "plan_m": [
+        20,
+        40
+      ],
+      "height_m": 24,
+      "siteArea_m2": 940,
+      "remainingGround_m2": 140,
+      "grossFacadeArea_m2": 2880
+    },
+    "roof": {
+      "moduleArea_m2": 600,
+      "reservedArea_m2": 200,
+      "netYield_kWh_per_kWp_year": 1050
+    },
+    "facade": {
+      "moduleArea_m2": 500,
+      "netYield_kWh_per_kWp_year": 650,
+      "placement": "200 m2 equator-facing facade, 150 m2 east, 150 m2 west; 24 m height assumed"
+    },
+    "moduleEfficiency": 0.22,
+    "batteryRoundTripEfficiency": 0.9,
+    "loadEUI_kWh_per_m2_year": 40,
+    "operation": "All electric, efficient envelope, external shading, heat recovery ventilation, heat pumps, LED/daylight controls and controlled plug loads; no combustion or fuel imports"
+  },
+  "kpis": {
+    "generation_MWh_year": 210.1,
+    "buildingUse_MWh_year": 192,
+    "batteryLoss_MWh_year": 2,
+    "totalUse_MWh_year": 194,
+    "requiredGeneration_MWh_year": 203.7,
+    "generationToUse_percent": 108.29896907216494,
+    "margin_MWh_year": 6.4,
+    "annualNetExport_MWh_year": 16.1,
+    "targetStatus": "conditional arithmetic pass"
+  },
+  "evidence": [
+    {
+      "url": "https://pvwatts.nlr.gov/docs/help_system_sysloss.php",
+      "use": "Methodology context only: system losses and inverter losses differ; NOT a source for assumed local yields. No PVWatts run performed."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+      "use": "Current Explorer import/export workflow checked; model and graph import require an authorized Azure instance."
+    }
+  ]
+}
