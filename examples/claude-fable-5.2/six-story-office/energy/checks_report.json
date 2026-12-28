@@ -1,0 +1,393 @@
+{
+ "summary": {
+  "total": 46,
+  "passed": 45,
+  "failed": [
+   "OPT-R0_roof_only"
+  ]
+ },
+ "goal": {
+  "ratio": 1.4820867509670008,
+  "generation_ac_mwh": 218.514863,
+  "use_mwh": 147.437296,
+  "met": true
+ },
+ "checks": [
+  {
+   "id": "S01",
+   "group": "structure",
+   "status": "pass",
+   "detail": "Explorer envelope with bundled model definitions included unchanged"
+  },
+  {
+   "id": "S02",
+   "group": "structure",
+   "status": "pass",
+   "detail": "16 unique twin IDs"
+  },
+  {
+   "id": "S03",
+   "group": "structure",
+   "status": "pass",
+   "detail": "every twin references an exact bundled model ID"
+  },
+  {
+   "id": "S04",
+   "group": "structure",
+   "status": "pass",
+   "detail": "one boundary with spaceExtent, period, isEnvironment"
+  },
+  {
+   "id": "S05",
+   "group": "structure",
+   "status": "pass",
+   "detail": "twins carry only declared properties with string types"
+  },
+  {
+   "id": "S06",
+   "group": "structure",
+   "status": "pass",
+   "detail": "twin displayName <= 30 characters"
+  },
+  {
+   "id": "S07",
+   "group": "structure",
+   "status": "pass",
+   "detail": "3 stock entries with full structure and finite numbers"
+  },
+  {
+   "id": "S08",
+   "group": "structure",
+   "status": "pass",
+   "detail": "47 unique relationship IDs"
+  },
+  {
+   "id": "S09",
+   "group": "structure",
+   "status": "pass",
+   "detail": "relationship names declared and endpoints exist"
+  },
+  {
+   "id": "S10",
+   "group": "structure",
+   "status": "pass",
+   "detail": "21 flow entries: unique IDs across graph, full structure, finite numbers"
+  },
+  {
+   "id": "S11",
+   "group": "structure",
+   "status": "pass",
+   "detail": "flow values nonnegative"
+  },
+  {
+   "id": "S12",
+   "group": "structure",
+   "status": "pass",
+   "detail": "12 boundary exchanges run from the boundary, nonnegative, declared properties only"
+  },
+  {
+   "id": "S13",
+   "group": "structure",
+   "status": "pass",
+   "detail": "containment is a tree (no cycles, one parent each)"
+  },
+  {
+   "id": "S14",
+   "group": "structure",
+   "status": "pass",
+   "detail": "site twin boundedBy the boundary"
+  },
+  {
+   "id": "S15",
+   "group": "structure",
+   "status": "pass",
+   "detail": "no stock, flow or exchange attached to a container twin (site, building)"
+  },
+  {
+   "id": "S16",
+   "group": "structure",
+   "status": "pass",
+   "detail": "boundary exchanges end at on-site assets"
+  },
+  {
+   "id": "S17",
+   "group": "structure",
+   "status": "pass",
+   "detail": "boundary stockIds/flowIds list exactly the in-boundary stocks (3) and flows (21)"
+  },
+  {
+   "id": "S18",
+   "group": "structure",
+   "status": "pass",
+   "detail": "one boundarySystemDefinition entry for the one requested system; all twins and flows use it"
+  },
+  {
+   "id": "S19",
+   "group": "structure",
+   "status": "pass",
+   "detail": "one flow unit (MWh/year) and one stock unit (MWh) throughout"
+  },
+  {
+   "id": "S20",
+   "group": "structure",
+   "status": "pass",
+   "detail": "every non-container twin has at least one populated flow, exchange or stock"
+  },
+  {
+   "id": "L01",
+   "group": "ledger",
+   "status": "pass",
+   "detail": "ledger flows match graph flows (IDs, endpoints, values)"
+  },
+  {
+   "id": "L02",
+   "group": "ledger",
+   "status": "pass",
+   "detail": "ledger stocks match graph stocks"
+  },
+  {
+   "id": "L03",
+   "group": "ledger",
+   "status": "pass",
+   "detail": "ledger exchanges match graph exchanges"
+  },
+  {
+   "id": "B01",
+   "group": "balance",
+   "status": "pass",
+   "detail": "each on-site asset: inflows - outflows = stock change; worst residual 5.68e-14 MWh"
+  },
+  {
+   "id": "B02",
+   "group": "balance",
+   "status": "pass",
+   "detail": "boundary: in 1352.545 - out 1361.150 = stock change -8.604 MWh (residual -6.75e-14)"
+  },
+  {
+   "id": "B03",
+   "group": "balance",
+   "status": "pass",
+   "detail": "electricity-only balance at switchboard: in 286.833 = out 286.833 MWh"
+  },
+  {
+   "id": "K01",
+   "group": "goal",
+   "status": "pass",
+   "detail": "GOAL on-site generation / annual use = 218.5 / 147.4 MWh = 148.2 % (target >= 105 %)"
+  },
+  {
+   "id": "K02",
+   "group": "consistency",
+   "status": "pass",
+   "detail": "graph-derived ratio equals results.json and ledger.json"
+  },
+  {
+   "id": "K03",
+   "group": "consistency",
+   "status": "pass",
+   "detail": "net grid export 71.1 MWh = generation - use (battery state of charge cyclic)"
+  },
+  {
+   "id": "K04",
+   "group": "robustness",
+   "status": "pass",
+   "detail": "year-25 modules (x0.908): 134.6 %"
+  },
+  {
+   "id": "K05",
+   "group": "robustness",
+   "status": "pass",
+   "detail": "use +15 %, solar -5 %, year-25 modules: 111.2 %"
+  },
+  {
+   "id": "OPT-R0_roof_only",
+   "group": "design option",
+   "status": "FAIL",
+   "detail": "R0_roof_only: 144.0 kWp, 151.5 / 147.0 MWh = 103.1 % (rejected options are reported for the record)"
+  },
+  {
+   "id": "OPT-R1_site_canopy",
+   "group": "design option",
+   "status": "pass",
+   "detail": "R1_site_canopy: 190.3 kWp, 200.3 / 147.3 MWh = 136.0 % (rejected options are reported for the record)"
+  },
+  {
+   "id": "OPT-R2_canopy_plus_facade",
+   "group": "design option",
+   "status": "pass",
+   "detail": "R2_canopy_plus_facade: 217.9 kWp, 218.5 / 147.4 MWh = 148.2 % (rejected options are reported for the record)"
+  },
+  {
+   "id": "P01",
+   "group": "physical",
+   "status": "pass",
+   "detail": "canopy DC output / incident sunlight = 0.194 < STC module efficiency 0.225"
+  },
+  {
+   "id": "P02",
+   "group": "performance",
+   "status": "pass",
+   "detail": "canopy yield 1052 kWh/kWp, performance ratio 0.83, inside the expected band for a cool 47.6 N marine site (900-1,150; 0.75-0.88)"
+  },
+  {
+   "id": "P03",
+   "group": "performance",
+   "status": "pass",
+   "detail": "hourly irradiance sums back to the monthly input (1232 kWh/m2/yr)"
+  },
+  {
+   "id": "P04",
+   "group": "physical",
+   "status": "pass",
+   "detail": "envelope heat loss 245 MWh lies between the loss at the heating set-point (150) and at the cooling set-point with open windows (611)"
+  },
+  {
+   "id": "P05",
+   "group": "performance",
+   "status": "pass",
+   "detail": "borefield peak extraction 39.9 W/m (limit 45) and 16.5 kWh/m/yr (limit 60)"
+  },
+  {
+   "id": "P06",
+   "group": "performance",
+   "status": "pass",
+   "detail": "design heat load 62.9 kW <= 70 kW heat pump capacity"
+  },
+  {
+   "id": "P07",
+   "group": "performance",
+   "status": "pass",
+   "detail": "peak PV AC 189 kW <= 190 kW inverter rating (clipping not modelled)"
+  },
+  {
+   "id": "P08",
+   "group": "performance",
+   "status": "pass",
+   "detail": "peak export 183 kW and peak import 46 kW within the assumed 250 kVA service at 0.9 pf (service size is an assumption)"
+  },
+  {
+   "id": "X01",
+   "group": "spatial",
+   "status": "pass",
+   "detail": "PV canopy plan 940 m2 <= site 940 m2 (needs zero setback at canopy level: assumption)"
+  },
+  {
+   "id": "X02",
+   "group": "spatial",
+   "status": "pass",
+   "detail": "facade PV 138 m2 <= 153.6 m2 south spandrel area on floors 3-6 (32 m x 1.2 m x 4)"
+  },
+  {
+   "id": "X03",
+   "group": "spatial",
+   "status": "pass",
+   "detail": "8 boreholes <= 20 positions at 6 m spacing inside the 32 m x 25 m footprint"
+  },
+  {
+   "id": "X04",
+   "group": "spatial",
+   "status": "pass",
+   "detail": "6 x 800 m2 = 4,800 m2 GFA; plate 800 m2 <= site 940 m2"
+  }
+ ],
+ "asset_balances": [
+  {
+   "asset": "sso-en-pv-canopy",
+   "in": 1078.3275,
+   "out": 1078.3275,
+   "stock_change": 0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-pv-facade",
+   "in": 132.8493,
+   "out": 132.8493,
+   "stock_change": 0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-switchboard",
+   "in": 286.8325,
+   "out": 286.8325,
+   "stock_change": 0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-battery",
+   "in": 28.8994,
+   "out": 28.8994,
+   "stock_change": 0.0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-gshp",
+   "in": 39.2427,
+   "out": 39.2427,
+   "stock_change": 0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-borefield",
+   "in": 11.1414,
+   "out": 19.7455,
+   "stock_change": -8.6041,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-dhw-tank",
+   "in": 13.9859,
+   "out": 13.9859,
+   "stock_change": 0.0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-ahu",
+   "in": 6.1526,
+   "out": 6.1526,
+   "stock_change": 0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-lighting",
+   "in": 32.68,
+   "out": 32.68,
+   "stock_change": 0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-equipment",
+   "in": 90.144,
+   "out": 90.144,
+   "stock_change": 0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-elevators",
+   "in": 6.0,
+   "out": 6.0,
+   "stock_change": 0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-floors",
+   "in": 255.1018,
+   "out": 255.1018,
+   "stock_change": 0,
+   "residual": 0.0
+  },
+  {
+   "asset": "sso-en-grid",
+   "in": 103.160079,
+   "out": 32.082512,
+   "note": "off-site, not balanced"
+  }
+ ],
+ "untested": [
+  "No official DTDL parser validation and no import into Azure Digital Twins was performed.",
+  "No hourly dynamic building simulation or measured weather file; thermal loads use a monthly quasi-steady method.",
+  "Zoning (height, canopy to the property line), structural design of the canopy, glare and overshadowing of and by neighbours.",
+  "Utility interconnection limit for about 183 kW of export.",
+  "Multi-year borefield temperature drift (net extraction about 8 MWh/yr).",
+  "Costs, embodied carbon and operational carbon (no utility-specific data); occupant comfort and tenant plug-load compliance."
+ ]
+}

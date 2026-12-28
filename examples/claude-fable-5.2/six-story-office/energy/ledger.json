@@ -1,0 +1,613 @@
+{
+ "design": "Six-story office energy system",
+ "idPrefix": "sso-en-",
+ "model": "claude-fable-5-2",
+ "date": "2026-12-28",
+ "accounting": {
+  "system": "energy",
+  "flowUnit": "MWh/year",
+  "stockUnit": "MWh",
+  "flowToStockFactor": 1.0,
+  "carrierMapping": "Electricity, heat and solar radiation are all recorded as energy in MWh. 1 MWh electricity dissipated = 1 MWh heat. The 105 % goal is evaluated on electricity only (AC generation vs. site electricity use); heat and sunlight entries close the first-law balances.",
+  "period": "One typical meteorological year, first full operating year (8,760 h)"
+ },
+ "systemUnits": {},
+ "capacities": {
+  "sso-en-pv-canopy": {
+   "module_area_m2": 846.0,
+   "plan_area_m2": 940.0,
+   "dc_kwp": 190.35,
+   "specific_yield_kwh_per_kwp": 1052.023347,
+   "performance_ratio": 0.825363
+  },
+  "sso-en-pv-facade": {
+   "module_area_m2": 138.0,
+   "dc_kwp": 27.6,
+   "specific_yield_kwh_per_kwp": 661.674624
+  },
+  "sso-en-switchboard": {
+   "inverter_ac_kw": 190,
+   "peak_pv_ac_kw": 188.837281,
+   "peak_load_kw": 46.308008
+  },
+  "sso-en-grid": {
+   "peak_import_kw": 46.308008,
+   "peak_export_kw": 182.881005,
+   "assumed_service_kva": 250
+  },
+  "sso-en-gshp": {
+   "thermal_kw": 70,
+   "design_heat_load_kw": 62.88545,
+   "cop_heating": 4.2,
+   "cop_dhw": 2.8
+  },
+  "sso-en-borefield": {
+   "total_m": 1200.0,
+   "peak_extraction_w_per_m": 39.92727,
+   "annual_extraction_kwh_per_m": 16.454617
+  },
+  "sso-en-ahu": {
+   "design_flow_m3s": 2.4,
+   "heat_recovery": 0.75,
+   "sfp_kw_per_m3s": 1.6
+  }
+ },
+ "stocks": [
+  {
+   "stockId": "sso-en-stk-battery-energy",
+   "asset": "sso-en-battery",
+   "opening": 0.02,
+   "closing": 0.02,
+   "unit": "MWh",
+   "capacity": "200 kWh nameplate, 170 kWh usable (10-95 % state of charge), 100 kW",
+   "basis": "calculated; dispatch iterated to a cyclic state of charge",
+   "openingTime": "start of hour 1",
+   "closingTime": "end of hour 8,760"
+  },
+  {
+   "stockId": "sso-en-stk-borefield-heat",
+   "asset": "sso-en-borefield",
+   "opening": 0.0,
+   "closing": -8.604125,
+   "unit": "MWh",
+   "capacity": "8 boreholes x 150 m = 1200 m of heat exchanger",
+   "basis": "calculated; opening 0.0 is the datum (level defined relative to the ground state at period start), not a missing value. A negative closing level means net heat was withdrawn. Far-field conduction recharge is unresolved (see unresolved).",
+   "openingTime": "start of hour 1",
+   "closingTime": "end of hour 8,760"
+  },
+  {
+   "stockId": "sso-en-stk-dhw-heat",
+   "asset": "sso-en-dhw-tank",
+   "opening": 0.052325,
+   "closing": 0.052325,
+   "unit": "MWh",
+   "capacity": "1,000 L at 55 degC over 10 degC mains = 52.3 kWh",
+   "basis": "assumed full at both ends of the period",
+   "openingTime": "start of hour 1",
+   "closingTime": "end of hour 8,760"
+  }
+ ],
+ "flows": [
+  {
+   "flowId": "sso-en-f-canopy-dc",
+   "source": "sso-en-pv-canopy",
+   "target": "sso-en-switchboard",
+   "carrier": "electricity",
+   "value": 209.557522,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "hourly PV model, sum of 8,760 h"
+  },
+  {
+   "flowId": "sso-en-f-facade-dc",
+   "source": "sso-en-pv-facade",
+   "target": "sso-en-switchboard",
+   "carrier": "electricity",
+   "value": 19.110786,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "hourly PV model, vertical south plane"
+  },
+  {
+   "flowId": "sso-en-f-grid-import",
+   "source": "sso-en-grid",
+   "target": "sso-en-switchboard",
+   "carrier": "electricity",
+   "value": 32.082512,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "hourly dispatch"
+  },
+  {
+   "flowId": "sso-en-f-grid-export",
+   "source": "sso-en-switchboard",
+   "target": "sso-en-grid",
+   "carrier": "electricity",
+   "value": 103.160079,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "hourly dispatch"
+  },
+  {
+   "flowId": "sso-en-f-batt-charge",
+   "source": "sso-en-switchboard",
+   "target": "sso-en-battery",
+   "carrier": "electricity",
+   "value": 28.899374,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "hourly dispatch"
+  },
+  {
+   "flowId": "sso-en-f-batt-discharge",
+   "source": "sso-en-battery",
+   "target": "sso-en-switchboard",
+   "carrier": "electricity",
+   "value": 26.081685,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "hourly dispatch"
+  },
+  {
+   "flowId": "sso-en-f-el-lighting",
+   "source": "sso-en-switchboard",
+   "target": "sso-en-lighting",
+   "carrier": "electricity",
+   "value": 32.68,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "LPD x area x hours x control factor + exterior allowance"
+  },
+  {
+   "flowId": "sso-en-f-el-equipment",
+   "source": "sso-en-switchboard",
+   "target": "sso-en-equipment",
+   "carrier": "electricity",
+   "value": 90.144,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "bottom-up equipment inventory"
+  },
+  {
+   "flowId": "sso-en-f-el-elevators",
+   "source": "sso-en-switchboard",
+   "target": "sso-en-elevators",
+   "carrier": "electricity",
+   "value": 6.0,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "allowance for two regenerative cars"
+  },
+  {
+   "flowId": "sso-en-f-el-ahu",
+   "source": "sso-en-switchboard",
+   "target": "sso-en-ahu",
+   "carrier": "electricity",
+   "value": 6.152574,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "air flow x specific fan power x hours"
+  },
+  {
+   "flowId": "sso-en-f-el-gshp",
+   "source": "sso-en-switchboard",
+   "target": "sso-en-gshp",
+   "carrier": "electricity",
+   "value": 9.643033,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "thermal demands / COP + circulator allowance"
+  },
+  {
+   "flowId": "sso-en-f-heat-lighting",
+   "source": "sso-en-lighting",
+   "target": "sso-en-floors",
+   "carrier": "heat",
+   "value": 31.68,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "all interior lighting electricity becomes heat"
+  },
+  {
+   "flowId": "sso-en-f-heat-equipment",
+   "source": "sso-en-equipment",
+   "target": "sso-en-floors",
+   "carrier": "heat",
+   "value": 90.144,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "all equipment electricity becomes heat"
+  },
+  {
+   "flowId": "sso-en-f-heat-elevators",
+   "source": "sso-en-elevators",
+   "target": "sso-en-floors",
+   "carrier": "heat",
+   "value": 6.0,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "all elevator electricity becomes heat"
+  },
+  {
+   "flowId": "sso-en-f-heat-ahu",
+   "source": "sso-en-ahu",
+   "target": "sso-en-floors",
+   "carrier": "heat",
+   "value": 3.076287,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "50 % of fan electricity (supply side)"
+  },
+  {
+   "flowId": "sso-en-f-heat-gshp-floors",
+   "source": "sso-en-gshp",
+   "target": "sso-en-floors",
+   "carrier": "heat",
+   "value": 14.115418,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "monthly quasi-steady heat balance"
+  },
+  {
+   "flowId": "sso-en-f-heat-floors-gshp",
+   "source": "sso-en-floors",
+   "target": "sso-en-gshp",
+   "carrier": "heat",
+   "value": 9.85416,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "monthly quasi-steady heat balance"
+  },
+  {
+   "flowId": "sso-en-f-heat-gshp-dhw",
+   "source": "sso-en-gshp",
+   "target": "sso-en-dhw-tank",
+   "carrier": "heat",
+   "value": 13.9859,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "draw-off + tank loss"
+  },
+  {
+   "flowId": "sso-en-f-heat-dhw-floors",
+   "source": "sso-en-dhw-tank",
+   "target": "sso-en-floors",
+   "carrier": "heat",
+   "value": 0.8,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "assumed standing loss"
+  },
+  {
+   "flowId": "sso-en-f-heat-bore-gshp",
+   "source": "sso-en-borefield",
+   "target": "sso-en-gshp",
+   "carrier": "heat",
+   "value": 19.74554,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "heat delivered minus compressor electricity"
+  },
+  {
+   "flowId": "sso-en-f-heat-gshp-bore",
+   "source": "sso-en-gshp",
+   "target": "sso-en-borefield",
+   "carrier": "heat",
+   "value": 11.141415,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "cooling load + compressor + circulator electricity"
+  }
+ ],
+ "boundaryExchanges": [
+  {
+   "exchangeId": "sso-en-x-solar-canopy",
+   "asset": "sso-en-pv-canopy",
+   "direction": "inflow",
+   "carrier": "solar radiation",
+   "value": 1078.327549,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "plane-of-array irradiation x module area"
+  },
+  {
+   "exchangeId": "sso-en-x-canopy-rejected",
+   "asset": "sso-en-pv-canopy",
+   "direction": "outflow",
+   "carrier": "heat",
+   "value": 868.770027,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "irradiation minus DC output"
+  },
+  {
+   "exchangeId": "sso-en-x-solar-facade",
+   "asset": "sso-en-pv-facade",
+   "direction": "inflow",
+   "carrier": "solar radiation",
+   "value": 132.849292,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "plane-of-array irradiation x module area"
+  },
+  {
+   "exchangeId": "sso-en-x-facade-rejected",
+   "asset": "sso-en-pv-facade",
+   "direction": "outflow",
+   "carrier": "heat",
+   "value": 113.738506,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "irradiation minus DC output"
+  },
+  {
+   "exchangeId": "sso-en-x-switchboard-loss",
+   "asset": "sso-en-switchboard",
+   "direction": "outflow",
+   "carrier": "heat",
+   "value": 10.153445,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "DC x (1 - 0.975 x 0.99 x 0.99)"
+  },
+  {
+   "exchangeId": "sso-en-x-battery-loss",
+   "asset": "sso-en-battery",
+   "direction": "outflow",
+   "carrier": "heat",
+   "value": 2.817689,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "charge - discharge - change in stored energy"
+  },
+  {
+   "exchangeId": "sso-en-x-lighting-exterior",
+   "asset": "sso-en-lighting",
+   "direction": "outflow",
+   "carrier": "heat",
+   "value": 1.0,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "allowance"
+  },
+  {
+   "exchangeId": "sso-en-x-ahu-exhaust",
+   "asset": "sso-en-ahu",
+   "direction": "outflow",
+   "carrier": "heat",
+   "value": 3.076287,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "50 % of fan electricity (exhaust side)"
+  },
+  {
+   "exchangeId": "sso-en-x-solar-gain",
+   "asset": "sso-en-floors",
+   "direction": "inflow",
+   "carrier": "solar radiation",
+   "value": 78.686051,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "vertical irradiation x glazing area x g x shading factors"
+  },
+  {
+   "exchangeId": "sso-en-x-occupant-heat",
+   "asset": "sso-en-floors",
+   "direction": "inflow",
+   "carrier": "heat",
+   "value": 30.6,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "204 persons x 75 W x 2,000 h"
+  },
+  {
+   "exchangeId": "sso-en-x-envelope-loss",
+   "asset": "sso-en-floors",
+   "direction": "outflow",
+   "carrier": "heat",
+   "value": 245.247596,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "closure of the floors heat balance (bounded by set-point losses, see checks)"
+  },
+  {
+   "exchangeId": "sso-en-x-dhw-drain",
+   "asset": "sso-en-dhw-tank",
+   "direction": "outflow",
+   "carrier": "heat",
+   "value": 13.1859,
+   "unit": "MWh/year",
+   "period": "typical year, 8,760 h",
+   "basis": "calculated (calc_design.py)",
+   "method": "draw-off volume x 4.186 kJ/kgK x 45 K"
+  }
+ ],
+ "kpis": {
+  "K1_goal_generation_over_use": {
+   "target": ">= 1.05",
+   "value": 1.482087,
+   "generation_ac_mwh": 218.514864,
+   "site_use_mwh": 147.437296,
+   "definition": "AC output of on-site PV inverters / all electricity used on site (end uses + battery losses), one typical year, year-1 module condition"
+  },
+  "K2_year25_ratio": {
+   "target": ">= 1.05",
+   "value": 1.346163,
+   "definition": "K1 with 0.4 %/yr module degradation for 24 years"
+  },
+  "K3_adverse_year25_ratio": {
+   "target": ">= 1.05",
+   "value": 1.112048,
+   "definition": "use +15 %, solar resource -5 %, year-25 modules (self-set robustness criterion)"
+  },
+  "K4_site_eui_kwh_per_m2": {
+   "target": "<= 43.4 (break-even for K1)",
+   "value": 30.716103
+  },
+  "K5_net_export_mwh": {
+   "value": 71.077567,
+   "self_sufficiency": 0.782399,
+   "self_consumption": 0.527904
+  }
+ },
+ "designOptions": {
+  "R0_roof_only": {
+   "kwp": 144.0,
+   "gen_ac_mwh": 151.4913619946586,
+   "use_mwh": 146.99549635294076,
+   "ratio": 1.0305850570477555
+  },
+  "R1_site_canopy": {
+   "kwp": 190.35,
+   "gen_ac_mwh": 200.2526441366893,
+   "use_mwh": 147.2861880106386,
+   "ratio": 1.3596159072446419
+  },
+  "R2_canopy_plus_facade": {
+   "kwp": 217.95,
+   "gen_ac_mwh": 218.5148637720597,
+   "use_mwh": 147.4372964847648,
+   "ratio": 1.4820867513305196
+  }
+ },
+ "batteryOptions": {
+  "0": {
+   "capacity_kwh": 0,
+   "power_kw": 0,
+   "ratio": 1.5109629151523263,
+   "loss_mwh": 0.0,
+   "import_mwh": 58.16419700746656,
+   "export_mwh": 132.0594532559127,
+   "self_sufficiency": 0.597812509635177,
+   "peak_export_kw": 182.8810047318751
+  },
+  "100": {
+   "capacity_kwh": 100,
+   "power_kw": 50,
+   "ratio": 1.4886460470333849,
+   "loss_mwh": 2.168048418863054,
+   "import_mwh": 38.095851386706556,
+   "export_mwh": 109.8230592162919,
+   "self_sufficiency": 0.7404696522871349,
+   "peak_export_kw": 182.8810047318751
+  },
+  "200": {
+   "capacity_kwh": 200,
+   "power_kw": 100,
+   "ratio": 1.4820867513305196,
+   "loss_mwh": 2.8176889611543703,
+   "import_mwh": 32.08251200805817,
+   "export_mwh": 103.16007929535209,
+   "self_sufficiency": 0.7823989399359791,
+   "peak_export_kw": 182.8810047318751
+  },
+  "400": {
+   "capacity_kwh": 400,
+   "power_kw": 150,
+   "ratio": 1.4765579523036851,
+   "loss_mwh": 3.3697507207705932,
+   "import_mwh": 26.972401874172274,
+   "export_mwh": 97.49790740185014,
+   "self_sufficiency": 0.8177409362798127,
+   "peak_export_kw": 182.8810047318751
+  }
+ },
+ "sensitivity": {
+  "year25_ratio": 1.3461633026648854,
+  "year25_degradation_factor": 0.9082891412775864,
+  "use_plus15_ratio": 1.2887710881134953,
+  "solar_minus5_ratio": 1.4079824137639934,
+  "combined_adverse_ratio": 1.2243325337078204,
+  "combined_adverse_year25_ratio": 1.112047945679688,
+  "breakeven_use_mwh": 208.10939406862826,
+  "breakeven_eui_kwh_m2": 43.35612376429756,
+  "use_headroom_pct": 41.15111917433518
+ },
+ "assumptions": [
+  "Location: 'marine climate' taken as ASHRAE zone 4C, reference city Seattle, WA (47.6 N). No address was given.",
+  "Monthly horizontal irradiation: NREL 1961-1990 data-manual values for Seattle as recalled (annual 1,232 kWh/m2); the source could not be re-fetched in this run. Covered by the -5 % resource case.",
+  "Air temperature: Seattle-Tacoma 1991-2020 monthly normals (looked up in this run).",
+  "Massing: 6 x 800 m2 plates, 32 m x 25 m, long facades south/north, 3.9 m floor to floor; 140 m2 of the parcel is open setback.",
+  "The PV canopy may cover the full parcel (zero setback at canopy level) and is not shaded by neighbours beyond a 3 % allowance.",
+  "All-electric building; no on-site combustion. 240 occupants (20 m2 GFA per person), 85 % attendance, 250 workdays, 07:00-18:00.",
+  "Electric loads follow the inventory in calc_design.py (LOADS); tenant plug loads are held to that budget through lease terms and metering.",
+  "Hourly values use solar time and one average-day irradiance profile per month with a 3-day brightness cycle for dispatch; no measured weather file was used.",
+  "Workdays are modelled as 5 of every 7 days without holidays (261 days) in the hourly dispatch; annual end-use totals use 250 workdays."
+ ],
+ "unresolved": [
+  {
+   "id": "sso-en-u-borefield-farfield",
+   "asset": "sso-en-borefield",
+   "direction": "inflow",
+   "system": "energy",
+   "quantity": "Conductive heat recharge of the borefield from surrounding ground",
+   "unit": "MWh/year",
+   "reason": "Needs a borefield response (g-function) simulation with site geology. The borefield stock change therefore reports only injected minus extracted heat; multi-year ground temperature drift is untested."
+  },
+  {
+   "id": "sso-en-u-fabric-heat",
+   "asset": "sso-en-floors",
+   "direction": "stock",
+   "system": "energy",
+   "quantity": "Sensible heat stored in building structure and contents",
+   "unit": "MWh",
+   "reason": "Absolute level not estimated; a steady-periodic year is assumed so opening equals closing and it does not enter the annual balance."
+  },
+  {
+   "id": "sso-en-u-embodied",
+   "asset": "sso-en-site",
+   "direction": "inflow",
+   "system": "energy",
+   "quantity": "Embodied energy and carbon of PV, battery, boreholes and envelope",
+   "unit": "MWh",
+   "reason": "Outside the annual operational boundary; not quantified. Carbon payback also needs a utility-specific grid emission factor."
+  },
+  {
+   "id": "sso-en-u-interconnection",
+   "asset": "sso-en-grid",
+   "direction": "outflow",
+   "system": "energy",
+   "quantity": "Export capacity the utility feeder will accept",
+   "unit": "kW",
+   "reason": "Peak export of about 183 kW is four times peak load; the utility interconnection limit is unknown. If export is capped, annual generation falls."
+  }
+ ],
+ "schemaLimitations": [
+  "boundaryExchange relationships have no flowId, so they cannot be listed in the boundary's flowIds map; they are identified here by $relationshipId.",
+  "The model has no property for capacities, ratings, monthly or hourly profiles, or data provenance; these are held in this ledger and results.json.",
+  "Role classes are single-valued: the utility feeder both supplies and receives electricity and is typed OutputTwin because it is a net receiver; the borefield is both source and sink and is typed ProcessTwin.",
+  "Energy carrier (electricity / heat / solar radiation) has no field on a flow record; it is recorded per flow in this ledger under 'carrier'."
+ ]
+}

@@ -1,0 +1,1099 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "sso-en-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "940 m2 office parcel (property lines, ground to top of PV canopy, and the borehole field volume below the slab)",
+    "period": "One typical meteorological year, first full operating year (8,760 h)",
+    "isEnvironment": true,
+    "stockIds": {
+     "sso-en-stk-battery-energy": true,
+     "sso-en-stk-borefield-heat": true,
+     "sso-en-stk-dhw-heat": true
+    },
+    "flowIds": {
+     "sso-en-f-canopy-dc": true,
+     "sso-en-f-facade-dc": true,
+     "sso-en-f-grid-import": true,
+     "sso-en-f-grid-export": true,
+     "sso-en-f-batt-charge": true,
+     "sso-en-f-batt-discharge": true,
+     "sso-en-f-el-lighting": true,
+     "sso-en-f-el-equipment": true,
+     "sso-en-f-el-elevators": true,
+     "sso-en-f-el-ahu": true,
+     "sso-en-f-el-gshp": true,
+     "sso-en-f-heat-lighting": true,
+     "sso-en-f-heat-equipment": true,
+     "sso-en-f-heat-elevators": true,
+     "sso-en-f-heat-ahu": true,
+     "sso-en-f-heat-gshp-floors": true,
+     "sso-en-f-heat-floors-gshp": true,
+     "sso-en-f-heat-gshp-dhw": true,
+     "sso-en-f-heat-dhw-floors": true,
+     "sso-en-f-heat-bore-gshp": true,
+     "sso-en-f-heat-gshp-bore": true
+    },
+    "boundarySystemDefinition": {
+     "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "sso-en-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Office site parcel, 940 m2, marine climate (ASHRAE 4C reference location Seattle, WA)",
+    "displayName": "Office site (940 m2)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-building",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Six-story all-electric office building, 4,800 m2 gross floor area, 800 m2 floor plate",
+    "displayName": "Six-story office building",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-pv-canopy",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Photovoltaic canopy over roof and site setbacks: 846 m2 modules, 190.3 kWp, 5 deg south monoslope",
+    "displayName": "PV canopy 190 kWp",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-pv-facade",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "South facade spandrel BIPV, floors 3-6: 138 m2 modules, 27.6 kWp",
+    "displayName": "South facade BIPV 28 kWp",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-switchboard",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "PV string inverters (190 kW AC) and main low-voltage switchboard with bidirectional utility meter",
+    "displayName": "Inverters + switchboard",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-battery",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lithium iron phosphate battery, 200 kWh / 100 kW, AC-coupled",
+    "displayName": "Battery 200 kWh",
+    "system": "energy",
+    "stock": {
+     "sso-en-stk-battery-energy": {
+      "quantityName": "Electrical energy stored in battery (state of charge)",
+      "displayName": "Battery charge",
+      "opening": 0.02,
+      "closing": 0.02,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "sso-en-gshp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Ground-source heat pump plant with hydronic circulators and free-cooling heat exchanger, 70 kW thermal",
+    "displayName": "Ground-source heat pumps",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-borefield",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Closed-loop borehole heat exchanger field under the slab: 8 x 150 m",
+    "displayName": "Borehole field 8 x 150 m",
+    "system": "energy",
+    "stock": {
+     "sso-en-stk-borefield-heat": {
+      "quantityName": "Heat stored in borefield ground volume relative to its state at period start",
+      "displayName": "Ground heat (rel. to start)",
+      "opening": 0.0,
+      "closing": -8.604125,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "sso-en-dhw-tank",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Domestic hot water storage tank, 1,000 L at 55 degC",
+    "displayName": "Hot water tank 1,000 L",
+    "system": "energy",
+    "stock": {
+     "sso-en-stk-dhw-heat": {
+      "quantityName": "Heat stored in hot water tank above mains temperature",
+      "displayName": "Tank heat",
+      "opening": 0.052325,
+      "closing": 0.052325,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "sso-en-ahu",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Dedicated outdoor-air handling units with 75 % heat recovery and demand control, 2.4 m3/s",
+    "displayName": "Heat-recovery air handlers",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-lighting",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "LED lighting system with daylight and occupancy controls, 4.0 W/m2, plus exterior and emergency lighting",
+    "displayName": "LED lighting system",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-equipment",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Workplace plug-in equipment: workstations, IT network rooms, kitchenettes, printers, BMS and security",
+    "displayName": "Workplace equipment",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-elevators",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Two regenerative traction elevators",
+    "displayName": "Elevators (2, regenerative)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-floors",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Occupied office floors and thermal envelope: triple glazing, 0.15 W/m2K walls, exterior blinds, operable windows",
+    "displayName": "Office floors + envelope",
+    "system": "energy"
+   },
+   {
+    "$dtId": "sso-en-grid",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Utility low-voltage distribution feeder and service connection (off-site)",
+    "displayName": "Utility grid feeder",
+    "system": "energy"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "sso-en-bounded-site",
+    "$sourceId": "sso-en-site",
+    "$targetId": "sso-en-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "sso-en-has-building",
+    "$sourceId": "sso-en-site",
+    "$targetId": "sso-en-building",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-borefield",
+    "$sourceId": "sso-en-site",
+    "$targetId": "sso-en-borefield",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-pv-canopy",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-pv-canopy",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-pv-facade",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-pv-facade",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-switchboard",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-switchboard",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-battery",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-battery",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-gshp",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-gshp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-dhw-tank",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-dhw-tank",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-ahu",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-ahu",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-lighting",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-lighting",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-equipment",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-equipment",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-elevators",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-elevators",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-has-floors",
+    "$sourceId": "sso-en-building",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-canopy-dc",
+    "$sourceId": "sso-en-pv-canopy",
+    "$targetId": "sso-en-switchboard",
+    "$relationshipName": "flowsTo",
+    "name": "DC electricity from PV canopy",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-canopy-dc": {
+      "quantityName": "DC electricity from PV canopy",
+      "displayName": "Canopy PV power",
+      "value": 209.557522,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-facade-dc",
+    "$sourceId": "sso-en-pv-facade",
+    "$targetId": "sso-en-switchboard",
+    "$relationshipName": "flowsTo",
+    "name": "DC electricity from facade BIPV",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-facade-dc": {
+      "quantityName": "DC electricity from facade BIPV",
+      "displayName": "Facade PV power",
+      "value": 19.110786,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-grid-import",
+    "$sourceId": "sso-en-grid",
+    "$targetId": "sso-en-switchboard",
+    "$relationshipName": "flowsTo",
+    "name": "Electricity imported from utility grid",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-grid-import": {
+      "quantityName": "Electricity imported from utility grid",
+      "displayName": "Grid import",
+      "value": 32.082512,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-grid-export",
+    "$sourceId": "sso-en-switchboard",
+    "$targetId": "sso-en-grid",
+    "$relationshipName": "flowsTo",
+    "name": "Electricity exported to utility grid",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-grid-export": {
+      "quantityName": "Electricity exported to utility grid",
+      "displayName": "Grid export",
+      "value": 103.160079,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-batt-charge",
+    "$sourceId": "sso-en-switchboard",
+    "$targetId": "sso-en-battery",
+    "$relationshipName": "flowsTo",
+    "name": "Electricity charged into battery",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-batt-charge": {
+      "quantityName": "Electricity charged into battery",
+      "displayName": "Battery charging",
+      "value": 28.899374,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-batt-discharge",
+    "$sourceId": "sso-en-battery",
+    "$targetId": "sso-en-switchboard",
+    "$relationshipName": "flowsTo",
+    "name": "Electricity discharged from battery",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-batt-discharge": {
+      "quantityName": "Electricity discharged from battery",
+      "displayName": "Battery discharge",
+      "value": 26.081685,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-el-lighting",
+    "$sourceId": "sso-en-switchboard",
+    "$targetId": "sso-en-lighting",
+    "$relationshipName": "flowsTo",
+    "name": "Electricity to lighting (interior, exterior, emergency)",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-el-lighting": {
+      "quantityName": "Electricity to lighting (interior, exterior, emergency)",
+      "displayName": "Lighting electricity",
+      "value": 32.68,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-el-equipment",
+    "$sourceId": "sso-en-switchboard",
+    "$targetId": "sso-en-equipment",
+    "$relationshipName": "flowsTo",
+    "name": "Electricity to workplace equipment",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-el-equipment": {
+      "quantityName": "Electricity to workplace equipment",
+      "displayName": "Equipment electricity",
+      "value": 90.144,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-el-elevators",
+    "$sourceId": "sso-en-switchboard",
+    "$targetId": "sso-en-elevators",
+    "$relationshipName": "flowsTo",
+    "name": "Electricity to elevators",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-el-elevators": {
+      "quantityName": "Electricity to elevators",
+      "displayName": "Elevator electricity",
+      "value": 6.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-el-ahu",
+    "$sourceId": "sso-en-switchboard",
+    "$targetId": "sso-en-ahu",
+    "$relationshipName": "flowsTo",
+    "name": "Electricity to ventilation fans",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-el-ahu": {
+      "quantityName": "Electricity to ventilation fans",
+      "displayName": "Fan electricity",
+      "value": 6.152574,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-el-gshp",
+    "$sourceId": "sso-en-switchboard",
+    "$targetId": "sso-en-gshp",
+    "$relationshipName": "flowsTo",
+    "name": "Electricity to heat pumps and circulators",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-el-gshp": {
+      "quantityName": "Electricity to heat pumps and circulators",
+      "displayName": "Heat pump electricity",
+      "value": 9.643033,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-lighting",
+    "$sourceId": "sso-en-lighting",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "flowsTo",
+    "name": "Heat released by interior lighting into office floors",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-lighting": {
+      "quantityName": "Heat released by interior lighting into office floors",
+      "displayName": "Lighting heat",
+      "value": 31.68,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-equipment",
+    "$sourceId": "sso-en-equipment",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "flowsTo",
+    "name": "Heat released by equipment into office floors",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-equipment": {
+      "quantityName": "Heat released by equipment into office floors",
+      "displayName": "Equipment heat",
+      "value": 90.144,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-elevators",
+    "$sourceId": "sso-en-elevators",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "flowsTo",
+    "name": "Heat released by elevators into the building",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-elevators": {
+      "quantityName": "Heat released by elevators into the building",
+      "displayName": "Elevator heat",
+      "value": 6.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-ahu",
+    "$sourceId": "sso-en-ahu",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "flowsTo",
+    "name": "Supply fan heat delivered with ventilation air",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-ahu": {
+      "quantityName": "Supply fan heat delivered with ventilation air",
+      "displayName": "Supply fan heat",
+      "value": 3.076287,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-gshp-floors",
+    "$sourceId": "sso-en-gshp",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "flowsTo",
+    "name": "Space heating delivered by heat pumps to radiant floors",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-gshp-floors": {
+      "quantityName": "Space heating delivered by heat pumps to radiant floors",
+      "displayName": "Space heating",
+      "value": 14.115418,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-floors-gshp",
+    "$sourceId": "sso-en-floors",
+    "$targetId": "sso-en-gshp",
+    "$relationshipName": "flowsTo",
+    "name": "Heat removed from office floors by radiant cooling",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-floors-gshp": {
+      "quantityName": "Heat removed from office floors by radiant cooling",
+      "displayName": "Space cooling (heat removed)",
+      "value": 9.85416,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-gshp-dhw",
+    "$sourceId": "sso-en-gshp",
+    "$targetId": "sso-en-dhw-tank",
+    "$relationshipName": "flowsTo",
+    "name": "Heat delivered by heat pump to hot water tank",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-gshp-dhw": {
+      "quantityName": "Heat delivered by heat pump to hot water tank",
+      "displayName": "Hot water heating",
+      "value": 13.9859,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-dhw-floors",
+    "$sourceId": "sso-en-dhw-tank",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "flowsTo",
+    "name": "Standing heat loss of hot water tank into the building",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-dhw-floors": {
+      "quantityName": "Standing heat loss of hot water tank into the building",
+      "displayName": "Tank standing loss",
+      "value": 0.8,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-bore-gshp",
+    "$sourceId": "sso-en-borefield",
+    "$targetId": "sso-en-gshp",
+    "$relationshipName": "flowsTo",
+    "name": "Heat extracted from borefield by heat pumps",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-bore-gshp": {
+      "quantityName": "Heat extracted from borefield by heat pumps",
+      "displayName": "Ground heat extracted",
+      "value": 19.74554,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-rel-f-heat-gshp-bore",
+    "$sourceId": "sso-en-gshp",
+    "$targetId": "sso-en-borefield",
+    "$relationshipName": "flowsTo",
+    "name": "Heat rejected by cooling and circulators to borefield",
+    "system": "energy",
+    "flow": {
+     "sso-en-f-heat-gshp-bore": {
+      "quantityName": "Heat rejected by cooling and circulators to borefield",
+      "displayName": "Heat rejected to ground",
+      "value": 11.141415,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "sso-en-x-solar-canopy",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-pv-canopy",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on PV canopy modules",
+    "displayName": "Sunlight on canopy",
+    "value": 1078.327549,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-canopy-rejected",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-pv-canopy",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Reflected light and heat rejected by PV canopy",
+    "displayName": "Canopy heat + reflection",
+    "value": 868.770027,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-solar-facade",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-pv-facade",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on facade BIPV modules",
+    "displayName": "Sunlight on facade PV",
+    "value": 132.849292,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-facade-rejected",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-pv-facade",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Reflected light and heat rejected by facade BIPV",
+    "displayName": "Facade PV heat + reflection",
+    "value": 113.738506,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-switchboard-loss",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-switchboard",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Inverter, AC wiring and availability losses",
+    "displayName": "Inverter + wiring losses",
+    "value": 10.153445,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-battery-loss",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-battery",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Battery round-trip conversion losses",
+    "displayName": "Battery losses",
+    "value": 2.817689,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-lighting-exterior",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-lighting",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Exterior and emergency lighting energy released outdoors",
+    "displayName": "Exterior lighting",
+    "value": 1.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-ahu-exhaust",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-ahu",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Exhaust fan heat leaving with exhaust air",
+    "displayName": "Exhaust fan heat",
+    "value": 3.076287,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-solar-gain",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar heat gain through glazing",
+    "displayName": "Solar gain through glazing",
+    "value": 78.686051,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-occupant-heat",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Sensible heat from occupants",
+    "displayName": "Occupant heat",
+    "value": 30.6,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-envelope-loss",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-floors",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Envelope transmission, infiltration and ventilation heat loss",
+    "displayName": "Envelope + ventilation loss",
+    "value": 245.247596,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "sso-en-x-dhw-drain",
+    "$sourceId": "sso-en-boundary",
+    "$targetId": "sso-en-dhw-tank",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Heat leaving site in used hot water",
+    "displayName": "Hot water to drain",
+    "value": 13.1859,
+    "unit": "MWh/year"
+   }
+  ]
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

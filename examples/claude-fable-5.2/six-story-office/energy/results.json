@@ -1,0 +1,502 @@
+{
+ "inputs": {
+  "SITE": {
+   "site_area_m2": 940.0,
+   "gfa_m2": 4800.0,
+   "storeys": 6,
+   "plate_m2": 800.0,
+   "plate_w_m": 32.0,
+   "plate_d_m": 25.0,
+   "floor_to_floor_m": 3.9,
+   "lat_deg": 47.6
+  },
+  "CLIMATE": {
+   "ghi_kwh_m2_day": [
+    1.0,
+    1.7,
+    2.9,
+    4.2,
+    5.3,
+    5.9,
+    6.1,
+    5.3,
+    3.8,
+    2.2,
+    1.2,
+    0.8
+   ],
+   "t_mean_c": [
+    6.0,
+    6.7,
+    8.4,
+    10.7,
+    14.2,
+    16.7,
+    19.5,
+    19.7,
+    17.0,
+    12.1,
+    8.1,
+    5.6
+   ],
+   "diurnal_amp_c": 4.0,
+   "albedo": 0.2,
+   "t_design_heat_c": -5.0
+  },
+  "PV": {
+   "eff_stc": 0.225,
+   "gamma_per_k": -0.0029,
+   "noct_c": 45.0,
+   "canopy_tilt_deg": 5.0,
+   "canopy_az_deg": 0.0,
+   "soiling": 0.98,
+   "mismatch_wiring_dc": 0.975,
+   "shading_canopy": 0.97,
+   "nameplate_lid": 0.99,
+   "inverter_eff": 0.975,
+   "ac_wiring": 0.99,
+   "availability": 0.99,
+   "degradation_per_yr": 0.004,
+   "facade_eff_stc": 0.2,
+   "facade_shading": 0.8
+  },
+  "ENVELOPE": {
+   "wwr": {
+    "S": 0.45,
+    "N": 0.45,
+    "E": 0.3,
+    "W": 0.3
+   },
+   "u_glazing": 0.9,
+   "u_wall": 0.15,
+   "u_roof": 0.12,
+   "u_ground": 0.2,
+   "ground_factor": 0.5,
+   "psi_allowance_w_m2k": 0.03,
+   "g_glass": 0.35,
+   "frame_factor": 0.8,
+   "context_shading": {
+    "S": 0.7,
+    "E": 0.6,
+    "W": 0.6,
+    "N": 0.8
+   },
+   "blind_factor_summer": 0.35,
+   "infiltration_ach": 0.1,
+   "heat_capacity_j_m2k": 165000.0,
+   "t_set_heat_c": 20.0,
+   "t_set_cool_c": 25.0,
+   "nat_vent_ach_cooling": 0.6
+  },
+  "OCC": {
+   "persons": 240,
+   "attendance": 0.85,
+   "workdays": 250,
+   "occupied_h_per_day": 11.0,
+   "work_h_per_person": 8.0,
+   "sensible_w_per_person": 75.0
+  },
+  "LOADS": {
+   "lpd_w_m2": 4.0,
+   "lighting_control_factor": 0.6,
+   "exterior_emergency_lighting_mwh": 1.0,
+   "workstation_w": 70.0,
+   "standby_w_per_person": 5.0,
+   "it_network_kw": 3.5,
+   "kitchenette_kwh_per_floor_day": 7.0,
+   "print_mwh_per_floor": 0.3,
+   "bms_security_kw": 1.2,
+   "elevators_mwh": 6.0,
+   "vent_design_m3s": 2.4,
+   "dcv_factor": 0.7,
+   "hrv_eff": 0.75,
+   "sfp_kw_per_m3s": 1.6,
+   "nat_vent_fan_saving_summer": 0.4,
+   "dhw_l_per_person_day": 2.0,
+   "showers_per_day": 20,
+   "shower_l": 30.0,
+   "dhw_dt_k": 45.0,
+   "dhw_tank_loss_mwh": 0.8,
+   "dhw_tank_l": 1000.0
+  },
+  "PLANT": {
+   "cop_heating": 4.2,
+   "cop_dhw": 2.8,
+   "free_cooling_share": 0.8,
+   "eer_active_cooling": 6.0,
+   "pump_kw_per_kw_th": 0.04,
+   "boreholes": 8,
+   "borehole_depth_m": 150.0
+  },
+  "BATTERY": {
+   "capacity_kwh": 200.0,
+   "power_kw": 100.0,
+   "one_way_eff": 0.95,
+   "soc_min": 0.1,
+   "soc_max": 0.95
+  },
+  "OPTIONS": {
+   "R0_roof_only": {
+    "canopy_plan_m2": 800.0,
+    "module_cover": 0.8,
+    "facade_pv_m2": 0.0
+   },
+   "R1_site_canopy": {
+    "canopy_plan_m2": 940.0,
+    "module_cover": 0.9,
+    "facade_pv_m2": 0.0
+   },
+   "R2_canopy_plus_facade": {
+    "canopy_plan_m2": 940.0,
+    "module_cover": 0.9,
+    "facade_pv_m2": 138.0
+   }
+  },
+  "SELECTED": "R2_canopy_plus_facade",
+  "GOAL_RATIO": 1.05
+ },
+ "options": {
+  "R0_roof_only": {
+   "kwp": 144.0,
+   "gen_ac_mwh": 151.4913619946586,
+   "use_mwh": 146.99549635294076,
+   "ratio": 1.0305850570477555
+  },
+  "R1_site_canopy": {
+   "kwp": 190.35,
+   "gen_ac_mwh": 200.2526441366893,
+   "use_mwh": 147.2861880106386,
+   "ratio": 1.3596159072446419
+  },
+  "R2_canopy_plus_facade": {
+   "kwp": 217.95,
+   "gen_ac_mwh": 218.5148637720597,
+   "use_mwh": 147.4372964847648,
+   "ratio": 1.4820867513305196
+  }
+ },
+ "selected": {
+  "option": "R2_canopy_plus_facade",
+  "geometry": {
+   "height_m": 23.4,
+   "facade_m2": {
+    "S": 748.8,
+    "N": 748.8,
+    "E": 585.0,
+    "W": 585.0
+   },
+   "glazing_m2": {
+    "S": 336.96,
+    "N": 336.96,
+    "E": 175.5,
+    "W": 175.5
+   },
+   "opaque_wall_m2": 1642.6799999999998,
+   "volume_m3": 16320.0,
+   "envelope_m2": 4267.6
+  },
+  "pv": {
+   "canopy_plan_m2": 940.0,
+   "canopy_module_m2": 846.0,
+   "canopy_kwp": 190.35,
+   "facade_module_m2": 138.0,
+   "facade_kwp": 27.6,
+   "canopy_poa_kwh_m2": 1274.6188518036838,
+   "facade_poa_kwh_m2": 962.6760287472362,
+   "ghi_kwh_m2": 1232.2,
+   "canopy_solar_in_mwh": 1078.3275486259165,
+   "facade_solar_in_mwh": 132.8492919671186,
+   "canopy_dc_mwh": 209.55752200763322,
+   "facade_dc_mwh": 19.110786325173947,
+   "dc_total_mwh": 228.6683083328072,
+   "gen_ac_mwh": 218.5148637720597,
+   "conversion_loss_mwh": 10.153444560747488,
+   "canopy_yield_kwh_kwp": 1052.0233471851288,
+   "facade_yield_kwh_kwp": 661.6746244699424,
+   "canopy_pr": 0.8253630845773502,
+   "monthly_gen_ac_mwh": [
+    6.423606822723991,
+    9.594014622195465,
+    17.228420423485012,
+    22.351599911153983,
+    27.414130401259378,
+    29.39209743646195,
+    31.243213725757037,
+    28.386342055940283,
+    20.56668331454505,
+    13.12719404792206,
+    7.5210602239729685,
+    5.266500786642533
+   ]
+  },
+  "end_use_mwh": {
+   "lighting_interior": 31.68,
+   "lighting_exterior_emergency": 1.0,
+   "plug_equipment": 90.144,
+   "elevators": 6.0,
+   "ventilation_fans": 6.152574246575343,
+   "gshp_heating": 3.3608138525640117,
+   "gshp_cooling": 0.3284720052391006,
+   "gshp_pumps": 0.9587831335176747,
+   "gshp_dhw": 4.994964285714287,
+   "battery_losses": 2.8176889611543703
+  },
+  "plug_breakdown_mwh": {
+   "workstations": 28.56,
+   "standby": 8.112,
+   "it_network": 30.66,
+   "kitchenettes": 10.5,
+   "printing": 1.7999999999999998,
+   "bms_security": 10.512
+  },
+  "thermal": {
+   "h_tr": 1472.8580000000002,
+   "h_inf": 538.5600000000001,
+   "h_vent_mean": 158.21917808219177,
+   "h_vent_occupied": 503.99999999999994,
+   "h_heat": 2169.637178082192,
+   "h_cool": 5400.9971780821925,
+   "tau_h_hours": 101.39944236873036,
+   "monthly": [
+    {
+     "month": 1,
+     "solar_gain": 4.995398250882363,
+     "internal_gain": 14.486648624381365,
+     "loss_at_heat_set": 22.59894084690411,
+     "loss_at_cool_set": 76.34849610936988,
+     "q_heat": 4.284476134516364,
+     "q_cool": 0.0
+    },
+    {
+     "month": 2,
+     "solar_gain": 6.689932608639805,
+     "internal_gain": 12.911845129261186,
+     "loss_at_heat_set": 19.3913492428274,
+     "loss_at_cool_set": 66.41930289718357,
+     "q_heat": 2.122066414885662,
+     "q_cool": 0.0
+    },
+    {
+     "month": 3,
+     "solar_gain": 10.369725157489727,
+     "internal_gain": 13.967157363993362,
+     "loss_at_heat_set": 18.724836701720548,
+     "loss_at_cool_set": 66.70447554818632,
+     "q_heat": 0.6278930309868258,
+     "q_cool": 0.3680431681458032
+    },
+    {
+     "month": 4,
+     "solar_gain": 12.190928338225502,
+     "internal_gain": 13.17262836320016,
+     "loss_at_heat_set": 14.527890544438359,
+     "loss_at_cool_set": 55.60866694553426,
+     "q_heat": 0.0,
+     "q_cool": 0.7652874557608129
+    },
+    {
+     "month": 5,
+     "solar_gain": 5.054058078169392,
+     "internal_gain": 13.185395137461432,
+     "loss_at_heat_set": 9.362418350860276,
+     "loss_at_cool_set": 43.398092525326035,
+     "q_heat": 0.0,
+     "q_cool": 0.42936513880209404
+    },
+    {
+     "month": 6,
+     "solar_gain": 5.279562982696881,
+     "internal_gain": 12.601301870090282,
+     "loss_at_heat_set": 5.155057935123289,
+     "loss_at_cool_set": 32.276359136219185,
+     "q_heat": 0.0,
+     "q_cool": 0.9470621088045945
+    },
+    {
+     "month": 7,
+     "solar_gain": 5.616792957799157,
+     "internal_gain": 12.9666619751928,
+     "loss_at_heat_set": 0.8071050302465753,
+     "loss_at_cool_set": 22.10088045271233,
+     "q_heat": 0.0,
+     "q_cool": 2.78134247224863
+    },
+    {
+     "month": 8,
+     "solar_gain": 5.240639100005033,
+     "internal_gain": 13.185395137461432,
+     "loss_at_heat_set": 0.48426301814794637,
+     "loss_at_cool_set": 21.297212072613704,
+     "q_heat": 0.0,
+     "q_cool": 2.9311398060376863
+    },
+    {
+     "month": 9,
+     "solar_gain": 4.293659061100834,
+     "internal_gain": 13.156954661337215,
+     "loss_at_heat_set": 4.686416304657535,
+     "loss_at_cool_set": 31.10974374575343,
+     "q_heat": 0.0,
+     "q_cool": 0.9567964711681824
+    },
+    {
+     "month": 10,
+     "solar_gain": 9.16124396776034,
+     "internal_gain": 14.158548880978415,
+     "loss_at_heat_set": 12.75225947789589,
+     "loss_at_cool_set": 51.836610516361645,
+     "q_heat": 0.0,
+     "q_cool": 0.6751235362052164
+    },
+    {
+     "month": 11,
+     "solar_gain": 5.716049141701898,
+     "internal_gain": 13.96641806498149,
+     "loss_at_heat_set": 18.589451341808218,
+     "loss_at_cool_set": 65.71933366290412,
+     "q_heat": 1.682775431224119,
+     "q_cool": 0.0
+    },
+    {
+     "month": 12,
+     "solar_gain": 4.078061062543988,
+     "internal_gain": 14.541331914948524,
+     "loss_at_heat_set": 23.244624871101372,
+     "loss_at_cool_set": 77.95583286956713,
+     "q_heat": 5.398207169155878,
+     "q_cool": 0.0
+    }
+   ],
+   "peak_heat_kw": 62.885450000000006,
+   "vertical_irradiation_kwh_m2": {
+    "S": 866.4084258725128,
+    "E": 672.8394107150762,
+    "W": 672.8394107150762,
+    "N": 385.770550649555
+   },
+   "q_heat_mwh": 14.115418180768849,
+   "q_cool_mwh": 9.85416015717302,
+   "q_dhw_mwh": 13.985900000000003,
+   "dhw_draw_mwh": 13.185900000000002,
+   "dhw_tank_loss_mwh": 0.8,
+   "people_gain_mwh": 30.6,
+   "solar_gain_mwh": 78.68605070701491,
+   "ground_extracted_mwh": 19.745540042490553,
+   "ground_rejected_mwh": 11.141415295929797,
+   "gshp_elec_mwh": 9.643033277035073,
+   "free_cooling_mwh": 7.883328125738416,
+   "dhw_l_day": 1008.0,
+   "monthly_gshp_elec_mwh": [
+    1.6157222541859206,
+    0.97331190736729,
+    0.6258337377255414,
+    0.46666608987386216,
+    0.45571662028971405,
+    0.47999623109707285,
+    0.6281949580757933,
+    0.6391800958869908,
+    0.4807100843370693,
+    0.473738902765943,
+    0.8785168439918243,
+    1.9254455514380522
+   ]
+  },
+  "dispatch": {
+   "import_mwh": 32.08251200805817,
+   "export_mwh": 103.16007929535209,
+   "charge_mwh": 28.899373960560624,
+   "discharge_mwh": 26.081684999406253,
+   "direct_mwh": 86.45541051614532,
+   "soc_open_mwh": 0.02,
+   "soc_close_mwh": 0.02,
+   "loss_mwh": 2.8176889611543703,
+   "peak_import_kw": 46.30800845043812,
+   "peak_export_kw": 182.8810047318751
+  },
+  "loads_total_mwh": 144.61960752361043,
+  "use_mwh": 147.4372964847648,
+  "gen_ac_mwh": 218.5148637720597,
+  "ratio": 1.4820867513305196,
+  "eui_kwh_m2": 30.716103434326,
+  "peak_load_kw": 46.30800845043812,
+  "peak_pv_ac_kw": 188.83728061944487,
+  "fan_kw": 2.688,
+  "monthly_load_mwh": [
+   13.979108148288592,
+   11.832821845320021,
+   12.295935267991933,
+   11.365881132337131,
+   11.392286287746426,
+   10.68637245168334,
+   11.172238359815594,
+   11.575749763343703,
+   11.068945992721995,
+   12.509025053465665,
+   12.7453146916847,
+   13.99592852921133
+  ],
+  "self_sufficiency": 0.7823989399359791,
+  "self_consumption": 0.5279036056651877
+ },
+ "sensitivity": {
+  "year25_ratio": 1.3461633026648854,
+  "year25_degradation_factor": 0.9082891412775864,
+  "use_plus15_ratio": 1.2887710881134953,
+  "solar_minus5_ratio": 1.4079824137639934,
+  "combined_adverse_ratio": 1.2243325337078204,
+  "combined_adverse_year25_ratio": 1.112047945679688,
+  "breakeven_use_mwh": 208.10939406862826,
+  "breakeven_eui_kwh_m2": 43.35612376429756,
+  "use_headroom_pct": 41.15111917433518
+ },
+ "battery_options": {
+  "0": {
+   "capacity_kwh": 0,
+   "power_kw": 0,
+   "ratio": 1.5109629151523263,
+   "loss_mwh": 0.0,
+   "import_mwh": 58.16419700746656,
+   "export_mwh": 132.0594532559127,
+   "self_sufficiency": 0.597812509635177,
+   "peak_export_kw": 182.8810047318751
+  },
+  "100": {
+   "capacity_kwh": 100,
+   "power_kw": 50,
+   "ratio": 1.4886460470333849,
+   "loss_mwh": 2.168048418863054,
+   "import_mwh": 38.095851386706556,
+   "export_mwh": 109.8230592162919,
+   "self_sufficiency": 0.7404696522871349,
+   "peak_export_kw": 182.8810047318751
+  },
+  "200": {
+   "capacity_kwh": 200,
+   "power_kw": 100,
+   "ratio": 1.4820867513305196,
+   "loss_mwh": 2.8176889611543703,
+   "import_mwh": 32.08251200805817,
+   "export_mwh": 103.16007929535209,
+   "self_sufficiency": 0.7823989399359791,
+   "peak_export_kw": 182.8810047318751
+  },
+  "400": {
+   "capacity_kwh": 400,
+   "power_kw": 150,
+   "ratio": 1.4765579523036851,
+   "loss_mwh": 3.3697507207705932,
+   "import_mwh": 26.972401874172274,
+   "export_mwh": 97.49790740185014,
+   "self_sufficiency": 0.8177409362798127,
+   "peak_export_kw": 182.8810047318751
+  }
+ },
+ "borefield": {
+  "total_m": 1200.0,
+  "peak_heat_kw": 62.885450000000006,
+  "peak_extraction_kw": 47.91272380952381,
+  "peak_w_per_m": 39.92726984126985,
+  "annual_extraction_kwh_per_m": 16.454616702075462,
+  "net_to_ground_mwh": -8.604124746560757
+ }
+}
