@@ -1,0 +1,2267 @@
+{
+ "design": "Desert floodplain habitat system",
+ "idPrefix": "dfh-",
+ "period": "2027-10-01/2030-09-30",
+ "years": [
+  "2027-10-01/2028-09-30",
+  "2028-10-01/2029-09-30",
+  "2029-10-01/2030-09-30"
+ ],
+ "generatedBy": "design.py",
+ "model": "claude-fable-5-2",
+ "date": "2026-12-28",
+ "flowBasis": "Graph flow and exchange values are totals over the three-year period; byYear gives the split by water year.",
+ "systemUnits": {
+  "water": {
+   "flowUnit": "m3/period",
+   "stockUnit": "m3",
+   "flowToStockFactor": 1.0
+  },
+  "salt": {
+   "flowUnit": "t/period",
+   "stockUnit": "t",
+   "flowToStockFactor": 1.0
+  },
+  "biomass": {
+   "flowUnit": "t DM/period",
+   "stockUnit": "t DM",
+   "flowToStockFactor": 1.0
+  },
+  "energy": {
+   "flowUnit": "MWh/period",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0
+  },
+  "materials": {
+   "flowUnit": "t/period",
+   "stockUnit": "t",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "requestedSystem": {
+  "habitat": {
+   "flowUnit": "plants/period",
+   "stockUnit": "plants",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "assumptions": {
+  "climate_and_site": {
+   "ET0": 1.9,
+   "P": 0.09,
+   "E_pond": 2.2,
+   "EC_iw": 1.1,
+   "TDS": 0.64,
+   "SP_vol": 0.56,
+   "k_leach": 0.15,
+   "leach_evap": 0.1,
+   "cw_factor": 2.0,
+   "ec_cv": 0.4,
+   "net_loss": 0.03,
+   "pond_area": 1500.0,
+   "pond_cap": 3000.0,
+   "pond_close": 2400.0,
+   "eta_pump": 0.6,
+   "H_lift": 8.0,
+   "H_flood": 4.0,
+   "H_drip": 30.0,
+   "Q_lift": 420.0,
+   "Q_flood": 400.0,
+   "Q_drip": 120.0,
+   "pv_kwp": 52.0,
+   "pv_yield": 1800.0,
+   "pv_day_summer": 6.2,
+   "pv_day_winter": 3.9,
+   "pv_poa": 2350.0,
+   "pv_eff": 0.21,
+   "sun_h_summer": 8.0,
+   "sun_h_winter": 5.0,
+   "month_peak": 0.135,
+   "leach_days": 75,
+   "sc_cover_ha": 95.0,
+   "sc_removed_ha": 86.0,
+   "sc_retained_ha": 9.0,
+   "sc_t_ha": 22.0,
+   "sc_growth_retained": 1.5,
+   "sc_resprout_close": 0.1,
+   "mulch_t_plant": 0.0165,
+   "mulch_decay": 0.1,
+   "fence_m": 6340.0,
+   "fence_kg_m": 2.9,
+   "cage_kg": 1.2,
+   "shelter_kg": 0.12,
+   "yard_cull": 0.02
+  },
+  "zones": {
+   "a": {
+    "name": "Cottonwood-willow gallery forest block",
+    "short": "Cottonwood-willow forest",
+    "area": 22.0,
+    "ds": 0.9,
+    "ec0": 6.0,
+    "target": 2.0,
+    "dw_fixed": null,
+    "fp": 1.0,
+    "method": "flood",
+    "LF": 0.25,
+    "density": 600,
+    "cap": 0.02,
+    "ec_gw": 4.0,
+    "th0": 0.1,
+    "th1": 0.22,
+    "dtw": "1.0-2.0",
+    "kc": [
+     0.35,
+     0.6,
+     0.85
+    ],
+    "canopy": null,
+    "gw": [
+     0.3,
+     0.6,
+     0.85
+    ]
+   },
+   "b": {
+    "name": "Mesquite bosque block",
+    "short": "Mesquite bosque",
+    "area": 45.0,
+    "ds": 0.9,
+    "ec0": 12.0,
+    "target": 5.0,
+    "dw_fixed": null,
+    "fp": 0.3,
+    "method": "drip",
+    "LF": 0.15,
+    "density": 550,
+    "cap": 0.0,
+    "ec_gw": 6.0,
+    "th0": 0.08,
+    "th1": 0.22,
+    "dtw": "2.0-3.5",
+    "kc": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "canopy": [
+     1.5,
+     3.0,
+     5.0
+    ],
+    "gw": [
+     0.0,
+     0.3,
+     0.6
+    ]
+   },
+   "c": {
+    "name": "Saltbush scrub block",
+    "short": "Saltbush scrub",
+    "area": 50.0,
+    "ds": 0.9,
+    "ec0": 22.0,
+    "target": null,
+    "dw_fixed": 0.3,
+    "fp": 0.15,
+    "method": "drip",
+    "LF": 0.15,
+    "density": 500,
+    "cap": 0.0,
+    "ec_gw": 8.0,
+    "th0": 0.08,
+    "th1": 0.22,
+    "dtw": ">3.5",
+    "kc": [
+     0.5,
+     0.5,
+     0.35
+    ],
+    "canopy": [
+     1.0,
+     2.0,
+     3.0
+    ],
+    "gw": [
+     0.0,
+     0.15,
+     0.4
+    ]
+   },
+   "d": {
+    "name": "Saltgrass-bulrush wet meadow block",
+    "short": "Saltgrass wet meadow",
+    "area": 10.0,
+    "ds": 0.4,
+    "ec0": 15.0,
+    "target": 6.0,
+    "dw_fixed": null,
+    "fp": 1.0,
+    "method": "flood",
+    "LF": 0.25,
+    "density": 2000,
+    "cap": 0.06,
+    "ec_gw": 5.0,
+    "th0": 0.25,
+    "th1": 0.32,
+    "dtw": "0.3-0.8",
+    "kc": [
+     0.7,
+     0.8,
+     0.8
+    ],
+    "canopy": null,
+    "gw": [
+     0.6,
+     0.8,
+     0.9
+    ]
+   }
+  },
+  "other_area_ha": {
+   "retained saltcedar strip (phase 2, bird refuge)": 9.0,
+   "access tracks, pond, yard, PV array, river-bank setback": 6.0
+  },
+  "infrastructure_footprint_ha": {
+   "pond and berm": 0.25,
+   "PV array": 0.05,
+   "hardening yard": 0.3,
+   "access tracks 6 km x 5 m": 3.0
+  },
+  "species": {
+   "a": [
+    {
+     "species": "Fremont cottonwood (Populus fremontii)",
+     "share": 0.3,
+     "stock": "tree",
+     "ece_no_effect_dS_m": 3.0,
+     "ece_lethal_dS_m": 10.0
+    },
+    {
+     "species": "Goodding willow (Salix gooddingii)",
+     "share": 0.35,
+     "stock": "tree",
+     "ece_no_effect_dS_m": 4.0,
+     "ece_lethal_dS_m": 12.0
+    },
+    {
+     "species": "Coyote willow (Salix exigua)",
+     "share": 0.15,
+     "stock": "tree",
+     "ece_no_effect_dS_m": 4.0,
+     "ece_lethal_dS_m": 12.0
+    },
+    {
+     "species": "Mule-fat (Baccharis salicifolia)",
+     "share": 0.2,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 6.0,
+     "ece_lethal_dS_m": 18.0
+    }
+   ],
+   "b": [
+    {
+     "species": "Honey mesquite (Prosopis glandulosa)",
+     "share": 0.25,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 8.0,
+     "ece_lethal_dS_m": 25.0
+    },
+    {
+     "species": "Screwbean mesquite (Prosopis pubescens)",
+     "share": 0.3,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 12.0,
+     "ece_lethal_dS_m": 35.0
+    },
+    {
+     "species": "Quailbush (Atriplex lentiformis)",
+     "share": 0.2,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 18.0,
+     "ece_lethal_dS_m": 50.0
+    },
+    {
+     "species": "Wolfberry (Lycium andersonii)",
+     "share": 0.15,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 10.0,
+     "ece_lethal_dS_m": 30.0
+    },
+    {
+     "species": "Arrowweed (Pluchea sericea)",
+     "share": 0.1,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 12.0,
+     "ece_lethal_dS_m": 35.0
+    }
+   ],
+   "c": [
+    {
+     "species": "Four-wing saltbush (Atriplex canescens)",
+     "share": 0.35,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 14.0,
+     "ece_lethal_dS_m": 40.0
+    },
+    {
+     "species": "Quailbush (Atriplex lentiformis)",
+     "share": 0.35,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 18.0,
+     "ece_lethal_dS_m": 50.0
+    },
+    {
+     "species": "Alkali sacaton (Sporobolus airoides)",
+     "share": 0.2,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 14.0,
+     "ece_lethal_dS_m": 40.0
+    },
+    {
+     "species": "Iodine bush (Allenrolfea occidentalis)",
+     "share": 0.1,
+     "stock": "tallpot",
+     "ece_no_effect_dS_m": 40.0,
+     "ece_lethal_dS_m": 100.0
+    }
+   ],
+   "d": [
+    {
+     "species": "Saltgrass (Distichlis spicata)",
+     "share": 0.6,
+     "stock": "plug",
+     "ece_no_effect_dS_m": 25.0,
+     "ece_lethal_dS_m": 70.0
+    },
+    {
+     "species": "Alkali bulrush (Bolboschoenus maritimus)",
+     "share": 0.25,
+     "stock": "plug",
+     "ece_no_effect_dS_m": 12.0,
+     "ece_lethal_dS_m": 35.0
+    },
+    {
+     "species": "Baltic rush (Juncus balticus)",
+     "share": 0.15,
+     "stock": "plug",
+     "ece_no_effect_dS_m": 10.0,
+     "ece_lethal_dS_m": 30.0
+    }
+   ]
+  },
+  "mortality_hazards": {
+   "base": {
+    "tallpot": [
+     0.04,
+     0.015,
+     0.01
+    ],
+    "pole": [
+     0.1,
+     0.02,
+     0.01
+    ],
+    "plug": [
+     0.05,
+     0.01,
+     0.005
+    ]
+   },
+   "herb": {
+    "protected": {
+     "woody": [
+      0.005,
+      0.005,
+      0.005
+     ],
+     "plug": [
+      0.01,
+      0.005,
+      0.005
+     ]
+    },
+    "open": {
+     "woody": [
+      0.1,
+      0.05,
+      0.03
+     ],
+     "plug": [
+      0.05,
+      0.02,
+      0.01
+     ]
+    }
+   },
+   "irr": {
+    "flood": [
+     0.005,
+     0.005,
+     0.005
+    ],
+    "drip_dual": [
+     0.01,
+     0.005,
+     0.01
+    ],
+    "drip_single": [
+     0.03,
+     0.02,
+     0.02
+    ]
+   },
+   "flood": {
+    "a": 0.01,
+    "b": 0.002,
+    "c": 0.0,
+    "d": 0.01
+   },
+   "comp": 0.005
+  },
+  "status": "All values are design assumptions typical of regulated hot-desert rivers. None is measured, and none was checked against a dataset in this run."
+ },
+ "stocks": {
+  "dfh-s-yard-plants": {
+   "twin": "dfh-yard",
+   "system": "habitat",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "yard is empty at both ends of the period; peak holding about 83,000 plants in Jan-Mar 2028",
+   "capacity": "85,000 plants on 0.3 ha"
+  },
+  "dfh-s-cohort-a": {
+   "twin": "dfh-block-a",
+   "system": "habitat",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "closing = modelled survivors of the Feb-Mar 2028 planting at the Sep 2030 census"
+  },
+  "dfh-s-repl-a": {
+   "twin": "dfh-block-a",
+   "system": "habitat",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "closing = modelled survivors of the 2029 and 2030 replacement plantings"
+  },
+  "dfh-s-cohort-b": {
+   "twin": "dfh-block-b",
+   "system": "habitat",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "closing = modelled survivors of the Feb-Mar 2028 planting at the Sep 2030 census"
+  },
+  "dfh-s-repl-b": {
+   "twin": "dfh-block-b",
+   "system": "habitat",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "closing = modelled survivors of the 2029 and 2030 replacement plantings"
+  },
+  "dfh-s-cohort-c": {
+   "twin": "dfh-block-c",
+   "system": "habitat",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "closing = modelled survivors of the Feb-Mar 2028 planting at the Sep 2030 census"
+  },
+  "dfh-s-repl-c": {
+   "twin": "dfh-block-c",
+   "system": "habitat",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "closing = modelled survivors of the 2029 and 2030 replacement plantings"
+  },
+  "dfh-s-cohort-d": {
+   "twin": "dfh-block-d",
+   "system": "habitat",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "closing = modelled survivors of the Feb-Mar 2028 planting at the Sep 2030 census"
+  },
+  "dfh-s-repl-d": {
+   "twin": "dfh-block-d",
+   "system": "habitat",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "closing = modelled survivors of the 2029 and 2030 replacement plantings"
+  },
+  "dfh-s-pond-water": {
+   "twin": "dfh-pond",
+   "system": "water",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "pond not yet built at opening; 80 % full at close",
+   "capacity": "3,000 m3"
+  },
+  "dfh-s-soilwater-a": {
+   "twin": "dfh-block-a",
+   "system": "water",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "area x 0.9 m root zone x volumetric moisture (0.1 opening; 0.22 in the planting zone at close)"
+  },
+  "dfh-s-soilwater-b": {
+   "twin": "dfh-block-b",
+   "system": "water",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "area x 0.9 m root zone x volumetric moisture (0.08 opening; 0.22 in the planting zone at close)"
+  },
+  "dfh-s-soilwater-c": {
+   "twin": "dfh-block-c",
+   "system": "water",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "area x 0.9 m root zone x volumetric moisture (0.08 opening; 0.22 in the planting zone at close)"
+  },
+  "dfh-s-soilwater-d": {
+   "twin": "dfh-block-d",
+   "system": "water",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "area x 0.4 m root zone x volumetric moisture (0.25 opening; 0.32 in the planting zone at close)"
+  },
+  "dfh-s-pond-salt": {
+   "twin": "dfh-pond",
+   "system": "salt",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "pond closing volume x release concentration"
+  },
+  "dfh-s-salt-a": {
+   "twin": "dfh-block-a",
+   "system": "salt",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "ECe x 0.64 kg/m3 x 0.56 m3/m3 x 0.9 m; planting zone ECe 6.0 -> 2.4 dS/m, interspace unchanged"
+  },
+  "dfh-s-salt-b": {
+   "twin": "dfh-block-b",
+   "system": "salt",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "ECe x 0.64 kg/m3 x 0.56 m3/m3 x 0.9 m; planting zone ECe 12.0 -> 4.1 dS/m, interspace unchanged"
+  },
+  "dfh-s-salt-c": {
+   "twin": "dfh-block-c",
+   "system": "salt",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "ECe x 0.64 kg/m3 x 0.56 m3/m3 x 0.9 m; planting zone ECe 22.0 -> 6.3 dS/m, interspace unchanged"
+  },
+  "dfh-s-salt-d": {
+   "twin": "dfh-block-d",
+   "system": "salt",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "ECe x 0.64 kg/m3 x 0.56 m3/m3 x 0.4 m; planting zone ECe 15.0 -> 4.2 dS/m, interspace unchanged"
+  },
+  "dfh-s-mulch-a": {
+   "twin": "dfh-block-a",
+   "system": "biomass",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "applied x 0.9^3"
+  },
+  "dfh-s-mulch-b": {
+   "twin": "dfh-block-b",
+   "system": "biomass",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "applied x 0.9^3"
+  },
+  "dfh-s-mulch-c": {
+   "twin": "dfh-block-c",
+   "system": "biomass",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "applied x 0.9^3"
+  },
+  "dfh-s-saltcedar": {
+   "twin": "dfh-saltcedar",
+   "system": "biomass",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "95 ha x 22 t DM/ha at opening; 86 ha cleared Oct-Nov 2027, 9 ha retained for phase 2"
+  },
+  "dfh-s-fence": {
+   "twin": "dfh-fence",
+   "system": "materials",
+   "openingAt": "2027-10-01",
+   "closingAt": "2030-09-30",
+   "basis": "fence 18.4 t, cages 12.7 t, shelters 6.3 t"
+  }
+ },
+ "flows": {
+  "dfh-f-nursery-initial": {
+   "relationship": "dfh-rel-nursery-yard-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 84642.85714285714,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "initial planting count / (1 - 2 % yard cull)"
+  },
+  "dfh-f-nursery-replace": {
+   "relationship": "dfh-rel-nursery-yard-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 5828.165495483087,
+    "2029-10-01/2030-09-30": 2981.2324081757706
+   },
+   "basis": "year-1 and year-2 deaths replaced one for one / (1 - 2 % yard cull)"
+  },
+  "dfh-f-plant-initial-a": {
+   "relationship": "dfh-rel-yard-block-a-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 13200.0,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "600 plants/ha x 22.0 ha, Feb 15 - Mar 31 2028"
+  },
+  "dfh-f-plant-replace-a": {
+   "relationship": "dfh-rel-yard-block-a-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 965.7196558904504,
+    "2029-10-01/2030-09-30": 543.6807381879552
+   },
+   "basis": "one-for-one replacement of year-1 deaths (Feb 2029) and year-2 deaths (Feb 2030)"
+  },
+  "dfh-f-plant-initial-b": {
+   "relationship": "dfh-rel-yard-block-b-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 24750.0,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "550 plants/ha x 45.0 ha, Feb 15 - Mar 31 2028"
+  },
+  "dfh-f-plant-replace-b": {
+   "relationship": "dfh-rel-yard-block-b-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 1543.1392033657771,
+    "2029-10-01/2030-09-30": 828.3808816810042
+   },
+   "basis": "one-for-one replacement of year-1 deaths (Feb 2029) and year-2 deaths (Feb 2030)"
+  },
+  "dfh-f-plant-initial-c": {
+   "relationship": "dfh-rel-yard-block-c-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 25000.0,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "500 plants/ha x 50.0 ha, Feb 15 - Mar 31 2028"
+  },
+  "dfh-f-plant-replace-c": {
+   "relationship": "dfh-rel-yard-block-c-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 1637.5783886754043,
+    "2029-10-01/2030-09-30": 790.6416053005701
+   },
+   "basis": "one-for-one replacement of year-1 deaths (Feb 2029) and year-2 deaths (Feb 2030)"
+  },
+  "dfh-f-plant-initial-d": {
+   "relationship": "dfh-rel-yard-block-d-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 20000.0,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "2000 plants/ha x 10.0 ha, Feb 15 - Mar 31 2028"
+  },
+  "dfh-f-plant-replace-d": {
+   "relationship": "dfh-rel-yard-block-d-habitat",
+   "system": "habitat",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 1565.1649376417931,
+    "2029-10-01/2030-09-30": 758.9045348427259
+   },
+   "basis": "one-for-one replacement of year-1 deaths (Feb 2029) and year-2 deaths (Feb 2030)"
+  },
+  "dfh-f-river-pump": {
+   "relationship": "dfh-rel-river-pump-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 492316.9708914493,
+    "2028-10-01/2029-09-30": 327635.9925207196,
+    "2029-10-01/2030-09-30": 224866.23307054784
+   },
+   "basis": "pond inflow requirement; no loss at the intake"
+  },
+  "dfh-f-pump-pond": {
+   "relationship": "dfh-rel-pump-pond-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 492316.9708914493,
+    "2028-10-01/2029-09-30": 327635.9925207196,
+    "2029-10-01/2030-09-30": 224866.23307054784
+   },
+   "basis": "network inflow + pond evaporation - pond rain + pond filling"
+  },
+  "dfh-f-pond-irrig": {
+   "relationship": "dfh-rel-pond-irrig-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 486751.9708914493,
+    "2028-10-01/2029-09-30": 324470.9925207196,
+    "2029-10-01/2030-09-30": 221701.23307054784
+   },
+   "basis": "block deliveries / (1 - 3 % network loss)"
+  },
+  "dfh-f-irrig-a": {
+   "relationship": "dfh-rel-irrig-block-a-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 136546.66666666663,
+    "2028-10-01/2029-09-30": 133760.0,
+    "2029-10-01/2030-09-30": 71060.00000000001
+   },
+   "basis": "(1 - groundwater share) x plant ET / (1 - leaching fraction)"
+  },
+  "dfh-f-leach-a": {
+   "relationship": "dfh-rel-irrig-block-a-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 89100.0,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "0.405 m over the planting zone (100 % of block), Hoffman relation k = 0.15"
+  },
+  "dfh-f-irrig-b": {
+   "relationship": "dfh-rel-irrig-block-b-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 66388.23529411765,
+    "2028-10-01/2029-09-30": 92943.52941176471,
+    "2029-10-01/2030-09-30": 88517.64705882354
+   },
+   "basis": "(1 - groundwater share) x plant ET / (1 - leaching fraction)"
+  },
+  "dfh-f-leach-b": {
+   "relationship": "dfh-rel-irrig-block-b-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 43740.0,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "0.324 m over the planting zone (30 % of block), Hoffman relation k = 0.15"
+  },
+  "dfh-f-irrig-c": {
+   "relationship": "dfh-rel-irrig-block-c-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 27941.176470588234,
+    "2028-10-01/2029-09-30": 47500.0,
+    "2029-10-01/2030-09-30": 35205.88235294117
+   },
+   "basis": "(1 - groundwater share) x plant ET / (1 - leaching fraction)"
+  },
+  "dfh-f-leach-c": {
+   "relationship": "dfh-rel-irrig-block-c-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 22500.0,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "0.300 m over the planting zone (15 % of block), Hoffman relation k = 0.15"
+  },
+  "dfh-f-irrig-d": {
+   "relationship": "dfh-rel-irrig-block-d-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 70933.33333333333,
+    "2028-10-01/2029-09-30": 40533.33333333332,
+    "2029-10-01/2030-09-30": 20266.66666666666
+   },
+   "basis": "(1 - groundwater share) x plant ET / (1 - leaching fraction)"
+  },
+  "dfh-f-leach-d": {
+   "relationship": "dfh-rel-irrig-block-d-water",
+   "system": "water",
+   "byYear": {
+    "2027-10-01/2028-09-30": 15000.0,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "0.150 m over the planting zone (100 % of block), Hoffman relation k = 0.15"
+  },
+  "dfh-f-salt-river-pump": {
+   "relationship": "dfh-rel-river-pump-salt",
+   "system": "salt",
+   "byYear": {
+    "2027-10-01/2028-09-30": 346.59114750758033,
+    "2028-10-01/2029-09-30": 230.65573873458663,
+    "2029-10-01/2030-09-30": 158.3058280816657
+   },
+   "basis": "1.1 dS/m x 0.64 kg/m3 per dS/m"
+  },
+  "dfh-f-salt-pump-pond": {
+   "relationship": "dfh-rel-pump-pond-salt",
+   "system": "salt",
+   "byYear": {
+    "2027-10-01/2028-09-30": 346.59114750758033,
+    "2028-10-01/2029-09-30": 230.65573873458663,
+    "2029-10-01/2030-09-30": 158.3058280816657
+   },
+   "basis": "follows water"
+  },
+  "dfh-f-salt-pond-irrig": {
+   "relationship": "dfh-rel-pond-irrig-salt",
+   "system": "salt",
+   "byYear": {
+    "2027-10-01/2028-09-30": 344.8906151505252,
+    "2028-10-01/2029-09-30": 230.65573873458663,
+    "2029-10-01/2030-09-30": 158.3058280816657
+   },
+   "basis": "well-mixed pond, evaporation concentrates"
+  },
+  "dfh-f-salt-irrig-a": {
+   "relationship": "dfh-rel-irrig-block-a-salt",
+   "system": "salt",
+   "byYear": {
+    "2027-10-01/2028-09-30": 159.8831074701238,
+    "2028-10-01/2029-09-30": 95.08557721432733,
+    "2029-10-01/2030-09-30": 50.740413067091694
+   },
+   "basis": "delivered water x release concentration"
+  },
+  "dfh-f-salt-irrig-b": {
+   "relationship": "dfh-rel-irrig-block-b-salt",
+   "system": "salt",
+   "byYear": {
+    "2027-10-01/2028-09-30": 78.03192814292773,
+    "2028-10-01/2029-09-30": 66.07049299083775,
+    "2029-10-01/2030-09-30": 63.20605087942217
+   },
+   "basis": "delivered water x release concentration"
+  },
+  "dfh-f-salt-irrig-c": {
+   "relationship": "dfh-rel-irrig-block-c-salt",
+   "system": "salt",
+   "byYear": {
+    "2027-10-01/2028-09-30": 35.74035529840108,
+    "2028-10-01/2029-09-30": 33.766185090315105,
+    "2029-10-01/2030-09-30": 25.13877023613381
+   },
+   "basis": "delivered water x release concentration"
+  },
+  "dfh-f-salt-irrig-d": {
+   "relationship": "dfh-rel-irrig-block-d-salt",
+   "system": "salt",
+   "byYear": {
+    "2027-10-01/2028-09-30": 60.88850578455686,
+    "2028-10-01/2029-09-30": 28.81381127706888,
+    "2029-10-01/2030-09-30": 14.471419056568033
+   },
+   "basis": "delivered water x release concentration"
+  },
+  "dfh-f-mulch-a": {
+   "relationship": "dfh-rel-saltcedar-block-a-biomass",
+   "system": "biomass",
+   "byYear": {
+    "2027-10-01/2028-09-30": 217.8,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "0.0165 t DM per woody plant (1.5 m2 ring, 5 cm deep); stem wood only, no foliage"
+  },
+  "dfh-f-mulch-b": {
+   "relationship": "dfh-rel-saltcedar-block-b-biomass",
+   "system": "biomass",
+   "byYear": {
+    "2027-10-01/2028-09-30": 408.375,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "0.0165 t DM per woody plant (1.5 m2 ring, 5 cm deep); stem wood only, no foliage"
+  },
+  "dfh-f-mulch-c": {
+   "relationship": "dfh-rel-saltcedar-block-c-biomass",
+   "system": "biomass",
+   "byYear": {
+    "2027-10-01/2028-09-30": 412.5,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "0.0165 t DM per woody plant (1.5 m2 ring, 5 cm deep); stem wood only, no foliage"
+  },
+  "dfh-f-sc-compost": {
+   "relationship": "dfh-rel-saltcedar-compost-biomass",
+   "system": "biomass",
+   "byYear": {
+    "2027-10-01/2028-09-30": 853.325,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "removed biomass not used as mulch"
+  },
+  "dfh-f-pv-pump": {
+   "relationship": "dfh-rel-pv-pump-energy",
+   "system": "energy",
+   "byYear": {
+    "2027-10-01/2028-09-30": 40.95245202445927,
+    "2028-10-01/2029-09-30": 34.89561264705882,
+    "2029-10-01/2030-09-30": 27.259244949464325
+   },
+   "basis": "rho g H V / 0.6: lift 8 m on all water, flood booster 4 m, drip booster 30 m"
+  }
+ },
+ "boundaryExchanges": {
+  "dfh-ex-yard-culls": {
+   "asset": "dfh-yard",
+   "system": "habitat",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 1692.857142857143,
+    "2028-10-01/2029-09-30": 116.56330990966175,
+    "2029-10-01/2030-09-30": 59.62464816351542
+   },
+   "basis": "2 % of deliveries culled before planting (assumption)"
+  },
+  "dfh-ex-mort-cohort-a": {
+   "asset": "dfh-block-a",
+   "system": "habitat",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 965.7196558904507,
+    "2028-10-01/2029-09-30": 482.0824656109912,
+    "2029-10-01/2030-09-30": 405.7812399984573
+   },
+   "basis": "survival model: stock-type, herbivory, irrigation, flood, competition hazards x salinity response"
+  },
+  "dfh-ex-mort-repl-a": {
+   "asset": "dfh-block-a",
+   "system": "habitat",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 61.59827257696392,
+    "2029-10-01/2030-09-30": 70.30480028262157
+   },
+   "basis": "same hazards restarted at the replacement date"
+  },
+  "dfh-ex-mort-cohort-b": {
+   "asset": "dfh-block-b",
+   "system": "habitat",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 1543.1392033657771,
+    "2028-10-01/2029-09-30": 734.30790685499,
+    "2029-10-01/2030-09-30": 710.5179521124078
+   },
+   "basis": "survival model: stock-type, herbivory, irrigation, flood, competition hazards x salinity response"
+  },
+  "dfh-ex-mort-repl-b": {
+   "asset": "dfh-block-b",
+   "system": "habitat",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 94.07297482601416,
+    "2029-10-01/2030-09-30": 96.35095109117525
+   },
+   "basis": "same hazards restarted at the replacement date"
+  },
+  "dfh-ex-mort-cohort-c": {
+   "asset": "dfh-block-c",
+   "system": "habitat",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 1637.5783886754043,
+    "2028-10-01/2029-09-30": 693.8930810788138,
+    "2029-10-01/2030-09-30": 672.7225302565171
+   },
+   "basis": "survival model: stock-type, herbivory, irrigation, flood, competition hazards x salinity response"
+  },
+  "dfh-ex-mort-repl-c": {
+   "asset": "dfh-block-c",
+   "system": "habitat",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 96.7485242217563,
+    "2029-10-01/2030-09-30": 92.4758659176909
+   },
+   "basis": "same hazards restarted at the replacement date"
+  },
+  "dfh-ex-mort-cohort-d": {
+   "asset": "dfh-block-d",
+   "system": "habitat",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 1565.1649376417931,
+    "2028-10-01/2029-09-30": 636.5201052695725,
+    "2029-10-01/2030-09-30": 527.7555351033093
+   },
+   "basis": "survival model: stock-type, herbivory, irrigation, flood, competition hazards x salinity response"
+  },
+  "dfh-ex-mort-repl-d": {
+   "asset": "dfh-block-d",
+   "system": "habitat",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 122.38442957315337,
+    "2029-10-01/2030-09-30": 109.1572651669723
+   },
+   "basis": "same hazards restarted at the replacement date"
+  },
+  "dfh-ex-pond-evap": {
+   "asset": "dfh-pond",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 3300.0000000000005,
+    "2028-10-01/2029-09-30": 3300.0000000000005,
+    "2029-10-01/2030-09-30": 3300.0000000000005
+   },
+   "basis": "2.2 m/yr x 1,500 m2"
+  },
+  "dfh-ex-pond-rain": {
+   "asset": "dfh-pond",
+   "system": "water",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 135.0,
+    "2028-10-01/2029-09-30": 135.0,
+    "2029-10-01/2030-09-30": 135.0
+   },
+   "basis": "0.09 m/yr x 1,500 m2"
+  },
+  "dfh-ex-net-loss": {
+   "asset": "dfh-irrig",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 14602.559126743465,
+    "2028-10-01/2029-09-30": 9734.129775621579,
+    "2029-10-01/2030-09-30": 6651.036992116453
+   },
+   "basis": "3 % of network inflow (assumption)"
+  },
+  "dfh-ex-rain-a": {
+   "asset": "dfh-block-a",
+   "system": "water",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 19800.0,
+    "2028-10-01/2029-09-30": 19800.0,
+    "2029-10-01/2030-09-30": 19800.0
+   },
+   "basis": "0.09 m/yr x block area"
+  },
+  "dfh-ex-gw-a": {
+   "asset": "dfh-block-a",
+   "system": "water",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 48289.99999999999,
+    "2028-10-01/2029-09-30": 154879.99999999997,
+    "2029-10-01/2030-09-30": 306405.0
+   },
+   "basis": "groundwater share of plant ET (rises as roots reach the water table) + capillary rise"
+  },
+  "dfh-ex-et-a": {
+   "asset": "dfh-block-a",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 179409.99999999997,
+    "2028-10-01/2029-09-30": 275000.0,
+    "2029-10-01/2030-09-30": 379500.0
+   },
+   "basis": "plant ET (Kc x ET0 x canopy) + rain evaporated + capillary evaporation + ponded leaching water evaporated"
+  },
+  "dfh-ex-drain-a": {
+   "asset": "dfh-block-a",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 90566.66666666666,
+    "2028-10-01/2029-09-30": 33440.0,
+    "2029-10-01/2030-09-30": 17765.000000000004
+   },
+   "basis": "leaching fraction x irrigation + reclamation leaching drainage"
+  },
+  "dfh-ex-rain-b": {
+   "asset": "dfh-block-b",
+   "system": "water",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 40500.0,
+    "2028-10-01/2029-09-30": 40500.0,
+    "2029-10-01/2030-09-30": 40500.0
+   },
+   "basis": "0.09 m/yr x block area"
+  },
+  "dfh-ex-gw-b": {
+   "asset": "dfh-block-b",
+   "system": "water",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 33858.0,
+    "2029-10-01/2030-09-30": 112860.0
+   },
+   "basis": "groundwater share of plant ET (rises as roots reach the water table) + capillary rise"
+  },
+  "dfh-ex-et-b": {
+   "asset": "dfh-block-b",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 101304.0,
+    "2028-10-01/2029-09-30": 153360.0,
+    "2029-10-01/2030-09-30": 228600.0
+   },
+   "basis": "plant ET (Kc x ET0 x canopy) + rain evaporated + capillary evaporation + ponded leaching water evaporated"
+  },
+  "dfh-ex-drain-b": {
+   "asset": "dfh-block-b",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 32314.235294117647,
+    "2028-10-01/2029-09-30": 13941.529411764706,
+    "2029-10-01/2030-09-30": 13277.64705882353
+   },
+   "basis": "leaching fraction x irrigation + reclamation leaching drainage"
+  },
+  "dfh-ex-rain-c": {
+   "asset": "dfh-block-c",
+   "system": "water",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 45000.0,
+    "2028-10-01/2029-09-30": 45000.0,
+    "2029-10-01/2030-09-30": 45000.0
+   },
+   "basis": "0.09 m/yr x block area"
+  },
+  "dfh-ex-gw-c": {
+   "asset": "dfh-block-c",
+   "system": "water",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 0.0,
+    "2028-10-01/2029-09-30": 7125.0,
+    "2029-10-01/2030-09-30": 19950.0
+   },
+   "basis": "groundwater share of plant ET (rises as roots reach the water table) + capillary rise"
+  },
+  "dfh-ex-et-c": {
+   "asset": "dfh-block-c",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 71000.0,
+    "2028-10-01/2029-09-30": 92500.0,
+    "2029-10-01/2030-09-30": 94875.0
+   },
+   "basis": "plant ET (Kc x ET0 x canopy) + rain evaporated + capillary evaporation + ponded leaching water evaporated"
+  },
+  "dfh-ex-drain-c": {
+   "asset": "dfh-block-c",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 14991.176470588234,
+    "2028-10-01/2029-09-30": 7125.0,
+    "2029-10-01/2030-09-30": 5280.882352941175
+   },
+   "basis": "leaching fraction x irrigation + reclamation leaching drainage"
+  },
+  "dfh-ex-rain-d": {
+   "asset": "dfh-block-d",
+   "system": "water",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 9000.0,
+    "2028-10-01/2029-09-30": 9000.0,
+    "2029-10-01/2030-09-30": 9000.0
+   },
+   "basis": "0.09 m/yr x block area"
+  },
+  "dfh-ex-gw-d": {
+   "asset": "dfh-block-d",
+   "system": "water",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 85799.99999999999,
+    "2028-10-01/2029-09-30": 127600.0,
+    "2029-10-01/2030-09-30": 142800.0
+   },
+   "basis": "groundwater share of plant ET (rises as roots reach the water table) + capillary rise"
+  },
+  "dfh-ex-et-d": {
+   "asset": "dfh-block-d",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 149499.99999999997,
+    "2028-10-01/2029-09-30": 167000.0,
+    "2029-10-01/2030-09-30": 167000.0
+   },
+   "basis": "plant ET (Kc x ET0 x canopy) + rain evaporated + capillary evaporation + ponded leaching water evaporated"
+  },
+  "dfh-ex-drain-d": {
+   "asset": "dfh-block-d",
+   "system": "water",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 28433.333333333332,
+    "2028-10-01/2029-09-30": 10133.33333333333,
+    "2029-10-01/2030-09-30": 5066.666666666665
+   },
+   "basis": "leaching fraction x irrigation + reclamation leaching drainage"
+  },
+  "dfh-ex-net-salt-loss": {
+   "asset": "dfh-irrig",
+   "system": "salt",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 10.346718454515747,
+    "2028-10-01/2029-09-30": 6.919672162037593,
+    "2029-10-01/2030-09-30": 4.749174842449984
+   },
+   "basis": "follows water"
+  },
+  "dfh-ex-salt-cap-a": {
+   "asset": "dfh-block-a",
+   "system": "salt",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 11.264,
+    "2028-10-01/2029-09-30": 11.264,
+    "2029-10-01/2030-09-30": 11.264
+   },
+   "basis": "capillary rise x groundwater EC 4.0 dS/m"
+  },
+  "dfh-ex-salt-drain-a": {
+   "asset": "dfh-block-a",
+   "system": "salt",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 439.2300135150026,
+    "2028-10-01/2029-09-30": 97.72074557764424,
+    "2029-10-01/2030-09-30": 54.49912635869012
+   },
+   "basis": "reclamation leaching (Hoffman) + maintenance drainage at 2 x ECe"
+  },
+  "dfh-ex-salt-drain-b": {
+   "asset": "dfh-block-b",
+   "system": "salt",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 397.41287240924777,
+    "2028-10-01/2029-09-30": 80.33541735700842,
+    "2029-10-01/2030-09-30": 72.00845401985794
+   },
+   "basis": "reclamation leaching (Hoffman) + maintenance drainage at 2 x ECe"
+  },
+  "dfh-ex-salt-drain-c": {
+   "asset": "dfh-block-c",
+   "system": "salt",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 358.4513066520208,
+    "2028-10-01/2029-09-30": 71.81179770683173,
+    "2029-10-01/2030-09-30": 45.118704539492654
+   },
+   "basis": "reclamation leaching (Hoffman) + maintenance drainage at 2 x ECe"
+  },
+  "dfh-ex-salt-cap-d": {
+   "asset": "dfh-block-d",
+   "system": "salt",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 19.2,
+    "2028-10-01/2029-09-30": 19.2,
+    "2029-10-01/2030-09-30": 19.2
+   },
+   "basis": "capillary rise x groundwater EC 5.0 dS/m"
+  },
+  "dfh-ex-salt-drain-d": {
+   "asset": "dfh-block-d",
+   "system": "salt",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 246.35817356894995,
+    "2028-10-01/2029-09-30": 45.336639974711005,
+    "2029-10-01/2030-09-30": 25.19186500735392
+   },
+   "basis": "reclamation leaching (Hoffman) + maintenance drainage at 2 x ECe"
+  },
+  "dfh-ex-mulch-decay-a": {
+   "asset": "dfh-block-a",
+   "system": "biomass",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 21.78,
+    "2028-10-01/2029-09-30": 19.602000000000004,
+    "2029-10-01/2030-09-30": 17.641800000000003
+   },
+   "basis": "10 %/yr decay (assumption)"
+  },
+  "dfh-ex-mulch-decay-b": {
+   "asset": "dfh-block-b",
+   "system": "biomass",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 40.837500000000006,
+    "2028-10-01/2029-09-30": 36.753750000000004,
+    "2029-10-01/2030-09-30": 33.078375
+   },
+   "basis": "10 %/yr decay (assumption)"
+  },
+  "dfh-ex-mulch-decay-c": {
+   "asset": "dfh-block-c",
+   "system": "biomass",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 41.25,
+    "2028-10-01/2029-09-30": 37.125,
+    "2029-10-01/2030-09-30": 33.4125
+   },
+   "basis": "10 %/yr decay (assumption)"
+  },
+  "dfh-ex-sc-growth": {
+   "asset": "dfh-saltcedar",
+   "system": "biomass",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 16.366666666666667,
+    "2028-10-01/2029-09-30": 16.366666666666667,
+    "2029-10-01/2030-09-30": 16.366666666666667
+   },
+   "basis": "1.5 t DM/ha/yr on 9 retained ha + resprouts on cleared ground standing at 0.1 t DM/ha at close"
+  },
+  "dfh-ex-pv-sun": {
+   "asset": "dfh-pv",
+   "system": "energy",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 581.9047619047619,
+    "2028-10-01/2029-09-30": 581.9047619047619,
+    "2029-10-01/2030-09-30": 581.9047619047619
+   },
+   "basis": "2,350 kWh/m2/yr x 247.6 m2 of modules"
+  },
+  "dfh-ex-pv-loss": {
+   "asset": "dfh-pv",
+   "system": "energy",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 540.9523098803027,
+    "2028-10-01/2029-09-30": 547.0091492577031,
+    "2029-10-01/2030-09-30": 554.6455169552976
+   },
+   "basis": "residual: irradiation - electricity used"
+  },
+  "dfh-ex-pump-out": {
+   "asset": "dfh-pump",
+   "system": "energy",
+   "direction": "outflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 40.95245202445927,
+    "2028-10-01/2029-09-30": 34.89561264705882,
+    "2029-10-01/2030-09-30": 27.259244949464325
+   },
+   "basis": "all electricity leaves as hydraulic work and heat"
+  },
+  "dfh-ex-fence-in": {
+   "asset": "dfh-fence",
+   "system": "materials",
+   "direction": "inflow",
+   "byYear": {
+    "2027-10-01/2028-09-30": 37.3448,
+    "2028-10-01/2029-09-30": 0.0,
+    "2029-10-01/2030-09-30": 0.0
+   },
+   "basis": "supplier not identified; steel fence 2.9 kg/m, steel cages 1.2 kg, mesh shelters 0.12 kg"
+  }
+ },
+ "capacities": {
+  "river_lift_m3_h": 420.0,
+  "flood_booster_m3_h": 400.0,
+  "drip_booster_m3_h": 120.0,
+  "pond_m3": 3000.0,
+  "pv_kwp": 52.0,
+  "pump_power_kw": 38.876666666666665,
+  "peak_summer_day_m3": 1460.1194663432384,
+  "leaching_day_m3": 2032.1649484536083,
+  "peak_summer_day_kwh": 178.7714357812678,
+  "leaching_day_kwh": 110.75298969072166
+ },
+ "results": {
+  "kpi": {
+   "planted": 82950,
+   "cohort_alive": 72374.81699814151,
+   "repl_alive": 7890.116861929333,
+   "installed": 91583.20994558568,
+   "cohort_survival": 0.872511356216293,
+   "stocking": 0.9676303057271952,
+   "survival_all_installed": 0.8764153812446669
+  },
+  "floodStressTest": {
+   "cohort_survival": 0.7862636887645589,
+   "stocking": 0.8709244553370546
+  },
+  "monteCarlo": {
+   "draws": 4000,
+   "seed": 20261228,
+   "cohort_survival": {
+    "p05": 0.7630377744126198,
+    "p50": 0.8544637386022716,
+    "p95": 0.8954455809868744,
+    "prob_ge_0_90": 0.02875
+   },
+   "stocking": {
+    "p05": 0.9539778230912798,
+    "p50": 0.9658556078797558,
+    "p95": 0.9739768743876841,
+    "prob_ge_0_90": 1.0
+   },
+   "varied": "hazard classes x lognormal(sigma 0.35); salinity tolerance x lognormal(0.20); opening ECe x lognormal(0.25); Hoffman k triangular(0.10, 0.15, 0.30); ECe spatial CV triangular(0.25, 0.40, 0.60). Leaching depths fixed as designed."
+  },
+  "revisions": {
+   "rev0": {
+    "label": "Rev 0: clear saltcedar, plant, single-emitter drip; no leaching, unrooted poles, no exclusion",
+    "cohort_survival": 0.6496953224812249,
+    "stocking": 0.9267182631636824,
+    "by_block": {
+     "a": 0.5618008698867181,
+     "b": 0.6462694937886486,
+     "c": 0.5812875800214211,
+     "d": 0.7974548022754167
+    },
+    "river_diversion_m3": 923870.7428744694
+   },
+   "rev1": {
+    "label": "Rev 1: + pre-plant leaching (block A to 3 dS/m), exclusion fence and shelters",
+    "cohort_survival": 0.8396778289156441,
+    "stocking": 0.9604014613813724,
+    "by_block": {
+     "a": 0.8014984900173315,
+     "b": 0.8399520584745948,
+     "c": 0.8404850361461291,
+     "d": 0.8635278244712224
+    },
+    "river_diversion_m3": 1014200.6397816859
+   },
+   "rev2": {
+    "label": "Rev 2 (final): + block A leached to 2 dS/m, rooted tall-pot trees, dual emitters with soil-moisture telemetry",
+    "cohort_survival": 0.872511356216293,
+    "stocking": 0.9676303057271952,
+    "by_block": {
+     "a": 0.8595770180681896,
+     "b": 0.8792741388956292,
+     "c": 0.8798322399995705,
+     "d": 0.8635279710992664
+    },
+    "river_diversion_m3": 1044819.1964827167
+   }
+  },
+  "blocks": {
+   "a": {
+    "planted": 13200,
+    "cohort_alive": 11346.416638500103,
+    "replacements_installed": 1509.4003940784055,
+    "replacements_alive": 1377.4973212188202,
+    "cohort_survival": 0.8595770180681896,
+    "stocking": 0.963932875736282,
+    "leaching_depth_m": 0.405,
+    "ece_opening": 6.0,
+    "ece_post_leach": 1.9999999999999998,
+    "ece_mean_by_year": [
+     2.111113182291111,
+     2.283024296726511,
+     2.396703769644056
+    ],
+    "ece_end_by_year": [
+     2.222226364582223,
+     2.343822228870799,
+     2.449585310417313
+    ],
+    "species": [
+     {
+      "species": "Fremont cottonwood (Populus fremontii)",
+      "share": 0.3,
+      "stock": "tallpot",
+      "planted": 3960.0,
+      "f_salt": 0.9756240596671036,
+      "annual_survival": [
+       0.9362151611999999,
+       0.96059576435625,
+       0.9654718849875
+      ],
+      "cohort_alive": 3354.5452644199095,
+      "cohort_survival": 0.8471073900050277
+     },
+     {
+      "species": "Goodding willow (Salix gooddingii)",
+      "share": 0.35,
+      "stock": "tallpot",
+      "planted": 4620.0,
+      "f_salt": 0.9945965333096946,
+      "annual_survival": [
+       0.9362151611999999,
+       0.96059576435625,
+       0.9654718849875
+      ],
+      "cohort_alive": 3989.742668524474,
+      "cohort_survival": 0.8635806641827866
+     },
+     {
+      "species": "Coyote willow (Salix exigua)",
+      "share": 0.15,
+      "stock": "tallpot",
+      "planted": 1980.0,
+      "f_salt": 0.9945965333096946,
+      "annual_survival": [
+       0.9362151611999999,
+       0.96059576435625,
+       0.9654718849875
+      ],
+      "cohort_alive": 1709.8897150819173,
+      "cohort_survival": 0.8635806641827866
+     },
+     {
+      "species": "Mule-fat (Baccharis salicifolia)",
+      "share": 0.2,
+      "stock": "tallpot",
+      "planted": 2640.0,
+      "f_salt": 1.0,
+      "annual_survival": [
+       0.9362151611999999,
+       0.96059576435625,
+       0.9654718849875
+      ],
+      "cohort_alive": 2292.2389904738006,
+      "cohort_survival": 0.8682723448764397
+     }
+    ]
+   },
+   "b": {
+    "planted": 24750,
+    "cohort_alive": 21762.034937666824,
+    "replacements_installed": 2371.5200850467813,
+    "replacements_alive": 2181.096159129592,
+    "cohort_survival": 0.8792741388956292,
+    "stocking": 0.9673992362341987,
+    "leaching_depth_m": 0.324,
+    "ece_opening": 12.0,
+    "ece_post_leach": 4.999999999999999,
+    "ece_mean_by_year": [
+     4.832798901997906,
+     4.501804856302237,
+     4.236940811408995
+    ],
+    "ece_end_by_year": [
+     4.665597803995812,
+     4.338011908608663,
+     4.135869714209326
+    ],
+    "species": [
+     {
+      "species": "Honey mesquite (Prosopis glandulosa)",
+      "share": 0.25,
+      "stock": "tallpot",
+      "planted": 6187.5,
+      "f_salt": 0.9945896250551705,
+      "annual_survival": [
+       0.9390379204799999,
+       0.9683581543712501,
+       0.9683828554949999
+      ],
+      "cohort_alive": 5419.077636475134,
+      "cohort_survival": 0.8758105271070923
+     },
+     {
+      "species": "Screwbean mesquite (Prosopis pubescens)",
+      "share": 0.3,
+      "stock": "tallpot",
+      "planted": 7425.0,
+      "f_salt": 1.0,
+      "annual_survival": [
+       0.9390379204799999,
+       0.9683581543712501,
+       0.9683828554949999
+      ],
+      "cohort_alive": 6538.26764320957,
+      "cohort_survival": 0.8805747667622317
+     },
+     {
+      "species": "Quailbush (Atriplex lentiformis)",
+      "share": 0.2,
+      "stock": "tallpot",
+      "planted": 4950.0,
+      "f_salt": 1.0,
+      "annual_survival": [
+       0.9390379204799999,
+       0.9683581543712501,
+       0.9683828554949999
+      ],
+      "cohort_alive": 4358.845095473047,
+      "cohort_survival": 0.8805747667622317
+     },
+     {
+      "species": "Wolfberry (Lycium andersonii)",
+      "share": 0.15,
+      "stock": "tallpot",
+      "planted": 3712.5,
+      "f_salt": 0.9991704815464227,
+      "annual_survival": [
+       0.9390379204799999,
+       0.9683581543712501,
+       0.9683828554949999
+      ],
+      "cohort_alive": 3266.4220147725505,
+      "cohort_survival": 0.879844313743448
+     },
+     {
+      "species": "Arrowweed (Pluchea sericea)",
+      "share": 0.1,
+      "stock": "tallpot",
+      "planted": 2475.0,
+      "f_salt": 1.0,
+      "annual_survival": [
+       0.9390379204799999,
+       0.9683581543712501,
+       0.9683828554949999
+      ],
+      "cohort_alive": 2179.4225477365235,
+      "cohort_survival": 0.8805747667622317
+     }
+    ]
+   },
+   "c": {
+    "planted": 25000,
+    "cohort_alive": 21995.80599998926,
+    "replacements_installed": 2428.2199939759744,
+    "replacements_alive": 2238.995603836527,
+    "cohort_survival": 0.8798322399995705,
+    "stocking": 0.9693920641530316,
+    "leaching_depth_m": 0.3,
+    "ece_opening": 22.0,
+    "ece_post_leach": 9.9,
+    "ece_mean_by_year": [
+     9.280213472354092,
+     7.874100625749092,
+     6.674829236036058
+    ],
+    "ece_end_by_year": [
+     8.660426944708183,
+     7.087774306790003,
+     6.261884165282114
+    ],
+    "species": [
+     {
+      "species": "Four-wing saltbush (Atriplex canescens)",
+      "share": 0.35,
+      "stock": "tallpot",
+      "planted": 8750.0,
+      "f_salt": 0.988805567438787,
+      "annual_survival": [
+       0.9409197599999999,
+       0.970298751875,
+       0.9703235025
+      ],
+      "cohort_alive": 7664.671895935541,
+      "cohort_survival": 0.8759625023926333
+     },
+     {
+      "species": "Quailbush (Atriplex lentiformis)",
+      "share": 0.35,
+      "stock": "tallpot",
+      "planted": 8750.0,
+      "f_salt": 0.9980878557512761,
+      "annual_survival": [
+       0.9409197599999999,
+       0.970298751875,
+       0.9703235025
+      ],
+      "cohort_alive": 7736.6230425527565,
+      "cohort_survival": 0.8841854905774579
+     },
+     {
+      "species": "Alkali sacaton (Sporobolus airoides)",
+      "share": 0.2,
+      "stock": "tallpot",
+      "planted": 5000.0,
+      "f_salt": 0.988805567438787,
+      "annual_survival": [
+       0.9409197599999999,
+       0.970298751875,
+       0.9703235025
+      ],
+      "cohort_alive": 4379.812511963166,
+      "cohort_survival": 0.8759625023926332
+     },
+     {
+      "species": "Iodine bush (Allenrolfea occidentalis)",
+      "share": 0.1,
+      "stock": "tallpot",
+      "planted": 2500.0,
+      "f_salt": 1.0,
+      "annual_survival": [
+       0.9409197599999999,
+       0.970298751875,
+       0.9703235025
+      ],
+      "cohort_alive": 2214.6985495378003,
+      "cohort_survival": 0.8858794198151201
+     }
+    ]
+   },
+   "d": {
+    "planted": 20000,
+    "cohort_alive": 17270.559421985326,
+    "replacements_installed": 2324.069472484519,
+    "replacements_alive": 2092.527777744393,
+    "cohort_survival": 0.8635279710992664,
+    "stocking": 0.9681543599864859,
+    "leaching_depth_m": 0.15,
+    "ece_opening": 15.0,
+    "ece_post_leach": 6.0,
+    "ece_mean_by_year": [
+     4.700974198367987,
+     3.4953207217345046,
+     3.8844364217753804
+    ],
+    "ece_end_by_year": [
+     3.401948396735974,
+     3.588693046733036,
+     4.1801797968177254
+    ],
+    "species": [
+     {
+      "species": "Saltgrass (Distichlis spicata)",
+      "share": 0.6,
+      "stock": "plug",
+      "planted": 12000.0,
+      "f_salt": 1.0,
+      "annual_survival": [
+       0.9218073273749999,
+       0.9654718849875,
+       0.97034800561875
+      ],
+      "cohort_alive": 10363.07284716106,
+      "cohort_survival": 0.8635894039300883
+     },
+     {
+      "species": "Alkali bulrush (Bolboschoenus maritimus)",
+      "share": 0.25,
+      "stock": "plug",
+      "planted": 5000.0,
+      "f_salt": 1.0,
+      "annual_survival": [
+       0.9218073273749999,
+       0.9654718849875,
+       0.97034800561875
+      ],
+      "cohort_alive": 4317.947019650441,
+      "cohort_survival": 0.8635894039300882
+     },
+     {
+      "species": "Baltic rush (Juncus balticus)",
+      "share": 0.15,
+      "stock": "plug",
+      "planted": 3000.0,
+      "f_salt": 0.9995257558700738,
+      "annual_survival": [
+       0.9218073273749999,
+       0.9654718849875,
+       0.97034800561875
+      ],
+      "cohort_alive": 2589.5395551738243,
+      "cohort_survival": 0.8631798517246081
+     }
+    ]
+   }
+  },
+  "water": {
+   "river_diversion_by_year_m3": [
+    492316.9708914493,
+    327635.9925207196,
+    224866.23307054784
+   ],
+   "delivered_by_year_m3": [
+    472149.41176470584,
+    314736.862745098,
+    215050.19607843139
+   ],
+   "energy_by_year_MWh": [
+    40.95245202445927,
+    34.89561264705882,
+    27.259244949464325
+   ]
+  },
+  "biomass": {
+   "saltcedar_removed_t": 1892.0,
+   "to_mulch_t": 1038.675,
+   "to_compost_t": 853.325
+  },
+  "materials_t": {
+   "fence": 18.386,
+   "cages": 12.672,
+   "shelters": 6.2868
+  }
+ },
+ "sizingRevisions": [
+  "First sizing pass used a 100 m3/h drip booster and a 48 kWp array: check DRIP-Q failed (840 m3 peak-day drip demand against 800 m3 in 8 h). The booster was raised to 120 m3/h and the array to 52 kWp so that PV-KW still passes with all three pumps running."
+ ],
+ "checks": [
+  {
+   "id": "KPI-1",
+   "perspective": "performance",
+   "description": "Goal: survival of the initially planted cohort at the Sep 2030 census, whole site (no credit for replacements)",
+   "status": "fail",
+   "value": 0.8725,
+   "limit": ">= 0.90",
+   "note": "primary reading of '90 % plant survival'"
+  },
+  {
+   "id": "KPI-1a",
+   "perspective": "performance",
+   "description": "Cohort survival, block A (Cottonwood-willow forest)",
+   "status": "fail",
+   "value": 0.8596,
+   "limit": ">= 0.90",
+   "note": "design criterion added here so that one robust block cannot mask a failing one"
+  },
+  {
+   "id": "KPI-1b",
+   "perspective": "performance",
+   "description": "Cohort survival, block B (Mesquite bosque)",
+   "status": "fail",
+   "value": 0.8793,
+   "limit": ">= 0.90",
+   "note": "design criterion added here so that one robust block cannot mask a failing one"
+  },
+  {
+   "id": "KPI-1c",
+   "perspective": "performance",
+   "description": "Cohort survival, block C (Saltbush scrub)",
+   "status": "fail",
+   "value": 0.8798,
+   "limit": ">= 0.90",
+   "note": "design criterion added here so that one robust block cannot mask a failing one"
+  },
+  {
+   "id": "KPI-1d",
+   "perspective": "performance",
+   "description": "Cohort survival, block D (Saltgrass wet meadow)",
+   "status": "fail",
+   "value": 0.8635,
+   "limit": ">= 0.90",
+   "note": "design criterion added here so that one robust block cannot mask a failing one"
+  },
+  {
+   "id": "KPI-2",
+   "perspective": "performance",
+   "description": "Live stocking at the census: live plants (original + replacements) / plants originally installed",
+   "status": "pass",
+   "value": 0.9676,
+   "limit": ">= 0.90",
+   "note": "secondary reading, as used in planting contracts that require replacement of dead stock"
+  },
+  {
+   "id": "KPI-3",
+   "perspective": "performance",
+   "description": "Survival of every plant ever installed (original + replacements)",
+   "status": "fail",
+   "value": 0.8764,
+   "limit": ">= 0.90",
+   "note": "reported for transparency"
+  },
+  {
+   "id": "MC-1",
+   "perspective": "performance",
+   "description": "Monte Carlo probability that cohort survival >= 0.90",
+   "status": "fail",
+   "value": 0.029,
+   "limit": ">= 0.5",
+   "note": "4,000 draws on assumed uncertainty ranges, not on data"
+  },
+  {
+   "id": "ST-1",
+   "perspective": "performance",
+   "description": "Flood stress test: cohort survival if one flood kills 25 % of blocks A and D",
+   "status": "fail",
+   "value": 0.7863,
+   "limit": ">= 0.90",
+   "note": "stocking under the same event 0.8709"
+  },
+  {
+   "id": "SALT-a",
+   "perspective": "physical",
+   "description": "Block A planting-zone mean ECe in its worst year vs threshold of the least tolerant species",
+   "status": "pass",
+   "value": 2.4,
+   "limit": "<= 3.0 dS/m",
+   "note": "ECe by year: 2.11, 2.28, 2.40"
+  },
+  {
+   "id": "LEACH-a",
+   "perspective": "physical",
+   "description": "Block A leaching water exceeds soil-moisture fill plus ponding evaporation (drainage > 0)",
+   "status": "pass",
+   "value": 56430,
+   "limit": "> 0 m3",
+   "note": ""
+  },
+  {
+   "id": "ET-a",
+   "perspective": "physical",
+   "description": "Block A evapotranspiration depth does not exceed reference ET",
+   "status": "pass",
+   "value": 1.725,
+   "limit": "<= 1.9 m/yr",
+   "note": ""
+  },
+  {
+   "id": "SALT-b",
+   "perspective": "physical",
+   "description": "Block B planting-zone mean ECe in its worst year vs threshold of the least tolerant species",
+   "status": "pass",
+   "value": 4.83,
+   "limit": "<= 8.0 dS/m",
+   "note": "ECe by year: 4.83, 4.50, 4.24"
+  },
+  {
+   "id": "LEACH-b",
+   "perspective": "physical",
+   "description": "Block B leaching water exceeds soil-moisture fill plus ponding evaporation (drainage > 0)",
+   "status": "pass",
+   "value": 22356,
+   "limit": "> 0 m3",
+   "note": ""
+  },
+  {
+   "id": "ET-b",
+   "perspective": "physical",
+   "description": "Block B evapotranspiration depth does not exceed reference ET",
+   "status": "pass",
+   "value": 0.508,
+   "limit": "<= 1.9 m/yr",
+   "note": ""
+  },
+  {
+   "id": "SALT-c",
+   "perspective": "physical",
+   "description": "Block C planting-zone mean ECe in its worst year vs threshold of the least tolerant species",
+   "status": "pass",
+   "value": 9.28,
+   "limit": "<= 14.0 dS/m",
+   "note": "ECe by year: 9.28, 7.87, 6.67"
+  },
+  {
+   "id": "LEACH-c",
+   "perspective": "physical",
+   "description": "Block C leaching water exceeds soil-moisture fill plus ponding evaporation (drainage > 0)",
+   "status": "pass",
+   "value": 10800,
+   "limit": "> 0 m3",
+   "note": ""
+  },
+  {
+   "id": "ET-c",
+   "perspective": "physical",
+   "description": "Block C evapotranspiration depth does not exceed reference ET",
+   "status": "pass",
+   "value": 0.19,
+   "limit": "<= 1.9 m/yr",
+   "note": ""
+  },
+  {
+   "id": "SALT-d",
+   "perspective": "physical",
+   "description": "Block D planting-zone mean ECe in its worst year vs threshold of the least tolerant species",
+   "status": "pass",
+   "value": 4.7,
+   "limit": "<= 10.0 dS/m",
+   "note": "ECe by year: 4.70, 3.50, 3.88"
+  },
+  {
+   "id": "LEACH-d",
+   "perspective": "physical",
+   "description": "Block D leaching water exceeds soil-moisture fill plus ponding evaporation (drainage > 0)",
+   "status": "pass",
+   "value": 10700,
+   "limit": "> 0 m3",
+   "note": ""
+  },
+  {
+   "id": "ET-d",
+   "perspective": "physical",
+   "description": "Block D evapotranspiration depth does not exceed reference ET",
+   "status": "pass",
+   "value": 1.67,
+   "limit": "<= 1.9 m/yr",
+   "note": ""
+  },
+  {
+   "id": "AREA",
+   "perspective": "spatial",
+   "description": "Block and other areas sum to the 142 ha site",
+   "status": "pass",
+   "value": 142.0,
+   "limit": "= 142 ha",
+   "note": ""
+  },
+  {
+   "id": "FOOT",
+   "perspective": "spatial",
+   "description": "Infrastructure footprint fits in the 6 ha reserved",
+   "status": "pass",
+   "value": 3.6,
+   "limit": "<= 6 ha",
+   "note": ""
+  },
+  {
+   "id": "SC-AREA",
+   "perspective": "spatial",
+   "description": "Cleared saltcedar area fits inside the planted blocks",
+   "status": "pass",
+   "value": 86.0,
+   "limit": "<= 127 ha",
+   "note": ""
+  },
+  {
+   "id": "PUMP-S",
+   "perspective": "physical",
+   "description": "River lift capacity covers the peak summer day on 8 h of solar pumping",
+   "status": "pass",
+   "value": 1460,
+   "limit": "<= 3360 m3/day",
+   "note": ""
+  },
+  {
+   "id": "PUMP-W",
+   "perspective": "physical",
+   "description": "River lift capacity covers the leaching-season day on 5 h of solar pumping",
+   "status": "pass",
+   "value": 2032,
+   "limit": "<= 2100 m3/day",
+   "note": ""
+  },
+  {
+   "id": "DRIP-Q",
+   "perspective": "physical",
+   "description": "Drip booster covers peak-day drip volume in 8 h",
+   "status": "pass",
+   "value": 840,
+   "limit": "<= 960 m3/day",
+   "note": ""
+  },
+  {
+   "id": "POND",
+   "perspective": "physical",
+   "description": "Pond holds at least one peak summer day",
+   "status": "pass",
+   "value": 1460,
+   "limit": "<= 3000 m3",
+   "note": ""
+  },
+  {
+   "id": "PV-S",
+   "perspective": "physical",
+   "description": "PV daily yield covers peak summer pumping day",
+   "status": "pass",
+   "value": 178.8,
+   "limit": "<= 322 kWh/day",
+   "note": ""
+  },
+  {
+   "id": "PV-W",
+   "perspective": "physical",
+   "description": "PV daily yield covers leaching-season pumping day",
+   "status": "pass",
+   "value": 110.8,
+   "limit": "<= 203 kWh/day",
+   "note": ""
+  },
+  {
+   "id": "PV-KW",
+   "perspective": "physical",
+   "description": "PV array power (80 % of kWp) covers all three pumps running together",
+   "status": "pass",
+   "value": 38.9,
+   "limit": "<= 41.6 kW",
+   "note": "if it fails, lift and boosters must be staggered through the pond"
+  },
+  {
+   "id": "PV-YR",
+   "perspective": "physical",
+   "description": "Annual PV yield covers the largest annual pumping energy",
+   "status": "pass",
+   "value": 41.0,
+   "limit": "<= 93.6 MWh/yr",
+   "note": ""
+  },
+  {
+   "id": "MULCH",
+   "perspective": "physical",
+   "description": "Mulch demand does not exceed removed saltcedar biomass",
+   "status": "pass",
+   "value": 1038.7,
+   "limit": "<= 1892 t DM",
+   "note": ""
+  },
+  {
+   "id": "SEE-BIRD",
+   "perspective": "environmental",
+   "description": "Saltcedar clearing scheduled outside the bird nesting season, with 9 ha retained as refuge until native canopy develops",
+   "status": "pass",
+   "value": "Oct-Nov 2027 clearing; 9 of 95 ha retained",
+   "limit": "schedule rule",
+   "note": "met by schedule; no bird survey available"
+  },
+  {
+   "id": "SEE-WATER",
+   "perspective": "socio-economic",
+   "description": "River diversion within a water right or permit",
+   "status": "untested",
+   "value": 492317,
+   "limit": "permit volume unknown",
+   "note": "no water right stated in the brief"
+  },
+  {
+   "id": "SEE-GW",
+   "perspective": "environmental",
+   "description": "Groundwater uptake after weaning is sustainable and the water table stays within root reach",
+   "status": "untested",
+   "value": 582015,
+   "limit": "aquifer data unknown",
+   "note": "m3 in year 3; depends on river stage management"
+  },
+  {
+   "id": "SEE-SALT",
+   "perspective": "environmental",
+   "description": "Leached salt does not harm the shallow aquifer or return to the root zone",
+   "status": "untested",
+   "value": 1933.5,
+   "limit": "aquifer and return-flow data unknown",
+   "note": "t over the period, moved below the root zone, not removed from the floodplain"
+  },
+  {
+   "id": "SEE-COST",
+   "perspective": "socio-economic",
+   "description": "Capital and three-year operating cost within budget",
+   "status": "untested",
+   "value": "not estimated",
+   "limit": "no budget stated",
+   "note": "no cost model run"
+  },
+  {
+   "id": "SEE-CULT",
+   "perspective": "social",
+   "description": "Tribal and community consultation on species (willow, arrowweed, mesquite are culturally used), access and herbicide use",
+   "status": "untested",
+   "value": "qualitative",
+   "limit": "evidence: consultation record",
+   "note": "not performed"
+  },
+  {
+   "id": "SEE-HERB",
+   "perspective": "environmental",
+   "description": "Cut-stump and resprout herbicide use near water limited to aquatic-labelled products, applied by licensed staff",
+   "status": "untested",
+   "value": "qualitative",
+   "limit": "evidence: treatment records",
+   "note": "specified, not verified"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "U-1",
+   "asset": "dfh-river",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "River flow available for diversion and permitted diversion volume",
+   "unit": "m3/period",
+   "reason": "No river flow record or water right in the brief. Check SEE-WATER is incomplete."
+  },
+  {
+   "id": "U-2",
+   "asset": "dfh-block-a",
+   "direction": "inflow",
+   "system": "salt",
+   "quantity": "Salt accumulating at the capillary fringe below the root zone as trees take up groundwater",
+   "unit": "t/period",
+   "reason": "Below the modelled root zone; needs groundwater salinity monitoring. Long-term salt balance of blocks A, B and D is incomplete."
+  },
+  {
+   "id": "U-3",
+   "asset": "dfh-saltcedar",
+   "direction": "outflow",
+   "system": "energy",
+   "quantity": "Fuel for clearing machinery, chipping and haulage",
+   "unit": "MWh/period",
+   "reason": "Equipment plan not designed. The energy system covers pumping only."
+  },
+  {
+   "id": "U-4",
+   "asset": "dfh-irrig",
+   "direction": "inflow",
+   "system": "materials",
+   "quantity": "Pipe, drip tubing, pond liner, pumps and PV module mass",
+   "unit": "t/period",
+   "reason": "Not inventoried. The materials system covers fence, cages and shelters only."
+  },
+  {
+   "id": "U-5",
+   "asset": "dfh-block-c",
+   "direction": "inflow",
+   "system": "salt",
+   "quantity": "Lateral salt movement from unleached interspace into planting strips and basins",
+   "unit": "t/period",
+   "reason": "No two-dimensional salt model run. Affects SALT-b and SALT-c."
+  },
+  {
+   "id": "U-6",
+   "asset": "dfh-block-a",
+   "direction": "inflow",
+   "system": "habitat",
+   "quantity": "Natural recruitment and clonal spread of native plants; reinvasion by saltcedar seedlings",
+   "unit": "plants/period",
+   "reason": "Not modelled. Stocks count installed plants only."
+  },
+  {
+   "id": "U-7",
+   "asset": "dfh-site",
+   "direction": "outflow",
+   "system": "habitat",
+   "quantity": "Project cost",
+   "unit": "currency",
+   "reason": "No budget or unit-cost basis. Check SEE-COST is untested."
+  }
+ ],
+ "schemaLimitations": [
+  "StockRecord has no system field, although one twin holds stocks of several systems (plants, water, salt, mulch). The stock-to-system mapping is recorded here under stocks.<id>.system.",
+  "Plant mortality and yard culls are losses inside an asset, not transfers across the site boundary. The schema has no internal-loss record, so they are exported as boundaryExchange outflows of the habitat system.",
+  "Quantity and StockRecord carry no time fields. Opening and closing dates and the split of each flow by water year are recorded here.",
+  "Capacities (pump, pond, PV, yard) have no field on the twins and are recorded here under capacities and stocks.<id>.capacity.",
+  "The irrigation controller and soil sensors are digital assets with no quantifiable stock or flow; they are part of the irrigation network twin rather than a twin of their own."
+ ]
+}

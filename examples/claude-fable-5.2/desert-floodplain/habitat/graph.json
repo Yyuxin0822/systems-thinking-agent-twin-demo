@@ -1,0 +1,1751 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "dfh-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "142 ha river floodplain restoration site, hot desert: land surface and root zone (0.9 m; 0.4 m in the wet meadow) from the river bank to the terrace edge. The river, groundwater below the root zone, the nursery and the compost facility are outside.",
+    "period": "2027-10-01/2030-09-30 (three water years; every flow is a total over this period)",
+    "isEnvironment": true,
+    "stockIds": {
+     "dfh-s-yard-plants": true,
+     "dfh-s-cohort-a": true,
+     "dfh-s-repl-a": true,
+     "dfh-s-cohort-b": true,
+     "dfh-s-repl-b": true,
+     "dfh-s-cohort-c": true,
+     "dfh-s-repl-c": true,
+     "dfh-s-cohort-d": true,
+     "dfh-s-repl-d": true,
+     "dfh-s-pond-water": true,
+     "dfh-s-soilwater-a": true,
+     "dfh-s-soilwater-b": true,
+     "dfh-s-soilwater-c": true,
+     "dfh-s-soilwater-d": true,
+     "dfh-s-pond-salt": true,
+     "dfh-s-salt-a": true,
+     "dfh-s-salt-b": true,
+     "dfh-s-salt-c": true,
+     "dfh-s-salt-d": true,
+     "dfh-s-mulch-a": true,
+     "dfh-s-mulch-b": true,
+     "dfh-s-mulch-c": true,
+     "dfh-s-saltcedar": true,
+     "dfh-s-fence": true
+    },
+    "flowIds": {
+     "dfh-f-nursery-initial": true,
+     "dfh-f-nursery-replace": true,
+     "dfh-f-plant-initial-a": true,
+     "dfh-f-plant-replace-a": true,
+     "dfh-f-plant-initial-b": true,
+     "dfh-f-plant-replace-b": true,
+     "dfh-f-plant-initial-c": true,
+     "dfh-f-plant-replace-c": true,
+     "dfh-f-plant-initial-d": true,
+     "dfh-f-plant-replace-d": true,
+     "dfh-f-river-pump": true,
+     "dfh-f-pump-pond": true,
+     "dfh-f-pond-irrig": true,
+     "dfh-f-irrig-a": true,
+     "dfh-f-leach-a": true,
+     "dfh-f-irrig-b": true,
+     "dfh-f-leach-b": true,
+     "dfh-f-irrig-c": true,
+     "dfh-f-leach-c": true,
+     "dfh-f-irrig-d": true,
+     "dfh-f-leach-d": true,
+     "dfh-f-salt-river-pump": true,
+     "dfh-f-salt-pump-pond": true,
+     "dfh-f-salt-pond-irrig": true,
+     "dfh-f-salt-irrig-a": true,
+     "dfh-f-salt-irrig-b": true,
+     "dfh-f-salt-irrig-c": true,
+     "dfh-f-salt-irrig-d": true,
+     "dfh-f-mulch-a": true,
+     "dfh-f-mulch-b": true,
+     "dfh-f-mulch-c": true,
+     "dfh-f-sc-compost": true,
+     "dfh-f-pv-pump": true
+    },
+    "boundarySystemDefinition": {
+     "habitat": {
+      "flowUnit": "plants/period",
+      "stockUnit": "plants",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "dfh-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Desert river floodplain restoration site, 142 ha",
+    "displayName": "Floodplain site 142 ha",
+    "system": "habitat"
+   },
+   {
+    "$dtId": "dfh-nursery",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Contract native plant nursery (off site), local-provenance seed and cuttings",
+    "displayName": "Native plant nursery",
+    "system": "habitat"
+   },
+   {
+    "$dtId": "dfh-yard",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "On-site shade-house hardening yard for nursery stock",
+    "displayName": "Hardening yard",
+    "system": "habitat",
+    "stock": {
+     "dfh-s-yard-plants": {
+      "quantityName": "Plants held in hardening yard",
+      "displayName": "Plants in yard",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "plants"
+     }
+    }
+   },
+   {
+    "$dtId": "dfh-block-a",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Cottonwood-willow gallery forest block (22 ha, depth to groundwater 1.0-2.0 m)",
+    "displayName": "Cottonwood-willow forest",
+    "system": "habitat",
+    "stock": {
+     "dfh-s-cohort-a": {
+      "quantityName": "Live plants of the initially planted cohort",
+      "displayName": "Live original plants",
+      "opening": 0.0,
+      "closing": 11346.416638500103,
+      "unit": "plants"
+     },
+     "dfh-s-repl-a": {
+      "quantityName": "Live replacement plants",
+      "displayName": "Live replacement plants",
+      "opening": 0.0,
+      "closing": 1377.4973212188202,
+      "unit": "plants"
+     },
+     "dfh-s-soilwater-a": {
+      "quantityName": "Root-zone soil water",
+      "displayName": "Soil water",
+      "opening": 19800.0,
+      "closing": 43560.0,
+      "unit": "m3"
+     },
+     "dfh-s-salt-a": {
+      "quantityName": "Soluble salt in root zone",
+      "displayName": "Root-zone salt",
+      "opening": 425.77920000000006,
+      "closing": 173.8304123002059,
+      "unit": "t"
+     },
+     "dfh-s-mulch-a": {
+      "quantityName": "Wood-chip mulch on block",
+      "displayName": "Mulch",
+      "opening": 0.0,
+      "closing": 158.77620000000002,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "dfh-block-b",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mesquite bosque block (45 ha, depth to groundwater 2.0-3.5 m)",
+    "displayName": "Mesquite bosque",
+    "system": "habitat",
+    "stock": {
+     "dfh-s-cohort-b": {
+      "quantityName": "Live plants of the initially planted cohort",
+      "displayName": "Live original plants",
+      "opening": 0.0,
+      "closing": 21762.034937666824,
+      "unit": "plants"
+     },
+     "dfh-s-repl-b": {
+      "quantityName": "Live replacement plants",
+      "displayName": "Live replacement plants",
+      "opening": 0.0,
+      "closing": 2181.096159129592,
+      "unit": "plants"
+     },
+     "dfh-s-soilwater-b": {
+      "quantityName": "Root-zone soil water",
+      "displayName": "Soil water",
+      "opening": 32400.0,
+      "closing": 49410.0,
+      "unit": "m3"
+     },
+     "dfh-s-salt-b": {
+      "quantityName": "Soluble salt in root zone",
+      "displayName": "Root-zone salt",
+      "opening": 1741.8240000000005,
+      "closing": 1399.375728227074,
+      "unit": "t"
+     },
+     "dfh-s-mulch-b": {
+      "quantityName": "Wood-chip mulch on block",
+      "displayName": "Mulch",
+      "opening": 0.0,
+      "closing": 297.70537500000006,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "dfh-block-c",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Saltbush scrub block (50 ha, depth to groundwater >3.5 m)",
+    "displayName": "Saltbush scrub",
+    "system": "habitat",
+    "stock": {
+     "dfh-s-cohort-c": {
+      "quantityName": "Live plants of the initially planted cohort",
+      "displayName": "Live original plants",
+      "opening": 0.0,
+      "closing": 21995.80599998926,
+      "unit": "plants"
+     },
+     "dfh-s-repl-c": {
+      "quantityName": "Live replacement plants",
+      "displayName": "Live replacement plants",
+      "opening": 0.0,
+      "closing": 2238.995603836527,
+      "unit": "plants"
+     },
+     "dfh-s-soilwater-c": {
+      "quantityName": "Root-zone soil water",
+      "displayName": "Soil water",
+      "opening": 36000.0,
+      "closing": 45450.0,
+      "unit": "m3"
+     },
+     "dfh-s-salt-c": {
+      "quantityName": "Soluble salt in root zone",
+      "displayName": "Root-zone salt",
+      "opening": 3548.1600000000008,
+      "closing": 3167.4235017265055,
+      "unit": "t"
+     },
+     "dfh-s-mulch-c": {
+      "quantityName": "Wood-chip mulch on block",
+      "displayName": "Mulch",
+      "opening": 0.0,
+      "closing": 300.71250000000003,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "dfh-block-d",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Saltgrass-bulrush wet meadow block (10 ha, depth to groundwater 0.3-0.8 m)",
+    "displayName": "Saltgrass wet meadow",
+    "system": "habitat",
+    "stock": {
+     "dfh-s-cohort-d": {
+      "quantityName": "Live plants of the initially planted cohort",
+      "displayName": "Live original plants",
+      "opening": 0.0,
+      "closing": 17270.559421985326,
+      "unit": "plants"
+     },
+     "dfh-s-repl-d": {
+      "quantityName": "Live replacement plants",
+      "displayName": "Live replacement plants",
+      "opening": 0.0,
+      "closing": 2092.527777744393,
+      "unit": "plants"
+     },
+     "dfh-s-soilwater-d": {
+      "quantityName": "Root-zone soil water",
+      "displayName": "Soil water",
+      "opening": 10000.0,
+      "closing": 12800.0,
+      "unit": "m3"
+     },
+     "dfh-s-salt-d": {
+      "quantityName": "Soluble salt in root zone",
+      "displayName": "Root-zone salt",
+      "opening": 215.04,
+      "closing": 59.92705756717891,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "dfh-saltcedar",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing invasive saltcedar (Tamarix) stand, 95 ha of cover",
+    "displayName": "Saltcedar stand",
+    "system": "biomass",
+    "stock": {
+     "dfh-s-saltcedar": {
+      "quantityName": "Standing saltcedar biomass",
+      "displayName": "Saltcedar biomass",
+      "opening": 2090.0,
+      "closing": 247.1,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "dfh-compost",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Green-waste composting facility (off site)",
+    "displayName": "Compost facility",
+    "system": "biomass"
+   },
+   {
+    "$dtId": "dfh-river",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regulated desert river reach beside the site (off site)",
+    "displayName": "River reach",
+    "system": "water"
+   },
+   {
+    "$dtId": "dfh-pump",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Solar pump station: screened river intake, lift pump, flood and drip booster pumps",
+    "displayName": "Solar pump station",
+    "system": "water"
+   },
+   {
+    "$dtId": "dfh-pond",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lined regulating pond, 3,000 m3",
+    "displayName": "Regulating pond",
+    "system": "water",
+    "stock": {
+     "dfh-s-pond-water": {
+      "quantityName": "Water held in regulating pond",
+      "displayName": "Pond water",
+      "opening": 0.0,
+      "closing": 2400.0,
+      "unit": "m3"
+     },
+     "dfh-s-pond-salt": {
+      "quantityName": "Dissolved salt held in pond water",
+      "displayName": "Pond salt",
+      "opening": 0.0,
+      "closing": 1.700532357055118,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "dfh-irrig",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Irrigation network: mainline, flood turnouts and bermed cells, dual-emitter drip laterals, soil moisture and salinity sensors with controller",
+    "displayName": "Irrigation network",
+    "system": "water"
+   },
+   {
+    "$dtId": "dfh-pv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Ground-mounted solar PV array, 52 kWp, direct drive to pump station",
+    "displayName": "PV array 52 kWp",
+    "system": "energy"
+   },
+   {
+    "$dtId": "dfh-fence",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Herbivore exclusion: 6.34 km woven-wire fence, beaver cages and mesh shelters",
+    "displayName": "Exclusion fence + shelters",
+    "system": "materials",
+    "stock": {
+     "dfh-s-fence": {
+      "quantityName": "Fence, cage and shelter materials in place",
+      "displayName": "Fence + shelters in place",
+      "opening": 0.0,
+      "closing": 37.3448,
+      "unit": "t"
+     }
+    }
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "dfh-rel-nursery-yard-habitat",
+    "$sourceId": "dfh-nursery",
+    "$targetId": "dfh-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Native plant nursery to Hardening yard (habitat)",
+    "system": "habitat",
+    "flow": {
+     "dfh-f-nursery-initial": {
+      "quantityName": "Nursery plants delivered for initial planting",
+      "displayName": "Initial stock delivered",
+      "value": 84642.85714285714,
+      "unit": "plants/period"
+     },
+     "dfh-f-nursery-replace": {
+      "quantityName": "Nursery plants delivered for replacement planting",
+      "displayName": "Replacement stock delivered",
+      "value": 8809.397903658857,
+      "unit": "plants/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-yard-culls",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-yard",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "Plants culled in the hardening yard",
+    "displayName": "Yard culls",
+    "value": 1869.0451009303201,
+    "unit": "plants/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-yard-block-a-habitat",
+    "$sourceId": "dfh-yard",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "flowsTo",
+    "name": "Hardening yard to Cottonwood-willow forest (habitat)",
+    "system": "habitat",
+    "flow": {
+     "dfh-f-plant-initial-a": {
+      "quantityName": "Plants installed, initial planting",
+      "displayName": "Initial planting",
+      "value": 13200.0,
+      "unit": "plants/period"
+     },
+     "dfh-f-plant-replace-a": {
+      "quantityName": "Plants installed, replacement planting",
+      "displayName": "Replacement planting",
+      "value": 1509.4003940784055,
+      "unit": "plants/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-mort-cohort-a",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "Mortality of initially planted cohort",
+    "displayName": "Cohort mortality",
+    "value": 1853.5833614998992,
+    "unit": "plants/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-mort-repl-a",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "Mortality of replacement plants",
+    "displayName": "Replacement mortality",
+    "value": 131.9030728595855,
+    "unit": "plants/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-yard-block-b-habitat",
+    "$sourceId": "dfh-yard",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "flowsTo",
+    "name": "Hardening yard to Mesquite bosque (habitat)",
+    "system": "habitat",
+    "flow": {
+     "dfh-f-plant-initial-b": {
+      "quantityName": "Plants installed, initial planting",
+      "displayName": "Initial planting",
+      "value": 24750.0,
+      "unit": "plants/period"
+     },
+     "dfh-f-plant-replace-b": {
+      "quantityName": "Plants installed, replacement planting",
+      "displayName": "Replacement planting",
+      "value": 2371.5200850467813,
+      "unit": "plants/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-mort-cohort-b",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "Mortality of initially planted cohort",
+    "displayName": "Cohort mortality",
+    "value": 2987.965062333175,
+    "unit": "plants/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-mort-repl-b",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "Mortality of replacement plants",
+    "displayName": "Replacement mortality",
+    "value": 190.42392591718942,
+    "unit": "plants/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-yard-block-c-habitat",
+    "$sourceId": "dfh-yard",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "flowsTo",
+    "name": "Hardening yard to Saltbush scrub (habitat)",
+    "system": "habitat",
+    "flow": {
+     "dfh-f-plant-initial-c": {
+      "quantityName": "Plants installed, initial planting",
+      "displayName": "Initial planting",
+      "value": 25000.0,
+      "unit": "plants/period"
+     },
+     "dfh-f-plant-replace-c": {
+      "quantityName": "Plants installed, replacement planting",
+      "displayName": "Replacement planting",
+      "value": 2428.2199939759744,
+      "unit": "plants/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-mort-cohort-c",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "Mortality of initially planted cohort",
+    "displayName": "Cohort mortality",
+    "value": 3004.194000010735,
+    "unit": "plants/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-mort-repl-c",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "Mortality of replacement plants",
+    "displayName": "Replacement mortality",
+    "value": 189.2243901394472,
+    "unit": "plants/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-yard-block-d-habitat",
+    "$sourceId": "dfh-yard",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "flowsTo",
+    "name": "Hardening yard to Saltgrass wet meadow (habitat)",
+    "system": "habitat",
+    "flow": {
+     "dfh-f-plant-initial-d": {
+      "quantityName": "Plants installed, initial planting",
+      "displayName": "Initial planting",
+      "value": 20000.0,
+      "unit": "plants/period"
+     },
+     "dfh-f-plant-replace-d": {
+      "quantityName": "Plants installed, replacement planting",
+      "displayName": "Replacement planting",
+      "value": 2324.069472484519,
+      "unit": "plants/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-mort-cohort-d",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "Mortality of initially planted cohort",
+    "displayName": "Cohort mortality",
+    "value": 2729.440578014675,
+    "unit": "plants/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-mort-repl-d",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "Mortality of replacement plants",
+    "displayName": "Replacement mortality",
+    "value": 231.54169474012565,
+    "unit": "plants/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-river-pump-water",
+    "$sourceId": "dfh-river",
+    "$targetId": "dfh-pump",
+    "$relationshipName": "flowsTo",
+    "name": "River reach to Solar pump station (water)",
+    "system": "water",
+    "flow": {
+     "dfh-f-river-pump": {
+      "quantityName": "River water diverted",
+      "displayName": "River diversion",
+      "value": 1044819.1964827167,
+      "unit": "m3/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-rel-pump-pond-water",
+    "$sourceId": "dfh-pump",
+    "$targetId": "dfh-pond",
+    "$relationshipName": "flowsTo",
+    "name": "Solar pump station to Regulating pond (water)",
+    "system": "water",
+    "flow": {
+     "dfh-f-pump-pond": {
+      "quantityName": "Water lifted to regulating pond",
+      "displayName": "Lift to pond",
+      "value": 1044819.1964827167,
+      "unit": "m3/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-rel-pond-irrig-water",
+    "$sourceId": "dfh-pond",
+    "$targetId": "dfh-irrig",
+    "$relationshipName": "flowsTo",
+    "name": "Regulating pond to Irrigation network (water)",
+    "system": "water",
+    "flow": {
+     "dfh-f-pond-irrig": {
+      "quantityName": "Water released to irrigation network",
+      "displayName": "Pond release",
+      "value": 1032924.1964827167,
+      "unit": "m3/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-pond-evap",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-pond",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evaporation from pond surface",
+    "displayName": "Pond evaporation",
+    "value": 9900.000000000002,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-pond-rain",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-pond",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rain on pond surface",
+    "displayName": "Rain on pond",
+    "value": 405.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-net-loss",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-irrig",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Network leakage and filter flush water",
+    "displayName": "Network leak and flush",
+    "value": 30987.725894481497,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-irrig-block-a-water",
+    "$sourceId": "dfh-irrig",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "flowsTo",
+    "name": "Irrigation network to Cottonwood-willow forest (water)",
+    "system": "water",
+    "flow": {
+     "dfh-f-irrig-a": {
+      "quantityName": "Establishment irrigation water delivered",
+      "displayName": "Irrigation",
+      "value": 341366.6666666666,
+      "unit": "m3/period"
+     },
+     "dfh-f-leach-a": {
+      "quantityName": "Pre-plant salt-leaching water delivered",
+      "displayName": "Leaching water",
+      "value": 89100.0,
+      "unit": "m3/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-rain-a",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on block",
+    "displayName": "Rain",
+    "value": 59400.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-gw-a",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Groundwater taken up by roots and capillary rise",
+    "displayName": "Groundwater uptake",
+    "value": 509574.99999999994,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-et-a",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from block",
+    "displayName": "Evapotranspiration",
+    "value": 833910.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-drain-a",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Drainage below root zone to shallow groundwater",
+    "displayName": "Deep drainage",
+    "value": 141771.66666666666,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-irrig-block-b-water",
+    "$sourceId": "dfh-irrig",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "flowsTo",
+    "name": "Irrigation network to Mesquite bosque (water)",
+    "system": "water",
+    "flow": {
+     "dfh-f-irrig-b": {
+      "quantityName": "Establishment irrigation water delivered",
+      "displayName": "Irrigation",
+      "value": 247849.4117647059,
+      "unit": "m3/period"
+     },
+     "dfh-f-leach-b": {
+      "quantityName": "Pre-plant salt-leaching water delivered",
+      "displayName": "Leaching water",
+      "value": 43740.0,
+      "unit": "m3/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-rain-b",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on block",
+    "displayName": "Rain",
+    "value": 121500.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-gw-b",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Groundwater taken up by roots and capillary rise",
+    "displayName": "Groundwater uptake",
+    "value": 146718.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-et-b",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from block",
+    "displayName": "Evapotranspiration",
+    "value": 483264.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-drain-b",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Drainage below root zone to shallow groundwater",
+    "displayName": "Deep drainage",
+    "value": 59533.41176470588,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-irrig-block-c-water",
+    "$sourceId": "dfh-irrig",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "flowsTo",
+    "name": "Irrigation network to Saltbush scrub (water)",
+    "system": "water",
+    "flow": {
+     "dfh-f-irrig-c": {
+      "quantityName": "Establishment irrigation water delivered",
+      "displayName": "Irrigation",
+      "value": 110647.0588235294,
+      "unit": "m3/period"
+     },
+     "dfh-f-leach-c": {
+      "quantityName": "Pre-plant salt-leaching water delivered",
+      "displayName": "Leaching water",
+      "value": 22500.0,
+      "unit": "m3/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-rain-c",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on block",
+    "displayName": "Rain",
+    "value": 135000.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-gw-c",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Groundwater taken up by roots and capillary rise",
+    "displayName": "Groundwater uptake",
+    "value": 27075.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-et-c",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from block",
+    "displayName": "Evapotranspiration",
+    "value": 258375.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-drain-c",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Drainage below root zone to shallow groundwater",
+    "displayName": "Deep drainage",
+    "value": 27397.05882352941,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-irrig-block-d-water",
+    "$sourceId": "dfh-irrig",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "flowsTo",
+    "name": "Irrigation network to Saltgrass wet meadow (water)",
+    "system": "water",
+    "flow": {
+     "dfh-f-irrig-d": {
+      "quantityName": "Establishment irrigation water delivered",
+      "displayName": "Irrigation",
+      "value": 131733.3333333333,
+      "unit": "m3/period"
+     },
+     "dfh-f-leach-d": {
+      "quantityName": "Pre-plant salt-leaching water delivered",
+      "displayName": "Leaching water",
+      "value": 15000.0,
+      "unit": "m3/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-rain-d",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on block",
+    "displayName": "Rain",
+    "value": 27000.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-gw-d",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Groundwater taken up by roots and capillary rise",
+    "displayName": "Groundwater uptake",
+    "value": 356200.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-et-d",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from block",
+    "displayName": "Evapotranspiration",
+    "value": 483500.0,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-drain-d",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Drainage below root zone to shallow groundwater",
+    "displayName": "Deep drainage",
+    "value": 43633.33333333333,
+    "unit": "m3/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-river-pump-salt",
+    "$sourceId": "dfh-river",
+    "$targetId": "dfh-pump",
+    "$relationshipName": "flowsTo",
+    "name": "River reach to Solar pump station (salt)",
+    "system": "salt",
+    "flow": {
+     "dfh-f-salt-river-pump": {
+      "quantityName": "Dissolved salt in diverted river water",
+      "displayName": "Salt in diversion",
+      "value": 735.5527143238327,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-rel-pump-pond-salt",
+    "$sourceId": "dfh-pump",
+    "$targetId": "dfh-pond",
+    "$relationshipName": "flowsTo",
+    "name": "Solar pump station to Regulating pond (salt)",
+    "system": "salt",
+    "flow": {
+     "dfh-f-salt-pump-pond": {
+      "quantityName": "Dissolved salt in water lifted to pond",
+      "displayName": "Salt to pond",
+      "value": 735.5527143238327,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-rel-pond-irrig-salt",
+    "$sourceId": "dfh-pond",
+    "$targetId": "dfh-irrig",
+    "$relationshipName": "flowsTo",
+    "name": "Regulating pond to Irrigation network (salt)",
+    "system": "salt",
+    "flow": {
+     "dfh-f-salt-pond-irrig": {
+      "quantityName": "Dissolved salt in pond release",
+      "displayName": "Salt in pond release",
+      "value": 733.8521819667776,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-net-salt-loss",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-irrig",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "salt",
+    "quantityName": "Salt in network leakage and flush water",
+    "displayName": "Salt in leak and flush",
+    "value": 22.015565459003323,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-irrig-block-a-salt",
+    "$sourceId": "dfh-irrig",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "flowsTo",
+    "name": "Irrigation network to Cottonwood-willow forest (salt)",
+    "system": "salt",
+    "flow": {
+     "dfh-f-salt-irrig-a": {
+      "quantityName": "Salt delivered with irrigation and leaching water",
+      "displayName": "Salt in irrigation",
+      "value": 305.7090977515428,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-salt-cap-a",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "salt",
+    "quantityName": "Salt carried into root zone by capillary rise",
+    "displayName": "Capillary salt",
+    "value": 33.792,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-salt-drain-a",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "salt",
+    "quantityName": "Salt leached below root zone",
+    "displayName": "Salt leached",
+    "value": 591.449885451337,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-irrig-block-b-salt",
+    "$sourceId": "dfh-irrig",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "flowsTo",
+    "name": "Irrigation network to Mesquite bosque (salt)",
+    "system": "salt",
+    "flow": {
+     "dfh-f-salt-irrig-b": {
+      "quantityName": "Salt delivered with irrigation and leaching water",
+      "displayName": "Salt in irrigation",
+      "value": 207.30847201318764,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-salt-drain-b",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "salt",
+    "quantityName": "Salt leached below root zone",
+    "displayName": "Salt leached",
+    "value": 549.7567437861142,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-irrig-block-c-salt",
+    "$sourceId": "dfh-irrig",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "flowsTo",
+    "name": "Irrigation network to Saltbush scrub (salt)",
+    "system": "salt",
+    "flow": {
+     "dfh-f-salt-irrig-c": {
+      "quantityName": "Salt delivered with irrigation and leaching water",
+      "displayName": "Salt in irrigation",
+      "value": 94.64531062485,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-salt-drain-c",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "salt",
+    "quantityName": "Salt leached below root zone",
+    "displayName": "Salt leached",
+    "value": 475.3818088983452,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-irrig-block-d-salt",
+    "$sourceId": "dfh-irrig",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "flowsTo",
+    "name": "Irrigation network to Saltgrass wet meadow (salt)",
+    "system": "salt",
+    "flow": {
+     "dfh-f-salt-irrig-d": {
+      "quantityName": "Salt delivered with irrigation and leaching water",
+      "displayName": "Salt in irrigation",
+      "value": 104.17373611819377,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-salt-cap-d",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "salt",
+    "quantityName": "Salt carried into root zone by capillary rise",
+    "displayName": "Capillary salt",
+    "value": 57.599999999999994,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-salt-drain-d",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "salt",
+    "quantityName": "Salt leached below root zone",
+    "displayName": "Salt leached",
+    "value": 316.8866785510149,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-saltcedar-block-a-biomass",
+    "$sourceId": "dfh-saltcedar",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "flowsTo",
+    "name": "Saltcedar stand to Cottonwood-willow forest (biomass)",
+    "system": "biomass",
+    "flow": {
+     "dfh-f-mulch-a": {
+      "quantityName": "Chipped saltcedar wood applied as mulch",
+      "displayName": "Wood-chip mulch",
+      "value": 217.8,
+      "unit": "t DM/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-mulch-decay-a",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "biomass",
+    "quantityName": "Mulch decomposed to the atmosphere",
+    "displayName": "Mulch decay",
+    "value": 59.02380000000001,
+    "unit": "t DM/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-saltcedar-block-b-biomass",
+    "$sourceId": "dfh-saltcedar",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "flowsTo",
+    "name": "Saltcedar stand to Mesquite bosque (biomass)",
+    "system": "biomass",
+    "flow": {
+     "dfh-f-mulch-b": {
+      "quantityName": "Chipped saltcedar wood applied as mulch",
+      "displayName": "Wood-chip mulch",
+      "value": 408.375,
+      "unit": "t DM/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-mulch-decay-b",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "biomass",
+    "quantityName": "Mulch decomposed to the atmosphere",
+    "displayName": "Mulch decay",
+    "value": 110.66962500000001,
+    "unit": "t DM/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-saltcedar-block-c-biomass",
+    "$sourceId": "dfh-saltcedar",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "flowsTo",
+    "name": "Saltcedar stand to Saltbush scrub (biomass)",
+    "system": "biomass",
+    "flow": {
+     "dfh-f-mulch-c": {
+      "quantityName": "Chipped saltcedar wood applied as mulch",
+      "displayName": "Wood-chip mulch",
+      "value": 412.5,
+      "unit": "t DM/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-mulch-decay-c",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "biomass",
+    "quantityName": "Mulch decomposed to the atmosphere",
+    "displayName": "Mulch decay",
+    "value": 111.7875,
+    "unit": "t DM/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-saltcedar-compost-biomass",
+    "$sourceId": "dfh-saltcedar",
+    "$targetId": "dfh-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Saltcedar stand to Compost facility (biomass)",
+    "system": "biomass",
+    "flow": {
+     "dfh-f-sc-compost": {
+      "quantityName": "Saltcedar foliage, fines and surplus wood hauled off site",
+      "displayName": "Hauled to compost",
+      "value": 853.325,
+      "unit": "t DM/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-sc-growth",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-saltcedar",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "Net growth of retained saltcedar and resprouts",
+    "displayName": "Saltcedar growth",
+    "value": 49.1,
+    "unit": "t DM/period"
+   },
+   {
+    "$relationshipId": "dfh-rel-pv-pump-energy",
+    "$sourceId": "dfh-pv",
+    "$targetId": "dfh-pump",
+    "$relationshipName": "flowsTo",
+    "name": "PV array 52 kWp to Solar pump station (energy)",
+    "system": "energy",
+    "flow": {
+     "dfh-f-pv-pump": {
+      "quantityName": "Electricity supplied to pumps",
+      "displayName": "PV electricity",
+      "value": 103.10730962098242,
+      "unit": "MWh/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "dfh-ex-pv-sun",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-pv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on the PV array plane",
+    "displayName": "Solar irradiation",
+    "value": 1745.7142857142858,
+    "unit": "MWh/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-pv-loss",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-pv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "PV conversion loss and curtailed output",
+    "displayName": "PV loss + curtailment",
+    "value": 1642.6069760933033,
+    "unit": "MWh/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-pump-out",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-pump",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Pump work delivered to water and motor/pump losses",
+    "displayName": "Pump work and losses",
+    "value": 103.10730962098242,
+    "unit": "MWh/period"
+   },
+   {
+    "$relationshipId": "dfh-ex-fence-in",
+    "$sourceId": "dfh-boundary",
+    "$targetId": "dfh-fence",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "materials",
+    "quantityName": "Fence, cage and shelter materials delivered",
+    "displayName": "Fence and shelter supply",
+    "value": 37.3448,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "dfh-contains-yard",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-yard",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-block-a",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-block-a",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-block-b",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-block-b",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-block-c",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-block-c",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-block-d",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-block-d",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-saltcedar",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-saltcedar",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-pump",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-pump",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-pond",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-pond",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-irrig",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-irrig",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-pv",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-pv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-contains-fence",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-fence",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "dfh-site-boundedby",
+    "$sourceId": "dfh-site",
+    "$targetId": "dfh-boundary",
+    "$relationshipName": "boundedBy"
+   }
+  ]
+ }
+}
