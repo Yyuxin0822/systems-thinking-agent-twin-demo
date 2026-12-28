@@ -1,0 +1,1061 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "b09-floodplain-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Floodplain habitat site",
+        "displayName": "Floodplain habitat site",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "b09-floodplain-nursery",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Regional native nursery",
+        "displayName": "Regional native nursery",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "b09-floodplain-supply",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "External water works",
+        "displayName": "External water works",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "b09-floodplain-irrigation",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Tank and drip network",
+        "displayName": "Tank and drip network",
+        "system": "water",
+        "stock": {
+          "b09-floodplain-tank-water": {
+            "quantityName": "Tank water",
+            "displayName": "Tank water",
+            "opening": 1500.0,
+            "closing": 1500.0,
+            "unit": "m3"
+          },
+          "b09-floodplain-tank-salt": {
+            "quantityName": "Tank dissolved salt",
+            "displayName": "Tank dissolved salt",
+            "opening": 750.0,
+            "closing": 750.0,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "b09-floodplain-receiver",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Licensed drain receiver",
+        "displayName": "Licensed drain receiver",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "b09-floodplain-dead",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Dead planted remains",
+        "displayName": "Dead planted remains",
+        "system": "habitat",
+        "stock": {
+          "b09-floodplain-dead-stock": {
+            "quantityName": "Dead original plants",
+            "displayName": "Dead original plants",
+            "opening": 0.0,
+            "closing": 13600.0,
+            "unit": "plant"
+          }
+        }
+      },
+      {
+        "$dtId": "b09-floodplain-buffer",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Corridor and access land",
+        "displayName": "Corridor and access land",
+        "system": "water",
+        "stock": {
+          "b09-floodplain-buffer-water": {
+            "quantityName": "Corridor soil water",
+            "displayName": "Corridor soil water",
+            "opening": 14400.0,
+            "closing": 14400.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "b09-floodplain-lower",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Lower riparian benches",
+        "displayName": "Lower riparian benches",
+        "system": "habitat",
+        "stock": {
+          "b09-floodplain-live-lower": {
+            "quantityName": "Living original plants",
+            "displayName": "Living original plants",
+            "opening": 0.0,
+            "closing": 56400.0,
+            "unit": "plant"
+          },
+          "b09-floodplain-water-lower": {
+            "quantityName": "Root zone water",
+            "displayName": "Root zone water",
+            "opening": 72000.0,
+            "closing": 72000.0,
+            "unit": "m3"
+          },
+          "b09-floodplain-salt-lower": {
+            "quantityName": "Root zone dissolved salt",
+            "displayName": "Root zone dissolved salt",
+            "opening": 144000.0,
+            "closing": 258000.0,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "b09-floodplain-middle",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Middle saline terraces",
+        "displayName": "Middle saline terraces",
+        "system": "habitat",
+        "stock": {
+          "b09-floodplain-live-middle": {
+            "quantityName": "Living original plants",
+            "displayName": "Living original plants",
+            "opening": 0.0,
+            "closing": 44000.0,
+            "unit": "plant"
+          },
+          "b09-floodplain-water-middle": {
+            "quantityName": "Root zone water",
+            "displayName": "Root zone water",
+            "opening": 60000.0,
+            "closing": 60000.0,
+            "unit": "m3"
+          },
+          "b09-floodplain-salt-middle": {
+            "quantityName": "Root zone dissolved salt",
+            "displayName": "Root zone dissolved salt",
+            "opening": 120000.0,
+            "closing": 192500.0,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "b09-floodplain-upper",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Upper saline terraces",
+        "displayName": "Upper saline terraces",
+        "system": "habitat",
+        "stock": {
+          "b09-floodplain-live-upper": {
+            "quantityName": "Living original plants",
+            "displayName": "Living original plants",
+            "opening": 0.0,
+            "closing": 16000.0,
+            "unit": "plant"
+          },
+          "b09-floodplain-water-upper": {
+            "quantityName": "Root zone water",
+            "displayName": "Root zone water",
+            "opening": 24000.0,
+            "closing": 24000.0,
+            "unit": "m3"
+          },
+          "b09-floodplain-salt-upper": {
+            "quantityName": "Root zone dissolved salt",
+            "displayName": "Root zone dissolved salt",
+            "opening": 48000.0,
+            "closing": 74000.0,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "b09-floodplain-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "142 ha river floodplain; generic hot desert with saline soils and invasive salt cedar; location unspecified",
+        "period": "Establishment year Y1; 365 days from first planting; opening immediately before planting",
+        "isEnvironment": true,
+        "stockIds": {
+          "b09-floodplain-tank-water": true,
+          "b09-floodplain-tank-salt": true,
+          "b09-floodplain-live-lower": true,
+          "b09-floodplain-water-lower": true,
+          "b09-floodplain-salt-lower": true,
+          "b09-floodplain-live-middle": true,
+          "b09-floodplain-water-middle": true,
+          "b09-floodplain-salt-middle": true,
+          "b09-floodplain-live-upper": true,
+          "b09-floodplain-water-upper": true,
+          "b09-floodplain-salt-upper": true,
+          "b09-floodplain-dead-stock": true,
+          "b09-floodplain-buffer-water": true
+        },
+        "flowIds": {
+          "b09-floodplain-plant-lower": true,
+          "b09-floodplain-death-lower": true,
+          "b09-floodplain-irrigation-lower": true,
+          "b09-floodplain-salt-in-lower": true,
+          "b09-floodplain-drain-lower": true,
+          "b09-floodplain-salt-out-lower": true,
+          "b09-floodplain-plant-middle": true,
+          "b09-floodplain-death-middle": true,
+          "b09-floodplain-irrigation-middle": true,
+          "b09-floodplain-salt-in-middle": true,
+          "b09-floodplain-drain-middle": true,
+          "b09-floodplain-salt-out-middle": true,
+          "b09-floodplain-plant-upper": true,
+          "b09-floodplain-death-upper": true,
+          "b09-floodplain-irrigation-upper": true,
+          "b09-floodplain-salt-in-upper": true,
+          "b09-floodplain-drain-upper": true,
+          "b09-floodplain-salt-out-upper": true,
+          "b09-floodplain-supply-water": true,
+          "b09-floodplain-supply-salt": true
+        },
+        "boundarySystemDefinition": {
+          "habitat": {
+            "flowUnit": "plant/Y1",
+            "stockUnit": "plant",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "b09-floodplain-contains-irrigation",
+        "$sourceId": "b09-floodplain-site",
+        "$targetId": "b09-floodplain-irrigation",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "b09-floodplain-contains-dead",
+        "$sourceId": "b09-floodplain-site",
+        "$targetId": "b09-floodplain-dead",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "b09-floodplain-contains-buffer",
+        "$sourceId": "b09-floodplain-site",
+        "$targetId": "b09-floodplain-buffer",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "b09-floodplain-contains-lower",
+        "$sourceId": "b09-floodplain-site",
+        "$targetId": "b09-floodplain-lower",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-plant-lower",
+        "$sourceId": "b09-floodplain-nursery",
+        "$targetId": "b09-floodplain-lower",
+        "$relationshipName": "flowsTo",
+        "name": "Original planting cohort",
+        "system": "habitat",
+        "flow": {
+          "b09-floodplain-plant-lower": {
+            "quantityName": "Original planting cohort",
+            "displayName": "Original planting cohort",
+            "value": 60000.0,
+            "unit": "plant/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-death-lower",
+        "$sourceId": "b09-floodplain-lower",
+        "$targetId": "b09-floodplain-dead",
+        "$relationshipName": "flowsTo",
+        "name": "Dead original plants",
+        "system": "habitat",
+        "flow": {
+          "b09-floodplain-death-lower": {
+            "quantityName": "Dead original plants",
+            "displayName": "Dead original plants",
+            "value": 3600.0,
+            "unit": "plant/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-irrigation-lower",
+        "$sourceId": "b09-floodplain-irrigation",
+        "$targetId": "b09-floodplain-lower",
+        "$relationshipName": "flowsTo",
+        "name": "Applied irrigation water",
+        "system": "water",
+        "flow": {
+          "b09-floodplain-irrigation-lower": {
+            "quantityName": "Applied irrigation water",
+            "displayName": "Applied irrigation water",
+            "value": 420000.0,
+            "unit": "m3/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-salt-in-lower",
+        "$sourceId": "b09-floodplain-irrigation",
+        "$targetId": "b09-floodplain-lower",
+        "$relationshipName": "flowsTo",
+        "name": "Applied irrigation salt",
+        "system": "salt",
+        "flow": {
+          "b09-floodplain-salt-in-lower": {
+            "quantityName": "Applied irrigation salt",
+            "displayName": "Applied irrigation salt",
+            "value": 210000.0,
+            "unit": "kg/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-drain-lower",
+        "$sourceId": "b09-floodplain-lower",
+        "$targetId": "b09-floodplain-receiver",
+        "$relationshipName": "flowsTo",
+        "name": "Collected drainage",
+        "system": "water",
+        "flow": {
+          "b09-floodplain-drain-lower": {
+            "quantityName": "Collected drainage",
+            "displayName": "Collected drainage",
+            "value": 48000.0,
+            "unit": "m3/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-salt-out-lower",
+        "$sourceId": "b09-floodplain-lower",
+        "$targetId": "b09-floodplain-receiver",
+        "$relationshipName": "flowsTo",
+        "name": "Drainage dissolved salt",
+        "system": "salt",
+        "flow": {
+          "b09-floodplain-salt-out-lower": {
+            "quantityName": "Drainage dissolved salt",
+            "displayName": "Drainage dissolved salt",
+            "value": 96000.0,
+            "unit": "kg/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rain-lower",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-lower",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rainfall",
+        "displayName": "Rainfall",
+        "value": 60000.0,
+        "unit": "m3/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-et-lower",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-lower",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration",
+        "displayName": "Evapotranspiration",
+        "value": 432000.0,
+        "unit": "m3/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-contains-middle",
+        "$sourceId": "b09-floodplain-site",
+        "$targetId": "b09-floodplain-middle",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-plant-middle",
+        "$sourceId": "b09-floodplain-nursery",
+        "$targetId": "b09-floodplain-middle",
+        "$relationshipName": "flowsTo",
+        "name": "Original planting cohort",
+        "system": "habitat",
+        "flow": {
+          "b09-floodplain-plant-middle": {
+            "quantityName": "Original planting cohort",
+            "displayName": "Original planting cohort",
+            "value": 50000.0,
+            "unit": "plant/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-death-middle",
+        "$sourceId": "b09-floodplain-middle",
+        "$targetId": "b09-floodplain-dead",
+        "$relationshipName": "flowsTo",
+        "name": "Dead original plants",
+        "system": "habitat",
+        "flow": {
+          "b09-floodplain-death-middle": {
+            "quantityName": "Dead original plants",
+            "displayName": "Dead original plants",
+            "value": 6000.0,
+            "unit": "plant/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-irrigation-middle",
+        "$sourceId": "b09-floodplain-irrigation",
+        "$targetId": "b09-floodplain-middle",
+        "$relationshipName": "flowsTo",
+        "name": "Applied irrigation water",
+        "system": "water",
+        "flow": {
+          "b09-floodplain-irrigation-middle": {
+            "quantityName": "Applied irrigation water",
+            "displayName": "Applied irrigation water",
+            "value": 275000.0,
+            "unit": "m3/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-salt-in-middle",
+        "$sourceId": "b09-floodplain-irrigation",
+        "$targetId": "b09-floodplain-middle",
+        "$relationshipName": "flowsTo",
+        "name": "Applied irrigation salt",
+        "system": "salt",
+        "flow": {
+          "b09-floodplain-salt-in-middle": {
+            "quantityName": "Applied irrigation salt",
+            "displayName": "Applied irrigation salt",
+            "value": 137500.0,
+            "unit": "kg/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-drain-middle",
+        "$sourceId": "b09-floodplain-middle",
+        "$targetId": "b09-floodplain-receiver",
+        "$relationshipName": "flowsTo",
+        "name": "Collected drainage",
+        "system": "water",
+        "flow": {
+          "b09-floodplain-drain-middle": {
+            "quantityName": "Collected drainage",
+            "displayName": "Collected drainage",
+            "value": 32500.0,
+            "unit": "m3/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-salt-out-middle",
+        "$sourceId": "b09-floodplain-middle",
+        "$targetId": "b09-floodplain-receiver",
+        "$relationshipName": "flowsTo",
+        "name": "Drainage dissolved salt",
+        "system": "salt",
+        "flow": {
+          "b09-floodplain-salt-out-middle": {
+            "quantityName": "Drainage dissolved salt",
+            "displayName": "Drainage dissolved salt",
+            "value": 65000.0,
+            "unit": "kg/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rain-middle",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-middle",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rainfall",
+        "displayName": "Rainfall",
+        "value": 50000.0,
+        "unit": "m3/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-et-middle",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-middle",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration",
+        "displayName": "Evapotranspiration",
+        "value": 292500.0,
+        "unit": "m3/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-contains-upper",
+        "$sourceId": "b09-floodplain-site",
+        "$targetId": "b09-floodplain-upper",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-plant-upper",
+        "$sourceId": "b09-floodplain-nursery",
+        "$targetId": "b09-floodplain-upper",
+        "$relationshipName": "flowsTo",
+        "name": "Original planting cohort",
+        "system": "habitat",
+        "flow": {
+          "b09-floodplain-plant-upper": {
+            "quantityName": "Original planting cohort",
+            "displayName": "Original planting cohort",
+            "value": 20000.0,
+            "unit": "plant/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-death-upper",
+        "$sourceId": "b09-floodplain-upper",
+        "$targetId": "b09-floodplain-dead",
+        "$relationshipName": "flowsTo",
+        "name": "Dead original plants",
+        "system": "habitat",
+        "flow": {
+          "b09-floodplain-death-upper": {
+            "quantityName": "Dead original plants",
+            "displayName": "Dead original plants",
+            "value": 4000.0,
+            "unit": "plant/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-irrigation-upper",
+        "$sourceId": "b09-floodplain-irrigation",
+        "$targetId": "b09-floodplain-upper",
+        "$relationshipName": "flowsTo",
+        "name": "Applied irrigation water",
+        "system": "water",
+        "flow": {
+          "b09-floodplain-irrigation-upper": {
+            "quantityName": "Applied irrigation water",
+            "displayName": "Applied irrigation water",
+            "value": 100000.0,
+            "unit": "m3/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-salt-in-upper",
+        "$sourceId": "b09-floodplain-irrigation",
+        "$targetId": "b09-floodplain-upper",
+        "$relationshipName": "flowsTo",
+        "name": "Applied irrigation salt",
+        "system": "salt",
+        "flow": {
+          "b09-floodplain-salt-in-upper": {
+            "quantityName": "Applied irrigation salt",
+            "displayName": "Applied irrigation salt",
+            "value": 50000.0,
+            "unit": "kg/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-drain-upper",
+        "$sourceId": "b09-floodplain-upper",
+        "$targetId": "b09-floodplain-receiver",
+        "$relationshipName": "flowsTo",
+        "name": "Collected drainage",
+        "system": "water",
+        "flow": {
+          "b09-floodplain-drain-upper": {
+            "quantityName": "Collected drainage",
+            "displayName": "Collected drainage",
+            "value": 12000.0,
+            "unit": "m3/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-salt-out-upper",
+        "$sourceId": "b09-floodplain-upper",
+        "$targetId": "b09-floodplain-receiver",
+        "$relationshipName": "flowsTo",
+        "name": "Drainage dissolved salt",
+        "system": "salt",
+        "flow": {
+          "b09-floodplain-salt-out-upper": {
+            "quantityName": "Drainage dissolved salt",
+            "displayName": "Drainage dissolved salt",
+            "value": 24000.0,
+            "unit": "kg/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rain-upper",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-upper",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rainfall",
+        "displayName": "Rainfall",
+        "value": 20000.0,
+        "unit": "m3/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-et-upper",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-upper",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration",
+        "displayName": "Evapotranspiration",
+        "value": 108000.0,
+        "unit": "m3/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-buffer-rain",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-buffer",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Corridor rainfall",
+        "displayName": "Corridor rainfall",
+        "value": 12000.0,
+        "unit": "m3/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-buffer-et",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-buffer",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Corridor evapotranspiration",
+        "displayName": "Corridor evapotranspiration",
+        "value": 12000.0,
+        "unit": "m3/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-supply-water",
+        "$sourceId": "b09-floodplain-supply",
+        "$targetId": "b09-floodplain-irrigation",
+        "$relationshipName": "flowsTo",
+        "name": "Imported irrigation water",
+        "system": "water",
+        "flow": {
+          "b09-floodplain-supply-water": {
+            "quantityName": "Imported irrigation water",
+            "displayName": "Imported irrigation water",
+            "value": 883333.3333333333,
+            "unit": "m3/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-rel-supply-salt",
+        "$sourceId": "b09-floodplain-supply",
+        "$targetId": "b09-floodplain-irrigation",
+        "$relationshipName": "flowsTo",
+        "name": "Imported dissolved salt",
+        "system": "salt",
+        "flow": {
+          "b09-floodplain-supply-salt": {
+            "quantityName": "Imported dissolved salt",
+            "displayName": "Imported dissolved salt",
+            "value": 441666.6666666666,
+            "unit": "kg/Y1"
+          }
+        }
+      },
+      {
+        "$relationshipId": "b09-floodplain-network-loss",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-irrigation",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Conveyance water leakage",
+        "displayName": "Conveyance water leakage",
+        "value": 88333.33333333326,
+        "unit": "m3/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-network-salt-loss",
+        "$sourceId": "b09-floodplain-boundary",
+        "$targetId": "b09-floodplain-irrigation",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "salt",
+        "quantityName": "Leakage dissolved salt",
+        "displayName": "Leakage dissolved salt",
+        "value": 44166.66666666663,
+        "unit": "kg/Y1"
+      },
+      {
+        "$relationshipId": "b09-floodplain-bounded",
+        "$sourceId": "b09-floodplain-site",
+        "$targetId": "b09-floodplain-boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}
