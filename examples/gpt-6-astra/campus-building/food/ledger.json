@@ -1,0 +1,376 @@
+{
+  "design": "Campus food system: first result",
+  "userGoal": "Design a food system that reserves land on site for growing food for this campus building and its grounds.",
+  "goalInterpretation": {
+    "primary": "Reserve 600 m2 (12 percent parcel) for a functioning garden, including 400 m2 net growing beds (8 percent parcel). User specified no minimum fraction or food-autonomy target; these are designer-selected targets.",
+    "secondary": "Illustrative annual usable produce dispatch of 1080 kg; not a target guaranteed by the prompt or a nutritional self-sufficiency claim.",
+    "status": "Conditional concept-area PASS; legal reservation, suitability, delivery and biological viability unverified."
+  },
+  "period": "Representative established operating year, 365 days; January 1 opening to December 31 closing",
+  "systemUnits": {
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+    },
+    "amendment": {
+      "flowUnit": "kg dry/year",
+      "stockUnit": "kg dry",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assets": {
+    "campus-food-site": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Campus food garden site",
+      "area_m2": 5000
+    },
+    "campus-food-garden": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Reserved garden assembly",
+      "grossReservedArea_m2": 600,
+      "netBeds_m2": 400,
+      "paths_m2": 180,
+      "harvestToolPad_m2": 20
+    },
+    "campus-food-beds": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Rotating vegetable beds",
+      "netGrowingArea_m2": 400,
+      "arrangement": "Twenty 1 m x 20 m beds; grouped rotations, exact survey layout unresolved",
+      "receives": "Rain, metered drip irrigation, mature compost, seeds and solar radiation",
+      "transforms": "Photosynthesis and soil nutrient cycling; not fully quantified",
+      "releases": "Harvest; crop residues, atmospheric exchange and water outputs unresolved"
+    },
+    "campus-food-bench": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Harvest bench and crates",
+      "holdingCapacity_kg": 100,
+      "receives": "Harvested fresh produce",
+      "releases": "Sorted produce and sorting rejects",
+      "operation": "Covered ventilated bench on 20 m2 pad; same-day dispatch, no dedicated refrigeration"
+    },
+    "campus-food-shed": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Hand-tool locker",
+      "operation": "Manual cultivation; allocated within 20 m2 pad"
+    },
+    "campus-food-water": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Existing treated-water tank",
+      "scope": "Shared supporting interface only: 120 m3/year garden allocation; other tank flows remain in prior water model",
+      "physicalCapacity_m3": 10
+    },
+    "campus-food-native": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Remaining planted grounds",
+      "area_m2": 400,
+      "scope": "Shared supporting irrigation interface; not a full landscape hydrology model"
+    },
+    "campus-food-compost": {
+      "boundaryStatus": "outside",
+      "location": "off parcel",
+      "description": "Compost supplier facility",
+      "scope": "Purchased mature clean compost, dry-mass basis; moisture and nutrients unresolved"
+    },
+    "campus-food-dining": {
+      "boundaryStatus": "outside",
+      "location": "off parcel",
+      "description": "Campus dining receiving dock",
+      "scope": "Off-parcel campus receiver; no commercial kitchen added to this building"
+    },
+    "campus-food-recycler": {
+      "boundaryStatus": "outside",
+      "location": "off parcel",
+      "description": "Organics collection depot",
+      "scope": "Off-parcel acceptance of fresh produce sorting rejects; downstream processing excluded"
+    }
+  },
+  "quantities": {
+    "campus-food-s-bench": {
+      "quantityName": "Harvest crate inventory",
+      "displayName": "Harvest crate inventory",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "kg fresh",
+      "asset": "campus-food-bench",
+      "system": "food",
+      "openingTime": "January 1 before harvest",
+      "closingTime": "December 31 after all harvest dispatch",
+      "basis": "Deliberate empty crates at annual endpoints; not zero capacity. Same-day dispatch assumption."
+    },
+    "campus-food-f-harvest": {
+      "quantityName": "Gross produce harvest",
+      "displayName": "Gross produce harvest",
+      "value": 1200.0,
+      "unit": "kg fresh/year",
+      "source": "campus-food-beds",
+      "target": "campus-food-bench",
+      "relationshipId": "campus-food-r-harvest",
+      "system": "food",
+      "period": "Representative established operating year, 365 days; January 1 opening to December 31 closing",
+      "basis": "400 m2 x assumed 3 kg fresh/m2/year over seasonal successions. Illustrative yield, not calibrated or cited.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-food-f-produce": {
+      "quantityName": "Usable produce dispatch",
+      "displayName": "Usable produce dispatch",
+      "value": 1080.0,
+      "unit": "kg fresh/year",
+      "source": "campus-food-bench",
+      "target": "campus-food-dining",
+      "relationshipId": "campus-food-r-produce",
+      "system": "food",
+      "period": "Representative established operating year, 365 days; January 1 opening to December 31 closing",
+      "basis": "1200 x 0.90; assumed 10 percent sorting loss. This is delivery, not verified consumption.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-food-f-rejects": {
+      "quantityName": "Sorting rejects",
+      "displayName": "Sorting rejects",
+      "value": 120.0,
+      "unit": "kg fresh/year",
+      "source": "campus-food-bench",
+      "target": "campus-food-recycler",
+      "relationshipId": "campus-food-r-rejects",
+      "system": "food",
+      "period": "Representative established operating year, 365 days; January 1 opening to December 31 closing",
+      "basis": "1200 x 0.10; assumed wet mass, not compost output.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-food-f-irrigation": {
+      "quantityName": "Garden drip irrigation",
+      "displayName": "Garden drip irrigation",
+      "value": 120.0,
+      "unit": "m3/year",
+      "source": "campus-food-water",
+      "target": "campus-food-beds",
+      "relationshipId": "campus-food-r-irrigation",
+      "system": "water",
+      "period": "Representative established operating year, 365 days; January 1 opening to December 31 closing",
+      "basis": "400 m2 x assumed 0.300 m/year delivered irrigation; reallocated from prior 150 m3/year grounds allowance.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-food-f-native": {
+      "quantityName": "Other planting irrigation",
+      "displayName": "Other planting irrigation",
+      "value": 30.0,
+      "unit": "m3/year",
+      "source": "campus-food-water",
+      "target": "campus-food-native",
+      "relationshipId": "campus-food-r-native",
+      "system": "water",
+      "period": "Representative established operating year, 365 days; January 1 opening to December 31 closing",
+      "basis": "400 m2 x assumed 0.075 m/year; remaining prior allowance, with seasonal sufficiency unresolved.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-food-f-amendment": {
+      "quantityName": "Mature compost dry matter",
+      "displayName": "Mature compost dry matter",
+      "value": 400.0,
+      "unit": "kg dry/year",
+      "source": "campus-food-compost",
+      "target": "campus-food-beds",
+      "relationshipId": "campus-food-r-amendment",
+      "system": "amendment",
+      "period": "Representative established operating year, 365 days; January 1 opening to December 31 closing",
+      "basis": "Illustrative maintenance allowance 1 kg dry/m2/year. Soil tests set actual dosage; moisture and nutrient content unresolved.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-food-x-rain": {
+      "quantityName": "Rain on crop beds",
+      "displayName": "Rain on crop beds",
+      "value": 560.0,
+      "unit": "m3/year",
+      "asset": "campus-food-beds",
+      "direction": "inflow",
+      "system": "water",
+      "period": "Representative established operating year, 365 days; January 1 opening to December 31 closing",
+      "basis": "400 m2 x prior assumed 1.4 m annual rainfall. Subset of prior ground rainfall; never additive to parcel total."
+    }
+  },
+  "unresolved": [
+    {
+      "id": "campus-food-u-crop-growth",
+      "asset": "campus-food-beds",
+      "direction": "unresolved",
+      "system": "food",
+      "quantity": "Gross biological production and standing crop opening and closing biomass",
+      "unit": "kg fresh",
+      "reason": "Harvest is quantified but fresh-biomass growth, residue production, tissue moisture and stocks need a crop calendar and measurements. No full biomass conservation claim.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-carbon",
+      "asset": "campus-food-beds",
+      "direction": "unresolved",
+      "system": "carbon",
+      "quantity": "Carbon dioxide uptake, respiration and carbon stocks",
+      "unit": "kg C",
+      "reason": "Photosynthesis cannot be balanced using fresh harvest mass alone; gas exchanges and dry matter composition unknown.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-soil",
+      "asset": "campus-food-beds",
+      "direction": "unresolved",
+      "system": "amendment",
+      "quantity": "Soil organic matter stock, decomposition and exports",
+      "unit": "kg dry",
+      "reason": "Compost input is not an equal gain in soil stock. Soil tests, bulk density and carbon dynamics absent.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-soil-water",
+      "asset": "campus-food-beds",
+      "direction": "unresolved",
+      "system": "water",
+      "quantity": "Opening and closing soil-water inventory",
+      "unit": "m3",
+      "reason": "Soil properties and root depth unknown; capacity and stock not conflated.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-water-out",
+      "asset": "campus-food-beds",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Evapotranspiration, percolation, runoff and water in harvested crops",
+      "unit": "m3",
+      "reason": "680 m3/year known crop-bed input remains unpartitioned; no defensible site water budget or irrigation sufficiency proof.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-native-water",
+      "asset": "campus-food-native",
+      "direction": "unresolved",
+      "system": "water",
+      "quantity": "Rainfall, lateral flows, evapotranspiration, drainage and stocks",
+      "unit": "m3",
+      "reason": "Only the 30 m3/year supporting irrigation allocation is modeled; inherited grounds hydrology was already incomplete.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-water-interface",
+      "asset": "campus-food-water",
+      "direction": "unresolved",
+      "system": "water",
+      "quantity": "Shared tank replenishment, other withdrawals and physical inventories",
+      "unit": "m3",
+      "reason": "Food export records allocated 150 m3/year withdrawal only. Existing tank stock and upstream/downstream whole-plant flows belong to the frozen water design; repeating partial balances would misrepresent that system.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-seed",
+      "asset": "campus-food-beds",
+      "direction": "inflow",
+      "system": "seed",
+      "quantity": "Seed and transplant inputs",
+      "unit": "kg dry",
+      "reason": "Species and planting density not selected. Imported planting material is a dependency, not claimed as zero.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-residues",
+      "asset": "campus-food-beds",
+      "direction": "outflow",
+      "system": "food",
+      "quantity": "Nonharvest residues and culls before harvest",
+      "unit": "kg fresh",
+      "reason": "No harvest index or residue moisture evidence; collection or incorporation plan requires crop selection.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-nutrients",
+      "asset": "campus-food-beds",
+      "direction": "unresolved",
+      "system": "nutrient",
+      "quantity": "Nitrogen phosphorus potassium inputs, uptake, losses and stocks",
+      "unit": "kg nutrient",
+      "reason": "Soil and compost assays absent. No nutrient-loop closure or fertilizer sufficiency claim.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-power",
+      "asset": "campus-food-water",
+      "direction": "inflow",
+      "system": "electricity",
+      "quantity": "Allocated irrigation pumping electricity",
+      "unit": "kWh",
+      "reason": "Existing pressurized supply is assumed; pump head and efficiency not given. Reconcile with prior grounds pump allowance; do not count as zero.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    },
+    {
+      "id": "campus-food-u-construction",
+      "asset": "campus-food-garden",
+      "direction": "unresolved",
+      "system": "materials",
+      "quantity": "Infrastructure and initial soil amendments",
+      "unit": "kg",
+      "reason": "Embodied material inventory for edging, drip lines, tools, crates and pad requires specification; outside annual operational arithmetic but must be assessed.",
+      "status": "unresolved; omitted from graph rather than assigned zero"
+    }
+  ],
+  "assumptions": {
+    "spatial": {
+      "parcel_m2": 5000,
+      "buildingFootprint_m2": 1700,
+      "pvCanopy_m2": 1400,
+      "energyCompound_m2": 50,
+      "accessLandscape_m2": 1850,
+      "priorPlanting_m2": 1000,
+      "gardenGross_m2": 600,
+      "netBeds_m2": 400,
+      "gardenPaths_m2": 180,
+      "gardenPad_m2": 20,
+      "remainingPlanting_m2": 400,
+      "otherAccessLandscape_m2": 850
+    },
+    "harvestYield_kgFreshPerM2Year": 3.0,
+    "sortingLoss_fraction": 0.1,
+    "bedIrrigation_mPerYear": 0.3,
+    "otherPlantingIrrigation_mPerYear": 0.075,
+    "rain_mPerYear": 1.4,
+    "compostDry_kgPerM2Year": 1.0,
+    "sharedOccupancy_people": 200,
+    "evidence": "All food yield, loss, dosing and irrigation numbers are explicit uncalibrated scenario assumptions. Climate is insufficient to establish their validity."
+  },
+  "sameSiteDependencies": [
+    {
+      "design": "campus-building/energy",
+      "facts": "3400 m2 two-storey building; 1700 m2 footprint; 1400 m2 PV canopy; 50 m2 energy compound; 1850 m2 remaining access/landscape. Annual target conditional; combined downside failed."
+    },
+    {
+      "design": "campus-building/water",
+      "facts": "1000 m2 established planting, 150 m3/year supplemental irrigation within 1500 m3/year total; 1400 mm assumed rain; rainwater tank under canopy. Dry120 and low-rain scenarios failed. Preserve roof/canopy and cistern access."
+    }
+  ],
+  "schemaLimitations": [
+    {
+      "issue": "Asset stocks carry the asset system implicitly; crop water, soil, biomass and nutrient inventories need separate physically identifiable subassets or linked records once measured.",
+      "resolution": "Do not put unlike stocks into a food-system stock map. Unknown inventories are associated structured unresolved records."
+    },
+    {
+      "issue": "Area capacities, timing, provenance and supporting-interface scope have no declared instance property.",
+      "resolution": "Keep these linked by asset or quantity ID in this ledger, not undeclared graph properties."
+    }
+  ],
+  "checksScope": "Local export and arithmetic checks only. No official DTDL parser, Azure import, surveyed layout, agronomic simulation, cost estimate, stakeholder consultation or statutory approval.",
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+      "scope": "Current Explorer import/export format and review/save workflow, consulted during design."
+    },
+    {
+      "url": "https://fieldreport.caes.uga.edu/publications/C963/vegetable-gardening-in-georgia/",
+      "scope": "Primary university extension guidance on sunlight, drainage, rotation and successive seasonal planting. Regional guidance only, not proof of site climate, yield or irrigation assumptions."
+    }
+  ]
+}
