@@ -1,0 +1,723 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "ulh-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Lakefront parcel",
+        "displayName": "Lakefront parcel",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "ulh-cap",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Isolation cap assembly",
+        "displayName": "Isolation cap assembly",
+        "system": "habitat",
+        "stock": {
+          "cap-material": {
+            "quantityName": "Clean protective aggregate",
+            "displayName": "Clean protective aggregate",
+            "opening": 0.0,
+            "closing": 1000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "ulh-vegetation",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Vegetated shelf assembly",
+        "displayName": "Vegetated shelf assembly",
+        "system": "habitat",
+        "stock": {
+          "veg-material": {
+            "quantityName": "Planting substrate",
+            "displayName": "Planting substrate",
+            "opening": 0.0,
+            "closing": 270.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "ulh-rock",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Gravel reef assembly",
+        "displayName": "Gravel reef assembly",
+        "system": "habitat",
+        "stock": {
+          "rock-material": {
+            "quantityName": "Gravel cobble substrate",
+            "displayName": "Gravel cobble substrate",
+            "opening": 0.0,
+            "closing": 200.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "ulh-wood",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Woody refuge assembly",
+        "displayName": "Woody refuge assembly",
+        "system": "habitat",
+        "stock": {
+          "wood-substrate": {
+            "quantityName": "Refuge substrate",
+            "displayName": "Refuge substrate",
+            "opening": 0.0,
+            "closing": 114.0,
+            "unit": "m3"
+          },
+          "retained-wood": {
+            "quantityName": "Anchored clean wood",
+            "displayName": "Anchored clean wood",
+            "opening": 0.0,
+            "closing": 11.4,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "ulh-basin",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Connected basin",
+        "displayName": "Connected basin",
+        "system": "water",
+        "stock": {
+          "basin-water": {
+            "quantityName": "Initial basin water",
+            "displayName": "Initial basin water",
+            "opening": 0.0,
+            "closing": 3000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "ulh-soil",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Excavation soil prism",
+        "displayName": "Excavation soil prism",
+        "system": "soil",
+        "stock": {
+          "site-soil": {
+            "quantityName": "Excavation soil",
+            "displayName": "Excavation soil",
+            "opening": 4000.0,
+            "closing": 0.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "ulh-supplier",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Clean aggregate depot",
+        "displayName": "Clean aggregate depot",
+        "system": "habitat",
+        "stock": {
+          "supplier-aggregate": {
+            "quantityName": "Reserved aggregate",
+            "displayName": "Reserved aggregate",
+            "opening": 1584.0,
+            "closing": 0.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "ulh-wood-supplier",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Timber supplier",
+        "displayName": "Timber supplier",
+        "system": "wood",
+        "stock": {
+          "supplier-wood": {
+            "quantityName": "Reserved clean wood",
+            "displayName": "Reserved clean wood",
+            "opening": 11.4,
+            "closing": 0.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "ulh-disposal",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Permitted disposal cell",
+        "displayName": "Permitted disposal cell",
+        "system": "soil",
+        "stock": {
+          "disposed-soil": {
+            "quantityName": "Placed excavated soil",
+            "displayName": "Placed excavated soil",
+            "opening": 0.0,
+            "closing": 4000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "ulh-barrier",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Sealed barrier assembly",
+        "displayName": "Sealed barrier assembly",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "ulh-monitor",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Water monitoring station",
+        "displayName": "Water monitoring station",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "ulh-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "23000 m2 urban lakefront parcel including assumed 2000 m2 landward basin; lake, suppliers and disposal outside",
+        "period": "Design construction year Y0: before works to initial flooded commissioning; nominal 1 year",
+        "isEnvironment": true,
+        "stockIds": {
+          "cap-material": true,
+          "veg-material": true,
+          "rock-material": true,
+          "wood-substrate": true,
+          "retained-wood": true,
+          "site-soil": true,
+          "basin-water": true
+        },
+        "flowIds": {
+          "delivery-cap-material": true,
+          "delivery-veg-material": true,
+          "delivery-rock-material": true,
+          "delivery-wood-substrate": true,
+          "wood-delivery": true,
+          "soil-export": true
+        },
+        "boundarySystemDefinition": {
+          "habitat": {
+            "flowUnit": "m3",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "ulh-delivery-cap-material",
+        "$sourceId": "ulh-supplier",
+        "$targetId": "ulh-cap",
+        "$relationshipName": "flowsTo",
+        "name": "Clean protective aggregate",
+        "system": "habitat",
+        "flow": {
+          "delivery-cap-material": {
+            "quantityName": "Clean protective aggregate",
+            "displayName": "Clean protective aggregate",
+            "value": 1000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ulh-delivery-veg-material",
+        "$sourceId": "ulh-supplier",
+        "$targetId": "ulh-vegetation",
+        "$relationshipName": "flowsTo",
+        "name": "Planting substrate",
+        "system": "habitat",
+        "flow": {
+          "delivery-veg-material": {
+            "quantityName": "Planting substrate",
+            "displayName": "Planting substrate",
+            "value": 270.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ulh-delivery-rock-material",
+        "$sourceId": "ulh-supplier",
+        "$targetId": "ulh-rock",
+        "$relationshipName": "flowsTo",
+        "name": "Gravel cobble substrate",
+        "system": "habitat",
+        "flow": {
+          "delivery-rock-material": {
+            "quantityName": "Gravel cobble substrate",
+            "displayName": "Gravel cobble substrate",
+            "value": 200.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ulh-delivery-wood-substrate",
+        "$sourceId": "ulh-supplier",
+        "$targetId": "ulh-wood",
+        "$relationshipName": "flowsTo",
+        "name": "Refuge substrate",
+        "system": "habitat",
+        "flow": {
+          "delivery-wood-substrate": {
+            "quantityName": "Refuge substrate",
+            "displayName": "Refuge substrate",
+            "value": 114.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ulh-wood-delivery",
+        "$sourceId": "ulh-wood-supplier",
+        "$targetId": "ulh-wood",
+        "$relationshipName": "flowsTo",
+        "name": "Clean wood delivery",
+        "system": "wood",
+        "flow": {
+          "wood-delivery": {
+            "quantityName": "Clean wood delivery",
+            "displayName": "Clean wood delivery",
+            "value": 11.4,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ulh-soil-export",
+        "$sourceId": "ulh-soil",
+        "$targetId": "ulh-disposal",
+        "$relationshipName": "flowsTo",
+        "name": "Excavated soil export",
+        "system": "soil",
+        "flow": {
+          "soil-export": {
+            "quantityName": "Excavated soil export",
+            "displayName": "Excavated soil export",
+            "value": 4000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ulh-lake-fill",
+        "$sourceId": "ulh-boundary",
+        "$targetId": "ulh-basin",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Initial lake water filling",
+        "displayName": "Initial lake filling",
+        "value": 3000.0,
+        "unit": "m3"
+      },
+      {
+        "$relationshipId": "ulh-contains-cap",
+        "$sourceId": "ulh-site",
+        "$targetId": "ulh-cap",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ulh-contains-vegetation",
+        "$sourceId": "ulh-site",
+        "$targetId": "ulh-vegetation",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ulh-contains-rock",
+        "$sourceId": "ulh-site",
+        "$targetId": "ulh-rock",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ulh-contains-wood",
+        "$sourceId": "ulh-site",
+        "$targetId": "ulh-wood",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ulh-contains-basin",
+        "$sourceId": "ulh-site",
+        "$targetId": "ulh-basin",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ulh-contains-soil",
+        "$sourceId": "ulh-site",
+        "$targetId": "ulh-soil",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ulh-contains-barrier",
+        "$sourceId": "ulh-site",
+        "$targetId": "ulh-barrier",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ulh-contains-monitor",
+        "$sourceId": "ulh-site",
+        "$targetId": "ulh-monitor",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ulh-site-boundary",
+        "$sourceId": "ulh-site",
+        "$targetId": "ulh-boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}
