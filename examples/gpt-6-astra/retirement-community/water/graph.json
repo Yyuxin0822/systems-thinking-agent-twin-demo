@@ -1,0 +1,852 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "rcw_site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Eight-hectare retirement community site assembly",
+        "displayName": "Retirement community",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "rcw_catchment",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "On-site roofs, pavement and landscaped runoff collection catchment",
+        "displayName": "Site catchment",
+        "system": "water",
+        "stock": {
+          "rcw_y2_catchment_water": {
+            "quantityName": "Water held in catchment, y2",
+            "displayName": "y2 water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          },
+          "rcw_y10_catchment_water": {
+            "quantityName": "Water held in catchment, y10",
+            "displayName": "y10 water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          },
+          "rcw_y100_catchment_water": {
+            "quantityName": "Water held in catchment, y100",
+            "displayName": "y100 water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          },
+          "rcw_y100_long_catchment_water": {
+            "quantityName": "Water held in catchment, y100_long",
+            "displayName": "y100_long water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "rcw_neighbor",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Adjacent contributing land catchment; delineation unresolved",
+        "displayName": "Neighbor catchment",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "rcw_inlet",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Vegetated conveyance swale and sediment forebay assembly; no storage or infiltration credit",
+        "displayName": "Inlet and forebay",
+        "system": "water",
+        "stock": {
+          "rcw_y2_inlet_water": {
+            "quantityName": "Water held in inlet, y2",
+            "displayName": "y2 water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          },
+          "rcw_y10_inlet_water": {
+            "quantityName": "Water held in inlet, y10",
+            "displayName": "y10 water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          },
+          "rcw_y100_inlet_water": {
+            "quantityName": "Water held in inlet, y100",
+            "displayName": "y100 water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          },
+          "rcw_y100_long_inlet_water": {
+            "quantityName": "Water held in inlet, y100_long",
+            "displayName": "y100_long water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "rcw_basin",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Vegetated detention basin, regulated gravity outlet and emergency spillway assembly",
+        "displayName": "Detention basin",
+        "system": "water",
+        "stock": {
+          "rcw_y2_basin_water": {
+            "quantityName": "Water held in basin, y2",
+            "displayName": "y2 water",
+            "opening": 0.0,
+            "closing": 0.06723478545166953,
+            "unit": "m3"
+          },
+          "rcw_y10_basin_water": {
+            "quantityName": "Water held in basin, y10",
+            "displayName": "y10 water",
+            "opening": 0.0,
+            "closing": 0.16144913449220732,
+            "unit": "m3"
+          },
+          "rcw_y100_basin_water": {
+            "quantityName": "Water held in basin, y100",
+            "displayName": "y100 water",
+            "opening": 0.0,
+            "closing": 0.30234241101194054,
+            "unit": "m3"
+          },
+          "rcw_y100_long_basin_water": {
+            "quantityName": "Water held in basin, y100_long",
+            "displayName": "y100_long water",
+            "opening": 0.0,
+            "closing": 0.9212645136312559,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "rcw_channel",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Downstream receiving drainage channel; surveyed location unresolved",
+        "displayName": "Receiving channel",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "rcw_boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "8-ha site managed stormwater assets; neighboring catchment and receiving channel outside. Gross rainfall-to-runoff partition excluded.",
+        "period": "Four independent 0-48 h synthetic event scenarios keyed in ledger; scenario quantities must not be summed",
+        "isEnvironment": true,
+        "stockIds": {
+          "rcw_y2_catchment_water": true,
+          "rcw_y2_inlet_water": true,
+          "rcw_y2_basin_water": true,
+          "rcw_y10_catchment_water": true,
+          "rcw_y10_inlet_water": true,
+          "rcw_y10_basin_water": true,
+          "rcw_y100_catchment_water": true,
+          "rcw_y100_inlet_water": true,
+          "rcw_y100_basin_water": true,
+          "rcw_y100_long_catchment_water": true,
+          "rcw_y100_long_inlet_water": true,
+          "rcw_y100_long_basin_water": true
+        },
+        "flowIds": {
+          "rcw_y2_catchment_inlet": true,
+          "rcw_y2_neighbor_inlet": true,
+          "rcw_y2_inlet_basin": true,
+          "rcw_y2_basin_channel": true,
+          "rcw_y10_catchment_inlet": true,
+          "rcw_y10_neighbor_inlet": true,
+          "rcw_y10_inlet_basin": true,
+          "rcw_y10_basin_channel": true,
+          "rcw_y100_catchment_inlet": true,
+          "rcw_y100_neighbor_inlet": true,
+          "rcw_y100_inlet_basin": true,
+          "rcw_y100_basin_channel": true,
+          "rcw_y100_long_catchment_inlet": true,
+          "rcw_y100_long_neighbor_inlet": true,
+          "rcw_y100_long_inlet_basin": true,
+          "rcw_y100_long_basin_channel": true
+        },
+        "boundarySystemDefinition": {
+          "water": {
+            "flowUnit": "m3/event",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "rcw_site_boundary",
+        "$sourceId": "rcw_site",
+        "$targetId": "rcw_boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "rcw_contains_catchment",
+        "$sourceId": "rcw_site",
+        "$targetId": "rcw_catchment",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rcw_contains_inlet",
+        "$sourceId": "rcw_site",
+        "$targetId": "rcw_inlet",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rcw_contains_basin",
+        "$sourceId": "rcw_site",
+        "$targetId": "rcw_basin",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rcw_flow_y2_catchment_inlet",
+        "$sourceId": "rcw_catchment",
+        "$targetId": "rcw_inlet",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer catchment to inlet, y2",
+        "system": "water",
+        "flow": {
+          "rcw_y2_catchment_inlet": {
+            "quantityName": "Runoff transfer catchment to inlet, y2",
+            "displayName": "y2 runoff",
+            "value": 7065.000000000001,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y2_neighbor_inlet",
+        "$sourceId": "rcw_neighbor",
+        "$targetId": "rcw_inlet",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer neighbor to inlet, y2",
+        "system": "water",
+        "flow": {
+          "rcw_y2_neighbor_inlet": {
+            "quantityName": "Runoff transfer neighbor to inlet, y2",
+            "displayName": "y2 runoff",
+            "value": 1413.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y2_inlet_basin",
+        "$sourceId": "rcw_inlet",
+        "$targetId": "rcw_basin",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer inlet to basin, y2",
+        "system": "water",
+        "flow": {
+          "rcw_y2_inlet_basin": {
+            "quantityName": "Runoff transfer inlet to basin, y2",
+            "displayName": "y2 runoff",
+            "value": 8478.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y2_basin_channel",
+        "$sourceId": "rcw_basin",
+        "$targetId": "rcw_channel",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer basin to channel, y2",
+        "system": "water",
+        "flow": {
+          "rcw_y2_basin_channel": {
+            "quantityName": "Runoff transfer basin to channel, y2",
+            "displayName": "y2 runoff",
+            "value": 8477.93276521473,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_effective_runoff_y2",
+        "$sourceId": "rcw_boundary",
+        "$targetId": "rcw_catchment",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Effective storm runoff generated on site, y2",
+        "displayName": "y2 effective runoff",
+        "value": 7065.000000000001,
+        "unit": "m3/event"
+      },
+      {
+        "$relationshipId": "rcw_flow_y10_catchment_inlet",
+        "$sourceId": "rcw_catchment",
+        "$targetId": "rcw_inlet",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer catchment to inlet, y10",
+        "system": "water",
+        "flow": {
+          "rcw_y10_catchment_inlet": {
+            "quantityName": "Runoff transfer catchment to inlet, y10",
+            "displayName": "y10 runoff",
+            "value": 16965.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y10_neighbor_inlet",
+        "$sourceId": "rcw_neighbor",
+        "$targetId": "rcw_inlet",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer neighbor to inlet, y10",
+        "system": "water",
+        "flow": {
+          "rcw_y10_neighbor_inlet": {
+            "quantityName": "Runoff transfer neighbor to inlet, y10",
+            "displayName": "y10 runoff",
+            "value": 3393.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y10_inlet_basin",
+        "$sourceId": "rcw_inlet",
+        "$targetId": "rcw_basin",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer inlet to basin, y10",
+        "system": "water",
+        "flow": {
+          "rcw_y10_inlet_basin": {
+            "quantityName": "Runoff transfer inlet to basin, y10",
+            "displayName": "y10 runoff",
+            "value": 20358.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y10_basin_channel",
+        "$sourceId": "rcw_basin",
+        "$targetId": "rcw_channel",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer basin to channel, y10",
+        "system": "water",
+        "flow": {
+          "rcw_y10_basin_channel": {
+            "quantityName": "Runoff transfer basin to channel, y10",
+            "displayName": "y10 runoff",
+            "value": 20357.838550865417,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_effective_runoff_y10",
+        "$sourceId": "rcw_boundary",
+        "$targetId": "rcw_catchment",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Effective storm runoff generated on site, y10",
+        "displayName": "y10 effective runoff",
+        "value": 16965.0,
+        "unit": "m3/event"
+      },
+      {
+        "$relationshipId": "rcw_flow_y100_catchment_inlet",
+        "$sourceId": "rcw_catchment",
+        "$targetId": "rcw_inlet",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer catchment to inlet, y100",
+        "system": "water",
+        "flow": {
+          "rcw_y100_catchment_inlet": {
+            "quantityName": "Runoff transfer catchment to inlet, y100",
+            "displayName": "y100 runoff",
+            "value": 31769.999999999996,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y100_neighbor_inlet",
+        "$sourceId": "rcw_neighbor",
+        "$targetId": "rcw_inlet",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer neighbor to inlet, y100",
+        "system": "water",
+        "flow": {
+          "rcw_y100_neighbor_inlet": {
+            "quantityName": "Runoff transfer neighbor to inlet, y100",
+            "displayName": "y100 runoff",
+            "value": 6354.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y100_inlet_basin",
+        "$sourceId": "rcw_inlet",
+        "$targetId": "rcw_basin",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer inlet to basin, y100",
+        "system": "water",
+        "flow": {
+          "rcw_y100_inlet_basin": {
+            "quantityName": "Runoff transfer inlet to basin, y100",
+            "displayName": "y100 runoff",
+            "value": 38124.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y100_basin_channel",
+        "$sourceId": "rcw_basin",
+        "$targetId": "rcw_channel",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer basin to channel, y100",
+        "system": "water",
+        "flow": {
+          "rcw_y100_basin_channel": {
+            "quantityName": "Runoff transfer basin to channel, y100",
+            "displayName": "y100 runoff",
+            "value": 38123.69765758937,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_effective_runoff_y100",
+        "$sourceId": "rcw_boundary",
+        "$targetId": "rcw_catchment",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Effective storm runoff generated on site, y100",
+        "displayName": "y100 effective runoff",
+        "value": 31769.999999999996,
+        "unit": "m3/event"
+      },
+      {
+        "$relationshipId": "rcw_flow_y100_long_catchment_inlet",
+        "$sourceId": "rcw_catchment",
+        "$targetId": "rcw_inlet",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer catchment to inlet, y100_long",
+        "system": "water",
+        "flow": {
+          "rcw_y100_long_catchment_inlet": {
+            "quantityName": "Runoff transfer catchment to inlet, y100_long",
+            "displayName": "y100_long runoff",
+            "value": 95309.99999999999,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y100_long_neighbor_inlet",
+        "$sourceId": "rcw_neighbor",
+        "$targetId": "rcw_inlet",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer neighbor to inlet, y100_long",
+        "system": "water",
+        "flow": {
+          "rcw_y100_long_neighbor_inlet": {
+            "quantityName": "Runoff transfer neighbor to inlet, y100_long",
+            "displayName": "y100_long runoff",
+            "value": 19062.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y100_long_inlet_basin",
+        "$sourceId": "rcw_inlet",
+        "$targetId": "rcw_basin",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer inlet to basin, y100_long",
+        "system": "water",
+        "flow": {
+          "rcw_y100_long_inlet_basin": {
+            "quantityName": "Runoff transfer inlet to basin, y100_long",
+            "displayName": "y100_long runoff",
+            "value": 114372.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_flow_y100_long_basin_channel",
+        "$sourceId": "rcw_basin",
+        "$targetId": "rcw_channel",
+        "$relationshipName": "flowsTo",
+        "name": "Runoff transfer basin to channel, y100_long",
+        "system": "water",
+        "flow": {
+          "rcw_y100_long_basin_channel": {
+            "quantityName": "Runoff transfer basin to channel, y100_long",
+            "displayName": "y100_long runoff",
+            "value": 114371.07873548575,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rcw_effective_runoff_y100_long",
+        "$sourceId": "rcw_boundary",
+        "$targetId": "rcw_catchment",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Effective storm runoff generated on site, y100_long",
+        "displayName": "y100_long effective runoff",
+        "value": 95309.99999999999,
+        "unit": "m3/event"
+      }
+    ]
+  }
+}
