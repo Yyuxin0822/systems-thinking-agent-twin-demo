@@ -1,0 +1,714 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "rgw_site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Rooftop garden",
+        "displayName": "Rooftop garden",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "rgw_cafe1",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Cafe 1 kitchen",
+        "displayName": "Cafe 1 kitchen",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "rgw_cafe2",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Cafe 2 kitchen",
+        "displayName": "Cafe 2 kitchen",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "rgw_cafe3",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Cafe 3 kitchen",
+        "displayName": "Cafe 3 kitchen",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "rgw_receiving",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Sealed receiving bins",
+        "displayName": "Sealed receiving bins",
+        "system": "waste",
+        "stock": {
+          "rgw_s_receiving": {
+            "quantityName": "Food in receiving bins",
+            "displayName": "Food in receiving bins",
+            "opening": 20,
+            "closing": 20,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw_bulking",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Dry bulking store",
+        "displayName": "Dry bulking store",
+        "system": "waste",
+        "stock": {
+          "rgw_s_bulk": {
+            "quantityName": "Stored bulking material",
+            "displayName": "Stored bulking material",
+            "opening": 150,
+            "closing": 150,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw_plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Compost vessel assembly",
+        "displayName": "Compost vessel assembly",
+        "system": "waste",
+        "stock": {
+          "rgw_s_process": {
+            "quantityName": "Composting mixture",
+            "displayName": "Composting mixture",
+            "opening": 900,
+            "closing": 900,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw_product",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Finished compost bins",
+        "displayName": "Finished compost bins",
+        "system": "waste",
+        "stock": {
+          "rgw_s_product": {
+            "quantityName": "Stored finished compost",
+            "displayName": "Stored finished compost",
+            "opening": 100,
+            "closing": 100,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw_supplier",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Bulking supplier depot",
+        "displayName": "Bulking supplier depot",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "rgw_nursery",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Compost recipient nursery",
+        "displayName": "Compost recipient nursery",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "rgw_grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Building electrical panel",
+        "displayName": "Building electrical panel",
+        "system": "electricity",
+        "stock": {}
+      },
+      {
+        "$dtId": "rgw_boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "560 m2 rooftop garden; 58 m2 covered waste installation inside roof; cafes, supplier, electrical panel and nursery outside",
+        "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+        "isEnvironment": true,
+        "stockIds": {
+          "rgw_s_receiving": true,
+          "rgw_s_bulk": true,
+          "rgw_s_process": true,
+          "rgw_s_product": true
+        },
+        "flowIds": {
+          "rgw_f_cafe1": true,
+          "rgw_f_cafe2": true,
+          "rgw_f_cafe3": true,
+          "rgw_f_food": true,
+          "rgw_f_bulk_import": true,
+          "rgw_f_bulk_feed": true,
+          "rgw_f_compost": true,
+          "rgw_f_export": true,
+          "rgw_f_power": true
+        },
+        "boundarySystemDefinition": {
+          "waste": {
+            "flowUnit": "kg/year",
+            "stockUnit": "kg",
+            "flowToStockFactor": 1
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "rgw_r1",
+        "$sourceId": "rgw_site",
+        "$targetId": "rgw_boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "rgw_r2",
+        "$sourceId": "rgw_site",
+        "$targetId": "rgw_receiving",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw_r3",
+        "$sourceId": "rgw_site",
+        "$targetId": "rgw_bulking",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw_r4",
+        "$sourceId": "rgw_site",
+        "$targetId": "rgw_plant",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw_r5",
+        "$sourceId": "rgw_site",
+        "$targetId": "rgw_product",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw_r6",
+        "$sourceId": "rgw_cafe1",
+        "$targetId": "rgw_receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Source-separated food",
+        "system": "waste",
+        "flow": {
+          "rgw_f_cafe1": {
+            "quantityName": "Source-separated food",
+            "displayName": "Source-separated food",
+            "value": 1566.6666666666667,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw_r7",
+        "$sourceId": "rgw_cafe2",
+        "$targetId": "rgw_receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Source-separated food",
+        "system": "waste",
+        "flow": {
+          "rgw_f_cafe2": {
+            "quantityName": "Source-separated food",
+            "displayName": "Source-separated food",
+            "value": 1566.6666666666667,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw_r8",
+        "$sourceId": "rgw_cafe3",
+        "$targetId": "rgw_receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Source-separated food",
+        "system": "waste",
+        "flow": {
+          "rgw_f_cafe3": {
+            "quantityName": "Source-separated food",
+            "displayName": "Source-separated food",
+            "value": 1566.6666666666667,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw_r9",
+        "$sourceId": "rgw_receiving",
+        "$targetId": "rgw_plant",
+        "$relationshipName": "flowsTo",
+        "name": "Accepted food scraps",
+        "system": "waste",
+        "flow": {
+          "rgw_f_food": {
+            "quantityName": "Accepted food scraps",
+            "displayName": "Accepted food scraps",
+            "value": 4700,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw_r10",
+        "$sourceId": "rgw_supplier",
+        "$targetId": "rgw_bulking",
+        "$relationshipName": "flowsTo",
+        "name": "Dry bulking delivery",
+        "system": "waste",
+        "flow": {
+          "rgw_f_bulk_import": {
+            "quantityName": "Dry bulking delivery",
+            "displayName": "Dry bulking delivery",
+            "value": 2350,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw_r11",
+        "$sourceId": "rgw_bulking",
+        "$targetId": "rgw_plant",
+        "$relationshipName": "flowsTo",
+        "name": "Bulking to compost",
+        "system": "waste",
+        "flow": {
+          "rgw_f_bulk_feed": {
+            "quantityName": "Bulking to compost",
+            "displayName": "Bulking to compost",
+            "value": 2350,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw_r12",
+        "$sourceId": "rgw_plant",
+        "$targetId": "rgw_product",
+        "$relationshipName": "flowsTo",
+        "name": "Cured compost",
+        "system": "waste",
+        "flow": {
+          "rgw_f_compost": {
+            "quantityName": "Cured compost",
+            "displayName": "Cured compost",
+            "value": 3055.0,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw_r13",
+        "$sourceId": "rgw_product",
+        "$targetId": "rgw_nursery",
+        "$relationshipName": "flowsTo",
+        "name": "Compost for beneficial use",
+        "system": "waste",
+        "flow": {
+          "rgw_f_export": {
+            "quantityName": "Compost for beneficial use",
+            "displayName": "Compost for beneficial use",
+            "value": 3055.0,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw_r14",
+        "$sourceId": "rgw_grid",
+        "$targetId": "rgw_plant",
+        "$relationshipName": "flowsTo",
+        "name": "Composter electricity",
+        "system": "electricity",
+        "flow": {
+          "rgw_f_power": {
+            "quantityName": "Composter electricity",
+            "displayName": "Composter electricity",
+            "value": 240,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw_x_oxygen",
+        "$sourceId": "rgw_boundary",
+        "$targetId": "rgw_plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "waste",
+        "quantityName": "Consumed atmospheric oxygen",
+        "displayName": "Consumed atmospheric oxygen",
+        "value": 1303.4666666666667,
+        "unit": "kg/year"
+      },
+      {
+        "$relationshipId": "rgw_x_co2",
+        "$sourceId": "rgw_boundary",
+        "$targetId": "rgw_plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "waste",
+        "quantityName": "Biogenic carbon dioxide",
+        "displayName": "Biogenic carbon dioxide",
+        "value": 1792.2666666666667,
+        "unit": "kg/year"
+      },
+      {
+        "$relationshipId": "rgw_x_vapor",
+        "$sourceId": "rgw_boundary",
+        "$targetId": "rgw_plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "waste",
+        "quantityName": "Net water vapor",
+        "displayName": "Net water vapor",
+        "value": 3506.2,
+        "unit": "kg/year"
+      }
+    ]
+  }
+}

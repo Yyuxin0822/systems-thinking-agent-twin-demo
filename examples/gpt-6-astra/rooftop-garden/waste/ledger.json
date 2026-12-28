@@ -1,0 +1,408 @@
+{
+  "design": "Independent rooftop garden waste benchmark",
+  "prompt": "Design a waste system that diverts 4.7 t/year of food waste from landfill for a 560 m² rooftop garden that receives food waste from three local cafes, in a humid subtropical climate.",
+  "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+  "assets": {
+    "rgw_site": {
+      "location": "inside",
+      "role": "Process"
+    },
+    "rgw_cafe1": {
+      "location": "outside",
+      "role": "Input"
+    },
+    "rgw_cafe2": {
+      "location": "outside",
+      "role": "Input"
+    },
+    "rgw_cafe3": {
+      "location": "outside",
+      "role": "Input"
+    },
+    "rgw_receiving": {
+      "location": "inside",
+      "role": "Process"
+    },
+    "rgw_bulking": {
+      "location": "inside",
+      "role": "Process"
+    },
+    "rgw_plant": {
+      "location": "inside",
+      "role": "Process"
+    },
+    "rgw_product": {
+      "location": "inside",
+      "role": "Output"
+    },
+    "rgw_supplier": {
+      "location": "outside",
+      "role": "Input"
+    },
+    "rgw_nursery": {
+      "location": "outside",
+      "role": "Output"
+    },
+    "rgw_grid": {
+      "location": "outside",
+      "role": "Input"
+    }
+  },
+  "stocks": {
+    "rgw_s_receiving": {
+      "asset": "rgw_receiving",
+      "quantityName": "Food in receiving bins",
+      "displayName": "Food in receiving bins",
+      "opening": 20,
+      "closing": 20,
+      "unit": "kg",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "basis": "Assumed representative circulating inventory, not capacity",
+      "boundaryStatus": "inside"
+    },
+    "rgw_s_bulk": {
+      "asset": "rgw_bulking",
+      "quantityName": "Stored bulking material",
+      "displayName": "Stored bulking material",
+      "opening": 150,
+      "closing": 150,
+      "unit": "kg",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "basis": "Assumed representative circulating inventory, not capacity",
+      "boundaryStatus": "inside"
+    },
+    "rgw_s_process": {
+      "asset": "rgw_plant",
+      "quantityName": "Composting mixture",
+      "displayName": "Composting mixture",
+      "opening": 900,
+      "closing": 900,
+      "unit": "kg",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "basis": "Assumed representative circulating inventory, not capacity",
+      "boundaryStatus": "inside"
+    },
+    "rgw_s_product": {
+      "asset": "rgw_product",
+      "quantityName": "Stored finished compost",
+      "displayName": "Stored finished compost",
+      "opening": 100,
+      "closing": 100,
+      "unit": "kg",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "basis": "Assumed representative circulating inventory, not capacity",
+      "boundaryStatus": "inside"
+    }
+  },
+  "quantities": {
+    "rgw_f_cafe1": {
+      "source": "rgw_cafe1",
+      "target": "rgw_receiving",
+      "quantityName": "Source-separated food",
+      "displayName": "Source-separated food",
+      "value": 1566.6666666666667,
+      "unit": "kg/year",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "flow",
+      "relationshipId": "rgw_r6",
+      "basis": "Design assumption or calculation; see calculations.md"
+    },
+    "rgw_f_cafe2": {
+      "source": "rgw_cafe2",
+      "target": "rgw_receiving",
+      "quantityName": "Source-separated food",
+      "displayName": "Source-separated food",
+      "value": 1566.6666666666667,
+      "unit": "kg/year",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "flow",
+      "relationshipId": "rgw_r7",
+      "basis": "Design assumption or calculation; see calculations.md"
+    },
+    "rgw_f_cafe3": {
+      "source": "rgw_cafe3",
+      "target": "rgw_receiving",
+      "quantityName": "Source-separated food",
+      "displayName": "Source-separated food",
+      "value": 1566.6666666666667,
+      "unit": "kg/year",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "flow",
+      "relationshipId": "rgw_r8",
+      "basis": "Design assumption or calculation; see calculations.md"
+    },
+    "rgw_f_food": {
+      "source": "rgw_receiving",
+      "target": "rgw_plant",
+      "quantityName": "Accepted food scraps",
+      "displayName": "Accepted food scraps",
+      "value": 4700,
+      "unit": "kg/year",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "flow",
+      "relationshipId": "rgw_r9",
+      "basis": "Design assumption or calculation; see calculations.md"
+    },
+    "rgw_f_bulk_import": {
+      "source": "rgw_supplier",
+      "target": "rgw_bulking",
+      "quantityName": "Dry bulking delivery",
+      "displayName": "Dry bulking delivery",
+      "value": 2350,
+      "unit": "kg/year",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "flow",
+      "relationshipId": "rgw_r10",
+      "basis": "Design assumption or calculation; see calculations.md"
+    },
+    "rgw_f_bulk_feed": {
+      "source": "rgw_bulking",
+      "target": "rgw_plant",
+      "quantityName": "Bulking to compost",
+      "displayName": "Bulking to compost",
+      "value": 2350,
+      "unit": "kg/year",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "flow",
+      "relationshipId": "rgw_r11",
+      "basis": "Design assumption or calculation; see calculations.md"
+    },
+    "rgw_f_compost": {
+      "source": "rgw_plant",
+      "target": "rgw_product",
+      "quantityName": "Cured compost",
+      "displayName": "Cured compost",
+      "value": 3055.0,
+      "unit": "kg/year",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "flow",
+      "relationshipId": "rgw_r12",
+      "basis": "Design assumption or calculation; see calculations.md"
+    },
+    "rgw_f_export": {
+      "source": "rgw_product",
+      "target": "rgw_nursery",
+      "quantityName": "Compost for beneficial use",
+      "displayName": "Compost for beneficial use",
+      "value": 3055.0,
+      "unit": "kg/year",
+      "system": "waste",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "flow",
+      "relationshipId": "rgw_r13",
+      "basis": "Design assumption or calculation; see calculations.md"
+    },
+    "rgw_f_power": {
+      "source": "rgw_grid",
+      "target": "rgw_plant",
+      "quantityName": "Composter electricity",
+      "displayName": "Composter electricity",
+      "value": 240,
+      "unit": "kWh/year",
+      "system": "electricity",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "flow",
+      "relationshipId": "rgw_r14",
+      "basis": "Design assumption or calculation; see calculations.md"
+    },
+    "rgw_x_oxygen": {
+      "asset": "rgw_plant",
+      "direction": "inflow",
+      "system": "waste",
+      "quantityName": "Consumed atmospheric oxygen",
+      "displayName": "Consumed atmospheric oxygen",
+      "value": 1303.4666666666667,
+      "unit": "kg/year",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "boundaryExchange",
+      "basis": "Idealized CH2O oxidation; calculated, not measured"
+    },
+    "rgw_x_co2": {
+      "asset": "rgw_plant",
+      "direction": "outflow",
+      "system": "waste",
+      "quantityName": "Biogenic carbon dioxide",
+      "displayName": "Biogenic carbon dioxide",
+      "value": 1792.2666666666667,
+      "unit": "kg/year",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "boundaryExchange",
+      "basis": "Idealized CH2O oxidation; calculated, not measured"
+    },
+    "rgw_x_vapor": {
+      "asset": "rgw_plant",
+      "direction": "outflow",
+      "system": "waste",
+      "quantityName": "Net water vapor",
+      "displayName": "Net water vapor",
+      "value": 3506.2,
+      "unit": "kg/year",
+      "period": "Representative steady-state operating year, 365 days; opening day 0, closing day 365; excludes commissioning",
+      "kind": "boundaryExchange",
+      "basis": "Idealized CH2O oxidation; calculated, not measured"
+    }
+  },
+  "systemUnits": {
+    "electricity": {
+      "flowUnit": "kWh/year",
+      "stockUnit": "kWh",
+      "flowToStockFactor": 1
+    },
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1
+    },
+    "heat": {
+      "flowUnit": "kWh/year",
+      "stockUnit": "kWh",
+      "flowToStockFactor": 1
+    }
+  },
+  "capacities": {
+    "roofArea_m2": 560,
+    "facilityArea_m2": 58,
+    "remainingGardenArea_m2": 502,
+    "vessels": 3,
+    "vesselVolumeEach_m3": 2,
+    "totalGrossVolume_m3": 6,
+    "assumedBulkDensity_kg_m3": 400,
+    "nominalResidence_days": 56,
+    "peakFeedMultiplier": 1.5,
+    "volumeAllowanceFactor": 1.3,
+    "receivingCapacity_kg": 100,
+    "bulkingStoreCapacity_kg": 400,
+    "finishedStoreCapacity_kg": 500,
+    "materialOnlyMaximumLoad_kg": 3400
+  },
+  "assumptions": {
+    "foodWaterMassFraction": 0.75,
+    "bulkingWaterMassFraction": 0.2,
+    "dryMatterDestroyedFraction": 0.4,
+    "productWaterMassFraction": 0.4,
+    "oxidizedMaterialFormula": "CH2O surrogate, ignores ash and nitrogen chemistry",
+    "foodLandfillResidual_kg_year": 0,
+    "foodLandfillResidualBasis": "Conditional scenario assumption; not measured diversion",
+    "steadyState": true,
+    "bulkingRatio_kg_per_kg_food": 0.5,
+    "collection": "Daily sealed collection; reject contaminants at cafe; weighed net food 4700 kg/year",
+    "productDestination": "Proposed offsite nursery beneficial use; no agreement yet; no assumed roof soil incorporation"
+  },
+  "unresolved": [
+    {
+      "id": "rgw_u_wash",
+      "asset": "rgw_receiving",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Wash water",
+      "unit": "m3/year",
+      "reason": "Cleaning schedule and local sanitary arrangements unknown; water balance incomplete"
+    },
+    {
+      "id": "rgw_u_effluent",
+      "asset": "rgw_receiving",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Bin wash effluent",
+      "unit": "m3/year",
+      "reason": "Must collect and discharge only to approved sanitary route; destination unverified"
+    },
+    {
+      "id": "rgw_u_heat",
+      "asset": "rgw_plant",
+      "direction": "outflow",
+      "system": "heat",
+      "quantity": "Reaction and electrical heat",
+      "unit": "kWh/year",
+      "reason": "No thermal model; heat balance and humid-season drying performance untested"
+    },
+    {
+      "id": "rgw_u_tracegas",
+      "asset": "rgw_plant",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Methane, ammonia and nitrous oxide",
+      "unit": "kg/year",
+      "reason": "Omitted from idealized reaction; actual gas and elemental balances incomplete"
+    },
+    {
+      "id": "rgw_u_drain",
+      "asset": "rgw_plant",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Net leachate export",
+      "unit": "kg/year",
+      "reason": "Design retains and recirculates drainage internally; actual surplus unmeasured; closed process mass balance conditional"
+    },
+    {
+      "id": "rgw_u_cafe",
+      "asset": "rgw_cafe1",
+      "direction": "inflow",
+      "system": "waste",
+      "quantity": "Cafe upstream food and inventory",
+      "unit": "kg/year",
+      "reason": "All three cafes outside boundary; food procurement and stock balances excluded"
+    },
+    {
+      "id": "rgw_u_nutrients",
+      "asset": "rgw_plant",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Carbon nitrogen phosphorus and salts",
+      "unit": "kg/year",
+      "reason": "Feed and compost assays absent; C:N and nutrient balance cannot be validated"
+    },
+    {
+      "id": "rgw_u_roof",
+      "asset": "rgw_site",
+      "direction": "not_applicable",
+      "system": "waste",
+      "quantity": "Permissible roof loads",
+      "unit": "kg/m2",
+      "reason": "Structural drawings and load capacity not supplied; localized loads and wind restraint require engineering"
+    },
+    {
+      "id": "rgw_u_quality",
+      "asset": "rgw_product",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Acceptable mature compost",
+      "unit": "kg/year",
+      "reason": "Modeled total product is 3055 kg/year but usable fraction unverified; nursery acceptance and quality tests absent"
+    },
+    {
+      "id": "rgw_u_cost",
+      "asset": "rgw_site",
+      "direction": "not_applicable",
+      "system": "finance",
+      "quantity": "Annual operating and capital costs",
+      "unit": "currency/year",
+      "reason": "No jurisdiction, equipment quotes, transport route, labor rate or budget provided"
+    }
+  ],
+  "schemaLimitations": [
+    "Time, capacity, evidence and unresolved exchanges are linked in ledger because agreed DTDL does not provide these fields.",
+    "Material constituents and biochemical transformations are calculations, not extra transfers. They do not represent independently transferred stocks."
+  ],
+  "sources": [
+    {
+      "url": "https://archive.epa.gov/epawaste/nonhaz/municipal/web/pdf/chapter7.pdf",
+      "use": "General aerobic composting guidance: 50-60% moisture and initial C:N about 30; does not validate site yield, residence time or capacity."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer",
+      "use": "Explorer JSON graph import/export workflow checked; no actual Azure import."
+    }
+  ]
+}
