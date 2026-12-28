@@ -1,0 +1,191 @@
+{
+ "requestedSystems": [
+  "materials"
+ ],
+ "design": "campus-building/materials",
+ "summary": {
+  "waste_generated_t": 68.0,
+  "landfill_t": 3.6635,
+  "hazardous_treatment_t": 0.7,
+  "not_diverted_t": 4.3635,
+  "diversion": 0.9358308823529412,
+  "diversion_excl_hazardous": 0.9451571856287425,
+  "mixed_skip_t": 6.95,
+  "onsite_reuse_t": 4.0,
+  "intensity_kg_m2": 20.0,
+  "built_t": {
+   "building": 2397.0,
+   "grounds": 1550.0
+  },
+  "deliveries_t": {
+   "building": 2458.2,
+   "grounds": 1552.8
+  },
+  "waste_share_of_deliveries": 0.016953378209922713
+ },
+ "generated_by_stream_t": {
+  "wood": 17.6,
+  "concrete": 15.0,
+  "gypsum": 8.0,
+  "metals": 5.8999999999999995,
+  "cardboard": 5.5,
+  "plastics": 4.0,
+  "insulation": 3.5,
+  "glass": 0.8,
+  "general": 3.5,
+  "hazardous": 1.2,
+  "surplus": 3.0
+ },
+ "routes_t": {
+  "wood": {
+   "onsite": 2.5,
+   "suppliers": 3.5,
+   "wood_rec": 11.0,
+   "mixed": 0.6
+  },
+  "concrete": {
+   "onsite": 1.5,
+   "agg_rec": 13.4,
+   "mixed": 0.1
+  },
+  "gypsum": {
+   "gyp_rec": 7.6,
+   "mixed": 0.4
+  },
+  "metals": {
+   "scrap": 5.85,
+   "mixed": 0.05
+  },
+  "cardboard": {
+   "mrf_fibre": 5.3,
+   "mixed": 0.2
+  },
+  "plastics": {
+   "mrf_plastic": 2.6,
+   "takeback": 0.6,
+   "mixed": 0.8
+  },
+  "insulation": {
+   "takeback": 2.4,
+   "mixed": 1.1
+  },
+  "glass": {
+   "mrf_glass": 0.6,
+   "mixed": 0.2
+  },
+  "general": {
+   "mixed": 3.5
+  },
+  "hazardous": {
+   "paint": 0.5,
+   "hazwaste": 0.7
+  },
+  "surplus": {
+   "suppliers": 2.0,
+   "reuse": 1.0
+  }
+ },
+ "recycler_residue_t": {
+  "wood-recycler": 0.32999999999999996,
+  "aggregate-recycler": 0.134,
+  "gypsum-recycler": 0.38,
+  "scrap-dealer": 0.11699999999999999,
+  "recycling-facility": 0.7150000000000001,
+  "suppliers": 0.15,
+  "paint-recycler": 0.05,
+  "reuse-store": 0.05
+ },
+ "mixed_plant_residue_t": 1.7375,
+ "plan_A": {
+  "diversion": 0.8813823529411765,
+  "landfill_t": 6.866,
+  "mixed_skip_t": 9.2,
+  "routes_t": {
+   "wood": {
+    "onsite": 2.5,
+    "suppliers": 3.5,
+    "wood_rec": 10.0,
+    "landfill": 1.0
+   },
+   "concrete": {
+    "onsite": 1.5,
+    "agg_rec": 13.3,
+    "mixed": 0.2
+   },
+   "gypsum": {
+    "gyp_rec": 7.4,
+    "mixed": 0.6
+   },
+   "metals": {
+    "scrap": 5.4,
+    "mixed": 0.1
+   },
+   "cardboard": {
+    "mrf_fibre": 4.7,
+    "mixed": 0.3
+   },
+   "plastics": {
+    "mrf_plastic": 2.4,
+    "takeback": 0.4,
+    "mixed": 1.2
+   },
+   "insulation": {
+    "takeback": 2.0,
+    "mixed": 1.5
+   },
+   "glass": {
+    "mrf_glass": 0.5,
+    "mixed": 0.3
+   },
+   "general": {
+    "mixed": 5.0
+   },
+   "hazardous": {
+    "hazwaste": 1.2
+   },
+   "surplus": {
+    "suppliers": 2.0,
+    "reuse": 1.0
+   }
+  }
+ },
+ "stress_diversion": {
+  "plan B as designed": 0.9358308823529412,
+  "recycler residues 50 % higher": 0.9216691176470588,
+  "mixed-waste plant recovers 65 % instead of 75 %": 0.9256102941176471,
+  "both together": 0.9114485294117647
+ },
+ "modelChecks": [
+  {
+   "id": "M3",
+   "text": "plausibility: waste generated is 20 kg per m2 of floor area, inside the 15-30 band assumed for low-waste new construction (general knowledge, not looked up)",
+   "kind": "evidence",
+   "pass": true
+  },
+  {
+   "id": "M4",
+   "text": "no stream is sent to incineration or energy recovery",
+   "kind": "definition",
+   "pass": true
+  },
+  {
+   "id": "M5",
+   "text": "every tonne generated is assigned to a destination",
+   "kind": "balance",
+   "pass": true
+  },
+  {
+   "id": "M6",
+   "text": "stress: with recycler residues 50 % higher and the mixed-waste plant at 65 % recovery, diversion is 91.1% against 92 %",
+   "kind": "sensitivity",
+   "pass": false
+  }
+ ],
+ "untested": [
+  "Tonnages are plan estimates; the real rate depends on weighbridge tickets during construction.",
+  "Named local facilities, their distances and their actual recovery rates were not identified.",
+  "Embodied carbon and transport emissions were not estimated.",
+  "Cost of the waste steward, extra skips and take-back clauses was not estimated.",
+  "No official DTDL parser validation and no import into Azure Digital Twins was performed."
+ ]
+}

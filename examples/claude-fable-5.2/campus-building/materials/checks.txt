@@ -1,0 +1,60 @@
+== A. Export structure (local checks, not an Azure import) ==
+[PASS] Explorer envelope and fileVersion 1.0.0
+[PASS] digitalTwinsModels equals the bundled model.json (5 interfaces, unchanged)
+[PASS] twin IDs unique (16 twins incl. boundary)
+[PASS] relationship IDs unique (28)
+[PASS] every twin references an exact model ID in model.json
+[PASS] exactly one SpatiotemporalBoundary with spaceExtent, period, isEnvironment=true
+[PASS] asset twins carry only declared properties (name, displayName, system, stock) with string types
+[PASS] twin displayName <= 30 characters
+[PASS] stock map entries complete, finite, non-negative, unique IDs (3 stocks)
+[PASS] relationship names are those declared in the model
+[PASS] flowsTo relationships: endpoints are asset twins, flow map entries complete, finite, >=0, unique IDs (52 flows)
+[PASS] boundaryExchange (0) run from the boundary to an asset with direction, value >= 0; containment endpoints valid
+[PASS] one boundedBy link from the site twin to the boundary
+[PASS] containment is a forest: one parent at most, no cycles
+[PASS] on-site assets are exactly those contained by the site twin (3 on-site assets, 11 off-site)
+[PASS] no stocks, flows or exchanges are attached to the site container twin
+[PASS] boundary exchanges attach to on-site assets only
+[PASS] boundary stockIds = every stock inside the boundary (3)
+[PASS] boundary flowIds = every flow with at least one end inside (43)
+[PASS] boundarySystemDefinition has one entry per requested system: ['materials']
+[PASS] one flow unit and one stock unit per system; every quantity uses its system's unit
+[PASS] every twin's system has a unit definition
+== B. Ledger agreement ==
+[PASS] every graph stock has a ledger record with the same twin, opening and closing
+[PASS] every graph flow has a ledger record with the same endpoints and value
+[PASS] every boundary exchange has a ledger record with the same value
+[PASS] every ledger record states basis, method and time basis
+[PASS] unresolved quantities are recorded with id, asset, direction, system, quantity, unit, reason (3)
+== C. Balances: inflows - outflows = change in stock, per asset and per system ==
+[INFO] off-site, outside the boundary, not balanced: cb-ma-aggregate-recycler [materials] in 13.400 - out 0.134 - dStock 0.000 = 13.2660 t/period
+[PASS] cb-ma-building [materials] in 2458.200 - out 61.200 - dStock 2397.000 = 0.0000 t/period
+[PASS] cb-ma-grounds [materials] in 1556.800 - out 6.800 - dStock 1550.000 = 0.0000 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-gypsum-recycler [materials] in 7.600 - out 0.380 - dStock 0.000 = 7.2200 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-hazwaste [materials] in 0.700 - out 0.000 - dStock 0.000 = 0.7000 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-landfill [materials] in 3.663 - out 0.000 - dStock 0.000 = 3.6635 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-mixed-mrf [materials] in 6.950 - out 1.738 - dStock 0.000 = 5.2125 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-paint-recycler [materials] in 0.500 - out 0.050 - dStock 0.000 = 0.4500 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-recycling-facility [materials] in 8.500 - out 0.715 - dStock 0.000 = 7.7850 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-reuse-store [materials] in 1.000 - out 0.050 - dStock 0.000 = 0.9500 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-scrap-dealer [materials] in 5.850 - out 0.117 - dStock 0.000 = 5.7330 t/period
+[PASS] cb-ma-sorting-yard [materials] in 68.000 - out 68.000 - dStock 0.000 = 0.0000 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-suppliers [materials] in 8.500 - out 4011.150 - dStock 0.000 = -4002.6500 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-ma-wood-recycler [materials] in 11.000 - out 0.330 - dStock 0.000 = 10.6700 t/period
+[PASS] BOUNDARY [materials] in 4011.000 - out 64.000 - dStock 3947.000 = 0.0000 t/period
+== D. Goals and KPIs recomputed from graph.json values ==
+[PASS] M1 exported values reproduce the reported figure (0.9358 vs 0.9358)
+[PASS] M1 construction waste diverted from landfill (goal: at least 92 %): 0.9358 ratio >= 0.92 [goal; from graph]
+[PASS] M2 exported values reproduce the reported figure (0.9452 vs 0.9452)
+[INFO] M2 same, with hazardous waste left out of the calculation (common rating-system convention): 0.9452 ratio [derived; from graph]
+[PASS] M3 plausibility: waste generated is 20 kg per m2 of floor area, inside the 15-30 band assumed for low-waste new construction (general knowledge, not looked up) [evidence; from build.py calculation]
+[PASS] M4 no stream is sent to incineration or energy recovery [definition; from build.py calculation]
+[PASS] M5 every tonne generated is assigned to a destination [balance; from build.py calculation]
+[FAIL] M6 stress: with recycler residues 50 % higher and the mixed-waste plant at 65 % recovery, diversion is 91.1% against 92 % [sensitivity; from build.py calculation]
+[UNTESTED] Tonnages are plan estimates; the real rate depends on weighbridge tickets during construction.
+[UNTESTED] Named local facilities, their distances and their actual recovery rates were not identified.
+[UNTESTED] Embodied carbon and transport emissions were not estimated.
+[UNTESTED] Cost of the waste steward, extra skips and take-back clauses was not estimated.
+[UNTESTED] No official DTDL parser validation and no import into Azure Digital Twins was performed.
+== Summary: 37 pass, 1 fail, 0 incomplete, 5 untested ==

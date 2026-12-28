@@ -1,0 +1,1133 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "cb-ma-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "Campus building site, 0.5 ha (5,000 m2) parcel to the lot line, humid subtropical climate (Koppen Cfa); representative station Raleigh-Durham, NC, 35.8 N",
+    "period": "2025-07-01/2026-12-31 (18-month construction period)",
+    "isEnvironment": true,
+    "stockIds": {
+     "cb_ma_s_built_building": true,
+     "cb_ma_s_built_grounds": true,
+     "cb_ma_s_yard_stock": true
+    },
+    "flowIds": {
+     "cb_ma_f_deliveries_building": true,
+     "cb_ma_f_deliveries_grounds": true,
+     "cb_ma_f_waste_b_wood": true,
+     "cb_ma_f_waste_g_wood": true,
+     "cb_ma_f_out_wood_onsite": true,
+     "cb_ma_f_out_wood_suppliers": true,
+     "cb_ma_f_out_wood_wood_rec": true,
+     "cb_ma_f_out_wood_mixed": true,
+     "cb_ma_f_waste_b_concrete": true,
+     "cb_ma_f_waste_g_concrete": true,
+     "cb_ma_f_out_concrete_onsite": true,
+     "cb_ma_f_out_concrete_agg_rec": true,
+     "cb_ma_f_out_concrete_mixed": true,
+     "cb_ma_f_waste_b_gypsum": true,
+     "cb_ma_f_out_gypsum_gyp_rec": true,
+     "cb_ma_f_out_gypsum_mixed": true,
+     "cb_ma_f_waste_b_metals": true,
+     "cb_ma_f_out_metals_scrap": true,
+     "cb_ma_f_out_metals_mixed": true,
+     "cb_ma_f_waste_b_cardboard": true,
+     "cb_ma_f_waste_g_cardboard": true,
+     "cb_ma_f_out_cardboard_mrf_fibre": true,
+     "cb_ma_f_out_cardboard_mixed": true,
+     "cb_ma_f_waste_b_plastics": true,
+     "cb_ma_f_waste_g_plastics": true,
+     "cb_ma_f_out_plastics_mrf_plastic": true,
+     "cb_ma_f_out_plastics_takeback": true,
+     "cb_ma_f_out_plastics_mixed": true,
+     "cb_ma_f_waste_b_insulation": true,
+     "cb_ma_f_out_insulation_takeback": true,
+     "cb_ma_f_out_insulation_mixed": true,
+     "cb_ma_f_waste_b_glass": true,
+     "cb_ma_f_out_glass_mrf_glass": true,
+     "cb_ma_f_out_glass_mixed": true,
+     "cb_ma_f_waste_b_general": true,
+     "cb_ma_f_waste_g_general": true,
+     "cb_ma_f_out_general_mixed": true,
+     "cb_ma_f_waste_b_hazardous": true,
+     "cb_ma_f_out_hazardous_paint": true,
+     "cb_ma_f_out_hazardous_hazwaste": true,
+     "cb_ma_f_waste_b_surplus": true,
+     "cb_ma_f_out_surplus_suppliers": true,
+     "cb_ma_f_out_surplus_reuse": true
+    },
+    "boundarySystemDefinition": {
+     "materials": {
+      "flowUnit": "t/period",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "cb-ma-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Campus site, 0.5 ha parcel (container for on-site assets)",
+    "displayName": "Campus site 0.5 ha",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-building",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Campus building, 3,400 m2 GFA, under construction: concrete ground slab, mass-timber frame",
+    "displayName": "Campus building",
+    "system": "materials",
+    "stock": {
+     "cb_ma_s_built_building": {
+      "quantityName": "materials built into the building",
+      "displayName": "Materials in building",
+      "opening": 0.0,
+      "closing": 2397.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "cb-ma-grounds",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Grounds works: paving, cistern, wetland, rain garden, food beds, parking canopy",
+    "displayName": "Grounds works",
+    "system": "materials",
+    "stock": {
+     "cb_ma_s_built_grounds": {
+      "quantityName": "materials built into the grounds works",
+      "displayName": "Materials in grounds",
+      "opening": 0.0,
+      "closing": 1550.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "cb-ma-sorting-yard",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Waste sorting yard: nine labelled skips and a reuse rack, run by a waste steward",
+    "displayName": "Waste sorting yard",
+    "system": "materials",
+    "stock": {
+     "cb_ma_s_yard_stock": {
+      "quantityName": "waste held in the sorting yard",
+      "displayName": "Waste in skips",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "cb-ma-suppliers",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Material suppliers and manufacturers (off site), incl. pallet and offcut take-back",
+    "displayName": "Material suppliers",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-wood-recycler",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Clean-wood recycler (off site): mulch and panel-board feedstock",
+    "displayName": "Wood recycler",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-aggregate-recycler",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Concrete and masonry crusher (off site): recycled aggregate",
+    "displayName": "Aggregate recycler",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-gypsum-recycler",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Gypsum board recycler (off site)",
+    "displayName": "Gypsum recycler",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-scrap-dealer",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Scrap metal dealer (off site)",
+    "displayName": "Scrap metal dealer",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-recycling-facility",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Recycling facility for cardboard, plastics and glass (off site)",
+    "displayName": "Recycling facility",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-reuse-store",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Building-materials reuse store (off site)",
+    "displayName": "Reuse store",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-paint-recycler",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Paint stewardship recycler (off site)",
+    "displayName": "Paint recycler",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-mixed-mrf",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Mixed construction-waste sorting facility (off site), verified recovery rate",
+    "displayName": "Mixed-waste sorting plant",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-landfill",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Landfill (off site)",
+    "displayName": "Landfill",
+    "system": "materials"
+   },
+   {
+    "$dtId": "cb-ma-hazwaste",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Licensed hazardous-waste treatment facility (off site)",
+    "displayName": "Hazardous-waste facility",
+    "system": "materials"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "cb-ma-bounded-001",
+    "$sourceId": "cb-ma-site",
+    "$targetId": "cb-ma-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "cb-ma-contains-001",
+    "$sourceId": "cb-ma-site",
+    "$targetId": "cb-ma-building",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-ma-contains-002",
+    "$sourceId": "cb-ma-site",
+    "$targetId": "cb-ma-grounds",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-ma-contains-003",
+    "$sourceId": "cb-ma-site",
+    "$targetId": "cb-ma-sorting-yard",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-ma-flow-001",
+    "$sourceId": "cb-ma-suppliers",
+    "$targetId": "cb-ma-building",
+    "$relationshipName": "flowsTo",
+    "name": "materials delivered for the building",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_deliveries_building": {
+      "quantityName": "materials delivered for the building",
+      "displayName": "Materials delivered",
+      "value": 2458.2,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-002",
+    "$sourceId": "cb-ma-suppliers",
+    "$targetId": "cb-ma-grounds",
+    "$relationshipName": "flowsTo",
+    "name": "materials delivered for the grounds works",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_deliveries_grounds": {
+      "quantityName": "materials delivered for the grounds works",
+      "displayName": "Materials delivered",
+      "value": 1552.8,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-003",
+    "$sourceId": "cb-ma-building",
+    "$targetId": "cb-ma-sorting-yard",
+    "$relationshipName": "flowsTo",
+    "name": "building construction waste: wood offcuts, pallets and formwork; building construction waste: concrete, masonry and paver offcuts; building construction waste: gypsum board offcuts; building construction waste: metal offcuts; building construction waste: cardboard and paper packaging; building construction waste: plastic film, strapping and pipe offcuts; building construction waste: insulation, roofing membrane, carpet and ceiling tile offcuts; building construction waste: glass and glazing; building construction waste: unsorted sweepings and contaminated mixed waste; building construction waste: paint, adhesives, sealants and solvents; building construction waste: unused surplus materials",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_waste_b_wood": {
+      "quantityName": "building construction waste: wood offcuts, pallets and formwork",
+      "displayName": "Wood",
+      "value": 15.6,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_concrete": {
+      "quantityName": "building construction waste: concrete, masonry and paver offcuts",
+      "displayName": "Concrete & masonry",
+      "value": 11.5,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_gypsum": {
+      "quantityName": "building construction waste: gypsum board offcuts",
+      "displayName": "Gypsum board",
+      "value": 8.0,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_metals": {
+      "quantityName": "building construction waste: metal offcuts",
+      "displayName": "Metals",
+      "value": 5.9,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_cardboard": {
+      "quantityName": "building construction waste: cardboard and paper packaging",
+      "displayName": "Cardboard",
+      "value": 5.2,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_plastics": {
+      "quantityName": "building construction waste: plastic film, strapping and pipe offcuts",
+      "displayName": "Plastics",
+      "value": 3.6,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_insulation": {
+      "quantityName": "building construction waste: insulation, roofing membrane, carpet and ceiling tile offcuts",
+      "displayName": "Insulation & roofing",
+      "value": 3.5,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_glass": {
+      "quantityName": "building construction waste: glass and glazing",
+      "displayName": "Glass",
+      "value": 0.8,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_general": {
+      "quantityName": "building construction waste: unsorted sweepings and contaminated mixed waste",
+      "displayName": "General mixed",
+      "value": 2.9,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_hazardous": {
+      "quantityName": "building construction waste: paint, adhesives, sealants and solvents",
+      "displayName": "Paint & chemicals",
+      "value": 1.2,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_b_surplus": {
+      "quantityName": "building construction waste: unused surplus materials",
+      "displayName": "Surplus materials",
+      "value": 3.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-004",
+    "$sourceId": "cb-ma-grounds",
+    "$targetId": "cb-ma-sorting-yard",
+    "$relationshipName": "flowsTo",
+    "name": "sitework waste: wood offcuts, pallets and formwork; sitework waste: concrete, masonry and paver offcuts; sitework waste: cardboard and paper packaging; sitework waste: plastic film, strapping and pipe offcuts; sitework waste: unsorted sweepings and contaminated mixed waste",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_waste_g_wood": {
+      "quantityName": "sitework waste: wood offcuts, pallets and formwork",
+      "displayName": "Wood",
+      "value": 2.0,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_g_concrete": {
+      "quantityName": "sitework waste: concrete, masonry and paver offcuts",
+      "displayName": "Concrete & masonry",
+      "value": 3.5,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_g_cardboard": {
+      "quantityName": "sitework waste: cardboard and paper packaging",
+      "displayName": "Cardboard",
+      "value": 0.3,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_g_plastics": {
+      "quantityName": "sitework waste: plastic film, strapping and pipe offcuts",
+      "displayName": "Plastics",
+      "value": 0.4,
+      "unit": "t/period"
+     },
+     "cb_ma_f_waste_g_general": {
+      "quantityName": "sitework waste: unsorted sweepings and contaminated mixed waste",
+      "displayName": "General mixed",
+      "value": 0.6,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-005",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-grounds",
+    "$relationshipName": "flowsTo",
+    "name": "wood offcuts, pallets and formwork: reused on site in beds, edging and site furniture; concrete, masonry and paver offcuts: reused on site in beds, edging and site furniture",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_wood_onsite": {
+      "quantityName": "wood offcuts, pallets and formwork: reused on site in beds, edging and site furniture",
+      "displayName": "Wood",
+      "value": 2.5,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_concrete_onsite": {
+      "quantityName": "concrete, masonry and paver offcuts: reused on site in beds, edging and site furniture",
+      "displayName": "Concrete & masonry",
+      "value": 1.5,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-006",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-suppliers",
+    "$relationshipName": "flowsTo",
+    "name": "wood offcuts, pallets and formwork: returned to suppliers (pallets, unused stock); plastic film, strapping and pipe offcuts: returned under manufacturer take-back; insulation, roofing membrane, carpet and ceiling tile offcuts: returned under manufacturer take-back; unused surplus materials: returned to suppliers (pallets, unused stock)",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_wood_suppliers": {
+      "quantityName": "wood offcuts, pallets and formwork: returned to suppliers (pallets, unused stock)",
+      "displayName": "Wood",
+      "value": 3.5,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_plastics_takeback": {
+      "quantityName": "plastic film, strapping and pipe offcuts: returned under manufacturer take-back",
+      "displayName": "Plastics",
+      "value": 0.6,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_insulation_takeback": {
+      "quantityName": "insulation, roofing membrane, carpet and ceiling tile offcuts: returned under manufacturer take-back",
+      "displayName": "Insulation & roofing",
+      "value": 2.4,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_surplus_suppliers": {
+      "quantityName": "unused surplus materials: returned to suppliers (pallets, unused stock)",
+      "displayName": "Surplus materials",
+      "value": 2.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-007",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-wood-recycler",
+    "$relationshipName": "flowsTo",
+    "name": "wood offcuts, pallets and formwork: source-separated for recycling",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_wood_wood_rec": {
+      "quantityName": "wood offcuts, pallets and formwork: source-separated for recycling",
+      "displayName": "Wood",
+      "value": 11.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-008",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-mixed-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "wood offcuts, pallets and formwork: to the mixed skip; concrete, masonry and paver offcuts: to the mixed skip; gypsum board offcuts: to the mixed skip; metal offcuts: to the mixed skip; cardboard and paper packaging: to the mixed skip; plastic film, strapping and pipe offcuts: to the mixed skip; insulation, roofing membrane, carpet and ceiling tile offcuts: to the mixed skip; glass and glazing: to the mixed skip; unsorted sweepings and contaminated mixed waste: to the mixed skip",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_wood_mixed": {
+      "quantityName": "wood offcuts, pallets and formwork: to the mixed skip",
+      "displayName": "Wood",
+      "value": 0.6,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_concrete_mixed": {
+      "quantityName": "concrete, masonry and paver offcuts: to the mixed skip",
+      "displayName": "Concrete & masonry",
+      "value": 0.1,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_gypsum_mixed": {
+      "quantityName": "gypsum board offcuts: to the mixed skip",
+      "displayName": "Gypsum board",
+      "value": 0.4,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_metals_mixed": {
+      "quantityName": "metal offcuts: to the mixed skip",
+      "displayName": "Metals",
+      "value": 0.05,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_cardboard_mixed": {
+      "quantityName": "cardboard and paper packaging: to the mixed skip",
+      "displayName": "Cardboard",
+      "value": 0.2,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_plastics_mixed": {
+      "quantityName": "plastic film, strapping and pipe offcuts: to the mixed skip",
+      "displayName": "Plastics",
+      "value": 0.8,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_insulation_mixed": {
+      "quantityName": "insulation, roofing membrane, carpet and ceiling tile offcuts: to the mixed skip",
+      "displayName": "Insulation & roofing",
+      "value": 1.1,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_glass_mixed": {
+      "quantityName": "glass and glazing: to the mixed skip",
+      "displayName": "Glass",
+      "value": 0.2,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_general_mixed": {
+      "quantityName": "unsorted sweepings and contaminated mixed waste: to the mixed skip",
+      "displayName": "General mixed",
+      "value": 3.5,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-009",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-aggregate-recycler",
+    "$relationshipName": "flowsTo",
+    "name": "concrete, masonry and paver offcuts: source-separated for recycling",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_concrete_agg_rec": {
+      "quantityName": "concrete, masonry and paver offcuts: source-separated for recycling",
+      "displayName": "Concrete & masonry",
+      "value": 13.4,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-010",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-gypsum-recycler",
+    "$relationshipName": "flowsTo",
+    "name": "gypsum board offcuts: source-separated for recycling",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_gypsum_gyp_rec": {
+      "quantityName": "gypsum board offcuts: source-separated for recycling",
+      "displayName": "Gypsum board",
+      "value": 7.6,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-011",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-scrap-dealer",
+    "$relationshipName": "flowsTo",
+    "name": "metal offcuts: source-separated for recycling",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_metals_scrap": {
+      "quantityName": "metal offcuts: source-separated for recycling",
+      "displayName": "Metals",
+      "value": 5.85,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-012",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-recycling-facility",
+    "$relationshipName": "flowsTo",
+    "name": "cardboard and paper packaging: source-separated for recycling; plastic film, strapping and pipe offcuts: source-separated for recycling; glass and glazing: source-separated for recycling",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_cardboard_mrf_fibre": {
+      "quantityName": "cardboard and paper packaging: source-separated for recycling",
+      "displayName": "Cardboard",
+      "value": 5.3,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_plastics_mrf_plastic": {
+      "quantityName": "plastic film, strapping and pipe offcuts: source-separated for recycling",
+      "displayName": "Plastics",
+      "value": 2.6,
+      "unit": "t/period"
+     },
+     "cb_ma_f_out_glass_mrf_glass": {
+      "quantityName": "glass and glazing: source-separated for recycling",
+      "displayName": "Glass",
+      "value": 0.6,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-013",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-paint-recycler",
+    "$relationshipName": "flowsTo",
+    "name": "paint, adhesives, sealants and solvents: leftover paint for reprocessing",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_hazardous_paint": {
+      "quantityName": "paint, adhesives, sealants and solvents: leftover paint for reprocessing",
+      "displayName": "Paint & chemicals",
+      "value": 0.5,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-014",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-hazwaste",
+    "$relationshipName": "flowsTo",
+    "name": "paint, adhesives, sealants and solvents: to licensed hazardous-waste treatment",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_hazardous_hazwaste": {
+      "quantityName": "paint, adhesives, sealants and solvents: to licensed hazardous-waste treatment",
+      "displayName": "Paint & chemicals",
+      "value": 0.7,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-015",
+    "$sourceId": "cb-ma-sorting-yard",
+    "$targetId": "cb-ma-reuse-store",
+    "$relationshipName": "flowsTo",
+    "name": "unused surplus materials: donated for reuse",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_out_surplus_reuse": {
+      "quantityName": "unused surplus materials: donated for reuse",
+      "displayName": "Surplus materials",
+      "value": 1.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-016",
+    "$sourceId": "cb-ma-wood-recycler",
+    "$targetId": "cb-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "processing residue from wood recycler to landfill",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_residue_wood_recycler": {
+      "quantityName": "processing residue from wood recycler to landfill",
+      "displayName": "Processing residue",
+      "value": 0.33,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-017",
+    "$sourceId": "cb-ma-aggregate-recycler",
+    "$targetId": "cb-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "processing residue from aggregate recycler to landfill",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_residue_aggregate_recycler": {
+      "quantityName": "processing residue from aggregate recycler to landfill",
+      "displayName": "Processing residue",
+      "value": 0.134,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-018",
+    "$sourceId": "cb-ma-gypsum-recycler",
+    "$targetId": "cb-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "processing residue from gypsum recycler to landfill",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_residue_gypsum_recycler": {
+      "quantityName": "processing residue from gypsum recycler to landfill",
+      "displayName": "Processing residue",
+      "value": 0.38,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-019",
+    "$sourceId": "cb-ma-scrap-dealer",
+    "$targetId": "cb-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "processing residue from scrap metal dealer to landfill",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_residue_scrap_dealer": {
+      "quantityName": "processing residue from scrap metal dealer to landfill",
+      "displayName": "Processing residue",
+      "value": 0.117,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-020",
+    "$sourceId": "cb-ma-recycling-facility",
+    "$targetId": "cb-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "processing residue from recycling facility to landfill",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_residue_recycling_facility": {
+      "quantityName": "processing residue from recycling facility to landfill",
+      "displayName": "Processing residue",
+      "value": 0.715,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-021",
+    "$sourceId": "cb-ma-suppliers",
+    "$targetId": "cb-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "processing residue from material suppliers to landfill",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_residue_suppliers": {
+      "quantityName": "processing residue from material suppliers to landfill",
+      "displayName": "Processing residue",
+      "value": 0.15,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-022",
+    "$sourceId": "cb-ma-paint-recycler",
+    "$targetId": "cb-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "processing residue from paint recycler to landfill",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_residue_paint_recycler": {
+      "quantityName": "processing residue from paint recycler to landfill",
+      "displayName": "Processing residue",
+      "value": 0.05,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-023",
+    "$sourceId": "cb-ma-reuse-store",
+    "$targetId": "cb-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "processing residue from reuse store to landfill",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_residue_reuse_store": {
+      "quantityName": "processing residue from reuse store to landfill",
+      "displayName": "Processing residue",
+      "value": 0.05,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-ma-flow-024",
+    "$sourceId": "cb-ma-mixed-mrf",
+    "$targetId": "cb-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "unrecovered residue from the mixed-waste sorting plant to landfill",
+    "system": "materials",
+    "flow": {
+     "cb_ma_f_residue_mixed": {
+      "quantityName": "unrecovered residue from the mixed-waste sorting plant to landfill",
+      "displayName": "Sorting residue",
+      "value": 1.7375,
+      "unit": "t/period"
+     }
+    }
+   }
+  ]
+ }
+}
