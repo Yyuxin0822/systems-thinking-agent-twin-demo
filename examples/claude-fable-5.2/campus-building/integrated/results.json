@@ -1,0 +1,253 @@
+{
+ "requestedSystems": [
+  "energy",
+  "water",
+  "food",
+  "materials"
+ ],
+ "design": "campus-building/integrated",
+ "summary": {
+  "energy": {
+   "pv_kwp": 265.32,
+   "generation_MWh": 363.13852198939344,
+   "use_MWh": 253.4457866004016,
+   "ratio": 1.4328055197143217,
+   "ratio_standalone_design": 1.450146135705933,
+   "grid_import_MWh": 47.44740705154954,
+   "grid_export_MWh": 157.2001424405409,
+   "self_sufficiency": 0.8090477624088459,
+   "water_and_food_loads_MWh": 6.97787933828102,
+   "critical_load_kw": 3.568251066013815,
+   "hours_on_battery_reserve": 10.649474853923543
+  },
+  "water": {
+   "demand_m3": 1168.545351111109,
+   "delivered_m3": 1168.545351111109,
+   "unmet_m3": 0.0,
+   "municipal_non_fire_m3": 0.0,
+   "fire_test_m3": 6.0,
+   "rain_collected_m3": 1857.7680000000007,
+   "infiltrated_m3": 2026.551363922608,
+   "plant_MWh": 2.47787933828102
+  },
+  "food": {
+   "land_m2": 630.0,
+   "land_share": 0.126,
+   "harvest_kg": 1504.0,
+   "produce_share": 0.30318149060873156,
+   "first_year_produce_share": 0.16013788307152685,
+   "compost_made_over_spread": 1.1373092760180996,
+   "irrigation_m3": 189.2853511111113,
+   "energy_MWh": 4.5
+  },
+  "materials": {
+   "waste_t": 68.0,
+   "landfill_t": 3.6635,
+   "diversion": 0.9358308823529412,
+   "stress_diversion": 0.9114485294117647,
+   "onsite_reuse_t": 4.0
+  }
+ },
+ "annual_load_MWh": {
+  "lighting": 30.6,
+  "plug": 68.0,
+  "fans_pumps": 30.6,
+  "cooling": 47.6,
+  "heating": 20.4,
+  "dhw": 10.2,
+  "misc": 17.0,
+  "site_lighting": 4.1,
+  "grounds_tools": 1.0,
+  "ev": 12.0,
+  "water_plant": 0.0,
+  "water_potable": 1.061012371134021,
+  "water_reclaim": 1.1261899772444441,
+  "water_wetland": 0.2906769899025551,
+  "food_compost": 1.2,
+  "food_washpack": 2.5,
+  "food_hoophouse": 0.8
+ },
+ "extra_loads_MWh": {
+  "water_potable": 1.061012371134021,
+  "water_reclaim": 1.1261899772444441,
+  "water_wetland": 0.2906769899025551,
+  "food_compost": 1.2,
+  "food_washpack": 2.5,
+  "food_hoophouse": 0.8
+ },
+ "irrigation_split_m3": {
+  "market_garden": 103.75596000000013,
+  "orchard": 49.14756000000006,
+  "hoophouse": 36.38183111111111
+ },
+ "energy_stress": {
+  "year 25 and P90": 1.1765,
+  "year 25, P90 and loads +10 %": 1.0716
+ },
+ "land_budget_m2": {
+  "building footprint (roof 1,700 m2)": 1700.0,
+  "parking and drive, permeable paving (160 m2 under PV canopy)": 600.0,
+  "paths, plaza and service yard (cistern below plaza)": 500.0,
+  "food-growing land (beds, orchard, hoophouse, compost, wash-pack)": 630.0,
+  "treatment wetland": 250.0,
+  "bioretention rain garden and infiltration": 300.0,
+  "native landscape and trees": 1020.0
+ },
+ "crossSystemExchanges": [
+  {
+   "frm": "energy",
+   "to": "water",
+   "what": "electricity to potable skid, reclaimed-water plant and wetland dosing",
+   "value": 2.478,
+   "unit": "MWh/year"
+  },
+  {
+   "frm": "energy",
+   "to": "food",
+   "what": "electricity to composter, cool store and hoophouse",
+   "value": 4.5,
+   "unit": "MWh/year"
+  },
+  {
+   "frm": "energy",
+   "to": "water",
+   "what": "cooling-coil condensate from the heat pump plant to the reclaimed-water tank",
+   "value": 49.99999999999999,
+   "unit": "m3/year"
+  },
+  {
+   "frm": "water",
+   "to": "food",
+   "what": "reclaimed water for drip irrigation",
+   "value": 189.29,
+   "unit": "m3/year"
+  },
+  {
+   "frm": "water",
+   "to": "food",
+   "what": "wetland cuttings to the compost yard",
+   "value": 250.0,
+   "unit": "kg/year"
+  },
+  {
+   "frm": "food",
+   "to": "water",
+   "what": "potable and flush water used by the cafe is inside the building demand; scraps go to compost, not to drain",
+   "value": 0.0,
+   "unit": "no separate flow"
+  },
+  {
+   "frm": "materials",
+   "to": "food",
+   "what": "timber offcuts built into raised-bed frames",
+   "value": 2.5,
+   "unit": "t/period"
+  },
+  {
+   "frm": "materials",
+   "to": "water",
+   "what": "paver and block offcuts built into rain-garden edging",
+   "value": 1.5,
+   "unit": "t/period"
+  },
+  {
+   "frm": "energy/water",
+   "to": "shared",
+   "what": "roof carries the PV field and is the rain catchment; the canopy carries PV and a gutter",
+   "value": 1860.0,
+   "unit": "m2"
+  }
+ ],
+ "modelChecks": [
+  {
+   "id": "I1",
+   "text": "land budget sums to 5,000 m2 and the food land (630), wetland (250) and rain garden (300) match the areas used in the models",
+   "kind": "spatial",
+   "pass": true
+  },
+  {
+   "id": "I2",
+   "text": "one roof serves two systems: PV field 1180 m2 (within 70 %) on the same 1,700 m2 that is the rain catchment; no ground area is used by PV",
+   "kind": "spatial",
+   "pass": true
+  },
+  {
+   "id": "I3",
+   "text": "electricity for water and food assets is counted once, as energy-system flows from the switchboard (6.98 MWh/yr replacing the 4 MWh allowance)",
+   "kind": "double counting",
+   "pass": true
+  },
+  {
+   "id": "I4",
+   "text": "irrigation is counted once: the 189 m3/yr leaving the reclaimed-water tank equals the sum delivered to the three food assets",
+   "kind": "double counting",
+   "pass": true
+  },
+  {
+   "id": "I5",
+   "text": "energy robustness after integration: year 25 of a poor solar year gives 1.177",
+   "kind": "sensitivity",
+   "pass": true
+  },
+  {
+   "id": "I6",
+   "text": "energy robustness after integration: year 25, poor solar year and loads +10 % gives 1.072",
+   "kind": "sensitivity",
+   "pass": true
+  },
+  {
+   "id": "I7",
+   "text": "water: no unmet demand on any day of the normal year (lowest cistern level 88 m3)",
+   "kind": "operation",
+   "pass": true
+  },
+  {
+   "id": "I8",
+   "text": "water stress: dry year (60 % rain) with 60 rainless days, unmet 0.0 m3 (lowest cistern level 25 m3)",
+   "kind": "sensitivity",
+   "pass": true
+  },
+  {
+   "id": "I9",
+   "text": "rain garden holds the 10-year, 24-hour storm from roof and canopy (251 of 270 m3)",
+   "kind": "spatial",
+   "pass": true
+  },
+  {
+   "id": "I10",
+   "text": "food: 630 m2 = 12.6% of the site reserved for growing food (own target: at least 10 %)",
+   "kind": "goal, own target",
+   "pass": true
+  },
+  {
+   "id": "I11",
+   "text": "food, first-year case: share of cafe produce grown on site is 16.0% against the 25 % own target",
+   "kind": "sensitivity",
+   "pass": false
+  },
+  {
+   "id": "I12",
+   "text": "materials stress: recycler residues 50 % higher and mixed-waste plant at 65 % recovery gives 91.1% against 92 %",
+   "kind": "sensitivity",
+   "pass": false
+  },
+  {
+   "id": "I14",
+   "text": "water: the municipal main feeds only the fire sprinkler system",
+   "kind": "goal",
+   "pass": true
+  },
+  {
+   "id": "I13",
+   "text": "closure terms (percolation, infiltration, plant growth) and the compost stock are non-negative",
+   "kind": "balance",
+   "pass": true
+  }
+ ],
+ "untested": [
+  "Everything listed as untested in the four single-system READMEs still applies (no building energy simulation, synthetic weather, assumed yields, plan-stage waste tonnages, permits).",
+  "Interactions not modelled: PV yield gain or loss from roof wetting, shading of food beds by the building, nutrient return from the wetland, embodied carbon of the water and energy assets, operating waste of the building.",
+  "Combined cost, staffing and governance of the four systems were not estimated.",
+  "No official DTDL parser validation and no import into Azure Digital Twins was performed."
+ ]
+}

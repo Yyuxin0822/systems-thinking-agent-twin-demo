@@ -1,0 +1,138 @@
+== A. Export structure (local checks, not an Azure import) ==
+[PASS] Explorer envelope and fileVersion 1.0.0
+[PASS] digitalTwinsModels equals the bundled model.json (5 interfaces, unchanged)
+[PASS] twin IDs unique (46 twins incl. boundary)
+[PASS] relationship IDs unique (164)
+[PASS] every twin references an exact model ID in model.json
+[PASS] exactly one SpatiotemporalBoundary with spaceExtent, period, isEnvironment=true
+[PASS] asset twins carry only declared properties (name, displayName, system, stock) with string types
+[PASS] twin displayName <= 30 characters
+[PASS] stock map entries complete, finite, non-negative, unique IDs (19 stocks)
+[PASS] relationship names are those declared in the model
+[PASS] flowsTo relationships: endpoints are asset twins, flow map entries complete, finite, >=0, unique IDs (115 flows)
+[PASS] boundaryExchange (47) run from the boundary to an asset with direction, value >= 0; containment endpoints valid
+[PASS] one boundedBy link from the site twin to the boundary
+[PASS] containment is a forest: one parent at most, no cycles
+[PASS] on-site assets are exactly those contained by the site twin (28 on-site assets, 16 off-site)
+[PASS] no stocks, flows or exchanges are attached to the site container twin
+[PASS] boundary exchanges attach to on-site assets only
+[PASS] boundary stockIds = every stock inside the boundary (19)
+[PASS] boundary flowIds = every flow with at least one end inside (106)
+[PASS] boundarySystemDefinition has one entry per requested system: ['energy', 'food', 'materials', 'water']
+[PASS] one flow unit and one stock unit per system; every quantity uses its system's unit
+[PASS] every twin's system has a unit definition
+== B. Ledger agreement ==
+[PASS] every graph stock has a ledger record with the same twin, opening and closing
+[PASS] every graph flow has a ledger record with the same endpoints and value
+[PASS] every boundary exchange has a ledger record with the same value
+[PASS] every ledger record states basis, method and time basis
+[PASS] unresolved quantities are recorded with id, asset, direction, system, quantity, unit, reason (11)
+== C. Balances: inflows - outflows = change in stock, per asset and per system ==
+[INFO] off-site, outside the boundary, not balanced: cb-in-aggregate-recycler [materials] in 13.400 - out 0.134 - dStock 0.000 = 13.2660 t/period
+[PASS] cb-in-bess [energy] in 50.922 - out 50.982 - dStock -0.060 = 0.0000 MWh/year
+[PASS] cb-in-building [energy] in 242.080 - out 242.080 - dStock 0.000 = -0.0000 MWh/year
+[PASS] cb-in-building [materials] in 2458.200 - out 61.200 - dStock 2397.000 = 0.0000 t/period
+[PASS] cb-in-building [water] in 979.260 - out 979.260 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-in-cafe [food] in 12756.150 - out 12756.150 - dStock 0.000 = 0.0000 kg/year
+[PASS] cb-in-canopy-pv [energy] in 238.139 - out 238.139 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-canopy-pv [water] in 187.520 - out 187.520 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-in-cistern [water] in 1857.768 - out 1799.005 - dStock 58.763 = 0.0000 m3/year
+[PASS] cb-in-compost [energy] in 1.200 - out 1.200 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-compost [food] in 5026.907 - out 4784.144 - dStock 242.763 = -0.0000 kg/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-in-compost [nitrogen] in 0.000 - out 11.235 - dStock 0.000 = -11.2350 kg N/year
+[PASS] cb-in-ev-chargers [energy] in 12.000 - out 12.000 - dStock 0.000 = 0.0000 MWh/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-fire-main [water] in 0.000 - out 6.000 - dStock 0.000 = -6.0000 m3/year
+[PASS] cb-in-fire-system [water] in 6.000 - out 6.000 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-in-first-flush [water] in 1961.928 - out 1961.928 - dStock 0.000 = 0.0000 m3/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-food-suppliers [food] in 0.000 - out 11402.550 - dStock 0.000 = -11402.5500 kg/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-garden-supplier [food] in 0.000 - out 60.000 - dStock 0.000 = -60.0000 kg/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-grid [energy] in 157.200 - out 47.447 - dStock 0.000 = 109.7527 MWh/year
+[PASS] cb-in-grounds [materials] in 1552.800 - out 6.800 - dStock 1546.000 = 0.0000 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-in-gypsum-recycler [materials] in 7.600 - out 0.380 - dStock 0.000 = 7.2200 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-in-hazwaste [materials] in 0.700 - out 0.000 - dStock 0.000 = 0.7000 t/period
+[PASS] cb-in-heat-pumps [energy] in 303.280 - out 303.280 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-heat-pumps [water] in 50.000 - out 50.000 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-in-hoophouse [energy] in 0.800 - out 0.800 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-hoophouse [food] in 544.000 - out 493.600 - dStock 50.400 = 0.0000 kg/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-in-hoophouse [nitrogen] in 1.260 - out 0.672 - dStock 0.000 = 0.5880 kg N/year
+[PASS] cb-in-hoophouse [water] in 36.382 - out 36.382 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-in-hpwh [energy] in 30.600 - out 30.600 - dStock 0.000 = -0.0000 MWh/year
+[PASS] cb-in-inverters [energy] in 372.450 - out 372.450 - dStock 0.000 = 0.0000 MWh/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-landfill [materials] in 3.663 - out 0.000 - dStock 0.000 = 3.6635 t/period
+[PASS] cb-in-landscape [food] in 1400.000 - out 1400.000 - dStock 0.000 = 0.0000 kg/year
+[PASS] cb-in-market-garden [food] in 3032.400 - out 2633.400 - dStock 399.000 = 0.0000 kg/year
+[PASS] cb-in-market-garden [materials] in 2.500 - out 0.000 - dStock 2.500 = 0.0000 t/period
+[INCOMPLETE] declared incomplete (unresolved terms): cb-in-market-garden [nitrogen] in 9.975 - out 3.192 - dStock 0.000 = 6.7830 kg N/year
+[PASS] cb-in-market-garden [water] in 595.996 - out 595.996 - dStock 0.000 = 0.0000 m3/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-mixed-mrf [materials] in 6.950 - out 1.738 - dStock 0.000 = 5.2125 t/period
+[PASS] cb-in-orchard [food] in 786.000 - out 585.000 - dStock 201.000 = 0.0000 kg/year
+[PASS] cb-in-orchard [water] in 260.108 - out 260.108 - dStock 0.000 = 0.0000 m3/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-paint-recycler [materials] in 0.500 - out 0.050 - dStock 0.000 = 0.4500 t/period
+[PASS] cb-in-potable-skid [energy] in 1.061 - out 1.061 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-potable-skid [water] in 442.784 - out 442.784 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-in-rain-garden [materials] in 1.500 - out 0.000 - dStock 1.500 = 0.0000 t/period
+[PASS] cb-in-rain-garden [water] in 2059.270 - out 2059.270 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-in-reclaim-plant [energy] in 1.126 - out 1.126 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-reclaim-plant [water] in 1049.741 - out 1039.741 - dStock 10.000 = 0.0000 m3/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-recycling-facility [materials] in 8.500 - out 0.715 - dStock 0.000 = 7.7850 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-in-reuse-store [materials] in 1.000 - out 0.050 - dStock 0.000 = 0.9500 t/period
+[PASS] cb-in-roof [water] in 1992.400 - out 1992.400 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-in-roof-pv [energy] in 1756.276 - out 1756.276 - dStock 0.000 = 0.0000 MWh/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-scrap-dealer [materials] in 5.850 - out 0.117 - dStock 0.000 = 5.7330 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-in-septage [water] in 2.145 - out 0.000 - dStock 0.000 = 2.1452 m3/year
+[PASS] cb-in-septic-tank [water] in 971.069 - out 971.069 - dStock 0.000 = -0.0000 m3/year
+[PASS] cb-in-site-lighting [energy] in 5.100 - out 5.100 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-sorting-yard [materials] in 68.000 - out 68.000 - dStock 0.000 = 0.0000 t/period
+[INFO] off-site, outside the boundary, not balanced: cb-in-suppliers [materials] in 8.500 - out 4011.150 - dStock 0.000 = -4002.6500 t/period
+[PASS] cb-in-switchboard [energy] in 456.600 - out 456.600 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-wash-pack [energy] in 2.500 - out 2.500 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-wash-pack [food] in 1504.000 - out 1504.000 - dStock 0.000 = 0.0000 kg/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-in-wash-pack [nitrogen] in 3.864 - out 0.000 - dStock 0.000 = 3.8640 kg N/year
+[PASS] cb-in-wetland [energy] in 0.291 - out 0.291 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-in-wetland [food] in 250.000 - out 250.000 - dStock 0.000 = 0.0000 kg/year
+[PASS] cb-in-wetland [water] in 1261.923 - out 1261.923 - dStock 0.000 = 0.0000 m3/year
+[INFO] off-site, outside the boundary, not balanced: cb-in-wood-recycler [materials] in 11.000 - out 0.330 - dStock 0.000 = 10.6700 t/period
+[PASS] BOUNDARY [energy] in 2107.143 - out 2107.203 - dStock -0.060 = 0.0000 MWh/year
+[PASS] BOUNDARY [food] in 15606.950 - out 14713.787 - dStock 893.163 = -0.0000 kg/year
+[PASS] BOUNDARY [materials] in 4011.000 - out 64.000 - dStock 3947.000 = 0.0000 t/period
+[INCOMPLETE] declared incomplete (unresolved terms): BOUNDARY [nitrogen] in 0.000 - out 0.000 - dStock 0.000 = 0.0000 kg N/year
+[PASS] BOUNDARY [water] in 3583.720 - out 3514.957 - dStock 68.763 = 0.0000 m3/year
+== D. Goals and KPIs recomputed from graph.json values ==
+[PASS] F2 exported values reproduce the reported figure (0.3032 vs 0.3032)
+[PASS] F2 share of cafe fruit and vegetables grown on site (own target: at least 25 %): 0.3032 ratio >= 0.25 [own target; from graph]
+[PASS] F3 exported values reproduce the reported figure (1.0000 vs 1.0000)
+[PASS] F3 on-site organic residues composted on site (own target: 100 %, none sent off site): 1 ratio >= 1.0 [own target; from graph]
+[PASS] F4 exported values reproduce the reported figure (1.1373 vs 1.1373)
+[PASS] F4 finished compost made / compost spread (own target: at least 1, no bought fertiliser): 1.137 ratio >= 1.0 [own target; from graph]
+[PASS] F5 exported values reproduce the reported figure (2.9076 vs 2.9076)
+[PASS] F5 compost nitrogen spread / nitrogen removed in vegetable harvest (own target: at least 2.5, since about 40 % is plant-available): 2.908 ratio >= 2.5 [own target; from graph]
+[PASS] W1 exported values reproduce the reported figure (1.0000 vs 1.0000)
+[PASS] W1 share of annual non-fire water demand met from on-site sources (goal: 100 %): 1 ratio >= 1.0 [goal; from graph]
+[PASS] W2 municipal water used for anything other than fire suppression: 0 m3/year <= 0.0 [goal; from build.py calculation (results.json)]
+[PASS] E1 exported values reproduce the reported figure (1.4328 vs 1.4328)
+[PASS] E1 on-site generation / annual site energy use (goal: at least 105 %): 1.433 ratio >= 1.05 [goal; from graph]
+[PASS] E2 exported values reproduce the reported figure (109.7527 vs 109.7527)
+[INFO] E2 net annual export to grid (export - import): 109.8 MWh/year [derived; from graph]
+[PASS] M1 exported values reproduce the reported figure (0.9358 vs 0.9358)
+[PASS] M1 construction waste diverted from landfill (goal: at least 92 %): 0.9358 ratio >= 0.92 [goal; from graph]
+[PASS] M2 exported values reproduce the reported figure (0.9452 vs 0.9452)
+[INFO] M2 same, with hazardous waste left out of the calculation (common rating-system convention): 0.9452 ratio [derived; from graph]
+[PASS] I1 land budget sums to 5,000 m2 and the food land (630), wetland (250) and rain garden (300) match the areas used in the models [spatial; from build.py calculation]
+[PASS] I2 one roof serves two systems: PV field 1180 m2 (within 70 %) on the same 1,700 m2 that is the rain catchment; no ground area is used by PV [spatial; from build.py calculation]
+[PASS] I3 electricity for water and food assets is counted once, as energy-system flows from the switchboard (6.98 MWh/yr replacing the 4 MWh allowance) [double counting; from build.py calculation]
+[PASS] I4 irrigation is counted once: the 189 m3/yr leaving the reclaimed-water tank equals the sum delivered to the three food assets [double counting; from build.py calculation]
+[PASS] I5 energy robustness after integration: year 25 of a poor solar year gives 1.177 [sensitivity; from build.py calculation]
+[PASS] I6 energy robustness after integration: year 25, poor solar year and loads +10 % gives 1.072 [sensitivity; from build.py calculation]
+[PASS] I7 water: no unmet demand on any day of the normal year (lowest cistern level 88 m3) [operation; from build.py calculation]
+[PASS] I8 water stress: dry year (60 % rain) with 60 rainless days, unmet 0.0 m3 (lowest cistern level 25 m3) [sensitivity; from build.py calculation]
+[PASS] I9 rain garden holds the 10-year, 24-hour storm from roof and canopy (251 of 270 m3) [spatial; from build.py calculation]
+[PASS] I10 food: 630 m2 = 12.6% of the site reserved for growing food (own target: at least 10 %) [goal, own target; from build.py calculation]
+[FAIL] I11 food, first-year case: share of cafe produce grown on site is 16.0% against the 25 % own target [sensitivity; from build.py calculation]
+[FAIL] I12 materials stress: recycler residues 50 % higher and mixed-waste plant at 65 % recovery gives 91.1% against 92 % [sensitivity; from build.py calculation]
+[PASS] I14 water: the municipal main feeds only the fire sprinkler system [goal; from build.py calculation]
+[PASS] I13 closure terms (percolation, infiltration, plant growth) and the compost stock are non-negative [balance; from build.py calculation]
+[UNTESTED] Everything listed as untested in the four single-system READMEs still applies (no building energy simulation, synthetic weather, assumed yields, plan-stage waste tonnages, permits).
+[UNTESTED] Interactions not modelled: PV yield gain or loss from roof wetting, shading of food beds by the building, nutrient return from the wetland, embodied carbon of the water and energy assets, operating waste of the building.
+[UNTESTED] Combined cost, staffing and governance of the four systems were not estimated.
+[UNTESTED] No official DTDL parser validation and no import into Azure Digital Twins was performed.
+== Summary: 104 pass, 2 fail, 5 incomplete, 4 untested ==
