@@ -1,0 +1,69 @@
+{
+  "localStructuralChecks": "PASS: JSON, model inclusion, exact/inherited properties and types, endpoints, relationship types, unique IDs, finite quantities, labels, map structures, boundary selections, containment cycles, units and ledger agreement",
+  "counts": {
+    "models": 5,
+    "twins": 15,
+    "relationships": 34,
+    "quantityRecords": 22,
+    "stocks": 1,
+    "flows": 14,
+    "boundaryExchanges": 7
+  },
+  "annualResults": {
+    "PV_AC_MWh": 500.0,
+    "buildingUse_MWh": 340.0,
+    "groundsUse_MWh": 5.0,
+    "batteryConversionAndAuxiliary_MWh": 9.0,
+    "distributionLoss_MWh": 2.0,
+    "siteUse_MWh": 356.0,
+    "targetGeneration_MWh": 373.8,
+    "generationFraction": 1.404494382022472,
+    "surplusAboveTarget_MWh": 126.19999999999999,
+    "gridImport_MWh": 136.0,
+    "gridExport_MWh": 280.0,
+    "netExport_MWh": 144.0,
+    "buildingEUI_kWh_m2": 100.0,
+    "minimumYieldForTarget_kWh_kWp": 934.5
+  },
+  "sensitivity": {
+    "PV_minus15percent_ratio": 1.1938202247191012,
+    "use_plus15percent_ratio": 1.2212994626282365,
+    "combined_ratio": 1.038104543234001,
+    "combinedTargetPass": false,
+    "interpretation": "Illustrative perturbations, not confidence intervals; dispatch not recalculated"
+  },
+  "balanceChecks": {
+    "annualElectricalAccounting": "PASS under stated budgets and illustrative dispatch",
+    "PVConversionBatteryAndBus": "PASS under assumptions; residuals below 1e-9 MWh",
+    "physicalAssetResiduals_MWh": {
+      "campus-energy-battery": 0.0,
+      "campus-energy-building": 0.0,
+      "campus-energy-bus": 0.0,
+      "campus-energy-canopy-pv": 0.0,
+      "campus-energy-controls": 10.0,
+      "campus-energy-dhw": 20.0,
+      "campus-energy-grounds": 5.0,
+      "campus-energy-hvac": 130.0,
+      "campus-energy-lifts": 5.0,
+      "campus-energy-lights": 35.0,
+      "campus-energy-plugs": 140.0,
+      "campus-energy-roof-pv": 0.0,
+      "campus-energy-site": 0.0
+    },
+    "wholeBoundaryKnownFlowResidual_MWh": 345.0,
+    "fullThermodynamicClosure": "INCOMPLETE: terminal end-use heat/work and ambient exchanges, building thermal stocks unresolved; 345 MWh of known electrical input terminates at loads, not a claimed conservation violation",
+    "containers": "Zero represented transfer is not evidence of a complete building/site balance"
+  },
+  "spatialCheck": "PASS conceptual allocation only; roof survey and layout not validated",
+  "notPerformed": [
+    "Official DTDL parser",
+    "Azure Digital Twins import",
+    "PVWatts/weather simulation",
+    "Hourly dispatch/peak capacity/resilience simulation",
+    "EnergyPlus/thermal simulation",
+    "Structural and fire review",
+    "Interconnection approval",
+    "Cost and lifecycle carbon assessment"
+  ],
+  "overall": "Conditional modeled annual KPI PASS; real-world target achievement remains UNVERIFIED; combined downside case FAILS"
+}
