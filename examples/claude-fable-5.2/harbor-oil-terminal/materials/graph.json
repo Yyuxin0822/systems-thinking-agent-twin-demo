@@ -1,0 +1,1278 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "hotm-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Former harbor oil terminal site under conversion to public park (2.6 ha)",
+    "displayName": "Harbor park site (2.6 ha)",
+    "system": "materials"
+   },
+   {
+    "$dtId": "hotm-tankfarm",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing tank farm: 8 steel tanks, concrete tank pads, bund floor and bund walls",
+    "displayName": "Tank farm and bunds",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-tankfarm-concrete": {
+      "quantityName": "In-situ concrete and masonry",
+      "displayName": "Concrete in place",
+      "opening": 8680.0,
+      "closing": 0.0,
+      "unit": "t"
+     },
+     "hotm-stk-tankfarm-steel": {
+      "quantityName": "In-situ steel",
+      "displayName": "Steel in place",
+      "opening": 588.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-yard",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing concrete hardstand, asphalt roads, separator pits, pipe trenches, pipework and loading gantry",
+    "displayName": "Hardstand, roads, pipework",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-yard-concrete": {
+      "quantityName": "In-situ concrete and masonry",
+      "displayName": "Concrete in place",
+      "opening": 9000.0,
+      "closing": 0.0,
+      "unit": "t"
+     },
+     "hotm-stk-yard-asphalt": {
+      "quantityName": "In-situ asphalt pavement",
+      "displayName": "Asphalt in place",
+      "opening": 705.0,
+      "closing": 0.0,
+      "unit": "t"
+     },
+     "hotm-stk-yard-steel": {
+      "quantityName": "In-situ steel",
+      "displayName": "Steel in place",
+      "opening": 250.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-buildings",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing terminal buildings: office, workshop and pump house (1,500 m2 GFA)",
+    "displayName": "Terminal buildings",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-buildings-concrete": {
+      "quantityName": "In-situ concrete and masonry",
+      "displayName": "Concrete in place",
+      "opening": 1550.0,
+      "closing": 0.0,
+      "unit": "t"
+     },
+     "hotm-stk-buildings-steel": {
+      "quantityName": "In-situ steel",
+      "displayName": "Steel in place",
+      "opening": 90.0,
+      "closing": 0.0,
+      "unit": "t"
+     },
+     "hotm-stk-buildings-timber": {
+      "quantityName": "In-situ timber",
+      "displayName": "Timber in place",
+      "opening": 40.0,
+      "closing": 0.0,
+      "unit": "t"
+     },
+     "hotm-stk-buildings-mixed": {
+      "quantityName": "In-situ mixed fit-out and finishes",
+      "displayName": "Mixed fit-out in place",
+      "opening": 120.0,
+      "closing": 0.0,
+      "unit": "t"
+     },
+     "hotm-stk-buildings-acm": {
+      "quantityName": "In-situ asbestos-containing materials",
+      "displayName": "Asbestos in place",
+      "opening": 25.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-supplier",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Off-site building-product suppliers delivering new park materials (only the share that becomes waste is recorded)",
+    "displayName": "Materials suppliers",
+    "system": "materials"
+   },
+   {
+    "$dtId": "hotm-decon",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Steel decontamination and cutting pad (tank degassing, hot/cold cutting, scrap loading)",
+    "displayName": "Steel decon/cutting pad",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-decon-steel": {
+      "quantityName": "Steel awaiting cleaning and cutting",
+      "displayName": "Steel on pad",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-salvage",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Slab saw-cutting and salvage yard for whole-element reuse",
+    "displayName": "Slab salvage yard",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-salvage-slabs": {
+      "quantityName": "Saw-cut slabs awaiting placement",
+      "displayName": "Slabs in yard",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-crusher",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Mobile jaw crusher, overband magnet, three-deck screen and segregated stockpile yard (5,000 m2)",
+    "displayName": "Crushing & screening yard",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-crusher-feed": {
+      "quantityName": "Unprocessed concrete feed stockpile",
+      "displayName": "Feed stockpile",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t"
+     },
+     "hotm-stk-crusher-product": {
+      "quantityName": "Recycled aggregate product stockpiles",
+      "displayName": "Product stockpiles",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-compound",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Construction waste segregation compound (labelled skips for timber, packaging, plasterboard, mixed)",
+    "displayName": "Waste segregation compound",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-compound-skips": {
+      "quantityName": "Segregated waste held in skips",
+      "displayName": "Waste in skips",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-capbreak",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Capillary-break and drainage layer of coarse recycled concrete aggregate under the clean soil cover of planted areas",
+    "displayName": "Capillary-break layer",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-capbreak-rca": {
+      "quantityName": "Recycled aggregate incorporated in capillary-break layer",
+      "displayName": "RCA in capillary break",
+      "opening": 0.0,
+      "closing": 7560.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-subbase",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Path and plaza sub-base of graded recycled concrete aggregate",
+    "displayName": "Path and plaza sub-base",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-subbase-rca": {
+      "quantityName": "Recycled aggregate incorporated in sub-base",
+      "displayName": "RCA in sub-base",
+      "opening": 0.0,
+      "closing": 2888.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-landform",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Viewing mound and flood-resilience grade raise built of recycled engineered fill",
+    "displayName": "Landform engineered fill",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-landform-rca": {
+      "quantityName": "Recycled fill incorporated in landform",
+      "displayName": "RCA fill in landform",
+      "opening": 0.0,
+      "closing": 6000.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-gabion",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Gabion seat and retaining walls filled with oversize crushed concrete",
+    "displayName": "Gabion walls",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-gabion-rca": {
+      "quantityName": "Crushed concrete incorporated in gabions",
+      "displayName": "Stone in gabions",
+      "opening": 0.0,
+      "closing": 300.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-features",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Salvaged-element landscape features: saw-cut slab paving and seating, tank-plate edging and screens",
+    "displayName": "Salvaged slab/steel features",
+    "system": "materials",
+    "stock": {
+     "hotm-stk-features-slab": {
+      "quantityName": "Saw-cut slabs incorporated in paving and seating",
+      "displayName": "Slabs in features",
+      "opening": 0.0,
+      "closing": 500.0,
+      "unit": "t"
+     },
+     "hotm-stk-features-steel": {
+      "quantityName": "Tank plate incorporated in edging and screens",
+      "displayName": "Steel plate in features",
+      "opening": 0.0,
+      "closing": 60.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "hotm-mill",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Off-site electric-arc-furnace steel mill (via scrap merchant)",
+    "displayName": "EAF steel mill",
+    "system": "materials"
+   },
+   {
+    "$dtId": "hotm-asphaltplant",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Off-site asphalt plant taking reclaimed asphalt pavement",
+    "displayName": "Asphalt plant (RAP)",
+    "system": "materials"
+   },
+   {
+    "$dtId": "hotm-recycler",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Off-site licensed aggregate recycler taking surplus recycled concrete aggregate",
+    "displayName": "Aggregate recycler",
+    "system": "materials"
+   },
+   {
+    "$dtId": "hotm-mrf",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Off-site materials recovery facility for timber, packaging and mixed construction waste",
+    "displayName": "Materials recovery facility",
+    "system": "materials"
+   },
+   {
+    "$dtId": "hotm-landfill",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Off-site licensed non-hazardous landfill",
+    "displayName": "Landfill",
+    "system": "materials"
+   },
+   {
+    "$dtId": "hotm-haz",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Off-site licensed hazardous waste treatment and disposal facility",
+    "displayName": "Hazardous waste facility",
+    "system": "materials"
+   },
+   {
+    "$dtId": "hotm-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "2.6 ha (26,000 m2) former harbor oil terminal parcel to the quay edge, humid subtropical climate (Koeppen Cfa); surface to formation level",
+    "period": "2027-01-01/2028-12-31",
+    "isEnvironment": true,
+    "stockIds": {
+     "hotm-stk-tankfarm-concrete": true,
+     "hotm-stk-tankfarm-steel": true,
+     "hotm-stk-yard-concrete": true,
+     "hotm-stk-yard-asphalt": true,
+     "hotm-stk-yard-steel": true,
+     "hotm-stk-buildings-concrete": true,
+     "hotm-stk-buildings-steel": true,
+     "hotm-stk-buildings-timber": true,
+     "hotm-stk-buildings-mixed": true,
+     "hotm-stk-buildings-acm": true,
+     "hotm-stk-crusher-feed": true,
+     "hotm-stk-crusher-product": true,
+     "hotm-stk-decon-steel": true,
+     "hotm-stk-salvage-slabs": true,
+     "hotm-stk-compound-skips": true,
+     "hotm-stk-capbreak-rca": true,
+     "hotm-stk-subbase-rca": true,
+     "hotm-stk-landform-rca": true,
+     "hotm-stk-gabion-rca": true,
+     "hotm-stk-features-slab": true,
+     "hotm-stk-features-steel": true
+    },
+    "flowIds": {
+     "hotm-flw-supplier-compound-newbuild": true,
+     "hotm-flw-tankfarm-haz-stainedconcrete": true,
+     "hotm-flw-yard-haz-stainedconcrete": true,
+     "hotm-flw-buildings-haz-acm": true,
+     "hotm-flw-tankfarm-crusher-concrete": true,
+     "hotm-flw-yard-crusher-concrete": true,
+     "hotm-flw-buildings-crusher-concrete": true,
+     "hotm-flw-yard-salvage-concreteslab": true,
+     "hotm-flw-salvage-crusher-concrete": true,
+     "hotm-flw-salvage-features-concreteslab": true,
+     "hotm-flw-crusher-mill-rebar": true,
+     "hotm-flw-crusher-landfill-crusherresidue": true,
+     "hotm-flw-crusher-capbreak-rcacoarse": true,
+     "hotm-flw-crusher-subbase-rcagraded": true,
+     "hotm-flw-crusher-gabion-rcaoversize": true,
+     "hotm-flw-crusher-landform-rcafill": true,
+     "hotm-flw-crusher-recycler-rcasurplus": true,
+     "hotm-flw-tankfarm-decon-steel": true,
+     "hotm-flw-yard-decon-steel": true,
+     "hotm-flw-buildings-decon-steel": true,
+     "hotm-flw-decon-haz-steelresidue": true,
+     "hotm-flw-decon-features-steelplate": true,
+     "hotm-flw-decon-mill-steelscrap": true,
+     "hotm-flw-yard-asphaltplant-asphalt": true,
+     "hotm-flw-buildings-compound-timber": true,
+     "hotm-flw-buildings-compound-mixed": true,
+     "hotm-flw-compound-mrf-timber": true,
+     "hotm-flw-compound-mrf-mixed": true,
+     "hotm-flw-compound-mrf-newbuild": true
+    },
+    "boundarySystemDefinition": {
+     "materials": {
+      "flowUnit": "t/period",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     }
+    }
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "hotm-rel-site-boundedBy",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-tankfarm",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-tankfarm",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-yard",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-yard",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-buildings",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-buildings",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-decon",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-decon",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-salvage",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-salvage",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-crusher",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-crusher",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-compound",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-compound",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-capbreak",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-capbreak",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-subbase",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-subbase",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-landform",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-landform",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-gabion",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-gabion",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-contains-features",
+    "$sourceId": "hotm-site",
+    "$targetId": "hotm-features",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-supplier-compound",
+    "$sourceId": "hotm-supplier",
+    "$targetId": "hotm-compound",
+    "$relationshipName": "flowsTo",
+    "name": "Materials suppliers to Waste segregation compound",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-supplier-compound-newbuild": {
+      "quantityName": "Park construction waste (offcuts, packaging, surplus)",
+      "displayName": "Park construction waste",
+      "value": 390.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-tankfarm-haz",
+    "$sourceId": "hotm-tankfarm",
+    "$targetId": "hotm-haz",
+    "$relationshipName": "flowsTo",
+    "name": "Tank farm and bunds to Hazardous waste facility",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-tankfarm-haz-stainedconcrete": {
+      "quantityName": "Oil-stained concrete scabblings",
+      "displayName": "Oil-stained scabblings",
+      "value": 162.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-yard-haz",
+    "$sourceId": "hotm-yard",
+    "$targetId": "hotm-haz",
+    "$relationshipName": "flowsTo",
+    "name": "Hardstand, roads, pipework to Hazardous waste facility",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-yard-haz-stainedconcrete": {
+      "quantityName": "Oil-stained concrete scabblings",
+      "displayName": "Oil-stained scabblings",
+      "value": 18.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-buildings-haz",
+    "$sourceId": "hotm-buildings",
+    "$targetId": "hotm-haz",
+    "$relationshipName": "flowsTo",
+    "name": "Terminal buildings to Hazardous waste facility",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-buildings-haz-acm": {
+      "quantityName": "Asbestos-containing materials",
+      "displayName": "Asbestos materials",
+      "value": 25.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-tankfarm-crusher",
+    "$sourceId": "hotm-tankfarm",
+    "$targetId": "hotm-crusher",
+    "$relationshipName": "flowsTo",
+    "name": "Tank farm and bunds to Crushing & screening yard",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-tankfarm-crusher-concrete": {
+      "quantityName": "Demolition concrete and masonry",
+      "displayName": "Demolition concrete",
+      "value": 8518.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-yard-crusher",
+    "$sourceId": "hotm-yard",
+    "$targetId": "hotm-crusher",
+    "$relationshipName": "flowsTo",
+    "name": "Hardstand, roads, pipework to Crushing & screening yard",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-yard-crusher-concrete": {
+      "quantityName": "Demolition concrete and masonry",
+      "displayName": "Demolition concrete",
+      "value": 8462.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-buildings-crusher",
+    "$sourceId": "hotm-buildings",
+    "$targetId": "hotm-crusher",
+    "$relationshipName": "flowsTo",
+    "name": "Terminal buildings to Crushing & screening yard",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-buildings-crusher-concrete": {
+      "quantityName": "Demolition concrete and masonry",
+      "displayName": "Demolition concrete",
+      "value": 1550.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-yard-salvage",
+    "$sourceId": "hotm-yard",
+    "$targetId": "hotm-salvage",
+    "$relationshipName": "flowsTo",
+    "name": "Hardstand, roads, pipework to Slab salvage yard",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-yard-salvage-concreteslab": {
+      "quantityName": "Saw-cut concrete slab elements",
+      "displayName": "Saw-cut slabs",
+      "value": 520.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-salvage-crusher",
+    "$sourceId": "hotm-salvage",
+    "$targetId": "hotm-crusher",
+    "$relationshipName": "flowsTo",
+    "name": "Slab salvage yard to Crushing & screening yard",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-salvage-crusher-concrete": {
+      "quantityName": "Demolition concrete and masonry",
+      "displayName": "Demolition concrete",
+      "value": 20.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-salvage-features",
+    "$sourceId": "hotm-salvage",
+    "$targetId": "hotm-features",
+    "$relationshipName": "flowsTo",
+    "name": "Slab salvage yard to Salvaged slab/steel features",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-salvage-features-concreteslab": {
+      "quantityName": "Saw-cut concrete slab elements",
+      "displayName": "Saw-cut slabs",
+      "value": 500.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-crusher-mill",
+    "$sourceId": "hotm-crusher",
+    "$targetId": "hotm-mill",
+    "$relationshipName": "flowsTo",
+    "name": "Crushing & screening yard to EAF steel mill",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-crusher-mill-rebar": {
+      "quantityName": "Reinforcing steel recovered by magnet",
+      "displayName": "Recovered rebar",
+      "value": 389.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-crusher-landfill",
+    "$sourceId": "hotm-crusher",
+    "$targetId": "hotm-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "Crushing & screening yard to Landfill",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-crusher-landfill-crusherresidue": {
+      "quantityName": "Crusher rejects (wood, plastic, clay lumps)",
+      "displayName": "Crusher rejects",
+      "value": 186.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-crusher-capbreak",
+    "$sourceId": "hotm-crusher",
+    "$targetId": "hotm-capbreak",
+    "$relationshipName": "flowsTo",
+    "name": "Crushing & screening yard to Capillary-break layer",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-crusher-capbreak-rcacoarse": {
+      "quantityName": "Recycled concrete aggregate 20-75 mm",
+      "displayName": "RCA 20-75 mm",
+      "value": 7560.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-crusher-subbase",
+    "$sourceId": "hotm-crusher",
+    "$targetId": "hotm-subbase",
+    "$relationshipName": "flowsTo",
+    "name": "Crushing & screening yard to Path and plaza sub-base",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-crusher-subbase-rcagraded": {
+      "quantityName": "Recycled concrete aggregate 0-40 mm graded sub-base",
+      "displayName": "RCA 0-40 mm sub-base",
+      "value": 2888.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-crusher-gabion",
+    "$sourceId": "hotm-crusher",
+    "$targetId": "hotm-gabion",
+    "$relationshipName": "flowsTo",
+    "name": "Crushing & screening yard to Gabion walls",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-crusher-gabion-rcaoversize": {
+      "quantityName": "Crushed concrete 75-150 mm gabion stone",
+      "displayName": "Gabion stone 75-150 mm",
+      "value": 300.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-crusher-landform",
+    "$sourceId": "hotm-crusher",
+    "$targetId": "hotm-landform",
+    "$relationshipName": "flowsTo",
+    "name": "Crushing & screening yard to Landform engineered fill",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-crusher-landform-rcafill": {
+      "quantityName": "Recycled concrete aggregate engineered fill",
+      "displayName": "RCA engineered fill",
+      "value": 6000.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-crusher-recycler",
+    "$sourceId": "hotm-crusher",
+    "$targetId": "hotm-recycler",
+    "$relationshipName": "flowsTo",
+    "name": "Crushing & screening yard to Aggregate recycler",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-crusher-recycler-rcasurplus": {
+      "quantityName": "Surplus recycled concrete aggregate",
+      "displayName": "Surplus RCA",
+      "value": 1227.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-tankfarm-decon",
+    "$sourceId": "hotm-tankfarm",
+    "$targetId": "hotm-decon",
+    "$relationshipName": "flowsTo",
+    "name": "Tank farm and bunds to Steel decon/cutting pad",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-tankfarm-decon-steel": {
+      "quantityName": "Structural, tank and pipework steel",
+      "displayName": "Demolition steel",
+      "value": 588.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-yard-decon",
+    "$sourceId": "hotm-yard",
+    "$targetId": "hotm-decon",
+    "$relationshipName": "flowsTo",
+    "name": "Hardstand, roads, pipework to Steel decon/cutting pad",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-yard-decon-steel": {
+      "quantityName": "Structural, tank and pipework steel",
+      "displayName": "Demolition steel",
+      "value": 250.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-buildings-decon",
+    "$sourceId": "hotm-buildings",
+    "$targetId": "hotm-decon",
+    "$relationshipName": "flowsTo",
+    "name": "Terminal buildings to Steel decon/cutting pad",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-buildings-decon-steel": {
+      "quantityName": "Structural, tank and pipework steel",
+      "displayName": "Demolition steel",
+      "value": 90.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-decon-haz",
+    "$sourceId": "hotm-decon",
+    "$targetId": "hotm-haz",
+    "$relationshipName": "flowsTo",
+    "name": "Steel decon/cutting pad to Hazardous waste facility",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-decon-haz-steelresidue": {
+      "quantityName": "Oily scale, coatings and sludge-fouled steel residue",
+      "displayName": "Steel cleaning residue",
+      "value": 19.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-decon-features",
+    "$sourceId": "hotm-decon",
+    "$targetId": "hotm-features",
+    "$relationshipName": "flowsTo",
+    "name": "Steel decon/cutting pad to Salvaged slab/steel features",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-decon-features-steelplate": {
+      "quantityName": "Cleaned tank steel plate for reuse",
+      "displayName": "Reused steel plate",
+      "value": 60.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-decon-mill",
+    "$sourceId": "hotm-decon",
+    "$targetId": "hotm-mill",
+    "$relationshipName": "flowsTo",
+    "name": "Steel decon/cutting pad to EAF steel mill",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-decon-mill-steelscrap": {
+      "quantityName": "Cleaned steel scrap",
+      "displayName": "Steel scrap",
+      "value": 849.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-yard-asphaltplant",
+    "$sourceId": "hotm-yard",
+    "$targetId": "hotm-asphaltplant",
+    "$relationshipName": "flowsTo",
+    "name": "Hardstand, roads, pipework to Asphalt plant (RAP)",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-yard-asphaltplant-asphalt": {
+      "quantityName": "Cold-milled reclaimed asphalt pavement",
+      "displayName": "Reclaimed asphalt",
+      "value": 705.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-buildings-compound",
+    "$sourceId": "hotm-buildings",
+    "$targetId": "hotm-compound",
+    "$relationshipName": "flowsTo",
+    "name": "Terminal buildings to Waste segregation compound",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-buildings-compound-timber": {
+      "quantityName": "Demolition timber",
+      "displayName": "Timber",
+      "value": 40.0,
+      "unit": "t/period"
+     },
+     "hotm-flw-buildings-compound-mixed": {
+      "quantityName": "Mixed non-hazardous demolition waste",
+      "displayName": "Mixed demolition waste",
+      "value": 120.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-compound-mrf",
+    "$sourceId": "hotm-compound",
+    "$targetId": "hotm-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "Waste segregation compound to Materials recovery facility",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-compound-mrf-timber": {
+      "quantityName": "Demolition timber",
+      "displayName": "Timber",
+      "value": 40.0,
+      "unit": "t/period"
+     },
+     "hotm-flw-compound-mrf-mixed": {
+      "quantityName": "Mixed non-hazardous demolition waste",
+      "displayName": "Mixed demolition waste",
+      "value": 120.0,
+      "unit": "t/period"
+     },
+     "hotm-flw-compound-mrf-newbuild": {
+      "quantityName": "Park construction waste (offcuts, packaging, surplus)",
+      "displayName": "Park construction waste",
+      "value": 390.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "hotm-rel-flow-mrf-landfill",
+    "$sourceId": "hotm-mrf",
+    "$targetId": "hotm-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "Materials recovery facility to Landfill",
+    "system": "materials",
+    "flow": {
+     "hotm-flw-mrf-landfill-mrfresidue": {
+      "quantityName": "Materials recovery facility residue",
+      "displayName": "MRF residue",
+      "value": 130.0,
+      "unit": "t/period"
+     }
+    }
+   }
+  ]
+ }
+}
