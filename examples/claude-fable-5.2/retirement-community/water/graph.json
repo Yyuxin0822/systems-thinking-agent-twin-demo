@@ -1,0 +1,1536 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "rcw-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Retirement community site (8 ha development parcel)",
+    "displayName": "Retirement site 8 ha",
+    "system": "water"
+   },
+   {
+    "$dtId": "rcw-offsite-land",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Neighboring upslope land draining onto the site (off-site, 39.0 ha by calibration)",
+    "displayName": "Neighboring land",
+    "system": "water"
+   },
+   {
+    "$dtId": "rcw-roofs",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Building roofs (residences, commons; 1.40 ha)",
+    "displayName": "Building roofs",
+    "system": "water"
+   },
+   {
+    "$dtId": "rcw-pavement",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Conventional paved roads and drives (0.90 ha)",
+    "displayName": "Roads and drives",
+    "system": "water"
+   },
+   {
+    "$dtId": "rcw-permeable-pavement",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Permeable pavement parking bays, paths and patios with stone reservoir (0.60 ha)",
+    "displayName": "Permeable pavement",
+    "system": "water",
+    "stock": {
+     "rcw-s-pp-2yr": {
+      "quantityName": "Water held in permeable pavement stone reservoir, 2-year storm",
+      "displayName": "Pavement reservoir 2yr",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "m3"
+     },
+     "rcw-s-pp-10yr": {
+      "quantityName": "Water held in permeable pavement stone reservoir, 10-year storm",
+      "displayName": "Pavement reservoir 10yr",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "m3"
+     },
+     "rcw-s-pp-100yr": {
+      "quantityName": "Water held in permeable pavement stone reservoir, 100-year storm",
+      "displayName": "Pavement reservoir 100yr",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "rcw-landscape",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Lawns, gardens and tree planting (remaining pervious site area)",
+    "displayName": "Lawns and gardens",
+    "system": "water"
+   },
+   {
+    "$dtId": "rcw-bioretention",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Bioretention rain-garden cells with raised underdrain (0.24 ha total)",
+    "displayName": "Rain gardens",
+    "system": "water",
+    "stock": {
+     "rcw-s-bio-2yr": {
+      "quantityName": "Water held in rain-garden ponding, media and sump, 2-year storm",
+      "displayName": "Rain garden water 2yr",
+      "opening": 0.0,
+      "closing": 39.6,
+      "unit": "m3"
+     },
+     "rcw-s-bio-10yr": {
+      "quantityName": "Water held in rain-garden ponding, media and sump, 10-year storm",
+      "displayName": "Rain garden water 10yr",
+      "opening": 0.0,
+      "closing": 51.4,
+      "unit": "m3"
+     },
+     "rcw-s-bio-100yr": {
+      "quantityName": "Water held in rain-garden ponding, media and sump, 100-year storm",
+      "displayName": "Rain garden water 100yr",
+      "opening": 0.0,
+      "closing": 63.2,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "rcw-interceptor-swale",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Vegetated interceptor swale carrying off-site run-on to the basin (215 m)",
+    "displayName": "Interceptor swale",
+    "system": "water"
+   },
+   {
+    "$dtId": "rcw-basin",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Detention basin with shallow wetland permanent pool and sediment forebay",
+    "displayName": "Detention basin",
+    "system": "water",
+    "stock": {
+     "rcw-s-basin-active-2yr": {
+      "quantityName": "Flood water stored above permanent pool, 2-year storm",
+      "displayName": "Flood storage 2yr",
+      "opening": 0.0,
+      "closing": 7.312,
+      "unit": "m3"
+     },
+     "rcw-s-basin-active-10yr": {
+      "quantityName": "Flood water stored above permanent pool, 10-year storm",
+      "displayName": "Flood storage 10yr",
+      "opening": 0.0,
+      "closing": 7.875,
+      "unit": "m3"
+     },
+     "rcw-s-basin-active-100yr": {
+      "quantityName": "Flood water stored above permanent pool, 100-year storm",
+      "displayName": "Flood storage 100yr",
+      "opening": 0.0,
+      "closing": 8.513,
+      "unit": "m3"
+     },
+     "rcw-s-basin-pool": {
+      "quantityName": "Permanent wetland pool volume (constant through each event window)",
+      "displayName": "Permanent pool",
+      "opening": 3420.0,
+      "closing": 3420.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "rcw-outlet-structure",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Three-stage outlet control wall and 1.05 m outlet barrel",
+    "displayName": "Outlet structure",
+    "system": "water"
+   },
+   {
+    "$dtId": "rcw-spillway",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Emergency overflow spillway (20 m armored crest)",
+    "displayName": "Emergency spillway",
+    "system": "water"
+   },
+   {
+    "$dtId": "rcw-receiving-stream",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Downstream receiving channel at the site outlet (off-site)",
+    "displayName": "Receiving channel",
+    "system": "water"
+   },
+   {
+    "$dtId": "rcw-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "8.0 ha retirement-community development parcel; neighboring upslope land and the receiving channel are outside",
+    "period": "Three independent design-storm events (2-, 10- and 100-year, 24-h NRCS Type II), each accounted from storm start to t = 72 h; stock, flow and exchange IDs carry the event suffix",
+    "isEnvironment": true,
+    "stockIds": {
+     "rcw-s-pp-2yr": true,
+     "rcw-s-pp-10yr": true,
+     "rcw-s-pp-100yr": true,
+     "rcw-s-bio-2yr": true,
+     "rcw-s-bio-10yr": true,
+     "rcw-s-bio-100yr": true,
+     "rcw-s-basin-active-2yr": true,
+     "rcw-s-basin-active-10yr": true,
+     "rcw-s-basin-active-100yr": true,
+     "rcw-s-basin-pool": true
+    },
+    "flowIds": {
+     "rcw-f-runon-2yr": true,
+     "rcw-f-runon-10yr": true,
+     "rcw-f-runon-100yr": true,
+     "rcw-f-swale-basin-2yr": true,
+     "rcw-f-swale-basin-10yr": true,
+     "rcw-f-swale-basin-100yr": true,
+     "rcw-f-roof-bio-2yr": true,
+     "rcw-f-roof-bio-10yr": true,
+     "rcw-f-roof-bio-100yr": true,
+     "rcw-f-pave-bio-2yr": true,
+     "rcw-f-pave-bio-10yr": true,
+     "rcw-f-pave-bio-100yr": true,
+     "rcw-f-bio-basin-2yr": true,
+     "rcw-f-bio-basin-10yr": true,
+     "rcw-f-bio-basin-100yr": true,
+     "rcw-f-pp-basin-2yr": true,
+     "rcw-f-pp-basin-10yr": true,
+     "rcw-f-pp-basin-100yr": true,
+     "rcw-f-land-basin-2yr": true,
+     "rcw-f-land-basin-10yr": true,
+     "rcw-f-land-basin-100yr": true,
+     "rcw-f-basin-outlet-2yr": true,
+     "rcw-f-basin-outlet-10yr": true,
+     "rcw-f-basin-outlet-100yr": true,
+     "rcw-f-outlet-stream-2yr": true,
+     "rcw-f-outlet-stream-10yr": true,
+     "rcw-f-outlet-stream-100yr": true,
+     "rcw-f-basin-spill-2yr": true,
+     "rcw-f-basin-spill-10yr": true,
+     "rcw-f-basin-spill-100yr": true,
+     "rcw-f-spill-stream-2yr": true,
+     "rcw-f-spill-stream-10yr": true,
+     "rcw-f-spill-stream-100yr": true,
+     "rcw-p-runon-2yr": true,
+     "rcw-p-runon-10yr": true,
+     "rcw-p-runon-100yr": true,
+     "rcw-p-swale-basin-2yr": true,
+     "rcw-p-swale-basin-10yr": true,
+     "rcw-p-swale-basin-100yr": true,
+     "rcw-p-basin-outlet-2yr": true,
+     "rcw-p-basin-outlet-10yr": true,
+     "rcw-p-basin-outlet-100yr": true,
+     "rcw-p-outlet-stream-2yr": true,
+     "rcw-p-outlet-stream-10yr": true,
+     "rcw-p-outlet-stream-100yr": true
+    },
+    "boundarySystemDefinition": {
+     "water": {
+      "flowUnit": "m3/event",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+     }
+    }
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "rcw-flow-offsite-land-to-interceptor-swale",
+    "$sourceId": "rcw-offsite-land",
+    "$targetId": "rcw-interceptor-swale",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from offsite-land to interceptor-swale",
+    "system": "water",
+    "flow": {
+     "rcw-f-runon-2yr": {
+      "quantityName": "Off-site run-on volume, 2-year storm",
+      "displayName": "Run-on 2yr",
+      "value": 7866.656,
+      "unit": "m3/event"
+     },
+     "rcw-f-runon-10yr": {
+      "quantityName": "Off-site run-on volume, 10-year storm",
+      "displayName": "Run-on 10yr",
+      "value": 17057.534,
+      "unit": "m3/event"
+     },
+     "rcw-f-runon-100yr": {
+      "quantityName": "Off-site run-on volume, 100-year storm",
+      "displayName": "Run-on 100yr",
+      "value": 31510.95,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-interceptor-swale-to-basin",
+    "$sourceId": "rcw-interceptor-swale",
+    "$targetId": "rcw-basin",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from interceptor-swale to basin",
+    "system": "water",
+    "flow": {
+     "rcw-f-swale-basin-2yr": {
+      "quantityName": "Swale discharge to basin forebay, 2-year storm",
+      "displayName": "Swale to basin 2yr",
+      "value": 7924.362,
+      "unit": "m3/event"
+     },
+     "rcw-f-swale-basin-10yr": {
+      "quantityName": "Swale discharge to basin forebay, 10-year storm",
+      "displayName": "Swale to basin 10yr",
+      "value": 17184.483,
+      "unit": "m3/event"
+     },
+     "rcw-f-swale-basin-100yr": {
+      "quantityName": "Swale discharge to basin forebay, 100-year storm",
+      "displayName": "Swale to basin 100yr",
+      "value": 31747.595,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-roofs-to-bioretention",
+    "$sourceId": "rcw-roofs",
+    "$targetId": "rcw-bioretention",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from roofs to bioretention",
+    "system": "water",
+    "flow": {
+     "rcw-f-roof-bio-2yr": {
+      "quantityName": "Roof runoff to rain gardens, 2-year storm",
+      "displayName": "Roof runoff 2yr",
+      "value": 897.988,
+      "unit": "m3/event"
+     },
+     "rcw-f-roof-bio-10yr": {
+      "quantityName": "Roof runoff to rain gardens, 10-year storm",
+      "displayName": "Roof runoff 10yr",
+      "value": 1372.393,
+      "unit": "m3/event"
+     },
+     "rcw-f-roof-bio-100yr": {
+      "quantityName": "Roof runoff to rain gardens, 100-year storm",
+      "displayName": "Roof runoff 100yr",
+      "value": 2015.355,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-pavement-to-bioretention",
+    "$sourceId": "rcw-pavement",
+    "$targetId": "rcw-bioretention",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from pavement to bioretention",
+    "system": "water",
+    "flow": {
+     "rcw-f-pave-bio-2yr": {
+      "quantityName": "Road and drive runoff to rain gardens, 2-year storm",
+      "displayName": "Road runoff 2yr",
+      "value": 577.278,
+      "unit": "m3/event"
+     },
+     "rcw-f-pave-bio-10yr": {
+      "quantityName": "Road and drive runoff to rain gardens, 10-year storm",
+      "displayName": "Road runoff 10yr",
+      "value": 882.252,
+      "unit": "m3/event"
+     },
+     "rcw-f-pave-bio-100yr": {
+      "quantityName": "Road and drive runoff to rain gardens, 100-year storm",
+      "displayName": "Road runoff 100yr",
+      "value": 1295.585,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-bioretention-to-basin",
+    "$sourceId": "rcw-bioretention",
+    "$targetId": "rcw-basin",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from bioretention to basin",
+    "system": "water",
+    "flow": {
+     "rcw-f-bio-basin-2yr": {
+      "quantityName": "Rain-garden underdrain and overflow to basin, 2-year storm",
+      "displayName": "Rain garden outflow 2yr",
+      "value": 1179.44,
+      "unit": "m3/event"
+     },
+     "rcw-f-bio-basin-10yr": {
+      "quantityName": "Rain-garden underdrain and overflow to basin, 10-year storm",
+      "displayName": "Rain garden outflow 10yr",
+      "value": 2024.69,
+      "unit": "m3/event"
+     },
+     "rcw-f-bio-basin-100yr": {
+      "quantityName": "Rain-garden underdrain and overflow to basin, 100-year storm",
+      "displayName": "Rain garden outflow 100yr",
+      "value": 3177.337,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-permeable-pavement-to-basin",
+    "$sourceId": "rcw-permeable-pavement",
+    "$targetId": "rcw-basin",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from permeable-pavement to basin",
+    "system": "water",
+    "flow": {
+     "rcw-f-pp-basin-2yr": {
+      "quantityName": "Permeable pavement reservoir overflow to basin, 2-year storm",
+      "displayName": "Pavement overflow 2yr",
+      "value": 0.0,
+      "unit": "m3/event"
+     },
+     "rcw-f-pp-basin-10yr": {
+      "quantityName": "Permeable pavement reservoir overflow to basin, 10-year storm",
+      "displayName": "Pavement overflow 10yr",
+      "value": 0.0,
+      "unit": "m3/event"
+     },
+     "rcw-f-pp-basin-100yr": {
+      "quantityName": "Permeable pavement reservoir overflow to basin, 100-year storm",
+      "displayName": "Pavement overflow 100yr",
+      "value": 0.0,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-landscape-to-basin",
+    "$sourceId": "rcw-landscape",
+    "$targetId": "rcw-basin",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from landscape to basin",
+    "system": "water",
+    "flow": {
+     "rcw-f-land-basin-2yr": {
+      "quantityName": "Lawn and garden runoff to basin, 2-year storm",
+      "displayName": "Lawn runoff 2yr",
+      "value": 598.217,
+      "unit": "m3/event"
+     },
+     "rcw-f-land-basin-10yr": {
+      "quantityName": "Lawn and garden runoff to basin, 10-year storm",
+      "displayName": "Lawn runoff 10yr",
+      "value": 1316.038,
+      "unit": "m3/event"
+     },
+     "rcw-f-land-basin-100yr": {
+      "quantityName": "Lawn and garden runoff to basin, 100-year storm",
+      "displayName": "Lawn runoff 100yr",
+      "value": 2453.221,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-basin-to-outlet-structure",
+    "$sourceId": "rcw-basin",
+    "$targetId": "rcw-outlet-structure",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from basin to outlet-structure",
+    "system": "water",
+    "flow": {
+     "rcw-f-basin-outlet-2yr": {
+      "quantityName": "Basin release through outlet openings, 2-year storm",
+      "displayName": "Basin release 2yr",
+      "value": 10709.706,
+      "unit": "m3/event"
+     },
+     "rcw-f-basin-outlet-10yr": {
+      "quantityName": "Basin release through outlet openings, 10-year storm",
+      "displayName": "Basin release 10yr",
+      "value": 22025.336,
+      "unit": "m3/event"
+     },
+     "rcw-f-basin-outlet-100yr": {
+      "quantityName": "Basin release through outlet openings, 100-year storm",
+      "displayName": "Basin release 100yr",
+      "value": 39544.639,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-outlet-structure-to-receiving-stream",
+    "$sourceId": "rcw-outlet-structure",
+    "$targetId": "rcw-receiving-stream",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from outlet-structure to receiving-stream",
+    "system": "water",
+    "flow": {
+     "rcw-f-outlet-stream-2yr": {
+      "quantityName": "Controlled discharge to receiving channel, 2-year storm",
+      "displayName": "Site discharge 2yr",
+      "value": 10709.706,
+      "unit": "m3/event"
+     },
+     "rcw-f-outlet-stream-10yr": {
+      "quantityName": "Controlled discharge to receiving channel, 10-year storm",
+      "displayName": "Site discharge 10yr",
+      "value": 22025.336,
+      "unit": "m3/event"
+     },
+     "rcw-f-outlet-stream-100yr": {
+      "quantityName": "Controlled discharge to receiving channel, 100-year storm",
+      "displayName": "Site discharge 100yr",
+      "value": 39544.639,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-basin-to-spillway",
+    "$sourceId": "rcw-basin",
+    "$targetId": "rcw-spillway",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from basin to spillway",
+    "system": "water",
+    "flow": {
+     "rcw-f-basin-spill-2yr": {
+      "quantityName": "Basin overflow to emergency spillway, 2-year storm",
+      "displayName": "Spillway inflow 2yr",
+      "value": 0.0,
+      "unit": "m3/event"
+     },
+     "rcw-f-basin-spill-10yr": {
+      "quantityName": "Basin overflow to emergency spillway, 10-year storm",
+      "displayName": "Spillway inflow 10yr",
+      "value": 0.0,
+      "unit": "m3/event"
+     },
+     "rcw-f-basin-spill-100yr": {
+      "quantityName": "Basin overflow to emergency spillway, 100-year storm",
+      "displayName": "Spillway inflow 100yr",
+      "value": 0.0,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-flow-spillway-to-receiving-stream",
+    "$sourceId": "rcw-spillway",
+    "$targetId": "rcw-receiving-stream",
+    "$relationshipName": "flowsTo",
+    "name": "Stormwater volume from spillway to receiving-stream",
+    "system": "water",
+    "flow": {
+     "rcw-f-spill-stream-2yr": {
+      "quantityName": "Spillway discharge to receiving channel, 2-year storm",
+      "displayName": "Spillway flow 2yr",
+      "value": 0.0,
+      "unit": "m3/event"
+     },
+     "rcw-f-spill-stream-10yr": {
+      "quantityName": "Spillway discharge to receiving channel, 10-year storm",
+      "displayName": "Spillway flow 10yr",
+      "value": 0.0,
+      "unit": "m3/event"
+     },
+     "rcw-f-spill-stream-100yr": {
+      "quantityName": "Spillway discharge to receiving channel, 100-year storm",
+      "displayName": "Spillway flow 100yr",
+      "value": 0.0,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-peak-offsite-land-to-interceptor-swale",
+    "$sourceId": "rcw-offsite-land",
+    "$targetId": "rcw-interceptor-swale",
+    "$relationshipName": "flowsTo",
+    "name": "Peak flow rate from offsite-land to interceptor-swale",
+    "system": "water-peak-rate",
+    "flow": {
+     "rcw-p-runon-2yr": {
+      "quantityName": "Peak off-site run-on rate, 2-year storm",
+      "displayName": "Run-on peak 2yr",
+      "value": 1.348,
+      "unit": "m3/s"
+     },
+     "rcw-p-runon-10yr": {
+      "quantityName": "Peak off-site run-on rate, 10-year storm",
+      "displayName": "Run-on peak 10yr",
+      "value": 3.188,
+      "unit": "m3/s"
+     },
+     "rcw-p-runon-100yr": {
+      "quantityName": "Peak off-site run-on rate, 100-year storm",
+      "displayName": "Run-on peak 100yr",
+      "value": 6.045,
+      "unit": "m3/s"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-peak-interceptor-swale-to-basin",
+    "$sourceId": "rcw-interceptor-swale",
+    "$targetId": "rcw-basin",
+    "$relationshipName": "flowsTo",
+    "name": "Peak flow rate from interceptor-swale to basin",
+    "system": "water-peak-rate",
+    "flow": {
+     "rcw-p-swale-basin-2yr": {
+      "quantityName": "Peak swale discharge rate to basin, 2-year storm",
+      "displayName": "Swale peak 2yr",
+      "value": 1.352,
+      "unit": "m3/s"
+     },
+     "rcw-p-swale-basin-10yr": {
+      "quantityName": "Peak swale discharge rate to basin, 10-year storm",
+      "displayName": "Swale peak 10yr",
+      "value": 3.195,
+      "unit": "m3/s"
+     },
+     "rcw-p-swale-basin-100yr": {
+      "quantityName": "Peak swale discharge rate to basin, 100-year storm",
+      "displayName": "Swale peak 100yr",
+      "value": 6.059,
+      "unit": "m3/s"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-peak-basin-to-outlet-structure",
+    "$sourceId": "rcw-basin",
+    "$targetId": "rcw-outlet-structure",
+    "$relationshipName": "flowsTo",
+    "name": "Peak flow rate from basin to outlet-structure",
+    "system": "water-peak-rate",
+    "flow": {
+     "rcw-p-basin-outlet-2yr": {
+      "quantityName": "Peak basin release rate, 2-year storm",
+      "displayName": "Release peak 2yr",
+      "value": 0.615,
+      "unit": "m3/s"
+     },
+     "rcw-p-basin-outlet-10yr": {
+      "quantityName": "Peak basin release rate, 10-year storm",
+      "displayName": "Release peak 10yr",
+      "value": 1.227,
+      "unit": "m3/s"
+     },
+     "rcw-p-basin-outlet-100yr": {
+      "quantityName": "Peak basin release rate, 100-year storm",
+      "displayName": "Release peak 100yr",
+      "value": 2.013,
+      "unit": "m3/s"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-peak-outlet-structure-to-receiving-stream",
+    "$sourceId": "rcw-outlet-structure",
+    "$targetId": "rcw-receiving-stream",
+    "$relationshipName": "flowsTo",
+    "name": "Peak flow rate from outlet-structure to receiving-stream",
+    "system": "water-peak-rate",
+    "flow": {
+     "rcw-p-outlet-stream-2yr": {
+      "quantityName": "Peak post-development discharge at site outlet, 2-year storm (goal KPI)",
+      "displayName": "Outlet peak 2yr",
+      "value": 0.615,
+      "unit": "m3/s"
+     },
+     "rcw-p-outlet-stream-10yr": {
+      "quantityName": "Peak post-development discharge at site outlet, 10-year storm (goal KPI)",
+      "displayName": "Outlet peak 10yr",
+      "value": 1.227,
+      "unit": "m3/s"
+     },
+     "rcw-p-outlet-stream-100yr": {
+      "quantityName": "Peak post-development discharge at site outlet, 100-year storm (goal KPI)",
+      "displayName": "Outlet peak 100yr",
+      "value": 2.013,
+      "unit": "m3/s"
+     }
+    }
+   },
+   {
+    "$relationshipId": "rcw-contains-roofs",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-roofs",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "rcw-contains-pavement",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-pavement",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "rcw-contains-permeable-pavement",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-permeable-pavement",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "rcw-contains-landscape",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-landscape",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "rcw-contains-bioretention",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-bioretention",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "rcw-contains-interceptor-swale",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-interceptor-swale",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "rcw-contains-basin",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-basin",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "rcw-contains-outlet-structure",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-outlet-structure",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "rcw-contains-spillway",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-spillway",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "rcw-site-boundedby",
+    "$sourceId": "rcw-site",
+    "$targetId": "rcw-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-roofs-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on building roofs, 2-year storm",
+    "displayName": "Rain on roofs 2yr",
+    "value": 980.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-pavement-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on roads and drives, 2-year storm",
+    "displayName": "Rain on roads 2yr",
+    "value": 630.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-permeable-pavement-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-permeable-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on permeable pavement, 2-year storm",
+    "displayName": "Rain on perm. pavement 2yr",
+    "value": 420.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-landscape-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-landscape",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on lawns and gardens, 2-year storm",
+    "displayName": "Rain on lawns 2yr",
+    "value": 2177.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-bioretention-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-bioretention",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on rain gardens, 2-year storm",
+    "displayName": "Rain on rain gardens 2yr",
+    "value": 168.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-interceptor-swale-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-interceptor-swale",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on interceptor swale, 2-year storm",
+    "displayName": "Rain on swale 2yr",
+    "value": 210.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-basin-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-basin",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on detention basin, 2-year storm",
+    "displayName": "Rain on basin 2yr",
+    "value": 1015.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-roofs-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Roof wetting and evaporation loss, 2-year storm",
+    "displayName": "Roof wetting loss 2yr",
+    "value": 82.012,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-pavement-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Pavement depression storage and evaporation loss, 2-year storm",
+    "displayName": "Road wetting loss 2yr",
+    "value": 52.722,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-landscape-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-landscape",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Infiltration and interception on lawns and gardens, 2-year storm",
+    "displayName": "Lawn infiltration 2yr",
+    "value": 1578.783,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-swale-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-interceptor-swale",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Infiltration of direct rainfall on swale, 2-year storm",
+    "displayName": "Swale infiltration 2yr",
+    "value": 152.294,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-exf-bioretention-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-bioretention",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Rain-garden exfiltration to subsoil, 2-year storm",
+    "displayName": "Rain garden seepage 2yr",
+    "value": 424.226,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-exf-permeable-2yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-permeable-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Permeable pavement exfiltration to subsoil, 2-year storm",
+    "displayName": "Pavement seepage 2yr",
+    "value": 420.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-roofs-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on building roofs, 10-year storm",
+    "displayName": "Rain on roofs 10yr",
+    "value": 1456.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-pavement-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on roads and drives, 10-year storm",
+    "displayName": "Rain on roads 10yr",
+    "value": 936.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-permeable-pavement-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-permeable-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on permeable pavement, 10-year storm",
+    "displayName": "Rain on perm. pavement 10yr",
+    "value": 624.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-landscape-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-landscape",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on lawns and gardens, 10-year storm",
+    "displayName": "Rain on lawns 10yr",
+    "value": 3234.4,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-bioretention-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-bioretention",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on rain gardens, 10-year storm",
+    "displayName": "Rain on rain gardens 10yr",
+    "value": 249.6,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-interceptor-swale-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-interceptor-swale",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on interceptor swale, 10-year storm",
+    "displayName": "Rain on swale 10yr",
+    "value": 312.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-basin-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-basin",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on detention basin, 10-year storm",
+    "displayName": "Rain on basin 10yr",
+    "value": 1508.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-roofs-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Roof wetting and evaporation loss, 10-year storm",
+    "displayName": "Roof wetting loss 10yr",
+    "value": 83.607,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-pavement-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Pavement depression storage and evaporation loss, 10-year storm",
+    "displayName": "Road wetting loss 10yr",
+    "value": 53.748,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-landscape-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-landscape",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Infiltration and interception on lawns and gardens, 10-year storm",
+    "displayName": "Lawn infiltration 10yr",
+    "value": 1918.362,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-swale-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-interceptor-swale",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Infiltration of direct rainfall on swale, 10-year storm",
+    "displayName": "Swale infiltration 10yr",
+    "value": 185.051,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-exf-bioretention-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-bioretention",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Rain-garden exfiltration to subsoil, 10-year storm",
+    "displayName": "Rain garden seepage 10yr",
+    "value": 428.155,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-exf-permeable-10yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-permeable-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Permeable pavement exfiltration to subsoil, 10-year storm",
+    "displayName": "Pavement seepage 10yr",
+    "value": 624.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-roofs-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on building roofs, 100-year storm",
+    "displayName": "Rain on roofs 100yr",
+    "value": 2100.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-pavement-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on roads and drives, 100-year storm",
+    "displayName": "Rain on roads 100yr",
+    "value": 1350.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-permeable-pavement-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-permeable-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on permeable pavement, 100-year storm",
+    "displayName": "Rain on perm. pavement 100yr",
+    "value": 900.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-landscape-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-landscape",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on lawns and gardens, 100-year storm",
+    "displayName": "Rain on lawns 100yr",
+    "value": 4665.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-bioretention-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-bioretention",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on rain gardens, 100-year storm",
+    "displayName": "Rain on rain gardens 100yr",
+    "value": 360.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-interceptor-swale-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-interceptor-swale",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on interceptor swale, 100-year storm",
+    "displayName": "Rain on swale 100yr",
+    "value": 450.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-rain-basin-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-basin",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rainfall on detention basin, 100-year storm",
+    "displayName": "Rain on basin 100yr",
+    "value": 2175.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-roofs-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Roof wetting and evaporation loss, 100-year storm",
+    "displayName": "Roof wetting loss 100yr",
+    "value": 84.645,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-pavement-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Pavement depression storage and evaporation loss, 100-year storm",
+    "displayName": "Road wetting loss 100yr",
+    "value": 54.415,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-landscape-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-landscape",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Infiltration and interception on lawns and gardens, 100-year storm",
+    "displayName": "Lawn infiltration 100yr",
+    "value": 2211.779,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-loss-swale-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-interceptor-swale",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Infiltration of direct rainfall on swale, 100-year storm",
+    "displayName": "Swale infiltration 100yr",
+    "value": 213.355,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-exf-bioretention-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-bioretention",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Rain-garden exfiltration to subsoil, 100-year storm",
+    "displayName": "Rain garden seepage 100yr",
+    "value": 430.403,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "rcw-x-exf-permeable-100yr",
+    "$sourceId": "rcw-boundary",
+    "$targetId": "rcw-permeable-pavement",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Permeable pavement exfiltration to subsoil, 100-year storm",
+    "displayName": "Pavement seepage 100yr",
+    "value": 900.0,
+    "unit": "m3/event"
+   }
+  ]
+ }
+}

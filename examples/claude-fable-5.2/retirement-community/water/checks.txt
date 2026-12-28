@@ -1,0 +1,109 @@
+Checks for retirement-community water design  |  PASS 79  FAIL 3  INFO 5  INCOMPLETE 1  UNTESTED 8
+
+A. Export structure (local checks)
+  [PASS      ] model references exist in model.json -- 13 twins
+  [PASS      ] exactly one boundary twin -- 1
+  [PASS      ] twins use only declared properties
+  [PASS      ] display names <= 30 characters
+  [PASS      ] all numbers finite
+  [PASS      ] stock entries well formed, IDs unique -- 10 stocks
+  [PASS      ] relationship names valid -- 64 relationships
+  [PASS      ] relationship, stock and flow IDs unique; map entries well formed -- 45 flows
+  [PASS      ] relationship endpoints exist and are of the right kind
+  [PASS      ] containment has no cycles (single level under site twin) -- 9 contained assets
+  [PASS      ] container (site) twin carries no stocks or flows
+  [PASS      ] boundary lists every on-site stock -- 10
+  [PASS      ] boundary lists every flow with an end inside -- 45
+  [PASS      ] one boundarySystemDefinition entry for the requested system -- water: m3/event, m3, factor 1
+  [PASS      ] one unit per system
+  [PASS      ] every twin is a physical asset (reviewed by hand) -- Retirement site 8 ha, Neighboring land, Building roofs, Roads and drives, Permeable pavement, Lawns and gardens, Rain gardens, Interceptor swale, Detention basin, Outlet structure, Emergency spillway, Receiving channel
+
+B. Ledger and results agreement
+  [PASS      ] ledger values equal graph values (stocks, flows, exchanges) -- 10+45+39 records
+  [PASS      ] graph values equal results.json (spot check of KPI flows and basin stock)
+
+C. Physical and mathematical balance
+  [PASS      ] balance basin 2yr -- in 10717.0  out 10709.7  dStock 7.3  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance bioretention 2yr -- in 1643.3  out 1603.7  dStock 39.6  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance interceptor-swale 2yr -- in 8076.7  out 8076.7  dStock 0.0  residual -0.00 m3 (-0.000 %)
+  [PASS      ] balance landscape 2yr -- in 2177.0  out 2177.0  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance outlet-structure 2yr -- in 10709.7  out 10709.7  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance pavement 2yr -- in 630.0  out 630.0  dStock 0.0  residual -0.00 m3 (-0.000 %)
+  [PASS      ] balance permeable-pavement 2yr -- in 420.0  out 420.0  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance roofs 2yr -- in 980.0  out 980.0  dStock 0.0  residual -0.00 m3 (-0.000 %)
+  [PASS      ] boundary balance 2yr -- run-on 7866.7 + rain 5600.0 = discharge 10709.7 + losses 2710.0 + dStock 46.9; residual +0.00 m3
+  [PASS      ] off-site land balance 2yr (ledger record) -- rain 27315.7 - abstraction 19449.0 = run-on 7866.7; routed run-on 7866.7
+  [PASS      ] balance basin 10yr -- in 22033.2  out 22025.3  dStock 7.9  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance bioretention 10yr -- in 2504.2  out 2452.8  dStock 51.4  residual -0.00 m3 (-0.000 %)
+  [PASS      ] balance interceptor-swale 10yr -- in 17369.5  out 17369.5  dStock 0.0  residual -0.00 m3 (-0.000 %)
+  [PASS      ] balance landscape 10yr -- in 3234.4  out 3234.4  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance outlet-structure 10yr -- in 22025.3  out 22025.3  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance pavement 10yr -- in 936.0  out 936.0  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance permeable-pavement 10yr -- in 624.0  out 624.0  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance roofs 10yr -- in 1456.0  out 1456.0  dStock 0.0  residual -0.00 m3 (-0.000 %)
+  [PASS      ] boundary balance 10yr -- run-on 17057.5 + rain 8320.0 = discharge 22025.3 + losses 3292.9 + dStock 59.3; residual +0.00 m3
+  [PASS      ] off-site land balance 10yr (ledger record) -- rain 40583.3 - abstraction 23525.7 = run-on 17057.5; routed run-on 17057.5
+  [PASS      ] balance basin 100yr -- in 39553.2  out 39544.6  dStock 8.5  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance bioretention 100yr -- in 3670.9  out 3607.7  dStock 63.2  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance interceptor-swale 100yr -- in 31961.0  out 31961.0  dStock 0.0  residual -0.00 m3 (-0.000 %)
+  [PASS      ] balance landscape 100yr -- in 4665.0  out 4665.0  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance outlet-structure 100yr -- in 39544.6  out 39544.6  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance pavement 100yr -- in 1350.0  out 1350.0  dStock 0.0  residual -0.00 m3 (-0.000 %)
+  [PASS      ] balance permeable-pavement 100yr -- in 900.0  out 900.0  dStock 0.0  residual +0.00 m3 (+0.000 %)
+  [PASS      ] balance roofs 100yr -- in 2100.0  out 2100.0  dStock 0.0  residual -0.00 m3 (-0.000 %)
+  [PASS      ] boundary balance 100yr -- run-on 31511.0 + rain 12000.0 = discharge 39544.6 + losses 3894.6 + dStock 71.7; residual +0.00 m3
+  [PASS      ] off-site land balance 100yr (ledger record) -- rain 58533.6 - abstraction 27022.6 = run-on 31511.0; routed run-on 31511.0
+  [INCOMPLETE] balances exclude unresolved evaporation, seepage (ledger u1-u3) -- basin, swale and boundary balances close numerically but omit these unquantified losses
+  [PASS      ] time-step convergence (100-yr peak, 60 s vs 30 s) -- 2.0133 vs 2.0148 m3/s
+
+D. Goals
+  [PASS      ] GOAL 2yr: peak cut >= 53 % of 1.57 m3/s -- post 0.615 m3/s <= allowable 0.738; reduction 60.8 %
+  [PASS      ] GOAL 10yr: peak cut >= 64 % of 3.77 m3/s -- post 1.227 m3/s <= allowable 1.357; reduction 67.5 %
+  [PASS      ] GOAL 100yr: peak cut >= 69 % of 7.06 m3/s -- post 2.013 m3/s <= allowable 2.189; reduction 71.5 %
+
+E. Performance evidence and hydraulics
+  [PASS      ] predevelopment model reproduces stated peak 2yr (within 5 %) -- model 1.57 vs stated 1.57 m3/s
+  [PASS      ] predevelopment model reproduces stated peak 10yr (within 5 %) -- model 3.74 vs stated 3.77 m3/s
+  [PASS      ] predevelopment model reproduces stated peak 100yr (within 5 %) -- model 7.10 vs stated 7.06 m3/s
+  [PASS      ] peak basin storage vs TR-55 estimate 2yr (within 25 %) -- routed 3112 m3 vs TR-55 3327 m3 (-6 %)
+  [PASS      ] peak basin storage vs TR-55 estimate 10yr (within 25 %) -- routed 7781 m3 vs TR-55 7623 m3 (+2 %)
+  [PASS      ] peak basin storage vs TR-55 estimate 100yr (within 25 %) -- routed 15723 m3 vs TR-55 14745 m3 (+7 %)
+  [PASS      ] goal holds with rain gardens and permeable pavement offline 2yr -- post 0.701 <= 0.738 m3/s, depth 0.47 m
+  [PASS      ] goal holds with rain gardens and permeable pavement offline 10yr -- post 1.290 <= 1.357 m3/s, depth 1.00 m
+  [PASS      ] goal holds with rain gardens and permeable pavement offline 100yr -- post 2.080 <= 2.189 m3/s, depth 1.80 m
+  [FAIL      ] stress test beyond brief: +15 % rainfall 2yr -- post 0.797 vs allowable 0.738 m3/s, depth 0.55 m, spill 0.00 m3/s
+  [FAIL      ] stress test beyond brief: +15 % rainfall 10yr -- post 1.479 vs allowable 1.357 m3/s, depth 1.20 m, spill 0.00 m3/s
+  [FAIL      ] stress test beyond brief: +15 % rainfall 100yr -- post 3.629 vs allowable 2.189 m3/s, depth 2.02 m, spill 1.32 m3/s
+  [PASS      ] 100-yr storm with outlet fully blocked stays below berm (freeboard >= 0.30 m) -- level 2.13 m, berm 2.55 m, spillway peak 3.49 m3/s
+  [PASS      ] no spillway flow in the three design storms
+  [PASS      ] outlet barrel capacity >= 100-yr release (LID offline) -- 2.89 >= 2.08 m3/s
+  [PASS      ] swale carries 100-yr run-on with 0.30 m freeboard -- depth 0.69 m of 1.10 m
+  [PASS      ] swale velocity <= 1.5 m/s and subcritical -- 1.14 m/s, Fr 0.51
+  [PASS      ] basin back within 0.05 m of pool level <= 48 h after rain ends 2yr -- 3.6 h
+  [PASS      ] basin back within 0.05 m of pool level <= 48 h after rain ends 10yr -- 4.5 h
+  [PASS      ] basin back within 0.05 m of pool level <= 48 h after rain ends 100yr -- 5.1 h
+  [PASS      ] rain gardens hold >= 25 mm over contributing roofs and roads -- 46 mm
+  [PASS      ] rain-garden ponding drains <= 24 h; sump and pavement reservoir <= 72 h -- 8 h, 48 h, 56 h
+  [PASS      ] permeable pavement reservoir does not overflow in the 100-yr storm -- peak 575 of 840 m3
+
+F. Spatial, social, economic and environmental
+  [PASS      ] land allocation sums to 8 ha -- roofs 14000, pavement 9000, permeable 6000, bioretention 2400, swale 3000, basin_parcel 14500, landscape 31100
+  [PASS      ] basin footprint incl. 3 m access strip fits its parcel -- 13612 <= 14500 m2
+  [PASS      ] swale footprint fits its allocation -- 2967 <= 3000 m2
+  [INFO      ] land dedicated to stormwater (basin, swale, rain gardens) -- 19900 m2 = 24.9 % of site; no limit given
+  [PASS      ] safety: basin side slopes no steeper than 4:1 -- 4:1
+  [PASS      ] safety: 100-yr flood depth above pool <= 1.8 m (design limit set here) -- 1.74 m (1.80 m LID offline)
+  [PASS      ] safety: 2-yr flood depth above pool <= 0.6 m -- 0.39 m
+  [PASS      ] safety: rain-garden ponding <= 0.20 m, wetland pool mean depth <= 0.5 m -- 0.2 m, 0.45 m
+  [INFO      ] economic: capital cost (order of magnitude, assumed rates) -- USD 2.89 M incl. 30 % soft cost; O&M USD 67 k/yr; no budget given
+  [INFO      ] environment: site-generated discharge volume vs predevelopment 2yr -- post 2843 m3 vs pre 1613 m3 (+76 %); volume is not a stated goal
+  [INFO      ] environment: site-generated discharge volume vs predevelopment 10yr -- post 4968 m3 vs pre 3497 m3 (+42 %); volume is not a stated goal
+  [INFO      ] environment: site-generated discharge volume vs predevelopment 100yr -- post 8034 m3 vs pre 6460 m3 (+24 %); volume is not a stated goal
+  [UNTESTED  ] downstream channel capacity, erosion and tailwater
+  [UNTESTED  ] snowmelt, rain-on-snow and frozen-ground run-on from neighboring land
+  [UNTESTED  ] annual water balance of the permanent pool; continuous simulation
+  [UNTESTED  ] chloride (de-icing salt), temperature and pollutant removal
+  [UNTESTED  ] soils, groundwater depth, embankment stability, dam-safety classification
+  [UNTESTED  ] path grades and accessibility around the basin; resident acceptance
+  [UNTESTED  ] official DTDL parser validation
+  [UNTESTED  ] import into Azure Digital Twins Explorer
