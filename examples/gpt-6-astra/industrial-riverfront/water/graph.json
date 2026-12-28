@@ -1,0 +1,1379 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "irw-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Proposed 14-hectare former industrial riverfront site assembly",
+        "displayName": "Riverfront site",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "irw-river-intake",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Upstream river reach supplying pumped abstraction; no river inventory estimated",
+        "displayName": "River intake reach",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "irw-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered screen, equalization, coagulation-lamella, aerated biofilter, granular carbon and UV assembly",
+        "displayName": "Treatment plant",
+        "system": "water",
+        "stock": {
+          "irw-s44": {
+            "quantityName": "water inventory",
+            "displayName": "Water inventory",
+            "opening": 600.0,
+            "closing": 600.0,
+            "unit": "m3"
+          },
+          "irw-s45": {
+            "quantityName": "cod inventory",
+            "displayName": "Cod inventory",
+            "opening": 8.4,
+            "closing": 8.4,
+            "unit": "kg"
+          },
+          "irw-s46": {
+            "quantityName": "nitrogen inventory",
+            "displayName": "Nitrogen inventory",
+            "opening": 1.68,
+            "closing": 1.68,
+            "unit": "kg"
+          },
+          "irw-s47": {
+            "quantityName": "phosphorus inventory",
+            "displayName": "Phosphorus inventory",
+            "opening": 0.08400000000000002,
+            "closing": 0.08400000000000002,
+            "unit": "kg"
+          },
+          "irw-s48": {
+            "quantityName": "ammonia_n inventory",
+            "displayName": "Ammonia_N inventory",
+            "opening": 0.24,
+            "closing": 0.24,
+            "unit": "kg"
+          },
+          "irw-s49": {
+            "quantityName": "oxygen inventory",
+            "displayName": "Oxygen inventory",
+            "opening": 3.6,
+            "closing": 3.6,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "irw-wetland",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "8000 m2 lined subsurface polishing wetland with replaceable phosphorus media and outlet aeration",
+        "displayName": "Lined wetland",
+        "system": "water",
+        "stock": {
+          "irw-s50": {
+            "quantityName": "water inventory",
+            "displayName": "Water inventory",
+            "opening": 1920.0,
+            "closing": 1920.0,
+            "unit": "m3"
+          },
+          "irw-s51": {
+            "quantityName": "cod inventory",
+            "displayName": "Cod inventory",
+            "opening": 23.04,
+            "closing": 23.04,
+            "unit": "kg"
+          },
+          "irw-s52": {
+            "quantityName": "nitrogen inventory",
+            "displayName": "Nitrogen inventory",
+            "opening": 5.458707692307692,
+            "closing": 5.458707692307692,
+            "unit": "kg"
+          },
+          "irw-s53": {
+            "quantityName": "phosphorus inventory",
+            "displayName": "Phosphorus inventory",
+            "opening": 0.21834830769230773,
+            "closing": 0.21834830769230773,
+            "unit": "kg"
+          },
+          "irw-s54": {
+            "quantityName": "ammonia_n inventory",
+            "displayName": "Ammonia_N inventory",
+            "opening": 0.672,
+            "closing": 0.672,
+            "unit": "kg"
+          },
+          "irw-s55": {
+            "quantityName": "oxygen inventory",
+            "displayName": "Oxygen inventory",
+            "opening": 12.48,
+            "closing": 12.48,
+            "unit": "kg"
+          },
+          "irw-s62": {
+            "quantityName": "phosphorus inventory",
+            "displayName": "Captured phosphorus",
+            "opening": 0.0,
+            "closing": 0.06652799999999998,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "irw-basin",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered 120 m3 verification and isolation basin with sensors and controlled discharge",
+        "displayName": "Verification basin",
+        "system": "water",
+        "stock": {
+          "irw-s56": {
+            "quantityName": "water inventory",
+            "displayName": "Water inventory",
+            "opening": 120.0,
+            "closing": 120.0,
+            "unit": "m3"
+          },
+          "irw-s57": {
+            "quantityName": "cod inventory",
+            "displayName": "Cod inventory",
+            "opening": 1.44,
+            "closing": 1.44,
+            "unit": "kg"
+          },
+          "irw-s58": {
+            "quantityName": "nitrogen inventory",
+            "displayName": "Nitrogen inventory",
+            "opening": 0.3411692307692307,
+            "closing": 0.3411692307692307,
+            "unit": "kg"
+          },
+          "irw-s59": {
+            "quantityName": "phosphorus inventory",
+            "displayName": "Phosphorus inventory",
+            "opening": 0.013646769230769233,
+            "closing": 0.013646769230769233,
+            "unit": "kg"
+          },
+          "irw-s60": {
+            "quantityName": "ammonia_n inventory",
+            "displayName": "Ammonia_N inventory",
+            "opening": 0.042,
+            "closing": 0.042,
+            "unit": "kg"
+          },
+          "irw-s61": {
+            "quantityName": "oxygen inventory",
+            "displayName": "Oxygen inventory",
+            "opening": 0.78,
+            "closing": 0.78,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "irw-sludge",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered 48 m3 mixed sludge/backwash holding tank, daily 24 m3 export",
+        "displayName": "Sludge buffer",
+        "system": "water",
+        "stock": {
+          "irw-s63": {
+            "quantityName": "water inventory",
+            "displayName": "Residual water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          },
+          "irw-s64": {
+            "quantityName": "cod inventory",
+            "displayName": "Cod residual",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "kg"
+          },
+          "irw-s65": {
+            "quantityName": "nitrogen inventory",
+            "displayName": "Nitrogen residual",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "kg"
+          },
+          "irw-s66": {
+            "quantityName": "phosphorus inventory",
+            "displayName": "Phosphorus residual",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "kg"
+          },
+          "irw-s67": {
+            "quantityName": "ammonia_n inventory",
+            "displayName": "Ammonia_N residual",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "kg"
+          },
+          "irw-s68": {
+            "quantityName": "oxygen inventory",
+            "displayName": "Oxygen residual",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "irw-receiving",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Downstream river receiving treated water, only released after quality verification",
+        "displayName": "Receiving river reach",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "irw-hauler",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Off-site licensed liquid residuals tanker and treatment dependency; acceptance unconfirmed",
+        "displayName": "Waste tanker",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "irw-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Off-site electricity connection supplying plant and wetland equipment",
+        "displayName": "Grid connection",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "irw-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "14 ha former industrial riverfront; plant, lined wetland, verification basin and sludge buffer on site; river reaches, grid and waste treatment off site",
+        "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+        "isEnvironment": true,
+        "stockIds": {
+          "irw-s44": true,
+          "irw-s45": true,
+          "irw-s46": true,
+          "irw-s47": true,
+          "irw-s48": true,
+          "irw-s49": true,
+          "irw-s50": true,
+          "irw-s51": true,
+          "irw-s52": true,
+          "irw-s53": true,
+          "irw-s54": true,
+          "irw-s55": true,
+          "irw-s56": true,
+          "irw-s57": true,
+          "irw-s58": true,
+          "irw-s59": true,
+          "irw-s60": true,
+          "irw-s61": true,
+          "irw-s62": true,
+          "irw-s63": true,
+          "irw-s64": true,
+          "irw-s65": true,
+          "irw-s66": true,
+          "irw-s67": true,
+          "irw-s68": true
+        },
+        "flowIds": {
+          "irw-f1": true,
+          "irw-f2": true,
+          "irw-f3": true,
+          "irw-f4": true,
+          "irw-f5": true,
+          "irw-f6": true,
+          "irw-f8": true,
+          "irw-f9": true,
+          "irw-f10": true,
+          "irw-f11": true,
+          "irw-f12": true,
+          "irw-f13": true,
+          "irw-f14": true,
+          "irw-f15": true,
+          "irw-f16": true,
+          "irw-f17": true,
+          "irw-f18": true,
+          "irw-f19": true,
+          "irw-f20": true,
+          "irw-f21": true,
+          "irw-f22": true,
+          "irw-f23": true,
+          "irw-f24": true,
+          "irw-f25": true,
+          "irw-f26": true,
+          "irw-f27": true,
+          "irw-f28": true,
+          "irw-f29": true,
+          "irw-f30": true,
+          "irw-f31": true,
+          "irw-f32": true,
+          "irw-f33": true,
+          "irw-f34": true,
+          "irw-f35": true,
+          "irw-f36": true,
+          "irw-f37": true,
+          "irw-f40": true,
+          "irw-f42": true
+        },
+        "boundarySystemDefinition": {
+          "water": {
+            "flowUnit": "m3/day",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "irw-r1",
+        "$sourceId": "irw-site",
+        "$targetId": "irw-plant",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "irw-r2",
+        "$sourceId": "irw-site",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "irw-r3",
+        "$sourceId": "irw-site",
+        "$targetId": "irw-basin",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "irw-r4",
+        "$sourceId": "irw-site",
+        "$targetId": "irw-sludge",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "irw-r5",
+        "$sourceId": "irw-site",
+        "$targetId": "irw-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "irw-r6",
+        "$sourceId": "irw-river-intake",
+        "$targetId": "irw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "water transfer",
+        "system": "water",
+        "flow": {
+          "irw-f1": {
+            "quantityName": "water transfer",
+            "displayName": "Water",
+            "value": 2400.0,
+            "unit": "m3/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r7",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "flowsTo",
+        "name": "water transfer",
+        "system": "water",
+        "flow": {
+          "irw-f2": {
+            "quantityName": "water transfer",
+            "displayName": "Water",
+            "value": 2376.0,
+            "unit": "m3/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r8",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "water transfer",
+        "system": "water",
+        "flow": {
+          "irw-f3": {
+            "quantityName": "water transfer",
+            "displayName": "Water",
+            "value": 24.0,
+            "unit": "m3/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r9",
+        "$sourceId": "irw-wetland",
+        "$targetId": "irw-basin",
+        "$relationshipName": "flowsTo",
+        "name": "water transfer",
+        "system": "water",
+        "flow": {
+          "irw-f4": {
+            "quantityName": "water transfer",
+            "displayName": "Water",
+            "value": 2340.0,
+            "unit": "m3/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r10",
+        "$sourceId": "irw-basin",
+        "$targetId": "irw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "water transfer",
+        "system": "water",
+        "flow": {
+          "irw-f5": {
+            "quantityName": "water transfer",
+            "displayName": "Water",
+            "value": 2340.0,
+            "unit": "m3/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r11",
+        "$sourceId": "irw-sludge",
+        "$targetId": "irw-hauler",
+        "$relationshipName": "flowsTo",
+        "name": "water transfer",
+        "system": "water",
+        "flow": {
+          "irw-f6": {
+            "quantityName": "water transfer",
+            "displayName": "Water",
+            "value": 24.0,
+            "unit": "m3/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r12",
+        "$sourceId": "irw-boundary",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "water environmental transfer",
+        "displayName": "Evapotranspiration",
+        "value": 36.0,
+        "unit": "m3/day"
+      },
+      {
+        "$relationshipId": "irw-r13",
+        "$sourceId": "irw-river-intake",
+        "$targetId": "irw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "cod transfer",
+        "system": "cod",
+        "flow": {
+          "irw-f8": {
+            "quantityName": "cod transfer",
+            "displayName": "Cod",
+            "value": 96.0,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r14",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "flowsTo",
+        "name": "cod transfer",
+        "system": "cod",
+        "flow": {
+          "irw-f9": {
+            "quantityName": "cod transfer",
+            "displayName": "Cod",
+            "value": 33.264,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r15",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "cod transfer",
+        "system": "cod",
+        "flow": {
+          "irw-f10": {
+            "quantityName": "cod transfer",
+            "displayName": "Cod",
+            "value": 12.0,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r16",
+        "$sourceId": "irw-wetland",
+        "$targetId": "irw-basin",
+        "$relationshipName": "flowsTo",
+        "name": "cod transfer",
+        "system": "cod",
+        "flow": {
+          "irw-f11": {
+            "quantityName": "cod transfer",
+            "displayName": "Cod",
+            "value": 28.08,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r17",
+        "$sourceId": "irw-basin",
+        "$targetId": "irw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "cod transfer",
+        "system": "cod",
+        "flow": {
+          "irw-f12": {
+            "quantityName": "cod transfer",
+            "displayName": "Cod",
+            "value": 28.08,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r18",
+        "$sourceId": "irw-sludge",
+        "$targetId": "irw-hauler",
+        "$relationshipName": "flowsTo",
+        "name": "cod transfer",
+        "system": "cod",
+        "flow": {
+          "irw-f13": {
+            "quantityName": "cod transfer",
+            "displayName": "Cod",
+            "value": 12.0,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r19",
+        "$sourceId": "irw-river-intake",
+        "$targetId": "irw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "nitrogen transfer",
+        "system": "nitrogen",
+        "flow": {
+          "irw-f14": {
+            "quantityName": "nitrogen transfer",
+            "displayName": "Nitrogen",
+            "value": 7.2,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r20",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "flowsTo",
+        "name": "nitrogen transfer",
+        "system": "nitrogen",
+        "flow": {
+          "irw-f15": {
+            "quantityName": "nitrogen transfer",
+            "displayName": "Nitrogen",
+            "value": 6.652799999999999,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r21",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "nitrogen transfer",
+        "system": "nitrogen",
+        "flow": {
+          "irw-f16": {
+            "quantityName": "nitrogen transfer",
+            "displayName": "Nitrogen",
+            "value": 0.547200000000001,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r22",
+        "$sourceId": "irw-wetland",
+        "$targetId": "irw-basin",
+        "$relationshipName": "flowsTo",
+        "name": "nitrogen transfer",
+        "system": "nitrogen",
+        "flow": {
+          "irw-f17": {
+            "quantityName": "nitrogen transfer",
+            "displayName": "Nitrogen",
+            "value": 6.652799999999999,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r23",
+        "$sourceId": "irw-basin",
+        "$targetId": "irw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "nitrogen transfer",
+        "system": "nitrogen",
+        "flow": {
+          "irw-f18": {
+            "quantityName": "nitrogen transfer",
+            "displayName": "Nitrogen",
+            "value": 6.652799999999999,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r24",
+        "$sourceId": "irw-sludge",
+        "$targetId": "irw-hauler",
+        "$relationshipName": "flowsTo",
+        "name": "nitrogen transfer",
+        "system": "nitrogen",
+        "flow": {
+          "irw-f19": {
+            "quantityName": "nitrogen transfer",
+            "displayName": "Nitrogen",
+            "value": 0.547200000000001,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r25",
+        "$sourceId": "irw-river-intake",
+        "$targetId": "irw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "phosphorus transfer",
+        "system": "phosphorus",
+        "flow": {
+          "irw-f20": {
+            "quantityName": "phosphorus transfer",
+            "displayName": "Phosphorus",
+            "value": 0.96,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r26",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "flowsTo",
+        "name": "phosphorus transfer",
+        "system": "phosphorus",
+        "flow": {
+          "irw-f21": {
+            "quantityName": "phosphorus transfer",
+            "displayName": "Phosphorus",
+            "value": 0.33264000000000005,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r27",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "phosphorus transfer",
+        "system": "phosphorus",
+        "flow": {
+          "irw-f22": {
+            "quantityName": "phosphorus transfer",
+            "displayName": "Phosphorus",
+            "value": 0.6273599999999999,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r28",
+        "$sourceId": "irw-wetland",
+        "$targetId": "irw-basin",
+        "$relationshipName": "flowsTo",
+        "name": "phosphorus transfer",
+        "system": "phosphorus",
+        "flow": {
+          "irw-f23": {
+            "quantityName": "phosphorus transfer",
+            "displayName": "Phosphorus",
+            "value": 0.26611200000000007,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r29",
+        "$sourceId": "irw-basin",
+        "$targetId": "irw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "phosphorus transfer",
+        "system": "phosphorus",
+        "flow": {
+          "irw-f24": {
+            "quantityName": "phosphorus transfer",
+            "displayName": "Phosphorus",
+            "value": 0.26611200000000007,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r30",
+        "$sourceId": "irw-sludge",
+        "$targetId": "irw-hauler",
+        "$relationshipName": "flowsTo",
+        "name": "phosphorus transfer",
+        "system": "phosphorus",
+        "flow": {
+          "irw-f25": {
+            "quantityName": "phosphorus transfer",
+            "displayName": "Phosphorus",
+            "value": 0.6273599999999999,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r31",
+        "$sourceId": "irw-river-intake",
+        "$targetId": "irw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "ammonia_n transfer",
+        "system": "ammonia_n",
+        "flow": {
+          "irw-f26": {
+            "quantityName": "ammonia_n transfer",
+            "displayName": "Ammonia N",
+            "value": 4.8,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r32",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "flowsTo",
+        "name": "ammonia_n transfer",
+        "system": "ammonia_n",
+        "flow": {
+          "irw-f27": {
+            "quantityName": "ammonia_n transfer",
+            "displayName": "Ammonia N",
+            "value": 0.9504000000000001,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r33",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "ammonia_n transfer",
+        "system": "ammonia_n",
+        "flow": {
+          "irw-f28": {
+            "quantityName": "ammonia_n transfer",
+            "displayName": "Ammonia N",
+            "value": 0.048,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r34",
+        "$sourceId": "irw-wetland",
+        "$targetId": "irw-basin",
+        "$relationshipName": "flowsTo",
+        "name": "ammonia_n transfer",
+        "system": "ammonia_n",
+        "flow": {
+          "irw-f29": {
+            "quantityName": "ammonia_n transfer",
+            "displayName": "Ammonia N",
+            "value": 0.819,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r35",
+        "$sourceId": "irw-basin",
+        "$targetId": "irw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "ammonia_n transfer",
+        "system": "ammonia_n",
+        "flow": {
+          "irw-f30": {
+            "quantityName": "ammonia_n transfer",
+            "displayName": "Ammonia N",
+            "value": 0.819,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r36",
+        "$sourceId": "irw-sludge",
+        "$targetId": "irw-hauler",
+        "$relationshipName": "flowsTo",
+        "name": "ammonia_n transfer",
+        "system": "ammonia_n",
+        "flow": {
+          "irw-f31": {
+            "quantityName": "ammonia_n transfer",
+            "displayName": "Ammonia N",
+            "value": 0.048,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r37",
+        "$sourceId": "irw-river-intake",
+        "$targetId": "irw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "oxygen transfer",
+        "system": "oxygen",
+        "flow": {
+          "irw-f32": {
+            "quantityName": "oxygen transfer",
+            "displayName": "Oxygen",
+            "value": 4.8,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r38",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "flowsTo",
+        "name": "oxygen transfer",
+        "system": "oxygen",
+        "flow": {
+          "irw-f33": {
+            "quantityName": "oxygen transfer",
+            "displayName": "Oxygen",
+            "value": 14.256,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r39",
+        "$sourceId": "irw-plant",
+        "$targetId": "irw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "oxygen transfer",
+        "system": "oxygen",
+        "flow": {
+          "irw-f34": {
+            "quantityName": "oxygen transfer",
+            "displayName": "Oxygen",
+            "value": 0.048,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r40",
+        "$sourceId": "irw-wetland",
+        "$targetId": "irw-basin",
+        "$relationshipName": "flowsTo",
+        "name": "oxygen transfer",
+        "system": "oxygen",
+        "flow": {
+          "irw-f35": {
+            "quantityName": "oxygen transfer",
+            "displayName": "Oxygen",
+            "value": 15.21,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r41",
+        "$sourceId": "irw-basin",
+        "$targetId": "irw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "oxygen transfer",
+        "system": "oxygen",
+        "flow": {
+          "irw-f36": {
+            "quantityName": "oxygen transfer",
+            "displayName": "Oxygen",
+            "value": 15.21,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r42",
+        "$sourceId": "irw-sludge",
+        "$targetId": "irw-hauler",
+        "$relationshipName": "flowsTo",
+        "name": "oxygen transfer",
+        "system": "oxygen",
+        "flow": {
+          "irw-f37": {
+            "quantityName": "oxygen transfer",
+            "displayName": "Oxygen",
+            "value": 0.048,
+            "unit": "kg/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r43",
+        "$sourceId": "irw-boundary",
+        "$targetId": "irw-plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "oxygen",
+        "quantityName": "oxygen environmental transfer",
+        "displayName": "Absorbed oxygen",
+        "value": 77.613312,
+        "unit": "kg/day"
+      },
+      {
+        "$relationshipId": "irw-r44",
+        "$sourceId": "irw-boundary",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "oxygen",
+        "quantityName": "oxygen environmental transfer",
+        "displayName": "Absorbed oxygen",
+        "value": 6.738498000000007,
+        "unit": "kg/day"
+      },
+      {
+        "$relationshipId": "irw-r45",
+        "$sourceId": "irw-grid",
+        "$targetId": "irw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "electricity transfer",
+        "system": "electricity",
+        "flow": {
+          "irw-f40": {
+            "quantityName": "electricity transfer",
+            "displayName": "Electricity",
+            "value": 1080.0,
+            "unit": "kWh/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r46",
+        "$sourceId": "irw-boundary",
+        "$targetId": "irw-plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "heat",
+        "quantityName": "heat environmental transfer",
+        "displayName": "Dissipated energy",
+        "value": 1080.0,
+        "unit": "kWh/day"
+      },
+      {
+        "$relationshipId": "irw-r47",
+        "$sourceId": "irw-grid",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "flowsTo",
+        "name": "electricity transfer",
+        "system": "electricity",
+        "flow": {
+          "irw-f42": {
+            "quantityName": "electricity transfer",
+            "displayName": "Electricity",
+            "value": 120.0,
+            "unit": "kWh/day"
+          }
+        }
+      },
+      {
+        "$relationshipId": "irw-r48",
+        "$sourceId": "irw-boundary",
+        "$targetId": "irw-wetland",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "heat",
+        "quantityName": "heat environmental transfer",
+        "displayName": "Dissipated energy",
+        "value": 120.0,
+        "unit": "kWh/day"
+      }
+    ]
+  }
+}

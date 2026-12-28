@@ -1,0 +1,168 @@
+{
+  "hydraulics": {
+    "intake_m3_day": 2400.0,
+    "sludge_export_m3_day": 24.0,
+    "wetland_feed_m3_day": 2376.0,
+    "ET_m3_day": 36.0,
+    "outfall_m3_day": 2340.0,
+    "net_return_fraction": 0.975,
+    "water_boundary_residual_m3_day": 0.0,
+    "plant_nominal_HRT_h": 6.0,
+    "wetland_HRT_h": 19.393939393939394,
+    "wetland_HLR_m_day": 0.297,
+    "verification_HRT_h": 1.2307692307692308,
+    "equalization_at_max_intake_h": 3.0
+  },
+  "loads_kg_day": {
+    "influent": {
+      "cod": 96.0,
+      "nitrogen": 7.2,
+      "phosphorus": 0.96,
+      "ammonia_n": 4.8,
+      "oxygen": 4.8
+    },
+    "plant_outlet": {
+      "cod": 33.264,
+      "nitrogen": 6.652799999999999,
+      "phosphorus": 0.33264000000000005,
+      "ammonia_n": 0.9504000000000001,
+      "oxygen": 14.256
+    },
+    "outfall": {
+      "cod": 28.08,
+      "nitrogen": 6.652799999999999,
+      "phosphorus": 0.26611200000000007,
+      "ammonia_n": 0.819,
+      "oxygen": 15.21
+    },
+    "sludge": {
+      "cod": 12.0,
+      "nitrogen": 0.547200000000001,
+      "phosphorus": 0.6273599999999999,
+      "ammonia_n": 0.048,
+      "oxygen": 0.048
+    }
+  },
+  "outfallConcentrations_mgL": {
+    "cod": 12.0,
+    "nitrogen": 2.843076923076923,
+    "phosphorus": 0.11372307692307695,
+    "ammonia_n": 0.35,
+    "oxygen": 6.5
+  },
+  "reactions": [
+    {
+      "id": "irw-rx1",
+      "asset": "irw-plant",
+      "system": "cod",
+      "displayName": "cod reaction",
+      "sink": 50.736,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "COD-equivalent destruction; not carbon mass exported to atmosphere"
+    },
+    {
+      "id": "irw-rx2",
+      "asset": "irw-wetland",
+      "system": "cod",
+      "displayName": "cod reaction",
+      "sink": 5.184000000000005,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "COD-equivalent destruction; nonconservative analytical quantity"
+    },
+    {
+      "id": "irw-rx3",
+      "asset": "irw-plant",
+      "system": "ammonia_n",
+      "displayName": "ammonia_n reaction",
+      "sink": 3.8015999999999996,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Conversion to oxidized N; total N conserved separately, no denitrification credited"
+    },
+    {
+      "id": "irw-rx4",
+      "asset": "irw-wetland",
+      "system": "ammonia_n",
+      "displayName": "ammonia_n reaction",
+      "sink": 0.13140000000000018,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Conversion to oxidized N; no total-N removal credited"
+    },
+    {
+      "id": "irw-rx5",
+      "asset": "irw-plant",
+      "system": "oxygen",
+      "displayName": "oxygen reaction",
+      "sink": 68.10931199999999,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Oxygen consumption assumes 1 kg O2/kg destroyed COD and 4.57 kg O2/kg nitrified ammonia-N"
+    },
+    {
+      "id": "irw-rx6",
+      "asset": "irw-wetland",
+      "system": "oxygen",
+      "displayName": "oxygen reaction",
+      "sink": 5.7844980000000055,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Same simplified stoichiometry; biomass-yield effects unresolved"
+    }
+  ],
+  "oxygenTransfer_kg_day": {
+    "plant": 77.613312,
+    "wetland": 6.738498000000007,
+    "total": 84.35181
+  },
+  "performanceChecks": {
+    "COD": {
+      "value": 12.0,
+      "limit": 15.0,
+      "unit": "mg/L",
+      "status": "conditional_pass"
+    },
+    "ammonia_N": {
+      "value": 0.35,
+      "limit": 0.5,
+      "unit": "mg/L",
+      "status": "conditional_pass"
+    },
+    "TP": {
+      "value": 0.11372307692307695,
+      "limit": 0.1,
+      "unit": "mg/L",
+      "status": "fail"
+    },
+    "DO": {
+      "value": 6.5,
+      "minimum": 6.0,
+      "unit": "mg/L",
+      "status": "conditional_pass"
+    },
+    "full_Grade_II": {
+      "status": "unproven_and_screened_TP_fails"
+    }
+  },
+  "phosphorus": {
+    "captured_increment_kg_day": 0.06652799999999998,
+    "boundary_residual_kg_day": 0.0,
+    "shortfall_kg_day": 0.03211200000000006,
+    "minimum_wetland_capture_fraction_for_target": 0.29653679653679654
+  },
+  "area_m2": {
+    "treatment_buildings_and_service_yard": 3000,
+    "lined_wetland": 8000,
+    "monitoring_and_buffer_zone": 2000,
+    "remaining_site": 127000
+  },
+  "equations": [
+    "L (kg/day) = Q (m3/day) * C (mg/L) / 1000",
+    "closing - opening = inflows - outflows - reaction sinks over one day",
+    "COD is kg oxygen-demand equivalent; not kg elemental carbon",
+    "Total N and ammonia-N are overlapping metrics and must never be added",
+    "Absorbed O2 = COD destruction + 4.57 * nitrified ammonia-N + aqueous O2 out - aqueous O2 in"
+  ]
+}

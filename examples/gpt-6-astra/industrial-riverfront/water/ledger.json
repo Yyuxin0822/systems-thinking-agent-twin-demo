@@ -1,0 +1,1171 @@
+{
+  "case": "industrial-riverfront/water",
+  "version": "first-result-1",
+  "prompt": "Design a water system that treats up to 2,400 m³/day of polluted river water from Grade V to Grade II (China's surface water quality standard) for a 14-hectare former industrial riverfront in a humid subtropical climate.",
+  "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+  "assets": {
+    "irw-site": {
+      "onSite": true,
+      "role": "Process",
+      "description": "Proposed 14-hectare former industrial riverfront site assembly"
+    },
+    "irw-river-intake": {
+      "onSite": false,
+      "role": "Input",
+      "description": "Upstream river reach supplying pumped abstraction; no river inventory estimated"
+    },
+    "irw-plant": {
+      "onSite": true,
+      "role": "Process",
+      "description": "Covered screen, equalization, coagulation-lamella, aerated biofilter, granular carbon and UV assembly"
+    },
+    "irw-wetland": {
+      "onSite": true,
+      "role": "Process",
+      "description": "8000 m2 lined subsurface polishing wetland with replaceable phosphorus media and outlet aeration"
+    },
+    "irw-basin": {
+      "onSite": true,
+      "role": "Process",
+      "description": "Covered 120 m3 verification and isolation basin with sensors and controlled discharge"
+    },
+    "irw-sludge": {
+      "onSite": true,
+      "role": "Process",
+      "description": "Covered 48 m3 mixed sludge/backwash holding tank, daily 24 m3 export"
+    },
+    "irw-receiving": {
+      "onSite": false,
+      "role": "Output",
+      "description": "Downstream river receiving treated water, only released after quality verification"
+    },
+    "irw-hauler": {
+      "onSite": false,
+      "role": "Output",
+      "description": "Off-site licensed liquid residuals tanker and treatment dependency; acceptance unconfirmed"
+    },
+    "irw-grid": {
+      "onSite": false,
+      "role": "Input",
+      "description": "Off-site electricity connection supplying plant and wetland equipment"
+    }
+  },
+  "records": {
+    "irw-f1": {
+      "kind": "flow",
+      "source": "irw-river-intake",
+      "target": "irw-plant",
+      "relationship": "irw-r6",
+      "system": "water",
+      "quantityName": "water transfer",
+      "displayName": "Water",
+      "value": 2400.0,
+      "unit": "m3/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Hydraulic design-day accounting; no dilution water or external backwash water"
+    },
+    "irw-f2": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-wetland",
+      "relationship": "irw-r7",
+      "system": "water",
+      "quantityName": "water transfer",
+      "displayName": "Water",
+      "value": 2376.0,
+      "unit": "m3/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Hydraulic design-day accounting; no dilution water or external backwash water"
+    },
+    "irw-f3": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-sludge",
+      "relationship": "irw-r8",
+      "system": "water",
+      "quantityName": "water transfer",
+      "displayName": "Water",
+      "value": 24.0,
+      "unit": "m3/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Hydraulic design-day accounting; no dilution water or external backwash water"
+    },
+    "irw-f4": {
+      "kind": "flow",
+      "source": "irw-wetland",
+      "target": "irw-basin",
+      "relationship": "irw-r9",
+      "system": "water",
+      "quantityName": "water transfer",
+      "displayName": "Water",
+      "value": 2340.0,
+      "unit": "m3/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Hydraulic design-day accounting; no dilution water or external backwash water"
+    },
+    "irw-f5": {
+      "kind": "flow",
+      "source": "irw-basin",
+      "target": "irw-receiving",
+      "relationship": "irw-r10",
+      "system": "water",
+      "quantityName": "water transfer",
+      "displayName": "Water",
+      "value": 2340.0,
+      "unit": "m3/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Hydraulic design-day accounting; no dilution water or external backwash water"
+    },
+    "irw-f6": {
+      "kind": "flow",
+      "source": "irw-sludge",
+      "target": "irw-hauler",
+      "relationship": "irw-r11",
+      "system": "water",
+      "quantityName": "water transfer",
+      "displayName": "Water",
+      "value": 24.0,
+      "unit": "m3/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Hydraulic design-day accounting; no dilution water or external backwash water"
+    },
+    "irw-r12": {
+      "kind": "exchange",
+      "asset": "irw-wetland",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "water environmental transfer",
+      "displayName": "Evapotranspiration",
+      "value": 36.0,
+      "unit": "m3/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed dry-day net ET: 4.5 mm/day x 8000 m2; no rain on this day"
+    },
+    "irw-f8": {
+      "kind": "flow",
+      "source": "irw-river-intake",
+      "target": "irw-plant",
+      "relationship": "irw-r13",
+      "system": "cod",
+      "quantityName": "cod transfer",
+      "displayName": "Cod",
+      "value": 96.0,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f9": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-wetland",
+      "relationship": "irw-r14",
+      "system": "cod",
+      "quantityName": "cod transfer",
+      "displayName": "Cod",
+      "value": 33.264,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f10": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-sludge",
+      "relationship": "irw-r15",
+      "system": "cod",
+      "quantityName": "cod transfer",
+      "displayName": "Cod",
+      "value": 12.0,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f11": {
+      "kind": "flow",
+      "source": "irw-wetland",
+      "target": "irw-basin",
+      "relationship": "irw-r16",
+      "system": "cod",
+      "quantityName": "cod transfer",
+      "displayName": "Cod",
+      "value": 28.08,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f12": {
+      "kind": "flow",
+      "source": "irw-basin",
+      "target": "irw-receiving",
+      "relationship": "irw-r17",
+      "system": "cod",
+      "quantityName": "cod transfer",
+      "displayName": "Cod",
+      "value": 28.08,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f13": {
+      "kind": "flow",
+      "source": "irw-sludge",
+      "target": "irw-hauler",
+      "relationship": "irw-r18",
+      "system": "cod",
+      "quantityName": "cod transfer",
+      "displayName": "Cod",
+      "value": 12.0,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f14": {
+      "kind": "flow",
+      "source": "irw-river-intake",
+      "target": "irw-plant",
+      "relationship": "irw-r19",
+      "system": "nitrogen",
+      "quantityName": "nitrogen transfer",
+      "displayName": "Nitrogen",
+      "value": 7.2,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f15": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-wetland",
+      "relationship": "irw-r20",
+      "system": "nitrogen",
+      "quantityName": "nitrogen transfer",
+      "displayName": "Nitrogen",
+      "value": 6.652799999999999,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f16": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-sludge",
+      "relationship": "irw-r21",
+      "system": "nitrogen",
+      "quantityName": "nitrogen transfer",
+      "displayName": "Nitrogen",
+      "value": 0.547200000000001,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f17": {
+      "kind": "flow",
+      "source": "irw-wetland",
+      "target": "irw-basin",
+      "relationship": "irw-r22",
+      "system": "nitrogen",
+      "quantityName": "nitrogen transfer",
+      "displayName": "Nitrogen",
+      "value": 6.652799999999999,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f18": {
+      "kind": "flow",
+      "source": "irw-basin",
+      "target": "irw-receiving",
+      "relationship": "irw-r23",
+      "system": "nitrogen",
+      "quantityName": "nitrogen transfer",
+      "displayName": "Nitrogen",
+      "value": 6.652799999999999,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f19": {
+      "kind": "flow",
+      "source": "irw-sludge",
+      "target": "irw-hauler",
+      "relationship": "irw-r24",
+      "system": "nitrogen",
+      "quantityName": "nitrogen transfer",
+      "displayName": "Nitrogen",
+      "value": 0.547200000000001,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f20": {
+      "kind": "flow",
+      "source": "irw-river-intake",
+      "target": "irw-plant",
+      "relationship": "irw-r25",
+      "system": "phosphorus",
+      "quantityName": "phosphorus transfer",
+      "displayName": "Phosphorus",
+      "value": 0.96,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f21": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-wetland",
+      "relationship": "irw-r26",
+      "system": "phosphorus",
+      "quantityName": "phosphorus transfer",
+      "displayName": "Phosphorus",
+      "value": 0.33264000000000005,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f22": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-sludge",
+      "relationship": "irw-r27",
+      "system": "phosphorus",
+      "quantityName": "phosphorus transfer",
+      "displayName": "Phosphorus",
+      "value": 0.6273599999999999,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f23": {
+      "kind": "flow",
+      "source": "irw-wetland",
+      "target": "irw-basin",
+      "relationship": "irw-r28",
+      "system": "phosphorus",
+      "quantityName": "phosphorus transfer",
+      "displayName": "Phosphorus",
+      "value": 0.26611200000000007,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f24": {
+      "kind": "flow",
+      "source": "irw-basin",
+      "target": "irw-receiving",
+      "relationship": "irw-r29",
+      "system": "phosphorus",
+      "quantityName": "phosphorus transfer",
+      "displayName": "Phosphorus",
+      "value": 0.26611200000000007,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f25": {
+      "kind": "flow",
+      "source": "irw-sludge",
+      "target": "irw-hauler",
+      "relationship": "irw-r30",
+      "system": "phosphorus",
+      "quantityName": "phosphorus transfer",
+      "displayName": "Phosphorus",
+      "value": 0.6273599999999999,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f26": {
+      "kind": "flow",
+      "source": "irw-river-intake",
+      "target": "irw-plant",
+      "relationship": "irw-r31",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n transfer",
+      "displayName": "Ammonia N",
+      "value": 4.8,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f27": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-wetland",
+      "relationship": "irw-r32",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n transfer",
+      "displayName": "Ammonia N",
+      "value": 0.9504000000000001,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f28": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-sludge",
+      "relationship": "irw-r33",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n transfer",
+      "displayName": "Ammonia N",
+      "value": 0.048,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f29": {
+      "kind": "flow",
+      "source": "irw-wetland",
+      "target": "irw-basin",
+      "relationship": "irw-r34",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n transfer",
+      "displayName": "Ammonia N",
+      "value": 0.819,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f30": {
+      "kind": "flow",
+      "source": "irw-basin",
+      "target": "irw-receiving",
+      "relationship": "irw-r35",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n transfer",
+      "displayName": "Ammonia N",
+      "value": 0.819,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f31": {
+      "kind": "flow",
+      "source": "irw-sludge",
+      "target": "irw-hauler",
+      "relationship": "irw-r36",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n transfer",
+      "displayName": "Ammonia N",
+      "value": 0.048,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f32": {
+      "kind": "flow",
+      "source": "irw-river-intake",
+      "target": "irw-plant",
+      "relationship": "irw-r37",
+      "system": "oxygen",
+      "quantityName": "oxygen transfer",
+      "displayName": "Oxygen",
+      "value": 4.8,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f33": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-wetland",
+      "relationship": "irw-r38",
+      "system": "oxygen",
+      "quantityName": "oxygen transfer",
+      "displayName": "Oxygen",
+      "value": 14.256,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f34": {
+      "kind": "flow",
+      "source": "irw-plant",
+      "target": "irw-sludge",
+      "relationship": "irw-r39",
+      "system": "oxygen",
+      "quantityName": "oxygen transfer",
+      "displayName": "Oxygen",
+      "value": 0.048,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f35": {
+      "kind": "flow",
+      "source": "irw-wetland",
+      "target": "irw-basin",
+      "relationship": "irw-r40",
+      "system": "oxygen",
+      "quantityName": "oxygen transfer",
+      "displayName": "Oxygen",
+      "value": 15.21,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f36": {
+      "kind": "flow",
+      "source": "irw-basin",
+      "target": "irw-receiving",
+      "relationship": "irw-r41",
+      "system": "oxygen",
+      "quantityName": "oxygen transfer",
+      "displayName": "Oxygen",
+      "value": 15.21,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-f37": {
+      "kind": "flow",
+      "source": "irw-sludge",
+      "target": "irw-hauler",
+      "relationship": "irw-r42",
+      "system": "oxygen",
+      "quantityName": "oxygen transfer",
+      "displayName": "Oxygen",
+      "value": 0.048,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Load = water flow x assumed concentration / 1000; see calculations.json. COD is oxygen-demand equivalent; ammonia is a subset of total N."
+    },
+    "irw-r43": {
+      "kind": "exchange",
+      "asset": "irw-plant",
+      "direction": "inflow",
+      "system": "oxygen",
+      "quantityName": "oxygen environmental transfer",
+      "displayName": "Absorbed oxygen",
+      "value": 77.613312,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Atmospheric oxygen transfer required by COD-equivalent oxidation, nitrification and dissolved oxygen balance; not blower airflow"
+    },
+    "irw-r44": {
+      "kind": "exchange",
+      "asset": "irw-wetland",
+      "direction": "inflow",
+      "system": "oxygen",
+      "quantityName": "oxygen environmental transfer",
+      "displayName": "Absorbed oxygen",
+      "value": 6.738498000000007,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Required aeration transfer, including nitrification and final dissolved oxygen; performance unverified"
+    },
+    "irw-f40": {
+      "kind": "flow",
+      "source": "irw-grid",
+      "target": "irw-plant",
+      "relationship": "irw-r45",
+      "system": "electricity",
+      "quantityName": "electricity transfer",
+      "displayName": "Electricity",
+      "value": 1080.0,
+      "unit": "kWh/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Planning allowance, total 0.5 kWh/m3 raw intake; equipment sizing unverified"
+    },
+    "irw-r46": {
+      "kind": "exchange",
+      "asset": "irw-plant",
+      "direction": "outflow",
+      "system": "heat",
+      "quantityName": "heat environmental transfer",
+      "displayName": "Dissipated energy",
+      "value": 1080.0,
+      "unit": "kWh/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Steady daily allowance: all imported electrical energy ultimately dissipated; no recovered work or energy accumulation credited"
+    },
+    "irw-f42": {
+      "kind": "flow",
+      "source": "irw-grid",
+      "target": "irw-wetland",
+      "relationship": "irw-r47",
+      "system": "electricity",
+      "quantityName": "electricity transfer",
+      "displayName": "Electricity",
+      "value": 120.0,
+      "unit": "kWh/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Planning allowance, total 0.5 kWh/m3 raw intake; equipment sizing unverified"
+    },
+    "irw-r48": {
+      "kind": "exchange",
+      "asset": "irw-wetland",
+      "direction": "outflow",
+      "system": "heat",
+      "quantityName": "heat environmental transfer",
+      "displayName": "Dissipated energy",
+      "value": 120.0,
+      "unit": "kWh/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Steady daily allowance: all imported electrical energy ultimately dissipated; no recovered work or energy accumulation credited"
+    },
+    "irw-s44": {
+      "kind": "stock",
+      "asset": "irw-plant",
+      "system": "water",
+      "quantityName": "water inventory",
+      "displayName": "Water inventory",
+      "opening": 600.0,
+      "closing": 600.0,
+      "unit": "m3",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Steady representative day; working volume, not geometric capacity"
+    },
+    "irw-s45": {
+      "kind": "stock",
+      "asset": "irw-plant",
+      "system": "cod",
+      "quantityName": "cod inventory",
+      "displayName": "Cod inventory",
+      "opening": 8.4,
+      "closing": 8.4,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s46": {
+      "kind": "stock",
+      "asset": "irw-plant",
+      "system": "nitrogen",
+      "quantityName": "nitrogen inventory",
+      "displayName": "Nitrogen inventory",
+      "opening": 1.68,
+      "closing": 1.68,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s47": {
+      "kind": "stock",
+      "asset": "irw-plant",
+      "system": "phosphorus",
+      "quantityName": "phosphorus inventory",
+      "displayName": "Phosphorus inventory",
+      "opening": 0.08400000000000002,
+      "closing": 0.08400000000000002,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s48": {
+      "kind": "stock",
+      "asset": "irw-plant",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n inventory",
+      "displayName": "Ammonia_N inventory",
+      "opening": 0.24,
+      "closing": 0.24,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s49": {
+      "kind": "stock",
+      "asset": "irw-plant",
+      "system": "oxygen",
+      "quantityName": "oxygen inventory",
+      "displayName": "Oxygen inventory",
+      "opening": 3.6,
+      "closing": 3.6,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s50": {
+      "kind": "stock",
+      "asset": "irw-wetland",
+      "system": "water",
+      "quantityName": "water inventory",
+      "displayName": "Water inventory",
+      "opening": 1920.0,
+      "closing": 1920.0,
+      "unit": "m3",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Steady representative day; working volume, not geometric capacity"
+    },
+    "irw-s51": {
+      "kind": "stock",
+      "asset": "irw-wetland",
+      "system": "cod",
+      "quantityName": "cod inventory",
+      "displayName": "Cod inventory",
+      "opening": 23.04,
+      "closing": 23.04,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s52": {
+      "kind": "stock",
+      "asset": "irw-wetland",
+      "system": "nitrogen",
+      "quantityName": "nitrogen inventory",
+      "displayName": "Nitrogen inventory",
+      "opening": 5.458707692307692,
+      "closing": 5.458707692307692,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s53": {
+      "kind": "stock",
+      "asset": "irw-wetland",
+      "system": "phosphorus",
+      "quantityName": "phosphorus inventory",
+      "displayName": "Phosphorus inventory",
+      "opening": 0.21834830769230773,
+      "closing": 0.21834830769230773,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s54": {
+      "kind": "stock",
+      "asset": "irw-wetland",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n inventory",
+      "displayName": "Ammonia_N inventory",
+      "opening": 0.672,
+      "closing": 0.672,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s55": {
+      "kind": "stock",
+      "asset": "irw-wetland",
+      "system": "oxygen",
+      "quantityName": "oxygen inventory",
+      "displayName": "Oxygen inventory",
+      "opening": 12.48,
+      "closing": 12.48,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s56": {
+      "kind": "stock",
+      "asset": "irw-basin",
+      "system": "water",
+      "quantityName": "water inventory",
+      "displayName": "Water inventory",
+      "opening": 120.0,
+      "closing": 120.0,
+      "unit": "m3",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Steady representative day; working volume, not geometric capacity"
+    },
+    "irw-s57": {
+      "kind": "stock",
+      "asset": "irw-basin",
+      "system": "cod",
+      "quantityName": "cod inventory",
+      "displayName": "Cod inventory",
+      "opening": 1.44,
+      "closing": 1.44,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s58": {
+      "kind": "stock",
+      "asset": "irw-basin",
+      "system": "nitrogen",
+      "quantityName": "nitrogen inventory",
+      "displayName": "Nitrogen inventory",
+      "opening": 0.3411692307692307,
+      "closing": 0.3411692307692307,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s59": {
+      "kind": "stock",
+      "asset": "irw-basin",
+      "system": "phosphorus",
+      "quantityName": "phosphorus inventory",
+      "displayName": "Phosphorus inventory",
+      "opening": 0.013646769230769233,
+      "closing": 0.013646769230769233,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s60": {
+      "kind": "stock",
+      "asset": "irw-basin",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n inventory",
+      "displayName": "Ammonia_N inventory",
+      "opening": 0.042,
+      "closing": 0.042,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s61": {
+      "kind": "stock",
+      "asset": "irw-basin",
+      "system": "oxygen",
+      "quantityName": "oxygen inventory",
+      "displayName": "Oxygen inventory",
+      "opening": 0.78,
+      "closing": 0.78,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Assumed mixed-water inventory at outlet concentration; same at t=0 and t=24 h"
+    },
+    "irw-s62": {
+      "kind": "stock",
+      "asset": "irw-wetland",
+      "system": "phosphorus",
+      "quantityName": "phosphorus inventory",
+      "displayName": "Captured phosphorus",
+      "opening": 0.0,
+      "closing": 0.06652799999999998,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "First day after replacing phosphorus media in established wetland; opening incremental captured P is zero, not total media P"
+    },
+    "irw-s63": {
+      "kind": "stock",
+      "asset": "irw-sludge",
+      "system": "water",
+      "quantityName": "water inventory",
+      "displayName": "Residual water",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "m3",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Accounting starts and ends just after daily emptying; peak 24 m3, capacity 48 m3"
+    },
+    "irw-s64": {
+      "kind": "stock",
+      "asset": "irw-sludge",
+      "system": "cod",
+      "quantityName": "cod inventory",
+      "displayName": "Cod residual",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Accounting starts and ends just after daily emptying; no retained residual credit"
+    },
+    "irw-s65": {
+      "kind": "stock",
+      "asset": "irw-sludge",
+      "system": "nitrogen",
+      "quantityName": "nitrogen inventory",
+      "displayName": "Nitrogen residual",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Accounting starts and ends just after daily emptying; no retained residual credit"
+    },
+    "irw-s66": {
+      "kind": "stock",
+      "asset": "irw-sludge",
+      "system": "phosphorus",
+      "quantityName": "phosphorus inventory",
+      "displayName": "Phosphorus residual",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Accounting starts and ends just after daily emptying; no retained residual credit"
+    },
+    "irw-s67": {
+      "kind": "stock",
+      "asset": "irw-sludge",
+      "system": "ammonia_n",
+      "quantityName": "ammonia_n inventory",
+      "displayName": "Ammonia_N residual",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Accounting starts and ends just after daily emptying; no retained residual credit"
+    },
+    "irw-s68": {
+      "kind": "stock",
+      "asset": "irw-sludge",
+      "system": "oxygen",
+      "quantityName": "oxygen inventory",
+      "displayName": "Oxygen residual",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "kg",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Accounting starts and ends just after daily emptying; no retained residual credit"
+    }
+  },
+  "systemUnits": {
+    "cod": {
+      "flowUnit": "kg/day",
+      "stockUnit": "kg",
+      "flowToStockFactor": 1
+    },
+    "nitrogen": {
+      "flowUnit": "kg/day",
+      "stockUnit": "kg",
+      "flowToStockFactor": 1
+    },
+    "phosphorus": {
+      "flowUnit": "kg/day",
+      "stockUnit": "kg",
+      "flowToStockFactor": 1
+    },
+    "ammonia_n": {
+      "flowUnit": "kg/day",
+      "stockUnit": "kg",
+      "flowToStockFactor": 1
+    },
+    "oxygen": {
+      "flowUnit": "kg/day",
+      "stockUnit": "kg",
+      "flowToStockFactor": 1
+    },
+    "electricity": {
+      "flowUnit": "kWh/day",
+      "stockUnit": "kWh",
+      "flowToStockFactor": 1
+    },
+    "heat": {
+      "flowUnit": "kWh/day",
+      "stockUnit": "kWh",
+      "flowToStockFactor": 1
+    }
+  },
+  "reactionRecords": [
+    {
+      "id": "irw-rx1",
+      "asset": "irw-plant",
+      "system": "cod",
+      "displayName": "cod reaction",
+      "sink": 50.736,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "COD-equivalent destruction; not carbon mass exported to atmosphere"
+    },
+    {
+      "id": "irw-rx2",
+      "asset": "irw-wetland",
+      "system": "cod",
+      "displayName": "cod reaction",
+      "sink": 5.184000000000005,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "COD-equivalent destruction; nonconservative analytical quantity"
+    },
+    {
+      "id": "irw-rx3",
+      "asset": "irw-plant",
+      "system": "ammonia_n",
+      "displayName": "ammonia_n reaction",
+      "sink": 3.8015999999999996,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Conversion to oxidized N; total N conserved separately, no denitrification credited"
+    },
+    {
+      "id": "irw-rx4",
+      "asset": "irw-wetland",
+      "system": "ammonia_n",
+      "displayName": "ammonia_n reaction",
+      "sink": 0.13140000000000018,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Conversion to oxidized N; no total-N removal credited"
+    },
+    {
+      "id": "irw-rx5",
+      "asset": "irw-plant",
+      "system": "oxygen",
+      "displayName": "oxygen reaction",
+      "sink": 68.10931199999999,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Oxygen consumption assumes 1 kg O2/kg destroyed COD and 4.57 kg O2/kg nitrified ammonia-N"
+    },
+    {
+      "id": "irw-rx6",
+      "asset": "irw-wetland",
+      "system": "oxygen",
+      "displayName": "oxygen reaction",
+      "sink": 5.7844980000000055,
+      "unit": "kg/day",
+      "period": "Representative 24-hour dry-weather design day; opening t=0 h, closing t=24 h",
+      "basis": "Same simplified stoichiometry; biomass-yield effects unresolved"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "irw-u1",
+      "asset": "irw-plant",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Actual influent pollutants and temporal variability",
+      "unit": "mg/L",
+      "reason": "Grade V is a category, not a measured composition. All inlet concentrations are scenario assumptions.",
+      "status": "unresolved"
+    },
+    {
+      "id": "irw-u2",
+      "asset": "irw-plant",
+      "direction": "inflow",
+      "system": "chemicals",
+      "quantity": "Coagulant, alkalinity, polymer and carbon replacement",
+      "unit": "kg/day",
+      "reason": "Jar tests, alkalinity and adsorption testing required; no reagent consumption or added carrier water invented.",
+      "status": "unresolved"
+    },
+    {
+      "id": "irw-u3",
+      "asset": "irw-wetland",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Wet-season rain and storm inflow",
+      "unit": "m3/day",
+      "reason": "Dry-day scenario only. Site rainfall, flood level and storm drainage unprovided; annual and event balances incomplete.",
+      "status": "unresolved"
+    },
+    {
+      "id": "irw-u4",
+      "asset": "irw-wetland",
+      "direction": "inflow",
+      "system": "materials",
+      "quantity": "Media, vegetation and infrastructure inventories",
+      "unit": "kg",
+      "reason": "No material takeoff or initial elemental composition; incremental captured P only is quantified.",
+      "status": "unresolved"
+    },
+    {
+      "id": "irw-u5",
+      "asset": "irw-plant",
+      "direction": "outflow",
+      "system": "carbon",
+      "quantity": "Carbon dioxide, biomass and complete elemental carbon balance",
+      "unit": "kg/day",
+      "reason": "COD is an analytical oxygen-demand equivalent. Carbon speciation and yield missing; no claim of carbon mass closure.",
+      "status": "unresolved"
+    },
+    {
+      "id": "irw-u6",
+      "asset": "irw-plant",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Metals, organics, pathogens, pH and temperature compliance",
+      "unit": "various",
+      "reason": "Industrial legacy contaminants and all unmodeled GB 3838 parameters require baseline tests and demonstrated treatment.",
+      "status": "unresolved"
+    },
+    {
+      "id": "irw-u7",
+      "asset": "irw-plant",
+      "direction": "outflow",
+      "system": "solids",
+      "quantity": "Total suspended solids and dry sludge solids",
+      "unit": "kg/day",
+      "reason": "Sludge liquid volume and selected constituent loads are modeled; dry solids and waste classification require testing.",
+      "status": "unresolved"
+    },
+    {
+      "id": "irw-u8",
+      "asset": "irw-plant",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Treated effluent and bypass during failure",
+      "unit": "m3/day",
+      "reason": "No time-series reliability model. Stop intake on failure; tank volume cannot guarantee indefinite containment.",
+      "status": "unresolved"
+    },
+    {
+      "id": "irw-u9",
+      "asset": "irw-wetland",
+      "direction": "outflow",
+      "system": "phosphorus",
+      "quantity": "Phosphorus media capacity and breakthrough time",
+      "unit": "kg",
+      "reason": "No capacity claimed; capture fraction is an unverified hypothesis, not a service-life prediction.",
+      "status": "unresolved"
+    },
+    {
+      "id": "irw-u10",
+      "asset": "irw-site",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Soil leachate and groundwater exchange",
+      "unit": "m3/day",
+      "reason": "Lined treatment units isolate process water; contaminated soil and flood pathways need investigation. Full-site hydrology not closed.",
+      "status": "unresolved"
+    }
+  ],
+  "schemaLimitations": [
+    {
+      "id": "reaction-extension",
+      "description": "Bundled DTDL has no internal reaction field. reactionRecords here provide linked numeric sources/sinks by asset and system; these are transformations, not physical transfers. Do not render COD destruction as a physical flow."
+    },
+    {
+      "id": "stock-system-link",
+      "description": "Stock entries lack system and period fields; records keyed by stock ID supply both."
+    },
+    {
+      "id": "energy-conversion",
+      "description": "Electrical input and heat output have separate system names; calculations couple them as energy without counting them twice."
+    }
+  ],
+  "assumptions": {
+    "scenario": "Dry 24 h at maximum intake, steady water inventory; established biological units, first day after P-media replacement",
+    "inletConcentrations_mgL": {
+      "cod": 40.0,
+      "nitrogen": 3.0,
+      "phosphorus": 0.4,
+      "ammonia_n": 2.0,
+      "oxygen": 2.0
+    },
+    "plantOutletConcentrations_mgL": {
+      "cod": 14.0,
+      "nitrogen": 2.8,
+      "phosphorus": 0.14,
+      "ammonia_n": 0.4,
+      "oxygen": 6.0
+    },
+    "wetlandCOD_mgL": 12,
+    "wetlandAmmoniaN_mgL": 0.35,
+    "wetlandDO_mgL": 6.5,
+    "wetlandP_capture_fraction": 0.2,
+    "areaAllocation_m2": {
+      "treatment_buildings_and_service_yard": 3000,
+      "lined_wetland": 8000,
+      "monitoring_and_buffer_zone": 2000,
+      "remaining_site": 127000
+    },
+    "capacities": {
+      "raw_intake_m3_day": 2400,
+      "plant_working_water_m3": 600,
+      "equalization_component_m3": 300,
+      "equalization_included_in_plant": true,
+      "wetland_area_m2": 8000,
+      "wetland_media_depth_m": 0.6,
+      "wetland_porosity": 0.4,
+      "wetland_water_m3": 1920,
+      "verification_basin_m3": 120,
+      "sludge_buffer_m3": 48,
+      "daily_liquid_residual_m3": 24
+    }
+  },
+  "evidence": {
+    "standard": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/shjbh/shjzlbz/200206/W020061027509896672057.pdf",
+    "explorer": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+    "performance": "All treatment performance numbers are labeled design hypotheses. No pilot dataset, calibrated process simulation or trained model was used."
+  },
+  "overallStatus": "FAIL: modeled TP exceeds river Grade II; full standard compliance untested",
+  "importStatus": "Local structural checks only; no official DTDL-parser validation and no Azure import performed"
+}
