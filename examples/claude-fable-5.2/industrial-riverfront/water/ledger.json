@@ -1,0 +1,2082 @@
+{
+ "design": "Industrial riverfront water system (river water Grade V to Grade II)",
+ "idPrefix": "irw-",
+ "period": {
+  "description": "design operating year 3 after commissioning",
+  "days": 365,
+  "basis": "full design throughput of 2,400 m3/day every day; monthly steady state"
+ },
+ "requestedSystem": "water",
+ "systemUnits": {
+  "biomass": {
+   "flowUnit": "kg DM/year",
+   "stockUnit": "kg DM",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  },
+  "coagulant-iron": {
+   "flowUnit": "kg/year",
+   "stockUnit": "kg",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  },
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  },
+  "water-bod5": {
+   "flowUnit": "kg/year",
+   "stockUnit": "kg",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  },
+  "water-codcr": {
+   "flowUnit": "kg/year",
+   "stockUnit": "kg",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  },
+  "water-fecal-coliform": {
+   "flowUnit": "1e9 CFU/year",
+   "stockUnit": "1e9 CFU",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  },
+  "water-nh3n": {
+   "flowUnit": "kg/year",
+   "stockUnit": "kg",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  },
+  "water-tn": {
+   "flowUnit": "kg/year",
+   "stockUnit": "kg",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  },
+  "water-tp": {
+   "flowUnit": "kg/year",
+   "stockUnit": "kg",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  },
+  "water-tss": {
+   "flowUnit": "kg/year",
+   "stockUnit": "kg",
+   "flowToStockFactor": 1.0,
+   "note": "supporting system"
+  }
+ },
+ "systemNotes": [
+  "water-nh3n is a subset of water-tn and water-bod5 a subset of water-codcr; they are balanced separately and never added together.",
+  "Iron hydroxide floc (about 1.9 kg solids per kg Fe) is tracked only in coagulant-iron, not added to water-tss.",
+  "Liner seepage carries under 0.3 % of each constituent load; that mass is lumped into the in-asset sink or retention term."
+ ],
+ "schemaLimitations": [
+  "Non-conservative quantities (BOD5, COD, NH3-N, fecal coliform) are consumed or produced inside assets. The schema has no transformation record, so each sink or source is recorded as a boundaryExchange on the asset with a quantityName saying so. Required extension: a per-twin 'transformation' map (quantity, value, unit, direction).",
+  "Stock capacities, concentrations and monthly values have no schema field; they are recorded in this ledger (stocks[].capacity, kpis) and results/calc_results.json.",
+  "Dissolved oxygen is a concentration KPI, not an accounted mass flow; it is recorded under kpis only."
+ ],
+ "stocks": {
+  "s_forebay_water": {
+   "asset": "irw-settling-forebay",
+   "system": "water",
+   "unit": "m3",
+   "opening": 4800.0,
+   "closing": 4800.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": 4800.0,
+   "basis": "area x depth x porosity; level held constant"
+  },
+  "s_aerated_water": {
+   "asset": "irw-aerated-wetland",
+   "system": "water",
+   "unit": "m3",
+   "opening": 8000.0,
+   "closing": 8000.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": 8000.0,
+   "basis": "area x depth x porosity; level held constant"
+  },
+  "s_brick_water": {
+   "asset": "irw-brick-wetland",
+   "system": "water",
+   "unit": "m3",
+   "opening": 3240.0,
+   "closing": 3240.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": 3240.0,
+   "basis": "area x depth x porosity; level held constant"
+  },
+  "s_fws_water": {
+   "asset": "irw-surface-wetland",
+   "system": "water",
+   "unit": "m3",
+   "opening": 13000.0,
+   "closing": 13000.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": 13000.0,
+   "basis": "area x depth x porosity; level held constant"
+  },
+  "s_pump_water": {
+   "asset": "irw-intake-pump-station",
+   "system": "water",
+   "unit": "m3",
+   "opening": 50.0,
+   "closing": 50.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": 60.0,
+   "basis": "assumed wet well / filter and clearwell / step pool volumes"
+  },
+  "s_filter_water": {
+   "asset": "irw-filter-house",
+   "system": "water",
+   "unit": "m3",
+   "opening": 250.0,
+   "closing": 250.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": 300.0,
+   "basis": "assumed wet well / filter and clearwell / step pool volumes"
+  },
+  "s_cascade_water": {
+   "asset": "irw-outfall-cascade",
+   "system": "water",
+   "unit": "m3",
+   "opening": 15.0,
+   "closing": 15.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": 15.0,
+   "basis": "assumed wet well / filter and clearwell / step pool volumes"
+  },
+  "s_forebay_codcr_sed": {
+   "asset": "irw-settling-forebay",
+   "system": "water-codcr",
+   "unit": "kg",
+   "opening": 448.43203393255226,
+   "closing": 448.43203393255226,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "dredged each year at end of November; 1 Jan and 31 Dec both hold December's deposit"
+  },
+  "s_forebay_tn_sed": {
+   "asset": "irw-settling-forebay",
+   "system": "water-tn",
+   "unit": "kg",
+   "opening": 7.961638048491778,
+   "closing": 7.961638048491778,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "dredged each year at end of November; 1 Jan and 31 Dec both hold December's deposit"
+  },
+  "s_forebay_tp_sed": {
+   "asset": "irw-settling-forebay",
+   "system": "water-tp",
+   "unit": "kg",
+   "opening": 8.87521599228041,
+   "closing": 8.87521599228041,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "dredged each year at end of November; 1 Jan and 31 Dec both hold December's deposit"
+  },
+  "s_forebay_tss_sed": {
+   "asset": "irw-settling-forebay",
+   "system": "water-tss",
+   "unit": "kg",
+   "opening": 2863.3773077429023,
+   "closing": 2863.3773077429023,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "dredged each year at end of November; 1 Jan and 31 Dec both hold December's deposit"
+  },
+  "s_aerated_biomass": {
+   "asset": "irw-aerated-wetland",
+   "system": "biomass",
+   "unit": "kg DM",
+   "opening": 4000.0,
+   "closing": 4000.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "assumed 20 % stubble left after harvest"
+  },
+  "s_aerated_tp_ret": {
+   "asset": "irw-aerated-wetland",
+   "system": "water-tp",
+   "unit": "kg",
+   "opening": 28.496527200565268,
+   "closing": 42.7447908008479,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "linear accumulation of modelled retention; year 3 after commissioning"
+  },
+  "s_aerated_tss_ret": {
+   "asset": "irw-aerated-wetland",
+   "system": "water-tss",
+   "unit": "kg",
+   "opening": 26479.25134423762,
+   "closing": 39718.877016356426,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "linear accumulation of modelled retention (no mineralisation credited); year 3"
+  },
+  "s_brick_biomass": {
+   "asset": "irw-brick-wetland",
+   "system": "biomass",
+   "unit": "kg DM",
+   "opening": 2400.0,
+   "closing": 2400.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "assumed 20 % stubble left after harvest"
+  },
+  "s_brick_tp_ret": {
+   "asset": "irw-brick-wetland",
+   "system": "water-tp",
+   "unit": "kg",
+   "opening": 243.68018420659928,
+   "closing": 365.5202763098989,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": 2160.0,
+   "basis": "linear accumulation of modelled retention; year 3 after commissioning"
+  },
+  "s_brick_tss_ret": {
+   "asset": "irw-brick-wetland",
+   "system": "water-tss",
+   "unit": "kg",
+   "opening": 6646.446331164945,
+   "closing": 9969.669496747418,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "linear accumulation of modelled retention (no mineralisation credited); year 3"
+  },
+  "s_fws_biomass": {
+   "asset": "irw-surface-wetland",
+   "system": "biomass",
+   "unit": "kg DM",
+   "opening": 2496.0,
+   "closing": 2496.0,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "assumed 20 % stubble left after harvest"
+  },
+  "s_fws_tp_ret": {
+   "asset": "irw-surface-wetland",
+   "system": "water-tp",
+   "unit": "kg",
+   "opening": 23.77024349378094,
+   "closing": 35.65536524067141,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "linear accumulation of modelled retention; year 3 after commissioning"
+  },
+  "s_fws_tss_ret": {
+   "asset": "irw-surface-wetland",
+   "system": "water-tss",
+   "unit": "kg",
+   "opening": 1507.610496233291,
+   "closing": 2261.4157443499366,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "linear accumulation of modelled retention (no mineralisation credited); year 3"
+  },
+  "s_irrig_tn_soil": {
+   "asset": "irw-irrigation-network",
+   "system": "water-tn",
+   "unit": "kg",
+   "opening": 13.035912872531348,
+   "closing": 19.553869308797022,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "linear accumulation of the applied load; year 3"
+  },
+  "s_irrig_tp_soil": {
+   "asset": "irw-irrigation-network",
+   "system": "water-tp",
+   "unit": "kg",
+   "opening": 0.39600424375846854,
+   "closing": 0.5940063656377028,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "linear accumulation of the applied load; year 3"
+  },
+  "s_irrig_tss_soil": {
+   "asset": "irw-irrigation-network",
+   "system": "water-tss",
+   "unit": "kg",
+   "opening": 13.764658277949675,
+   "closing": 20.64698741692451,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "linear accumulation of the applied load; year 3"
+  },
+  "s_forebay_iron_sed": {
+   "asset": "irw-settling-forebay",
+   "system": "coagulant-iron",
+   "unit": "kg",
+   "opening": 152.26310204081634,
+   "closing": 152.26310204081634,
+   "openingAt": "1 January",
+   "closingAt": "31 December",
+   "capacity": null,
+   "basis": "dredged each year at end of November; holds December's deposit"
+  }
+ },
+ "flows": {
+  "f_river_up_pump_water": {
+   "relationshipId": "r_river_up_pump_water",
+   "from": "irw-river-upstream",
+   "to": "irw-intake-pump-station",
+   "system": "water",
+   "value": 876000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_river_up_pump_codcr": {
+   "relationshipId": "r_river_up_pump_codcr",
+   "from": "irw-river-upstream",
+   "to": "irw-intake-pump-station",
+   "system": "water-codcr",
+   "value": 35040.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_river_up_pump_bod5": {
+   "relationshipId": "r_river_up_pump_bod5",
+   "from": "irw-river-upstream",
+   "to": "irw-intake-pump-station",
+   "system": "water-bod5",
+   "value": 8760.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_river_up_pump_nh3n": {
+   "relationshipId": "r_river_up_pump_nh3n",
+   "from": "irw-river-upstream",
+   "to": "irw-intake-pump-station",
+   "system": "water-nh3n",
+   "value": 1752.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_river_up_pump_tn": {
+   "relationshipId": "r_river_up_pump_tn",
+   "from": "irw-river-upstream",
+   "to": "irw-intake-pump-station",
+   "system": "water-tn",
+   "value": 1752.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_river_up_pump_tp": {
+   "relationshipId": "r_river_up_pump_tp",
+   "from": "irw-river-upstream",
+   "to": "irw-intake-pump-station",
+   "system": "water-tp",
+   "value": 350.40000000000003,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_river_up_pump_tss": {
+   "relationshipId": "r_river_up_pump_tss",
+   "from": "irw-river-upstream",
+   "to": "irw-intake-pump-station",
+   "system": "water-tss",
+   "value": 52560.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_river_up_pump_fc": {
+   "relationshipId": "r_river_up_pump_fc",
+   "from": "irw-river-upstream",
+   "to": "irw-intake-pump-station",
+   "system": "water-fecal-coliform",
+   "value": 35040.0,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_pump_forebay_water": {
+   "relationshipId": "r_pump_forebay_water",
+   "from": "irw-intake-pump-station",
+   "to": "irw-settling-forebay",
+   "system": "water",
+   "value": 876000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_pump_forebay_codcr": {
+   "relationshipId": "r_pump_forebay_codcr",
+   "from": "irw-intake-pump-station",
+   "to": "irw-settling-forebay",
+   "system": "water-codcr",
+   "value": 35040.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_pump_forebay_bod5": {
+   "relationshipId": "r_pump_forebay_bod5",
+   "from": "irw-intake-pump-station",
+   "to": "irw-settling-forebay",
+   "system": "water-bod5",
+   "value": 8760.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_pump_forebay_nh3n": {
+   "relationshipId": "r_pump_forebay_nh3n",
+   "from": "irw-intake-pump-station",
+   "to": "irw-settling-forebay",
+   "system": "water-nh3n",
+   "value": 1752.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_pump_forebay_tn": {
+   "relationshipId": "r_pump_forebay_tn",
+   "from": "irw-intake-pump-station",
+   "to": "irw-settling-forebay",
+   "system": "water-tn",
+   "value": 1752.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_pump_forebay_tp": {
+   "relationshipId": "r_pump_forebay_tp",
+   "from": "irw-intake-pump-station",
+   "to": "irw-settling-forebay",
+   "system": "water-tp",
+   "value": 350.40000000000003,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_pump_forebay_tss": {
+   "relationshipId": "r_pump_forebay_tss",
+   "from": "irw-intake-pump-station",
+   "to": "irw-settling-forebay",
+   "system": "water-tss",
+   "value": 52560.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_pump_forebay_fc": {
+   "relationshipId": "r_pump_forebay_fc",
+   "from": "irw-intake-pump-station",
+   "to": "irw-settling-forebay",
+   "system": "water-fecal-coliform",
+   "value": 35040.0,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_forebay_water": {
+   "relationshipId": "r_filter_forebay_water",
+   "from": "irw-filter-house",
+   "to": "irw-settling-forebay",
+   "system": "water",
+   "value": 17999.48163265306,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_forebay_codcr": {
+   "relationshipId": "r_filter_forebay_codcr",
+   "from": "irw-filter-house",
+   "to": "irw-settling-forebay",
+   "system": "water-codcr",
+   "value": 160.2116725124106,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_forebay_bod5": {
+   "relationshipId": "r_filter_forebay_bod5",
+   "from": "irw-filter-house",
+   "to": "irw-settling-forebay",
+   "system": "water-bod5",
+   "value": 29.631953044626556,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_forebay_nh3n": {
+   "relationshipId": "r_filter_forebay_nh3n",
+   "from": "irw-filter-house",
+   "to": "irw-settling-forebay",
+   "system": "water-nh3n",
+   "value": 2.8362430685080415,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_forebay_tn": {
+   "relationshipId": "r_filter_forebay_tn",
+   "from": "irw-filter-house",
+   "to": "irw-settling-forebay",
+   "system": "water-tn",
+   "value": 111.71113388794282,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_forebay_tp": {
+   "relationshipId": "r_filter_forebay_tp",
+   "from": "irw-filter-house",
+   "to": "irw-settling-forebay",
+   "system": "water-tp",
+   "value": 67.74779094353266,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_forebay_tss": {
+   "relationshipId": "r_filter_forebay_tss",
+   "from": "irw-filter-house",
+   "to": "irw-settling-forebay",
+   "system": "water-tss",
+   "value": 3647.4166881445703,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_forebay_fc": {
+   "relationshipId": "r_filter_forebay_fc",
+   "from": "irw-filter-house",
+   "to": "irw-settling-forebay",
+   "system": "water-fecal-coliform",
+   "value": 0.056886671183170284,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_forebay_aerated_water": {
+   "relationshipId": "r_forebay_aerated_water",
+   "from": "irw-settling-forebay",
+   "to": "irw-aerated-wetland",
+   "system": "water",
+   "value": 894225.081632653,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_forebay_aerated_codcr": {
+   "relationshipId": "r_forebay_aerated_codcr",
+   "from": "irw-settling-forebay",
+   "to": "irw-aerated-wetland",
+   "system": "water-codcr",
+   "value": 29920.17992163555,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_forebay_aerated_bod5": {
+   "relationshipId": "r_forebay_aerated_bod5",
+   "from": "irw-settling-forebay",
+   "to": "irw-aerated-wetland",
+   "system": "water-bod5",
+   "value": 7471.187160087932,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_forebay_aerated_nh3n": {
+   "relationshipId": "r_forebay_aerated_nh3n",
+   "from": "irw-settling-forebay",
+   "to": "irw-aerated-wetland",
+   "system": "water-nh3n",
+   "value": 1757.836243068508,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_forebay_aerated_tn": {
+   "relationshipId": "r_forebay_aerated_tn",
+   "from": "irw-settling-forebay",
+   "to": "irw-aerated-wetland",
+   "system": "water-tn",
+   "value": 1776.2255771935456,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_forebay_aerated_tp": {
+   "relationshipId": "r_forebay_aerated_tp",
+   "from": "irw-settling-forebay",
+   "to": "irw-aerated-wetland",
+   "system": "water-tp",
+   "value": 313.70084320730587,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_forebay_aerated_tss": {
+   "relationshipId": "r_forebay_aerated_tss",
+   "from": "irw-settling-forebay",
+   "to": "irw-aerated-wetland",
+   "system": "water-tss",
+   "value": 22482.966675257827,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_forebay_aerated_fc": {
+   "relationshipId": "r_forebay_aerated_fc",
+   "from": "irw-settling-forebay",
+   "to": "irw-aerated-wetland",
+   "system": "water-fecal-coliform",
+   "value": 24528.039820669826,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_aerated_brick_water": {
+   "relationshipId": "r_aerated_brick_water",
+   "from": "irw-aerated-wetland",
+   "to": "irw-brick-wetland",
+   "system": "water",
+   "value": 897095.081632653,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_aerated_brick_codcr": {
+   "relationshipId": "r_aerated_brick_codcr",
+   "from": "irw-aerated-wetland",
+   "to": "irw-brick-wetland",
+   "system": "water-codcr",
+   "value": 17615.534732950266,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_aerated_brick_bod5": {
+   "relationshipId": "r_aerated_brick_bod5",
+   "from": "irw-aerated-wetland",
+   "to": "irw-brick-wetland",
+   "system": "water-bod5",
+   "value": 3374.0342880880653,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_aerated_brick_nh3n": {
+   "relationshipId": "r_aerated_brick_nh3n",
+   "from": "irw-aerated-wetland",
+   "to": "irw-brick-wetland",
+   "system": "water-nh3n",
+   "value": 227.17450155785906,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_aerated_brick_tn": {
+   "relationshipId": "r_aerated_brick_tn",
+   "from": "irw-aerated-wetland",
+   "to": "irw-brick-wetland",
+   "system": "water-tn",
+   "value": 1694.8071121224757,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_aerated_brick_tp": {
+   "relationshipId": "r_aerated_brick_tp",
+   "from": "irw-aerated-wetland",
+   "to": "irw-brick-wetland",
+   "system": "water-tp",
+   "value": 279.08018420659926,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_aerated_brick_tss": {
+   "relationshipId": "r_aerated_brick_tss",
+   "from": "irw-aerated-wetland",
+   "to": "irw-brick-wetland",
+   "system": "water-tss",
+   "value": 9243.34100313902,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_aerated_brick_fc": {
+   "relationshipId": "r_aerated_brick_fc",
+   "from": "irw-aerated-wetland",
+   "to": "irw-brick-wetland",
+   "system": "water-fecal-coliform",
+   "value": 4699.604420337212,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_brick_fws_water": {
+   "relationshipId": "r_brick_fws_water",
+   "from": "irw-brick-wetland",
+   "to": "irw-surface-wetland",
+   "system": "water",
+   "value": 898817.081632653,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_brick_fws_codcr": {
+   "relationshipId": "r_brick_fws_codcr",
+   "from": "irw-brick-wetland",
+   "to": "irw-surface-wetland",
+   "system": "water-codcr",
+   "value": 14807.655397181445,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_brick_fws_bod5": {
+   "relationshipId": "r_brick_fws_bod5",
+   "from": "irw-brick-wetland",
+   "to": "irw-surface-wetland",
+   "system": "water-bod5",
+   "value": 2415.614761861544,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_brick_fws_nh3n": {
+   "relationshipId": "r_brick_fws_nh3n",
+   "from": "irw-brick-wetland",
+   "to": "irw-surface-wetland",
+   "system": "water-nh3n",
+   "value": 211.3924484749732,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_brick_fws_tn": {
+   "relationshipId": "r_brick_fws_tn",
+   "from": "irw-brick-wetland",
+   "to": "irw-surface-wetland",
+   "system": "water-tn",
+   "value": 1642.9108748085887,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_brick_fws_tp": {
+   "relationshipId": "r_brick_fws_tp",
+   "from": "irw-brick-wetland",
+   "to": "irw-surface-wetland",
+   "system": "water-tp",
+   "value": 139.84009210329964,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_brick_fws_tss": {
+   "relationshipId": "r_brick_fws_tss",
+   "from": "irw-brick-wetland",
+   "to": "irw-surface-wetland",
+   "system": "water-tss",
+   "value": 5920.117837556547,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_brick_fws_fc": {
+   "relationshipId": "r_brick_fws_fc",
+   "from": "irw-brick-wetland",
+   "to": "irw-surface-wetland",
+   "system": "water-fecal-coliform",
+   "value": 1576.3183203478184,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_fws_filter_water": {
+   "relationshipId": "r_fws_filter_water",
+   "from": "irw-surface-wetland",
+   "to": "irw-filter-house",
+   "system": "water",
+   "value": 899974.081632653,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_fws_filter_codcr": {
+   "relationshipId": "r_fws_filter_codcr",
+   "from": "irw-surface-wetland",
+   "to": "irw-filter-house",
+   "system": "water-codcr",
+   "value": 13350.972709367548,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_fws_filter_bod5": {
+   "relationshipId": "r_fws_filter_bod5",
+   "from": "irw-surface-wetland",
+   "to": "irw-filter-house",
+   "system": "water-bod5",
+   "value": 2116.5680746161825,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_fws_filter_nh3n": {
+   "relationshipId": "r_fws_filter_nh3n",
+   "from": "irw-surface-wetland",
+   "to": "irw-filter-house",
+   "system": "water-nh3n",
+   "value": 177.26519178175258,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_fws_filter_tn": {
+   "relationshipId": "r_fws_filter_tn",
+   "from": "irw-surface-wetland",
+   "to": "irw-filter-house",
+   "system": "water-tn",
+   "value": 1619.0019404049683,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_fws_filter_tp": {
+   "relationshipId": "r_fws_filter_tp",
+   "from": "irw-surface-wetland",
+   "to": "irw-filter-house",
+   "system": "water-tp",
+   "value": 111.42728773607347,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_fws_filter_tss": {
+   "relationshipId": "r_fws_filter_tss",
+   "from": "irw-surface-wetland",
+   "to": "irw-filter-house",
+   "system": "water-tss",
+   "value": 5166.312589439902,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_fws_filter_fc": {
+   "relationshipId": "r_fws_filter_fc",
+   "from": "irw-surface-wetland",
+   "to": "irw-filter-house",
+   "system": "water-fecal-coliform",
+   "value": 568.8667118317034,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_irrig_water": {
+   "relationshipId": "r_filter_irrig_water",
+   "from": "irw-filter-house",
+   "to": "irw-irrigation-network",
+   "system": "water",
+   "value": 4000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_irrig_codcr": {
+   "relationshipId": "r_filter_irrig_codcr",
+   "from": "irw-filter-house",
+   "to": "irw-irrigation-network",
+   "system": "water-codcr",
+   "value": 35.58840794819743,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_irrig_bod5": {
+   "relationshipId": "r_filter_irrig_bod5",
+   "from": "irw-filter-house",
+   "to": "irw-irrigation-network",
+   "system": "water-bod5",
+   "value": 6.580891800565097,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_irrig_nh3n": {
+   "relationshipId": "r_filter_irrig_nh3n",
+   "from": "irw-filter-house",
+   "to": "irw-irrigation-network",
+   "system": "water-nh3n",
+   "value": 0.3658014377837583,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_irrig_tn": {
+   "relationshipId": "r_filter_irrig_tn",
+   "from": "irw-filter-house",
+   "to": "irw-irrigation-network",
+   "system": "water-tn",
+   "value": 6.517956436265674,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_irrig_tp": {
+   "relationshipId": "r_filter_irrig_tp",
+   "from": "irw-filter-house",
+   "to": "irw-irrigation-network",
+   "system": "water-tp",
+   "value": 0.19800212187923427,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_irrig_tss": {
+   "relationshipId": "r_filter_irrig_tss",
+   "from": "irw-filter-house",
+   "to": "irw-irrigation-network",
+   "system": "water-tss",
+   "value": 6.882329138974837,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_irrig_fc": {
+   "relationshipId": "r_filter_irrig_fc",
+   "from": "irw-filter-house",
+   "to": "irw-irrigation-network",
+   "system": "water-fecal-coliform",
+   "value": 0.012605792258770142,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_cascade_water": {
+   "relationshipId": "r_filter_cascade_water",
+   "from": "irw-filter-house",
+   "to": "irw-outfall-cascade",
+   "system": "water",
+   "value": 877974.6,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_cascade_codcr": {
+   "relationshipId": "r_filter_cascade_codcr",
+   "from": "irw-filter-house",
+   "to": "irw-outfall-cascade",
+   "system": "water-codcr",
+   "value": 7814.78354515992,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_cascade_bod5": {
+   "relationshipId": "r_filter_cascade_bod5",
+   "from": "irw-filter-house",
+   "to": "irw-outfall-cascade",
+   "system": "water-bod5",
+   "value": 1445.3848073861361,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_cascade_nh3n": {
+   "relationshipId": "r_filter_cascade_nh3n",
+   "from": "irw-filter-house",
+   "to": "irw-outfall-cascade",
+   "system": "water-nh3n",
+   "value": 138.61010891911027,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_cascade_tn": {
+   "relationshipId": "r_filter_cascade_tn",
+   "from": "irw-filter-house",
+   "to": "irw-outfall-cascade",
+   "system": "water-tn",
+   "value": 1500.77285008076,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_cascade_tp": {
+   "relationshipId": "r_filter_cascade_tp",
+   "from": "irw-filter-house",
+   "to": "irw-outfall-cascade",
+   "system": "water-tp",
+   "value": 43.48149467066157,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_cascade_tss": {
+   "relationshipId": "r_filter_cascade_tss",
+   "from": "irw-filter-house",
+   "to": "irw-outfall-cascade",
+   "system": "water-tss",
+   "value": 1512.0135721563565,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_filter_cascade_fc": {
+   "relationshipId": "r_filter_cascade_fc",
+   "from": "irw-filter-house",
+   "to": "irw-outfall-cascade",
+   "system": "water-fecal-coliform",
+   "value": 2.7748410957165737,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "internal"
+  },
+  "f_cascade_river_dn_water": {
+   "relationshipId": "r_cascade_river_dn_water",
+   "from": "irw-outfall-cascade",
+   "to": "irw-river-downstream",
+   "system": "water",
+   "value": 877974.6,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_cascade_river_dn_codcr": {
+   "relationshipId": "r_cascade_river_dn_codcr",
+   "from": "irw-outfall-cascade",
+   "to": "irw-river-downstream",
+   "system": "water-codcr",
+   "value": 7814.78354515992,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_cascade_river_dn_bod5": {
+   "relationshipId": "r_cascade_river_dn_bod5",
+   "from": "irw-outfall-cascade",
+   "to": "irw-river-downstream",
+   "system": "water-bod5",
+   "value": 1445.3848073861361,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_cascade_river_dn_nh3n": {
+   "relationshipId": "r_cascade_river_dn_nh3n",
+   "from": "irw-outfall-cascade",
+   "to": "irw-river-downstream",
+   "system": "water-nh3n",
+   "value": 138.61010891911027,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_cascade_river_dn_tn": {
+   "relationshipId": "r_cascade_river_dn_tn",
+   "from": "irw-outfall-cascade",
+   "to": "irw-river-downstream",
+   "system": "water-tn",
+   "value": 1500.77285008076,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_cascade_river_dn_tp": {
+   "relationshipId": "r_cascade_river_dn_tp",
+   "from": "irw-outfall-cascade",
+   "to": "irw-river-downstream",
+   "system": "water-tp",
+   "value": 43.48149467066157,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_cascade_river_dn_tss": {
+   "relationshipId": "r_cascade_river_dn_tss",
+   "from": "irw-outfall-cascade",
+   "to": "irw-river-downstream",
+   "system": "water-tss",
+   "value": 1512.0135721563565,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_cascade_river_dn_fc": {
+   "relationshipId": "r_cascade_river_dn_fc",
+   "from": "irw-outfall-cascade",
+   "to": "irw-river-downstream",
+   "system": "water-fecal-coliform",
+   "value": 2.7748410957165737,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_forebay_sludge_codcr": {
+   "relationshipId": "r_forebay_sludge_codcr",
+   "from": "irw-settling-forebay",
+   "to": "irw-sludge-facility",
+   "system": "water-codcr",
+   "value": 5280.031750876862,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "equals modelled annual settling in the forebay",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_forebay_sludge_tn": {
+   "relationshipId": "r_forebay_sludge_tn",
+   "from": "irw-settling-forebay",
+   "to": "irw-sludge-facility",
+   "system": "water-tn",
+   "value": 93.48555669439725,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "equals modelled annual settling in the forebay",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_forebay_sludge_tp": {
+   "relationshipId": "r_forebay_sludge_tp",
+   "from": "irw-settling-forebay",
+   "to": "irw-sludge-facility",
+   "system": "water-tp",
+   "value": 104.56694773576862,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "equals modelled annual settling in the forebay",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_forebay_sludge_tss": {
+   "relationshipId": "r_forebay_sludge_tss",
+   "from": "irw-settling-forebay",
+   "to": "irw-sludge-facility",
+   "system": "water-tss",
+   "value": 33724.450012886744,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "equals modelled annual settling in the forebay",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_aerated_compost_biomass": {
+   "relationshipId": "r_aerated_compost_biomass",
+   "from": "irw-aerated-wetland",
+   "to": "irw-compost-facility",
+   "system": "biomass",
+   "value": 20000.0,
+   "unit": "kg DM/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "planted area x assumed harvestable yield",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_aerated_compost_tn": {
+   "relationshipId": "r_aerated_compost_tn",
+   "from": "irw-aerated-wetland",
+   "to": "irw-compost-facility",
+   "system": "water-tn",
+   "value": 78.85107904264187,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "min(yield x tissue content, 60 % of modelled net removal)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_aerated_compost_tp": {
+   "relationshipId": "r_aerated_compost_tp",
+   "from": "irw-aerated-wetland",
+   "to": "irw-compost-facility",
+   "system": "water-tp",
+   "value": 21.372395400423947,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "min(yield x tissue content, 60 % of modelled net removal)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_brick_compost_biomass": {
+   "relationshipId": "r_brick_compost_biomass",
+   "from": "irw-brick-wetland",
+   "to": "irw-compost-facility",
+   "system": "biomass",
+   "value": 12000.0,
+   "unit": "kg DM/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "planted area x assumed harvestable yield",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_brick_compost_tn": {
+   "relationshipId": "r_brick_compost_tn",
+   "from": "irw-brick-wetland",
+   "to": "irw-compost-facility",
+   "system": "water-tn",
+   "value": 49.13774238833233,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "min(yield x tissue content, 60 % of modelled net removal)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_brick_compost_tp": {
+   "relationshipId": "r_brick_compost_tp",
+   "from": "irw-brick-wetland",
+   "to": "irw-compost-facility",
+   "system": "water-tp",
+   "value": 18.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "min(yield x tissue content, 60 % of modelled net removal)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_fws_compost_biomass": {
+   "relationshipId": "r_fws_compost_biomass",
+   "from": "irw-surface-wetland",
+   "to": "irw-compost-facility",
+   "system": "biomass",
+   "value": 12480.0,
+   "unit": "kg DM/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "planted area x assumed harvestable yield",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_fws_compost_tn": {
+   "relationshipId": "r_fws_compost_tn",
+   "from": "irw-surface-wetland",
+   "to": "irw-compost-facility",
+   "system": "water-tn",
+   "value": 53.345360642172174,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "min(yield x tissue content, 60 % of modelled net removal)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_fws_compost_tp": {
+   "relationshipId": "r_fws_compost_tp",
+   "from": "irw-surface-wetland",
+   "to": "irw-compost-facility",
+   "system": "water-tp",
+   "value": 17.8276826203357,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "min(yield x tissue content, 60 % of modelled net removal)",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_chem_filter_iron": {
+   "relationshipId": "r_chem_filter_iron",
+   "from": "irw-chemical-depot",
+   "to": "irw-filter-house",
+   "system": "coagulant-iron",
+   "value": 1799.948163265306,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "dose 2 mg Fe/L x annual filter inflow",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_filter_forebay_iron": {
+   "relationshipId": "r_filter_forebay_iron",
+   "from": "irw-filter-house",
+   "to": "irw-settling-forebay",
+   "system": "coagulant-iron",
+   "value": 1799.948163265306,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "dose 2 mg Fe/L x annual filter inflow",
+   "boundaryStatus": "internal"
+  },
+  "f_forebay_sludge_iron": {
+   "relationshipId": "r_forebay_sludge_iron",
+   "from": "irw-settling-forebay",
+   "to": "irw-sludge-facility",
+   "system": "coagulant-iron",
+   "value": 1799.948163265306,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "dose 2 mg Fe/L x annual filter inflow",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_grid_pump_elec": {
+   "relationshipId": "r_grid_pump_elec",
+   "from": "irw-grid",
+   "to": "irw-intake-pump-station",
+   "system": "energy",
+   "value": 20.198538461538458,
+   "unit": "MWh/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "rho g Q H / eta, H = 5.5 m, eta = 0.65",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_grid_aerated_elec": {
+   "relationshipId": "r_grid_aerated_elec",
+   "from": "irw-grid",
+   "to": "irw-aerated-wetland",
+   "system": "energy",
+   "value": 36.458564593621176,
+   "unit": "MWh/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "air for 3 x peak-month oxygen demand at 4 % transfer, 25 kPa, eta = 0.60, continuous",
+   "boundaryStatus": "crosses boundary"
+  },
+  "f_grid_filter_elec": {
+   "relationshipId": "r_grid_filter_elec",
+   "from": "irw-grid",
+   "to": "irw-filter-house",
+   "system": "energy",
+   "value": 45.77752780612245,
+   "unit": "MWh/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "rho g Q H / eta with H = 4.5 m, plus 2 mg/L ozone at 15 kWh/kg and 0.002 kWh/m3 backwash",
+   "boundaryStatus": "crosses boundary"
+  }
+ },
+ "exchanges": {
+  "x_forebay_rain_in": {
+   "asset": "irw-settling-forebay",
+   "direction": "inflow",
+   "system": "water",
+   "value": 2808.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed monthly rainfall x asset area"
+  },
+  "x_forebay_et_out": {
+   "asset": "irw-settling-forebay",
+   "direction": "outflow",
+   "system": "water",
+   "value": 2494.8,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed monthly ET0 x coefficient x asset area"
+  },
+  "x_forebay_seep_out": {
+   "asset": "irw-settling-forebay",
+   "direction": "outflow",
+   "system": "water",
+   "value": 87.60000000000001,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "allowance 0.1 mm/day x lined area"
+  },
+  "x_aerated_rain_in": {
+   "asset": "irw-aerated-wetland",
+   "direction": "inflow",
+   "system": "water",
+   "value": 23400.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed monthly rainfall x asset area"
+  },
+  "x_aerated_et_out": {
+   "asset": "irw-aerated-wetland",
+   "direction": "outflow",
+   "system": "water",
+   "value": 19800.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed monthly ET0 x coefficient x asset area"
+  },
+  "x_aerated_seep_out": {
+   "asset": "irw-aerated-wetland",
+   "direction": "outflow",
+   "system": "water",
+   "value": 730.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "allowance 0.1 mm/day x lined area"
+  },
+  "x_brick_rain_in": {
+   "asset": "irw-brick-wetland",
+   "direction": "inflow",
+   "system": "water",
+   "value": 14040.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed monthly rainfall x asset area"
+  },
+  "x_brick_et_out": {
+   "asset": "irw-brick-wetland",
+   "direction": "outflow",
+   "system": "water",
+   "value": 11880.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed monthly ET0 x coefficient x asset area"
+  },
+  "x_brick_seep_out": {
+   "asset": "irw-brick-wetland",
+   "direction": "outflow",
+   "system": "water",
+   "value": 438.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "allowance 0.1 mm/day x lined area"
+  },
+  "x_fws_rain_in": {
+   "asset": "irw-surface-wetland",
+   "direction": "inflow",
+   "system": "water",
+   "value": 30420.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed monthly rainfall x asset area"
+  },
+  "x_fws_et_out": {
+   "asset": "irw-surface-wetland",
+   "direction": "outflow",
+   "system": "water",
+   "value": 28314.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed monthly ET0 x coefficient x asset area"
+  },
+  "x_fws_seep_out": {
+   "asset": "irw-surface-wetland",
+   "direction": "outflow",
+   "system": "water",
+   "value": 949.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "allowance 0.1 mm/day x lined area"
+  },
+  "x_forebay_tn_dep_in": {
+   "asset": "irw-settling-forebay",
+   "direction": "inflow",
+   "system": "water-tn",
+   "value": 6.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_forebay_nh3n_dep_in": {
+   "asset": "irw-settling-forebay",
+   "direction": "inflow",
+   "system": "water-nh3n",
+   "value": 3.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_forebay_tp_dep_in": {
+   "asset": "irw-settling-forebay",
+   "direction": "inflow",
+   "system": "water-tp",
+   "value": 0.12,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_aerated_tn_dep_in": {
+   "asset": "irw-aerated-wetland",
+   "direction": "inflow",
+   "system": "water-tn",
+   "value": 50.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_aerated_nh3n_dep_in": {
+   "asset": "irw-aerated-wetland",
+   "direction": "inflow",
+   "system": "water-nh3n",
+   "value": 25.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_aerated_tp_dep_in": {
+   "asset": "irw-aerated-wetland",
+   "direction": "inflow",
+   "system": "water-tp",
+   "value": 1.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_brick_tn_dep_in": {
+   "asset": "irw-brick-wetland",
+   "direction": "inflow",
+   "system": "water-tn",
+   "value": 30.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_brick_nh3n_dep_in": {
+   "asset": "irw-brick-wetland",
+   "direction": "inflow",
+   "system": "water-nh3n",
+   "value": 15.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_brick_tp_dep_in": {
+   "asset": "irw-brick-wetland",
+   "direction": "inflow",
+   "system": "water-tp",
+   "value": 0.6,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_fws_tn_dep_in": {
+   "asset": "irw-surface-wetland",
+   "direction": "inflow",
+   "system": "water-tn",
+   "value": 65.0,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_fws_nh3n_dep_in": {
+   "asset": "irw-surface-wetland",
+   "direction": "inflow",
+   "system": "water-nh3n",
+   "value": 32.5,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_fws_tp_dep_in": {
+   "asset": "irw-surface-wetland",
+   "direction": "inflow",
+   "system": "water-tp",
+   "value": 1.3,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "assumed areal deposition rate x asset area"
+  },
+  "x_forebay_bod5_sink_out": {
+   "asset": "irw-settling-forebay",
+   "direction": "outflow",
+   "system": "water-bod5",
+   "value": 1318.444792956694,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_forebay_fc_sink_out": {
+   "asset": "irw-settling-forebay",
+   "direction": "outflow",
+   "system": "water-fecal-coliform",
+   "value": 10512.017066001357,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_aerated_npp_in": {
+   "asset": "irw-aerated-wetland",
+   "direction": "inflow",
+   "system": "biomass",
+   "value": 20000.0,
+   "unit": "kg DM/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "set equal to the annual harvest"
+  },
+  "x_aerated_codcr_sink_out": {
+   "asset": "irw-aerated-wetland",
+   "direction": "outflow",
+   "system": "water-codcr",
+   "value": 12304.645188685281,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_aerated_bod5_sink_out": {
+   "asset": "irw-aerated-wetland",
+   "direction": "outflow",
+   "system": "water-bod5",
+   "value": 4097.152871999867,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_aerated_nh3n_sink_out": {
+   "asset": "irw-aerated-wetland",
+   "direction": "outflow",
+   "system": "water-nh3n",
+   "value": 1555.6617415106489,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_aerated_tn_sink_out": {
+   "asset": "irw-aerated-wetland",
+   "direction": "outflow",
+   "system": "water-tn",
+   "value": 52.56738602842792,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "modelled net removal minus harvest export"
+  },
+  "x_aerated_fc_sink_out": {
+   "asset": "irw-aerated-wetland",
+   "direction": "outflow",
+   "system": "water-fecal-coliform",
+   "value": 19828.435400332615,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_brick_npp_in": {
+   "asset": "irw-brick-wetland",
+   "direction": "inflow",
+   "system": "biomass",
+   "value": 12000.0,
+   "unit": "kg DM/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "set equal to the annual harvest"
+  },
+  "x_brick_codcr_sink_out": {
+   "asset": "irw-brick-wetland",
+   "direction": "outflow",
+   "system": "water-codcr",
+   "value": 2807.879335768822,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_brick_bod5_sink_out": {
+   "asset": "irw-brick-wetland",
+   "direction": "outflow",
+   "system": "water-bod5",
+   "value": 958.4195262265213,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_brick_nh3n_sink_out": {
+   "asset": "irw-brick-wetland",
+   "direction": "outflow",
+   "system": "water-nh3n",
+   "value": 30.782053082885852,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_brick_tn_sink_out": {
+   "asset": "irw-brick-wetland",
+   "direction": "outflow",
+   "system": "water-tn",
+   "value": 32.758494925554885,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "modelled net removal minus harvest export"
+  },
+  "x_brick_fc_sink_out": {
+   "asset": "irw-brick-wetland",
+   "direction": "outflow",
+   "system": "water-fecal-coliform",
+   "value": 3123.2860999893937,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_fws_npp_in": {
+   "asset": "irw-surface-wetland",
+   "direction": "inflow",
+   "system": "biomass",
+   "value": 12480.0,
+   "unit": "kg DM/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "set equal to the annual harvest"
+  },
+  "x_fws_codcr_sink_out": {
+   "asset": "irw-surface-wetland",
+   "direction": "outflow",
+   "system": "water-codcr",
+   "value": 1456.682687813897,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_fws_bod5_sink_out": {
+   "asset": "irw-surface-wetland",
+   "direction": "outflow",
+   "system": "water-bod5",
+   "value": 299.0466872453618,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_fws_nh3n_sink_out": {
+   "asset": "irw-surface-wetland",
+   "direction": "outflow",
+   "system": "water-nh3n",
+   "value": 66.6272566932206,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_fws_tn_sink_out": {
+   "asset": "irw-surface-wetland",
+   "direction": "outflow",
+   "system": "water-tn",
+   "value": 35.56357376144812,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "modelled net removal minus harvest export"
+  },
+  "x_fws_fc_sink_out": {
+   "asset": "irw-surface-wetland",
+   "direction": "outflow",
+   "system": "water-fecal-coliform",
+   "value": 1007.4516085161151,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_filter_codcr_sink_out": {
+   "asset": "irw-filter-house",
+   "direction": "outflow",
+   "system": "water-codcr",
+   "value": 5340.389083747019,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_filter_bod5_sink_out": {
+   "asset": "irw-filter-house",
+   "direction": "outflow",
+   "system": "water-bod5",
+   "value": 634.9704223848547,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_filter_nh3n_sink_out": {
+   "asset": "irw-filter-house",
+   "direction": "outflow",
+   "system": "water-nh3n",
+   "value": 35.45303835635052,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_filter_fc_sink_out": {
+   "asset": "irw-filter-house",
+   "direction": "outflow",
+   "system": "water-fecal-coliform",
+   "value": 566.0223782725449,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "monthly P-k-C*/removal-fraction model summed over 12 months (scripts/design.py)"
+  },
+  "x_irrig_et_out": {
+   "asset": "irw-irrigation-network",
+   "direction": "outflow",
+   "system": "water",
+   "value": 4000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "all applied irrigation assumed consumed (deficit irrigation)"
+  },
+  "x_irrig_codcr_sink_out": {
+   "asset": "irw-irrigation-network",
+   "direction": "outflow",
+   "system": "water-codcr",
+   "value": 35.58840794819743,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "all applied load assumed transformed in the soil"
+  },
+  "x_irrig_bod5_sink_out": {
+   "asset": "irw-irrigation-network",
+   "direction": "outflow",
+   "system": "water-bod5",
+   "value": 6.580891800565097,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "all applied load assumed transformed in the soil"
+  },
+  "x_irrig_nh3n_sink_out": {
+   "asset": "irw-irrigation-network",
+   "direction": "outflow",
+   "system": "water-nh3n",
+   "value": 0.3658014377837583,
+   "unit": "kg/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "all applied load assumed transformed in the soil"
+  },
+  "x_irrig_fc_sink_out": {
+   "asset": "irw-irrigation-network",
+   "direction": "outflow",
+   "system": "water-fecal-coliform",
+   "value": 0.012605792258770142,
+   "unit": "1e9 CFU/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "all applied load assumed transformed in the soil"
+  },
+  "x_pump_heat_out": {
+   "asset": "irw-intake-pump-station",
+   "direction": "outflow",
+   "system": "energy",
+   "value": 20.198538461538458,
+   "unit": "MWh/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "equal to electricity supplied (no energy stored)"
+  },
+  "x_aerated_heat_out": {
+   "asset": "irw-aerated-wetland",
+   "direction": "outflow",
+   "system": "energy",
+   "value": 36.458564593621176,
+   "unit": "MWh/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "equal to electricity supplied (no energy stored)"
+  },
+  "x_filter_heat_out": {
+   "asset": "irw-filter-house",
+   "direction": "outflow",
+   "system": "energy",
+   "value": 45.77752780612245,
+   "unit": "MWh/year",
+   "timeBasis": "total over the 365-day period",
+   "basis": "equal to electricity supplied (no energy stored)"
+  }
+ },
+ "kpis": {
+  "goal": "Outlet water meets GB 3838-2002 Grade II in every month at 2,400 m3/day with Grade V influent",
+  "worstMonthEffluent": {
+   "codcr": {
+    "value": 8.927006503169947,
+    "limit": 15.0,
+    "unit": "mg/L",
+    "pass": true
+   },
+   "bod5": {
+    "value": 1.6532275214033583,
+    "limit": 3.0,
+    "unit": "mg/L",
+    "pass": true
+   },
+   "nh3n": {
+    "value": 0.26198862371298787,
+    "limit": 0.5,
+    "unit": "mg/L",
+    "pass": true
+   },
+   "tp": {
+    "value": 0.04961869384002217,
+    "limit": 0.1,
+    "unit": "mg/L",
+    "pass": true
+   },
+   "fc": {
+    "value": 3.2201679371623286,
+    "limit": 2000.0,
+    "unit": "CFU/L",
+    "pass": true
+   },
+   "codmn": {
+    "value": 3.34762743868873,
+    "limit": 4.0,
+    "unit": "mg/L",
+    "pass": true
+   },
+   "do": {
+    "value": 6.815201606869591,
+    "limit": 6.0,
+    "unit": "mg/L",
+    "pass": true
+   }
+  },
+  "totalNitrogenInformational": {
+   "worst_month_mg_per_L": 1.8089921614748863,
+   "lake_grade_II_limit": 0.5,
+   "meets_lake_limit": false
+  },
+  "energy_kWh_per_m3": 0.1161423819476004,
+  "landShareOfSite": 0.5441964285714286,
+  "robustnessPessimistic": {
+   "scales": {
+    "k_scale": 0.6,
+    "cstar_scale": 1.5,
+    "frac_scale": 0.7
+   },
+   "pass": {
+    "codcr": false,
+    "bod5": false,
+    "nh3n": false,
+    "tp": false,
+    "fc": true,
+    "codmn": false,
+    "do": true
+   },
+   "worstMonthEffluent": {
+    "codcr": 16.052277711369666,
+    "bod5": 3.0983424772971975,
+    "nh3n": 0.5231039396808691,
+    "tn": 2.0462058947006647,
+    "tp": 0.12171390909823605,
+    "tss": 6.214708771993178,
+    "fc": 612.7674870456719,
+    "codmn": 6.019604141763624,
+    "do": 6.815201606869591
+   }
+  }
+ },
+ "unresolved": [
+  {
+   "id": "u_flood_exchange",
+   "asset": "irw-surface-wetland",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "river flood overtopping volume",
+   "unit": "m3/year",
+   "reason": "no river stage or flood-frequency data in the brief; flood protection level of the cells is untested"
+  },
+  {
+   "id": "u_toxics",
+   "asset": "irw-river-upstream",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "metals, oils, phenols and the other GB 3838 Table 1 items not modelled",
+   "unit": "kg/year",
+   "reason": "brief gives only the overall grade; these items are assumed already within Grade II in the river and are not treated or checked"
+  },
+  {
+   "id": "u_soil_exchange",
+   "asset": "irw-site",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "contaminant release from former industrial soils into the lined cells",
+   "unit": "kg/year",
+   "reason": "no site investigation data; liner assumed to isolate cells from soil and groundwater"
+  },
+  {
+   "id": "u_ghg",
+   "asset": "irw-surface-wetland",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "CH4 and N2O emitted by wetlands",
+   "unit": "kg/year",
+   "reason": "no defensible emission factor chosen; only grid-electricity CO2 is estimated"
+  },
+  {
+   "id": "u_runoff",
+   "asset": "irw-surface-wetland",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "site stormwater runoff entering treatment cells",
+   "unit": "m3/year",
+   "reason": "cells are bunded and assumed to receive only direct rainfall; site drainage is outside this design"
+  },
+  {
+   "id": "u_cost",
+   "asset": "irw-site",
+   "direction": "inflow",
+   "system": "economy",
+   "quantity": "capital and operating cost",
+   "unit": "CNY",
+   "reason": "no cost data used; only energy use is quantified"
+  }
+ ]
+}

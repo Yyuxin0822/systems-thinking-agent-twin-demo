@@ -1,0 +1,3101 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "irw-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Former industrial riverfront site (14 ha)",
+    "displayName": "Riverfront site 14 ha",
+    "system": "water"
+   },
+   {
+    "$dtId": "irw-river-upstream",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Polluted river reach at the intake (Grade V), off-site",
+    "displayName": "River at intake (Grade V)",
+    "system": "water"
+   },
+   {
+    "$dtId": "irw-river-downstream",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "River reach receiving treated water below the outfall, off-site",
+    "displayName": "River below outfall",
+    "system": "water"
+   },
+   {
+    "$dtId": "irw-grid",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Municipal electricity grid connection, off-site",
+    "displayName": "Electricity grid",
+    "system": "energy"
+   },
+   {
+    "$dtId": "irw-chemical-depot",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Ferric coagulant supplier depot, off-site",
+    "displayName": "Coagulant supplier",
+    "system": "coagulant-iron"
+   },
+   {
+    "$dtId": "irw-sludge-facility",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Licensed dredged-sediment and sludge disposal facility, off-site",
+    "displayName": "Sludge disposal facility",
+    "system": "water-tss"
+   },
+   {
+    "$dtId": "irw-compost-facility",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Green-waste composting facility receiving harvested wetland plants, off-site",
+    "displayName": "Composting facility",
+    "system": "biomass"
+   },
+   {
+    "$dtId": "irw-intake-pump-station",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "River intake screen and lift pump station",
+    "displayName": "Intake pump station",
+    "system": "water",
+    "stock": {
+     "s_pump_water": {
+      "quantityName": "water held at normal operating level",
+      "displayName": "Water volume",
+      "opening": 50.0,
+      "closing": 50.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "irw-settling-forebay",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lined settling forebay pond (2,400 m2 x 2 m)",
+    "displayName": "Settling forebay",
+    "system": "water",
+    "stock": {
+     "s_forebay_water": {
+      "quantityName": "water held at normal operating level",
+      "displayName": "Water volume",
+      "opening": 4800.0,
+      "closing": 4800.0,
+      "unit": "m3"
+     },
+     "s_forebay_codcr_sed": {
+      "quantityName": "COD bound in settled sediment",
+      "displayName": "COD in sediment",
+      "opening": 448.43203393255226,
+      "closing": 448.43203393255226,
+      "unit": "kg"
+     },
+     "s_forebay_tn_sed": {
+      "quantityName": "nitrogen bound in settled sediment",
+      "displayName": "TN in sediment",
+      "opening": 7.961638048491778,
+      "closing": 7.961638048491778,
+      "unit": "kg"
+     },
+     "s_forebay_tp_sed": {
+      "quantityName": "phosphorus bound in settled sediment",
+      "displayName": "TP in sediment",
+      "opening": 8.87521599228041,
+      "closing": 8.87521599228041,
+      "unit": "kg"
+     },
+     "s_forebay_tss_sed": {
+      "quantityName": "settled sediment dry solids",
+      "displayName": "TSS in sediment",
+      "opening": 2863.3773077429023,
+      "closing": 2863.3773077429023,
+      "unit": "kg"
+     },
+     "s_forebay_iron_sed": {
+      "quantityName": "iron held in settled sediment",
+      "displayName": "Iron in sediment",
+      "opening": 152.26310204081634,
+      "closing": 152.26310204081634,
+      "unit": "kg"
+     }
+    }
+   },
+   {
+    "$dtId": "irw-aerated-wetland",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Aerated vertical-flow gravel wetland beds with blower house (10 cells, 20,000 m2)",
+    "displayName": "Aerated wetland beds",
+    "system": "water",
+    "stock": {
+     "s_aerated_water": {
+      "quantityName": "water held at normal operating level",
+      "displayName": "Water volume",
+      "opening": 8000.0,
+      "closing": 8000.0,
+      "unit": "m3"
+     },
+     "s_aerated_biomass": {
+      "quantityName": "standing emergent shoot dry matter after the winter cut",
+      "displayName": "Standing plant biomass",
+      "opening": 4000.0,
+      "closing": 4000.0,
+      "unit": "kg DM"
+     },
+     "s_aerated_tp_ret": {
+      "quantityName": "phosphorus retained in bed media, biofilm and accreted sediment",
+      "displayName": "Retained phosphorus",
+      "opening": 28.496527200565268,
+      "closing": 42.7447908008479,
+      "unit": "kg"
+     },
+     "s_aerated_tss_ret": {
+      "quantityName": "solids retained in bed pores or bottom sediment",
+      "displayName": "Retained solids",
+      "opening": 26479.25134423762,
+      "closing": 39718.877016356426,
+      "unit": "kg"
+     }
+    }
+   },
+   {
+    "$dtId": "irw-brick-wetland",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Horizontal subsurface-flow wetland beds on crushed demolition brick (8 cells, 12,000 m2)",
+    "displayName": "Brick-media wetland beds",
+    "system": "water",
+    "stock": {
+     "s_brick_water": {
+      "quantityName": "water held at normal operating level",
+      "displayName": "Water volume",
+      "opening": 3240.0,
+      "closing": 3240.0,
+      "unit": "m3"
+     },
+     "s_brick_biomass": {
+      "quantityName": "standing emergent shoot dry matter after the winter cut",
+      "displayName": "Standing plant biomass",
+      "opening": 2400.0,
+      "closing": 2400.0,
+      "unit": "kg DM"
+     },
+     "s_brick_tp_ret": {
+      "quantityName": "phosphorus sorbed on crushed-brick media",
+      "displayName": "Retained phosphorus",
+      "opening": 243.68018420659928,
+      "closing": 365.5202763098989,
+      "unit": "kg"
+     },
+     "s_brick_tss_ret": {
+      "quantityName": "solids retained in bed pores or bottom sediment",
+      "displayName": "Retained solids",
+      "opening": 6646.446331164945,
+      "closing": 9969.669496747418,
+      "unit": "kg"
+     }
+    }
+   },
+   {
+    "$dtId": "irw-surface-wetland",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Free-water-surface wetland with emergent margins and submerged macrophyte pools (26,000 m2)",
+    "displayName": "Surface-flow wetland",
+    "system": "water",
+    "stock": {
+     "s_fws_water": {
+      "quantityName": "water held at normal operating level",
+      "displayName": "Water volume",
+      "opening": 13000.0,
+      "closing": 13000.0,
+      "unit": "m3"
+     },
+     "s_fws_biomass": {
+      "quantityName": "standing emergent shoot dry matter after the winter cut",
+      "displayName": "Standing plant biomass",
+      "opening": 2496.0,
+      "closing": 2496.0,
+      "unit": "kg DM"
+     },
+     "s_fws_tp_ret": {
+      "quantityName": "phosphorus retained in bed media, biofilm and accreted sediment",
+      "displayName": "Retained phosphorus",
+      "opening": 23.77024349378094,
+      "closing": 35.65536524067141,
+      "unit": "kg"
+     },
+     "s_fws_tss_ret": {
+      "quantityName": "solids retained in bed pores or bottom sediment",
+      "displayName": "Retained solids",
+      "opening": 1507.610496233291,
+      "closing": 2261.4157443499366,
+      "unit": "kg"
+     }
+    }
+   },
+   {
+    "$dtId": "irw-filter-house",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Filter house: ozone contactor, ferric contact filtration on GAC/sand biofilters, clearwell and lift pumps",
+    "displayName": "Ozone-biofilter house",
+    "system": "water",
+    "stock": {
+     "s_filter_water": {
+      "quantityName": "water held at normal operating level",
+      "displayName": "Water volume",
+      "opening": 250.0,
+      "closing": 250.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "irw-outfall-cascade",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Six-step re-aeration cascade and river outfall",
+    "displayName": "Outfall cascade",
+    "system": "water",
+    "stock": {
+     "s_cascade_water": {
+      "quantityName": "water held at normal operating level",
+      "displayName": "Water volume",
+      "opening": 15.0,
+      "closing": 15.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "irw-irrigation-network",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Park planting areas and their irrigation network (4 ha)",
+    "displayName": "Park irrigation network",
+    "system": "water",
+    "stock": {
+     "s_irrig_tn_soil": {
+      "quantityName": "total nitrogen mass retained in irrigated planting soil",
+      "displayName": "TN in planting soil",
+      "opening": 13.035912872531348,
+      "closing": 19.553869308797022,
+      "unit": "kg"
+     },
+     "s_irrig_tp_soil": {
+      "quantityName": "total phosphorus mass retained in irrigated planting soil",
+      "displayName": "TP in planting soil",
+      "opening": 0.39600424375846854,
+      "closing": 0.5940063656377028,
+      "unit": "kg"
+     },
+     "s_irrig_tss_soil": {
+      "quantityName": "total suspended solids dry mass retained in irrigated planting soil",
+      "displayName": "TSS in planting soil",
+      "opening": 13.764658277949675,
+      "closing": 20.64698741692451,
+      "unit": "kg"
+     }
+    }
+   },
+   {
+    "$dtId": "irw-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "14 ha former industrial riverfront site, from the river bank intake to the outfall; humid subtropical climate",
+    "period": "Design operating year 3 after commissioning, 1 January to 31 December (365 days), at 2,400 m3/day",
+    "isEnvironment": true,
+    "stockIds": {
+     "s_forebay_water": true,
+     "s_aerated_water": true,
+     "s_brick_water": true,
+     "s_fws_water": true,
+     "s_pump_water": true,
+     "s_filter_water": true,
+     "s_cascade_water": true,
+     "s_forebay_codcr_sed": true,
+     "s_forebay_tn_sed": true,
+     "s_forebay_tp_sed": true,
+     "s_forebay_tss_sed": true,
+     "s_aerated_biomass": true,
+     "s_aerated_tp_ret": true,
+     "s_aerated_tss_ret": true,
+     "s_brick_biomass": true,
+     "s_brick_tp_ret": true,
+     "s_brick_tss_ret": true,
+     "s_fws_biomass": true,
+     "s_fws_tp_ret": true,
+     "s_fws_tss_ret": true,
+     "s_irrig_tn_soil": true,
+     "s_irrig_tp_soil": true,
+     "s_irrig_tss_soil": true,
+     "s_forebay_iron_sed": true
+    },
+    "flowIds": {
+     "f_river_up_pump_water": true,
+     "f_river_up_pump_codcr": true,
+     "f_river_up_pump_bod5": true,
+     "f_river_up_pump_nh3n": true,
+     "f_river_up_pump_tn": true,
+     "f_river_up_pump_tp": true,
+     "f_river_up_pump_tss": true,
+     "f_river_up_pump_fc": true,
+     "f_pump_forebay_water": true,
+     "f_pump_forebay_codcr": true,
+     "f_pump_forebay_bod5": true,
+     "f_pump_forebay_nh3n": true,
+     "f_pump_forebay_tn": true,
+     "f_pump_forebay_tp": true,
+     "f_pump_forebay_tss": true,
+     "f_pump_forebay_fc": true,
+     "f_filter_forebay_water": true,
+     "f_filter_forebay_codcr": true,
+     "f_filter_forebay_bod5": true,
+     "f_filter_forebay_nh3n": true,
+     "f_filter_forebay_tn": true,
+     "f_filter_forebay_tp": true,
+     "f_filter_forebay_tss": true,
+     "f_filter_forebay_fc": true,
+     "f_forebay_aerated_water": true,
+     "f_forebay_aerated_codcr": true,
+     "f_forebay_aerated_bod5": true,
+     "f_forebay_aerated_nh3n": true,
+     "f_forebay_aerated_tn": true,
+     "f_forebay_aerated_tp": true,
+     "f_forebay_aerated_tss": true,
+     "f_forebay_aerated_fc": true,
+     "f_aerated_brick_water": true,
+     "f_aerated_brick_codcr": true,
+     "f_aerated_brick_bod5": true,
+     "f_aerated_brick_nh3n": true,
+     "f_aerated_brick_tn": true,
+     "f_aerated_brick_tp": true,
+     "f_aerated_brick_tss": true,
+     "f_aerated_brick_fc": true,
+     "f_brick_fws_water": true,
+     "f_brick_fws_codcr": true,
+     "f_brick_fws_bod5": true,
+     "f_brick_fws_nh3n": true,
+     "f_brick_fws_tn": true,
+     "f_brick_fws_tp": true,
+     "f_brick_fws_tss": true,
+     "f_brick_fws_fc": true,
+     "f_fws_filter_water": true,
+     "f_fws_filter_codcr": true,
+     "f_fws_filter_bod5": true,
+     "f_fws_filter_nh3n": true,
+     "f_fws_filter_tn": true,
+     "f_fws_filter_tp": true,
+     "f_fws_filter_tss": true,
+     "f_fws_filter_fc": true,
+     "f_filter_irrig_water": true,
+     "f_filter_irrig_codcr": true,
+     "f_filter_irrig_bod5": true,
+     "f_filter_irrig_nh3n": true,
+     "f_filter_irrig_tn": true,
+     "f_filter_irrig_tp": true,
+     "f_filter_irrig_tss": true,
+     "f_filter_irrig_fc": true,
+     "f_filter_cascade_water": true,
+     "f_filter_cascade_codcr": true,
+     "f_filter_cascade_bod5": true,
+     "f_filter_cascade_nh3n": true,
+     "f_filter_cascade_tn": true,
+     "f_filter_cascade_tp": true,
+     "f_filter_cascade_tss": true,
+     "f_filter_cascade_fc": true,
+     "f_cascade_river_dn_water": true,
+     "f_cascade_river_dn_codcr": true,
+     "f_cascade_river_dn_bod5": true,
+     "f_cascade_river_dn_nh3n": true,
+     "f_cascade_river_dn_tn": true,
+     "f_cascade_river_dn_tp": true,
+     "f_cascade_river_dn_tss": true,
+     "f_cascade_river_dn_fc": true,
+     "f_forebay_sludge_codcr": true,
+     "f_forebay_sludge_tn": true,
+     "f_forebay_sludge_tp": true,
+     "f_forebay_sludge_tss": true,
+     "f_aerated_compost_biomass": true,
+     "f_aerated_compost_tn": true,
+     "f_aerated_compost_tp": true,
+     "f_brick_compost_biomass": true,
+     "f_brick_compost_tn": true,
+     "f_brick_compost_tp": true,
+     "f_fws_compost_biomass": true,
+     "f_fws_compost_tn": true,
+     "f_fws_compost_tp": true,
+     "f_chem_filter_iron": true,
+     "f_filter_forebay_iron": true,
+     "f_forebay_sludge_iron": true,
+     "f_grid_pump_elec": true,
+     "f_grid_aerated_elec": true,
+     "f_grid_filter_elec": true
+    },
+    "boundarySystemDefinition": {
+     "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+     }
+    }
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "c_site_pump",
+    "$sourceId": "irw-site",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "c_site_forebay",
+    "$sourceId": "irw-site",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "c_site_aerated",
+    "$sourceId": "irw-site",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "c_site_brick",
+    "$sourceId": "irw-site",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "c_site_fws",
+    "$sourceId": "irw-site",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "c_site_filter",
+    "$sourceId": "irw-site",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "c_site_cascade",
+    "$sourceId": "irw-site",
+    "$targetId": "irw-outfall-cascade",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "c_site_irrig",
+    "$sourceId": "irw-site",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "b_site_boundary",
+    "$sourceId": "irw-site",
+    "$targetId": "irw-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "r_river_up_pump_water",
+    "$sourceId": "irw-river-upstream",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in river abstraction from River at intake (Grade V) to Intake pump station",
+    "system": "water",
+    "flow": {
+     "f_river_up_pump_water": {
+      "quantityName": "water volume in river abstraction",
+      "displayName": "Water river abstraction",
+      "value": 876000.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_river_up_pump_codcr",
+    "$sourceId": "irw-river-upstream",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in river abstraction from River at intake (Grade V) to Intake pump station",
+    "system": "water-codcr",
+    "flow": {
+     "f_river_up_pump_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in river abstraction",
+      "displayName": "COD river abstraction",
+      "value": 35040.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_river_up_pump_bod5",
+    "$sourceId": "irw-river-upstream",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in river abstraction from River at intake (Grade V) to Intake pump station",
+    "system": "water-bod5",
+    "flow": {
+     "f_river_up_pump_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in river abstraction",
+      "displayName": "BOD5 river abstraction",
+      "value": 8760.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_river_up_pump_nh3n",
+    "$sourceId": "irw-river-upstream",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in river abstraction from River at intake (Grade V) to Intake pump station",
+    "system": "water-nh3n",
+    "flow": {
+     "f_river_up_pump_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in river abstraction",
+      "displayName": "NH3-N river abstraction",
+      "value": 1752.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_river_up_pump_tn",
+    "$sourceId": "irw-river-upstream",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in river abstraction from River at intake (Grade V) to Intake pump station",
+    "system": "water-tn",
+    "flow": {
+     "f_river_up_pump_tn": {
+      "quantityName": "total nitrogen mass in river abstraction",
+      "displayName": "TN river abstraction",
+      "value": 1752.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_river_up_pump_tp",
+    "$sourceId": "irw-river-upstream",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in river abstraction from River at intake (Grade V) to Intake pump station",
+    "system": "water-tp",
+    "flow": {
+     "f_river_up_pump_tp": {
+      "quantityName": "total phosphorus mass in river abstraction",
+      "displayName": "TP river abstraction",
+      "value": 350.40000000000003,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_river_up_pump_tss",
+    "$sourceId": "irw-river-upstream",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in river abstraction from River at intake (Grade V) to Intake pump station",
+    "system": "water-tss",
+    "flow": {
+     "f_river_up_pump_tss": {
+      "quantityName": "total suspended solids dry mass in river abstraction",
+      "displayName": "TSS river abstraction",
+      "value": 52560.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_river_up_pump_fc",
+    "$sourceId": "irw-river-upstream",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in river abstraction from River at intake (Grade V) to Intake pump station",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_river_up_pump_fc": {
+      "quantityName": "fecal coliform count in river abstraction",
+      "displayName": "Fecal coliform river abstracti",
+      "value": 35040.0,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_pump_forebay_water",
+    "$sourceId": "irw-intake-pump-station",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in process stream from Intake pump station to Settling forebay",
+    "system": "water",
+    "flow": {
+     "f_pump_forebay_water": {
+      "quantityName": "water volume in process stream",
+      "displayName": "Water process stream",
+      "value": 876000.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_pump_forebay_codcr",
+    "$sourceId": "irw-intake-pump-station",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in process stream from Intake pump station to Settling forebay",
+    "system": "water-codcr",
+    "flow": {
+     "f_pump_forebay_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in process stream",
+      "displayName": "COD process stream",
+      "value": 35040.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_pump_forebay_bod5",
+    "$sourceId": "irw-intake-pump-station",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in process stream from Intake pump station to Settling forebay",
+    "system": "water-bod5",
+    "flow": {
+     "f_pump_forebay_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in process stream",
+      "displayName": "BOD5 process stream",
+      "value": 8760.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_pump_forebay_nh3n",
+    "$sourceId": "irw-intake-pump-station",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in process stream from Intake pump station to Settling forebay",
+    "system": "water-nh3n",
+    "flow": {
+     "f_pump_forebay_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in process stream",
+      "displayName": "NH3-N process stream",
+      "value": 1752.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_pump_forebay_tn",
+    "$sourceId": "irw-intake-pump-station",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in process stream from Intake pump station to Settling forebay",
+    "system": "water-tn",
+    "flow": {
+     "f_pump_forebay_tn": {
+      "quantityName": "total nitrogen mass in process stream",
+      "displayName": "TN process stream",
+      "value": 1752.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_pump_forebay_tp",
+    "$sourceId": "irw-intake-pump-station",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in process stream from Intake pump station to Settling forebay",
+    "system": "water-tp",
+    "flow": {
+     "f_pump_forebay_tp": {
+      "quantityName": "total phosphorus mass in process stream",
+      "displayName": "TP process stream",
+      "value": 350.40000000000003,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_pump_forebay_tss",
+    "$sourceId": "irw-intake-pump-station",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in process stream from Intake pump station to Settling forebay",
+    "system": "water-tss",
+    "flow": {
+     "f_pump_forebay_tss": {
+      "quantityName": "total suspended solids dry mass in process stream",
+      "displayName": "TSS process stream",
+      "value": 52560.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_pump_forebay_fc",
+    "$sourceId": "irw-intake-pump-station",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in process stream from Intake pump station to Settling forebay",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_pump_forebay_fc": {
+      "quantityName": "fecal coliform count in process stream",
+      "displayName": "Fecal coliform process stream",
+      "value": 35040.0,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_forebay_water",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in backwash return from Ozone-biofilter house to Settling forebay",
+    "system": "water",
+    "flow": {
+     "f_filter_forebay_water": {
+      "quantityName": "water volume in backwash return",
+      "displayName": "Water backwash return",
+      "value": 17999.48163265306,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_forebay_codcr",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in backwash return from Ozone-biofilter house to Settling forebay",
+    "system": "water-codcr",
+    "flow": {
+     "f_filter_forebay_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in backwash return",
+      "displayName": "COD backwash return",
+      "value": 160.2116725124106,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_forebay_bod5",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in backwash return from Ozone-biofilter house to Settling forebay",
+    "system": "water-bod5",
+    "flow": {
+     "f_filter_forebay_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in backwash return",
+      "displayName": "BOD5 backwash return",
+      "value": 29.631953044626556,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_forebay_nh3n",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in backwash return from Ozone-biofilter house to Settling forebay",
+    "system": "water-nh3n",
+    "flow": {
+     "f_filter_forebay_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in backwash return",
+      "displayName": "NH3-N backwash return",
+      "value": 2.8362430685080415,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_forebay_tn",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in backwash return from Ozone-biofilter house to Settling forebay",
+    "system": "water-tn",
+    "flow": {
+     "f_filter_forebay_tn": {
+      "quantityName": "total nitrogen mass in backwash return",
+      "displayName": "TN backwash return",
+      "value": 111.71113388794282,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_forebay_tp",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in backwash return from Ozone-biofilter house to Settling forebay",
+    "system": "water-tp",
+    "flow": {
+     "f_filter_forebay_tp": {
+      "quantityName": "total phosphorus mass in backwash return",
+      "displayName": "TP backwash return",
+      "value": 67.74779094353266,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_forebay_tss",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in backwash return from Ozone-biofilter house to Settling forebay",
+    "system": "water-tss",
+    "flow": {
+     "f_filter_forebay_tss": {
+      "quantityName": "total suspended solids dry mass in backwash return",
+      "displayName": "TSS backwash return",
+      "value": 3647.4166881445703,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_forebay_fc",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in backwash return from Ozone-biofilter house to Settling forebay",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_filter_forebay_fc": {
+      "quantityName": "fecal coliform count in backwash return",
+      "displayName": "Fecal coliform backwash return",
+      "value": 0.056886671183170284,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_aerated_water",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in process stream from Settling forebay to Aerated wetland beds",
+    "system": "water",
+    "flow": {
+     "f_forebay_aerated_water": {
+      "quantityName": "water volume in process stream",
+      "displayName": "Water process stream",
+      "value": 894225.081632653,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_aerated_codcr",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in process stream from Settling forebay to Aerated wetland beds",
+    "system": "water-codcr",
+    "flow": {
+     "f_forebay_aerated_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in process stream",
+      "displayName": "COD process stream",
+      "value": 29920.17992163555,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_aerated_bod5",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in process stream from Settling forebay to Aerated wetland beds",
+    "system": "water-bod5",
+    "flow": {
+     "f_forebay_aerated_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in process stream",
+      "displayName": "BOD5 process stream",
+      "value": 7471.187160087932,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_aerated_nh3n",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in process stream from Settling forebay to Aerated wetland beds",
+    "system": "water-nh3n",
+    "flow": {
+     "f_forebay_aerated_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in process stream",
+      "displayName": "NH3-N process stream",
+      "value": 1757.836243068508,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_aerated_tn",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in process stream from Settling forebay to Aerated wetland beds",
+    "system": "water-tn",
+    "flow": {
+     "f_forebay_aerated_tn": {
+      "quantityName": "total nitrogen mass in process stream",
+      "displayName": "TN process stream",
+      "value": 1776.2255771935456,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_aerated_tp",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in process stream from Settling forebay to Aerated wetland beds",
+    "system": "water-tp",
+    "flow": {
+     "f_forebay_aerated_tp": {
+      "quantityName": "total phosphorus mass in process stream",
+      "displayName": "TP process stream",
+      "value": 313.70084320730587,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_aerated_tss",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in process stream from Settling forebay to Aerated wetland beds",
+    "system": "water-tss",
+    "flow": {
+     "f_forebay_aerated_tss": {
+      "quantityName": "total suspended solids dry mass in process stream",
+      "displayName": "TSS process stream",
+      "value": 22482.966675257827,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_aerated_fc",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in process stream from Settling forebay to Aerated wetland beds",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_forebay_aerated_fc": {
+      "quantityName": "fecal coliform count in process stream",
+      "displayName": "Fecal coliform process stream",
+      "value": 24528.039820669826,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_brick_water",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in process stream from Aerated wetland beds to Brick-media wetland beds",
+    "system": "water",
+    "flow": {
+     "f_aerated_brick_water": {
+      "quantityName": "water volume in process stream",
+      "displayName": "Water process stream",
+      "value": 897095.081632653,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_brick_codcr",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in process stream from Aerated wetland beds to Brick-media wetland beds",
+    "system": "water-codcr",
+    "flow": {
+     "f_aerated_brick_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in process stream",
+      "displayName": "COD process stream",
+      "value": 17615.534732950266,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_brick_bod5",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in process stream from Aerated wetland beds to Brick-media wetland beds",
+    "system": "water-bod5",
+    "flow": {
+     "f_aerated_brick_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in process stream",
+      "displayName": "BOD5 process stream",
+      "value": 3374.0342880880653,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_brick_nh3n",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in process stream from Aerated wetland beds to Brick-media wetland beds",
+    "system": "water-nh3n",
+    "flow": {
+     "f_aerated_brick_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in process stream",
+      "displayName": "NH3-N process stream",
+      "value": 227.17450155785906,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_brick_tn",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in process stream from Aerated wetland beds to Brick-media wetland beds",
+    "system": "water-tn",
+    "flow": {
+     "f_aerated_brick_tn": {
+      "quantityName": "total nitrogen mass in process stream",
+      "displayName": "TN process stream",
+      "value": 1694.8071121224757,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_brick_tp",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in process stream from Aerated wetland beds to Brick-media wetland beds",
+    "system": "water-tp",
+    "flow": {
+     "f_aerated_brick_tp": {
+      "quantityName": "total phosphorus mass in process stream",
+      "displayName": "TP process stream",
+      "value": 279.08018420659926,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_brick_tss",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in process stream from Aerated wetland beds to Brick-media wetland beds",
+    "system": "water-tss",
+    "flow": {
+     "f_aerated_brick_tss": {
+      "quantityName": "total suspended solids dry mass in process stream",
+      "displayName": "TSS process stream",
+      "value": 9243.34100313902,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_brick_fc",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in process stream from Aerated wetland beds to Brick-media wetland beds",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_aerated_brick_fc": {
+      "quantityName": "fecal coliform count in process stream",
+      "displayName": "Fecal coliform process stream",
+      "value": 4699.604420337212,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_fws_water",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in process stream from Brick-media wetland beds to Surface-flow wetland",
+    "system": "water",
+    "flow": {
+     "f_brick_fws_water": {
+      "quantityName": "water volume in process stream",
+      "displayName": "Water process stream",
+      "value": 898817.081632653,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_fws_codcr",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in process stream from Brick-media wetland beds to Surface-flow wetland",
+    "system": "water-codcr",
+    "flow": {
+     "f_brick_fws_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in process stream",
+      "displayName": "COD process stream",
+      "value": 14807.655397181445,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_fws_bod5",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in process stream from Brick-media wetland beds to Surface-flow wetland",
+    "system": "water-bod5",
+    "flow": {
+     "f_brick_fws_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in process stream",
+      "displayName": "BOD5 process stream",
+      "value": 2415.614761861544,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_fws_nh3n",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in process stream from Brick-media wetland beds to Surface-flow wetland",
+    "system": "water-nh3n",
+    "flow": {
+     "f_brick_fws_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in process stream",
+      "displayName": "NH3-N process stream",
+      "value": 211.3924484749732,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_fws_tn",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in process stream from Brick-media wetland beds to Surface-flow wetland",
+    "system": "water-tn",
+    "flow": {
+     "f_brick_fws_tn": {
+      "quantityName": "total nitrogen mass in process stream",
+      "displayName": "TN process stream",
+      "value": 1642.9108748085887,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_fws_tp",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in process stream from Brick-media wetland beds to Surface-flow wetland",
+    "system": "water-tp",
+    "flow": {
+     "f_brick_fws_tp": {
+      "quantityName": "total phosphorus mass in process stream",
+      "displayName": "TP process stream",
+      "value": 139.84009210329964,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_fws_tss",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in process stream from Brick-media wetland beds to Surface-flow wetland",
+    "system": "water-tss",
+    "flow": {
+     "f_brick_fws_tss": {
+      "quantityName": "total suspended solids dry mass in process stream",
+      "displayName": "TSS process stream",
+      "value": 5920.117837556547,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_fws_fc",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in process stream from Brick-media wetland beds to Surface-flow wetland",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_brick_fws_fc": {
+      "quantityName": "fecal coliform count in process stream",
+      "displayName": "Fecal coliform process stream",
+      "value": 1576.3183203478184,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_filter_water",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in process stream from Surface-flow wetland to Ozone-biofilter house",
+    "system": "water",
+    "flow": {
+     "f_fws_filter_water": {
+      "quantityName": "water volume in process stream",
+      "displayName": "Water process stream",
+      "value": 899974.081632653,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_filter_codcr",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in process stream from Surface-flow wetland to Ozone-biofilter house",
+    "system": "water-codcr",
+    "flow": {
+     "f_fws_filter_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in process stream",
+      "displayName": "COD process stream",
+      "value": 13350.972709367548,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_filter_bod5",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in process stream from Surface-flow wetland to Ozone-biofilter house",
+    "system": "water-bod5",
+    "flow": {
+     "f_fws_filter_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in process stream",
+      "displayName": "BOD5 process stream",
+      "value": 2116.5680746161825,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_filter_nh3n",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in process stream from Surface-flow wetland to Ozone-biofilter house",
+    "system": "water-nh3n",
+    "flow": {
+     "f_fws_filter_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in process stream",
+      "displayName": "NH3-N process stream",
+      "value": 177.26519178175258,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_filter_tn",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in process stream from Surface-flow wetland to Ozone-biofilter house",
+    "system": "water-tn",
+    "flow": {
+     "f_fws_filter_tn": {
+      "quantityName": "total nitrogen mass in process stream",
+      "displayName": "TN process stream",
+      "value": 1619.0019404049683,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_filter_tp",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in process stream from Surface-flow wetland to Ozone-biofilter house",
+    "system": "water-tp",
+    "flow": {
+     "f_fws_filter_tp": {
+      "quantityName": "total phosphorus mass in process stream",
+      "displayName": "TP process stream",
+      "value": 111.42728773607347,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_filter_tss",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in process stream from Surface-flow wetland to Ozone-biofilter house",
+    "system": "water-tss",
+    "flow": {
+     "f_fws_filter_tss": {
+      "quantityName": "total suspended solids dry mass in process stream",
+      "displayName": "TSS process stream",
+      "value": 5166.312589439902,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_filter_fc",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in process stream from Surface-flow wetland to Ozone-biofilter house",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_fws_filter_fc": {
+      "quantityName": "fecal coliform count in process stream",
+      "displayName": "Fecal coliform process stream",
+      "value": 568.8667118317034,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_irrig_water",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in treated water reuse from Ozone-biofilter house to Park irrigation network",
+    "system": "water",
+    "flow": {
+     "f_filter_irrig_water": {
+      "quantityName": "water volume in treated water reuse",
+      "displayName": "Water treated water reuse",
+      "value": 4000.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_irrig_codcr",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in treated water reuse from Ozone-biofilter house to Park irrigation network",
+    "system": "water-codcr",
+    "flow": {
+     "f_filter_irrig_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in treated water reuse",
+      "displayName": "COD treated water reuse",
+      "value": 35.58840794819743,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_irrig_bod5",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in treated water reuse from Ozone-biofilter house to Park irrigation network",
+    "system": "water-bod5",
+    "flow": {
+     "f_filter_irrig_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in treated water reuse",
+      "displayName": "BOD5 treated water reuse",
+      "value": 6.580891800565097,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_irrig_nh3n",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in treated water reuse from Ozone-biofilter house to Park irrigation network",
+    "system": "water-nh3n",
+    "flow": {
+     "f_filter_irrig_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in treated water reuse",
+      "displayName": "NH3-N treated water reuse",
+      "value": 0.3658014377837583,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_irrig_tn",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in treated water reuse from Ozone-biofilter house to Park irrigation network",
+    "system": "water-tn",
+    "flow": {
+     "f_filter_irrig_tn": {
+      "quantityName": "total nitrogen mass in treated water reuse",
+      "displayName": "TN treated water reuse",
+      "value": 6.517956436265674,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_irrig_tp",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in treated water reuse from Ozone-biofilter house to Park irrigation network",
+    "system": "water-tp",
+    "flow": {
+     "f_filter_irrig_tp": {
+      "quantityName": "total phosphorus mass in treated water reuse",
+      "displayName": "TP treated water reuse",
+      "value": 0.19800212187923427,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_irrig_tss",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in treated water reuse from Ozone-biofilter house to Park irrigation network",
+    "system": "water-tss",
+    "flow": {
+     "f_filter_irrig_tss": {
+      "quantityName": "total suspended solids dry mass in treated water reuse",
+      "displayName": "TSS treated water reuse",
+      "value": 6.882329138974837,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_irrig_fc",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in treated water reuse from Ozone-biofilter house to Park irrigation network",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_filter_irrig_fc": {
+      "quantityName": "fecal coliform count in treated water reuse",
+      "displayName": "Fecal coliform treated water r",
+      "value": 0.012605792258770142,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_cascade_water",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-outfall-cascade",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in process stream from Ozone-biofilter house to Outfall cascade",
+    "system": "water",
+    "flow": {
+     "f_filter_cascade_water": {
+      "quantityName": "water volume in process stream",
+      "displayName": "Water process stream",
+      "value": 877974.6,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_cascade_codcr",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-outfall-cascade",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in process stream from Ozone-biofilter house to Outfall cascade",
+    "system": "water-codcr",
+    "flow": {
+     "f_filter_cascade_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in process stream",
+      "displayName": "COD process stream",
+      "value": 7814.78354515992,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_cascade_bod5",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-outfall-cascade",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in process stream from Ozone-biofilter house to Outfall cascade",
+    "system": "water-bod5",
+    "flow": {
+     "f_filter_cascade_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in process stream",
+      "displayName": "BOD5 process stream",
+      "value": 1445.3848073861361,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_cascade_nh3n",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-outfall-cascade",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in process stream from Ozone-biofilter house to Outfall cascade",
+    "system": "water-nh3n",
+    "flow": {
+     "f_filter_cascade_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in process stream",
+      "displayName": "NH3-N process stream",
+      "value": 138.61010891911027,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_cascade_tn",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-outfall-cascade",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in process stream from Ozone-biofilter house to Outfall cascade",
+    "system": "water-tn",
+    "flow": {
+     "f_filter_cascade_tn": {
+      "quantityName": "total nitrogen mass in process stream",
+      "displayName": "TN process stream",
+      "value": 1500.77285008076,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_cascade_tp",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-outfall-cascade",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in process stream from Ozone-biofilter house to Outfall cascade",
+    "system": "water-tp",
+    "flow": {
+     "f_filter_cascade_tp": {
+      "quantityName": "total phosphorus mass in process stream",
+      "displayName": "TP process stream",
+      "value": 43.48149467066157,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_cascade_tss",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-outfall-cascade",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in process stream from Ozone-biofilter house to Outfall cascade",
+    "system": "water-tss",
+    "flow": {
+     "f_filter_cascade_tss": {
+      "quantityName": "total suspended solids dry mass in process stream",
+      "displayName": "TSS process stream",
+      "value": 1512.0135721563565,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_cascade_fc",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-outfall-cascade",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in process stream from Ozone-biofilter house to Outfall cascade",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_filter_cascade_fc": {
+      "quantityName": "fecal coliform count in process stream",
+      "displayName": "Fecal coliform process stream",
+      "value": 2.7748410957165737,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_cascade_river_dn_water",
+    "$sourceId": "irw-outfall-cascade",
+    "$targetId": "irw-river-downstream",
+    "$relationshipName": "flowsTo",
+    "name": "water volume in treated water return from Outfall cascade to River below outfall",
+    "system": "water",
+    "flow": {
+     "f_cascade_river_dn_water": {
+      "quantityName": "water volume in treated water return",
+      "displayName": "Water treated water return",
+      "value": 877974.6,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_cascade_river_dn_codcr",
+    "$sourceId": "irw-outfall-cascade",
+    "$targetId": "irw-river-downstream",
+    "$relationshipName": "flowsTo",
+    "name": "chemical oxygen demand (CODCr) mass in treated water return from Outfall cascade to River below outfall",
+    "system": "water-codcr",
+    "flow": {
+     "f_cascade_river_dn_codcr": {
+      "quantityName": "chemical oxygen demand (CODCr) mass in treated water return",
+      "displayName": "COD treated water return",
+      "value": 7814.78354515992,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_cascade_river_dn_bod5",
+    "$sourceId": "irw-outfall-cascade",
+    "$targetId": "irw-river-downstream",
+    "$relationshipName": "flowsTo",
+    "name": "5-day biochemical oxygen demand (BOD5) mass in treated water return from Outfall cascade to River below outfall",
+    "system": "water-bod5",
+    "flow": {
+     "f_cascade_river_dn_bod5": {
+      "quantityName": "5-day biochemical oxygen demand (BOD5) mass in treated water return",
+      "displayName": "BOD5 treated water return",
+      "value": 1445.3848073861361,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_cascade_river_dn_nh3n",
+    "$sourceId": "irw-outfall-cascade",
+    "$targetId": "irw-river-downstream",
+    "$relationshipName": "flowsTo",
+    "name": "ammonia nitrogen (NH3-N) mass in treated water return from Outfall cascade to River below outfall",
+    "system": "water-nh3n",
+    "flow": {
+     "f_cascade_river_dn_nh3n": {
+      "quantityName": "ammonia nitrogen (NH3-N) mass in treated water return",
+      "displayName": "NH3-N treated water return",
+      "value": 138.61010891911027,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_cascade_river_dn_tn",
+    "$sourceId": "irw-outfall-cascade",
+    "$targetId": "irw-river-downstream",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass in treated water return from Outfall cascade to River below outfall",
+    "system": "water-tn",
+    "flow": {
+     "f_cascade_river_dn_tn": {
+      "quantityName": "total nitrogen mass in treated water return",
+      "displayName": "TN treated water return",
+      "value": 1500.77285008076,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_cascade_river_dn_tp",
+    "$sourceId": "irw-outfall-cascade",
+    "$targetId": "irw-river-downstream",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass in treated water return from Outfall cascade to River below outfall",
+    "system": "water-tp",
+    "flow": {
+     "f_cascade_river_dn_tp": {
+      "quantityName": "total phosphorus mass in treated water return",
+      "displayName": "TP treated water return",
+      "value": 43.48149467066157,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_cascade_river_dn_tss",
+    "$sourceId": "irw-outfall-cascade",
+    "$targetId": "irw-river-downstream",
+    "$relationshipName": "flowsTo",
+    "name": "total suspended solids dry mass in treated water return from Outfall cascade to River below outfall",
+    "system": "water-tss",
+    "flow": {
+     "f_cascade_river_dn_tss": {
+      "quantityName": "total suspended solids dry mass in treated water return",
+      "displayName": "TSS treated water return",
+      "value": 1512.0135721563565,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_cascade_river_dn_fc",
+    "$sourceId": "irw-outfall-cascade",
+    "$targetId": "irw-river-downstream",
+    "$relationshipName": "flowsTo",
+    "name": "fecal coliform count in treated water return from Outfall cascade to River below outfall",
+    "system": "water-fecal-coliform",
+    "flow": {
+     "f_cascade_river_dn_fc": {
+      "quantityName": "fecal coliform count in treated water return",
+      "displayName": "Fecal coliform treated water r",
+      "value": 2.7748410957165737,
+      "unit": "1e9 CFU/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_sludge_codcr",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-sludge-facility",
+    "$relationshipName": "flowsTo",
+    "name": "COD bound in settled sediment removed by annual dredging from Settling forebay to Sludge disposal facility",
+    "system": "water-codcr",
+    "flow": {
+     "f_forebay_sludge_codcr": {
+      "quantityName": "COD bound in settled sediment removed by annual dredging",
+      "displayName": "COD in dredged sediment",
+      "value": 5280.031750876862,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_sludge_tn",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-sludge-facility",
+    "$relationshipName": "flowsTo",
+    "name": "nitrogen bound in settled sediment removed by annual dredging from Settling forebay to Sludge disposal facility",
+    "system": "water-tn",
+    "flow": {
+     "f_forebay_sludge_tn": {
+      "quantityName": "nitrogen bound in settled sediment removed by annual dredging",
+      "displayName": "TN in dredged sediment",
+      "value": 93.48555669439725,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_sludge_tp",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-sludge-facility",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus bound in settled sediment removed by annual dredging from Settling forebay to Sludge disposal facility",
+    "system": "water-tp",
+    "flow": {
+     "f_forebay_sludge_tp": {
+      "quantityName": "phosphorus bound in settled sediment removed by annual dredging",
+      "displayName": "TP in dredged sediment",
+      "value": 104.56694773576862,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_sludge_tss",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-sludge-facility",
+    "$relationshipName": "flowsTo",
+    "name": "settled sediment dry solids removed by annual dredging from Settling forebay to Sludge disposal facility",
+    "system": "water-tss",
+    "flow": {
+     "f_forebay_sludge_tss": {
+      "quantityName": "settled sediment dry solids removed by annual dredging",
+      "displayName": "TSS in dredged sediment",
+      "value": 33724.450012886744,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_compost_biomass",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-compost-facility",
+    "$relationshipName": "flowsTo",
+    "name": "harvested emergent plant shoots, dry matter from Aerated wetland beds to Composting facility",
+    "system": "biomass",
+    "flow": {
+     "f_aerated_compost_biomass": {
+      "quantityName": "harvested emergent plant shoots, dry matter",
+      "displayName": "Harvested plant biomass",
+      "value": 20000.0,
+      "unit": "kg DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_compost_tn",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-compost-facility",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass exported in harvested plants from Aerated wetland beds to Composting facility",
+    "system": "water-tn",
+    "flow": {
+     "f_aerated_compost_tn": {
+      "quantityName": "total nitrogen mass exported in harvested plants",
+      "displayName": "TN in harvested plants",
+      "value": 78.85107904264187,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_aerated_compost_tp",
+    "$sourceId": "irw-aerated-wetland",
+    "$targetId": "irw-compost-facility",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass exported in harvested plants from Aerated wetland beds to Composting facility",
+    "system": "water-tp",
+    "flow": {
+     "f_aerated_compost_tp": {
+      "quantityName": "total phosphorus mass exported in harvested plants",
+      "displayName": "TP in harvested plants",
+      "value": 21.372395400423947,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_compost_biomass",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-compost-facility",
+    "$relationshipName": "flowsTo",
+    "name": "harvested emergent plant shoots, dry matter from Brick-media wetland beds to Composting facility",
+    "system": "biomass",
+    "flow": {
+     "f_brick_compost_biomass": {
+      "quantityName": "harvested emergent plant shoots, dry matter",
+      "displayName": "Harvested plant biomass",
+      "value": 12000.0,
+      "unit": "kg DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_compost_tn",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-compost-facility",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass exported in harvested plants from Brick-media wetland beds to Composting facility",
+    "system": "water-tn",
+    "flow": {
+     "f_brick_compost_tn": {
+      "quantityName": "total nitrogen mass exported in harvested plants",
+      "displayName": "TN in harvested plants",
+      "value": 49.13774238833233,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_brick_compost_tp",
+    "$sourceId": "irw-brick-wetland",
+    "$targetId": "irw-compost-facility",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass exported in harvested plants from Brick-media wetland beds to Composting facility",
+    "system": "water-tp",
+    "flow": {
+     "f_brick_compost_tp": {
+      "quantityName": "total phosphorus mass exported in harvested plants",
+      "displayName": "TP in harvested plants",
+      "value": 18.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_compost_biomass",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-compost-facility",
+    "$relationshipName": "flowsTo",
+    "name": "harvested emergent plant shoots, dry matter from Surface-flow wetland to Composting facility",
+    "system": "biomass",
+    "flow": {
+     "f_fws_compost_biomass": {
+      "quantityName": "harvested emergent plant shoots, dry matter",
+      "displayName": "Harvested plant biomass",
+      "value": 12480.0,
+      "unit": "kg DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_compost_tn",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-compost-facility",
+    "$relationshipName": "flowsTo",
+    "name": "total nitrogen mass exported in harvested plants from Surface-flow wetland to Composting facility",
+    "system": "water-tn",
+    "flow": {
+     "f_fws_compost_tn": {
+      "quantityName": "total nitrogen mass exported in harvested plants",
+      "displayName": "TN in harvested plants",
+      "value": 53.345360642172174,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_fws_compost_tp",
+    "$sourceId": "irw-surface-wetland",
+    "$targetId": "irw-compost-facility",
+    "$relationshipName": "flowsTo",
+    "name": "total phosphorus mass exported in harvested plants from Surface-flow wetland to Composting facility",
+    "system": "water-tp",
+    "flow": {
+     "f_fws_compost_tp": {
+      "quantityName": "total phosphorus mass exported in harvested plants",
+      "displayName": "TP in harvested plants",
+      "value": 17.8276826203357,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_chem_filter_iron",
+    "$sourceId": "irw-chemical-depot",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "iron delivered as ferric chloride coagulant from Coagulant supplier to Ozone-biofilter house",
+    "system": "coagulant-iron",
+    "flow": {
+     "f_chem_filter_iron": {
+      "quantityName": "iron delivered as ferric chloride coagulant",
+      "displayName": "Ferric coagulant (as Fe)",
+      "value": 1799.948163265306,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_filter_forebay_iron",
+    "$sourceId": "irw-filter-house",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "flowsTo",
+    "name": "iron hydroxide floc in backwash return from Ozone-biofilter house to Settling forebay",
+    "system": "coagulant-iron",
+    "flow": {
+     "f_filter_forebay_iron": {
+      "quantityName": "iron hydroxide floc in backwash return",
+      "displayName": "Iron floc in backwash",
+      "value": 1799.948163265306,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_forebay_sludge_iron",
+    "$sourceId": "irw-settling-forebay",
+    "$targetId": "irw-sludge-facility",
+    "$relationshipName": "flowsTo",
+    "name": "iron in dredged sediment from Settling forebay to Sludge disposal facility",
+    "system": "coagulant-iron",
+    "flow": {
+     "f_forebay_sludge_iron": {
+      "quantityName": "iron in dredged sediment",
+      "displayName": "Iron in dredged sediment",
+      "value": 1799.948163265306,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_grid_pump_elec",
+    "$sourceId": "irw-grid",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "flowsTo",
+    "name": "electricity supplied to intake lift pumps from Electricity grid to Intake pump station",
+    "system": "energy",
+    "flow": {
+     "f_grid_pump_elec": {
+      "quantityName": "electricity supplied to intake lift pumps",
+      "displayName": "Electricity",
+      "value": 20.198538461538458,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_grid_aerated_elec",
+    "$sourceId": "irw-grid",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "electricity supplied to bed aeration blowers from Electricity grid to Aerated wetland beds",
+    "system": "energy",
+    "flow": {
+     "f_grid_aerated_elec": {
+      "quantityName": "electricity supplied to bed aeration blowers",
+      "displayName": "Electricity",
+      "value": 36.458564593621176,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "r_grid_filter_elec",
+    "$sourceId": "irw-grid",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "flowsTo",
+    "name": "electricity supplied to filter lift pumps, ozone generator and backwash from Electricity grid to Ozone-biofilter house",
+    "system": "energy",
+    "flow": {
+     "f_grid_filter_elec": {
+      "quantityName": "electricity supplied to filter lift pumps, ozone generator and backwash",
+      "displayName": "Electricity",
+      "value": 45.77752780612245,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "x_forebay_rain_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct rainfall on the asset surface",
+    "displayName": "Rainfall",
+    "value": 2808.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_forebay_et_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration from the asset surface",
+    "displayName": "Evapotranspiration",
+    "value": 2494.8,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_forebay_seep_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "leakage through the liner to ground",
+    "displayName": "Liner seepage",
+    "value": 87.60000000000001,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_aerated_rain_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct rainfall on the asset surface",
+    "displayName": "Rainfall",
+    "value": 23400.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_aerated_et_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration from the asset surface",
+    "displayName": "Evapotranspiration",
+    "value": 19800.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_aerated_seep_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "leakage through the liner to ground",
+    "displayName": "Liner seepage",
+    "value": 730.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_brick_rain_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct rainfall on the asset surface",
+    "displayName": "Rainfall",
+    "value": 14040.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_brick_et_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration from the asset surface",
+    "displayName": "Evapotranspiration",
+    "value": 11880.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_brick_seep_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "leakage through the liner to ground",
+    "displayName": "Liner seepage",
+    "value": 438.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_fws_rain_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct rainfall on the asset surface",
+    "displayName": "Rainfall",
+    "value": 30420.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_fws_et_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration from the asset surface",
+    "displayName": "Evapotranspiration",
+    "value": 28314.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_fws_seep_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "leakage through the liner to ground",
+    "displayName": "Liner seepage",
+    "value": 949.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_forebay_tn_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-tn",
+    "quantityName": "atmospheric deposition of total nitrogen mass",
+    "displayName": "Nitrogen deposition",
+    "value": 6.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_forebay_nh3n_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-nh3n",
+    "quantityName": "atmospheric deposition of ammonia nitrogen (NH3-N) mass",
+    "displayName": "Ammonium deposition",
+    "value": 3.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_forebay_tp_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-tp",
+    "quantityName": "atmospheric deposition of total phosphorus mass",
+    "displayName": "Phosphorus deposition",
+    "value": 0.12,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_aerated_tn_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-tn",
+    "quantityName": "atmospheric deposition of total nitrogen mass",
+    "displayName": "Nitrogen deposition",
+    "value": 50.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_aerated_nh3n_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-nh3n",
+    "quantityName": "atmospheric deposition of ammonia nitrogen (NH3-N) mass",
+    "displayName": "Ammonium deposition",
+    "value": 25.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_aerated_tp_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-tp",
+    "quantityName": "atmospheric deposition of total phosphorus mass",
+    "displayName": "Phosphorus deposition",
+    "value": 1.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_brick_tn_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-tn",
+    "quantityName": "atmospheric deposition of total nitrogen mass",
+    "displayName": "Nitrogen deposition",
+    "value": 30.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_brick_nh3n_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-nh3n",
+    "quantityName": "atmospheric deposition of ammonia nitrogen (NH3-N) mass",
+    "displayName": "Ammonium deposition",
+    "value": 15.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_brick_tp_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-tp",
+    "quantityName": "atmospheric deposition of total phosphorus mass",
+    "displayName": "Phosphorus deposition",
+    "value": 0.6,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_fws_tn_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-tn",
+    "quantityName": "atmospheric deposition of total nitrogen mass",
+    "displayName": "Nitrogen deposition",
+    "value": 65.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_fws_nh3n_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-nh3n",
+    "quantityName": "atmospheric deposition of ammonia nitrogen (NH3-N) mass",
+    "displayName": "Ammonium deposition",
+    "value": 32.5,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_fws_tp_dep_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water-tp",
+    "quantityName": "atmospheric deposition of total phosphorus mass",
+    "displayName": "Phosphorus deposition",
+    "value": 1.3,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_forebay_bod5_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-bod5",
+    "quantityName": "BOD5 oxidised within the asset",
+    "displayName": "BOD5 oxidised",
+    "value": 1318.444792956694,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_forebay_fc_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-settling-forebay",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-fecal-coliform",
+    "quantityName": "fecal coliform die-off and inactivation",
+    "displayName": "Coliform die-off",
+    "value": 10512.017066001357,
+    "unit": "1e9 CFU/year"
+   },
+   {
+    "$relationshipId": "x_aerated_npp_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "net primary production of harvestable shoots",
+    "displayName": "Shoot growth",
+    "value": 20000.0,
+    "unit": "kg DM/year"
+   },
+   {
+    "$relationshipId": "x_aerated_codcr_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-codcr",
+    "quantityName": "COD oxidised or mineralised within the asset",
+    "displayName": "COD oxidised",
+    "value": 12304.645188685281,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_aerated_bod5_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-bod5",
+    "quantityName": "BOD5 oxidised within the asset",
+    "displayName": "BOD5 oxidised",
+    "value": 4097.152871999867,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_aerated_nh3n_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-nh3n",
+    "quantityName": "NH3-N nitrified or assimilated (leaves the ammonia pool)",
+    "displayName": "NH3-N nitrified",
+    "value": 1555.6617415106489,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_aerated_tn_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-tn",
+    "quantityName": "nitrogen lost as N2 by denitrification",
+    "displayName": "Denitrification to N2",
+    "value": 52.56738602842792,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_aerated_fc_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-fecal-coliform",
+    "quantityName": "fecal coliform die-off and inactivation",
+    "displayName": "Coliform die-off",
+    "value": 19828.435400332615,
+    "unit": "1e9 CFU/year"
+   },
+   {
+    "$relationshipId": "x_brick_npp_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "net primary production of harvestable shoots",
+    "displayName": "Shoot growth",
+    "value": 12000.0,
+    "unit": "kg DM/year"
+   },
+   {
+    "$relationshipId": "x_brick_codcr_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-codcr",
+    "quantityName": "COD oxidised or mineralised within the asset",
+    "displayName": "COD oxidised",
+    "value": 2807.879335768822,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_brick_bod5_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-bod5",
+    "quantityName": "BOD5 oxidised within the asset",
+    "displayName": "BOD5 oxidised",
+    "value": 958.4195262265213,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_brick_nh3n_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-nh3n",
+    "quantityName": "NH3-N nitrified or assimilated (leaves the ammonia pool)",
+    "displayName": "NH3-N nitrified",
+    "value": 30.782053082885852,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_brick_tn_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-tn",
+    "quantityName": "nitrogen lost as N2 by denitrification",
+    "displayName": "Denitrification to N2",
+    "value": 32.758494925554885,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_brick_fc_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-brick-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-fecal-coliform",
+    "quantityName": "fecal coliform die-off and inactivation",
+    "displayName": "Coliform die-off",
+    "value": 3123.2860999893937,
+    "unit": "1e9 CFU/year"
+   },
+   {
+    "$relationshipId": "x_fws_npp_in",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "net primary production of harvestable shoots",
+    "displayName": "Shoot growth",
+    "value": 12480.0,
+    "unit": "kg DM/year"
+   },
+   {
+    "$relationshipId": "x_fws_codcr_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-codcr",
+    "quantityName": "COD oxidised or mineralised within the asset",
+    "displayName": "COD oxidised",
+    "value": 1456.682687813897,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_fws_bod5_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-bod5",
+    "quantityName": "BOD5 oxidised within the asset",
+    "displayName": "BOD5 oxidised",
+    "value": 299.0466872453618,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_fws_nh3n_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-nh3n",
+    "quantityName": "NH3-N nitrified or assimilated (leaves the ammonia pool)",
+    "displayName": "NH3-N nitrified",
+    "value": 66.6272566932206,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_fws_tn_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-tn",
+    "quantityName": "nitrogen lost as N2 by denitrification",
+    "displayName": "Denitrification to N2",
+    "value": 35.56357376144812,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_fws_fc_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-surface-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-fecal-coliform",
+    "quantityName": "fecal coliform die-off and inactivation",
+    "displayName": "Coliform die-off",
+    "value": 1007.4516085161151,
+    "unit": "1e9 CFU/year"
+   },
+   {
+    "$relationshipId": "x_filter_codcr_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-codcr",
+    "quantityName": "COD oxidised or mineralised within the asset",
+    "displayName": "COD oxidised",
+    "value": 5340.389083747019,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_filter_bod5_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-bod5",
+    "quantityName": "BOD5 oxidised within the asset",
+    "displayName": "BOD5 oxidised",
+    "value": 634.9704223848547,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_filter_nh3n_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-nh3n",
+    "quantityName": "NH3-N nitrified or assimilated (leaves the ammonia pool)",
+    "displayName": "NH3-N nitrified",
+    "value": 35.45303835635052,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_filter_fc_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-fecal-coliform",
+    "quantityName": "fecal coliform die-off and inactivation",
+    "displayName": "Coliform die-off",
+    "value": 566.0223782725449,
+    "unit": "1e9 CFU/year"
+   },
+   {
+    "$relationshipId": "x_irrig_et_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "irrigation water evapotranspired by park planting",
+    "displayName": "Planting evapotranspiration",
+    "value": 4000.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "x_irrig_codcr_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-codcr",
+    "quantityName": "COD oxidised or mineralised in irrigated soil",
+    "displayName": "COD oxidised",
+    "value": 35.58840794819743,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_irrig_bod5_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-bod5",
+    "quantityName": "BOD5 oxidised in irrigated soil",
+    "displayName": "BOD5 oxidised",
+    "value": 6.580891800565097,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_irrig_nh3n_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-nh3n",
+    "quantityName": "NH3-N nitrified or assimilated (leaves the ammonia pool)",
+    "displayName": "NH3-N nitrified",
+    "value": 0.3658014377837583,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "x_irrig_fc_sink_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-irrigation-network",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water-fecal-coliform",
+    "quantityName": "fecal coliform die-off and inactivation",
+    "displayName": "Coliform die-off",
+    "value": 0.012605792258770142,
+    "unit": "1e9 CFU/year"
+   },
+   {
+    "$relationshipId": "x_pump_heat_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-intake-pump-station",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "electricity dissipated as heat and hydraulic losses",
+    "displayName": "Dissipated heat",
+    "value": 20.198538461538458,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "x_aerated_heat_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-aerated-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "electricity dissipated as heat and hydraulic losses",
+    "displayName": "Dissipated heat",
+    "value": 36.458564593621176,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "x_filter_heat_out",
+    "$sourceId": "irw-boundary",
+    "$targetId": "irw-filter-house",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "electricity dissipated as heat and hydraulic losses",
+    "displayName": "Dissipated heat",
+    "value": 45.77752780612245,
+    "unit": "MWh/year"
+   }
+  ]
+ }
+}

@@ -1,0 +1,924 @@
+{
+ "summary": {
+  "pass": 40,
+  "fail": 5,
+  "untested": 8
+ },
+ "checks": [
+  {
+   "group": "structure",
+   "check": "envelope and bundled models",
+   "status": "pass",
+   "detail": "fileVersion 1.0.0; models identical to model.json"
+  },
+  {
+   "group": "structure",
+   "check": "unique twin ids with design prefix",
+   "status": "pass",
+   "detail": "16 twins"
+  },
+  {
+   "group": "structure",
+   "check": "exact model references",
+   "status": "pass",
+   "detail": "all $model ids exist in model.json"
+  },
+  {
+   "group": "structure",
+   "check": "one boundary",
+   "status": "pass",
+   "detail": "1 boundary twin(s)"
+  },
+  {
+   "group": "structure",
+   "check": "twin properties declared and typed",
+   "status": "pass",
+   "detail": "name/displayName/system strings; no undeclared properties"
+  },
+  {
+   "group": "structure",
+   "check": "stock map entries",
+   "status": "pass",
+   "detail": "24 stocks, unique ids, finite doubles"
+  },
+  {
+   "group": "structure",
+   "check": "unique relationship ids",
+   "status": "pass",
+   "detail": "164 relationships"
+  },
+  {
+   "group": "structure",
+   "check": "relationship names, endpoints, properties, finite values",
+   "status": "pass",
+   "detail": "all valid"
+  },
+  {
+   "group": "structure",
+   "check": "unique flow ids",
+   "status": "pass",
+   "detail": "99 flows"
+  },
+  {
+   "group": "structure",
+   "check": "display names <= 30 characters",
+   "status": "pass",
+   "detail": "longest 30"
+  },
+  {
+   "group": "structure",
+   "check": "site twin bounded by boundary; containment acyclic",
+   "status": "pass",
+   "detail": "8 on-site assets under ['irw-site']"
+  },
+  {
+   "group": "structure",
+   "check": "no stocks or flows on the site container",
+   "status": "pass",
+   "detail": "container carries containment only"
+  },
+  {
+   "group": "structure",
+   "check": "boundary stockIds / flowIds",
+   "status": "pass",
+   "detail": "24 stocks inside, 99 flows touching the boundary"
+  },
+  {
+   "group": "structure",
+   "check": "one boundarySystemDefinition entry per requested system",
+   "status": "pass",
+   "detail": "{'water': {'flowUnit': 'm3/year', 'stockUnit': 'm3', 'flowToStockFactor': 1.0}}"
+  },
+  {
+   "group": "structure",
+   "check": "exchanges target on-site assets",
+   "status": "pass",
+   "detail": "all boundaryExchange targets are on site"
+  },
+  {
+   "group": "units",
+   "check": "one flow unit and one stock unit per system",
+   "status": "pass",
+   "detail": "11 systems; mismatches: []"
+  },
+  {
+   "group": "ledger",
+   "check": "ledger agrees with graph (ids, endpoints, values)",
+   "status": "pass",
+   "detail": "179 ledger records vs 179 graph records"
+  },
+  {
+   "group": "ledger",
+   "check": "stocks within recorded capacities",
+   "status": "pass",
+   "detail": "stocks with a capacity: 8; exceeded: []"
+  },
+  {
+   "group": "balance",
+   "check": "every on-site asset balances in every system (in - out - stock change = 0)",
+   "status": "pass",
+   "detail": "72 asset-system balances, worst relative residual 1.10e-12"
+  },
+  {
+   "group": "balance",
+   "check": "boundary balances in every system",
+   "status": "pass",
+   "detail": "biomass in 44480 out 44480 dStock 0; coagulant-iron in 1799.95 out 1799.95 dStock 0; energy in 102.435 out 102.435 dStock 0; water in 946668 out 946668 dStock 0; water-bod5 in 8760 out 8760 dStock 0; water-codcr in 35040 out 35040 dStock 0; water-fecal-coliform in 35040 out 35040 dStock 0; water-nh3n in 1827.5 out 1827.5 dStock 0; water-tn in 1903 out 1896.48 dStock 6.51796; water-tp in 353.42 out 205.249 dStock 148.171; water-tss in 52560 out 35236.5 dStock 17323.5"
+  },
+  {
+   "group": "balance",
+   "check": "river abstraction equals 2,400 m3/day x 365",
+   "status": "pass",
+   "detail": "876000 m3/year"
+  },
+  {
+   "group": "goal",
+   "check": "Grade II codcr in the worst month",
+   "status": "pass",
+   "detail": "8.927 vs limit 15 mg/L (margin 40 %)"
+  },
+  {
+   "group": "goal",
+   "check": "Grade II bod5 in the worst month",
+   "status": "pass",
+   "detail": "1.653 vs limit 3 mg/L (margin 45 %)"
+  },
+  {
+   "group": "goal",
+   "check": "Grade II nh3n in the worst month",
+   "status": "pass",
+   "detail": "0.262 vs limit 0.5 mg/L (margin 48 %)"
+  },
+  {
+   "group": "goal",
+   "check": "Grade II tp in the worst month",
+   "status": "pass",
+   "detail": "0.050 vs limit 0.1 mg/L (margin 50 %)"
+  },
+  {
+   "group": "goal",
+   "check": "Grade II fc in the worst month",
+   "status": "pass",
+   "detail": "3.220 vs limit 2000 CFU/L (margin 100 %)"
+  },
+  {
+   "group": "goal",
+   "check": "Grade II codmn in the worst month",
+   "status": "pass",
+   "detail": "3.348 vs limit 4 mg/L (margin 16 %)"
+  },
+  {
+   "group": "goal",
+   "check": "Grade II dissolved oxygen in the worst month",
+   "status": "pass",
+   "detail": "6.82 vs minimum 6 mg/L"
+  },
+  {
+   "group": "balance",
+   "check": "outfall cascade passes the filter-house stream unchanged to the river",
+   "status": "pass",
+   "detail": "8 quantities"
+  },
+  {
+   "group": "goal",
+   "check": "outlet concentrations recomputed from exported flows match the calculation",
+   "status": "pass",
+   "detail": "max relative deviation 1.4e-16; e.g. NH3-N 0.158 mg/L, TP 0.050 mg/L flow-weighted"
+  },
+  {
+   "group": "goal",
+   "check": "ledger KPIs match the calculation",
+   "status": "pass",
+   "detail": "7 KPIs"
+  },
+  {
+   "group": "informational",
+   "check": "total nitrogen vs Grade II lake/reservoir limit (not a river grading item)",
+   "status": "FAIL",
+   "detail": "1.81 vs 0.5 mg/L"
+  },
+  {
+   "group": "engineering",
+   "check": "total hydraulic residence time >= 10 days",
+   "status": "pass",
+   "detail": "12.1 days"
+  },
+  {
+   "group": "engineering",
+   "check": "hydraulic loading within assumed design ranges",
+   "status": "pass",
+   "detail": "aerated 0.120 (<=0.20), brick 0.200 (<=0.20), surface 0.092 (<=0.10) m/day"
+  },
+  {
+   "group": "engineering",
+   "check": "brick-bed Darcy capacity >= 1.15 x design flow",
+   "status": "pass",
+   "detail": "2880 vs 2760 m3/day"
+  },
+  {
+   "group": "engineering",
+   "check": "blower oxygen supply >= 3 x peak demand",
+   "status": "pass",
+   "detail": "96.1 vs 32.0 kg O2/day demand"
+  },
+  {
+   "group": "engineering",
+   "check": "brick media phosphorus sorption life >= 15 years",
+   "status": "pass",
+   "detail": "17.7 years (2160 kg capacity, 122 kg/year)"
+  },
+  {
+   "group": "engineering",
+   "check": "aerated-bed solids accumulation <= 2 kg/m2/year (clogging)",
+   "status": "pass",
+   "detail": "0.66 kg/m2/year"
+  },
+  {
+   "group": "spatial",
+   "check": "treatment footprint incl. berms <= 60 % of the 14 ha site",
+   "status": "pass",
+   "detail": "76188 m2 = 54.4 %"
+  },
+  {
+   "group": "see",
+   "check": "energy intensity <= 0.30 kWh per m3 treated",
+   "status": "pass",
+   "detail": "0.116 kWh/m3; 102 MWh/year; 58 tCO2/year at the assumed grid factor"
+  },
+  {
+   "group": "see",
+   "check": "exported electricity equals calculated electricity",
+   "status": "pass",
+   "detail": "102.43 MWh/year"
+  },
+  {
+   "group": "robustness",
+   "check": "Grade II still met with all rate constants x0.6, background concentrations x1.5 and fixed removals x0.7",
+   "status": "FAIL",
+   "detail": "fails: codcr 16.1 (limit 15), bod5 3.1 (limit 3), nh3n 0.523 (limit 0.5), tp 0.122 (limit 0.1), codmn 6.02 (limit 4)"
+  },
+  {
+   "group": "robustness",
+   "check": "Grade II still met with rate constants x0.6",
+   "status": "FAIL",
+   "detail": "fails: codmn 4.18 (limit 4)"
+  },
+  {
+   "group": "robustness",
+   "check": "Grade II still met with background conc x1.5",
+   "status": "FAIL",
+   "detail": "fails: codmn 4.22 (limit 4)"
+  },
+  {
+   "group": "robustness",
+   "check": "Grade II still met with fixed removal fractions x0.7",
+   "status": "FAIL",
+   "detail": "fails: tp 0.101 (limit 0.1), codmn 4.12 (limit 4)"
+  }
+ ],
+ "untested": [
+  "Official DTDL parser validation of model.json and graph.json",
+  "Import into Azure Digital Twins / Azure Digital Twins Explorer",
+  "Calibration against measured river quality, pilot data or a process simulator (all rate constants are literature-type assumptions)",
+  "GB 3838 Table 1 items not modelled: pH, temperature, metals, fluoride, cyanide, phenols, oils, surfactants, sulphide, selenium, arsenic",
+  "Flood level, storm overtopping and river stage at the intake",
+  "Soil and groundwater contamination of the former industrial site and liner integrity",
+  "Capital and operating cost; wetland CH4/N2O emissions",
+  "Sub-monthly variation: storm shock loads, diurnal oxygen swings, cold snaps below the monthly mean"
+ ],
+ "assetBalances": [
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "biomass",
+   "in": 20000.0,
+   "out": 20000.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "energy",
+   "in": 36.458564593621176,
+   "out": 36.458564593621176,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "water",
+   "in": 917625.081632653,
+   "out": 917625.081632653,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "water-bod5",
+   "in": 7471.187160087932,
+   "out": 7471.187160087932,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "water-codcr",
+   "in": 29920.17992163555,
+   "out": 29920.179921635547,
+   "stockChange": 0.0,
+   "residual": 3.637978807091713e-12
+  },
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "water-fecal-coliform",
+   "in": 24528.039820669826,
+   "out": 24528.039820669826,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "water-nh3n",
+   "in": 1782.836243068508,
+   "out": 1782.8362430685079,
+   "stockChange": 0.0,
+   "residual": 2.2737367544323206e-13
+  },
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "water-tn",
+   "in": 1826.2255771935456,
+   "out": 1826.2255771935456,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "water-tp",
+   "in": 314.70084320730587,
+   "out": 300.4525796070232,
+   "stockChange": 14.248263600282634,
+   "residual": 2.1316282072803006e-14
+  },
+  {
+   "twin": "irw-aerated-wetland",
+   "system": "water-tss",
+   "in": 22482.966675257827,
+   "out": 9243.34100313902,
+   "stockChange": 13239.625672118807,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-brick-wetland",
+   "system": "biomass",
+   "in": 12000.0,
+   "out": 12000.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-brick-wetland",
+   "system": "water",
+   "in": 911135.081632653,
+   "out": 911135.081632653,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-brick-wetland",
+   "system": "water-bod5",
+   "in": 3374.0342880880653,
+   "out": 3374.0342880880653,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-brick-wetland",
+   "system": "water-codcr",
+   "in": 17615.534732950266,
+   "out": 17615.534732950266,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-brick-wetland",
+   "system": "water-fecal-coliform",
+   "in": 4699.604420337212,
+   "out": 4699.604420337212,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-brick-wetland",
+   "system": "water-nh3n",
+   "in": 242.17450155785906,
+   "out": 242.17450155785906,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-brick-wetland",
+   "system": "water-tn",
+   "in": 1724.8071121224757,
+   "out": 1724.807112122476,
+   "stockChange": 0.0,
+   "residual": -2.2737367544323206e-13
+  },
+  {
+   "twin": "irw-brick-wetland",
+   "system": "water-tp",
+   "in": 279.6801842065993,
+   "out": 157.84009210329964,
+   "stockChange": 121.84009210329964,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-brick-wetland",
+   "system": "water-tss",
+   "in": 9243.34100313902,
+   "out": 5920.117837556547,
+   "stockChange": 3323.2231655824726,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "coagulant-iron",
+   "in": 1799.948163265306,
+   "out": 1799.948163265306,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "energy",
+   "in": 45.77752780612245,
+   "out": 45.77752780612245,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "water",
+   "in": 899974.081632653,
+   "out": 899974.081632653,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "water-bod5",
+   "in": 2116.5680746161825,
+   "out": 2116.5680746161825,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "water-codcr",
+   "in": 13350.972709367548,
+   "out": 13350.972709367546,
+   "stockChange": 0.0,
+   "residual": 1.8189894035458565e-12
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "water-fecal-coliform",
+   "in": 568.8667118317034,
+   "out": 568.8667118317034,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "water-nh3n",
+   "in": 177.26519178175258,
+   "out": 177.2651917817526,
+   "stockChange": 0.0,
+   "residual": -2.842170943040401e-14
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "water-tn",
+   "in": 1619.0019404049683,
+   "out": 1619.0019404049685,
+   "stockChange": 0.0,
+   "residual": -2.2737367544323206e-13
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "water-tp",
+   "in": 111.42728773607347,
+   "out": 111.42728773607345,
+   "stockChange": 0.0,
+   "residual": 1.4210854715202004e-14
+  },
+  {
+   "twin": "irw-filter-house",
+   "system": "water-tss",
+   "in": 5166.312589439902,
+   "out": 5166.312589439902,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-intake-pump-station",
+   "system": "energy",
+   "in": 20.198538461538458,
+   "out": 20.198538461538458,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-intake-pump-station",
+   "system": "water",
+   "in": 876000.0,
+   "out": 876000.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-intake-pump-station",
+   "system": "water-bod5",
+   "in": 8760.0,
+   "out": 8760.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-intake-pump-station",
+   "system": "water-codcr",
+   "in": 35040.0,
+   "out": 35040.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-intake-pump-station",
+   "system": "water-fecal-coliform",
+   "in": 35040.0,
+   "out": 35040.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-intake-pump-station",
+   "system": "water-nh3n",
+   "in": 1752.0,
+   "out": 1752.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-intake-pump-station",
+   "system": "water-tn",
+   "in": 1752.0,
+   "out": 1752.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-intake-pump-station",
+   "system": "water-tp",
+   "in": 350.40000000000003,
+   "out": 350.40000000000003,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-intake-pump-station",
+   "system": "water-tss",
+   "in": 52560.0,
+   "out": 52560.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-irrigation-network",
+   "system": "water",
+   "in": 4000.0,
+   "out": 4000.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-irrigation-network",
+   "system": "water-bod5",
+   "in": 6.580891800565097,
+   "out": 6.580891800565097,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-irrigation-network",
+   "system": "water-codcr",
+   "in": 35.58840794819743,
+   "out": 35.58840794819743,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-irrigation-network",
+   "system": "water-fecal-coliform",
+   "in": 0.012605792258770142,
+   "out": 0.012605792258770142,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-irrigation-network",
+   "system": "water-nh3n",
+   "in": 0.3658014377837583,
+   "out": 0.3658014377837583,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-irrigation-network",
+   "system": "water-tn",
+   "in": 6.517956436265674,
+   "out": 0.0,
+   "stockChange": 6.517956436265674,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-irrigation-network",
+   "system": "water-tp",
+   "in": 0.19800212187923427,
+   "out": 0.0,
+   "stockChange": 0.19800212187923427,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-irrigation-network",
+   "system": "water-tss",
+   "in": 6.882329138974837,
+   "out": 0.0,
+   "stockChange": 6.882329138974836,
+   "residual": 1.7763568394002505e-15
+  },
+  {
+   "twin": "irw-outfall-cascade",
+   "system": "water",
+   "in": 877974.6,
+   "out": 877974.6,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-outfall-cascade",
+   "system": "water-bod5",
+   "in": 1445.3848073861361,
+   "out": 1445.3848073861361,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-outfall-cascade",
+   "system": "water-codcr",
+   "in": 7814.78354515992,
+   "out": 7814.78354515992,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-outfall-cascade",
+   "system": "water-fecal-coliform",
+   "in": 2.7748410957165737,
+   "out": 2.7748410957165737,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-outfall-cascade",
+   "system": "water-nh3n",
+   "in": 138.61010891911027,
+   "out": 138.61010891911027,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-outfall-cascade",
+   "system": "water-tn",
+   "in": 1500.77285008076,
+   "out": 1500.77285008076,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-outfall-cascade",
+   "system": "water-tp",
+   "in": 43.48149467066157,
+   "out": 43.48149467066157,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-outfall-cascade",
+   "system": "water-tss",
+   "in": 1512.0135721563565,
+   "out": 1512.0135721563565,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-settling-forebay",
+   "system": "coagulant-iron",
+   "in": 1799.948163265306,
+   "out": 1799.948163265306,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-settling-forebay",
+   "system": "water",
+   "in": 896807.481632653,
+   "out": 896807.481632653,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-settling-forebay",
+   "system": "water-bod5",
+   "in": 8789.631953044627,
+   "out": 8789.631953044627,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-settling-forebay",
+   "system": "water-codcr",
+   "in": 35200.21167251241,
+   "out": 35200.211672512414,
+   "stockChange": 0.0,
+   "residual": -7.275957614183426e-12
+  },
+  {
+   "twin": "irw-settling-forebay",
+   "system": "water-fecal-coliform",
+   "in": 35040.056886671184,
+   "out": 35040.056886671184,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-settling-forebay",
+   "system": "water-nh3n",
+   "in": 1757.836243068508,
+   "out": 1757.836243068508,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-settling-forebay",
+   "system": "water-tn",
+   "in": 1869.7111338879429,
+   "out": 1869.7111338879429,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-settling-forebay",
+   "system": "water-tp",
+   "in": 418.2677909435327,
+   "out": 418.2677909430745,
+   "stockChange": 0.0,
+   "residual": 4.582147994369734e-10
+  },
+  {
+   "twin": "irw-settling-forebay",
+   "system": "water-tss",
+   "in": 56207.41668814457,
+   "out": 56207.41668814457,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-surface-wetland",
+   "system": "biomass",
+   "in": 12480.0,
+   "out": 12480.0,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-surface-wetland",
+   "system": "water",
+   "in": 929237.081632653,
+   "out": 929237.081632653,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-surface-wetland",
+   "system": "water-bod5",
+   "in": 2415.614761861544,
+   "out": 2415.614761861544,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-surface-wetland",
+   "system": "water-codcr",
+   "in": 14807.655397181445,
+   "out": 14807.655397181445,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-surface-wetland",
+   "system": "water-fecal-coliform",
+   "in": 1576.3183203478184,
+   "out": 1576.3183203478184,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-surface-wetland",
+   "system": "water-nh3n",
+   "in": 243.8924484749732,
+   "out": 243.89244847497318,
+   "stockChange": 0.0,
+   "residual": 2.842170943040401e-14
+  },
+  {
+   "twin": "irw-surface-wetland",
+   "system": "water-tn",
+   "in": 1707.9108748085887,
+   "out": 1707.9108748085887,
+   "stockChange": 0.0,
+   "residual": 0.0
+  },
+  {
+   "twin": "irw-surface-wetland",
+   "system": "water-tp",
+   "in": 141.14009210329965,
+   "out": 129.25497035640916,
+   "stockChange": 11.88512174689047,
+   "residual": 2.1316282072803006e-14
+  },
+  {
+   "twin": "irw-surface-wetland",
+   "system": "water-tss",
+   "in": 5920.117837556547,
+   "out": 5166.312589439902,
+   "stockChange": 753.8052481166455,
+   "residual": -4.547473508864641e-13
+  }
+ ],
+ "boundaryBalances": {
+  "water": {
+   "in": 946668.0,
+   "out": 946668.0,
+   "dstock": 0.0
+  },
+  "water-codcr": {
+   "in": 35040.0,
+   "out": 35040.0,
+   "dstock": 0.0
+  },
+  "water-bod5": {
+   "in": 8760.0,
+   "out": 8760.0,
+   "dstock": 0.0
+  },
+  "water-nh3n": {
+   "in": 1827.5,
+   "out": 1827.5,
+   "dstock": 0.0
+  },
+  "water-tn": {
+   "in": 1903.0,
+   "out": 1896.4820435637348,
+   "dstock": 6.517956436265674
+  },
+  "water-tp": {
+   "in": 353.4200000000001,
+   "out": 205.24852042718985,
+   "dstock": 148.17147957235196
+  },
+  "water-tss": {
+   "in": 52560.0,
+   "out": 35236.4635850431,
+   "dstock": 17323.5364149569
+  },
+  "water-fecal-coliform": {
+   "in": 35040.0,
+   "out": 35040.00000000001,
+   "dstock": 0.0
+  },
+  "biomass": {
+   "in": 44480.0,
+   "out": 44480.0,
+   "dstock": 0.0
+  },
+  "coagulant-iron": {
+   "in": 1799.948163265306,
+   "out": 1799.948163265306,
+   "dstock": 0.0
+  },
+  "energy": {
+   "in": 102.43463086128209,
+   "out": 102.43463086128209,
+   "dstock": 0.0
+  }
+ }
+}
