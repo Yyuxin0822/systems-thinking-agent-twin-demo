@@ -1,0 +1,68 @@
+== A. Export structure (local checks, not an Azure import) ==
+[PASS] Explorer envelope and fileVersion 1.0.0
+[PASS] digitalTwinsModels equals the bundled model.json (5 interfaces, unchanged)
+[PASS] twin IDs unique (18 twins incl. boundary)
+[PASS] relationship IDs unique (50)
+[PASS] every twin references an exact model ID in model.json
+[PASS] exactly one SpatiotemporalBoundary with spaceExtent, period, isEnvironment=true
+[PASS] asset twins carry only declared properties (name, displayName, system, stock) with string types
+[PASS] twin displayName <= 30 characters
+[PASS] stock map entries complete, finite, non-negative, unique IDs (6 stocks)
+[PASS] relationship names are those declared in the model
+[PASS] flowsTo relationships: endpoints are asset twins, flow map entries complete, finite, >=0, unique IDs (20 flows)
+[PASS] boundaryExchange (15) run from the boundary to an asset with direction, value >= 0; containment endpoints valid
+[PASS] one boundedBy link from the site twin to the boundary
+[PASS] containment is a forest: one parent at most, no cycles
+[PASS] on-site assets are exactly those contained by the site twin (14 on-site assets, 2 off-site)
+[PASS] no stocks, flows or exchanges are attached to the site container twin
+[PASS] boundary exchanges attach to on-site assets only
+[PASS] boundary stockIds = every stock inside the boundary (6)
+[PASS] boundary flowIds = every flow with at least one end inside (20)
+[PASS] boundarySystemDefinition has one entry per requested system: ['water']
+[PASS] one flow unit and one stock unit per system; every quantity uses its system's unit
+[PASS] every twin's system has a unit definition
+== B. Ledger agreement ==
+[PASS] every graph stock has a ledger record with the same twin, opening and closing
+[PASS] every graph flow has a ledger record with the same endpoints and value
+[PASS] every boundary exchange has a ledger record with the same value
+[PASS] every ledger record states basis, method and time basis
+[PASS] unresolved quantities are recorded with id, asset, direction, system, quantity, unit, reason (3)
+== C. Balances: inflows - outflows = change in stock, per asset and per system ==
+[PASS] cb-wa-building [water] in 979.260 - out 979.260 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-wa-canopy-pv [water] in 187.520 - out 187.520 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-wa-cistern [water] in 1857.768 - out 1799.005 - dStock 58.763 = 0.0000 m3/year
+[INFO] off-site, outside the boundary, not balanced: cb-wa-fire-main [water] in 0.000 - out 6.000 - dStock 0.000 = -6.0000 m3/year
+[PASS] cb-wa-fire-system [water] in 6.000 - out 6.000 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-wa-first-flush [water] in 1961.928 - out 1961.928 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-wa-food-beds [water] in 892.485 - out 892.485 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-wa-heat-pumps [water] in 50.000 - out 50.000 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-wa-potable-skid [energy] in 2.478 - out 2.478 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-wa-potable-skid [water] in 442.784 - out 442.784 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-wa-rain-garden [water] in 2059.270 - out 2059.270 - dStock 0.000 = 0.0000 m3/year
+[PASS] cb-wa-reclaim-plant [water] in 1049.741 - out 1039.741 - dStock 10.000 = 0.0000 m3/year
+[PASS] cb-wa-roof [water] in 1992.400 - out 1992.400 - dStock 0.000 = 0.0000 m3/year
+[INFO] off-site, outside the boundary, not balanced: cb-wa-septage [water] in 2.145 - out 0.000 - dStock 0.000 = 2.1452 m3/year
+[PASS] cb-wa-septic-tank [water] in 971.069 - out 971.069 - dStock 0.000 = -0.0000 m3/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-wa-switchboard [energy] in 0.000 - out 2.478 - dStock 0.000 = -2.4779 MWh/year
+[PASS] cb-wa-wetland [water] in 1261.923 - out 1261.923 - dStock 0.000 = 0.0000 m3/year
+[INCOMPLETE] declared incomplete (unresolved terms): BOUNDARY [energy] in 0.000 - out 2.478 - dStock 0.000 = -2.4779 MWh/year
+[PASS] BOUNDARY [water] in 3583.720 - out 3514.957 - dStock 68.763 = 0.0000 m3/year
+== D. Goals and KPIs recomputed from graph.json values ==
+[PASS] W1 exported values reproduce the reported figure (1.0000 vs 1.0000)
+[PASS] W1 share of annual non-fire water demand met from on-site sources (goal: 100 %): 1 ratio >= 1.0 [goal; from graph]
+[PASS] W2 municipal water used for anything other than fire suppression: 0 m3/year <= 0.0 [goal; from build.py calculation (results.json)]
+[PASS] W3 no unmet demand on any day of the normal year (unmet 0.00 m3; lowest cistern level 88 m3) [operation; from build.py calculation]
+[PASS] W4 the municipal main feeds only the fire sprinkler system [goal; from build.py calculation]
+[PASS] W5 stress: dry year at 60 % of normal rain, unmet 0.0 m3 [sensitivity; from build.py calculation]
+[PASS] W6 stress: dry year plus 60 rainless days, unmet 0.0 m3 (lowest cistern level 25 m3) [sensitivity; from build.py calculation]
+[PASS] W7 rain garden holds the 10-year, 24-hour storm (127 mm) from roof, canopy and itself with the cistern full: 251 m3 against 270 m3 of ponding, gravel storage and infiltration [spatial; from build.py calculation]
+[PASS] W8 wetland hydraulic loading on a full-term day 18 mm/day, within the 60 mm/day rule of thumb for vertical-flow beds [evidence; from build.py calculation]
+[PASS] W9 wetland organic loading about 19 g BOD/m2.day after settling, within the 25 g/m2.day rule of thumb (thin margin) [evidence; from build.py calculation]
+[PASS] W10 closure terms (deep percolation, infiltration) are non-negative [balance; from build.py calculation]
+[UNTESTED] Water quality: no treatment-process model; drinking-water and reclaimed-water compliance depend on design, monitoring and permits.
+[UNTESTED] Daily rainfall is synthetic; no multi-decade daily record was simulated, so reliability is shown only for the three cases tested.
+[UNTESTED] Health-authority approval for potable rainwater and for reclaimed water in toilets is assumed.
+[UNTESTED] Hydrology of paving and native landscape (2,150 m2) and storms beyond the 10-year, 24-hour event.
+[UNTESTED] Costs were not estimated.
+[UNTESTED] No official DTDL parser validation and no import into Azure Digital Twins was performed.
+== Summary: 53 pass, 0 fail, 2 incomplete, 6 untested ==

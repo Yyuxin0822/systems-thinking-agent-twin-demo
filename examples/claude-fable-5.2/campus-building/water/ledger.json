@@ -1,0 +1,704 @@
+{
+ "design": "campus-building/water",
+ "prompt": "Design a water system that meets 100% of annual water demand without municipal supply, except for fire suppression, for this campus building and its grounds. Save this to the repo https://github.com/Yyuxin0822/systems-thinking-agent-twin-demo/tree/claude-fable-5.2/examples/claude-fable-5.2/campus-building/water and do not change it later.",
+ "model": "Claude Fable 5.2 (claude-fable-5-2)",
+ "date": "2026-12-28",
+ "scopedQuery": "SELECT * FROM digitaltwins WHERE STARTSWITH($dtId, 'cb-wa-')",
+ "boundary": {
+  "id": "cb-wa-boundary",
+  "spaceExtent": "Campus building site, 0.5 ha (5,000 m2) parcel to the lot line, humid subtropical climate (Koppen Cfa); representative station Raleigh-Durham, NC, 35.8 N",
+  "period": "2027-01-01/2027-12-31 (one representative operating year on climate normals)",
+  "siteTwin": "cb-wa-site"
+ },
+ "requestedSystems": {
+  "water": {
+   "flowUnit": "m3/year",
+   "stockUnit": "m3",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "systemUnits": {
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "twins": {
+  "cb-wa-site": {
+   "role": "process",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-building": {
+   "role": "output",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-roof": {
+   "role": "input",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-canopy-pv": {
+   "role": "input",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-first-flush": {
+   "role": "process",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-cistern": {
+   "role": "process",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-potable-skid": {
+   "role": "process",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-septic-tank": {
+   "role": "process",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-wetland": {
+   "role": "process",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-reclaim-plant": {
+   "role": "process",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-food-beds": {
+   "role": "output",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-rain-garden": {
+   "role": "output",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-fire-system": {
+   "role": "process",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-heat-pumps": {
+   "role": "input",
+   "system": "water",
+   "insideBoundary": true
+  },
+  "cb-wa-fire-main": {
+   "role": "input",
+   "system": "water",
+   "insideBoundary": false
+  },
+  "cb-wa-septage": {
+   "role": "output",
+   "system": "water",
+   "insideBoundary": false
+  },
+  "cb-wa-switchboard": {
+   "role": "input",
+   "system": "energy",
+   "insideBoundary": true
+  }
+ },
+ "assumptions": [
+  "'This campus building' is the 3,400 m2 building on a 0.5 ha site in a humid subtropical climate from prompt 1. Site, climate, land budget and occupancy assumptions are the same as in ../energy (campus.py).",
+  "Climate: Raleigh-Durham, NC normals, 1,172 mm rain and 1,169 mm reference evapotranspiration per year. Daily rain is a synthetic pattern that keeps the monthly totals (7-11 wet days a month); it is not a measured daily record.",
+  "Demand per person-day (litres): students 5 potable + 7 flush, staff 11 + 9, visitors 3 + 5, with water-efficient fixtures. Person-days per year: students 64,425, staff 8,590, visitors 4,295.",
+  "Air-cooled heat pumps: no cooling-tower make-up. Native landscape needs no irrigation after establishment; establishment watering falls outside the accounting year.",
+  "Irrigation serves the 600 m2 of food-growing land reserved in the land budget (560 m2 outdoors, 40 m2 hoophouse).",
+  "Rainwater is treated to drinking standard on site; reclaimed water serves toilets and drip irrigation only. Both need approval from the local health authority, which is assumed and not confirmed.",
+  "Municipal water is connected to the fire sprinkler system only; 6 m3/yr of test water is the only municipal flow.",
+  "Wetland: 250 m2 vertical-flow bed after a settling tank; pore water 70 m3. Treatment performance is taken from loading-rate rules of thumb, not modelled."
+ ],
+ "schemaLimitations": [
+  "StockRecord has no 'system' field: each stock's system is recorded in ledger.json.",
+  "Capacities (m3 of tanks, m2 of beds) have no schema field: they are in the twin names and ledger.json.",
+  "Daily minimum levels and unmet demand cannot be stored in a stock record (only opening and closing): they are in results.json.",
+  "The 'energy' supporting system appears only as the electricity feed to the water plant; its supply side is in the energy design, so the switchboard balance is declared open."
+ ],
+ "stocks": {
+  "cb_wa_s_cistern_water": {
+   "twin": "cb-wa-cistern",
+   "system": "water",
+   "quantityName": "rainwater stored in the cistern",
+   "opening": 90.0,
+   "closing": 148.762887,
+   "unit": "m3",
+   "insideBoundary": true,
+   "basis": "calculated",
+   "method": "daily water balance over 365 days (water_model.py); opening level 90 m3 (assumption)",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31",
+   "capacity": "150 m3; lowest level in the year 88.1 m3"
+  },
+  "cb_wa_s_reclaim_water": {
+   "twin": "cb-wa-reclaim-plant",
+   "system": "water",
+   "quantityName": "treated water stored in the reclaimed-water tank",
+   "opening": 10.0,
+   "closing": 20.0,
+   "unit": "m3",
+   "insideBoundary": true,
+   "basis": "calculated",
+   "method": "daily water balance over 365 days (water_model.py); opening level 10 m3 (assumption)",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31",
+   "capacity": "20 m3"
+  },
+  "cb_wa_s_septic_volume": {
+   "twin": "cb-wa-septic-tank",
+   "system": "water",
+   "quantityName": "water and sludge held in the settling tank",
+   "opening": 15.0,
+   "closing": 15.0,
+   "unit": "m3",
+   "insideBoundary": true,
+   "basis": "assumption",
+   "method": "tank runs full; sludge removed equals sludge accumulated over the year",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31",
+   "capacity": "15 m3"
+  },
+  "cb_wa_s_wetland_pore_water": {
+   "twin": "cb-wa-wetland",
+   "system": "water",
+   "quantityName": "pore water held in the wetland bed",
+   "opening": 70.0,
+   "closing": 70.0,
+   "unit": "m3",
+   "insideBoundary": true,
+   "basis": "calculated",
+   "method": "250 m2 x 0.8 m x 0.35 porosity; drawdown when evapotranspiration exceeds inflow",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31"
+  },
+  "cb_wa_s_soil_water": {
+   "twin": "cb-wa-food-beds",
+   "system": "water",
+   "quantityName": "plant-available water in the root zone",
+   "opening": 45.0,
+   "closing": 45.0,
+   "unit": "m3",
+   "insideBoundary": true,
+   "basis": "assumption",
+   "method": "600 m2 x 0.30 m x 0.25; assumed equal at the start and end of the year",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31"
+  },
+  "cb_wa_s_fire_pipe_water": {
+   "twin": "cb-wa-fire-system",
+   "system": "water",
+   "quantityName": "water held in the wet-pipe sprinkler system",
+   "opening": 3.0,
+   "closing": 3.0,
+   "unit": "m3",
+   "insideBoundary": true,
+   "basis": "assumption",
+   "method": "pipework volume estimate",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31"
+  }
+ },
+ "flows": {
+  "cb_wa_f_runoff_roof": {
+   "relationshipId": "cb-wa-flow-001",
+   "source": "cb-wa-roof",
+   "target": "cb-wa-first-flush",
+   "system": "water",
+   "quantityName": "roof runoff to the rainwater main",
+   "value": 1793.16,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "rain x 0.90 runoff coefficient",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_runoff_canopy": {
+   "relationshipId": "cb-wa-flow-002",
+   "source": "cb-wa-canopy-pv",
+   "target": "cb-wa-first-flush",
+   "system": "water",
+   "quantityName": "canopy runoff to the rainwater main",
+   "value": 168.768,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "rain x 0.90 runoff coefficient",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_to_cistern": {
+   "relationshipId": "cb-wa-flow-003",
+   "source": "cb-wa-first-flush",
+   "target": "cb-wa-cistern",
+   "system": "water",
+   "quantityName": "filtered rainwater to the cistern",
+   "value": 1857.768,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance over 365 days (water_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_first_flush": {
+   "relationshipId": "cb-wa-flow-004",
+   "source": "cb-wa-first-flush",
+   "target": "cb-wa-rain-garden",
+   "system": "water",
+   "quantityName": "first-flush water diverted to the rain garden",
+   "value": 104.16,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "0.5 mm per wet day",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_cistern_to_skid": {
+   "relationshipId": "cb-wa-flow-005",
+   "source": "cb-wa-cistern",
+   "target": "cb-wa-potable-skid",
+   "system": "water",
+   "quantityName": "rainwater drawn for potable treatment",
+   "value": 442.783505,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance over 365 days (water_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_cistern_backup": {
+   "relationshipId": "cb-wa-flow-006",
+   "source": "cb-wa-cistern",
+   "target": "cb-wa-reclaim-plant",
+   "system": "water",
+   "quantityName": "rainwater backup to the reclaimed-water tank",
+   "value": 59.407505,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance over 365 days (water_model.py); only when the cistern holds more than 30 m3",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_cistern_overflow": {
+   "relationshipId": "cb-wa-flow-007",
+   "source": "cb-wa-cistern",
+   "target": "cb-wa-rain-garden",
+   "system": "water",
+   "quantityName": "cistern overflow to the rain garden",
+   "value": 1296.814103,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance over 365 days (water_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_potable": {
+   "relationshipId": "cb-wa-flow-008",
+   "source": "cb-wa-potable-skid",
+   "target": "cb-wa-building",
+   "system": "water",
+   "quantityName": "potable water to taps, showers, kitchenette and bottle fillers",
+   "value": 429.5,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "litres per person-day x person-days (assumption): students 5, staff 11, visitors 3",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_backwash": {
+   "relationshipId": "cb-wa-flow-009",
+   "source": "cb-wa-potable-skid",
+   "target": "cb-wa-septic-tank",
+   "system": "water",
+   "quantityName": "filter backwash to the settling tank",
+   "value": 13.283505,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "3 % of treated throughput",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_flush": {
+   "relationshipId": "cb-wa-flow-010",
+   "source": "cb-wa-reclaim-plant",
+   "target": "cb-wa-building",
+   "system": "water",
+   "quantityName": "reclaimed water to toilets and urinals",
+   "value": 549.76,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "litres per person-day x person-days (assumption): students 7, staff 9, visitors 5",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_irrigation": {
+   "relationshipId": "cb-wa-flow-011",
+   "source": "cb-wa-reclaim-plant",
+   "target": "cb-wa-food-beds",
+   "system": "water",
+   "quantityName": "reclaimed water to drip irrigation",
+   "value": 189.285351,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "monthly crop coefficient x ET0 less 75 % of rain, 560 m2 outdoors + 40 m2 hoophouse, drip efficiency 0.9",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_reclaim_overflow": {
+   "relationshipId": "cb-wa-flow-012",
+   "source": "cb-wa-reclaim-plant",
+   "target": "cb-wa-rain-garden",
+   "system": "water",
+   "quantityName": "surplus treated water to the rain garden for infiltration",
+   "value": 300.696054,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance over 365 days (water_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_wastewater": {
+   "relationshipId": "cb-wa-flow-013",
+   "source": "cb-wa-building",
+   "target": "cb-wa-septic-tank",
+   "system": "water",
+   "quantityName": "wastewater from fixtures and toilets",
+   "value": 957.785,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "95 % of potable water plus all flush water",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_settled": {
+   "relationshipId": "cb-wa-flow-014",
+   "source": "cb-wa-septic-tank",
+   "target": "cb-wa-wetland",
+   "system": "water",
+   "quantityName": "settled wastewater dosed to the wetland",
+   "value": 968.9233,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance over 365 days (water_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_septage": {
+   "relationshipId": "cb-wa-flow-015",
+   "source": "cb-wa-septic-tank",
+   "target": "cb-wa-septage",
+   "system": "water",
+   "quantityName": "sludge and scum pumped out and hauled off site",
+   "value": 2.145205,
+   "unit": "m3/year",
+   "boundaryStatus": "crosses boundary",
+   "basis": "calculated",
+   "method": "pump-out allowance of 3 m3/yr, accrued only on days with inflow",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_wetland_effluent": {
+   "relationshipId": "cb-wa-flow-016",
+   "source": "cb-wa-wetland",
+   "target": "cb-wa-reclaim-plant",
+   "system": "water",
+   "quantityName": "wetland effluent to sand filter, UV and reclaimed-water tank",
+   "value": 940.3339,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance over 365 days (water_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_condensate": {
+   "relationshipId": "cb-wa-flow-017",
+   "source": "cb-wa-heat-pumps",
+   "target": "cb-wa-reclaim-plant",
+   "system": "water",
+   "quantityName": "cooling-coil condensate to the reclaimed-water tank",
+   "value": 50.0,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "2.5 m3/s outdoor air x 5 g/kg moisture removed x about 880 occupied cooling hours, rounded to 50 m3",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_fire_test": {
+   "relationshipId": "cb-wa-flow-018",
+   "source": "cb-wa-fire-main",
+   "target": "cb-wa-fire-system",
+   "system": "water",
+   "quantityName": "municipal water for fire-system testing and flushing",
+   "value": 6.0,
+   "unit": "m3/year",
+   "boundaryStatus": "crosses boundary",
+   "basis": "assumption",
+   "method": "annual main-drain and flow tests, estimate",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_fire_test_drain": {
+   "relationshipId": "cb-wa-flow-019",
+   "source": "cb-wa-fire-system",
+   "target": "cb-wa-rain-garden",
+   "system": "water",
+   "quantityName": "fire-test water discharged to the rain garden",
+   "value": 6.0,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "equals test water drawn",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_wa_f_el_water": {
+   "relationshipId": "cb-wa-flow-020",
+   "source": "cb-wa-switchboard",
+   "target": "cb-wa-potable-skid",
+   "system": "energy",
+   "quantityName": "electricity for water pumping, UV and controls",
+   "value": 2.477879,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "pumped volume x 0.22 kWh/m3 + wetland dosing 0.30 kWh/m3 + 220 W UV and controls",
+   "timeBasis": "total over the operating year"
+  }
+ },
+ "boundaryExchanges": {
+  "cb-wa-x-rain-roof": {
+   "asset": "cb-wa-roof",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "rain falling on the building roof",
+   "value": 1992.4,
+   "unit": "m3/year",
+   "basis": "calculated",
+   "method": "station monthly normals x catchment area, synthetic daily pattern",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-rain-canopy": {
+   "asset": "cb-wa-canopy-pv",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "rain falling on the parking canopy",
+   "value": 187.52,
+   "unit": "m3/year",
+   "basis": "calculated",
+   "method": "station monthly normals x catchment area, synthetic daily pattern",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-roof-loss": {
+   "asset": "cb-wa-roof",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "roof wetting, splash and evaporation loss",
+   "value": 199.24,
+   "unit": "m3/year",
+   "basis": "assumption",
+   "method": "10 % of rain on the catchment",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-canopy-loss": {
+   "asset": "cb-wa-canopy-pv",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "canopy wetting, splash and evaporation loss",
+   "value": 18.752,
+   "unit": "m3/year",
+   "basis": "assumption",
+   "method": "10 % of rain on the catchment",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-consumed": {
+   "asset": "cb-wa-building",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "water drunk, evaporated or carried away, not returned to drain",
+   "value": 21.475,
+   "unit": "m3/year",
+   "basis": "assumption",
+   "method": "5 % of potable water",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-rain-wetland": {
+   "asset": "cb-wa-wetland",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "rain falling on the wetland",
+   "value": 293.0,
+   "unit": "m3/year",
+   "basis": "calculated",
+   "method": "station monthly normals x catchment area, synthetic daily pattern",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-et-wetland": {
+   "asset": "cb-wa-wetland",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "evapotranspiration from the wetland",
+   "value": 321.5894,
+   "unit": "m3/year",
+   "basis": "calculated",
+   "method": "ET0 x 1.1 x 250 m2",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-air-moisture": {
+   "asset": "cb-wa-heat-pumps",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "moisture condensed out of outdoor air",
+   "value": 50.0,
+   "unit": "m3/year",
+   "basis": "closure",
+   "method": "equals condensate collected",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-rain-food": {
+   "asset": "cb-wa-food-beds",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "rain falling on the food-growing land",
+   "value": 703.2,
+   "unit": "m3/year",
+   "basis": "calculated",
+   "method": "station monthly normals x catchment area, synthetic daily pattern",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-et-food": {
+   "asset": "cb-wa-food-beds",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "crop evapotranspiration",
+   "value": 574.379344,
+   "unit": "m3/year",
+   "basis": "calculated",
+   "method": "crop coefficient x ET0 x area",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-percolation-food": {
+   "asset": "cb-wa-food-beds",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "deep percolation below the root zone to groundwater",
+   "value": 318.106007,
+   "unit": "m3/year",
+   "basis": "closure",
+   "method": "rain + irrigation - evapotranspiration",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-rain-garden": {
+   "asset": "cb-wa-rain-garden",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "rain falling on the rain garden",
+   "value": 351.6,
+   "unit": "m3/year",
+   "basis": "calculated",
+   "method": "station monthly normals x catchment area, synthetic daily pattern",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-et-garden": {
+   "asset": "cb-wa-rain-garden",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "evapotranspiration from the rain garden",
+   "value": 350.8248,
+   "unit": "m3/year",
+   "basis": "calculated",
+   "method": "ET0 x 1.0 x 300 m2",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-infiltration-garden": {
+   "asset": "cb-wa-rain-garden",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "infiltration from the rain garden to groundwater",
+   "value": 1708.445357,
+   "unit": "m3/year",
+   "basis": "closure",
+   "method": "inflows - evapotranspiration",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-wa-x-plant-heat": {
+   "asset": "cb-wa-potable-skid",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "pump work and UV dissipated as heat",
+   "value": 2.477879,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "all electricity ends as heat",
+   "timeBasis": "total over the operating year"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "cb-wa-u-fire-event",
+   "asset": "cb-wa-fire-system",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "municipal water drawn during an actual fire",
+   "unit": "m3/year",
+   "reason": "event-based, not an annual quantity; depends on the fire code demand and hydrant flow test",
+   "affectedCheck": "none: fire suppression is excluded from the goal by the brief"
+  },
+  {
+   "id": "cb-wa-u-storm-overflow",
+   "asset": "cb-wa-rain-garden",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "overflow to the public storm sewer in storms beyond the 10-year, 24-hour event",
+   "unit": "m3/year",
+   "reason": "needs event-based design-storm modelling with local rainfall statistics",
+   "affectedCheck": "site stormwater discharge is untested beyond the single storm check"
+  },
+  {
+   "id": "cb-wa-u-other-surfaces",
+   "asset": "cb-wa-site",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "rain, evapotranspiration, infiltration and runoff on the 2,150 m2 of paving and native landscape not connected to the water system",
+   "unit": "m3/year",
+   "reason": "these surfaces neither supply nor draw on the water system; no hydrological model of them was built",
+   "affectedCheck": "whole-site hydrological balance is incomplete; the water-supply balance is not affected"
+  }
+ ],
+ "kpis": [
+  {
+   "id": "W1",
+   "name": "share of annual non-fire water demand met from on-site sources (goal: 100 %)",
+   "kind": "goal",
+   "num": [
+    "cb_wa_f_potable",
+    "cb_wa_f_flush",
+    "cb_wa_f_irrigation"
+   ],
+   "denConst": 1168.545351,
+   "op": ">=",
+   "target": 1.0,
+   "reported": 1.0,
+   "unit": "ratio",
+   "definition": "Water delivered to potable fixtures, toilets and irrigation from rainwater, reclaimed water and condensate, divided by the simulated demand for those uses. Boundary: the 0.5 ha parcel; period: one year; municipal water is allowed only for fire suppression."
+  },
+  {
+   "id": "W2",
+   "name": "municipal water used for anything other than fire suppression",
+   "kind": "goal",
+   "reported": 0.0,
+   "op": "<=",
+   "target": 0.0,
+   "unit": "m3/year",
+   "definition": "There is no pipe from the municipal main to any asset except the fire sprinkler system; check.py verifies this from graph.json."
+  }
+ ],
+ "notes": {
+  "openBalances": [
+   [
+    "cb-wa-switchboard",
+    "energy"
+   ]
+  ]
+ }
+}
