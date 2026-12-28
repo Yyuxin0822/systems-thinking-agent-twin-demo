@@ -1,0 +1,745 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "ftp2_site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Fuel terminal to public park site assembly",
+        "displayName": "Terrace park",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "ftp2_rubble",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Demolition rubble on existing tank terraces",
+        "displayName": "Demolition rubble",
+        "system": "materials",
+        "stock": {
+          "ftp2_s01": {
+            "quantityName": "Demolition rubble awaiting qualification",
+            "displayName": "Unsorted rubble",
+            "opening": 1450.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_pad",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered sorting and crushing pad assembly",
+        "displayName": "Sorting and crushing pad",
+        "system": "materials",
+        "stock": {
+          "ftp2_s02": {
+            "quantityName": "Tracked solids held on the processing pad",
+            "displayName": "Pad solids",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_subbase",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Path and public terrace subbase assembly",
+        "displayName": "Recycled subbase",
+        "system": "materials",
+        "stock": {
+          "ftp2_s03": {
+            "quantityName": "Qualified installed subbase aggregate",
+            "displayName": "Subbase aggregate",
+            "opening": 0.0,
+            "closing": 1080.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_bedding",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Reclaimed-paver bedding assembly",
+        "displayName": "Secondary bedding",
+        "system": "materials",
+        "stock": {
+          "ftp2_s04": {
+            "quantityName": "Installed secondary bedding aggregate",
+            "displayName": "Bedding aggregate",
+            "opening": 0.0,
+            "closing": 192.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_pavers",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Dry-laid reclaimed paver surface assembly",
+        "displayName": "Reclaimed paving",
+        "system": "materials",
+        "stock": {
+          "ftp2_s05": {
+            "quantityName": "Installed reclaimed paving units",
+            "displayName": "Paving units",
+            "opening": 0.0,
+            "closing": 552.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_planting",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Raised planting terrace growing-medium assembly",
+        "displayName": "Planting medium",
+        "system": "materials",
+        "stock": {
+          "ftp2_s06": {
+            "quantityName": "Installed recovered growing-medium blend",
+            "displayName": "Recovered growing medium",
+            "opening": 0.0,
+            "closing": 5460.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_ground",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Existing contaminated ground formation",
+        "displayName": "Contaminated ground",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "ftp2_isolation",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Proposed isolation and controlled drainage assembly",
+        "displayName": "Isolation and drainage",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "ftp2_aggregate_supplier",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Offsite secondary aggregate plant dispatch lots",
+        "displayName": "Secondary aggregate plant",
+        "system": "materials",
+        "stock": {
+          "ftp2_s07": {
+            "quantityName": "Project-allocated secondary subbase lot",
+            "displayName": "Subbase dispatch lot",
+            "opening": 65.0,
+            "closing": 0.0,
+            "unit": "t"
+          },
+          "ftp2_s08": {
+            "quantityName": "Project-allocated secondary bedding lot",
+            "displayName": "Bedding dispatch lot",
+            "opening": 192.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_paver_supplier",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Offsite reclaimed paving yard dispatch lot",
+        "displayName": "Reclaimed paving yard",
+        "system": "materials",
+        "stock": {
+          "ftp2_s09": {
+            "quantityName": "Project-allocated reclaimed paver lot",
+            "displayName": "Paver dispatch lot",
+            "opening": 552.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_medium_supplier",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Offsite recovered growing-medium blending plant dispatch lot",
+        "displayName": "Recovered medium plant",
+        "system": "materials",
+        "stock": {
+          "ftp2_s10": {
+            "quantityName": "Project-allocated recovered substrate lot",
+            "displayName": "Medium dispatch lot",
+            "opening": 5460.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_receiver",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Offsite waste assessment and receiving facility project lot",
+        "displayName": "Assessment receiving site",
+        "system": "materials",
+        "stock": {
+          "ftp2_s11": {
+            "quantityName": "Project rubble received pending destination",
+            "displayName": "Received excluded rubble",
+            "opening": 0.0,
+            "closing": 435.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "ftp2_boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "2.6 ha former fuel terminal, rocky waterfront, existing stepped tank terraces; project geolocation and survey unspecified",
+        "period": "Construction C0-C1: after demolition, before sorting to installed-material handover; dates unspecified",
+        "isEnvironment": true,
+        "stockIds": {
+          "ftp2_s01": true,
+          "ftp2_s02": true,
+          "ftp2_s03": true,
+          "ftp2_s04": true,
+          "ftp2_s05": true,
+          "ftp2_s06": true
+        },
+        "flowIds": {
+          "ftp2_f01": true,
+          "ftp2_f02": true,
+          "ftp2_f03": true,
+          "ftp2_f04": true,
+          "ftp2_f05": true,
+          "ftp2_f06": true,
+          "ftp2_f07": true
+        },
+        "boundarySystemDefinition": {
+          "materials": {
+            "flowUnit": "t",
+            "stockUnit": "t",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "ftp2_r_f01",
+        "$sourceId": "ftp2_rubble",
+        "$targetId": "ftp2_pad",
+        "$relationshipName": "flowsTo",
+        "name": "Demolition rubble sent for sorting and qualification",
+        "system": "materials",
+        "flow": {
+          "ftp2_f01": {
+            "quantityName": "Demolition rubble sent for sorting and qualification",
+            "displayName": "Rubble for qualification",
+            "value": 1450.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2_r_f02",
+        "$sourceId": "ftp2_pad",
+        "$targetId": "ftp2_subbase",
+        "$relationshipName": "flowsTo",
+        "name": "Qualified recovered rubble installed as subbase",
+        "system": "materials",
+        "flow": {
+          "ftp2_f02": {
+            "quantityName": "Qualified recovered rubble installed as subbase",
+            "displayName": "Onsite recovered aggregate",
+            "value": 1015.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2_r_f03",
+        "$sourceId": "ftp2_pad",
+        "$targetId": "ftp2_receiver",
+        "$relationshipName": "flowsTo",
+        "name": "Excluded rubble transferred for assessment and controlled destination",
+        "system": "materials",
+        "flow": {
+          "ftp2_f03": {
+            "quantityName": "Excluded rubble transferred for assessment and controlled destination",
+            "displayName": "Excluded rubble",
+            "value": 435.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2_r_f04",
+        "$sourceId": "ftp2_aggregate_supplier",
+        "$targetId": "ftp2_subbase",
+        "$relationshipName": "flowsTo",
+        "name": "Imported qualified secondary subbase aggregate",
+        "system": "materials",
+        "flow": {
+          "ftp2_f04": {
+            "quantityName": "Imported qualified secondary subbase aggregate",
+            "displayName": "Imported subbase",
+            "value": 65.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2_r_f05",
+        "$sourceId": "ftp2_aggregate_supplier",
+        "$targetId": "ftp2_bedding",
+        "$relationshipName": "flowsTo",
+        "name": "Imported qualified secondary bedding aggregate",
+        "system": "materials",
+        "flow": {
+          "ftp2_f05": {
+            "quantityName": "Imported qualified secondary bedding aggregate",
+            "displayName": "Imported bedding",
+            "value": 192.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2_r_f06",
+        "$sourceId": "ftp2_paver_supplier",
+        "$targetId": "ftp2_pavers",
+        "$relationshipName": "flowsTo",
+        "name": "Imported reclaimed paving units",
+        "system": "materials",
+        "flow": {
+          "ftp2_f06": {
+            "quantityName": "Imported reclaimed paving units",
+            "displayName": "Reclaimed paving units",
+            "value": 552.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2_r_f07",
+        "$sourceId": "ftp2_medium_supplier",
+        "$targetId": "ftp2_planting",
+        "$relationshipName": "flowsTo",
+        "name": "Imported recovered mineral and compost growing-medium blend",
+        "system": "materials",
+        "flow": {
+          "ftp2_f07": {
+            "quantityName": "Imported recovered mineral and compost growing-medium blend",
+            "displayName": "Recovered planting medium",
+            "value": 5460.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$relationshipId": "ftp2_contains_bedding",
+        "$sourceId": "ftp2_site",
+        "$targetId": "ftp2_bedding",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2_contains_ground",
+        "$sourceId": "ftp2_site",
+        "$targetId": "ftp2_ground",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2_contains_isolation",
+        "$sourceId": "ftp2_site",
+        "$targetId": "ftp2_isolation",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2_contains_pad",
+        "$sourceId": "ftp2_site",
+        "$targetId": "ftp2_pad",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2_contains_pavers",
+        "$sourceId": "ftp2_site",
+        "$targetId": "ftp2_pavers",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2_contains_planting",
+        "$sourceId": "ftp2_site",
+        "$targetId": "ftp2_planting",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2_contains_rubble",
+        "$sourceId": "ftp2_site",
+        "$targetId": "ftp2_rubble",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2_contains_subbase",
+        "$sourceId": "ftp2_site",
+        "$targetId": "ftp2_subbase",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "ftp2_site_boundary",
+        "$sourceId": "ftp2_site",
+        "$targetId": "ftp2_boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}
