@@ -1,0 +1,2669 @@
+{
+  "title": "Campus integrated first result",
+  "prompt": "Integrate these systems for this campus building and its site.",
+  "status": "FIRST INTEGRATED RESULT: annual volume and waste scenario targets conditional; all-system feasibility incomplete; failed stress cases retained.",
+  "period": "Two disjoint accounting windows: representative 365-day established operating year for energy, water, food and amendment; complete construction campaign for materials. No summation or annualization between windows. Dates unresolved.",
+  "systemUnits": {
+    "amendment": {
+      "flowUnit": "kg dry/year",
+      "stockUnit": "kg dry",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assets": {
+    "campus-integrated-energy-building": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Campus building",
+      "grossFloorArea_m2": 3400,
+      "storeys": 2,
+      "footprint_m2": 1700,
+      "programme": "Teaching and office use; no wet laboratory, data centre, pool, commercial kitchen or vehicle charging in proposed programme",
+      "thermalBalance": "unresolved"
+    },
+    "campus-integrated-energy-roof-pv": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Roof PV and inverters",
+      "dcCapacity_kWp": 200,
+      "acInverterCapacity_kW": 180,
+      "moduleArea_m2": 1000,
+      "allocatedRoof_m2": 1400,
+      "tilt_degrees": 10
+    },
+    "campus-integrated-energy-canopy-pv": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Canopy PV and inverters",
+      "dcCapacity_kWp": 200,
+      "acInverterCapacity_kW": 180,
+      "moduleArea_m2": 1000,
+      "allocatedGround_m2": 1400,
+      "tilt_degrees": 10
+    },
+    "campus-integrated-energy-bus": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Main switchboard and cables",
+      "conceptRating_kVA": 500,
+      "lossBasis": "2 MWh/year design allowance downstream of PV AC meter; upstream PV losses already included in yield"
+    },
+    "campus-integrated-energy-battery": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Battery and power converter",
+      "nominalCapacity_MWh": 0.2,
+      "powerCapacity_kW": 100,
+      "usableSOC_fraction": [
+        0.1,
+        0.9
+      ],
+      "conversionRoundtripEfficiency": 0.9,
+      "auxiliaryAnnual_MWh": 5,
+      "chargeBeforeAuxiliary_MWh": 40,
+      "thermalLossAnnual_MWh": 9,
+      "allocatedGround_m2": 50
+    },
+    "campus-integrated-energy-hvac": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Heat pumps and air handlers",
+      "annualElectricityBudget_MWh": 130,
+      "thermalBalance": "unresolved"
+    },
+    "campus-integrated-energy-lights": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Interior luminaires",
+      "annualElectricityBudget_MWh": 35,
+      "thermalBalance": "unresolved"
+    },
+    "campus-integrated-energy-plugs": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Plug and IT equipment",
+      "annualElectricityBudget_MWh": 140,
+      "thermalBalance": "unresolved"
+    },
+    "campus-integrated-energy-dhw": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Hot-water heat pumps",
+      "annualElectricityBudget_MWh": 20,
+      "thermalBalance": "unresolved"
+    },
+    "campus-integrated-energy-lifts": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Lifts",
+      "annualElectricityBudget_MWh": 5,
+      "thermalBalance": "unresolved"
+    },
+    "campus-integrated-energy-controls": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Building controls",
+      "annualElectricityBudget_MWh": 10,
+      "thermalBalance": "unresolved"
+    },
+    "campus-integrated-energy-grounds": {
+      "boundaryStatus": "inside",
+      "physicalAsset": "Grounds lights and pumps",
+      "annualElectricityBudget_MWh": 5,
+      "thermalBalance": "unresolved",
+      "scope": "Retained 5 MWh/year allowance for grounds lighting and ancillary non-water-service pumps. Potable collection, treatment, distribution and garden irrigation pump electricity are additional unresolved E; no free allocation to them."
+    },
+    "campus-integrated-energy-grid": {
+      "boundaryStatus": "outside",
+      "physicalAsset": "Utility feeder",
+      "roleExplanation": "Bidirectional off-site electricity feeder; InputTwin is a primary role, not a one-way flow restriction",
+      "interconnection": "500 kVA concept connection; export permission and capacity unverified"
+    },
+    "campus-integrated-site": {
+      "boundaryStatus": "inside",
+      "description": "5000 m2 campus parcel, 3400 m2 floor area",
+      "period": "Operational year and separate construction campaign"
+    },
+    "campus-integrated-water-roof": {
+      "boundaryStatus": "inside",
+      "capacity": {
+        "catchment_m2": 1700
+      },
+      "notes": "Gutters, screens and first-flush diversion integrated with existing roof PV; full effective catchment assumption requires survey."
+    },
+    "campus-integrated-water-canopy": {
+      "boundaryStatus": "inside",
+      "capacity": {
+        "catchment_m2": 1400
+      },
+      "notes": "PV canopy requires continuous watertight backing and suitable potable-contact collection materials; PV module area alone is not the catchment."
+    },
+    "campus-integrated-water-cistern": {
+      "boundaryStatus": "inside",
+      "capacity": {
+        "gross_m3": 520,
+        "usable_m3": 500,
+        "deadVolume_m3": 20,
+        "footprint_m2": 200,
+        "effectiveWaterDepth_m": 2.6
+      },
+      "notes": "Below existing canopy; working maximum includes dead volume. Two isolatable cells, screened vents, inspection access and high-level overflow."
+    },
+    "campus-integrated-water-plant": {
+      "boundaryStatus": "inside",
+      "capacity": {
+        "product_m3_per_day": 10,
+        "productRecovery_fraction": 0.95,
+        "plantArea_m2": 20
+      },
+      "notes": "Concept: sediment filtration, membrane barrier, activated carbon selected after testing, UV and residual disinfection. No certified removal performance assumed."
+    },
+    "campus-integrated-water-clear": {
+      "boundaryStatus": "inside",
+      "capacity": {
+        "volume_m3": 10
+      },
+      "notes": "Mixing and turnover controls; 5 m3 assumed operating inventory; no extra water supply credit.",
+      "scope": "Single shared treated-water tank; full product and delivery links included"
+    },
+    "campus-integrated-water-fixtures": {
+      "boundaryStatus": "inside",
+      "capacity": {
+        "occupants": 200,
+        "occupiedDays_per_year": 250
+      },
+      "notes": "Efficient toilets, taps and cleaning supply; no wet labs, commercial kitchen, pool or cooling tower; air-cooled HVAC inherited."
+    },
+    "campus-integrated-water-grounds": {
+      "boundaryStatus": "inside",
+      "capacity": {
+        "uncoveredGround_m2": 1900,
+        "irrigatedPlanting_m2": 1000
+      },
+      "notes": "Includes 50 m2 energy compound and 1850 m2 uncovered access/landscape from prior layout. Soil hydrology unresolved; irrigated area is a subset, not added land.",
+      "description": "Other exposed grounds and storm receiving drainage assembly, excluding crop beds and remaining planted plot; surface and subsurface routing unresolved",
+      "directRainArea_m2": 1100
+    },
+    "campus-integrated-water-sewer": {
+      "boundaryStatus": "outside",
+      "capacity": {},
+      "notes": "External wastewater receiving asset; sewer service remains a dependency, not municipal water supply. Consent and treatment capacity unverified."
+    },
+    "campus-integrated-water-fire": {
+      "boundaryStatus": "inside",
+      "capacity": {},
+      "notes": "Municipal supply permitted only for fire suppression; separate protected connection, no domestic makeup. Fire-flow and testing quantities unresolved."
+    },
+    "campus-integrated-food-garden": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Reserved garden assembly",
+      "grossReservedArea_m2": 600,
+      "netBeds_m2": 400,
+      "paths_m2": 180,
+      "harvestToolPad_m2": 20
+    },
+    "campus-integrated-food-beds": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Rotating vegetable beds",
+      "netGrowingArea_m2": 400,
+      "arrangement": "Twenty 1 m x 20 m beds; grouped rotations, exact survey layout unresolved",
+      "receives": "Rain, metered drip irrigation, mature compost, seeds and solar radiation",
+      "transforms": "Photosynthesis and soil nutrient cycling; not fully quantified",
+      "releases": "Harvest; crop residues, atmospheric exchange and water outputs unresolved"
+    },
+    "campus-integrated-food-bench": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Harvest bench and crates",
+      "holdingCapacity_kg": 100,
+      "receives": "Harvested fresh produce",
+      "releases": "Sorted produce and sorting rejects",
+      "operation": "Covered ventilated bench on 20 m2 pad; same-day dispatch, no dedicated refrigeration"
+    },
+    "campus-integrated-food-shed": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Hand-tool locker",
+      "operation": "Manual cultivation; allocated within 20 m2 pad"
+    },
+    "campus-integrated-food-native": {
+      "boundaryStatus": "inside",
+      "location": "on campus parcel",
+      "description": "Remaining planted grounds",
+      "area_m2": 400,
+      "scope": "Shared supporting irrigation interface; not a full landscape hydrology model",
+      "directRainArea_m2": 400
+    },
+    "campus-integrated-food-compost": {
+      "boundaryStatus": "outside",
+      "location": "off parcel",
+      "description": "Compost supplier facility",
+      "scope": "Purchased mature clean compost, dry-mass basis; moisture and nutrients unresolved"
+    },
+    "campus-integrated-food-dining": {
+      "boundaryStatus": "outside",
+      "location": "off parcel",
+      "description": "Campus dining receiving dock",
+      "scope": "Off-parcel campus receiver; no commercial kitchen added to this building"
+    },
+    "campus-integrated-food-recycler": {
+      "boundaryStatus": "outside",
+      "location": "off parcel",
+      "description": "Organics collection depot",
+      "scope": "Off-parcel acceptance of fresh produce sorting rejects; downstream processing excluded"
+    },
+    "campus-integrated-materials-workface": {
+      "boundaryStatus": "inside",
+      "description": "3,400 m2 building, PV canopy, battery, cistern, water equipment and garden construction workfaces; partial material interface",
+      "period": "One complete construction campaign, mobilisation through final downstream recovery reconciliation; dates unresolved"
+    },
+    "campus-integrated-materials-bays": {
+      "boundaryStatus": "inside",
+      "description": "Temporary covered segregated containers on future canopy hardstand; not permanent land take",
+      "period": "One complete construction campaign, mobilisation through final downstream recovery reconciliation; dates unresolved"
+    },
+    "campus-integrated-materials-soil": {
+      "boundaryStatus": "inside",
+      "description": "Only the assumed 600 t excavated soil/rock parcel; not all soil on the site",
+      "period": "One complete construction campaign, mobilisation through final downstream recovery reconciliation; dates unresolved"
+    },
+    "campus-integrated-materials-fill": {
+      "boundaryStatus": "inside",
+      "description": "Clean excavated soil retained in approved grading and backfill; no food-bed contamination allowed",
+      "period": "One complete construction campaign, mobilisation through final downstream recovery reconciliation; dates unresolved"
+    },
+    "campus-integrated-materials-reuse": {
+      "boundaryStatus": "inside",
+      "description": "Sound untreated offcuts incorporated into approved nonstructural building blocking, joinery and grounds assemblies across the project; detailed takeoff and specification approval required",
+      "period": "One complete construction campaign, mobilisation through final downstream recovery reconciliation; dates unresolved"
+    },
+    "campus-integrated-materials-processor": {
+      "boundaryStatus": "outside",
+      "description": "Proposed identifiable plant assembly for segregated materials; operator/location/contracts unresolved",
+      "period": "One complete construction campaign, mobilisation through final downstream recovery reconciliation; dates unresolved"
+    },
+    "campus-integrated-materials-products": {
+      "boundaryStatus": "outside",
+      "description": "Physical recovered secondary-material batches at contracted plant; modeled sale-ready outputs, not transfer-station receipts",
+      "period": "One complete construction campaign, mobilisation through final downstream recovery reconciliation; dates unresolved"
+    },
+    "campus-integrated-materials-landfill": {
+      "boundaryStatus": "outside",
+      "description": "Proposed receiving landfill cell; operator/location/acceptance unresolved",
+      "period": "One complete construction campaign, mobilisation through final downstream recovery reconciliation; dates unresolved"
+    }
+  },
+  "quantities": {
+    "campus-integrated-energy-s-battery-energy": {
+      "kind": "stock",
+      "asset": "campus-integrated-energy-battery",
+      "quantityName": "Stored battery energy",
+      "displayName": "Battery energy",
+      "opening": 0.1,
+      "closing": 0.1,
+      "unit": "MWh",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Cyclic dispatch assumption, 50% nominal SOC at both endpoints; capacity is separately recorded in assets",
+      "status": "assumed, not measured",
+      "system": "energy",
+      "period": "representative operating year"
+    },
+    "campus-integrated-water-s-raw": {
+      "quantityName": "Cistern water",
+      "displayName": "Cistern water",
+      "opening": 512.421052631579,
+      "closing": 512.421052631579,
+      "unit": "m3",
+      "asset": "campus-integrated-water-cistern",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Cyclic monthly scenario; includes 20 m3 dead volume; rainfall-derived commissioning inventory required.",
+      "system": "water",
+      "period": "representative operating year"
+    },
+    "campus-integrated-water-s-clear": {
+      "quantityName": "Treated water",
+      "displayName": "Treated water",
+      "opening": 5.0,
+      "closing": 5.0,
+      "unit": "m3",
+      "asset": "campus-integrated-water-clear",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Assumed steady operating inventory; daily treatment and demand scheduling untested.",
+      "system": "water",
+      "period": "representative operating year"
+    },
+    "campus-integrated-food-s-bench": {
+      "quantityName": "Harvest crate inventory",
+      "displayName": "Harvest crate inventory",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "kg fresh",
+      "asset": "campus-integrated-food-bench",
+      "system": "food",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Deliberate empty crates at annual endpoints; not zero capacity. Same-day dispatch assumption.",
+      "period": "representative operating year"
+    },
+    "campus-integrated-materials-s-bays": {
+      "quantityName": "Sorted waste inventory",
+      "displayName": "Sorted waste inventory",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t",
+      "asset": "campus-integrated-materials-bays",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Explicit scenario stock; inventories are quantities, not capacities",
+      "system": "materials",
+      "period": "construction campaign"
+    },
+    "campus-integrated-materials-s-soil": {
+      "quantityName": "Excavatable soil",
+      "displayName": "Excavatable soil",
+      "opening": 600.0,
+      "closing": 0.0,
+      "unit": "t",
+      "asset": "campus-integrated-materials-soil",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Explicit scenario stock; inventories are quantities, not capacities",
+      "system": "materials",
+      "period": "construction campaign"
+    },
+    "campus-integrated-materials-s-fill": {
+      "quantityName": "Retained clean soil",
+      "displayName": "Retained clean soil",
+      "opening": 0.0,
+      "closing": 570.0,
+      "unit": "t",
+      "asset": "campus-integrated-materials-fill",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Explicit scenario stock; inventories are quantities, not capacities",
+      "system": "materials",
+      "period": "construction campaign"
+    },
+    "campus-integrated-materials-s-reuse": {
+      "quantityName": "Installed reclaimed timber",
+      "displayName": "Installed reclaimed timber",
+      "opening": 0.0,
+      "closing": 10.0,
+      "unit": "t",
+      "asset": "campus-integrated-materials-reuse",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Explicit scenario stock; inventories are quantities, not capacities",
+      "system": "materials",
+      "period": "construction campaign"
+    },
+    "campus-integrated-materials-s-processing": {
+      "quantityName": "Campaign waste inventory",
+      "displayName": "Campaign waste inventory",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t",
+      "asset": "campus-integrated-materials-processor",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Explicit scenario stock; inventories are quantities, not capacities",
+      "system": "materials",
+      "period": "construction campaign"
+    },
+    "campus-integrated-materials-s-products": {
+      "quantityName": "Recovered secondary material",
+      "displayName": "Recovered secondary material",
+      "opening": 0.0,
+      "closing": 175.05,
+      "unit": "t",
+      "asset": "campus-integrated-materials-products",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Explicit scenario stock; inventories are quantities, not capacities",
+      "system": "materials",
+      "period": "construction campaign"
+    },
+    "campus-integrated-materials-s-landfill": {
+      "quantityName": "Campaign landfill deposit",
+      "displayName": "Campaign landfill deposit",
+      "opening": 0.0,
+      "closing": 44.95,
+      "unit": "t",
+      "asset": "campus-integrated-materials-landfill",
+      "openingTime": "start of stated window",
+      "closingTime": "end of stated window",
+      "basis": "Explicit scenario stock; inventories are quantities, not capacities",
+      "system": "materials",
+      "period": "construction campaign"
+    },
+    "campus-integrated-energy-f-roof-pv": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-roof-pv",
+      "source": "campus-integrated-energy-roof-pv",
+      "target": "campus-integrated-energy-bus",
+      "quantityName": "PV AC electricity",
+      "displayName": "PV AC electricity",
+      "value": 250.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "200 kWp x 1250 kWh/kWp/year / 1000",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-x-roof-pv-sun": {
+      "kind": "boundaryExchange",
+      "asset": "campus-integrated-energy-roof-pv",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Incident solar radiation",
+      "displayName": "Incident solar radiation",
+      "value": 1600.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "status": "design assumption or calculation; not measured"
+    },
+    "campus-integrated-energy-x-roof-pv-unharvested": {
+      "kind": "boundaryExchange",
+      "asset": "campus-integrated-energy-roof-pv",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Unharvested solar energy",
+      "displayName": "Unharvested solar energy",
+      "value": 1350.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "status": "design assumption or calculation; not measured"
+    },
+    "campus-integrated-energy-f-canopy-pv": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-canopy-pv",
+      "source": "campus-integrated-energy-canopy-pv",
+      "target": "campus-integrated-energy-bus",
+      "quantityName": "PV AC electricity",
+      "displayName": "PV AC electricity",
+      "value": 250.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "200 kWp x 1250 kWh/kWp/year / 1000",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-x-canopy-pv-sun": {
+      "kind": "boundaryExchange",
+      "asset": "campus-integrated-energy-canopy-pv",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Incident solar radiation",
+      "displayName": "Incident solar radiation",
+      "value": 1600.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "status": "design assumption or calculation; not measured"
+    },
+    "campus-integrated-energy-x-canopy-pv-unharvested": {
+      "kind": "boundaryExchange",
+      "asset": "campus-integrated-energy-canopy-pv",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Unharvested solar energy",
+      "displayName": "Unharvested solar energy",
+      "value": 1350.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "status": "design assumption or calculation; not measured"
+    },
+    "campus-integrated-energy-f-import": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-import",
+      "source": "campus-integrated-energy-grid",
+      "target": "campus-integrated-energy-bus",
+      "quantityName": "Grid import",
+      "displayName": "Grid import",
+      "value": 136.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Illustrative dispatch: end uses 345 + battery charge 45 + cables 2 + export 280 - PV 500 - battery discharge 36",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-export": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-export",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-grid",
+      "quantityName": "Grid export",
+      "displayName": "Grid export",
+      "value": 280.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Illustrative annual dispatch: 500 PV - 180 direct load - 40 battery charge; battery auxiliary and cables are supplied within bus accounting",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-charge": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-charge",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-battery",
+      "quantityName": "Battery AC cycle input",
+      "displayName": "Battery AC cycle input",
+      "value": 40.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Assumed PV cycle charge; no grid energy is counted as renewable production",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-battery-aux": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-battery-aux",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-battery",
+      "quantityName": "Battery auxiliary input",
+      "displayName": "Battery auxiliary input",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Annual battery controls and conditioning allowance",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-discharge": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-discharge",
+      "source": "campus-integrated-energy-battery",
+      "target": "campus-integrated-energy-bus",
+      "quantityName": "Battery AC output",
+      "displayName": "Battery AC output",
+      "value": 36.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "40 x 0.90; not added to PV generation KPI",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-x-battery-loss": {
+      "kind": "boundaryExchange",
+      "asset": "campus-integrated-energy-battery",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Battery conversion heat",
+      "displayName": "Battery conversion heat",
+      "value": 4.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "status": "design assumption or calculation; not measured"
+    },
+    "campus-integrated-energy-x-battery-aux-heat": {
+      "kind": "boundaryExchange",
+      "asset": "campus-integrated-energy-battery",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Battery auxiliary heat",
+      "displayName": "Battery auxiliary heat",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "status": "design assumption or calculation; not measured"
+    },
+    "campus-integrated-energy-x-cable-loss": {
+      "kind": "boundaryExchange",
+      "asset": "campus-integrated-energy-bus",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Cable heat rejection",
+      "displayName": "Cable heat rejection",
+      "value": 2.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "status": "design assumption or calculation; not measured"
+    },
+    "campus-integrated-energy-f-hvac-use": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-hvac-use",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-hvac",
+      "quantityName": "HVAC electricity",
+      "displayName": "HVAC electricity",
+      "value": 130.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Design electricity budget; see calculations.md; all annual service demand is counted, irrespective of source",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-lights-use": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-lights-use",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-lights",
+      "quantityName": "Interior luminaires use",
+      "displayName": "Interior luminaires use",
+      "value": 35.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Design electricity budget; see calculations.md; all annual service demand is counted, irrespective of source",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-plugs-use": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-plugs-use",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-plugs",
+      "quantityName": "Plug and IT equipment use",
+      "displayName": "Plug and IT equipment use",
+      "value": 140.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Design electricity budget; see calculations.md; all annual service demand is counted, irrespective of source",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-dhw-use": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-dhw-use",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-dhw",
+      "quantityName": "Hot-water heat pumps use",
+      "displayName": "Hot-water heat pumps use",
+      "value": 20.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Design electricity budget; see calculations.md; all annual service demand is counted, irrespective of source",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-lifts-use": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-lifts-use",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-lifts",
+      "quantityName": "Lifts use",
+      "displayName": "Lifts use",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Design electricity budget; see calculations.md; all annual service demand is counted, irrespective of source",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-controls-use": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-controls-use",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-controls",
+      "quantityName": "Building controls use",
+      "displayName": "Building controls use",
+      "value": 10.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Design electricity budget; see calculations.md; all annual service demand is counted, irrespective of source",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-energy-f-grounds-use": {
+      "kind": "flow",
+      "relationshipId": "campus-integrated-energy-r-grounds-use",
+      "source": "campus-integrated-energy-bus",
+      "target": "campus-integrated-energy-grounds",
+      "quantityName": "Grounds lights and pumps use",
+      "displayName": "Grounds lights and pumps use",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "period": "representative operating year",
+      "energyCarrier": "AC electricity",
+      "basis": "Design electricity budget; see calculations.md; all annual service demand is counted, irrespective of source",
+      "status": "design assumption or calculation; not measured",
+      "system": "energy"
+    },
+    "campus-integrated-water-x-roof-rain": {
+      "quantityName": "Rain on roof",
+      "displayName": "Rain on roof",
+      "value": 2380.0,
+      "unit": "m3/year",
+      "asset": "campus-integrated-water-roof",
+      "direction": "inflow",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "system": "water"
+    },
+    "campus-integrated-water-f-roof-capture": {
+      "quantityName": "Captured roof rain",
+      "displayName": "Captured roof rain",
+      "value": 1904.0,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-roof",
+      "target": "campus-integrated-water-cistern",
+      "relationshipId": "campus-integrated-water-r-roof-capture",
+      "period": "representative operating year",
+      "basis": "Assumed net capture fraction 0.80 after diversion, splash and gutter bypass.",
+      "system": "water"
+    },
+    "campus-integrated-water-f-roof-bypass": {
+      "quantityName": "Roof bypass",
+      "displayName": "Roof bypass",
+      "value": 476.0,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-roof",
+      "target": "campus-integrated-water-grounds",
+      "relationshipId": "campus-integrated-water-r-roof-bypass",
+      "period": "representative operating year",
+      "basis": "Simplified assumption: all 20% uncollected rain drains to grounds. Roof evaporation neglected, requiring field calibration.",
+      "system": "water"
+    },
+    "campus-integrated-water-x-canopy-rain": {
+      "quantityName": "Rain on canopy",
+      "displayName": "Rain on canopy",
+      "value": 1959.9999999999998,
+      "unit": "m3/year",
+      "asset": "campus-integrated-water-canopy",
+      "direction": "inflow",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "system": "water"
+    },
+    "campus-integrated-water-f-canopy-capture": {
+      "quantityName": "Captured canopy rain",
+      "displayName": "Captured canopy rain",
+      "value": 1568.0,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-canopy",
+      "target": "campus-integrated-water-cistern",
+      "relationshipId": "campus-integrated-water-r-canopy-capture",
+      "period": "representative operating year",
+      "basis": "Assumed net capture fraction 0.80 after diversion, splash and gutter bypass.",
+      "system": "water"
+    },
+    "campus-integrated-water-f-canopy-bypass": {
+      "quantityName": "Canopy bypass",
+      "displayName": "Canopy bypass",
+      "value": 392.0,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-canopy",
+      "target": "campus-integrated-water-grounds",
+      "relationshipId": "campus-integrated-water-r-canopy-bypass",
+      "period": "representative operating year",
+      "basis": "Simplified assumption: all 20% uncollected rain drains to grounds. Roof evaporation neglected, requiring field calibration.",
+      "system": "water"
+    },
+    "campus-integrated-water-f-raw-feed": {
+      "quantityName": "Raw treatment feed",
+      "displayName": "Raw treatment feed",
+      "value": 1578.9473684210527,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-cistern",
+      "target": "campus-integrated-water-plant",
+      "relationshipId": "campus-integrated-water-r-raw-feed",
+      "period": "representative operating year",
+      "basis": "1500 / 0.95; process recovery assumption.",
+      "system": "water"
+    },
+    "campus-integrated-water-f-overflow": {
+      "quantityName": "Cistern overflow",
+      "displayName": "Cistern overflow",
+      "value": 1893.0526315789473,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-cistern",
+      "target": "campus-integrated-water-grounds",
+      "relationshipId": "campus-integrated-water-r-overflow",
+      "period": "representative operating year",
+      "basis": "Annual capture minus treatment feed with cyclic stock; monthly calculated spill sum.",
+      "system": "water"
+    },
+    "campus-integrated-water-f-product": {
+      "quantityName": "Treated product",
+      "displayName": "Treated product",
+      "value": 1500.0,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-plant",
+      "target": "campus-integrated-water-clear",
+      "relationshipId": "campus-integrated-water-r-product",
+      "period": "representative operating year",
+      "basis": "95% product recovery; hydraulic yield only, no water-quality certification.",
+      "system": "water"
+    },
+    "campus-integrated-water-f-reject": {
+      "quantityName": "Filter wash and reject",
+      "displayName": "Filter wash and reject",
+      "value": 78.94736842105272,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-plant",
+      "target": "campus-integrated-water-sewer",
+      "relationshipId": "campus-integrated-water-r-reject",
+      "period": "representative operating year",
+      "basis": "5% of raw feed; wastewater sewer route subject to consent.",
+      "system": "water"
+    },
+    "campus-integrated-water-f-building": {
+      "quantityName": "Building supply",
+      "displayName": "Building supply",
+      "value": 1350.0,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-clear",
+      "target": "campus-integrated-water-fixtures",
+      "relationshipId": "campus-integrated-water-r-building",
+      "period": "representative operating year",
+      "basis": "200 people x 250 days x 25 L/person-day / 1000 + 100 m3 cleaning.",
+      "system": "water"
+    },
+    "campus-integrated-water-f-wastewater": {
+      "quantityName": "Building wastewater",
+      "displayName": "Building wastewater",
+      "value": 1215.0,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-fixtures",
+      "target": "campus-integrated-water-sewer",
+      "relationshipId": "campus-integrated-water-r-wastewater",
+      "period": "representative operating year",
+      "basis": "Assumed 90% of building supply reaches sewer.",
+      "system": "water"
+    },
+    "campus-integrated-water-x-consumptive": {
+      "quantityName": "Consumptive water",
+      "displayName": "Consumptive water",
+      "value": 135.0,
+      "unit": "m3/year",
+      "asset": "campus-integrated-water-fixtures",
+      "direction": "outflow",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "system": "water"
+    },
+    "campus-integrated-water-x-ground-rain": {
+      "quantityName": "Rain on other uncovered ground",
+      "displayName": "Other uncovered ground rain",
+      "value": 1540.0,
+      "unit": "m3/year",
+      "asset": "campus-integrated-water-grounds",
+      "direction": "inflow",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted",
+      "system": "water"
+    },
+    "campus-integrated-food-f-harvest": {
+      "quantityName": "Gross produce harvest",
+      "displayName": "Gross produce harvest",
+      "value": 1200.0,
+      "unit": "kg fresh/year",
+      "source": "campus-integrated-food-beds",
+      "target": "campus-integrated-food-bench",
+      "relationshipId": "campus-integrated-food-r-harvest",
+      "system": "food",
+      "period": "representative operating year",
+      "basis": "400 m2 x assumed 3 kg fresh/m2/year over seasonal successions. Illustrative yield, not calibrated or cited.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-integrated-food-f-produce": {
+      "quantityName": "Usable produce dispatch",
+      "displayName": "Usable produce dispatch",
+      "value": 1080.0,
+      "unit": "kg fresh/year",
+      "source": "campus-integrated-food-bench",
+      "target": "campus-integrated-food-dining",
+      "relationshipId": "campus-integrated-food-r-produce",
+      "system": "food",
+      "period": "representative operating year",
+      "basis": "1200 x 0.90; assumed 10 percent sorting loss. This is delivery, not verified consumption.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-integrated-food-f-rejects": {
+      "quantityName": "Sorting rejects",
+      "displayName": "Sorting rejects",
+      "value": 120.0,
+      "unit": "kg fresh/year",
+      "source": "campus-integrated-food-bench",
+      "target": "campus-integrated-food-recycler",
+      "relationshipId": "campus-integrated-food-r-rejects",
+      "system": "food",
+      "period": "representative operating year",
+      "basis": "1200 x 0.10; assumed wet mass, not compost output.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-integrated-food-f-irrigation": {
+      "quantityName": "Garden drip irrigation",
+      "displayName": "Garden drip irrigation",
+      "value": 120.0,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-clear",
+      "target": "campus-integrated-food-beds",
+      "relationshipId": "campus-integrated-food-r-irrigation",
+      "system": "water",
+      "period": "representative operating year",
+      "basis": "400 m2 x assumed 0.300 m/year delivered irrigation; reallocated from prior 150 m3/year grounds allowance.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-integrated-food-f-native": {
+      "quantityName": "Other planting irrigation",
+      "displayName": "Other planting irrigation",
+      "value": 30.0,
+      "unit": "m3/year",
+      "source": "campus-integrated-water-clear",
+      "target": "campus-integrated-food-native",
+      "relationshipId": "campus-integrated-food-r-native",
+      "system": "water",
+      "period": "representative operating year",
+      "basis": "400 m2 x assumed 0.075 m/year; remaining prior allowance, with seasonal sufficiency unresolved.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-integrated-food-f-amendment": {
+      "quantityName": "Mature compost dry matter",
+      "displayName": "Mature compost dry matter",
+      "value": 400.0,
+      "unit": "kg dry/year",
+      "source": "campus-integrated-food-compost",
+      "target": "campus-integrated-food-beds",
+      "relationshipId": "campus-integrated-food-r-amendment",
+      "system": "amendment",
+      "period": "representative operating year",
+      "basis": "Illustrative maintenance allowance 1 kg dry/m2/year. Soil tests set actual dosage; moisture and nutrient content unresolved.",
+      "evidenceClass": "design assumption unless stated as prior interface"
+    },
+    "campus-integrated-food-x-rain": {
+      "quantityName": "Rain on crop beds",
+      "displayName": "Rain on crop beds",
+      "value": 560.0,
+      "unit": "m3/year",
+      "asset": "campus-integrated-food-beds",
+      "direction": "inflow",
+      "system": "water",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted"
+    },
+    "campus-integrated-materials-f-generated-concrete": {
+      "quantityName": "Concrete waste",
+      "displayName": "Concrete waste",
+      "value": 80.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-workface",
+      "target": "campus-integrated-materials-bays",
+      "relationshipId": "campus-integrated-materials-r-generated-concrete",
+      "period": "construction campaign",
+      "basis": "Assumed component of 200 t non-soil campaign waste budget; not measured",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-haul-concrete": {
+      "quantityName": "Concrete to recovery",
+      "displayName": "Concrete to recovery",
+      "value": 80.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-processor",
+      "relationshipId": "campus-integrated-materials-r-haul-concrete",
+      "period": "construction campaign",
+      "basis": "Segregated load; plant receipt alone earns no credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-recovered-concrete": {
+      "quantityName": "Concrete recovered",
+      "displayName": "Concrete recovered",
+      "value": 78.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-products",
+      "relationshipId": "campus-integrated-materials-r-recovered-concrete",
+      "period": "construction campaign",
+      "basis": "Assumed net sale-ready material after downstream rejection; conditional credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-reject-concrete": {
+      "quantityName": "Concrete rejects",
+      "displayName": "Concrete rejects",
+      "value": 2.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-landfill",
+      "relationshipId": "campus-integrated-materials-r-reject-concrete",
+      "period": "construction campaign",
+      "basis": "All plant losses conservatively assigned landfill; no energy recovery credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-generated-timber": {
+      "quantityName": "Timber waste",
+      "displayName": "Timber waste",
+      "value": 40.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-workface",
+      "target": "campus-integrated-materials-bays",
+      "relationshipId": "campus-integrated-materials-r-generated-timber",
+      "period": "construction campaign",
+      "basis": "Assumed component of 200 t non-soil campaign waste budget; not measured",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-reuse-timber": {
+      "quantityName": "Reclaimed timber",
+      "displayName": "Reclaimed timber",
+      "value": 10.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-reuse",
+      "relationshipId": "campus-integrated-materials-r-reuse-timber",
+      "period": "construction campaign",
+      "basis": "Assumed approved onsite reuse, counted once",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-haul-timber": {
+      "quantityName": "Timber to recovery",
+      "displayName": "Timber to recovery",
+      "value": 30.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-processor",
+      "relationshipId": "campus-integrated-materials-r-haul-timber",
+      "period": "construction campaign",
+      "basis": "Segregated load; plant receipt alone earns no credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-recovered-timber": {
+      "quantityName": "Timber recovered",
+      "displayName": "Timber recovered",
+      "value": 28.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-products",
+      "relationshipId": "campus-integrated-materials-r-recovered-timber",
+      "period": "construction campaign",
+      "basis": "Assumed net sale-ready material after downstream rejection; conditional credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-reject-timber": {
+      "quantityName": "Timber rejects",
+      "displayName": "Timber rejects",
+      "value": 2.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-landfill",
+      "relationshipId": "campus-integrated-materials-r-reject-timber",
+      "period": "construction campaign",
+      "basis": "All plant losses conservatively assigned landfill; no energy recovery credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-generated-metal": {
+      "quantityName": "Metal waste",
+      "displayName": "Metal waste",
+      "value": 20.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-workface",
+      "target": "campus-integrated-materials-bays",
+      "relationshipId": "campus-integrated-materials-r-generated-metal",
+      "period": "construction campaign",
+      "basis": "Assumed component of 200 t non-soil campaign waste budget; not measured",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-haul-metal": {
+      "quantityName": "Metal to recovery",
+      "displayName": "Metal to recovery",
+      "value": 20.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-processor",
+      "relationshipId": "campus-integrated-materials-r-haul-metal",
+      "period": "construction campaign",
+      "basis": "Segregated load; plant receipt alone earns no credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-recovered-metal": {
+      "quantityName": "Metal recovered",
+      "displayName": "Metal recovered",
+      "value": 19.8,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-products",
+      "relationshipId": "campus-integrated-materials-r-recovered-metal",
+      "period": "construction campaign",
+      "basis": "Assumed net sale-ready material after downstream rejection; conditional credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-reject-metal": {
+      "quantityName": "Metal rejects",
+      "displayName": "Metal rejects",
+      "value": 0.2,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-landfill",
+      "relationshipId": "campus-integrated-materials-r-reject-metal",
+      "period": "construction campaign",
+      "basis": "All plant losses conservatively assigned landfill; no energy recovery credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-generated-gypsum": {
+      "quantityName": "Gypsum waste",
+      "displayName": "Gypsum waste",
+      "value": 25.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-workface",
+      "target": "campus-integrated-materials-bays",
+      "relationshipId": "campus-integrated-materials-r-generated-gypsum",
+      "period": "construction campaign",
+      "basis": "Assumed component of 200 t non-soil campaign waste budget; not measured",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-haul-gypsum": {
+      "quantityName": "Gypsum to recovery",
+      "displayName": "Gypsum to recovery",
+      "value": 25.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-processor",
+      "relationshipId": "campus-integrated-materials-r-haul-gypsum",
+      "period": "construction campaign",
+      "basis": "Segregated load; plant receipt alone earns no credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-recovered-gypsum": {
+      "quantityName": "Gypsum recovered",
+      "displayName": "Gypsum recovered",
+      "value": 23.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-products",
+      "relationshipId": "campus-integrated-materials-r-recovered-gypsum",
+      "period": "construction campaign",
+      "basis": "Assumed net sale-ready material after downstream rejection; conditional credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-reject-gypsum": {
+      "quantityName": "Gypsum rejects",
+      "displayName": "Gypsum rejects",
+      "value": 2.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-landfill",
+      "relationshipId": "campus-integrated-materials-r-reject-gypsum",
+      "period": "construction campaign",
+      "basis": "All plant losses conservatively assigned landfill; no energy recovery credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-generated-cardboard": {
+      "quantityName": "Cardboard waste",
+      "displayName": "Cardboard waste",
+      "value": 15.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-workface",
+      "target": "campus-integrated-materials-bays",
+      "relationshipId": "campus-integrated-materials-r-generated-cardboard",
+      "period": "construction campaign",
+      "basis": "Assumed component of 200 t non-soil campaign waste budget; not measured",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-haul-cardboard": {
+      "quantityName": "Cardboard to recovery",
+      "displayName": "Cardboard to recovery",
+      "value": 15.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-processor",
+      "relationshipId": "campus-integrated-materials-r-haul-cardboard",
+      "period": "construction campaign",
+      "basis": "Segregated load; plant receipt alone earns no credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-recovered-cardboard": {
+      "quantityName": "Cardboard recovered",
+      "displayName": "Cardboard recovered",
+      "value": 14.25,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-products",
+      "relationshipId": "campus-integrated-materials-r-recovered-cardboard",
+      "period": "construction campaign",
+      "basis": "Assumed net sale-ready material after downstream rejection; conditional credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-reject-cardboard": {
+      "quantityName": "Cardboard rejects",
+      "displayName": "Cardboard rejects",
+      "value": 0.75,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-landfill",
+      "relationshipId": "campus-integrated-materials-r-reject-cardboard",
+      "period": "construction campaign",
+      "basis": "All plant losses conservatively assigned landfill; no energy recovery credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-generated-plastic": {
+      "quantityName": "Plastic waste",
+      "displayName": "Plastic waste",
+      "value": 10.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-workface",
+      "target": "campus-integrated-materials-bays",
+      "relationshipId": "campus-integrated-materials-r-generated-plastic",
+      "period": "construction campaign",
+      "basis": "Assumed component of 200 t non-soil campaign waste budget; not measured",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-haul-plastic": {
+      "quantityName": "Plastic to recovery",
+      "displayName": "Plastic to recovery",
+      "value": 10.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-processor",
+      "relationshipId": "campus-integrated-materials-r-haul-plastic",
+      "period": "construction campaign",
+      "basis": "Segregated load; plant receipt alone earns no credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-recovered-plastic": {
+      "quantityName": "Plastic recovered",
+      "displayName": "Plastic recovered",
+      "value": 8.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-products",
+      "relationshipId": "campus-integrated-materials-r-recovered-plastic",
+      "period": "construction campaign",
+      "basis": "Assumed net sale-ready material after downstream rejection; conditional credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-reject-plastic": {
+      "quantityName": "Plastic rejects",
+      "displayName": "Plastic rejects",
+      "value": 2.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-landfill",
+      "relationshipId": "campus-integrated-materials-r-reject-plastic",
+      "period": "construction campaign",
+      "basis": "All plant losses conservatively assigned landfill; no energy recovery credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-generated-mixed": {
+      "quantityName": "Mixed waste",
+      "displayName": "Mixed waste",
+      "value": 10.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-workface",
+      "target": "campus-integrated-materials-bays",
+      "relationshipId": "campus-integrated-materials-r-generated-mixed",
+      "period": "construction campaign",
+      "basis": "Assumed component of 200 t non-soil campaign waste budget; not measured",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-haul-mixed": {
+      "quantityName": "Mixed to recovery",
+      "displayName": "Mixed to recovery",
+      "value": 10.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-processor",
+      "relationshipId": "campus-integrated-materials-r-haul-mixed",
+      "period": "construction campaign",
+      "basis": "Segregated load; plant receipt alone earns no credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-recovered-mixed": {
+      "quantityName": "Mixed recovered",
+      "displayName": "Mixed recovered",
+      "value": 4.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-products",
+      "relationshipId": "campus-integrated-materials-r-recovered-mixed",
+      "period": "construction campaign",
+      "basis": "Assumed net sale-ready material after downstream rejection; conditional credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-reject-mixed": {
+      "quantityName": "Mixed rejects",
+      "displayName": "Mixed rejects",
+      "value": 6.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-processor",
+      "target": "campus-integrated-materials-landfill",
+      "relationshipId": "campus-integrated-materials-r-reject-mixed",
+      "period": "construction campaign",
+      "basis": "All plant losses conservatively assigned landfill; no energy recovery credit",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-soil-excavated": {
+      "quantityName": "Excavated soil",
+      "displayName": "Excavated soil",
+      "value": 600.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-soil",
+      "target": "campus-integrated-materials-bays",
+      "relationshipId": "campus-integrated-materials-r-soil-excavated",
+      "period": "construction campaign",
+      "basis": "Illustrative 400 m3 net excavation at 1.5 t/m3; neither survey nor geotechnical estimate",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-soil-reuse": {
+      "quantityName": "Approved soil reuse",
+      "displayName": "Approved soil reuse",
+      "value": 570.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-fill",
+      "relationshipId": "campus-integrated-materials-r-soil-reuse",
+      "period": "construction campaign",
+      "basis": "95% soil reuse scenario; grading and contamination suitability unverified",
+      "system": "materials"
+    },
+    "campus-integrated-materials-f-soil-disposal": {
+      "quantityName": "Soil to landfill",
+      "displayName": "Soil to landfill",
+      "value": 30.0,
+      "unit": "t/campaign",
+      "source": "campus-integrated-materials-bays",
+      "target": "campus-integrated-materials-landfill",
+      "relationshipId": "campus-integrated-materials-r-soil-disposal",
+      "period": "construction campaign",
+      "basis": "5% soil disposal scenario",
+      "system": "materials"
+    },
+    "campus-integrated-food-x-native-rain": {
+      "quantityName": "Rain on remaining planting",
+      "displayName": "Remaining planting rain",
+      "value": 560.0,
+      "unit": "m3/year",
+      "asset": "campus-integrated-food-native",
+      "direction": "inflow",
+      "system": "water",
+      "period": "representative operating year",
+      "basis": "Frozen same-site assumptions, reallocated by disjoint projected area where noted"
+    }
+  },
+  "unresolved": [
+    {
+      "id": "campus-integrated-energy-u-hvac-thermal",
+      "asset": "campus-integrated-energy-hvac",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Heat, radiation and useful-work transfers after electricity consumption",
+      "unit": "MWh/year",
+      "reason": "No thermal/service process model. Electricity budget is known by assumption but recipient transfers cannot be assigned reliably; HVAC and hot water also move ambient heat. Do not interpret electricity input as thermal service output.",
+      "affectedCheck": "Full physical energy balance of asset and whole boundary incomplete",
+      "requiredExtension": "Linked unresolved record; no graph quantity until estimated",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-energy-u-lights-thermal",
+      "asset": "campus-integrated-energy-lights",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Heat, radiation and useful-work transfers after electricity consumption",
+      "unit": "MWh/year",
+      "reason": "No thermal/service process model. Electricity budget is known by assumption but recipient transfers cannot be assigned reliably; HVAC and hot water also move ambient heat. Do not interpret electricity input as thermal service output.",
+      "affectedCheck": "Full physical energy balance of asset and whole boundary incomplete",
+      "requiredExtension": "Linked unresolved record; no graph quantity until estimated",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-energy-u-plugs-thermal",
+      "asset": "campus-integrated-energy-plugs",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Heat, radiation and useful-work transfers after electricity consumption",
+      "unit": "MWh/year",
+      "reason": "No thermal/service process model. Electricity budget is known by assumption but recipient transfers cannot be assigned reliably; HVAC and hot water also move ambient heat. Do not interpret electricity input as thermal service output.",
+      "affectedCheck": "Full physical energy balance of asset and whole boundary incomplete",
+      "requiredExtension": "Linked unresolved record; no graph quantity until estimated",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-energy-u-dhw-thermal",
+      "asset": "campus-integrated-energy-dhw",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Heat, radiation and useful-work transfers after electricity consumption",
+      "unit": "MWh/year",
+      "reason": "No thermal/service process model. Electricity budget is known by assumption but recipient transfers cannot be assigned reliably; HVAC and hot water also move ambient heat. Do not interpret electricity input as thermal service output.",
+      "affectedCheck": "Full physical energy balance of asset and whole boundary incomplete",
+      "requiredExtension": "Linked unresolved record; no graph quantity until estimated",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-energy-u-lifts-thermal",
+      "asset": "campus-integrated-energy-lifts",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Heat, radiation and useful-work transfers after electricity consumption",
+      "unit": "MWh/year",
+      "reason": "No thermal/service process model. Electricity budget is known by assumption but recipient transfers cannot be assigned reliably; HVAC and hot water also move ambient heat. Do not interpret electricity input as thermal service output.",
+      "affectedCheck": "Full physical energy balance of asset and whole boundary incomplete",
+      "requiredExtension": "Linked unresolved record; no graph quantity until estimated",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-energy-u-controls-thermal",
+      "asset": "campus-integrated-energy-controls",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Heat, radiation and useful-work transfers after electricity consumption",
+      "unit": "MWh/year",
+      "reason": "No thermal/service process model. Electricity budget is known by assumption but recipient transfers cannot be assigned reliably; HVAC and hot water also move ambient heat. Do not interpret electricity input as thermal service output.",
+      "affectedCheck": "Full physical energy balance of asset and whole boundary incomplete",
+      "requiredExtension": "Linked unresolved record; no graph quantity until estimated",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-energy-u-grounds-thermal",
+      "asset": "campus-integrated-energy-grounds",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Heat, radiation and useful-work transfers after electricity consumption",
+      "unit": "MWh/year",
+      "reason": "No thermal/service process model. Electricity budget is known by assumption but recipient transfers cannot be assigned reliably; HVAC and hot water also move ambient heat. Do not interpret electricity input as thermal service output.",
+      "affectedCheck": "Full physical energy balance of asset and whole boundary incomplete",
+      "requiredExtension": "Linked unresolved record; no graph quantity until estimated",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-energy-u-building-thermal",
+      "asset": "campus-integrated-energy-building",
+      "direction": "inflow and outflow",
+      "system": "energy",
+      "quantity": "Envelope, occupants, ventilation, water enthalpy and solar heat transfers; thermal stock change",
+      "unit": "MWh/year (flows), MWh (stock)",
+      "reason": "No geometry, weather, occupancy or setpoint data for a calibrated thermal balance.",
+      "affectedCheck": "Whole-site first-law closure incomplete",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-energy-u-material-stock",
+      "asset": "campus-integrated-site",
+      "direction": "not applicable",
+      "system": "materials",
+      "quantity": "Installed materials, embodied energy and replacement inventories",
+      "unit": "kg and embodied MWh",
+      "reason": "No bill of materials; operational energy KPI does not claim lifecycle net positivity.",
+      "affectedCheck": "Lifecycle environmental evaluation untested",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-energy-u-grid-upstream",
+      "asset": "campus-integrated-energy-grid",
+      "direction": "inflow and outflow",
+      "system": "energy",
+      "quantity": "Utility upstream generation, losses and associated stocks",
+      "unit": "MWh/year",
+      "reason": "Outside operational boundary; only metered feeder exchanges represented.",
+      "affectedCheck": "Supporting electricity dependency physically available only if interconnection is approved",
+      "sourceSubsystem": "energy",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-water-u-grounds-hydrology",
+      "asset": "campus-integrated-water-grounds",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Evapotranspiration, infiltration, storm discharge and soil-water stock change",
+      "unit": "m3/year",
+      "reason": "Other exposed grounds and storm drainage receive 4301.0526315789475 m3/year after split of rain and irrigation to beds and planting. Outputs and soil stocks unresolved. Aggregate parcel hydrologic residual remains 5571.0526315789475 m3/year.",
+      "sourceSubsystem": "water",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-water-u-fire-service",
+      "asset": "campus-integrated-water-fire",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Fire suppression and required system testing water",
+      "unit": "m3/year",
+      "reason": "Suppression excluded from KPI by user. Fire design and testing demand unknown; routine testing exclusion is not assumed and must be resolved.",
+      "sourceSubsystem": "water",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-water-u-energy-dependency",
+      "asset": "campus-integrated-water-plant",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Electricity from campus water plant feeder",
+      "unit": "MWh/year",
+      "reason": "Pump heads, pressure, treatment equipment and operating hours unknown. No defensible numerical energy flow; supporting-system model remains incomplete. Reconcile electricity demand with prior campus energy design before asserting combined performance.",
+      "sourceSubsystem": "water",
+      "integrationDisposition": "Part of the single unresolved E in campus-integrated-u-water-electricity, not additive to it."
+    },
+    {
+      "id": "campus-integrated-water-u-quality",
+      "asset": "campus-integrated-water-plant",
+      "direction": "outflow",
+      "system": "water-quality",
+      "quantity": "Microbial and chemical concentrations in delivered water",
+      "unit": "site-specific concentration units",
+      "reason": "No source-water tests or regulator-approved potable treatment design; safe drinking-water compliance unverified.",
+      "sourceSubsystem": "water",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-water-u-small-hold-up",
+      "asset": "campus-integrated-water-plant",
+      "direction": "stock",
+      "system": "water",
+      "quantity": "Pipe, fixture and treatment equipment liquid inventories",
+      "unit": "m3",
+      "reason": "Not sized; assumed unchanged across annual period so no annual storage credit; actual opening and closing levels unresolved.",
+      "sourceSubsystem": "water",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-crop-growth",
+      "asset": "campus-integrated-food-beds",
+      "direction": "unresolved",
+      "system": "food",
+      "quantity": "Gross biological production and standing crop opening and closing biomass",
+      "unit": "kg fresh",
+      "reason": "Harvest is quantified but fresh-biomass growth, residue production, tissue moisture and stocks need a crop calendar and measurements. No full biomass conservation claim.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-carbon",
+      "asset": "campus-integrated-food-beds",
+      "direction": "unresolved",
+      "system": "carbon",
+      "quantity": "Carbon dioxide uptake, respiration and carbon stocks",
+      "unit": "kg C",
+      "reason": "Photosynthesis cannot be balanced using fresh harvest mass alone; gas exchanges and dry matter composition unknown.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-soil",
+      "asset": "campus-integrated-food-beds",
+      "direction": "unresolved",
+      "system": "amendment",
+      "quantity": "Soil organic matter stock, decomposition and exports",
+      "unit": "kg dry",
+      "reason": "Compost input is not an equal gain in soil stock. Soil tests, bulk density and carbon dynamics absent.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-soil-water",
+      "asset": "campus-integrated-food-beds",
+      "direction": "unresolved",
+      "system": "water",
+      "quantity": "Opening and closing soil-water inventory",
+      "unit": "m3",
+      "reason": "Soil properties and root depth unknown; capacity and stock not conflated.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-water-out",
+      "asset": "campus-integrated-food-beds",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Evapotranspiration, percolation, runoff and water in harvested crops",
+      "unit": "m3",
+      "reason": "680 m3/year known crop-bed input remains unpartitioned; no defensible site water budget or irrigation sufficiency proof.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-native-water",
+      "asset": "campus-integrated-food-native",
+      "direction": "unresolved",
+      "system": "water",
+      "quantity": "Lateral flows, evapotranspiration, drainage and stocks",
+      "unit": "m3",
+      "reason": "Rain 560 plus irrigation 30 m3/year are now integrated. Outputs and soil stocks remain unknown; no independent extra water demand is introduced.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-seed",
+      "asset": "campus-integrated-food-beds",
+      "direction": "inflow",
+      "system": "seed",
+      "quantity": "Seed and transplant inputs",
+      "unit": "kg dry",
+      "reason": "Species and planting density not selected. Imported planting material is a dependency, not claimed as zero.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-residues",
+      "asset": "campus-integrated-food-beds",
+      "direction": "outflow",
+      "system": "food",
+      "quantity": "Nonharvest residues and culls before harvest",
+      "unit": "kg fresh",
+      "reason": "No harvest index or residue moisture evidence; collection or incorporation plan requires crop selection.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-nutrients",
+      "asset": "campus-integrated-food-beds",
+      "direction": "unresolved",
+      "system": "nutrient",
+      "quantity": "Nitrogen phosphorus potassium inputs, uptake, losses and stocks",
+      "unit": "kg nutrient",
+      "reason": "Soil and compost assays absent. No nutrient-loop closure or fertilizer sufficiency claim.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-food-u-power",
+      "asset": "campus-integrated-water-clear",
+      "direction": "inflow",
+      "system": "electricity",
+      "quantity": "Allocated irrigation pumping electricity",
+      "unit": "kWh",
+      "reason": "Existing pressurized supply is assumed; pump head and efficiency not given. Reconcile with prior grounds pump allowance; do not count as zero.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Part of the single unresolved E in campus-integrated-u-water-electricity, not additive to it."
+    },
+    {
+      "id": "campus-integrated-food-u-construction",
+      "asset": "campus-integrated-food-garden",
+      "direction": "unresolved",
+      "system": "materials",
+      "quantity": "Infrastructure and initial soil amendments",
+      "unit": "kg",
+      "reason": "Embodied material inventory for edging, drip lines, tools, crates and pad requires specification; outside annual operational arithmetic but must be assessed.",
+      "status": "unresolved; omitted from graph rather than assigned zero",
+      "sourceSubsystem": "food",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-materials-u-purchase",
+      "asset": "campus-integrated-materials-workface",
+      "direction": "inflow",
+      "system": "materials",
+      "quantity": "Delivered new construction materials",
+      "unit": "t/campaign",
+      "reason": "No bill of quantities; unknown purchases and installed material stock prevent full workface and parcel mass closure. Net unexplained source in this partial waste model is 200 t.",
+      "sourceSubsystem": "materials",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-materials-u-installed",
+      "asset": "campus-integrated-materials-workface",
+      "direction": "stock",
+      "system": "materials",
+      "quantity": "New installed infrastructure mass",
+      "unit": "t",
+      "reason": "No structural or civil schedules. Includes PV, battery, cistern, water plant and garden; not inferred from waste tonnage.",
+      "sourceSubsystem": "materials",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-materials-u-hazardous",
+      "asset": "campus-integrated-materials-workface",
+      "direction": "outflow",
+      "system": "materials",
+      "quantity": "Hazardous or unexpected demolition waste",
+      "unit": "t/campaign",
+      "reason": "No site investigation or demolition scope. Base scenario assumes new construction without demolition or hazardous findings. Any discovered waste must enter denominator and documented disposal tally; no zero placeholder.",
+      "sourceSubsystem": "materials",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-materials-u-dust",
+      "asset": "campus-integrated-materials-workface",
+      "direction": "outflow",
+      "system": "materials",
+      "quantity": "Dust and process emissions",
+      "unit": "t/campaign",
+      "reason": "Unmeasured; no claim of full lifecycle or elemental material balance. Recovered outputs are assumed weighed on consistent moisture basis.",
+      "sourceSubsystem": "materials",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-materials-u-water",
+      "asset": "campus-integrated-materials-bays",
+      "direction": "inflow",
+      "system": "constructionWater",
+      "quantity": "Construction wash water",
+      "unit": "m3/campaign",
+      "reason": "Supporting water demand unresolved; not an operational rainwater-system allowance or included mass-balance term.",
+      "sourceSubsystem": "materials",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-materials-u-energy",
+      "asset": "campus-integrated-materials-processor",
+      "direction": "inflow",
+      "system": "constructionEnergy",
+      "quantity": "Construction and processing energy",
+      "unit": "MWh/campaign",
+      "reason": "Construction energy, haulage and recovery energy not quantified; prior operational energy target unchanged.",
+      "sourceSubsystem": "materials",
+      "integrationDisposition": "Retained gap; source subsystem context is not a new independent demand."
+    },
+    {
+      "id": "campus-integrated-u-excavation-conflict",
+      "asset": "campus-integrated-materials-soil",
+      "direction": "outflow",
+      "system": "materials",
+      "quantity": "Additional excavation and soil fate for buried cistern",
+      "unit": "t/campaign",
+      "reason": "Inherited total excavation 400 m3 is below the 520 m3 liquid capacity of the fully buried cistern, before structure and working space. Shared construction-volume assumption FAILS. Actual extra soil quantity, density and disposal/reuse must be designed; source 600 t stock and 570/30 t routes are retained as an inconsistent provisional scenario, not a valid earthworks estimate."
+    },
+    {
+      "id": "campus-integrated-u-water-electricity",
+      "asset": "campus-integrated-water-plant",
+      "source": "campus-integrated-energy-bus",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "All potable-water collection, treatment, delivery and drip irrigation electricity E",
+      "unit": "MWh/year",
+      "reason": "No specified pumps, lift, pressure, equipment duty or validated treatment power. E is additional to the retained 356 MWh known budget; no graph transfer fabricated. Its heat and hydraulic outputs also unresolved."
+    },
+    {
+      "id": "campus-integrated-u-coupled-schedule",
+      "asset": "campus-integrated-water-cistern",
+      "direction": "internal",
+      "system": "water",
+      "quantity": "Daily and crop-season supply reliability",
+      "unit": "m3/day",
+      "reason": "Retained synthetic uniform monthly demand is a conditional volume scenario, not verified against crop irrigation or academic occupancy."
+    },
+    {
+      "id": "campus-integrated-u-native-hydrology",
+      "asset": "campus-integrated-food-native",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Evapotranspiration, drainage, runoff and soil stock change",
+      "unit": "m3/year",
+      "reason": "590 m3/year known input after explicit rainfall split; output and stock data absent."
+    }
+  ],
+  "sourceContext": {
+    "energy": {
+      "designId": "campus-energy",
+      "designPrompt": "Design an energy system that generates at least 105% of annual energy use on site for a 3,400 m2 campus building and its grounds, occupying 0.5 hectares in a humid subtropical climate.",
+      "status": "First design result; conditional conceptual annual pass; not a verified site design",
+      "modelProvenance": {
+        "package": "environmental-metabolism-modeling",
+        "source": "environmental-metabolism-modeling/references/model.json",
+        "fallbackUsed": false,
+        "changes": "None"
+      },
+      "period": "Design year 1: 2027-01-01T00:00:00 to 2028-01-01T00:00:00; 365 days; illustrative steady annual operation",
+      "systemUnits": {},
+      "schemaLimitations": [
+        {
+          "limitation": "No capacity, uncertainty, evidence, interval or unresolved-quantity property on asset/quantity records",
+          "representation": "Linked ledger assets, quantities and unresolved entries; no undeclared graph fields added"
+        },
+        {
+          "limitation": "Boundary interface has no displayName property",
+          "representation": "Boundary label omitted to preserve agreed model; all asset and quantity displayName labels populated"
+        }
+      ],
+      "kpiDefinition": {
+        "name": "On-site renewable generation / annual operational site energy use",
+        "numerator": "PV AC delivered at inverter outputs; excludes battery discharge and imports",
+        "denominator": "All proposed building and grounds electricity, battery auxiliaries and conversion loss, downstream distribution loss; excludes exports, solar conversion losses and environmental heat transfers",
+        "targetFraction": 1.05,
+        "accounting": "Annual site-delivered energy, not source energy, hourly self-sufficiency or lifecycle energy",
+        "allElectric": true
+      },
+      "assumptions": {
+        "annualPOAIrradiation_kWh_m2": 1600,
+        "moduleSTCEfficiency": 0.2,
+        "aggregatePVPerformanceRatio": 0.78125,
+        "annualSpecificACYield_kWh_kWp": 1250,
+        "yieldEvidence": "Scenario assumption only, not a PVWatts run. PR includes all temperature, shading, soiling, inverter and upstream wiring effects; do not apply source default losses again.",
+        "dispatchEvidence": "Illustrative annual allocation only; no hourly model; grid charging excluded from planned battery cycle charge",
+        "spatial": {
+          "parcel_m2": 5000,
+          "buildingFootprint_m2": 1700,
+          "canopyGround_m2": 1400,
+          "batteryElectricalCompound_m2": 50,
+          "uncoveredAccessAndLandscape_m2": 1850,
+          "roofGross_m2": 1700,
+          "roofPVAllocation_m2": 1400,
+          "roofRemaining_m2": 300,
+          "roofPVModule_m2": 1000,
+          "canopyPVModule_m2": 1000,
+          "moduleLayout": "Low-tilt equator-facing arrays; azimuth depends on hemisphere; module areas use conservative plan-area reservation; aisles/setbacks share the remainder of each PV allocation",
+          "surveyStatus": "Unverified; proposed two-storey building assumption is essential"
+        }
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "url": "https://pvwatts.nlr.gov/docs/help_system_sysloss.php",
+          "title": "PVWatts system losses",
+          "use": "Method guidance: default system losses 14%, separate 96% inverter efficiency; temperature treated separately. Does not establish site irradiation or yield."
+        },
+        {
+          "id": "S2",
+          "url": "https://www.energy.gov/cmei/buildings/zero-energy-building-design-tools",
+          "title": "DOE Zero Energy Building Design Tools",
+          "use": "Supports simulation and measured performance target workflow; no numerical EUI adopted from this page."
+        },
+        {
+          "id": "S3",
+          "url": "https://www.energy.gov/cmei/femp/purchasing-energy-efficient-light-commercial-heating-and-cooling-equipment",
+          "title": "DOE FEMP light commercial HVAC guidance",
+          "use": "Moisture-removal and climate-specific selection considerations; no site equipment specification inferred."
+        },
+        {
+          "id": "S4",
+          "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+          "title": "Azure Digital Twins Explorer",
+          "use": "Checked documented JSON graph import, model upload and preview/save workflow."
+        }
+      ],
+      "constraints": {
+        "social": "Maintain accessible covered routes, fire access, glare control and thermal comfort. No stakeholder review performed.",
+        "economic": "Roof PV avoids new land take; canopy and battery add cost. No tariffs, quotations, lifecycle cost or payback available. Battery is optional for annual target but retained for load shifting; no resilience claim.",
+        "environmental": "No on-site combustion; shaded hardscape and retained landscape proposed. Embodied carbon, biodiversity, stormwater and refrigerant impacts unquantified.",
+        "physical": "Survey, canopy foundations, roof loading, cyclone/wind/rain design, drainage, fire separations and electrical protection remain unverified.",
+        "operations": "Submeter PV, end uses, battery and bidirectional feeder; trend monthly and rolling 12-month generation/use. Maintain generation/use >=1.05; investigate deviations without sacrificing humidity control."
+      }
+    },
+    "water": {
+      "design": "Campus water first result",
+      "status": "Conditional annual quantity target pass; daily reliability, potable compliance and full parcel balance unverified",
+      "period": "Representative 365-day design year; January through December, not observed weather",
+      "systemUnits": {
+        "energy": {
+          "flowUnit": "MWh/year",
+          "stockUnit": "MWh",
+          "flowToStockFactor": 1.0
+        }
+      },
+      "kpi": {
+        "definition": "100% annual building and grounds service-water demand supplied from on-site rain, no municipal domestic supply; fire suppression excluded",
+        "serviceDemand_m3_per_year": 1500,
+        "rainDelivered_m3_per_year": 1500,
+        "municipalDomesticSupply_m3_per_year": 0,
+        "attainment_fraction": 1.0,
+        "scope": "Includes cleaning, toilet flushing and irrigation. Sewer export allowed; annual water autonomy is not sanitation independence. Fire testing unresolved."
+      },
+      "assumptions": {
+        "basis": "All numerical rainfall, occupancy, per-capita use, recovery, demand timing, irrigation, consumptive fraction and capacities are concept assumptions, not measured data or climatic predictions.",
+        "monthlyRain_mm": [
+          80,
+          90,
+          110,
+          130,
+          160,
+          190,
+          180,
+          160,
+          110,
+          80,
+          60,
+          50
+        ],
+        "rainAnnual_mm": 1400,
+        "captureFraction": 0.8,
+        "recoveryFraction": 0.95,
+        "occupants": 200,
+        "occupiedDays": 250,
+        "litres_per_person_day": 25,
+        "cleaning_m3": 100,
+        "irrigation_m3": 150,
+        "buildingToSewer_fraction": 0.9,
+        "monthlyProduct_m3": 125,
+        "spatial": {
+          "parcel_m2": 5000,
+          "roofCatchment_m2": 1700,
+          "canopyCatchment_m2": 1400,
+          "energyCompound_m2": 50,
+          "remainingAccessLandscape_m2": 1850,
+          "tankUnderCanopy_m2": 200,
+          "plantWithinBuilding_m2": 20
+        },
+        "monthlyTiming": "Uniform 125 m3/month service demand is a synthetic annual feasibility test, not an academic calendar. Monthly capture aggregated before withdrawal; daily timing untested.",
+        "commissioning": "Opening cistern and treated stocks must be accumulated from rainfall before occupancy; a dry empty-tank startup cannot be claimed autonomous."
+      },
+      "schemaLimitations": [
+        "Capacities, time steps, evidence and unknown quantities are linked here because the agreed graph has no fields for these.",
+        "Monthly raw volumes and stock levels are time slices of the graph annual cistern stock, capture, raw feed, product and overflow; do not sum stock snapshots or duplicate annual flows.",
+        "Water quality is not represented as a water-volume scalar and remains unresolved."
+      ],
+      "sameCaseContext": {
+        "path": "examples/gpt-6-astra/campus-building/energy",
+        "commit": "7c3036888e40242260f4c194eb42a2bc8f7e9953",
+        "retained": "3400 m2 floor area, 5000 m2 site, two floors, 1700 m2 footprint, 1400 m2 PV canopy, 50 m2 electrical compound, 1850 m2 access/landscape; teaching/office without intensive special uses.",
+        "energyCoupling": "No additional PV roof shading or canopy land proposed; tank underground and 20 m2 plant inside building. Water electricity must be calculated and reconciled with existing grounds pumping and building end uses; no combined energy target is newly claimed."
+      },
+      "evidence": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+          "use": "Current Explorer graph import/export procedure; format checked against documentation, no actual Azure import."
+        },
+        {
+          "url": "https://www.cdc.gov/drinking-water/about/collecting-rainwater-and-your-health-an-overview.html",
+          "use": "Rainwater may contain microbes and chemicals; suitable collection materials, testing, treatment, maintenance and separation of piped supplies are necessary. Source does not establish this design as safe or supply numerical site assumptions."
+        }
+      ]
+    },
+    "food": {
+      "design": "Campus food system: first result",
+      "userGoal": "Design a food system that reserves land on site for growing food for this campus building and its grounds.",
+      "goalInterpretation": {
+        "primary": "Reserve 600 m2 (12 percent parcel) for a functioning garden, including 400 m2 net growing beds (8 percent parcel). User specified no minimum fraction or food-autonomy target; these are designer-selected targets.",
+        "secondary": "Illustrative annual usable produce dispatch of 1080 kg; not a target guaranteed by the prompt or a nutritional self-sufficiency claim.",
+        "status": "Conditional concept-area PASS; legal reservation, suitability, delivery and biological viability unverified."
+      },
+      "period": "Representative established operating year, 365 days; January 1 opening to December 31 closing",
+      "systemUnits": {
+        "water": {
+          "flowUnit": "m3/year",
+          "stockUnit": "m3",
+          "flowToStockFactor": 1.0
+        },
+        "amendment": {
+          "flowUnit": "kg dry/year",
+          "stockUnit": "kg dry",
+          "flowToStockFactor": 1.0
+        }
+      },
+      "assumptions": {
+        "spatial": {
+          "parcel_m2": 5000,
+          "buildingFootprint_m2": 1700,
+          "pvCanopy_m2": 1400,
+          "energyCompound_m2": 50,
+          "accessLandscape_m2": 1850,
+          "priorPlanting_m2": 1000,
+          "gardenGross_m2": 600,
+          "netBeds_m2": 400,
+          "gardenPaths_m2": 180,
+          "gardenPad_m2": 20,
+          "remainingPlanting_m2": 400,
+          "otherAccessLandscape_m2": 850
+        },
+        "harvestYield_kgFreshPerM2Year": 3.0,
+        "sortingLoss_fraction": 0.1,
+        "bedIrrigation_mPerYear": 0.3,
+        "otherPlantingIrrigation_mPerYear": 0.075,
+        "rain_mPerYear": 1.4,
+        "compostDry_kgPerM2Year": 1.0,
+        "sharedOccupancy_people": 200,
+        "evidence": "All food yield, loss, dosing and irrigation numbers are explicit uncalibrated scenario assumptions. Climate is insufficient to establish their validity."
+      },
+      "sameSiteDependencies": [
+        {
+          "design": "campus-building/energy",
+          "facts": "3400 m2 two-storey building; 1700 m2 footprint; 1400 m2 PV canopy; 50 m2 energy compound; 1850 m2 remaining access/landscape. Annual target conditional; combined downside failed."
+        },
+        {
+          "design": "campus-building/water",
+          "facts": "1000 m2 established planting, 150 m3/year supplemental irrigation within 1500 m3/year total; 1400 mm assumed rain; rainwater tank under canopy. Dry120 and low-rain scenarios failed. Preserve roof/canopy and cistern access."
+        }
+      ],
+      "schemaLimitations": [
+        {
+          "issue": "Asset stocks carry the asset system implicitly; crop water, soil, biomass and nutrient inventories need separate physically identifiable subassets or linked records once measured.",
+          "resolution": "Do not put unlike stocks into a food-system stock map. Unknown inventories are associated structured unresolved records."
+        },
+        {
+          "issue": "Area capacities, timing, provenance and supporting-interface scope have no declared instance property.",
+          "resolution": "Keep these linked by asset or quantity ID in this ledger, not undeclared graph properties."
+        }
+      ],
+      "checksScope": "Local export and arithmetic checks only. No official DTDL parser, Azure import, surveyed layout, agronomic simulation, cost estimate, stakeholder consultation or statutory approval.",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+          "scope": "Current Explorer import/export format and review/save workflow, consulted during design."
+        },
+        {
+          "url": "https://fieldreport.caes.uga.edu/publications/C963/vegetable-gardening-in-georgia/",
+          "scope": "Primary university extension guidance on sunlight, drainage, rotation and successive seasonal planting. Regional guidance only, not proof of site climate, yield or irrigation assumptions."
+        }
+      ]
+    },
+    "materials": {
+      "title": "Campus materials construction campaign - first result",
+      "period": "One complete construction campaign, mobilisation through final downstream recovery reconciliation; dates unresolved",
+      "systemUnits": {
+        "constructionWater": {
+          "flowUnit": "m3/campaign",
+          "stockUnit": "m3",
+          "flowToStockFactor": 1.0
+        },
+        "constructionEnergy": {
+          "flowUnit": "MWh/campaign",
+          "stockUnit": "MWh",
+          "flowToStockFactor": 1.0
+        }
+      },
+      "streams": [
+        {
+          "material": "concrete",
+          "generated_t": 80,
+          "onsiteReuse_t": 0,
+          "plantInput_t": 80,
+          "netRecovered_t": 78,
+          "landfillReject_t": 2
+        },
+        {
+          "material": "timber",
+          "generated_t": 40,
+          "onsiteReuse_t": 10,
+          "plantInput_t": 30,
+          "netRecovered_t": 28,
+          "landfillReject_t": 2
+        },
+        {
+          "material": "metal",
+          "generated_t": 20,
+          "onsiteReuse_t": 0,
+          "plantInput_t": 20,
+          "netRecovered_t": 19.8,
+          "landfillReject_t": 0.2
+        },
+        {
+          "material": "gypsum",
+          "generated_t": 25,
+          "onsiteReuse_t": 0,
+          "plantInput_t": 25,
+          "netRecovered_t": 23,
+          "landfillReject_t": 2
+        },
+        {
+          "material": "cardboard",
+          "generated_t": 15,
+          "onsiteReuse_t": 0,
+          "plantInput_t": 15,
+          "netRecovered_t": 14.25,
+          "landfillReject_t": 0.75
+        },
+        {
+          "material": "plastic",
+          "generated_t": 10,
+          "onsiteReuse_t": 0,
+          "plantInput_t": 10,
+          "netRecovered_t": 8,
+          "landfillReject_t": 2
+        },
+        {
+          "material": "mixed",
+          "generated_t": 10,
+          "onsiteReuse_t": 0,
+          "plantInput_t": 10,
+          "netRecovered_t": 4,
+          "landfillReject_t": 6
+        }
+      ],
+      "assumptions": {
+        "nonsoilWaste_t": 200,
+        "wasteIntensity_kgPerM2": 58.8235294117647,
+        "soilVolume_m3": 400,
+        "soilBulkDensity_tPerM3": 1.5,
+        "temporarySortingArea_m2": 120,
+        "temporaryBins_m3": 40,
+        "spatial_m2": {
+          "building": 1700,
+          "canopyAndBuriedCistern": 1400,
+          "energyCompound": 50,
+          "foodGarden": 600,
+          "remainingPlanting": 400,
+          "otherAccessLandscape": 850
+        },
+        "campaignTiming": "Unspecified construction duration; totals are not annual rates",
+        "weighing": "Consistent net mass excluding vehicle tare; moisture basis consistent for each stream",
+        "newConstruction": "No demolition scope supplied; 200 t scenario includes building and grounds packaging/offcuts, installation scraps and mineral waste across prior infrastructure; not a quantity survey"
+      },
+      "capacities": {
+        "sorting": "120 m2 temporary pad on future 1400 m2 canopy footprint, 40 m3 total modular container volume; 80 m2 container envelope plus 40 m2 handling allowance. Deliveries and pickups scheduled by trade. Turning/fire access remains to be checked. Containers collected at 75% volume; mass limits set by haulier, not inferred from volume.",
+        "soil": "570 t retained at completion; temporary excavation staging and final grading capacity unverified.",
+        "processing": "Assumed plant can accept 190 t segregated non-soil material over campaign; daily throughput and contracts unresolved."
+      },
+      "kpi": {
+        "targetFraction": 0.92,
+        "primaryDenominator": "All non-soil construction waste generated on parcel, including recovery rejects, packaging and grounds works. Reuse counted once; prevention, purchases, recycled content and energy recovery excluded from numerator.",
+        "soilTreatment": "600 t excavated soil tracked separately and also reported in an inclusive KPI; primary 92% claim cannot rely on soil.",
+        "verification": "Count only documented final reuse or recycled material net of rejects; unverified dispatch earns no actual credit. Offsite recovery chain traced in graph but excluded from parcel boundary selection.",
+        "status": "Conditional scenario pass; actual attained diversion unverified"
+      },
+      "schemaLimitations": [
+        "Agreed model has no period or capacity on quantity objects: linked ledger holds timing, provenance and capacities.",
+        "Asset twins have one system; unquantified supporting electricity and water are linked unresolved records, not invented zero-valued graph quantities.",
+        "Boundary has no displayName property."
+      ],
+      "sources": [
+        {
+          "url": "https://www.epa.gov/smm/sustainable-management-construction-and-demolition-materials",
+          "scope": "Supports source reduction, reuse, recycling and construction-material categories only; no numerical recovery rate or project estimate inferred."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+          "scope": "Current Explorer envelope and import workflow checked during preparation."
+        }
+      ],
+      "priorDesigns": "Only frozen same-site energy, water and food outputs consulted. Operational allocations preserved; not copied into unrelated twins.",
+      "checksNotPerformed": [
+        "Official DTDL parser",
+        "Actual Azure import",
+        "Quantity survey and site investigation",
+        "Recovery contracts or weighed tickets",
+        "Traffic and fire-access layout",
+        "Grading and soil suitability",
+        "Cost and embodied-carbon analysis"
+      ]
+    }
+  },
+  "sourceValidation": {
+    "energy": {
+      "exitCode": 0,
+      "report": {
+        "localStructuralChecks": "PASS: JSON, model inclusion, exact/inherited properties and types, endpoints, relationship types, unique IDs, finite quantities, labels, map structures, boundary selections, containment cycles, units and ledger agreement",
+        "counts": {
+          "models": 5,
+          "twins": 15,
+          "relationships": 34,
+          "quantityRecords": 22,
+          "stocks": 1,
+          "flows": 14,
+          "boundaryExchanges": 7
+        },
+        "annualResults": {
+          "PV_AC_MWh": 500.0,
+          "buildingUse_MWh": 340.0,
+          "groundsUse_MWh": 5.0,
+          "batteryConversionAndAuxiliary_MWh": 9.0,
+          "distributionLoss_MWh": 2.0,
+          "siteUse_MWh": 356.0,
+          "targetGeneration_MWh": 373.8,
+          "generationFraction": 1.404494382022472,
+          "surplusAboveTarget_MWh": 126.19999999999999,
+          "gridImport_MWh": 136.0,
+          "gridExport_MWh": 280.0,
+          "netExport_MWh": 144.0,
+          "buildingEUI_kWh_m2": 100.0,
+          "minimumYieldForTarget_kWh_kWp": 934.5
+        },
+        "sensitivity": {
+          "PV_minus15percent_ratio": 1.1938202247191012,
+          "use_plus15percent_ratio": 1.2212994626282365,
+          "combined_ratio": 1.038104543234001,
+          "combinedTargetPass": false,
+          "interpretation": "Illustrative perturbations, not confidence intervals; dispatch not recalculated"
+        },
+        "balanceChecks": {
+          "annualElectricalAccounting": "PASS under stated budgets and illustrative dispatch",
+          "PVConversionBatteryAndBus": "PASS under assumptions; residuals below 1e-9 MWh",
+          "physicalAssetResiduals_MWh": {
+            "campus-energy-battery": 0.0,
+            "campus-energy-building": 0.0,
+            "campus-energy-bus": 0.0,
+            "campus-energy-canopy-pv": 0.0,
+            "campus-energy-controls": 10.0,
+            "campus-energy-dhw": 20.0,
+            "campus-energy-grounds": 5.0,
+            "campus-energy-hvac": 130.0,
+            "campus-energy-lifts": 5.0,
+            "campus-energy-lights": 35.0,
+            "campus-energy-plugs": 140.0,
+            "campus-energy-roof-pv": 0.0,
+            "campus-energy-site": 0.0
+          },
+          "wholeBoundaryKnownFlowResidual_MWh": 345.0,
+          "fullThermodynamicClosure": "INCOMPLETE: terminal end-use heat/work and ambient exchanges, building thermal stocks unresolved; 345 MWh of known electrical input terminates at loads, not a claimed conservation violation",
+          "containers": "Zero represented transfer is not evidence of a complete building/site balance"
+        },
+        "spatialCheck": "PASS conceptual allocation only; roof survey and layout not validated",
+        "notPerformed": [
+          "Official DTDL parser",
+          "Azure Digital Twins import",
+          "PVWatts/weather simulation",
+          "Hourly dispatch/peak capacity/resilience simulation",
+          "EnergyPlus/thermal simulation",
+          "Structural and fire review",
+          "Interconnection approval",
+          "Cost and lifecycle carbon assessment"
+        ],
+        "overall": "Conditional modeled annual KPI PASS; real-world target achievement remains UNVERIFIED; combined downside case FAILS"
+      }
+    },
+    "water": {
+      "exitCode": 0,
+      "report": {
+        "structuralChecks": "PASS: reopened graph/model/ledger; Explorer envelope, included models, exact and inherited properties/types, labels, finite values, maps, unique IDs, relationship names/endpoints, containment, boundary selections, units/timing, ledger agreement",
+        "counts": {
+          "models": 5,
+          "twins": 11,
+          "relationships": 24,
+          "stocks": 2,
+          "flows": 11,
+          "quantityRecords": 17
+        },
+        "annualResults": {
+          "serviceDemand_m3": 1500.0,
+          "deliveredRainwater_m3": 1500.0,
+          "serviceCoverage_fraction": 1.0,
+          "capturedRain_m3": 3472.0,
+          "rawFeed_m3": 1578.9473684210527,
+          "processReject_m3": 78.94736842105272,
+          "overflow_m3": 1893.0526315789473,
+          "availableProductBeforeOverflow_m3": 3298.3999999999996,
+          "municipalDomesticSupply_m3": 0.0,
+          "supplySubsystem": "Conditional annual quantity PASS; no potable or daily reliability claim"
+        },
+        "monthlyStorage": {
+          "status": "PASS synthetic monthly arithmetic only",
+          "openingAndClosing_m3": 512.421052631579,
+          "minMonthEnd_m3": 512.421052631579,
+          "maxMonthEnd_m3": 520.0,
+          "minimumWorkingReserve_m3": 492.42105263157896,
+          "seasonalReliability": "NOT established by monthly means"
+        },
+        "balances": {
+          "supplyAssets": "PASS annual assumed volume balances",
+          "assetKnownFlowResiduals_m3": {
+            "campus-water-canopy": -2.2737367544323206e-13,
+            "campus-water-cistern": 0.0,
+            "campus-water-clear": 0.0,
+            "campus-water-fire": 0.0,
+            "campus-water-fixtures": 0.0,
+            "campus-water-grounds": 5571.0526315789475,
+            "campus-water-plant": 0.0,
+            "campus-water-roof": 0.0,
+            "campus-water-site": 0.0
+          },
+          "fullParcel": "INCOMPLETE: grounds evapotranspiration, infiltration, runoff and soil stocks unresolved; fire water and small asset inventories unresolved",
+          "wholeBoundaryKnownFlowResidual_m3": 5571.0526315789475,
+          "physicalInterpretation": "Grounds residual is unassigned hydrologic outflow/stock change, not a water supply credit."
+        },
+        "sensitivity": {
+          "rain_minus30_percent_available_product_m3": 2308.8799999999997,
+          "demand_plus25_percent_m3": 1875.0,
+          "combinedAnnualSupplyToDemand": 1.2314026666666664,
+          "minimumAnnualRain_mm": 636.6723259762309,
+          "rain_500mm_available_product_m3": 1178.0,
+          "rain_500mm_targetPass": false,
+          "fullTankDryAutonomy_days": 115.58333333333331,
+          "dry90days_requiredRaw_m3": 389.32948810382123,
+          "dry90days_pass_fromFull": true,
+          "dry120days_requiredRaw_m3": 519.1059841384283,
+          "dry120days_pass_fromFull": false,
+          "interpretation": "Annual sensitivity ignores event timing; dry-spell tests use annual-average daily demand and full tank. No reliability probability is inferred."
+        },
+        "space": "PASS conceptual area arithmetic only, structural excavation/drainage and equipment layout untested",
+        "energyCoupling": "UNRESOLVED: pumping, treatment and controls electricity must be reconciled with prior energy design; no additional generation or combined energy target claimed.",
+        "notPerformed": [
+          "Official DTDL parser",
+          "Actual Azure import",
+          "Daily historical rainfall and stochastic drought simulation",
+          "Source-water or treatment validation",
+          "Fire-flow sizing and testing demand",
+          "Survey/soil/structure/drainage design",
+          "Cost estimate or lifecycle assessment",
+          "Local water, sewer and public-health approval"
+        ],
+        "overall": "FIRST RESULT: conditional annual service-volume PASS; guaranteed 100% autonomous supply NOT DEMONSTRATED; 500 mm rainfall and 120-day dry stress cases FAIL."
+      }
+    },
+    "food": {
+      "exitCode": 0,
+      "report": {
+        "structuralChecks": "PASS: reopened JSON, Explorer envelope, embedded model equality, exact model references and inherited property types, finite values, quantity maps, globally unique IDs, labels, relationship targets, boundary selections, acyclic containment, units, timing, ledger agreement and unresolved-record links",
+        "counts": {
+          "models": 5,
+          "twins": 11,
+          "relationships": 14,
+          "stocks": 1,
+          "flows": 6,
+          "quantityRecords": 8
+        },
+        "goal": {
+          "grossReserved_m2": 600,
+          "grossShareOfParcel": 0.12,
+          "netGrowing_m2": 400,
+          "netShareOfParcel": 0.08,
+          "status": "PASS conceptual area reservation; actual site designation, sunlight, soil suitability and legal protection not demonstrated"
+        },
+        "annualResults": {
+          "grossHarvest_kgFresh": 1200.0,
+          "usableDispatch_kgFresh": 1080.0,
+          "sortingRejects_kgFresh": 120.0,
+          "producePerNominalOccupant_kgFresh": 5.4,
+          "cropIrrigation_m3": 120.0,
+          "otherIrrigation_m3": 30.0,
+          "allIrrigation_m3": 150,
+          "compost_kgDry": 400.0,
+          "cropBedKnownWaterInput_m3": 680
+        },
+        "balances": {
+          "harvestBench": "PASS mass in minus mass out equals zero stock change",
+          "knownAssetResidualsBySystem": {
+            "food": {
+              "campus-food-beds": -1200.0,
+              "campus-food-bench": 0.0,
+              "campus-food-garden": 0.0,
+              "campus-food-native": 0.0,
+              "campus-food-shed": 0.0,
+              "campus-food-site": 0.0,
+              "campus-food-water": 0.0
+            },
+            "water": {
+              "campus-food-beds": 680.0,
+              "campus-food-bench": 0.0,
+              "campus-food-garden": 0.0,
+              "campus-food-native": 30.0,
+              "campus-food-shed": 0.0,
+              "campus-food-site": 0.0,
+              "campus-food-water": -150.0
+            },
+            "amendment": {
+              "campus-food-beds": 400.0,
+              "campus-food-bench": 0.0,
+              "campus-food-garden": 0.0,
+              "campus-food-native": 0.0,
+              "campus-food-shed": 0.0,
+              "campus-food-site": 0.0,
+              "campus-food-water": 0.0
+            }
+          },
+          "knownBoundaryResidualsBySystem": {
+            "food": -1200.0,
+            "water": 560.0,
+            "amendment": 400.0
+          },
+          "fullBiologicalAndParcelBalance": "INCOMPLETE: standing biomass, photosynthesis, residues, soil stocks, nutrient transfers and hydrologic outputs unresolved. Supporting tank is an allocated interface only, not an independent supply balance. Residuals are NOT asserted physical losses, new resources or validated stock gains."
+        },
+        "sensitivity": {
+          "yieldMinus50percent_usable_kgFresh": 540.0,
+          "sortingLoss25percent_usable_kgFresh": 900.0,
+          "gardenIrrigationPlus50percent_m3": 180.0,
+          "totalIrrigationPlusGarden50percent_m3": 210.0,
+          "shortfallAgainstPriorAllowance_m3": 60.0,
+          "waterAllowanceStress": "FAIL: 210 exceeds prior 150 m3/year. Prior water design is not modified; no spare annual volume claimed as drought reliability."
+        },
+        "coupling": "Prior roof, canopy, energy compound, buried cistern and indoor water plant allocations retained. No new energy target or combined water autonomy claim. Extra pumping/labor and seasonal demand unresolved.",
+        "notPerformed": [
+          "Official DTDL parser",
+          "Actual Azure import",
+          "Measured sunlight/shading or surveyed setbacks",
+          "Soil and compost tests",
+          "Crop growth and daily irrigation simulation",
+          "Stakeholder staffing and accessibility review",
+          "Food safety process approval",
+          "Cost or lifecycle assessment"
+        ],
+        "overall": "FIRST RESULT: conditional reservation pass; annual harvest is illustrative; complete biological conservation and viable growing conditions not demonstrated. Irrigation stress case fails prior allowance."
+      }
+    },
+    "materials": {
+      "exitCode": 0,
+      "report": {
+        "structuralChecks": "PASS: reopened JSON, model inclusion and references, inherited property types, maps, finite values, labels, unique IDs, endpoints, relationship targets, units, timing, boundary membership, containment cycles and ledger agreement",
+        "counts": {
+          "models": 5,
+          "twins": 10,
+          "relationships": 38,
+          "stocks": 7,
+          "flows": 32,
+          "boundaryFlows": 18,
+          "quantityRecords": 39
+        },
+        "goal": {
+          "generatedNonsoil_t": 200,
+          "onsiteReuse_t": 10,
+          "netRecycled_t": 175.05,
+          "landfillNonsoil_t": 14.95,
+          "nonsoilDiversion_percent": 92.525,
+          "target_percent": 92,
+          "headroom_t": 1.0500000000000114,
+          "status": "CONDITIONAL PASS of assumed campaign scenario; actual diversion unverified"
+        },
+        "soil": {
+          "excavated_t": 600,
+          "reused_t": 570,
+          "landfill_t": 30,
+          "inclusiveDiversion_percent": 94.38125,
+          "note": "Soil excluded from primary KPI to prevent dilution by bulk earthworks"
+        },
+        "balances": {
+          "assetResiduals_t": {
+            "campus-materials-site": 0.0,
+            "campus-materials-workface": -200.0,
+            "campus-materials-bays": 0.0,
+            "campus-materials-soil": 0.0,
+            "campus-materials-fill": 0.0,
+            "campus-materials-reuse": 0.0,
+            "campus-materials-processor": 0.0,
+            "campus-materials-products": 0.0,
+            "campus-materials-landfill": 0.0
+          },
+          "parcelNetFlow_t": -220.0,
+          "parcelStockChange_t": -20.0,
+          "parcelResidual_t": -200.0,
+          "status": "Waste sorting, soil parcel, retained reuse, offsite recovery and landfill stocks close. Workface and whole-parcel full material balances INCOMPLETE: input and new installed mass unresolved; -200 t residual is known generated waste, not a physical loss."
+        },
+        "stress": {
+          "additional2tRejects_percent": 91.525,
+          "additional2tRejects": "FAIL",
+          "netRecyclingMinus5percent_percent": 88.14875,
+          "netRecyclingMinus5percent": "FAIL",
+          "maximumAdditionalRejects_t": 1.0500000000000114
+        },
+        "notPerformed": [
+          "Official DTDL parser",
+          "Actual Azure import",
+          "Quantity survey and site investigation",
+          "Recovery contracts or weighed tickets",
+          "Traffic and fire-access layout",
+          "Grading and soil suitability",
+          "Cost and embodied-carbon analysis"
+        ],
+        "overall": "FIRST RESULT retained: conditional target pass with narrow margin and failed rejection stress cases; site feasibility and realised diversion unverified."
+      }
+    }
+  },
+  "sourceSnapshot": {
+    "branch": "gpt-6-astra",
+    "commit": "1a72c9c38a5313aa94f78a97be70ced6457463a8",
+    "scope": "Only four preceding frozen same-site outputs; no other cases or reference projects",
+    "sha256": {
+      "energy": {
+        "model.json": "14915116a095bc393c46ce45fd74e6bb62397ba4f1b6c9292c4b681d36e83d95",
+        "graph.json": "47abdd181975764827ef7831993a054783f5ecd79465fbe23d79b77cc953f4e4",
+        "ledger.json": "bc542ef8743bc53a57144d78572d48718cad7c3d9e24447399ea4161659bf412"
+      },
+      "water": {
+        "model.json": "14915116a095bc393c46ce45fd74e6bb62397ba4f1b6c9292c4b681d36e83d95",
+        "graph.json": "440b8165febdda0b389f43d8496bb22f2dee211727276da78f582760b6cbe984",
+        "ledger.json": "3e5cec861c1c7189041496c7e152a7bda94c276113850f01dcff57aa31b8770f"
+      },
+      "food": {
+        "model.json": "14915116a095bc393c46ce45fd74e6bb62397ba4f1b6c9292c4b681d36e83d95",
+        "graph.json": "b8f1617fefd5a524d5371b67b2c2aab6ff0484fb860daa9949b2addb7e788f4b",
+        "ledger.json": "e7f2c92fd88167f533c1c59f63f406dad0bcdea058b67686343fbbafda643c96"
+      },
+      "materials": {
+        "model.json": "14915116a095bc393c46ce45fd74e6bb62397ba4f1b6c9292c4b681d36e83d95",
+        "graph.json": "e242b9e6db088433198a48bf17912b0b2e3dde93b33a697c37d3c6f76c9a44a0",
+        "ledger.json": "e5079b1c59ed4b9c7ce35c11e9eabc861b8c0dc692454e722af879777a60aba7"
+      }
+    }
+  },
+  "integrationDecisions": [
+    "One site and one scope boundary. Subsystem IDs are namespaced to campus-integrated; no source files edited.",
+    "Food supporting water twin aliases to water clear tank. Original 150 m3 irrigation aggregate removed; retained 120 m3 beds plus 30 m3 planting are the only delivered irrigation flows.",
+    "Rain on 1900 m2 exposed grounds partitioned into 560 m3 crop, 560 m3 planting and 1540 m3 other grounds. Total site rainfall remains 7000 m3/year.",
+    "No electricity estimate invented: E is additional water-service power. Existing grounds allowance explicitly excludes these service pumps. Generation coverage 500/(356+E), not an achieved 140.45 percent.",
+    "Annual operating flows and construction-campaign materials share a spatial scope but separate temporal windows; never combine their unlike units or use construction material stocks as annual inputs.",
+    "Temporary waste pad and subsurface cistern overlap canopy allocation at separate stages/depths; no added permanent land. However inherited 400 m3 excavation is smaller than buried cistern liquid volume 520 m3: FAIL shared earthworks assumption, retained without repair.",
+    "No automatic closed compost loop, heat recovery, food-water or timber-growing credit. Compost is imported; sorting rejects exported; reclaimed timber restricted to approved nonstructural uses."
+  ],
+  "spatial": {
+    "parcel_m2": 5000,
+    "building_m2": 1700,
+    "canopy_m2": 1400,
+    "energyCompound_m2": 50,
+    "garden_m2": 600,
+    "remainingPlanting_m2": 400,
+    "otherAccess_m2": 850,
+    "beds_m2": 400,
+    "gardenPaths_m2": 180,
+    "gardenPad_m2": 20,
+    "cisternBelowCanopy_m2": 200,
+    "waterPlantInsideBuilding_m2": 20,
+    "temporarySortingOnCanopy_m2": 120
+  },
+  "monthlyStorage": [
+    {
+      "month": 1,
+      "rain_mm": 80,
+      "capture_m3": 198.4,
+      "opening_m3": 512.421052631579,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 59.242105263157896,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 2,
+      "rain_mm": 90,
+      "capture_m3": 223.20000000000002,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 91.621052631579,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 3,
+      "rain_mm": 110,
+      "capture_m3": 272.8,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 141.2210526315789,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 4,
+      "rain_mm": 130,
+      "capture_m3": 322.40000000000003,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 190.82105263157905,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 5,
+      "rain_mm": 160,
+      "capture_m3": 396.8,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 265.2210526315789,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 6,
+      "rain_mm": 190,
+      "capture_m3": 471.20000000000005,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 339.621052631579,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 7,
+      "rain_mm": 180,
+      "capture_m3": 446.40000000000003,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 314.82105263157905,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 8,
+      "rain_mm": 160,
+      "capture_m3": 396.8,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 265.2210526315789,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 9,
+      "rain_mm": 110,
+      "capture_m3": 272.8,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 141.2210526315789,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 10,
+      "rain_mm": 80,
+      "capture_m3": 198.4,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 66.82105263157894,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 11,
+      "rain_mm": 60,
+      "capture_m3": 148.8,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 17.221052631578914,
+      "closing_m3": 520.0,
+      "delivered_m3": 125.0
+    },
+    {
+      "month": 12,
+      "rain_mm": 50,
+      "capture_m3": 124.0,
+      "opening_m3": 520.0,
+      "rawDraw_m3": 131.57894736842107,
+      "overflow_m3": 0,
+      "closing_m3": 512.421052631579,
+      "delivered_m3": 125.0
+    }
+  ],
+  "monthlyStorageScope": "Inherited synthetic scenario time slices, not additional graph quantities; cropping timing remains unresolved. Annual opening/closing cistern 512.421052631579 m3 retained.",
+  "schemaLimitations": [
+    "Model has a single period string: composite boundary declares disjoint operating and construction windows; each quantity records its own period in ledger. No campaign flow is annualized.",
+    "Capacities, numeric scenario perturbations, time slices, provenance, unknown transfers and spatial allocations have no declared graph properties; linked ledger records carry these.",
+    "No boundary displayName declared; omitted. No invented quantity for unknown electricity, hydrology, biology or procurement."
+  ],
+  "sources": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+      "use": "Current Explorer format and import procedure checked; no actual Azure import."
+    }
+  ]
+}

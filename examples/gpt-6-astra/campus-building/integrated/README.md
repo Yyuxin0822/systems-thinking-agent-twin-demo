@@ -1,0 +1,44 @@
+# Integrated campus design: first result
+
+The four systems fit a shared conceptual site allocation and their duplicated water interfaces have been reconciled. **This is not a demonstrated all-target success: the shared excavation assumption fails.** Energy coverage is incomplete until water-service electricity is known; annual water supply and construction diversion pass only their assumed scenarios. Drought, irrigation and waste-rejection stress tests fail. The honest first integrated result is retained.
+
+The design uses only the four preceding frozen designs for this same 3,400 m2 teaching/office campus building on a 5,000 m2 humid-subtropical parcel, available at source snapshot `1a72c9c38a5313aa94f78a97be70ced6457463a8` on `gpt-6-astra`. No other case or reference project was used. The building has an assumed 1,700 m2 two-storey footprint; laboratory, commercial-kitchen and other intensive loads remain outside the specified programme. Climate, demand, yields and recovery rates are conceptual assumptions, not site measurements.
+
+| Goal | Integrated first result | Qualification |
+|---|---:|---|
+| Onsite energy generation at least 105% of annual use | 500 MWh generation; use = 356 + E MWh/year | E is unknown additional water-service electricity. Pass requires E <= 120.19 MWh/year with all other assumptions unchanged. 140.45% is an upper bound, not the integrated achieved ratio. |
+| Rainwater meets 100% of annual non-fire demand | 1,500 m3 delivered against 1,500 m3 demand | Conditional annual volume pass; continuous availability, drinking-water compliance and routine fire testing unresolved. |
+| Reserve onsite food-growing land | 600 m2 garden, including 400 m2 beds | Concept allocation pass: 12% gross and 8% net parcel area. Illustrative usable produce 1,080 kg fresh/year; no nutrition-autonomy claim. |
+| Divert at least 92% of construction waste | 185.05 / 200 t = 92.525% | Conditional non-soil scenario pass, only 1.05 t rejection headroom. Actual quantities and recovery markets unverified. |
+
+The 400 kWp roof and canopy PV, 200 kWh battery, switchboard and electric building systems remain. The same 1,400 m2 canopy also carries a watertight rain collection layer, above the proposed 520 m3 cistern. The 1,700 m2 roof and canopy together collect 3,472 m3/year under assumed 1,400 mm rainfall and 80% net collection. A 10 m3/day treatment skid inside the building feeds one 10 m3 treated tank; its complete connections now replace the food design's partial tank interface. Meter the single supply into 1,350 m3 building use, 120 m3 crop drip irrigation and 30 m3 other planting irrigation. Total service demand remains 1,500 m3/year, not 1,650.
+
+The power interface remains deliberately unresolved. The earlier 5 MWh/year grounds allowance is retained for lighting and ancillary pumps outside the potable-water service. Potable collection, treatment, delivery and garden irrigation pumping together form the single additional load E. This explicit accounting interpretation prevents a guessed allocation from concealing new demand. The inherited 136 MWh import / 280 MWh export dispatch illustrates the E-excluded known-load case only; it must be rescheduled when E is specified and does not describe a complete integrated dispatch.
+
+Rain is counted once: 2,380 m3 on roof, 1,960 on canopy, 560 on beds, 560 on remaining planting and 1,540 on other uncovered surfaces. The latter replaces the unsplit 2,660 m3 ground-rain entry. Overflow and collection bypass still reach the site's storm-drainage assembly; infiltration, runoff, evapotranspiration and exchanges with planted soils are unknown. The 5,571.05 m3/year hydrologic residual is not a reusable water supply credit.
+
+| Permanent ground allocation | m2 |
+|---|---:|
+| Building footprint | 1,700 |
+| PV and rain canopy | 1,400 |
+| Electrical compound | 50 |
+| Food garden: 400 beds + 180 paths + 20 harvest/tool pad | 600 |
+| Remaining planting | 400 |
+| Other access and landscape | 850 |
+| Total | 5,000 |
+
+The cistern's 200 m2 liquid-plan footprint is below the canopy, and the 20 m2 water plant is inside the building; neither adds land. The 120 m2 temporary waste-sorting pad occupies future canopy hardstand after cistern backfill and before final canopy completion. Sequence excavation for direct loading, then sorting, final PV/rain collection installation and garden commissioning. Protect food soil from runoff and contamination; inspect and flush collection surfaces before water commissioning. The conceptual 400 m3 excavation allowance is smaller than the cistern's 520 m3 liquid capacity alone: **the inherited soil quantity is inconsistent with a fully buried tank excavation and must not be treated as a validated earthworks estimate.** Additional excavation, soil stock and disposal are unresolved; the non-soil diversion scenario is unaffected mathematically but construction feasibility and soil-inclusive results are unverified.
+
+Preserve PV maintenance access, shade-free crop beds, fire and accessible routes, drainage and tank access. Area sums do not establish these geometries. Reuse 10 t of approved timber only in suitable nonstructural assemblies; do not assume recovered timber is suitable for food-contact beds. Import the assumed 400 kg dry/year of tested mature compost and export 120 kg fresh/year of produce sorting rejects to an external organics receiver. No unsupported closed compost, nutrient or waste-to-energy loop is claimed.
+
+Commission the water plant before garden irrigation; fill the cistern from rainfall before occupancy; maintain separate fire plumbing. Provide meters for PV, imports/exports, water-plant power, tank levels, treatment product and the irrigation branches. Retain waste weighbridge and final recovery evidence. Assign trained water operators and year-round garden maintenance, including academic holidays. Treatment failure or drought requires a service contingency; external emergency water has not been credited as target compliance.
+
+The first design fails at 15% lower PV yield combined with 15% higher known use (103.81% even before E), 500 mm annual rainfall (1,178 m3 potential product), a 120-day dry period (519.11 m3 raw need versus 500 usable), 50% more crop irrigation (210 versus 150 m3 allocated) and 2 t extra recovery rejects (91.525% diversion). No resized alternative is substituted.
+
+Savings in occupied land compete with structural loading, tank uplift, construction access and canopy drainage detailing. Large storage and segregated collections add capital and operating obligations. Costs, lifecycle carbon, labor availability, environmental impacts and stakeholder acceptance are not quantified. Critical remaining work is equipment power and peak sizing, location-specific weather and daily water simulation with a crop calendar, potable approval and quality testing, surveyed sunlight/access/drainage, excavation and material quantities, verified recovery contracts and funded operation. Biological, hydrologic, thermal and complete construction-material balances remain incomplete.
+
+The export has one spatial boundary with explicitly separate accounting windows: one representative established operating year for energy, water, food and amendments, and the entire construction campaign for materials. The agreed model permits a period string but no per-quantity timestamps, so the ledger records each quantity's window. Construction tonnes are never annualized or added to operating resource balances. Food harvest and water volumes use distinct units; compost dry matter is a separate supporting system.
+
+Run `python check_and_calculate.py` for read-only reproducible checks; `validation.json` captures its output. All four source checkers were rerun successfully before integration. The final exports were reopened and checked for the agreed model, properties and types, IDs, labels, quantities, units, timing, endpoints, containment, boundary selections, ledger agreement, asset and boundary residuals, spatial arithmetic, deduplication and stress results. Every modeled stock has opening and closing values; unknown quantities remain linked unresolved records. These are local checks, **not official DTDL-parser validation or an Azure import**.
+
+`model.json` is unchanged from the requested environmental-metabolism-modeling package. `graph.json` contains the five model definitions and populated Explorer envelope; use a compatible Azure instance and matching model IDs. The [current Explorer documentation](https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph) was consulted: open Import Graph, review the file, then Save. Query `SELECT * FROM digitaltwins WHERE STARTSWITH($dtId, 'campus-integrated-')`. No existing twins need deletion. The boundary has no display label because its model does not declare that property.

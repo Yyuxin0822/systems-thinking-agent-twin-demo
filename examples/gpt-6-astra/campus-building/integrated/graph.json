@@ -1,0 +1,2232 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "campus-integrated-energy-building",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus building",
+        "displayName": "Campus building",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-roof-pv",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Roof PV and inverters",
+        "displayName": "Roof PV and inverters",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-canopy-pv",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Canopy PV and inverters",
+        "displayName": "Canopy PV and inverters",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-bus",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Main switchboard and cables",
+        "displayName": "Main switchboard and cables",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-battery",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Battery and power converter",
+        "displayName": "Battery and power converter",
+        "system": "energy",
+        "stock": {
+          "campus-integrated-energy-s-battery-energy": {
+            "quantityName": "Stored battery energy",
+            "displayName": "Battery energy",
+            "opening": 0.1,
+            "closing": 0.1,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-energy-hvac",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Heat pumps and air handlers",
+        "displayName": "Heat pumps and air handlers",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-lights",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Interior luminaires",
+        "displayName": "Interior luminaires",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-plugs",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Plug and IT equipment",
+        "displayName": "Plug and IT equipment",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-dhw",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Hot-water heat pumps",
+        "displayName": "Hot-water heat pumps",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-lifts",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Lifts",
+        "displayName": "Lifts",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-controls",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Building controls",
+        "displayName": "Building controls",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-grounds",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Grounds lights and pumps",
+        "displayName": "Grounds lights and pumps",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-energy-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Utility feeder",
+        "displayName": "Utility feeder",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-water-roof",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Roof collection assembly",
+        "displayName": "Roof collection assembly",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-water-canopy",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "PV canopy collection",
+        "displayName": "PV canopy collection",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-water-cistern",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Buried rainwater cistern",
+        "displayName": "Buried rainwater cistern",
+        "system": "water",
+        "stock": {
+          "campus-integrated-water-s-raw": {
+            "quantityName": "Cistern water",
+            "displayName": "Cistern water",
+            "opening": 512.421052631579,
+            "closing": 512.421052631579,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-water-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Water treatment skid",
+        "displayName": "Water treatment skid",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-water-clear",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Treated water tank",
+        "displayName": "Treated water tank",
+        "system": "water",
+        "stock": {
+          "campus-integrated-water-s-clear": {
+            "quantityName": "Treated water",
+            "displayName": "Treated water",
+            "opening": 5.0,
+            "closing": 5.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-water-fixtures",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Building plumbing fixtures",
+        "displayName": "Building plumbing fixtures",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-water-grounds",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Landscape and drainage",
+        "displayName": "Landscape and drainage",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-water-sewer",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Campus sewer connection",
+        "displayName": "Campus sewer connection",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-water-fire",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Isolated fire water service",
+        "displayName": "Isolated fire water service",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-food-garden",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Reserved garden assembly",
+        "displayName": "Reserved garden assembly",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-food-beds",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Rotating vegetable beds",
+        "displayName": "Rotating vegetable beds",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-food-bench",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Harvest bench and crates",
+        "displayName": "Harvest bench and crates",
+        "system": "food",
+        "stock": {
+          "campus-integrated-food-s-bench": {
+            "quantityName": "Harvest crate inventory",
+            "displayName": "Harvest crate inventory",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "kg fresh"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-food-shed",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Hand-tool locker",
+        "displayName": "Hand-tool locker",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-food-native",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Remaining planted grounds",
+        "displayName": "Remaining planted grounds",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-food-compost",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Compost supplier facility",
+        "displayName": "Compost supplier facility",
+        "system": "amendment",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-food-dining",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Campus dining receiving dock",
+        "displayName": "Campus dining receiving dock",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-food-recycler",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Organics collection depot",
+        "displayName": "Organics collection depot",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-materials-workface",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Building and grounds works",
+        "displayName": "Building and grounds works",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-materials-bays",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered sorting bays",
+        "displayName": "Covered sorting bays",
+        "system": "materials",
+        "stock": {
+          "campus-integrated-materials-s-bays": {
+            "quantityName": "Sorted waste inventory",
+            "displayName": "Sorted waste inventory",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-materials-soil",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Excavation soil parcel",
+        "displayName": "Excavation soil parcel",
+        "system": "materials",
+        "stock": {
+          "campus-integrated-materials-s-soil": {
+            "quantityName": "Excavatable soil",
+            "displayName": "Excavatable soil",
+            "opening": 600.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-materials-fill",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Approved landscape fill",
+        "displayName": "Approved landscape fill",
+        "system": "materials",
+        "stock": {
+          "campus-integrated-materials-s-fill": {
+            "quantityName": "Retained clean soil",
+            "displayName": "Retained clean soil",
+            "opening": 0.0,
+            "closing": 570.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-materials-reuse",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Reused timber assembly",
+        "displayName": "Reused timber assembly",
+        "system": "materials",
+        "stock": {
+          "campus-integrated-materials-s-reuse": {
+            "quantityName": "Installed reclaimed timber",
+            "displayName": "Installed reclaimed timber",
+            "opening": 0.0,
+            "closing": 10.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-materials-processor",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Contracted recovery plant",
+        "displayName": "Contracted recovery plant",
+        "system": "materials",
+        "stock": {
+          "campus-integrated-materials-s-processing": {
+            "quantityName": "Campaign waste inventory",
+            "displayName": "Campaign waste inventory",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-materials-products",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Recovered product batches",
+        "displayName": "Recovered product batches",
+        "system": "materials",
+        "stock": {
+          "campus-integrated-materials-s-products": {
+            "quantityName": "Recovered secondary material",
+            "displayName": "Recovered secondary material",
+            "opening": 0.0,
+            "closing": 175.05,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-materials-landfill",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Permitted landfill cell",
+        "displayName": "Permitted landfill cell",
+        "system": "materials",
+        "stock": {
+          "campus-integrated-materials-s-landfill": {
+            "quantityName": "Campaign landfill deposit",
+            "displayName": "Campaign landfill deposit",
+            "opening": 0.0,
+            "closing": 44.95,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-integrated-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus building and parcel assembly",
+        "displayName": "Campus site",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-integrated-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "5000 m2 campus parcel, 3400 m2 floor area; offsite support explicitly excluded",
+        "period": "Two disjoint accounting windows: representative 365-day established operating year for energy, water, food and amendment; complete construction campaign for materials. No summation or annualization between windows. Dates unresolved.",
+        "isEnvironment": true,
+        "stockIds": {
+          "campus-integrated-energy-s-battery-energy": true,
+          "campus-integrated-water-s-raw": true,
+          "campus-integrated-water-s-clear": true,
+          "campus-integrated-food-s-bench": true,
+          "campus-integrated-materials-s-bays": true,
+          "campus-integrated-materials-s-soil": true,
+          "campus-integrated-materials-s-fill": true,
+          "campus-integrated-materials-s-reuse": true
+        },
+        "flowIds": {
+          "campus-integrated-energy-f-roof-pv": true,
+          "campus-integrated-energy-f-canopy-pv": true,
+          "campus-integrated-energy-f-import": true,
+          "campus-integrated-energy-f-export": true,
+          "campus-integrated-energy-f-charge": true,
+          "campus-integrated-energy-f-battery-aux": true,
+          "campus-integrated-energy-f-discharge": true,
+          "campus-integrated-energy-f-hvac-use": true,
+          "campus-integrated-energy-f-lights-use": true,
+          "campus-integrated-energy-f-plugs-use": true,
+          "campus-integrated-energy-f-dhw-use": true,
+          "campus-integrated-energy-f-lifts-use": true,
+          "campus-integrated-energy-f-controls-use": true,
+          "campus-integrated-energy-f-grounds-use": true,
+          "campus-integrated-water-f-roof-capture": true,
+          "campus-integrated-water-f-roof-bypass": true,
+          "campus-integrated-water-f-canopy-capture": true,
+          "campus-integrated-water-f-canopy-bypass": true,
+          "campus-integrated-water-f-raw-feed": true,
+          "campus-integrated-water-f-overflow": true,
+          "campus-integrated-water-f-product": true,
+          "campus-integrated-water-f-reject": true,
+          "campus-integrated-water-f-building": true,
+          "campus-integrated-water-f-wastewater": true,
+          "campus-integrated-food-f-harvest": true,
+          "campus-integrated-food-f-produce": true,
+          "campus-integrated-food-f-rejects": true,
+          "campus-integrated-food-f-irrigation": true,
+          "campus-integrated-food-f-native": true,
+          "campus-integrated-food-f-amendment": true,
+          "campus-integrated-materials-f-generated-concrete": true,
+          "campus-integrated-materials-f-haul-concrete": true,
+          "campus-integrated-materials-f-generated-timber": true,
+          "campus-integrated-materials-f-reuse-timber": true,
+          "campus-integrated-materials-f-haul-timber": true,
+          "campus-integrated-materials-f-generated-metal": true,
+          "campus-integrated-materials-f-haul-metal": true,
+          "campus-integrated-materials-f-generated-gypsum": true,
+          "campus-integrated-materials-f-haul-gypsum": true,
+          "campus-integrated-materials-f-generated-cardboard": true,
+          "campus-integrated-materials-f-haul-cardboard": true,
+          "campus-integrated-materials-f-generated-plastic": true,
+          "campus-integrated-materials-f-haul-plastic": true,
+          "campus-integrated-materials-f-generated-mixed": true,
+          "campus-integrated-materials-f-haul-mixed": true,
+          "campus-integrated-materials-f-soil-excavated": true,
+          "campus-integrated-materials-f-soil-reuse": true,
+          "campus-integrated-materials-f-soil-disposal": true
+        },
+        "boundarySystemDefinition": {
+          "energy": {
+            "flowUnit": "MWh/year",
+            "stockUnit": "MWh",
+            "flowToStockFactor": 1.0
+          },
+          "water": {
+            "flowUnit": "m3/year",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          },
+          "food": {
+            "flowUnit": "kg fresh/year",
+            "stockUnit": "kg fresh",
+            "flowToStockFactor": 1.0
+          },
+          "materials": {
+            "flowUnit": "t/campaign",
+            "stockUnit": "t",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "campus-integrated-energy-contains-building",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-energy-building",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-canopy-pv",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-energy-canopy-pv",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-bus",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-energy-bus",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-battery",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-energy-battery",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-grounds",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-energy-grounds",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-roof-pv",
+        "$sourceId": "campus-integrated-energy-building",
+        "$targetId": "campus-integrated-energy-roof-pv",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-hvac",
+        "$sourceId": "campus-integrated-energy-building",
+        "$targetId": "campus-integrated-energy-hvac",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-lights",
+        "$sourceId": "campus-integrated-energy-building",
+        "$targetId": "campus-integrated-energy-lights",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-plugs",
+        "$sourceId": "campus-integrated-energy-building",
+        "$targetId": "campus-integrated-energy-plugs",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-dhw",
+        "$sourceId": "campus-integrated-energy-building",
+        "$targetId": "campus-integrated-energy-dhw",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-lifts",
+        "$sourceId": "campus-integrated-energy-building",
+        "$targetId": "campus-integrated-energy-lifts",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-contains-controls",
+        "$sourceId": "campus-integrated-energy-building",
+        "$targetId": "campus-integrated-energy-controls",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-roof-pv",
+        "$sourceId": "campus-integrated-energy-roof-pv",
+        "$targetId": "campus-integrated-energy-bus",
+        "$relationshipName": "flowsTo",
+        "name": "PV AC electricity",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-roof-pv": {
+            "quantityName": "PV AC electricity",
+            "displayName": "PV AC electricity",
+            "value": 250.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-x-roof-pv-sun",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-energy-roof-pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Incident solar radiation",
+        "displayName": "Incident solar radiation",
+        "value": 1600.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-x-roof-pv-unharvested",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-energy-roof-pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Unharvested solar energy",
+        "displayName": "Unharvested solar energy",
+        "value": 1350.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-canopy-pv",
+        "$sourceId": "campus-integrated-energy-canopy-pv",
+        "$targetId": "campus-integrated-energy-bus",
+        "$relationshipName": "flowsTo",
+        "name": "PV AC electricity",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-canopy-pv": {
+            "quantityName": "PV AC electricity",
+            "displayName": "PV AC electricity",
+            "value": 250.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-x-canopy-pv-sun",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-energy-canopy-pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Incident solar radiation",
+        "displayName": "Incident solar radiation",
+        "value": 1600.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-x-canopy-pv-unharvested",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-energy-canopy-pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Unharvested solar energy",
+        "displayName": "Unharvested solar energy",
+        "value": 1350.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-import",
+        "$sourceId": "campus-integrated-energy-grid",
+        "$targetId": "campus-integrated-energy-bus",
+        "$relationshipName": "flowsTo",
+        "name": "Grid import",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-import": {
+            "quantityName": "Grid import",
+            "displayName": "Grid import",
+            "value": 136.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-export",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-grid",
+        "$relationshipName": "flowsTo",
+        "name": "Grid export",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-export": {
+            "quantityName": "Grid export",
+            "displayName": "Grid export",
+            "value": 280.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-charge",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-battery",
+        "$relationshipName": "flowsTo",
+        "name": "Battery AC cycle input",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-charge": {
+            "quantityName": "Battery AC cycle input",
+            "displayName": "Battery AC cycle input",
+            "value": 40.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-battery-aux",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-battery",
+        "$relationshipName": "flowsTo",
+        "name": "Battery auxiliary input",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-battery-aux": {
+            "quantityName": "Battery auxiliary input",
+            "displayName": "Battery auxiliary input",
+            "value": 5.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-discharge",
+        "$sourceId": "campus-integrated-energy-battery",
+        "$targetId": "campus-integrated-energy-bus",
+        "$relationshipName": "flowsTo",
+        "name": "Battery AC output",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-discharge": {
+            "quantityName": "Battery AC output",
+            "displayName": "Battery AC output",
+            "value": 36.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-x-battery-loss",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-energy-battery",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Battery conversion heat",
+        "displayName": "Battery conversion heat",
+        "value": 4.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-x-battery-aux-heat",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-energy-battery",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Battery auxiliary heat",
+        "displayName": "Battery auxiliary heat",
+        "value": 5.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-x-cable-loss",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-energy-bus",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Cable heat rejection",
+        "displayName": "Cable heat rejection",
+        "value": 2.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-hvac-use",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-hvac",
+        "$relationshipName": "flowsTo",
+        "name": "HVAC electricity",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-hvac-use": {
+            "quantityName": "HVAC electricity",
+            "displayName": "HVAC electricity",
+            "value": 130.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-lights-use",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-lights",
+        "$relationshipName": "flowsTo",
+        "name": "Interior luminaires use",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-lights-use": {
+            "quantityName": "Interior luminaires use",
+            "displayName": "Interior luminaires use",
+            "value": 35.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-plugs-use",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-plugs",
+        "$relationshipName": "flowsTo",
+        "name": "Plug and IT equipment use",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-plugs-use": {
+            "quantityName": "Plug and IT equipment use",
+            "displayName": "Plug and IT equipment use",
+            "value": 140.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-dhw-use",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-dhw",
+        "$relationshipName": "flowsTo",
+        "name": "Hot-water heat pumps use",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-dhw-use": {
+            "quantityName": "Hot-water heat pumps use",
+            "displayName": "Hot-water heat pumps use",
+            "value": 20.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-lifts-use",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-lifts",
+        "$relationshipName": "flowsTo",
+        "name": "Lifts use",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-lifts-use": {
+            "quantityName": "Lifts use",
+            "displayName": "Lifts use",
+            "value": 5.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-controls-use",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-controls",
+        "$relationshipName": "flowsTo",
+        "name": "Building controls use",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-controls-use": {
+            "quantityName": "Building controls use",
+            "displayName": "Building controls use",
+            "value": 10.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-energy-r-grounds-use",
+        "$sourceId": "campus-integrated-energy-bus",
+        "$targetId": "campus-integrated-energy-grounds",
+        "$relationshipName": "flowsTo",
+        "name": "Grounds lights and pumps use",
+        "system": "energy",
+        "flow": {
+          "campus-integrated-energy-f-grounds-use": {
+            "quantityName": "Grounds lights and pumps use",
+            "displayName": "Grounds lights and pumps use",
+            "value": 5.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-contains-roof",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-water-roof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-contains-canopy",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-water-canopy",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-contains-cistern",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-water-cistern",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-contains-plant",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-water-plant",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-contains-clear",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-water-clear",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-contains-fixtures",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-water-fixtures",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-contains-grounds",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-water-grounds",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-contains-fire",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-water-fire",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-x-roof-rain",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-water-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on roof",
+        "displayName": "Rain on roof",
+        "value": 2380.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-roof-capture",
+        "$sourceId": "campus-integrated-water-roof",
+        "$targetId": "campus-integrated-water-cistern",
+        "$relationshipName": "flowsTo",
+        "name": "Captured roof rain",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-roof-capture": {
+            "quantityName": "Captured roof rain",
+            "displayName": "Captured roof rain",
+            "value": 1904.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-roof-bypass",
+        "$sourceId": "campus-integrated-water-roof",
+        "$targetId": "campus-integrated-water-grounds",
+        "$relationshipName": "flowsTo",
+        "name": "Roof bypass",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-roof-bypass": {
+            "quantityName": "Roof bypass",
+            "displayName": "Roof bypass",
+            "value": 476.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-x-canopy-rain",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-water-canopy",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on canopy",
+        "displayName": "Rain on canopy",
+        "value": 1959.9999999999998,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-canopy-capture",
+        "$sourceId": "campus-integrated-water-canopy",
+        "$targetId": "campus-integrated-water-cistern",
+        "$relationshipName": "flowsTo",
+        "name": "Captured canopy rain",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-canopy-capture": {
+            "quantityName": "Captured canopy rain",
+            "displayName": "Captured canopy rain",
+            "value": 1568.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-canopy-bypass",
+        "$sourceId": "campus-integrated-water-canopy",
+        "$targetId": "campus-integrated-water-grounds",
+        "$relationshipName": "flowsTo",
+        "name": "Canopy bypass",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-canopy-bypass": {
+            "quantityName": "Canopy bypass",
+            "displayName": "Canopy bypass",
+            "value": 392.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-raw-feed",
+        "$sourceId": "campus-integrated-water-cistern",
+        "$targetId": "campus-integrated-water-plant",
+        "$relationshipName": "flowsTo",
+        "name": "Raw treatment feed",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-raw-feed": {
+            "quantityName": "Raw treatment feed",
+            "displayName": "Raw treatment feed",
+            "value": 1578.9473684210527,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-overflow",
+        "$sourceId": "campus-integrated-water-cistern",
+        "$targetId": "campus-integrated-water-grounds",
+        "$relationshipName": "flowsTo",
+        "name": "Cistern overflow",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-overflow": {
+            "quantityName": "Cistern overflow",
+            "displayName": "Cistern overflow",
+            "value": 1893.0526315789473,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-product",
+        "$sourceId": "campus-integrated-water-plant",
+        "$targetId": "campus-integrated-water-clear",
+        "$relationshipName": "flowsTo",
+        "name": "Treated product",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-product": {
+            "quantityName": "Treated product",
+            "displayName": "Treated product",
+            "value": 1500.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-reject",
+        "$sourceId": "campus-integrated-water-plant",
+        "$targetId": "campus-integrated-water-sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Filter wash and reject",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-reject": {
+            "quantityName": "Filter wash and reject",
+            "displayName": "Filter wash and reject",
+            "value": 78.94736842105272,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-building",
+        "$sourceId": "campus-integrated-water-clear",
+        "$targetId": "campus-integrated-water-fixtures",
+        "$relationshipName": "flowsTo",
+        "name": "Building supply",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-building": {
+            "quantityName": "Building supply",
+            "displayName": "Building supply",
+            "value": 1350.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-r-wastewater",
+        "$sourceId": "campus-integrated-water-fixtures",
+        "$targetId": "campus-integrated-water-sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Building wastewater",
+        "system": "water",
+        "flow": {
+          "campus-integrated-water-f-wastewater": {
+            "quantityName": "Building wastewater",
+            "displayName": "Building wastewater",
+            "value": 1215.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-water-x-consumptive",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-water-fixtures",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Consumptive water",
+        "displayName": "Consumptive water",
+        "value": 135.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-water-x-ground-rain",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-water-grounds",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on other uncovered ground",
+        "displayName": "Other uncovered ground rain",
+        "value": 1540.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-food-contains-garden",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-food-garden",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-food-contains-beds",
+        "$sourceId": "campus-integrated-food-garden",
+        "$targetId": "campus-integrated-food-beds",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-food-contains-bench",
+        "$sourceId": "campus-integrated-food-garden",
+        "$targetId": "campus-integrated-food-bench",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-food-contains-shed",
+        "$sourceId": "campus-integrated-food-garden",
+        "$targetId": "campus-integrated-food-shed",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-food-contains-native",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-food-native",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-food-r-harvest",
+        "$sourceId": "campus-integrated-food-beds",
+        "$targetId": "campus-integrated-food-bench",
+        "$relationshipName": "flowsTo",
+        "name": "Gross produce harvest",
+        "system": "food",
+        "flow": {
+          "campus-integrated-food-f-harvest": {
+            "quantityName": "Gross produce harvest",
+            "displayName": "Gross produce harvest",
+            "value": 1200.0,
+            "unit": "kg fresh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-food-r-produce",
+        "$sourceId": "campus-integrated-food-bench",
+        "$targetId": "campus-integrated-food-dining",
+        "$relationshipName": "flowsTo",
+        "name": "Usable produce dispatch",
+        "system": "food",
+        "flow": {
+          "campus-integrated-food-f-produce": {
+            "quantityName": "Usable produce dispatch",
+            "displayName": "Usable produce dispatch",
+            "value": 1080.0,
+            "unit": "kg fresh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-food-r-rejects",
+        "$sourceId": "campus-integrated-food-bench",
+        "$targetId": "campus-integrated-food-recycler",
+        "$relationshipName": "flowsTo",
+        "name": "Sorting rejects",
+        "system": "food",
+        "flow": {
+          "campus-integrated-food-f-rejects": {
+            "quantityName": "Sorting rejects",
+            "displayName": "Sorting rejects",
+            "value": 120.0,
+            "unit": "kg fresh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-food-r-irrigation",
+        "$sourceId": "campus-integrated-water-clear",
+        "$targetId": "campus-integrated-food-beds",
+        "$relationshipName": "flowsTo",
+        "name": "Garden drip irrigation",
+        "system": "water",
+        "flow": {
+          "campus-integrated-food-f-irrigation": {
+            "quantityName": "Garden drip irrigation",
+            "displayName": "Garden drip irrigation",
+            "value": 120.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-food-r-native",
+        "$sourceId": "campus-integrated-water-clear",
+        "$targetId": "campus-integrated-food-native",
+        "$relationshipName": "flowsTo",
+        "name": "Other planting irrigation",
+        "system": "water",
+        "flow": {
+          "campus-integrated-food-f-native": {
+            "quantityName": "Other planting irrigation",
+            "displayName": "Other planting irrigation",
+            "value": 30.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-food-r-amendment",
+        "$sourceId": "campus-integrated-food-compost",
+        "$targetId": "campus-integrated-food-beds",
+        "$relationshipName": "flowsTo",
+        "name": "Mature compost dry matter",
+        "system": "amendment",
+        "flow": {
+          "campus-integrated-food-f-amendment": {
+            "quantityName": "Mature compost dry matter",
+            "displayName": "Mature compost dry matter",
+            "value": 400.0,
+            "unit": "kg dry/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-food-x-rain",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-food-beds",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on crop beds",
+        "displayName": "Rain on crop beds",
+        "value": 560.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-generated-concrete",
+        "$sourceId": "campus-integrated-materials-workface",
+        "$targetId": "campus-integrated-materials-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Concrete waste",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-generated-concrete": {
+            "quantityName": "Concrete waste",
+            "displayName": "Concrete waste",
+            "value": 80.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-haul-concrete",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-processor",
+        "$relationshipName": "flowsTo",
+        "name": "Concrete to recovery",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-haul-concrete": {
+            "quantityName": "Concrete to recovery",
+            "displayName": "Concrete to recovery",
+            "value": 80.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-recovered-concrete",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-products",
+        "$relationshipName": "flowsTo",
+        "name": "Concrete recovered",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-recovered-concrete": {
+            "quantityName": "Concrete recovered",
+            "displayName": "Concrete recovered",
+            "value": 78.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-reject-concrete",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Concrete rejects",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-reject-concrete": {
+            "quantityName": "Concrete rejects",
+            "displayName": "Concrete rejects",
+            "value": 2.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-generated-timber",
+        "$sourceId": "campus-integrated-materials-workface",
+        "$targetId": "campus-integrated-materials-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Timber waste",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-generated-timber": {
+            "quantityName": "Timber waste",
+            "displayName": "Timber waste",
+            "value": 40.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-reuse-timber",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-reuse",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed timber",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-reuse-timber": {
+            "quantityName": "Reclaimed timber",
+            "displayName": "Reclaimed timber",
+            "value": 10.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-haul-timber",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-processor",
+        "$relationshipName": "flowsTo",
+        "name": "Timber to recovery",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-haul-timber": {
+            "quantityName": "Timber to recovery",
+            "displayName": "Timber to recovery",
+            "value": 30.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-recovered-timber",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-products",
+        "$relationshipName": "flowsTo",
+        "name": "Timber recovered",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-recovered-timber": {
+            "quantityName": "Timber recovered",
+            "displayName": "Timber recovered",
+            "value": 28.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-reject-timber",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Timber rejects",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-reject-timber": {
+            "quantityName": "Timber rejects",
+            "displayName": "Timber rejects",
+            "value": 2.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-generated-metal",
+        "$sourceId": "campus-integrated-materials-workface",
+        "$targetId": "campus-integrated-materials-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Metal waste",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-generated-metal": {
+            "quantityName": "Metal waste",
+            "displayName": "Metal waste",
+            "value": 20.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-haul-metal",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-processor",
+        "$relationshipName": "flowsTo",
+        "name": "Metal to recovery",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-haul-metal": {
+            "quantityName": "Metal to recovery",
+            "displayName": "Metal to recovery",
+            "value": 20.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-recovered-metal",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-products",
+        "$relationshipName": "flowsTo",
+        "name": "Metal recovered",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-recovered-metal": {
+            "quantityName": "Metal recovered",
+            "displayName": "Metal recovered",
+            "value": 19.8,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-reject-metal",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Metal rejects",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-reject-metal": {
+            "quantityName": "Metal rejects",
+            "displayName": "Metal rejects",
+            "value": 0.2,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-generated-gypsum",
+        "$sourceId": "campus-integrated-materials-workface",
+        "$targetId": "campus-integrated-materials-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Gypsum waste",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-generated-gypsum": {
+            "quantityName": "Gypsum waste",
+            "displayName": "Gypsum waste",
+            "value": 25.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-haul-gypsum",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-processor",
+        "$relationshipName": "flowsTo",
+        "name": "Gypsum to recovery",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-haul-gypsum": {
+            "quantityName": "Gypsum to recovery",
+            "displayName": "Gypsum to recovery",
+            "value": 25.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-recovered-gypsum",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-products",
+        "$relationshipName": "flowsTo",
+        "name": "Gypsum recovered",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-recovered-gypsum": {
+            "quantityName": "Gypsum recovered",
+            "displayName": "Gypsum recovered",
+            "value": 23.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-reject-gypsum",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Gypsum rejects",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-reject-gypsum": {
+            "quantityName": "Gypsum rejects",
+            "displayName": "Gypsum rejects",
+            "value": 2.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-generated-cardboard",
+        "$sourceId": "campus-integrated-materials-workface",
+        "$targetId": "campus-integrated-materials-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Cardboard waste",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-generated-cardboard": {
+            "quantityName": "Cardboard waste",
+            "displayName": "Cardboard waste",
+            "value": 15.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-haul-cardboard",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-processor",
+        "$relationshipName": "flowsTo",
+        "name": "Cardboard to recovery",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-haul-cardboard": {
+            "quantityName": "Cardboard to recovery",
+            "displayName": "Cardboard to recovery",
+            "value": 15.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-recovered-cardboard",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-products",
+        "$relationshipName": "flowsTo",
+        "name": "Cardboard recovered",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-recovered-cardboard": {
+            "quantityName": "Cardboard recovered",
+            "displayName": "Cardboard recovered",
+            "value": 14.25,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-reject-cardboard",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Cardboard rejects",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-reject-cardboard": {
+            "quantityName": "Cardboard rejects",
+            "displayName": "Cardboard rejects",
+            "value": 0.75,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-generated-plastic",
+        "$sourceId": "campus-integrated-materials-workface",
+        "$targetId": "campus-integrated-materials-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Plastic waste",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-generated-plastic": {
+            "quantityName": "Plastic waste",
+            "displayName": "Plastic waste",
+            "value": 10.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-haul-plastic",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-processor",
+        "$relationshipName": "flowsTo",
+        "name": "Plastic to recovery",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-haul-plastic": {
+            "quantityName": "Plastic to recovery",
+            "displayName": "Plastic to recovery",
+            "value": 10.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-recovered-plastic",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-products",
+        "$relationshipName": "flowsTo",
+        "name": "Plastic recovered",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-recovered-plastic": {
+            "quantityName": "Plastic recovered",
+            "displayName": "Plastic recovered",
+            "value": 8.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-reject-plastic",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Plastic rejects",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-reject-plastic": {
+            "quantityName": "Plastic rejects",
+            "displayName": "Plastic rejects",
+            "value": 2.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-generated-mixed",
+        "$sourceId": "campus-integrated-materials-workface",
+        "$targetId": "campus-integrated-materials-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Mixed waste",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-generated-mixed": {
+            "quantityName": "Mixed waste",
+            "displayName": "Mixed waste",
+            "value": 10.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-haul-mixed",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-processor",
+        "$relationshipName": "flowsTo",
+        "name": "Mixed to recovery",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-haul-mixed": {
+            "quantityName": "Mixed to recovery",
+            "displayName": "Mixed to recovery",
+            "value": 10.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-recovered-mixed",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-products",
+        "$relationshipName": "flowsTo",
+        "name": "Mixed recovered",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-recovered-mixed": {
+            "quantityName": "Mixed recovered",
+            "displayName": "Mixed recovered",
+            "value": 4.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-reject-mixed",
+        "$sourceId": "campus-integrated-materials-processor",
+        "$targetId": "campus-integrated-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Mixed rejects",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-reject-mixed": {
+            "quantityName": "Mixed rejects",
+            "displayName": "Mixed rejects",
+            "value": 6.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-soil-excavated",
+        "$sourceId": "campus-integrated-materials-soil",
+        "$targetId": "campus-integrated-materials-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Excavated soil",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-soil-excavated": {
+            "quantityName": "Excavated soil",
+            "displayName": "Excavated soil",
+            "value": 600.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-soil-reuse",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-fill",
+        "$relationshipName": "flowsTo",
+        "name": "Approved soil reuse",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-soil-reuse": {
+            "quantityName": "Approved soil reuse",
+            "displayName": "Approved soil reuse",
+            "value": 570.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-soil-disposal",
+        "$sourceId": "campus-integrated-materials-bays",
+        "$targetId": "campus-integrated-materials-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Soil to landfill",
+        "system": "materials",
+        "flow": {
+          "campus-integrated-materials-f-soil-disposal": {
+            "quantityName": "Soil to landfill",
+            "displayName": "Soil to landfill",
+            "value": 30.0,
+            "unit": "t/campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-contains-workface",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-materials-workface",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-contains-bays",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-materials-bays",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-contains-soil",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-materials-soil",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-contains-fill",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-materials-fill",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-materials-r-contains-reuse",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-materials-reuse",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-integrated-bounded",
+        "$sourceId": "campus-integrated-site",
+        "$targetId": "campus-integrated-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "campus-integrated-food-x-native-rain",
+        "$sourceId": "campus-integrated-boundary",
+        "$targetId": "campus-integrated-food-native",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on remaining planting",
+        "displayName": "Remaining planting rain",
+        "value": 560.0,
+        "unit": "m3/year"
+      }
+    ]
+  }
+}
