@@ -1,0 +1,775 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "campus-roof-energy-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "2000 m2 actual sloped roof surface at 20 degrees; affected top-floor zone and existing HVAC; campus grid connection external. Climate: unspecified humid continental location. Roof-attributable operational energy only.",
+        "period": "One representative 365-day operational year; baseline and proposal are mutually exclusive scenarios with identical weather and occupancy.",
+        "isEnvironment": true,
+        "stockIds": {
+          "campus-roof-energy-roof-thermal-stock": true,
+          "campus-roof-energy-zone-thermal-stock": true,
+          "campus-roof-energy-hvac-thermal-stock": true,
+          "campus-roof-energy-insulation-mass": true
+        },
+        "flowIds": {
+          "campus-roof-energy-baseline-electric-heating": true,
+          "campus-roof-energy-baseline-electric-cooling": true,
+          "campus-roof-energy-baseline-heat-to-zone": true,
+          "campus-roof-energy-baseline-heat-to-roof": true,
+          "campus-roof-energy-baseline-summer-to-zone": true,
+          "campus-roof-energy-baseline-cooling-to-hvac": true,
+          "campus-roof-energy-proposal-electric-heating": true,
+          "campus-roof-energy-proposal-electric-cooling": true,
+          "campus-roof-energy-proposal-heat-to-zone": true,
+          "campus-roof-energy-proposal-heat-to-roof": true,
+          "campus-roof-energy-proposal-summer-to-zone": true,
+          "campus-roof-energy-proposal-cooling-to-hvac": true
+        },
+        "boundarySystemDefinition": {
+          "energy": {
+            "flowUnit": "kWh/year",
+            "stockUnit": "kWh",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "campus-roof-energy-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus roof site",
+        "displayName": "Campus roof site",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-roof-energy-roof",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Dark roof assembly",
+        "displayName": "Dark roof assembly",
+        "system": "energy",
+        "stock": {
+          "campus-roof-energy-roof-thermal-stock": {
+            "quantityName": "Excess sensible thermal energy relative to the annual reference state",
+            "displayName": "Reference thermal energy",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "kWh"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-roof-energy-zone",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Top-floor conditioned zone",
+        "displayName": "Top-floor conditioned zone",
+        "system": "energy",
+        "stock": {
+          "campus-roof-energy-zone-thermal-stock": {
+            "quantityName": "Excess sensible thermal energy relative to the annual reference state",
+            "displayName": "Reference thermal energy",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "kWh"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-roof-energy-hvac",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Existing electric HVAC",
+        "displayName": "Existing electric HVAC",
+        "system": "energy",
+        "stock": {
+          "campus-roof-energy-hvac-thermal-stock": {
+            "quantityName": "Excess sensible thermal energy relative to the annual reference state",
+            "displayName": "Reference thermal energy",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "kWh"
+          }
+        }
+      },
+      {
+        "$dtId": "campus-roof-energy-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Off-site grid connection",
+        "displayName": "Off-site grid connection",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "campus-roof-energy-insulation",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Added roof insulation",
+        "displayName": "Added roof insulation",
+        "system": "insulation_material",
+        "stock": {
+          "campus-roof-energy-insulation-mass": {
+            "quantityName": "Installed mineral-wool insulation mass",
+            "displayName": "Insulation mass",
+            "opening": 28800.0,
+            "closing": 28800.0,
+            "unit": "kg"
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "campus-roof-energy-bounded",
+        "$sourceId": "campus-roof-energy-site",
+        "$targetId": "campus-roof-energy-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-contains-roof",
+        "$sourceId": "campus-roof-energy-site",
+        "$targetId": "campus-roof-energy-roof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-contains-zone",
+        "$sourceId": "campus-roof-energy-site",
+        "$targetId": "campus-roof-energy-zone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-contains-hvac",
+        "$sourceId": "campus-roof-energy-site",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-contains-insulation",
+        "$sourceId": "campus-roof-energy-roof",
+        "$targetId": "campus-roof-energy-insulation",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-electric-heating",
+        "$sourceId": "campus-roof-energy-grid",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "flowsTo",
+        "name": "baseline Heating electricity",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-baseline-electric-heating": {
+            "quantityName": "baseline Heating electricity",
+            "displayName": "Base Heating electricity",
+            "value": 28000.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-electric-cooling",
+        "$sourceId": "campus-roof-energy-grid",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "flowsTo",
+        "name": "baseline Cooling electricity",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-baseline-electric-cooling": {
+            "quantityName": "baseline Cooling electricity",
+            "displayName": "Base Cooling electricity",
+            "value": 4114.285714285715,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-heat-to-zone",
+        "$sourceId": "campus-roof-energy-hvac",
+        "$targetId": "campus-roof-energy-zone",
+        "$relationshipName": "flowsTo",
+        "name": "baseline Heat to rooms",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-baseline-heat-to-zone": {
+            "quantityName": "baseline Heat to rooms",
+            "displayName": "Base Heat to rooms",
+            "value": 84000.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-heat-to-roof",
+        "$sourceId": "campus-roof-energy-zone",
+        "$targetId": "campus-roof-energy-roof",
+        "$relationshipName": "flowsTo",
+        "name": "baseline Winter roof conduction",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-baseline-heat-to-roof": {
+            "quantityName": "baseline Winter roof conduction",
+            "displayName": "Base Winter roof conduction",
+            "value": 84000.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-winter-loss",
+        "$sourceId": "campus-roof-energy-boundary",
+        "$targetId": "campus-roof-energy-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "baseline Winter heat loss",
+        "displayName": "Base Winter heat loss",
+        "value": 84000.0,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-summer-gain",
+        "$sourceId": "campus-roof-energy-boundary",
+        "$targetId": "campus-roof-energy-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "baseline Summer heat gain",
+        "displayName": "Base Summer heat gain",
+        "value": 14400.0,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-summer-to-zone",
+        "$sourceId": "campus-roof-energy-roof",
+        "$targetId": "campus-roof-energy-zone",
+        "$relationshipName": "flowsTo",
+        "name": "baseline Summer roof conduction",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-baseline-summer-to-zone": {
+            "quantityName": "baseline Summer roof conduction",
+            "displayName": "Base Summer roof conduction",
+            "value": 14400.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-cooling-to-hvac",
+        "$sourceId": "campus-roof-energy-zone",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "flowsTo",
+        "name": "baseline Room heat removal",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-baseline-cooling-to-hvac": {
+            "quantityName": "baseline Room heat removal",
+            "displayName": "Base Room heat removal",
+            "value": 14400.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-outdoor-extraction",
+        "$sourceId": "campus-roof-energy-boundary",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "baseline Outdoor heat extraction",
+        "displayName": "Base Outdoor heat extraction",
+        "value": 56000.0,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-baseline-outdoor-rejection",
+        "$sourceId": "campus-roof-energy-boundary",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "baseline Outdoor heat rejection",
+        "displayName": "Base Outdoor heat rejection",
+        "value": 18514.285714285714,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-electric-heating",
+        "$sourceId": "campus-roof-energy-grid",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "flowsTo",
+        "name": "proposal Heating electricity",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-proposal-electric-heating": {
+            "quantityName": "proposal Heating electricity",
+            "displayName": "New Heating electricity",
+            "value": 11200.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-electric-cooling",
+        "$sourceId": "campus-roof-energy-grid",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "flowsTo",
+        "name": "proposal Cooling electricity",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-proposal-electric-cooling": {
+            "quantityName": "proposal Cooling electricity",
+            "displayName": "New Cooling electricity",
+            "value": 1645.7142857142858,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-heat-to-zone",
+        "$sourceId": "campus-roof-energy-hvac",
+        "$targetId": "campus-roof-energy-zone",
+        "$relationshipName": "flowsTo",
+        "name": "proposal Heat to rooms",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-proposal-heat-to-zone": {
+            "quantityName": "proposal Heat to rooms",
+            "displayName": "New Heat to rooms",
+            "value": 33600.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-heat-to-roof",
+        "$sourceId": "campus-roof-energy-zone",
+        "$targetId": "campus-roof-energy-roof",
+        "$relationshipName": "flowsTo",
+        "name": "proposal Winter roof conduction",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-proposal-heat-to-roof": {
+            "quantityName": "proposal Winter roof conduction",
+            "displayName": "New Winter roof conduction",
+            "value": 33600.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-winter-loss",
+        "$sourceId": "campus-roof-energy-boundary",
+        "$targetId": "campus-roof-energy-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "proposal Winter heat loss",
+        "displayName": "New Winter heat loss",
+        "value": 33600.0,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-summer-gain",
+        "$sourceId": "campus-roof-energy-boundary",
+        "$targetId": "campus-roof-energy-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "proposal Summer heat gain",
+        "displayName": "New Summer heat gain",
+        "value": 5760.0,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-summer-to-zone",
+        "$sourceId": "campus-roof-energy-roof",
+        "$targetId": "campus-roof-energy-zone",
+        "$relationshipName": "flowsTo",
+        "name": "proposal Summer roof conduction",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-proposal-summer-to-zone": {
+            "quantityName": "proposal Summer roof conduction",
+            "displayName": "New Summer roof conduction",
+            "value": 5760.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-cooling-to-hvac",
+        "$sourceId": "campus-roof-energy-zone",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "flowsTo",
+        "name": "proposal Room heat removal",
+        "system": "energy",
+        "flow": {
+          "campus-roof-energy-proposal-cooling-to-hvac": {
+            "quantityName": "proposal Room heat removal",
+            "displayName": "New Room heat removal",
+            "value": 5760.0,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-outdoor-extraction",
+        "$sourceId": "campus-roof-energy-boundary",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "proposal Outdoor heat extraction",
+        "displayName": "New Outdoor heat extraction",
+        "value": 22400.0,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "campus-roof-energy-proposal-outdoor-rejection",
+        "$sourceId": "campus-roof-energy-boundary",
+        "$targetId": "campus-roof-energy-hvac",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "proposal Outdoor heat rejection",
+        "displayName": "New Outdoor heat rejection",
+        "value": 7405.714285714286,
+        "unit": "kWh/year"
+      }
+    ]
+  }
+}
