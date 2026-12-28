@@ -1,0 +1,1318 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "rgw-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "560 m2 rooftop garden (roof slab surface and everything on it), humid subtropical city; cafes, wood-chip depot, building power panel and landfill are outside",
+        "period": "2027-01-04/2028-01-03",
+        "isEnvironment": true,
+        "stockIds": {
+          "rgw-stk-receiving-mass": true,
+          "rgw-stk-receiving-n": true,
+          "rgw-stk-bulking-store-mass": true,
+          "rgw-stk-bulking-store-n": true,
+          "rgw-stk-composter-mass": true,
+          "rgw-stk-composter-n": true,
+          "rgw-stk-curing-bays-mass": true,
+          "rgw-stk-curing-bays-n": true,
+          "rgw-stk-compost-store-mass": true,
+          "rgw-stk-compost-store-n": true,
+          "rgw-stk-beds-mass": true,
+          "rgw-stk-beds-n": true,
+          "rgw-stk-biofilter-media": true
+        },
+        "flowIds": {
+          "rgw-flw-w-cafe-a-receiving-food": true,
+          "rgw-flw-w-cafe-a-receiving-contam": true,
+          "rgw-flw-n-cafe-a-receiving-food": true,
+          "rgw-flw-w-cafe-b-receiving-food": true,
+          "rgw-flw-w-cafe-b-receiving-contam": true,
+          "rgw-flw-n-cafe-b-receiving-food": true,
+          "rgw-flw-w-cafe-c-receiving-food": true,
+          "rgw-flw-w-cafe-c-receiving-contam": true,
+          "rgw-flw-n-cafe-c-receiving-food": true,
+          "rgw-flw-w-receiving-landfill-contam": true,
+          "rgw-flw-w-receiving-landfill-food": true,
+          "rgw-flw-n-receiving-landfill-food": true,
+          "rgw-flw-w-receiving-composter-food": true,
+          "rgw-flw-n-receiving-composter-food": true,
+          "rgw-flw-w-beds-composter-residue": true,
+          "rgw-flw-n-beds-composter-residue": true,
+          "rgw-flw-w-chip-depot-bulking-store-chips": true,
+          "rgw-flw-n-chip-depot-bulking-store-chips": true,
+          "rgw-flw-w-bulking-store-composter-chips": true,
+          "rgw-flw-w-bulking-store-composter-overs": true,
+          "rgw-flw-n-bulking-store-composter-chips": true,
+          "rgw-flw-n-bulking-store-composter-overs": true,
+          "rgw-flw-w-composter-biofilter-co2": true,
+          "rgw-flw-w-composter-biofilter-vapour": true,
+          "rgw-flw-n-composter-biofilter-ngas": true,
+          "rgw-flw-w-composter-curing-bays-compost": true,
+          "rgw-flw-n-composter-curing-bays-compost": true,
+          "rgw-flw-w-curing-bays-screen-compost": true,
+          "rgw-flw-n-curing-bays-screen-compost": true,
+          "rgw-flw-w-screen-bulking-store-overs": true,
+          "rgw-flw-n-screen-bulking-store-overs": true,
+          "rgw-flw-w-screen-compost-store-fines": true,
+          "rgw-flw-n-screen-compost-store-fines": true,
+          "rgw-flw-w-compost-store-beds-compost": true,
+          "rgw-flw-n-compost-store-beds-compost": true,
+          "rgw-flw-e-building-panel-composter-power": true
+        },
+        "boundarySystemDefinition": {
+          "waste": {
+            "flowUnit": "t/year",
+            "stockUnit": "t",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "rgw-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Rooftop garden site (560 m2 roof)",
+        "displayName": "Rooftop garden",
+        "system": "waste"
+      },
+      {
+        "$dtId": "rgw-cafe-a",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Partner cafe A kitchen (off-site, local)",
+        "displayName": "Cafe A",
+        "system": "waste"
+      },
+      {
+        "$dtId": "rgw-cafe-b",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Partner cafe B kitchen (off-site, local)",
+        "displayName": "Cafe B",
+        "system": "waste"
+      },
+      {
+        "$dtId": "rgw-cafe-c",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Partner cafe C kitchen (off-site, local)",
+        "displayName": "Cafe C",
+        "system": "waste"
+      },
+      {
+        "$dtId": "rgw-chip-depot",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Local arborist wood-chip depot (off-site)",
+        "displayName": "Wood-chip depot",
+        "system": "waste"
+      },
+      {
+        "$dtId": "rgw-building-panel",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Host building electrical distribution board (below roof, off-boundary)",
+        "displayName": "Building power panel",
+        "system": "electricity"
+      },
+      {
+        "$dtId": "rgw-receiving",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Receiving and sorting station: weigh scale, sorting table, 4 x 60 L sealed caddies",
+        "displayName": "Receiving station",
+        "system": "waste",
+        "stock": {
+          "rgw-stk-receiving-mass": {
+            "quantityName": "Sorted food waste awaiting loading",
+            "displayName": "Food waste buffer",
+            "opening": 0.0,
+            "closing": 0.025966,
+            "unit": "t"
+          },
+          "rgw-stk-receiving-n": {
+            "quantityName": "Nitrogen in sorted food waste awaiting loading",
+            "displayName": "N: Food waste buffer",
+            "opening": 0.0,
+            "closing": 0.1947,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw-bulking-store",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered bulking-agent bin, 1.2 m3 (fresh wood chips + recycled screen overs)",
+        "displayName": "Bulking-agent bin",
+        "system": "waste",
+        "stock": {
+          "rgw-stk-bulking-store-mass": {
+            "quantityName": "Bulking agent in store (fresh chips + overs)",
+            "displayName": "Bulking agent",
+            "opening": 0.0,
+            "closing": 0.117097,
+            "unit": "t"
+          },
+          "rgw-stk-bulking-store-n": {
+            "quantityName": "Nitrogen in bulking agent in store (fresh chips + overs)",
+            "displayName": "N: Bulking agent",
+            "opening": 0.0,
+            "closing": 0.2697,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw-composter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Insulated in-vessel rotary drum composter, 1.6 m3 gross",
+        "displayName": "In-vessel composter",
+        "system": "waste",
+        "stock": {
+          "rgw-stk-composter-mass": {
+            "quantityName": "Composting mass in vessel",
+            "displayName": "Vessel contents",
+            "opening": 0.0,
+            "closing": 0.322127,
+            "unit": "t"
+          },
+          "rgw-stk-composter-n": {
+            "quantityName": "Nitrogen in composting mass in vessel",
+            "displayName": "N: Vessel contents",
+            "opening": 0.0,
+            "closing": 2.0694,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw-biofilter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Exhaust biofilter box, 0.3 m3 wood-chip/compost media",
+        "displayName": "Exhaust biofilter",
+        "system": "waste",
+        "stock": {
+          "rgw-stk-biofilter-media": {
+            "quantityName": "Biofilter media mass",
+            "displayName": "Biofilter media",
+            "opening": 0.15,
+            "closing": 0.15,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw-curing-bays",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Three covered rodent-proof curing bays, 3 x 0.8 m3",
+        "displayName": "Curing bays",
+        "system": "waste",
+        "stock": {
+          "rgw-stk-curing-bays-mass": {
+            "quantityName": "Compost in curing bays",
+            "displayName": "Curing compost",
+            "opening": 0.0,
+            "closing": 0.568081,
+            "unit": "t"
+          },
+          "rgw-stk-curing-bays-n": {
+            "quantityName": "Nitrogen in compost in curing bays",
+            "displayName": "N: Curing compost",
+            "opening": 0.0,
+            "closing": 4.5921,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw-screen",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "10 mm compost screen (hand trommel)",
+        "displayName": "Compost screen",
+        "system": "waste"
+      },
+      {
+        "$dtId": "rgw-compost-store",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Lidded finished-compost bin, 0.75 m3",
+        "displayName": "Finished-compost bin",
+        "system": "waste",
+        "stock": {
+          "rgw-stk-compost-store-mass": {
+            "quantityName": "Screened finished compost in store",
+            "displayName": "Finished compost",
+            "opening": 0.0,
+            "closing": 0.086415,
+            "unit": "t"
+          },
+          "rgw-stk-compost-store-n": {
+            "quantityName": "Nitrogen in screened finished compost in store",
+            "displayName": "N: Finished compost",
+            "opening": 0.0,
+            "closing": 1.0539,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw-beds",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Rooftop garden growing beds, 300 m2",
+        "displayName": "Growing beds",
+        "system": "waste",
+        "stock": {
+          "rgw-stk-beds-mass": {
+            "quantityName": "System compost in growing media net of biomass exchange (as-applied wet mass, cumulative)",
+            "displayName": "Compost in beds",
+            "opening": 0.0,
+            "closing": 1.62704,
+            "unit": "t"
+          },
+          "rgw-stk-beds-n": {
+            "quantityName": "Net nitrogen added to growing media by the waste system (compost N in minus residue N out)",
+            "displayName": "N: Compost in beds",
+            "opening": 0.0,
+            "closing": 19.1499,
+            "unit": "kg"
+          }
+        }
+      },
+      {
+        "$dtId": "rgw-landfill",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Municipal landfill via existing building general-waste collection (off-site)",
+        "displayName": "Municipal landfill",
+        "system": "waste"
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "rgw-rel-contains-receiving",
+        "$sourceId": "rgw-site",
+        "$targetId": "rgw-receiving",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw-rel-contains-bulking-store",
+        "$sourceId": "rgw-site",
+        "$targetId": "rgw-bulking-store",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw-rel-contains-composter",
+        "$sourceId": "rgw-site",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw-rel-contains-biofilter",
+        "$sourceId": "rgw-site",
+        "$targetId": "rgw-biofilter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw-rel-contains-curing-bays",
+        "$sourceId": "rgw-site",
+        "$targetId": "rgw-curing-bays",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw-rel-contains-screen",
+        "$sourceId": "rgw-site",
+        "$targetId": "rgw-screen",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw-rel-contains-compost-store",
+        "$sourceId": "rgw-site",
+        "$targetId": "rgw-compost-store",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw-rel-contains-beds",
+        "$sourceId": "rgw-site",
+        "$targetId": "rgw-beds",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "rgw-rel-site-boundedby",
+        "$sourceId": "rgw-site",
+        "$targetId": "rgw-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "rgw-rel-w-cafe-a-receiving",
+        "$sourceId": "rgw-cafe-a",
+        "$targetId": "rgw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Cafe A source-separated organics delivery",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-cafe-a-receiving-food": {
+            "quantityName": "Food waste delivered (wet mass)",
+            "displayName": "Food waste",
+            "value": 1.583333,
+            "unit": "t/year"
+          },
+          "rgw-flw-w-cafe-a-receiving-contam": {
+            "quantityName": "Contaminants delivered with food waste (packaging, stickers)",
+            "displayName": "Contaminants",
+            "value": 0.032313,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-cafe-a-receiving",
+        "$sourceId": "rgw-cafe-a",
+        "$targetId": "rgw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Cafe A nitrogen in food waste",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-cafe-a-receiving-food": {
+            "quantityName": "Nitrogen in delivered food waste",
+            "displayName": "N in food waste",
+            "value": 11.875,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-cafe-b-receiving",
+        "$sourceId": "rgw-cafe-b",
+        "$targetId": "rgw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Cafe B source-separated organics delivery",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-cafe-b-receiving-food": {
+            "quantityName": "Food waste delivered (wet mass)",
+            "displayName": "Food waste",
+            "value": 1.583333,
+            "unit": "t/year"
+          },
+          "rgw-flw-w-cafe-b-receiving-contam": {
+            "quantityName": "Contaminants delivered with food waste (packaging, stickers)",
+            "displayName": "Contaminants",
+            "value": 0.032313,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-cafe-b-receiving",
+        "$sourceId": "rgw-cafe-b",
+        "$targetId": "rgw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Cafe B nitrogen in food waste",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-cafe-b-receiving-food": {
+            "quantityName": "Nitrogen in delivered food waste",
+            "displayName": "N in food waste",
+            "value": 11.875,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-cafe-c-receiving",
+        "$sourceId": "rgw-cafe-c",
+        "$targetId": "rgw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Cafe C source-separated organics delivery",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-cafe-c-receiving-food": {
+            "quantityName": "Food waste delivered (wet mass)",
+            "displayName": "Food waste",
+            "value": 1.583333,
+            "unit": "t/year"
+          },
+          "rgw-flw-w-cafe-c-receiving-contam": {
+            "quantityName": "Contaminants delivered with food waste (packaging, stickers)",
+            "displayName": "Contaminants",
+            "value": 0.032313,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-cafe-c-receiving",
+        "$sourceId": "rgw-cafe-c",
+        "$targetId": "rgw-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Cafe C nitrogen in food waste",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-cafe-c-receiving-food": {
+            "quantityName": "Nitrogen in delivered food waste",
+            "displayName": "N in food waste",
+            "value": 11.875,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-receiving-landfill",
+        "$sourceId": "rgw-receiving",
+        "$targetId": "rgw-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Sorting rejects to general waste and landfill",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-receiving-landfill-contam": {
+            "quantityName": "Contaminants rejected at sorting",
+            "displayName": "Rejected contaminants",
+            "value": 0.096939,
+            "unit": "t/year"
+          },
+          "rgw-flw-w-receiving-landfill-food": {
+            "quantityName": "Food waste adhering to rejected contaminants",
+            "displayName": "Food lost with rejects",
+            "value": 0.024235,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-receiving-landfill",
+        "$sourceId": "rgw-receiving",
+        "$targetId": "rgw-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in rejects",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-receiving-landfill-food": {
+            "quantityName": "Nitrogen in food lost with rejects",
+            "displayName": "N in rejects",
+            "value": 0.1818,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-receiving-composter",
+        "$sourceId": "rgw-receiving",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "flowsTo",
+        "name": "Sorted food waste loaded to composter",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-receiving-composter-food": {
+            "quantityName": "Sorted food waste loaded (wet mass)",
+            "displayName": "Sorted food waste",
+            "value": 4.6998,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-receiving-composter",
+        "$sourceId": "rgw-receiving",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in loaded food waste",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-receiving-composter-food": {
+            "quantityName": "Nitrogen in sorted food waste",
+            "displayName": "N in sorted food",
+            "value": 35.2485,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-beds-composter",
+        "$sourceId": "rgw-beds",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "flowsTo",
+        "name": "Garden residues to composter",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-beds-composter-residue": {
+            "quantityName": "Garden trimmings and spent crops (wet mass)",
+            "displayName": "Garden residues",
+            "value": 0.3,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-beds-composter",
+        "$sourceId": "rgw-beds",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in garden residues",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-beds-composter-residue": {
+            "quantityName": "Nitrogen in garden residues",
+            "displayName": "N in residues",
+            "value": 1.2,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-chip-depot-bulking-store",
+        "$sourceId": "rgw-chip-depot",
+        "$targetId": "rgw-bulking-store",
+        "$relationshipName": "flowsTo",
+        "name": "Fresh wood-chip deliveries",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-chip-depot-bulking-store-chips": {
+            "quantityName": "Fresh wood chips delivered (wet mass)",
+            "displayName": "Fresh wood chips",
+            "value": 1.452802,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-chip-depot-bulking-store",
+        "$sourceId": "rgw-chip-depot",
+        "$targetId": "rgw-bulking-store",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in wood chips",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-chip-depot-bulking-store-chips": {
+            "quantityName": "Nitrogen in fresh wood chips",
+            "displayName": "N in wood chips",
+            "value": 3.4867,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-bulking-store-composter",
+        "$sourceId": "rgw-bulking-store",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "flowsTo",
+        "name": "Bulking agent to composter",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-bulking-store-composter-chips": {
+            "quantityName": "Fresh wood chips dosed to composter",
+            "displayName": "Wood chips dosed",
+            "value": 1.35079,
+            "unit": "t/year"
+          },
+          "rgw-flw-w-bulking-store-composter-overs": {
+            "quantityName": "Recycled screen overs dosed to composter",
+            "displayName": "Recycled overs dosed",
+            "value": 0.574366,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-bulking-store-composter",
+        "$sourceId": "rgw-bulking-store",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in bulking agent",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-bulking-store-composter-chips": {
+            "quantityName": "Nitrogen in dosed wood chips",
+            "displayName": "N in chips dosed",
+            "value": 3.2419,
+            "unit": "kg/year"
+          },
+          "rgw-flw-n-bulking-store-composter-overs": {
+            "quantityName": "Nitrogen in dosed recycled overs",
+            "displayName": "N in overs dosed",
+            "value": 0.9477,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-composter-biofilter",
+        "$sourceId": "rgw-composter",
+        "$targetId": "rgw-biofilter",
+        "$relationshipName": "flowsTo",
+        "name": "Composter exhaust to biofilter",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-composter-biofilter-co2": {
+            "quantityName": "Carbon dioxide from aerobic degradation in vessel",
+            "displayName": "CO2 exhaust",
+            "value": 1.197052,
+            "unit": "t/year"
+          },
+          "rgw-flw-w-composter-biofilter-vapour": {
+            "quantityName": "Water vapour evaporated in vessel",
+            "displayName": "Water vapour exhaust",
+            "value": 2.357837,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-composter-biofilter",
+        "$sourceId": "rgw-composter",
+        "$targetId": "rgw-biofilter",
+        "$relationshipName": "flowsTo",
+        "name": "Gaseous nitrogen in exhaust",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-composter-biofilter-ngas": {
+            "quantityName": "Gaseous nitrogen loss from vessel (NH3, N2, N2O; speciation not modelled)",
+            "displayName": "N gas exhaust",
+            "value": 9.8639,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-composter-curing-bays",
+        "$sourceId": "rgw-composter",
+        "$targetId": "rgw-curing-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Active-phase compost to curing",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-composter-curing-bays-compost": {
+            "quantityName": "Active-phase compost discharged (wet mass)",
+            "displayName": "Fresh compost",
+            "value": 3.918291,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-composter-curing-bays",
+        "$sourceId": "rgw-composter",
+        "$targetId": "rgw-curing-bays",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in discharged compost",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-composter-curing-bays-compost": {
+            "quantityName": "Nitrogen in active-phase compost",
+            "displayName": "N in fresh compost",
+            "value": 28.7048,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-curing-bays-screen",
+        "$sourceId": "rgw-curing-bays",
+        "$targetId": "rgw-screen",
+        "$relationshipName": "flowsTo",
+        "name": "Cured compost to screen",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-curing-bays-screen-compost": {
+            "quantityName": "Cured compost to screening (wet mass)",
+            "displayName": "Cured compost",
+            "value": 2.302906,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-curing-bays-screen",
+        "$sourceId": "rgw-curing-bays",
+        "$targetId": "rgw-screen",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in cured compost",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-curing-bays-screen-compost": {
+            "quantityName": "Nitrogen in cured compost",
+            "displayName": "N in cured compost",
+            "value": 22.3764,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-screen-bulking-store",
+        "$sourceId": "rgw-screen",
+        "$targetId": "rgw-bulking-store",
+        "$relationshipName": "flowsTo",
+        "name": "Screen overs recycled as bulking agent",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-screen-bulking-store-overs": {
+            "quantityName": "Screen overs returned to bulking bin (wet mass)",
+            "displayName": "Screen overs",
+            "value": 0.589451,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-screen-bulking-store",
+        "$sourceId": "rgw-screen",
+        "$targetId": "rgw-bulking-store",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in screen overs",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-screen-bulking-store-overs": {
+            "quantityName": "Nitrogen in screen overs",
+            "displayName": "N in overs",
+            "value": 0.9726,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-screen-compost-store",
+        "$sourceId": "rgw-screen",
+        "$targetId": "rgw-compost-store",
+        "$relationshipName": "flowsTo",
+        "name": "Screened compost to store",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-screen-compost-store-fines": {
+            "quantityName": "Screened finished compost (wet mass)",
+            "displayName": "Screened compost",
+            "value": 1.713455,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-screen-compost-store",
+        "$sourceId": "rgw-screen",
+        "$targetId": "rgw-compost-store",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in screened compost",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-screen-compost-store-fines": {
+            "quantityName": "Nitrogen in screened compost",
+            "displayName": "N in screened compost",
+            "value": 21.4038,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-w-compost-store-beds",
+        "$sourceId": "rgw-compost-store",
+        "$targetId": "rgw-beds",
+        "$relationshipName": "flowsTo",
+        "name": "Compost applied to growing beds",
+        "system": "waste",
+        "flow": {
+          "rgw-flw-w-compost-store-beds-compost": {
+            "quantityName": "Finished compost applied to beds (wet mass)",
+            "displayName": "Compost applied",
+            "value": 1.62704,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-n-compost-store-beds",
+        "$sourceId": "rgw-compost-store",
+        "$targetId": "rgw-beds",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen applied to growing beds",
+        "system": "nitrogen",
+        "flow": {
+          "rgw-flw-n-compost-store-beds-compost": {
+            "quantityName": "Nitrogen in compost applied to beds",
+            "displayName": "N applied",
+            "value": 20.3499,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-rel-e-building-panel-composter",
+        "$sourceId": "rgw-building-panel",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity to composter drive and fan",
+        "system": "electricity",
+        "flow": {
+          "rgw-flw-e-building-panel-composter-power": {
+            "quantityName": "Electricity supplied to drum drive and exhaust fan",
+            "displayName": "Electricity",
+            "value": 484.12,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "rgw-exc-composter-heat",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "electricity",
+        "quantityName": "Electricity dissipated as heat from drive and fan",
+        "displayName": "Drive and fan heat",
+        "value": 484.12,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "rgw-exc-composter-o2",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-composter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "waste",
+        "quantityName": "Atmospheric oxygen consumed by degradation in vessel",
+        "displayName": "O2 uptake (vessel)",
+        "value": 0.87035,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "rgw-exc-biofilter-co2",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-biofilter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "waste",
+        "quantityName": "Carbon dioxide released to atmosphere via biofilter",
+        "displayName": "CO2 to air (biofilter)",
+        "value": 1.197052,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "rgw-exc-biofilter-vapour",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-biofilter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "waste",
+        "quantityName": "Water vapour released to atmosphere via biofilter",
+        "displayName": "Vapour to air (biofilter)",
+        "value": 2.357837,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "rgw-exc-biofilter-ngas",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-biofilter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "nitrogen",
+        "quantityName": "Gaseous nitrogen released via biofilter (retention in media not modelled)",
+        "displayName": "N gas to air (biofilter)",
+        "value": 9.8639,
+        "unit": "kg/year"
+      },
+      {
+        "$relationshipId": "rgw-exc-curing-bays-o2",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-curing-bays",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "waste",
+        "quantityName": "Atmospheric oxygen consumed by degradation in curing",
+        "displayName": "O2 uptake (curing)",
+        "value": 0.257837,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "rgw-exc-curing-bays-co2",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-curing-bays",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "waste",
+        "quantityName": "Carbon dioxide released from curing bays",
+        "displayName": "CO2 to air (curing)",
+        "value": 0.354621,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "rgw-exc-curing-bays-vapour",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-curing-bays",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "waste",
+        "quantityName": "Water vapour evaporated from curing bays",
+        "displayName": "Vapour to air (curing)",
+        "value": 0.95052,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "rgw-exc-curing-bays-ngas",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-curing-bays",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "nitrogen",
+        "quantityName": "Gaseous nitrogen loss from curing bays",
+        "displayName": "N gas to air (curing)",
+        "value": 1.7363,
+        "unit": "kg/year"
+      },
+      {
+        "$relationshipId": "rgw-exc-beds-growth",
+        "$sourceId": "rgw-boundary",
+        "$targetId": "rgw-beds",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "waste",
+        "quantityName": "Plant biomass growth leaving beds as residues (atmospheric carbon and irrigation water fixed in trimmings)",
+        "displayName": "Residue biomass growth",
+        "value": 0.3,
+        "unit": "t/year"
+      }
+    ]
+  }
+}

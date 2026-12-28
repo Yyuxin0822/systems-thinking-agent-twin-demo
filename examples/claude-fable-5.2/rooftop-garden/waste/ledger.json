@@ -1,0 +1,1146 @@
+{
+  "meta": {
+    "design": "Rooftop garden food-waste composting system",
+    "idPrefix": "rgw-",
+    "model": "dtmi:com:example:*;2 (bundled model.json)",
+    "accountingPeriod": "2027-01-04/2028-01-03 (52 operating weeks, year 1, start-up from empty vessels)",
+    "generatedBy": "design_calc.py",
+    "intake_food_waste_t_per_year": 4.75
+  },
+  "systemUnits": {
+    "waste": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0,
+      "note": "wet (as-is) mass; requested system, also in boundarySystemDefinition"
+    },
+    "nitrogen": {
+      "flowUnit": "kg/year",
+      "stockUnit": "kg",
+      "flowToStockFactor": 1.0,
+      "note": "supporting system: total N"
+    },
+    "electricity": {
+      "flowUnit": "kWh/year",
+      "stockUnit": "kWh",
+      "flowToStockFactor": 1.0,
+      "note": "supporting system; no electrical stock"
+    }
+  },
+  "assumptions": {
+    "goal_food_waste_diverted_t_per_year": {
+      "value": 4.7,
+      "unit": "t/year",
+      "basis": "stated in prompt"
+    },
+    "site_area_m2": {
+      "value": 560.0,
+      "unit": "m2",
+      "basis": "stated in prompt"
+    },
+    "n_cafes": {
+      "value": 3,
+      "unit": "-",
+      "basis": "stated in prompt"
+    },
+    "weeks_per_period": {
+      "value": 52,
+      "unit": "weeks",
+      "basis": "design choice: 52 operating weeks = accounting year"
+    },
+    "food_waste_delivered_t_per_year": {
+      "value": 4.75,
+      "unit": "t/year",
+      "basis": "design value after revision 1: goal 4.7 plus allowance for food lost with rejected contaminants (see README)"
+    },
+    "cafe_split": {
+      "value": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "unit": "-",
+      "basis": "assumption: equal shares, no cafe-level data given"
+    },
+    "contaminant_fraction_of_delivered": {
+      "value": 0.02,
+      "unit": "t/t delivered",
+      "basis": "assumption: source-separated back-of-house stream with staff training; typical 1-5 %"
+    },
+    "adhering_food_per_contaminant": {
+      "value": 0.25,
+      "unit": "t food/t contaminant",
+      "basis": "assumption: food stuck to/inside rejected packaging"
+    },
+    "receiving_buffer_days": {
+      "value": 2.0,
+      "unit": "days",
+      "basis": "design choice: caddies held <=2 days before loading (hot humid climate, odour/fly control)"
+    },
+    "fw_moisture": {
+      "value": 0.75,
+      "unit": "t water/t wet",
+      "basis": "typical cafe food waste incl. coffee grounds, 70-80 %"
+    },
+    "fw_C_dm": {
+      "value": 0.48,
+      "unit": "t C/t DM",
+      "basis": "typical food waste"
+    },
+    "fw_N_dm": {
+      "value": 0.03,
+      "unit": "t N/t DM",
+      "basis": "typical food waste, C:N ~ 14-18"
+    },
+    "garden_residue_t_per_year": {
+      "value": 0.3,
+      "unit": "t/year",
+      "basis": "assumption: 1.0 kg/m2/yr trimmings and spent crops x 300 m2 beds"
+    },
+    "gr_moisture": {
+      "value": 0.8,
+      "unit": "t water/t wet",
+      "basis": "typical fresh green residues"
+    },
+    "gr_C_dm": {
+      "value": 0.45,
+      "unit": "t C/t DM",
+      "basis": "typical green residues"
+    },
+    "gr_N_dm": {
+      "value": 0.02,
+      "unit": "t N/t DM",
+      "basis": "typical green residues"
+    },
+    "chip_moisture": {
+      "value": 0.2,
+      "unit": "t water/t wet",
+      "basis": "assumption: air-dry wood chips stored under cover in humid air"
+    },
+    "chip_C_dm": {
+      "value": 0.5,
+      "unit": "t C/t DM",
+      "basis": "typical wood"
+    },
+    "chip_N_dm": {
+      "value": 0.003,
+      "unit": "t N/t DM",
+      "basis": "typical wood chips with some bark/leaf"
+    },
+    "mix_moisture_target": {
+      "value": 0.62,
+      "unit": "t water/t wet",
+      "basis": "design setpoint within the 50-65 % composting window"
+    },
+    "moisture_after_vessel": {
+      "value": 0.55,
+      "unit": "t water/t wet",
+      "basis": "design setpoint at vessel discharge"
+    },
+    "moisture_finished": {
+      "value": 0.45,
+      "unit": "t water/t wet",
+      "basis": "design setpoint for cured, screenable compost"
+    },
+    "vessel_weeks": {
+      "value": 4,
+      "unit": "weeks",
+      "basis": "design choice: mean in-vessel retention"
+    },
+    "curing_weeks": {
+      "value": 8,
+      "unit": "weeks",
+      "basis": "design choice: covered curing"
+    },
+    "deg_fw_vessel": {
+      "value": 0.5,
+      "unit": "fraction of initial DM",
+      "basis": "assumption: food/green DM degraded in active phase"
+    },
+    "deg_fw_curing": {
+      "value": 0.15,
+      "unit": "fraction of initial DM",
+      "basis": "assumption: further food/green DM degraded in curing (total 65 %)"
+    },
+    "deg_chip_vessel": {
+      "value": 0.1,
+      "unit": "fraction of initial DM",
+      "basis": "assumption: wood degrades slowly"
+    },
+    "deg_chip_curing": {
+      "value": 0.05,
+      "unit": "fraction of initial DM",
+      "basis": "assumption"
+    },
+    "n_loss_vessel": {
+      "value": 0.25,
+      "unit": "fraction of initial N",
+      "basis": "assumption: gaseous N loss in active phase, typical 15-40 %"
+    },
+    "n_loss_curing": {
+      "value": 0.05,
+      "unit": "fraction of initial N",
+      "basis": "assumption"
+    },
+    "overs_fraction_of_chip_dm": {
+      "value": 0.35,
+      "unit": "fraction",
+      "basis": "assumption: share of remaining wood retained on 10 mm screen and recycled"
+    },
+    "chip_order_up_to_t": {
+      "value": 0.2,
+      "unit": "t",
+      "basis": "design choice: fresh-chip store topped up every 4 weeks (~6 weeks of use)"
+    },
+    "chip_delivery_interval_weeks": {
+      "value": 4,
+      "unit": "weeks",
+      "basis": "design choice"
+    },
+    "compost_application_interval_weeks": {
+      "value": 4,
+      "unit": "weeks",
+      "basis": "design choice: top-dress beds every 4 weeks (year-round growing season)"
+    },
+    "bed_area_m2": {
+      "value": 300.0,
+      "unit": "m2",
+      "basis": "assumption: 300 m2 growing beds of the 560 m2 roof; rest paths, seating, access, compost yard"
+    },
+    "stoich_O2_per_dm": {
+      "value": 1.1840878253361293,
+      "unit": "t O2/t DM degraded",
+      "basis": "C6H10O5 + 6 O2 -> 6 CO2 + 5 H2O (cellulose surrogate)"
+    },
+    "stoich_CO2_per_dm": {
+      "value": 1.6285555692611324,
+      "unit": "t CO2/t DM degraded",
+      "basis": "same stoichiometry"
+    },
+    "stoich_H2O_per_dm": {
+      "value": 0.555532256074997,
+      "unit": "t H2O/t DM degraded",
+      "basis": "same stoichiometry, closed by mass"
+    },
+    "electricity_fan_W": {
+      "value": 40.0,
+      "unit": "W",
+      "basis": "assumption: continuous exhaust fan through biofilter"
+    },
+    "electricity_drive_kW": {
+      "value": 0.37,
+      "unit": "kW",
+      "basis": "assumption: drum drive motor"
+    },
+    "electricity_drive_h_per_day": {
+      "value": 1.0,
+      "unit": "h/day",
+      "basis": "assumption: intermittent rotation"
+    },
+    "biofilter_media_t": {
+      "value": 0.15,
+      "unit": "t",
+      "basis": "assumption: ~0.3 m3 wood-chip/compost media, installed before the period, not replaced in period"
+    }
+  },
+  "capacities": {
+    "composter": {
+      "gross_m3": 1.6,
+      "working_fill": 0.7,
+      "bulk_density_t_m3": 0.6,
+      "tare_t": 0.5,
+      "footprint_m2": 2.88
+    },
+    "curing-bays": {
+      "gross_m3": 2.4,
+      "working_fill": 0.85,
+      "bulk_density_t_m3": 0.5,
+      "tare_t": 0.12,
+      "footprint_m2": 3.0
+    },
+    "bulking-store": {
+      "gross_m3": 1.2,
+      "working_fill": 0.9,
+      "bulk_density_t_m3": 0.25,
+      "tare_t": 0.05,
+      "footprint_m2": 1.2
+    },
+    "compost-store": {
+      "gross_m3": 0.75,
+      "working_fill": 0.9,
+      "bulk_density_t_m3": 0.6,
+      "tare_t": 0.04,
+      "footprint_m2": 1.0
+    },
+    "receiving": {
+      "gross_m3": 0.24,
+      "working_fill": 0.85,
+      "bulk_density_t_m3": 0.6,
+      "tare_t": 0.06,
+      "footprint_m2": 3.0
+    },
+    "biofilter": {
+      "footprint_m2": 1.0
+    },
+    "screen": {
+      "footprint_m2": 1.5
+    },
+    "yard_circulation_m2": 8.0,
+    "yard_area_limit_fraction_of_site": 0.05,
+    "peaking_factor": 1.25,
+    "assumed_roof_allowable_load_kPa": 4.8,
+    "bed_application_cap_kg_m2_yr": 10.0,
+    "available_N_cap_g_m2_yr": 20.0,
+    "first_year_N_mineralisation_fraction": 0.15
+  },
+  "stocks": {
+    "rgw-stk-receiving-mass": {
+      "asset": "rgw-receiving",
+      "system": "waste",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-receiving-n": {
+      "asset": "rgw-receiving",
+      "system": "nitrogen",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-bulking-store-mass": {
+      "asset": "rgw-bulking-store",
+      "system": "waste",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-bulking-store-n": {
+      "asset": "rgw-bulking-store",
+      "system": "nitrogen",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-composter-mass": {
+      "asset": "rgw-composter",
+      "system": "waste",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-composter-n": {
+      "asset": "rgw-composter",
+      "system": "nitrogen",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-curing-bays-mass": {
+      "asset": "rgw-curing-bays",
+      "system": "waste",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-curing-bays-n": {
+      "asset": "rgw-curing-bays",
+      "system": "nitrogen",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-compost-store-mass": {
+      "asset": "rgw-compost-store",
+      "system": "waste",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-compost-store-n": {
+      "asset": "rgw-compost-store",
+      "system": "nitrogen",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-beds-mass": {
+      "asset": "rgw-beds",
+      "system": "waste",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-beds-n": {
+      "asset": "rgw-beds",
+      "system": "nitrogen",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "calculated (design_calc.py)"
+    },
+    "rgw-stk-biofilter-media": {
+      "asset": "rgw-biofilter",
+      "system": "waste",
+      "openingAt": "start of week 1",
+      "closingAt": "end of week 52",
+      "basis": "assumption; media not replaced in period"
+    }
+  },
+  "flows": {
+    "rgw-flw-w-cafe-a-receiving-food": {
+      "source": "rgw-cafe-a",
+      "target": "rgw-receiving",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "design intake x assumed equal split"
+    },
+    "rgw-flw-w-cafe-a-receiving-contam": {
+      "source": "rgw-cafe-a",
+      "target": "rgw-receiving",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "assumed 2 % of delivered mass"
+    },
+    "rgw-flw-n-cafe-a-receiving-food": {
+      "source": "rgw-cafe-a",
+      "target": "rgw-receiving",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-cafe-b-receiving-food": {
+      "source": "rgw-cafe-b",
+      "target": "rgw-receiving",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "design intake x assumed equal split"
+    },
+    "rgw-flw-w-cafe-b-receiving-contam": {
+      "source": "rgw-cafe-b",
+      "target": "rgw-receiving",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "assumed 2 % of delivered mass"
+    },
+    "rgw-flw-n-cafe-b-receiving-food": {
+      "source": "rgw-cafe-b",
+      "target": "rgw-receiving",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-cafe-c-receiving-food": {
+      "source": "rgw-cafe-c",
+      "target": "rgw-receiving",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "design intake x assumed equal split"
+    },
+    "rgw-flw-w-cafe-c-receiving-contam": {
+      "source": "rgw-cafe-c",
+      "target": "rgw-receiving",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "assumed 2 % of delivered mass"
+    },
+    "rgw-flw-n-cafe-c-receiving-food": {
+      "source": "rgw-cafe-c",
+      "target": "rgw-receiving",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-receiving-landfill-contam": {
+      "source": "rgw-receiving",
+      "target": "rgw-landfill",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-receiving-landfill-food": {
+      "source": "rgw-receiving",
+      "target": "rgw-landfill",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-receiving-landfill-food": {
+      "source": "rgw-receiving",
+      "target": "rgw-landfill",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-receiving-composter-food": {
+      "source": "rgw-receiving",
+      "target": "rgw-composter",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-receiving-composter-food": {
+      "source": "rgw-receiving",
+      "target": "rgw-composter",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-beds-composter-residue": {
+      "source": "rgw-beds",
+      "target": "rgw-composter",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "assumed 1.0 kg/m2/yr x 300 m2"
+    },
+    "rgw-flw-n-beds-composter-residue": {
+      "source": "rgw-beds",
+      "target": "rgw-composter",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-chip-depot-bulking-store-chips": {
+      "source": "rgw-chip-depot",
+      "target": "rgw-bulking-store",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-chip-depot-bulking-store-chips": {
+      "source": "rgw-chip-depot",
+      "target": "rgw-bulking-store",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-bulking-store-composter-chips": {
+      "source": "rgw-bulking-store",
+      "target": "rgw-composter",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-bulking-store-composter-overs": {
+      "source": "rgw-bulking-store",
+      "target": "rgw-composter",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-bulking-store-composter-chips": {
+      "source": "rgw-bulking-store",
+      "target": "rgw-composter",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-bulking-store-composter-overs": {
+      "source": "rgw-bulking-store",
+      "target": "rgw-composter",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-composter-biofilter-co2": {
+      "source": "rgw-composter",
+      "target": "rgw-biofilter",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-composter-biofilter-vapour": {
+      "source": "rgw-composter",
+      "target": "rgw-biofilter",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated by water-balance closure to the discharge moisture setpoint"
+    },
+    "rgw-flw-n-composter-biofilter-ngas": {
+      "source": "rgw-composter",
+      "target": "rgw-biofilter",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-composter-curing-bays-compost": {
+      "source": "rgw-composter",
+      "target": "rgw-curing-bays",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-composter-curing-bays-compost": {
+      "source": "rgw-composter",
+      "target": "rgw-curing-bays",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-curing-bays-screen-compost": {
+      "source": "rgw-curing-bays",
+      "target": "rgw-screen",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-curing-bays-screen-compost": {
+      "source": "rgw-curing-bays",
+      "target": "rgw-screen",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-screen-bulking-store-overs": {
+      "source": "rgw-screen",
+      "target": "rgw-bulking-store",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-screen-bulking-store-overs": {
+      "source": "rgw-screen",
+      "target": "rgw-bulking-store",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-screen-compost-store-fines": {
+      "source": "rgw-screen",
+      "target": "rgw-compost-store",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-screen-compost-store-fines": {
+      "source": "rgw-screen",
+      "target": "rgw-compost-store",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-w-compost-store-beds-compost": {
+      "source": "rgw-compost-store",
+      "target": "rgw-beds",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-n-compost-store-beds-compost": {
+      "source": "rgw-compost-store",
+      "target": "rgw-beds",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-flw-e-building-panel-composter-power": {
+      "source": "rgw-building-panel",
+      "target": "rgw-composter",
+      "system": "electricity",
+      "period": "52 weeks (accounting period)",
+      "basis": "assumed 40 W fan continuous + 0.37 kW drive 1 h/day, 364 days"
+    }
+  },
+  "exchanges": {
+    "rgw-exc-composter-heat": {
+      "asset": "rgw-composter",
+      "direction": "outflow",
+      "system": "electricity",
+      "period": "52 weeks (accounting period)",
+      "basis": "all electricity ends as heat (no electrical storage)"
+    },
+    "rgw-exc-composter-o2": {
+      "asset": "rgw-composter",
+      "direction": "inflow",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-exc-biofilter-co2": {
+      "asset": "rgw-biofilter",
+      "direction": "outflow",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-exc-biofilter-vapour": {
+      "asset": "rgw-biofilter",
+      "direction": "outflow",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-exc-biofilter-ngas": {
+      "asset": "rgw-biofilter",
+      "direction": "outflow",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-exc-curing-bays-o2": {
+      "asset": "rgw-curing-bays",
+      "direction": "inflow",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-exc-curing-bays-co2": {
+      "asset": "rgw-curing-bays",
+      "direction": "outflow",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-exc-curing-bays-vapour": {
+      "asset": "rgw-curing-bays",
+      "direction": "outflow",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated by water-balance closure to the finished moisture setpoint"
+    },
+    "rgw-exc-curing-bays-ngas": {
+      "asset": "rgw-curing-bays",
+      "direction": "outflow",
+      "system": "nitrogen",
+      "period": "52 weeks (accounting period)",
+      "basis": "calculated (design_calc.py weekly simulation)"
+    },
+    "rgw-exc-beds-growth": {
+      "asset": "rgw-beds",
+      "direction": "inflow",
+      "system": "waste",
+      "period": "52 weeks (accounting period)",
+      "basis": "set equal to garden residue mass (assumption)"
+    }
+  },
+  "graphValues": {
+    "stocks": {
+      "rgw-stk-receiving-mass": {
+        "opening": 0.0,
+        "closing": 0.025966,
+        "unit": "t"
+      },
+      "rgw-stk-receiving-n": {
+        "opening": 0.0,
+        "closing": 0.1947,
+        "unit": "kg"
+      },
+      "rgw-stk-bulking-store-mass": {
+        "opening": 0.0,
+        "closing": 0.117097,
+        "unit": "t"
+      },
+      "rgw-stk-bulking-store-n": {
+        "opening": 0.0,
+        "closing": 0.2697,
+        "unit": "kg"
+      },
+      "rgw-stk-composter-mass": {
+        "opening": 0.0,
+        "closing": 0.322127,
+        "unit": "t"
+      },
+      "rgw-stk-composter-n": {
+        "opening": 0.0,
+        "closing": 2.0694,
+        "unit": "kg"
+      },
+      "rgw-stk-curing-bays-mass": {
+        "opening": 0.0,
+        "closing": 0.568081,
+        "unit": "t"
+      },
+      "rgw-stk-curing-bays-n": {
+        "opening": 0.0,
+        "closing": 4.5921,
+        "unit": "kg"
+      },
+      "rgw-stk-compost-store-mass": {
+        "opening": 0.0,
+        "closing": 0.086415,
+        "unit": "t"
+      },
+      "rgw-stk-compost-store-n": {
+        "opening": 0.0,
+        "closing": 1.0539,
+        "unit": "kg"
+      },
+      "rgw-stk-beds-mass": {
+        "opening": 0.0,
+        "closing": 1.62704,
+        "unit": "t"
+      },
+      "rgw-stk-beds-n": {
+        "opening": 0.0,
+        "closing": 19.1499,
+        "unit": "kg"
+      },
+      "rgw-stk-biofilter-media": {
+        "opening": 0.15,
+        "closing": 0.15,
+        "unit": "t"
+      }
+    },
+    "flows": {
+      "rgw-flw-w-cafe-a-receiving-food": {
+        "value": 1.583333,
+        "unit": "t/year"
+      },
+      "rgw-flw-w-cafe-a-receiving-contam": {
+        "value": 0.032313,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-cafe-a-receiving-food": {
+        "value": 11.875,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-cafe-b-receiving-food": {
+        "value": 1.583333,
+        "unit": "t/year"
+      },
+      "rgw-flw-w-cafe-b-receiving-contam": {
+        "value": 0.032313,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-cafe-b-receiving-food": {
+        "value": 11.875,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-cafe-c-receiving-food": {
+        "value": 1.583333,
+        "unit": "t/year"
+      },
+      "rgw-flw-w-cafe-c-receiving-contam": {
+        "value": 0.032313,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-cafe-c-receiving-food": {
+        "value": 11.875,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-receiving-landfill-contam": {
+        "value": 0.096939,
+        "unit": "t/year"
+      },
+      "rgw-flw-w-receiving-landfill-food": {
+        "value": 0.024235,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-receiving-landfill-food": {
+        "value": 0.1818,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-receiving-composter-food": {
+        "value": 4.6998,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-receiving-composter-food": {
+        "value": 35.2485,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-beds-composter-residue": {
+        "value": 0.3,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-beds-composter-residue": {
+        "value": 1.2,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-chip-depot-bulking-store-chips": {
+        "value": 1.452802,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-chip-depot-bulking-store-chips": {
+        "value": 3.4867,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-bulking-store-composter-chips": {
+        "value": 1.35079,
+        "unit": "t/year"
+      },
+      "rgw-flw-w-bulking-store-composter-overs": {
+        "value": 0.574366,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-bulking-store-composter-chips": {
+        "value": 3.2419,
+        "unit": "kg/year"
+      },
+      "rgw-flw-n-bulking-store-composter-overs": {
+        "value": 0.9477,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-composter-biofilter-co2": {
+        "value": 1.197052,
+        "unit": "t/year"
+      },
+      "rgw-flw-w-composter-biofilter-vapour": {
+        "value": 2.357837,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-composter-biofilter-ngas": {
+        "value": 9.8639,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-composter-curing-bays-compost": {
+        "value": 3.918291,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-composter-curing-bays-compost": {
+        "value": 28.7048,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-curing-bays-screen-compost": {
+        "value": 2.302906,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-curing-bays-screen-compost": {
+        "value": 22.3764,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-screen-bulking-store-overs": {
+        "value": 0.589451,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-screen-bulking-store-overs": {
+        "value": 0.9726,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-screen-compost-store-fines": {
+        "value": 1.713455,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-screen-compost-store-fines": {
+        "value": 21.4038,
+        "unit": "kg/year"
+      },
+      "rgw-flw-w-compost-store-beds-compost": {
+        "value": 1.62704,
+        "unit": "t/year"
+      },
+      "rgw-flw-n-compost-store-beds-compost": {
+        "value": 20.3499,
+        "unit": "kg/year"
+      },
+      "rgw-flw-e-building-panel-composter-power": {
+        "value": 484.12,
+        "unit": "kWh/year"
+      }
+    },
+    "exchanges": {
+      "rgw-exc-composter-heat": {
+        "value": 484.12,
+        "unit": "kWh/year",
+        "direction": "outflow"
+      },
+      "rgw-exc-composter-o2": {
+        "value": 0.87035,
+        "unit": "t/year",
+        "direction": "inflow"
+      },
+      "rgw-exc-biofilter-co2": {
+        "value": 1.197052,
+        "unit": "t/year",
+        "direction": "outflow"
+      },
+      "rgw-exc-biofilter-vapour": {
+        "value": 2.357837,
+        "unit": "t/year",
+        "direction": "outflow"
+      },
+      "rgw-exc-biofilter-ngas": {
+        "value": 9.8639,
+        "unit": "kg/year",
+        "direction": "outflow"
+      },
+      "rgw-exc-curing-bays-o2": {
+        "value": 0.257837,
+        "unit": "t/year",
+        "direction": "inflow"
+      },
+      "rgw-exc-curing-bays-co2": {
+        "value": 0.354621,
+        "unit": "t/year",
+        "direction": "outflow"
+      },
+      "rgw-exc-curing-bays-vapour": {
+        "value": 0.95052,
+        "unit": "t/year",
+        "direction": "outflow"
+      },
+      "rgw-exc-curing-bays-ngas": {
+        "value": 1.7363,
+        "unit": "kg/year",
+        "direction": "outflow"
+      },
+      "rgw-exc-beds-growth": {
+        "value": 0.3,
+        "unit": "t/year",
+        "direction": "inflow"
+      }
+    }
+  },
+  "recipe": {
+    "weeks": 52,
+    "moisture_min": 0.62,
+    "moisture_max": 0.62,
+    "CN_min": 30.41,
+    "CN_max": 32.18,
+    "weekly_batch_mass_t_mean": 0.133172
+  },
+  "projections": {
+    "note": "Year-2 (steady-state) values from the same simulation. Not in graph.json: the model carries one period (schema limitation SL-1).",
+    "peak_stock_t_year2": {
+      "receiving": 0.025966,
+      "bulking": 0.190594,
+      "composter": 0.404448,
+      "curing": 0.568162,
+      "store": 0.129641,
+      "beds": 3.874088
+    },
+    "peak_stock_t_year1": {
+      "receiving": 0.025966,
+      "bulking": 0.190586,
+      "composter": 0.404438,
+      "curing": 0.568081,
+      "store": 0.129566,
+      "beds": 1.62704
+    },
+    "year2_flows_t_per_year": {
+      "beds_growth": 0.3,
+      "beds_to_comp": 0.3,
+      "bulk_chips": 1.273747,
+      "bulk_overs": 0.784563,
+      "cafe0_contam": 0.032313,
+      "cafe0_food": 1.583333,
+      "cafe1_contam": 0.032313,
+      "cafe1_food": 1.583333,
+      "cafe2_contam": 0.032313,
+      "cafe2_food": 1.583333,
+      "chips_in": 1.273755,
+      "comp_CO2": 1.247101,
+      "comp_Ngas": 0.0,
+      "comp_O2": 0.90674,
+      "comp_to_cur": 4.280389,
+      "comp_vap": 2.46332,
+      "cur_CO2": 0.421373,
+      "cur_Ngas": 0.0,
+      "cur_O2": 0.306371,
+      "cur_to_screen": 3.031627,
+      "cur_vap": 1.13368,
+      "recv_to_comp": 4.725765,
+      "reject_contam": 0.096939,
+      "reject_food": 0.024235,
+      "screen_fines": 2.24706,
+      "screen_overs": 0.784567,
+      "store_to_beds": 2.247048
+    },
+    "year2_flows_kgN_per_year": {
+      "beds_to_comp": 1.2,
+      "bulk_chips": 3.057,
+      "bulk_overs": 1.2945,
+      "cafe0_food": 11.875,
+      "cafe1_food": 11.875,
+      "cafe2_food": 11.875,
+      "chips_in": 3.057,
+      "comp_Ngas": 10.2487,
+      "comp_to_cur": 30.7461,
+      "cur_Ngas": 2.0497,
+      "cur_to_screen": 28.6962,
+      "recv_to_comp": 35.4432,
+      "reject_food": 0.1818,
+      "screen_fines": 27.4017,
+      "screen_overs": 1.2945,
+      "store_to_beds": 27.4017
+    },
+    "year2_closing_stock_t": {
+      "receiving": 0.025966,
+      "bulking": 0.117109,
+      "composter": 0.322132,
+      "curing": 0.568162,
+      "store": 0.086428,
+      "beds": 3.874088
+    }
+  },
+  "unresolved": [
+    {
+      "id": "UNR-1",
+      "asset": "rgw-beds",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "In-bed mineralisation of applied compost (CO2, water) after application",
+      "unit": "t/year",
+      "reason": "No site soil data or decay model; bed stock is reported as cumulative as-applied mass. Bed balance is complete only on that basis."
+    },
+    {
+      "id": "UNR-2",
+      "asset": "rgw-beds",
+      "direction": "outflow",
+      "system": "nitrogen",
+      "quantity": "Nitrogen exported in harvested crops, leached to roof drainage or denitrified",
+      "unit": "kg/year",
+      "reason": "Crop plan, irrigation and drainage data not given; bed N stock is net N added by the waste system, not soil N. N-loading check is partial."
+    },
+    {
+      "id": "UNR-3",
+      "asset": "rgw-cafe-a, rgw-cafe-b, rgw-cafe-c",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Cafe food waste not captured by this system (still to general waste)",
+      "unit": "t/year",
+      "reason": "Total cafe generation not given; supply of 4.75 t/year is assumed available, not verified."
+    },
+    {
+      "id": "UNR-4",
+      "asset": "rgw-composter, rgw-curing-bays",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Methane and nitrous oxide share of gaseous losses",
+      "unit": "t/year",
+      "reason": "Gas speciation not modelled; carbon loss is booked entirely as CO2 and N loss as total N."
+    },
+    {
+      "id": "UNR-5",
+      "asset": "rgw-site",
+      "direction": "n/a",
+      "system": "structure",
+      "quantity": "Allowable superimposed load of the roof slab under the compost yard",
+      "unit": "kPa",
+      "reason": "No structural data; 4.8 kPa assumed. Structural check is provisional until an engineer confirms."
+    },
+    {
+      "id": "UNR-6",
+      "asset": "rgw-receiving",
+      "direction": "inflow",
+      "system": "transport",
+      "quantity": "Energy and labour for hand-cart/cargo-bike collection and lift trips",
+      "unit": "kWh/year, h/year",
+      "reason": "Cafe distances and building access not given."
+    },
+    {
+      "id": "UNR-7",
+      "asset": "rgw-composter",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Leachate export",
+      "unit": "t/year",
+      "reason": "Design returns drum condensate/leachate to the feed (closed sump), so net export is taken as none by design; not quantified separately from the vessel stock."
+    }
+  ],
+  "schemaLimitations": [
+    {
+      "id": "SL-1",
+      "limitation": "Model has one period per boundary and no time series; start-up vs steady-state years and weekly peaks cannot be stored in the graph.",
+      "handling": "Year 1 exported; year-2 values and peaks in ledger.projections."
+    },
+    {
+      "id": "SL-2",
+      "limitation": "Stock and flow records have no fields for composition (moisture, C, N fractions), capacity, evidence or uncertainty.",
+      "handling": "Recorded in ledger.assumptions and ledger.capacities; nitrogen exported as its own system."
+    },
+    {
+      "id": "SL-3",
+      "limitation": "Stock records carry no system field; nitrogen stocks sit beside mass stocks on the same twin.",
+      "handling": "ledger.stocks maps each stockId to its system and unit."
+    }
+  ]
+}
