@@ -1,0 +1,5056 @@
+{
+ "title": "Garden lake shoreline - habitat system: quantity ledger",
+ "boundary": {
+  "id": "gls-hab-boundary",
+  "period": "2027-01-01/2036-12-31",
+  "openingTime": "2027-01-01",
+  "closingTime": "2036-12-31",
+  "years": [
+   2027,
+   2028,
+   2029,
+   2030,
+   2031,
+   2032,
+   2033,
+   2034,
+   2035,
+   2036
+  ]
+ },
+ "conventions": {
+  "flowValue": "Graph flow and exchange values are mean annual rates over the 10-year period. periodTotal = meanAnnual x 10. Stock change over the period = sum of period totals in, less out.",
+  "phasing": "One third of every shoreline type is built at the end of 2027, 2028 and 2029 and planted the following spring. A reach counts as untreated for the whole of its construction year.",
+  "finalYear": "finalYear is the 2036 rate, when every reach is at least 7 years old; KPIs compare it with the pre-project baseline."
+ },
+ "requestedSystem": {
+  "habitat": {
+   "flowUnit": "ha/year",
+   "stockUnit": "ha",
+   "flowToStockFactor": 10.0
+  }
+ },
+ "systemUnits": {
+  "soil": {
+   "flowUnit": "t/year",
+   "stockUnit": "t",
+   "flowToStockFactor": 10.0
+  },
+  "phosphorus": {
+   "flowUnit": "kg/year",
+   "stockUnit": "kg",
+   "flowToStockFactor": 10.0
+  },
+  "water": {
+   "flowUnit": "m3/year",
+   "stockUnit": "m3",
+   "flowToStockFactor": 10.0
+  },
+  "biomass": {
+   "flowUnit": "t DM/year",
+   "stockUnit": "t DM",
+   "flowToStockFactor": 10.0
+  },
+  "plants": {
+   "flowUnit": "plants/year",
+   "stockUnit": "plants",
+   "flowToStockFactor": 10.0
+  },
+  "seed": {
+   "flowUnit": "kg seed/year",
+   "stockUnit": "kg seed",
+   "flowToStockFactor": 10.0
+  },
+  "stone": {
+   "flowUnit": "t stone/year",
+   "stockUnit": "t stone",
+   "flowToStockFactor": 10.0
+  },
+  "coir": {
+   "flowUnit": "t coir/year",
+   "stockUnit": "t coir",
+   "flowToStockFactor": 10.0
+  }
+ },
+ "unitMappings": [
+  "Soil is dry mass; 1 m3 of bank soil or placed fill = 1.4 t (A-05).",
+  "Phosphorus moves with soil at 0.6 kg/t (topsoil), 0.3 kg/t (subsoil), 0.45 kg/t (lift blend) and 0.356 kg/t (whole 1.6 m bank face).",
+  "Runoff carries 80 g of suspended solids and 0.30 g of P per m3 (A-10).",
+  "Habitat is plan area. 1 m of Type A shoreline = 10 m2 buffer + 6.4 m2 slope + 4.8 m2 shelf + 5 m2 aquatic bed."
+ ],
+ "inputs": [
+  {
+   "id": "G-01",
+   "kind": "given",
+   "parameters": {
+    "lake_area_ha": 24.0
+   },
+   "statement": "Lake area 24 ha",
+   "basis": "Brief"
+  },
+  {
+   "id": "G-02",
+   "kind": "given",
+   "parameters": {
+    "shoreline_m": 9200.0
+   },
+   "statement": "Shoreline length 9.2 km",
+   "basis": "Brief"
+  },
+  {
+   "id": "G-03",
+   "kind": "given",
+   "parameters": null,
+   "statement": "Humid continental climate; banks are old turf grass, badly eroded, almost vertical and over 1.5 m high; lakes have poor water quality and poor aquatic habitat",
+   "basis": "Brief"
+  },
+  {
+   "id": "A-01",
+   "kind": "assumption",
+   "parameters": {
+    "bank_height_m": 1.6
+   },
+   "statement": "Bank height 1.6 m above normal water level",
+   "basis": "Brief gives \"over 1.5 m\". Verify by topographic survey."
+  },
+  {
+   "id": "A-02",
+   "kind": "assumption",
+   "parameters": {
+    "mean_depth_m": 1.8
+   },
+   "statement": "Mean lake depth 1.8 m, so 432,000 m3 at normal level",
+   "basis": "Typical of constructed ornamental lakes. Verify by bathymetric survey."
+  },
+  {
+   "id": "A-03",
+   "kind": "assumption",
+   "parameters": {
+    "toe_depth_m": 0.5,
+    "bed_slope": 0.1
+   },
+   "statement": "Water is 0.5 m deep at the foot of the bank and the bed falls at 1 in 10",
+   "basis": "Sets the shelf fill. Verify by bathymetric survey; tested at 0.3 and 0.8 m."
+  },
+  {
+   "id": "A-04",
+   "kind": "assumption",
+   "parameters": {
+    "recession_m_yr": 0.06
+   },
+   "statement": "Banks recede 0.06 m/yr on the full 9.2 km",
+   "basis": "Lower end of the \"severe\" lateral recession class (0.06-0.15 m/yr) used in bank-erosion inventories, chosen because garden lakes have short fetch. Verify with erosion pins or historic air photos; tested at 0.03 and 0.10."
+  },
+  {
+   "id": "A-05",
+   "kind": "assumption",
+   "parameters": {
+    "bulk_density_t_m3": 1.4,
+    "deposit_density_t_m3": 1.2
+   },
+   "statement": "Dry bulk density 1.4 t/m3 for bank soil and placed fill, 1.2 t/m3 for new lake-bed deposit; no net bulking of fill",
+   "basis": "Typical loam values. Verify by soil cores."
+  },
+  {
+   "id": "A-06",
+   "kind": "assumption",
+   "parameters": {
+    "fine_fraction": 0.5,
+    "p_on_fines": 0.8
+   },
+   "statement": "Half of eroded soil is silt and clay that stays in suspension; it carries 80% of the eroded phosphorus",
+   "basis": "Loam texture; phosphorus is enriched on fines. Verify by particle-size and P analysis."
+  },
+  {
+   "id": "A-07",
+   "kind": "assumption",
+   "parameters": {
+    "p_topsoil_kg_t": 0.6,
+    "p_subsoil_kg_t": 0.3,
+    "topsoil_depth_m": 0.3
+   },
+   "statement": "Total P 0.6 kg/t in the top 0.3 m and 0.3 kg/t below",
+   "basis": "Fertilised turf topsoil and unfertilised subsoil. Verify by soil testing; tested at half these values."
+  },
+  {
+   "id": "A-08",
+   "kind": "assumption",
+   "parameters": {
+    "precip_m": 0.9,
+    "lake_evap_m": 0.7
+   },
+   "statement": "Precipitation 900 mm/yr and open-water evaporation 700 mm/yr",
+   "basis": "Mid-range humid continental values. Replace with the local climate normal."
+  },
+  {
+   "id": "A-09",
+   "kind": "assumption",
+   "parameters": {
+    "catchment_ha": 120.0,
+    "riparian_strip_m": 30.0,
+    "runoff_coeff": 0.25
+   },
+   "statement": "120 ha of garden drains to the lakes (five times the lake area) with runoff coefficient 0.25; the 30 m of land nearest the bank drains as sheet flow and the rest through storm drains",
+   "basis": "No catchment data in the brief. Verify by drainage survey; tested at 60 and 240 ha."
+  },
+  {
+   "id": "A-10",
+   "kind": "assumption",
+   "parameters": {
+    "emc_tp_mg_l": 0.3,
+    "emc_tss_mg_l": 80.0
+   },
+   "statement": "Runoff carries 0.30 mg/L total P and 80 mg/L suspended solids",
+   "basis": "Typical event-mean concentrations for managed parkland. Verify by storm sampling."
+  },
+  {
+   "id": "A-11",
+   "kind": "assumption",
+   "parameters": {
+    "atm_p_kg_ha_yr": 0.3
+   },
+   "statement": "Atmospheric P deposition 0.3 kg/ha/yr on open water",
+   "basis": "Mid-range literature value."
+  },
+  {
+   "id": "A-12",
+   "kind": "assumption",
+   "parameters": {
+    "v_p_m_yr": 10.0
+   },
+   "statement": "Apparent P settling velocity 10 m/yr in open water (Vollenweider-type first-order model)",
+   "basis": "Standard empirical value; tested at 5 and 20 m/yr. Internal loading is not represented (U-02)."
+  },
+  {
+   "id": "A-13",
+   "kind": "assumption",
+   "parameters": {
+    "v_s_m_yr": 65.0
+   },
+   "statement": "Net fine-sediment settling velocity 65 m/yr, net of resuspension",
+   "basis": "Gives a trap efficiency near 0.98, as the Brune curve gives for a capacity-inflow ratio near 1."
+  },
+  {
+   "id": "A-14",
+   "kind": "assumption",
+   "parameters": {
+    "k_wetland_m_yr": 12.0,
+    "pocket_tss_removal": 0.7
+   },
+   "statement": "Emergent marsh removes P at an areal first-order rate of 12 m/yr on established cover; pockets remove 70% of suspended solids from the flow they treat",
+   "basis": "Central value of the k-C treatment-wetland model for total P; at 30 ug/L this is about 0.4 g P/m2/yr."
+  },
+  {
+   "id": "A-15",
+   "kind": "assumption",
+   "parameters": {
+    "land_water_mm": {
+     "turf": {
+      "et": 600,
+      "ro": 160,
+      "seep": 140
+     },
+     "native": {
+      "et": 680,
+      "ro": 40,
+      "seep": 180
+     },
+     "stone": {
+      "et": 300,
+      "ro": 500,
+      "seep": 100
+     }
+    }
+   },
+   "statement": "Rain on corridor land is split into evapotranspiration, surface runoff and seepage: turf 600/160/140 mm, native vegetation 680/40/180 mm, stone edge 300/500/100 mm",
+   "basis": "Judgment values that close the annual water balance at 900 mm."
+  },
+  {
+   "id": "A-16",
+   "kind": "assumption",
+   "parameters": {
+    "pocket_treated_frac": 0.8,
+    "pocket_count": 20
+   },
+   "statement": "80% of annual storm-drain volume passes through the pockets (large storms bypass); 20 outfalls assumed",
+   "basis": "Outfall number and positions are unknown (U-08)."
+  },
+  {
+   "id": "A-17",
+   "kind": "assumption",
+   "parameters": {
+    "fill_loss": 0.005
+   },
+   "statement": "0.5% of in-water fill is lost as turbidity during placement behind silt curtains",
+   "basis": "Judgment value. Verify by turbidity monitoring during works."
+  },
+  {
+   "id": "A-18",
+   "kind": "assumption",
+   "parameters": {
+    "resid": {
+     "A": 0.05,
+     "B": 0.05,
+     "C": 0.02
+    },
+    "estab": {
+     "A": {
+      "1": 0.3,
+      "2": 0.15
+     },
+     "B": {
+      "1": 0.3,
+      "2": 0.15
+     },
+     "C": {
+      "1": 0.05
+     }
+    }
+   },
+   "statement": "Treated banks erode at 30% of the baseline rate in their first year, 15% in the second, then 5% (Types A and B) or 2% (Type C)",
+   "basis": "Performance target for vegetated bioengineered banks; the erosion result follows directly from it. Verify with erosion pins; tested at 15%."
+  },
+  {
+   "id": "A-19",
+   "kind": "assumption",
+   "parameters": {
+    "trap_tss": {
+     "A": 0.75,
+     "B": 0.5
+    },
+    "trap_tp": {
+     "A": 0.5,
+     "B": 0.3
+    },
+    "buffer_infil": {
+     "A": 0.3,
+     "B": 0.15
+    },
+    "trap_age": {
+     "1": 0.5,
+     "2": 0.8
+    }
+   },
+   "statement": "The Type A buffer removes 75% of suspended solids and 50% of P from sheet flow and infiltrates 30% of it; the Type B strip removes 50% and 30% and infiltrates 15%; removal reaches 50% and 80% of these values in years 1 and 2",
+   "basis": "Mid-range of vegetated buffer studies for widths of 10 m and 3 m."
+  },
+  {
+   "id": "A-20",
+   "kind": "assumption",
+   "parameters": {
+    "cover_age": {
+     "1": 0.3,
+     "2": 0.6
+    },
+    "cover_full": 0.85
+   },
+   "statement": "Emergent cover reaches 30%, 60% and 85% of the planted area in years 1, 2 and 3 onward",
+   "basis": "Plug planting at 2.5 per m2 with herbivore exclosures. Verify by cover monitoring."
+  },
+  {
+   "id": "A-21",
+   "kind": "assumption",
+   "parameters": {
+    "biomass_t_ha": {
+     "turf": 6.0,
+     "buffer": 16.0,
+     "slope": 14.0,
+     "shelf": 20.0,
+     "pocket": 20.0,
+     "sav": 1.5,
+     "bankB": 14.0
+    },
+    "biomass_years": 5
+   },
+   "statement": "Standing live biomass (shoots and roots) at maturity: turf 6, buffer 16, slope 14, marsh 20, aquatic bed 1.5, Type B 14 t dry matter per ha, reached linearly in 5 years",
+   "basis": "Order-of-magnitude literature values."
+  },
+  {
+   "id": "A-22",
+   "kind": "assumption",
+   "parameters": {
+    "mortality": 0.2,
+    "replacement": 0.1
+   },
+   "statement": "20% of installed plants die in the first season; half of the losses are replanted a year later",
+   "basis": "Common contract allowance."
+  },
+  {
+   "id": "A-23",
+   "kind": "assumption",
+   "parameters": {
+    "coir_life_yr": 5
+   },
+   "statement": "Coir products biodegrade linearly over 5 years",
+   "basis": "Typical service life 4-6 years."
+  },
+  {
+   "id": "A-24",
+   "kind": "assumption",
+   "parameters": {
+    "design_wind_m_s": 20.0,
+    "fetch_m": 500.0,
+    "coir_wave_limit_m": 0.3
+   },
+   "statement": "Design wind 20 m/s over a fetch of at most 500 m; coir-log toes are suited to waves below 0.3 m",
+   "basis": "Fetch is unknown (U-08); the mean lake width is about 52 m."
+  },
+  {
+   "id": "D-01",
+   "kind": "design decision",
+   "parameters": {
+    "frac_A": 0.65,
+    "frac_B": 0.25,
+    "frac_C": 0.1
+   },
+   "statement": "Shoreline typology by length: 65% Type A (full naturalised section), 25% Type B (bioengineered bank where paths, trees or structures leave under 17 m of room), 10% Type C (public access edge)",
+   "basis": "Shares depend on a constraints survey (U-08)."
+  },
+  {
+   "id": "D-02",
+   "kind": "design decision",
+   "parameters": {
+    "slope_A": 4.0
+   },
+   "statement": "Type A banks are laid back to 4 horizontal : 1 vertical",
+   "basis": "Selected in the option sweep; safe for the public without a guard rail and stable under vegetation."
+  },
+  {
+   "id": "D-03",
+   "kind": "design decision",
+   "parameters": {
+    "slope_BC": 2.0
+   },
+   "statement": "Type B soil lifts and Type C ledges rise at 2:1 overall",
+   "basis": "Limits land take where space is tight."
+  },
+  {
+   "id": "D-04",
+   "kind": "design decision",
+   "parameters": {
+    "buffer_A_m": 10.0,
+    "buffer_B_m": 3.0
+   },
+   "statement": "Native buffer 10 m wide behind Type A slopes and 3 m behind Type B banks",
+   "basis": "10 m is the usual minimum for pollutant removal; with the slope the vegetated width is 16.4 m."
+  },
+  {
+   "id": "D-05",
+   "kind": "design decision",
+   "parameters": {
+    "shelf_edge_depth_m": 0.3,
+    "shelf_outer_slope": 3.0
+   },
+   "statement": "Emergent shelf falls from the waterline to 0.3 m deep at its coir-log edge, then drops at 3:1 to the bed; its width is solved from the cut-fill balance",
+   "basis": "Shelf width result: see results.json geometry.W."
+  },
+  {
+   "id": "D-06",
+   "kind": "design decision",
+   "parameters": {
+    "sav_width_m": 5.0
+   },
+   "statement": "Submerged planting band 5 m wide lakeward of the shelf edge",
+   "basis": "Covers the shelf face and bed to about 1.3 m deep."
+  },
+  {
+   "id": "D-07",
+   "kind": "design decision",
+   "parameters": {
+    "pocket_area_ha": 1.0,
+    "pocket_fill_m": 1.0
+   },
+   "statement": "Outfall wetland pockets totalling 1.0 ha, built as widened shelf sections with a low berm so drain flow runs through marsh; mean fill 1.0 m",
+   "basis": "Selected in the option sweep."
+  },
+  {
+   "id": "D-08",
+   "kind": "design decision",
+   "parameters": {
+    "topsoil_respread_m": 0.15
+   },
+   "statement": "0.15 m of stripped topsoil is respread on the regraded slope; no topsoil is placed in water",
+   "basis": "Revision made after the phosphorus check."
+  },
+  {
+   "id": "D-09",
+   "kind": "design decision",
+   "parameters": {
+    "lift_soil_m3_m": 1.2,
+    "backfill_C_m3_m": 0.3
+   },
+   "statement": "Type B lifts hold 1.2 m3 of soil per metre (half topsoil, half subsoil); Type C ledges have 0.3 m3/m of subsoil backfill",
+   "basis": ""
+  },
+  {
+   "id": "D-10",
+   "kind": "design decision",
+   "parameters": {
+    "stone_toe_t_m": 0.9,
+    "stone_ledge_t_m": 3.0
+   },
+   "statement": "Stone toe 0.9 t/m on Type B; ledge stone 3 t/m on Type C",
+   "basis": ""
+  },
+  {
+   "id": "D-11",
+   "kind": "design decision",
+   "parameters": {
+    "reef_spacing_m": 200.0,
+    "reef_t": 10.2,
+    "log_spacing_m": 50.0,
+    "log_cluster_t": 0.75
+   },
+   "statement": "One gravel-cobble spawning bed (10.2 t) per 200 m and one anchored log cluster (0.75 t dry matter) per 50 m of Type A shoreline",
+   "basis": ""
+  },
+  {
+   "id": "D-12",
+   "kind": "design decision",
+   "parameters": {
+    "mow_ag_t_ha": 5.0,
+    "mow_share": 0.3333333333333333,
+    "mow_from_age": 3
+   },
+   "statement": "One third of the buffer is mown and the cut removed each year from the third year, 5 t dry matter per ha mown",
+   "basis": "Rotational management keeps refuge for wildlife."
+  },
+  {
+   "id": "D-13",
+   "kind": "design decision",
+   "parameters": {
+    "plants_m2": {
+     "buffer": 0.25,
+     "slope": 1.0,
+     "shelf": 2.5,
+     "pocket": 2.5,
+     "sav": 0.15,
+     "bankB": 2.0
+    },
+    "shrubs_ha": 400.0,
+    "trees_ha": 40.0,
+    "live_stakes_m": 3.0,
+    "seed_kg_ha": 12.0
+   },
+   "statement": "Plant densities per m2: buffer 0.25 plugs plus 400 shrubs and 40 trees per ha; slope 1.0; marsh 2.5; aquatic bed 0.15; Type B 2.0 plus 3 live stakes per m. Seed 12 kg/ha on buffer, slope and Type B",
+   "basis": "Species must be local-ecotype natives chosen by a local ecologist (U-09)."
+  },
+  {
+   "id": "D-14",
+   "kind": "design decision",
+   "parameters": {
+    "coir_log_kg_m": 12.0,
+    "coir_blanket_kg_m2": 0.7,
+    "coir_lift_kg_m": 6.0
+   },
+   "statement": "Coir log 12 kg/m at the shelf and pocket edges, blanket 0.7 kg/m2 on the slope, lift fabric 6 kg/m on Type B",
+   "basis": ""
+  }
+ ],
+ "twins": {
+  "gls-hab-site": {
+   "role": "Process",
+   "name": "Public garden lake shoreline corridor (24 ha of lakes and 9.2 km of shoreline)",
+   "insideBoundary": true,
+   "status": "existing"
+  },
+  "gls-hab-turf": {
+   "role": "Input",
+   "name": "Existing eroding turf-grass banks, 9.2 km, near vertical, 1.6 m high",
+   "insideBoundary": true,
+   "status": "existing"
+  },
+  "gls-hab-lake": {
+   "role": "Process",
+   "name": "Existing garden lakes, 24 ha",
+   "insideBoundary": true,
+   "status": "existing"
+  },
+  "gls-hab-typeA": {
+   "role": "Process",
+   "name": "Type A naturalised shoreline reaches, 5.98 km (buffer, slope, shelf, aquatic bed)",
+   "insideBoundary": true,
+   "status": "proposed"
+  },
+  "gls-hab-buffer": {
+   "role": "Process",
+   "name": "Upland native buffer, 10 m wide, Type A reaches",
+   "insideBoundary": true,
+   "status": "proposed"
+  },
+  "gls-hab-slope": {
+   "role": "Process",
+   "name": "Regraded 4:1 wet-meadow bank slopes with coir blanket, Type A reaches",
+   "insideBoundary": true,
+   "status": "proposed"
+  },
+  "gls-hab-shelf": {
+   "role": "Process",
+   "name": "Emergent marsh shelf with coir-log toe, Type A reaches",
+   "insideBoundary": true,
+   "status": "proposed"
+  },
+  "gls-hab-sav": {
+   "role": "Process",
+   "name": "Submerged aquatic bed with log clusters and spawning gravel, Type A reaches",
+   "insideBoundary": true,
+   "status": "proposed"
+  },
+  "gls-hab-pocket": {
+   "role": "Process",
+   "name": "Outfall wetland pockets at storm-drain outlets, 1.0 ha in total",
+   "insideBoundary": true,
+   "status": "proposed"
+  },
+  "gls-hab-bankB": {
+   "role": "Process",
+   "name": "Type B bioengineered banks, 2.3 km: stone toe, coir soil lifts, 3 m native strip",
+   "insideBoundary": true,
+   "status": "proposed"
+  },
+  "gls-hab-edgeC": {
+   "role": "Process",
+   "name": "Type C public access edges, 0.92 km: stone ledges and overlooks",
+   "insideBoundary": true,
+   "status": "proposed"
+  },
+  "gls-hab-catch": {
+   "role": "Input",
+   "name": "Garden catchment landscape and storm drains draining to the lakes",
+   "insideBoundary": false,
+   "status": "existing"
+  },
+  "gls-hab-nursery": {
+   "role": "Input",
+   "name": "Native plant nursery (local-ecotype plugs, shrubs, trees and seed)",
+   "insideBoundary": false,
+   "status": "supplier or receiver"
+  },
+  "gls-hab-quarry": {
+   "role": "Input",
+   "name": "Stone quarry supplying toe stone, ledge stone and gravel",
+   "insideBoundary": false,
+   "status": "supplier or receiver"
+  },
+  "gls-hab-coir": {
+   "role": "Input",
+   "name": "Erosion-control fibre supplier (coir logs, blankets and fabric)",
+   "insideBoundary": false,
+   "status": "supplier or receiver"
+  },
+  "gls-hab-yard": {
+   "role": "Process",
+   "name": "Garden green-waste and wood yard (receives mowings, supplies salvaged logs)",
+   "insideBoundary": false,
+   "status": "existing"
+  },
+  "gls-hab-reuse": {
+   "role": "Output",
+   "name": "Garden soil reuse area for surplus topsoil and subsoil",
+   "insideBoundary": false,
+   "status": "supplier or receiver"
+  },
+  "gls-hab-down": {
+   "role": "Output",
+   "name": "Downstream watercourse receiving the lake outflow",
+   "insideBoundary": false,
+   "status": "existing"
+  }
+ },
+ "stocks": {
+  "S-hab-turf": {
+   "twin": "gls-hab-turf",
+   "system": "habitat",
+   "quantityName": "Mown turf-grass bank strip (non-native)",
+   "unit": "ha",
+   "opening": 11.638,
+   "closing": 0.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "corridor land to be converted plus land lost to recession"
+  },
+  "S-hab-lake": {
+   "twin": "gls-hab-lake",
+   "system": "habitat",
+   "quantityName": "Unvegetated open water and bare lake bed",
+   "unit": "ha",
+   "opening": 24.0,
+   "closing": 17.25,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "given 24 ha; assumed unvegetated at opening (poor aquatic habitat)"
+  },
+  "S-hab-buffer": {
+   "twin": "gls-hab-buffer",
+   "system": "habitat",
+   "quantityName": "Native upland buffer (prairie-savanna-shrub mosaic)",
+   "unit": "ha",
+   "opening": 0.0,
+   "closing": 5.98,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "built area; counted from the end of the construction year"
+  },
+  "S-hab-slope": {
+   "twin": "gls-hab-slope",
+   "system": "habitat",
+   "quantityName": "Native wet-meadow and sedge bank slope",
+   "unit": "ha",
+   "opening": 0.0,
+   "closing": 3.8272,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "built area; counted from the end of the construction year"
+  },
+  "S-hab-shelf": {
+   "twin": "gls-hab-shelf",
+   "system": "habitat",
+   "quantityName": "Emergent marsh shelf",
+   "unit": "ha",
+   "opening": 0.0,
+   "closing": 2.8704,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "built area; counted from the end of the construction year"
+  },
+  "S-hab-sav": {
+   "twin": "gls-hab-sav",
+   "system": "habitat",
+   "quantityName": "Submerged and floating-leaved aquatic bed",
+   "unit": "ha",
+   "opening": 0.0,
+   "closing": 2.99,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "built area; counted from the end of the construction year"
+  },
+  "S-hab-pocket": {
+   "twin": "gls-hab-pocket",
+   "system": "habitat",
+   "quantityName": "Emergent wetland pockets at storm outfalls",
+   "unit": "ha",
+   "opening": 0.0,
+   "closing": 1.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "built area; counted from the end of the construction year"
+  },
+  "S-hab-bankB": {
+   "twin": "gls-hab-bankB",
+   "system": "habitat",
+   "quantityName": "Vegetated soil-lift bank and native strip",
+   "unit": "ha",
+   "opening": 0.0,
+   "closing": 1.426,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "built area; counted from the end of the construction year"
+  },
+  "S-hab-edgeC": {
+   "twin": "gls-hab-edgeC",
+   "system": "habitat",
+   "quantityName": "Stone-ledge public access edge (built, not counted as native habitat)",
+   "unit": "ha",
+   "opening": 0.0,
+   "closing": 0.2944,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "built area; counted from the end of the construction year"
+  },
+  "S-soil-turf-prism": {
+   "twin": "gls-hab-turf",
+   "system": "soil",
+   "quantityName": "Bank soil in the excavation prism and in the strip eroded before treatment",
+   "unit": "t",
+   "opening": 69412.95367144106,
+   "closing": 0.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "section geometry x length x density, plus pre-treatment erosion"
+  },
+  "S-soil-shelf-fill": {
+   "twin": "gls-hab-shelf",
+   "system": "soil",
+   "quantityName": "Subsoil fill in place under the emergent shelf",
+   "unit": "t",
+   "opening": 0.0,
+   "closing": 31844.935199999996,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "placed less placement loss"
+  },
+  "S-soil-pocket": {
+   "twin": "gls-hab-pocket",
+   "system": "soil",
+   "quantityName": "Pocket fill in place plus sediment trapped from storm drains",
+   "unit": "t",
+   "opening": 0.0,
+   "closing": 13997.991616,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "placed less loss plus trapped"
+  },
+  "S-soil-slope-topsoil": {
+   "twin": "gls-hab-slope",
+   "system": "soil",
+   "quantityName": "Respread topsoil on the regraded slope",
+   "unit": "t",
+   "opening": 0.0,
+   "closing": 7681.689671441052,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "respread less residual erosion"
+  },
+  "S-soil-buffer-trapped": {
+   "twin": "gls-hab-buffer",
+   "system": "soil",
+   "quantityName": "Sediment trapped in the native buffer since 2027",
+   "unit": "t",
+   "opening": 0.0,
+   "closing": 17.679869999999998,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "A-19"
+  },
+  "S-soil-bankB": {
+   "twin": "gls-hab-bankB",
+   "system": "soil",
+   "quantityName": "Soil in coir lifts plus sediment trapped by the native strip",
+   "unit": "t",
+   "opening": 0.0,
+   "closing": 3636.6932999999995,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "D-09, A-18, A-19"
+  },
+  "S-soil-edgeC": {
+   "twin": "gls-hab-edgeC",
+   "system": "soil",
+   "quantityName": "Backfill behind stone ledges",
+   "unit": "t",
+   "opening": 0.0,
+   "closing": 362.90688,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "D-09, A-18"
+  },
+  "S-soil-lake-suspended": {
+   "twin": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Fine sediment suspended in the lake water",
+   "unit": "t",
+   "opening": 17.326670224637333,
+   "closing": 0.948812155045528,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    19.387890635370272,
+    14.852164634872977,
+    9.799527829791732,
+    2.6468932881723486,
+    1.4298048524537879,
+    0.9493457815369368,
+    0.9492116868651127,
+    0.9490785095907495,
+    0.9489453323181388,
+    0.948812155045528
+   ],
+   "insideBoundary": true,
+   "basis": "opening = pre-project steady state; closing from simulation"
+  },
+  "S-soil-lake-bed": {
+   "twin": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Sediment deposited on the lake bed since 2027-01-01",
+   "unit": "t",
+   "opening": 0.0,
+   "closing": 3657.3643774958596,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    1316.3442213073395,
+    2341.8335261563457,
+    3013.0235451989192,
+    3219.0227088107204,
+    3324.2431254034946,
+    3391.2433323768237,
+    3457.7735943297625,
+    3524.3038553851293,
+    3590.834116440494,
+    3657.364377495859
+   ],
+   "insideBoundary": true,
+   "basis": "legacy bed sediment is unresolved (U-03); only new deposit is counted"
+  },
+  "S-p-turf-prism": {
+   "twin": "gls-hab-turf",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in bank soil to be excavated or eroded before treatment",
+   "unit": "kg",
+   "opening": 26509.762101432316,
+   "closing": 0.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "soil prism mass x P content by layer"
+  },
+  "S-p-shelf": {
+   "twin": "gls-hab-shelf",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in shelf fill and retained by the marsh",
+   "unit": "kg",
+   "opening": 0.0,
+   "closing": 9636.580560989807,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "fill P less loss plus retention"
+  },
+  "S-p-pocket": {
+   "twin": "gls-hab-pocket",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in pocket fill and retained from storm-drain flow",
+   "unit": "kg",
+   "opening": 0.0,
+   "closing": 4344.166958245316,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "fill P less loss plus retention"
+  },
+  "S-p-slope": {
+   "twin": "gls-hab-slope",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in respread slope topsoil",
+   "unit": "kg",
+   "opening": 0.0,
+   "closing": 4609.013802864631,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "topsoil P less residual erosion"
+  },
+  "S-p-buffer": {
+   "twin": "gls-hab-buffer",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus retained from sheet flow by the buffer since 2027",
+   "unit": "kg",
+   "opening": 0.0,
+   "closing": 44.19967499999999,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "A-19"
+  },
+  "S-p-bankB": {
+   "twin": "gls-hab-bankB",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in lift soil and retained by the native strip",
+   "unit": "kg",
+   "opening": 0.0,
+   "closing": 1644.6719249999996,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "D-09, A-18, A-19"
+  },
+  "S-p-edgeC": {
+   "twin": "gls-hab-edgeC",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in backfill behind stone ledges",
+   "unit": "kg",
+   "opening": 0.0,
+   "closing": 108.872064,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "D-09, A-18"
+  },
+  "S-p-lake-water": {
+   "twin": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Total phosphorus in the lake water column",
+   "unit": "kg",
+   "opening": 69.1404880791772,
+   "closing": 11.782048825469742,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    72.41754486245713,
+    59.414380716363056,
+    42.785143509330815,
+    21.241077038679798,
+    14.473791423897058,
+    11.790960242714698,
+    11.7870120432916,
+    11.785356335910912,
+    11.783702579860192,
+    11.782048825469742
+   ],
+   "insideBoundary": true,
+   "basis": "opening = pre-project steady state; closing from simulation"
+  },
+  "S-p-lake-bed": {
+   "twin": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus deposited on the lake bed since 2027-01-01",
+   "unit": "kg",
+   "opening": 0.0,
+   "closing": 1819.7527182075505,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    487.60505351309274,
+    905.7258298394261,
+    1210.6824325651335,
+    1368.7328899749587,
+    1464.3121345926738,
+    1537.0554497164414,
+    1607.7310946770745,
+    1678.4049701917418,
+    1749.078844200287,
+    1819.7527182075507
+   ],
+   "insideBoundary": true,
+   "basis": "legacy sediment P is unresolved (U-03)"
+  },
+  "S-w-lake": {
+   "twin": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Water stored in the lakes at normal water level",
+   "unit": "m3",
+   "opening": 432000.0,
+   "closing": 394936.3807330391,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    419564.44127589464,
+    407371.2616488379,
+    395473.33142661984,
+    395301.66545694333,
+    395213.98177644936,
+    395158.14827063825,
+    395102.70638567745,
+    395047.26450146467,
+    394991.8226172519,
+    394936.3807330391
+   ],
+   "insideBoundary": true,
+   "basis": "A-02; reduced by in-water fill, stone and new deposit"
+  },
+  "S-bio-turf": {
+   "twin": "gls-hab-turf",
+   "system": "biomass",
+   "quantityName": "Live turf biomass, shoots and roots",
+   "unit": "t DM",
+   "opening": 69.828,
+   "closing": 0.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "A-21"
+  },
+  "S-bio-buffer": {
+   "twin": "gls-hab-buffer",
+   "system": "biomass",
+   "quantityName": "Live plant biomass, shoots and roots, in native upland buffer",
+   "unit": "t DM",
+   "opening": 0.0,
+   "closing": 95.68,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    6.378666666666667,
+    19.136000000000006,
+    38.272,
+    57.408,
+    76.544,
+    89.30133333333333,
+    95.68,
+    95.68,
+    95.68,
+    95.68
+   ],
+   "insideBoundary": true,
+   "basis": "A-21"
+  },
+  "S-bio-slope": {
+   "twin": "gls-hab-slope",
+   "system": "biomass",
+   "quantityName": "Live plant biomass, shoots and roots, in wet-meadow slope",
+   "unit": "t DM",
+   "opening": 0.0,
+   "closing": 53.580799999999996,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    3.572053333333333,
+    10.716160000000002,
+    21.432319999999997,
+    32.14848,
+    42.864639999999994,
+    50.00874666666666,
+    53.580799999999996,
+    53.580799999999996,
+    53.580799999999996,
+    53.580799999999996
+   ],
+   "insideBoundary": true,
+   "basis": "A-21"
+  },
+  "S-bio-shelf": {
+   "twin": "gls-hab-shelf",
+   "system": "biomass",
+   "quantityName": "Live plant biomass, shoots and roots, in emergent marsh",
+   "unit": "t DM",
+   "opening": 0.0,
+   "closing": 57.408,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    3.8272,
+    11.481600000000002,
+    22.963199999999997,
+    34.4448,
+    45.926399999999994,
+    53.580799999999996,
+    57.408,
+    57.408,
+    57.408,
+    57.408
+   ],
+   "insideBoundary": true,
+   "basis": "A-21"
+  },
+  "S-bio-pocket": {
+   "twin": "gls-hab-pocket",
+   "system": "biomass",
+   "quantityName": "Live plant biomass, shoots and roots, in outfall wetland",
+   "unit": "t DM",
+   "opening": 0.0,
+   "closing": 20.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    1.3333333333333333,
+    4.000000000000001,
+    7.999999999999999,
+    12.0,
+    15.999999999999998,
+    18.666666666666664,
+    20.0,
+    20.0,
+    20.0,
+    20.0
+   ],
+   "insideBoundary": true,
+   "basis": "A-21"
+  },
+  "S-bio-sav": {
+   "twin": "gls-hab-sav",
+   "system": "biomass",
+   "quantityName": "Live plant biomass, shoots and roots, in aquatic bed",
+   "unit": "t DM",
+   "opening": 0.0,
+   "closing": 4.485,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    0.29900000000000004,
+    0.8970000000000002,
+    1.794,
+    2.6910000000000003,
+    3.588,
+    4.186,
+    4.485,
+    4.485,
+    4.485,
+    4.485
+   ],
+   "insideBoundary": true,
+   "basis": "A-21"
+  },
+  "S-bio-bankB": {
+   "twin": "gls-hab-bankB",
+   "system": "biomass",
+   "quantityName": "Live plant biomass, shoots and roots, in vegetated lift bank",
+   "unit": "t DM",
+   "opening": 0.0,
+   "closing": 19.964,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": [
+    1.3309333333333333,
+    3.9928000000000003,
+    7.985599999999999,
+    11.978399999999999,
+    15.971199999999998,
+    18.633066666666664,
+    19.964,
+    19.964,
+    19.964,
+    19.964
+   ],
+   "insideBoundary": true,
+   "basis": "A-21"
+  },
+  "S-bio-sav-wood": {
+   "twin": "gls-hab-sav",
+   "system": "biomass",
+   "quantityName": "Anchored dead wood habitat structures",
+   "unit": "t DM",
+   "opening": 0.0,
+   "closing": 90.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "D-11; decay over 10 years under water neglected"
+  },
+  "S-pl-buffer": {
+   "twin": "gls-hab-buffer",
+   "system": "plants",
+   "quantityName": "Surviving installed native plants in native upland buffer",
+   "unit": "plants",
+   "opening": 0.0,
+   "closing": 15823.080000000002,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less mortality; natural spread is not counted"
+  },
+  "S-pl-slope": {
+   "twin": "gls-hab-slope",
+   "system": "plants",
+   "quantityName": "Surviving installed native plants in wet-meadow slope",
+   "unit": "plants",
+   "opening": 0.0,
+   "closing": 34444.8,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less mortality; natural spread is not counted"
+  },
+  "S-pl-shelf": {
+   "twin": "gls-hab-shelf",
+   "system": "plants",
+   "quantityName": "Surviving installed native plants in emergent marsh",
+   "unit": "plants",
+   "opening": 0.0,
+   "closing": 64584.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less mortality; natural spread is not counted"
+  },
+  "S-pl-pocket": {
+   "twin": "gls-hab-pocket",
+   "system": "plants",
+   "quantityName": "Surviving installed native plants in outfall wetland",
+   "unit": "plants",
+   "opening": 0.0,
+   "closing": 22500.000000000004,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less mortality; natural spread is not counted"
+  },
+  "S-pl-sav": {
+   "twin": "gls-hab-sav",
+   "system": "plants",
+   "quantityName": "Surviving installed native plants in aquatic bed",
+   "unit": "plants",
+   "opening": 0.0,
+   "closing": 4036.5,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less mortality; natural spread is not counted"
+  },
+  "S-pl-bankB": {
+   "twin": "gls-hab-bankB",
+   "system": "plants",
+   "quantityName": "Surviving installed native plants in vegetated lift bank",
+   "unit": "plants",
+   "opening": 0.0,
+   "closing": 31878.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less mortality; natural spread is not counted"
+  },
+  "S-seed-buffer": {
+   "twin": "gls-hab-buffer",
+   "system": "seed",
+   "quantityName": "Native seed sown since 2027 on native upland buffer",
+   "unit": "kg seed",
+   "opening": 0.0,
+   "closing": 71.76,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "cumulative sown mass; germination is not tracked"
+  },
+  "S-seed-slope": {
+   "twin": "gls-hab-slope",
+   "system": "seed",
+   "quantityName": "Native seed sown since 2027 on wet-meadow slope",
+   "unit": "kg seed",
+   "opening": 0.0,
+   "closing": 45.9264,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "cumulative sown mass; germination is not tracked"
+  },
+  "S-seed-bankB": {
+   "twin": "gls-hab-bankB",
+   "system": "seed",
+   "quantityName": "Native seed sown since 2027 on vegetated lift bank",
+   "unit": "kg seed",
+   "opening": 0.0,
+   "closing": 17.112,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "cumulative sown mass; germination is not tracked"
+  },
+  "S-st-bankB": {
+   "twin": "gls-hab-bankB",
+   "system": "stone",
+   "quantityName": "Stone toe in place along Type B banks",
+   "unit": "t stone",
+   "opening": 0.0,
+   "closing": 2070.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "D-10, D-11"
+  },
+  "S-st-edgeC": {
+   "twin": "gls-hab-edgeC",
+   "system": "stone",
+   "quantityName": "Stone ledges in place along Type C edges",
+   "unit": "t stone",
+   "opening": 0.0,
+   "closing": 2760.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "D-10, D-11"
+  },
+  "S-st-sav": {
+   "twin": "gls-hab-sav",
+   "system": "stone",
+   "quantityName": "Gravel and cobble in place as spawning beds",
+   "unit": "t stone",
+   "opening": 0.0,
+   "closing": 306.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "D-10, D-11"
+  },
+  "S-coir-shelf": {
+   "twin": "gls-hab-shelf",
+   "system": "coir",
+   "quantityName": "Coir fibre remaining in emergent marsh",
+   "unit": "t coir",
+   "opening": 0.0,
+   "closing": 0.0,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less biodegraded"
+  },
+  "S-coir-pocket": {
+   "twin": "gls-hab-pocket",
+   "system": "coir",
+   "quantityName": "Coir fibre remaining in outfall wetland",
+   "unit": "t coir",
+   "opening": 0.0,
+   "closing": 1.7763568394002505e-15,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less biodegraded"
+  },
+  "S-coir-slope": {
+   "twin": "gls-hab-slope",
+   "system": "coir",
+   "quantityName": "Coir fibre remaining in wet-meadow slope",
+   "unit": "t coir",
+   "opening": 0.0,
+   "closing": 3.552713678800501e-15,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less biodegraded"
+  },
+  "S-coir-bankB": {
+   "twin": "gls-hab-bankB",
+   "system": "coir",
+   "quantityName": "Coir fibre remaining in vegetated lift bank",
+   "unit": "t coir",
+   "opening": 0.0,
+   "closing": -1.7763568394002505e-15,
+   "openingTime": "2027-01-01",
+   "closingTime": "2036-12-31",
+   "endOfYear": null,
+   "insideBoundary": true,
+   "basis": "installed less biodegraded"
+  }
+ },
+ "flows": {
+  "F-hab-turf-buffer": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-buffer",
+   "system": "habitat",
+   "quantityName": "Turf converted to native upland buffer",
+   "unit": "ha/year",
+   "meanAnnual": 0.5980000000000001,
+   "periodTotal": 5.98,
+   "periodTotalUnit": "ha",
+   "annual": [
+    1.9933333333333334,
+    1.9933333333333334,
+    1.9933333333333336,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-04 width x Type A length, one third per phase"
+  },
+  "F-hab-turf-slope": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-slope",
+   "system": "habitat",
+   "quantityName": "Turf bank regraded to native wet-meadow slope",
+   "unit": "ha/year",
+   "meanAnnual": 0.38271999999999995,
+   "periodTotal": 3.8271999999999995,
+   "periodTotalUnit": "ha",
+   "annual": [
+    1.2757333333333332,
+    1.2757333333333332,
+    1.2757333333333334,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-02 slope footprint x Type A length"
+  },
+  "F-hab-turf-bankB": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-bankB",
+   "system": "habitat",
+   "quantityName": "Turf bank rebuilt as vegetated soil-lift bank with native strip",
+   "unit": "ha/year",
+   "meanAnnual": 0.1426,
+   "periodTotal": 1.426,
+   "periodTotalUnit": "ha",
+   "annual": [
+    0.4753333333333333,
+    0.4753333333333333,
+    0.4753333333333334,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-03, D-04"
+  },
+  "F-hab-turf-edgeC": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-edgeC",
+   "system": "habitat",
+   "quantityName": "Turf bank rebuilt as stone-ledge access edge",
+   "unit": "ha/year",
+   "meanAnnual": 0.02944,
+   "periodTotal": 0.2944,
+   "periodTotalUnit": "ha",
+   "annual": [
+    0.09813333333333332,
+    0.09813333333333332,
+    0.09813333333333334,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-03"
+  },
+  "F-hab-turf-lake": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-lake",
+   "system": "habitat",
+   "quantityName": "Turf land lost to open water by bank recession before treatment",
+   "unit": "ha/year",
+   "meanAnnual": 0.011040000000000001,
+   "periodTotal": 0.11040000000000001,
+   "periodTotalUnit": "ha",
+   "annual": [
+    0.0552,
+    0.036800000000000006,
+    0.018400000000000003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-04 recession x untreated length"
+  },
+  "F-hab-lake-shelf": {
+   "source": "gls-hab-lake",
+   "target": "gls-hab-shelf",
+   "system": "habitat",
+   "quantityName": "Bare littoral bed converted to emergent marsh shelf",
+   "unit": "ha/year",
+   "meanAnnual": 0.28704,
+   "periodTotal": 2.8704,
+   "periodTotalUnit": "ha",
+   "annual": [
+    0.9568,
+    0.9568,
+    0.9568000000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "solved shelf width x Type A length"
+  },
+  "F-hab-lake-sav": {
+   "source": "gls-hab-lake",
+   "target": "gls-hab-sav",
+   "system": "habitat",
+   "quantityName": "Bare littoral bed converted to submerged aquatic bed",
+   "unit": "ha/year",
+   "meanAnnual": 0.29900000000000004,
+   "periodTotal": 2.99,
+   "periodTotalUnit": "ha",
+   "annual": [
+    0.9966666666666667,
+    0.9966666666666667,
+    0.9966666666666668,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-06"
+  },
+  "F-hab-lake-pocket": {
+   "source": "gls-hab-lake",
+   "target": "gls-hab-pocket",
+   "system": "habitat",
+   "quantityName": "Open water at outfalls converted to wetland pockets",
+   "unit": "ha/year",
+   "meanAnnual": 0.1,
+   "periodTotal": 1.0,
+   "periodTotalUnit": "ha",
+   "annual": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.33333333333333337,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-07"
+  },
+  "F-soil-turf-lake-erosion": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Bank soil eroded from untreated turf banks into the lake",
+   "unit": "t/year",
+   "meanAnnual": 247.296,
+   "periodTotal": 2472.96,
+   "periodTotalUnit": "t",
+   "annual": [
+    1236.48,
+    824.32,
+    412.16,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-04, A-05: recession x height x density x untreated length"
+  },
+  "F-soil-turf-shelf-fill": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-shelf",
+   "system": "soil",
+   "quantityName": "Excavated subsoil placed as emergent shelf fill",
+   "unit": "t/year",
+   "meanAnnual": 3200.4959999999996,
+   "periodTotal": 32004.959999999995,
+   "periodTotalUnit": "t",
+   "annual": [
+    10668.319999999998,
+    10668.319999999998,
+    10668.32,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "cut-fill balance, section geometry"
+  },
+  "F-soil-turf-pocket-fill": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-pocket",
+   "system": "soil",
+   "quantityName": "Excavated subsoil placed as outfall wetland pocket fill",
+   "unit": "t/year",
+   "meanAnnual": 1400.0,
+   "periodTotal": 14000.0,
+   "periodTotalUnit": "t",
+   "annual": [
+    4666.666666666666,
+    4666.666666666666,
+    4666.666666666667,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-07"
+  },
+  "F-soil-turf-slope-topsoil": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-slope",
+   "system": "soil",
+   "quantityName": "Stripped topsoil respread on the regraded slope",
+   "unit": "t/year",
+   "meanAnnual": 828.4473671441052,
+   "periodTotal": 8284.473671441052,
+   "periodTotalUnit": "t",
+   "annual": [
+    2761.491223813684,
+    2761.491223813684,
+    2761.4912238136844,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-08"
+  },
+  "F-soil-turf-bankB-lifts": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-bankB",
+   "system": "soil",
+   "quantityName": "Excavated soil wrapped into coir soil lifts",
+   "unit": "t/year",
+   "meanAnnual": 386.4,
+   "periodTotal": 3863.9999999999995,
+   "periodTotalUnit": "t",
+   "annual": [
+    1287.9999999999998,
+    1287.9999999999998,
+    1288.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-09"
+  },
+  "F-soil-turf-edgeC-backfill": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-edgeC",
+   "system": "soil",
+   "quantityName": "Excavated subsoil used as backfill behind stone ledges",
+   "unit": "t/year",
+   "meanAnnual": 38.64,
+   "periodTotal": 386.4,
+   "periodTotalUnit": "t",
+   "annual": [
+    128.79999999999998,
+    128.79999999999998,
+    128.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "D-09"
+  },
+  "F-soil-turf-reuse-topsoil": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-reuse",
+   "system": "soil",
+   "quantityName": "Surplus topsoil hauled to garden soil reuse area",
+   "unit": "t/year",
+   "meanAnnual": 827.2766328558946,
+   "periodTotal": 8272.766328558946,
+   "periodTotalUnit": "t",
+   "annual": [
+    2757.588776186315,
+    2757.588776186315,
+    2757.5887761863155,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "export",
+   "basis": "topsoil is kept out of the water (P control)"
+  },
+  "F-soil-turf-reuse-subsoil": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-reuse",
+   "system": "soil",
+   "quantityName": "Subsoil remainder after rounding the shelf width",
+   "unit": "t/year",
+   "meanAnnual": 12.739367144107236,
+   "periodTotal": 127.39367144107236,
+   "periodTotalUnit": "t",
+   "annual": [
+    42.46455714702412,
+    42.46455714702412,
+    42.464557147024124,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "export",
+   "basis": "cut-fill balance remainder"
+  },
+  "F-soil-shelf-lake-loss": {
+   "source": "gls-hab-shelf",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Shelf fill lost to the lake as turbidity during placement",
+   "unit": "t/year",
+   "meanAnnual": 16.00248,
+   "periodTotal": 160.02479999999997,
+   "periodTotalUnit": "t",
+   "annual": [
+    53.34159999999999,
+    53.34159999999999,
+    53.3416,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-17"
+  },
+  "F-soil-pocket-lake-loss": {
+   "source": "gls-hab-pocket",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Pocket fill lost to the lake as turbidity during placement",
+   "unit": "t/year",
+   "meanAnnual": 7.0,
+   "periodTotal": 70.0,
+   "periodTotalUnit": "t",
+   "annual": [
+    23.333333333333332,
+    23.333333333333332,
+    23.333333333333336,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-17"
+  },
+  "F-soil-slope-lake-erosion": {
+   "source": "gls-hab-slope",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Residual erosion from regraded Type A slopes",
+   "unit": "t/year",
+   "meanAnnual": 60.2784,
+   "periodTotal": 602.784,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    80.37119999999999,
+    120.5568,
+    133.952,
+    66.976,
+    40.18560000000001,
+    40.18560000000001,
+    40.18560000000001,
+    40.18560000000001,
+    40.18560000000001
+   ],
+   "finalYear": 40.18560000000001,
+   "boundaryStatus": "internal",
+   "basis": "A-18"
+  },
+  "F-soil-bankB-lake-erosion": {
+   "source": "gls-hab-bankB",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Residual erosion from Type B soil-lift banks",
+   "unit": "t/year",
+   "meanAnnual": 23.184,
+   "periodTotal": 231.84,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    30.912,
+    46.368,
+    51.519999999999996,
+    25.759999999999998,
+    15.456000000000003,
+    15.456000000000003,
+    15.456000000000003,
+    15.456000000000003,
+    15.456000000000003
+   ],
+   "finalYear": 15.456000000000003,
+   "boundaryStatus": "internal",
+   "basis": "A-18"
+  },
+  "F-soil-edgeC-lake-erosion": {
+   "source": "gls-hab-edgeC",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Residual erosion from Type C stone edges",
+   "unit": "t/year",
+   "meanAnnual": 2.3493120000000003,
+   "periodTotal": 23.49312,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    2.0608,
+    2.88512,
+    3.70944,
+    2.47296,
+    2.47296,
+    2.47296,
+    2.47296,
+    2.47296,
+    2.47296
+   ],
+   "finalYear": 2.47296,
+   "boundaryStatus": "internal",
+   "basis": "A-18"
+  },
+  "F-soil-catch-turf-tss": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-turf",
+   "system": "soil",
+   "quantityName": "Suspended solids in sheet flow reaching untreated turf banks",
+   "unit": "t/year",
+   "meanAnnual": 0.9936000000000001,
+   "periodTotal": 9.936000000000002,
+   "periodTotalUnit": "t",
+   "annual": [
+    4.968,
+    3.3120000000000007,
+    1.6560000000000004,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "A-09, A-10"
+  },
+  "F-soil-turf-lake-tss": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Sheet-flow suspended solids passed over turf banks to the lake",
+   "unit": "t/year",
+   "meanAnnual": 0.9936000000000001,
+   "periodTotal": 9.936000000000002,
+   "periodTotalUnit": "t",
+   "annual": [
+    4.968,
+    3.3120000000000007,
+    1.6560000000000004,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "no trapping credited to mown turf"
+  },
+  "F-soil-catch-buffer-tss": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-buffer",
+   "system": "soil",
+   "quantityName": "Suspended solids in sheet flow reaching the native buffer",
+   "unit": "t/year",
+   "meanAnnual": 2.58336,
+   "periodTotal": 25.8336,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    1.0764,
+    2.1528,
+    3.2292,
+    3.2292,
+    3.2292,
+    3.2292,
+    3.2292,
+    3.2292,
+    3.2292
+   ],
+   "finalYear": 3.2292,
+   "boundaryStatus": "import",
+   "basis": "A-09, A-10"
+  },
+  "F-soil-buffer-slope-tss": {
+   "source": "gls-hab-buffer",
+   "target": "gls-hab-slope",
+   "system": "soil",
+   "quantityName": "Suspended solids not trapped by the buffer",
+   "unit": "t/year",
+   "meanAnnual": 0.8153730000000001,
+   "periodTotal": 8.153730000000001,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    0.67275,
+    1.10331,
+    1.3724100000000004,
+    0.9687600000000005,
+    0.8073000000000001,
+    0.8073000000000001,
+    0.8073000000000001,
+    0.8073000000000001,
+    0.8073000000000001
+   ],
+   "finalYear": 0.8073000000000001,
+   "boundaryStatus": "internal",
+   "basis": "A-19"
+  },
+  "F-soil-slope-lake-tss": {
+   "source": "gls-hab-slope",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Sheet-flow suspended solids passed over the slope to the lake",
+   "unit": "t/year",
+   "meanAnnual": 0.8153730000000001,
+   "periodTotal": 8.153730000000001,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    0.67275,
+    1.10331,
+    1.3724100000000004,
+    0.9687600000000005,
+    0.8073000000000001,
+    0.8073000000000001,
+    0.8073000000000001,
+    0.8073000000000001,
+    0.8073000000000001
+   ],
+   "finalYear": 0.8073000000000001,
+   "boundaryStatus": "internal",
+   "basis": "no trapping credited to the slope"
+  },
+  "F-soil-catch-bankB-tss": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-bankB",
+   "system": "soil",
+   "quantityName": "Suspended solids in sheet flow reaching Type B banks",
+   "unit": "t/year",
+   "meanAnnual": 0.9936,
+   "periodTotal": 9.936,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    0.41400000000000003,
+    0.8280000000000001,
+    1.242,
+    1.242,
+    1.242,
+    1.242,
+    1.242,
+    1.242,
+    1.242
+   ],
+   "finalYear": 1.242,
+   "boundaryStatus": "import",
+   "basis": "A-09, A-10"
+  },
+  "F-soil-bankB-lake-tss": {
+   "source": "gls-hab-bankB",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Suspended solids not trapped by the Type B native strip",
+   "unit": "t/year",
+   "meanAnnual": 0.54027,
+   "periodTotal": 5.4027,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    0.3105,
+    0.5589000000000001,
+    0.7659,
+    0.6624000000000001,
+    0.621,
+    0.621,
+    0.621,
+    0.621,
+    0.621
+   ],
+   "finalYear": 0.621,
+   "boundaryStatus": "internal",
+   "basis": "A-19"
+  },
+  "F-soil-catch-edgeC-tss": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-edgeC",
+   "system": "soil",
+   "quantityName": "Suspended solids in sheet flow reaching Type C edges",
+   "unit": "t/year",
+   "meanAnnual": 0.39744,
+   "periodTotal": 3.9744,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    0.16560000000000002,
+    0.33120000000000005,
+    0.4968,
+    0.4968,
+    0.4968,
+    0.4968,
+    0.4968,
+    0.4968,
+    0.4968
+   ],
+   "finalYear": 0.4968,
+   "boundaryStatus": "import",
+   "basis": "A-09, A-10"
+  },
+  "F-soil-edgeC-lake-tss": {
+   "source": "gls-hab-edgeC",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Sheet-flow suspended solids passed over stone edges to the lake",
+   "unit": "t/year",
+   "meanAnnual": 0.39744,
+   "periodTotal": 3.9744,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    0.16560000000000002,
+    0.33120000000000005,
+    0.4968,
+    0.4968,
+    0.4968,
+    0.4968,
+    0.4968,
+    0.4968,
+    0.4968
+   ],
+   "finalYear": 0.4968,
+   "boundaryStatus": "internal",
+   "basis": "no trapping"
+  },
+  "F-soil-catch-pocket-tss": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-pocket",
+   "system": "soil",
+   "quantityName": "Suspended solids in storm-drain flow entering wetland pockets",
+   "unit": "t/year",
+   "meanAnnual": 10.644480000000001,
+   "periodTotal": 106.44480000000001,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    4.4352,
+    8.8704,
+    13.305600000000002,
+    13.305600000000002,
+    13.305600000000002,
+    13.305600000000002,
+    13.305600000000002,
+    13.305600000000002,
+    13.305600000000002
+   ],
+   "finalYear": 13.305600000000002,
+   "boundaryStatus": "import",
+   "basis": "A-10, A-16"
+  },
+  "F-soil-pocket-lake-tss": {
+   "source": "gls-hab-pocket",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Suspended solids passing the wetland pockets",
+   "unit": "t/year",
+   "meanAnnual": 3.845318400000001,
+   "periodTotal": 38.45318400000001,
+   "periodTotalUnit": "t",
+   "annual": [
+    0.0,
+    2.88288,
+    4.834368,
+    6.1649280000000015,
+    4.612608000000002,
+    3.9916800000000006,
+    3.9916800000000006,
+    3.9916800000000006,
+    3.9916800000000006,
+    3.9916800000000006
+   ],
+   "finalYear": 3.9916800000000006,
+   "boundaryStatus": "internal",
+   "basis": "A-14"
+  },
+  "F-soil-catch-lake-tss": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-lake",
+   "system": "soil",
+   "quantityName": "Suspended solids in storm-drain flow entering the lake untreated",
+   "unit": "t/year",
+   "meanAnnual": 5.98752,
+   "periodTotal": 59.8752,
+   "periodTotalUnit": "t",
+   "annual": [
+    16.632,
+    12.196800000000001,
+    7.7616000000000005,
+    3.3263999999999996,
+    3.3263999999999996,
+    3.3263999999999996,
+    3.3263999999999996,
+    3.3263999999999996,
+    3.3263999999999996,
+    3.3263999999999996
+   ],
+   "finalYear": 3.3263999999999996,
+   "boundaryStatus": "import",
+   "basis": "A-10"
+  },
+  "F-soil-lake-down": {
+   "source": "gls-hab-lake",
+   "target": "gls-hab-down",
+   "system": "soil",
+   "quantityName": "Suspended sediment leaving through the lake outlet",
+   "unit": "t/year",
+   "meanAnnual": 4.5910614573732484,
+   "periodTotal": 45.91061457373249,
+   "periodTotalUnit": "t",
+   "annual": [
+    16.349491615261,
+    12.925884484824527,
+    8.752849095840759,
+    2.4613489298184317,
+    1.2725998429442291,
+    0.8379920975876285,
+    0.8276121417328902,
+    0.8276121219076986,
+    0.8276121219076608,
+    0.8276121219076608
+   ],
+   "finalYear": 0.8276121219076608,
+   "boundaryStatus": "export",
+   "basis": "first-order lake model, A-13"
+  },
+  "F-p-turf-lake-erosion": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in bank soil eroded from untreated turf banks",
+   "unit": "kg/year",
+   "meanAnnual": 88.09920000000001,
+   "periodTotal": 880.9920000000001,
+   "periodTotalUnit": "kg",
+   "annual": [
+    440.49600000000004,
+    293.66400000000004,
+    146.83200000000002,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-07 profile-weighted P content"
+  },
+  "F-p-turf-shelf-fill": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-shelf",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in subsoil placed as shelf fill",
+   "unit": "kg/year",
+   "meanAnnual": 960.1487999999997,
+   "periodTotal": 9601.487999999998,
+   "periodTotalUnit": "kg",
+   "annual": [
+    3200.495999999999,
+    3200.495999999999,
+    3200.4959999999996,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-07"
+  },
+  "F-p-turf-pocket-fill": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-pocket",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in subsoil placed as pocket fill",
+   "unit": "kg/year",
+   "meanAnnual": 420.0,
+   "periodTotal": 4200.0,
+   "periodTotalUnit": "kg",
+   "annual": [
+    1399.9999999999998,
+    1399.9999999999998,
+    1400.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-07"
+  },
+  "F-p-turf-slope-topsoil": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-slope",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in topsoil respread on the slope",
+   "unit": "kg/year",
+   "meanAnnual": 497.06842028646315,
+   "periodTotal": 4970.6842028646315,
+   "periodTotalUnit": "kg",
+   "annual": [
+    1656.8947342882104,
+    1656.8947342882104,
+    1656.8947342882107,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-07"
+  },
+  "F-p-turf-bankB-lifts": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-bankB",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in soil wrapped into coir lifts",
+   "unit": "kg/year",
+   "meanAnnual": 173.87999999999994,
+   "periodTotal": 1738.7999999999995,
+   "periodTotalUnit": "kg",
+   "annual": [
+    579.5999999999998,
+    579.5999999999998,
+    579.5999999999999,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-07"
+  },
+  "F-p-turf-edgeC-backfill": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-edgeC",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in backfill behind stone ledges",
+   "unit": "kg/year",
+   "meanAnnual": 11.591999999999999,
+   "periodTotal": 115.91999999999999,
+   "periodTotalUnit": "kg",
+   "annual": [
+    38.63999999999999,
+    38.63999999999999,
+    38.64,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-07"
+  },
+  "F-p-turf-reuse-topsoil": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-reuse",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in surplus topsoil hauled to the reuse area",
+   "unit": "kg/year",
+   "meanAnnual": 496.3659797135368,
+   "periodTotal": 4963.659797135368,
+   "periodTotalUnit": "kg",
+   "annual": [
+    1654.553265711789,
+    1654.553265711789,
+    1654.5532657117892,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "export",
+   "basis": "A-07"
+  },
+  "F-p-turf-reuse-subsoil": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-reuse",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in surplus subsoil hauled to the reuse area",
+   "unit": "kg/year",
+   "meanAnnual": 3.8218101432321703,
+   "periodTotal": 38.2181014323217,
+   "periodTotalUnit": "kg",
+   "annual": [
+    12.739367144107234,
+    12.739367144107234,
+    12.739367144107236,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "export",
+   "basis": "A-07"
+  },
+  "F-p-shelf-lake-loss": {
+   "source": "gls-hab-shelf",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in shelf fill lost during placement",
+   "unit": "kg/year",
+   "meanAnnual": 4.800744,
+   "periodTotal": 48.007439999999995,
+   "periodTotalUnit": "kg",
+   "annual": [
+    16.00248,
+    16.00248,
+    16.00248,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-17"
+  },
+  "F-p-pocket-lake-loss": {
+   "source": "gls-hab-pocket",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in pocket fill lost during placement",
+   "unit": "kg/year",
+   "meanAnnual": 2.1,
+   "periodTotal": 21.0,
+   "periodTotalUnit": "kg",
+   "annual": [
+    6.999999999999999,
+    6.999999999999999,
+    7.000000000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-17"
+  },
+  "F-p-slope-lake-erosion": {
+   "source": "gls-hab-slope",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in residual erosion from Type A slopes",
+   "unit": "kg/year",
+   "meanAnnual": 36.16704,
+   "periodTotal": 361.67040000000003,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    48.22271999999999,
+    72.33408,
+    80.3712,
+    40.1856,
+    24.111360000000005,
+    24.111360000000005,
+    24.111360000000005,
+    24.111360000000005,
+    24.111360000000005
+   ],
+   "finalYear": 24.111360000000005,
+   "boundaryStatus": "internal",
+   "basis": "A-18"
+  },
+  "F-p-bankB-lake-erosion": {
+   "source": "gls-hab-bankB",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in residual erosion from Type B banks",
+   "unit": "kg/year",
+   "meanAnnual": 10.4328,
+   "periodTotal": 104.328,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    13.910399999999997,
+    20.8656,
+    23.183999999999997,
+    11.591999999999999,
+    6.9552000000000005,
+    6.9552000000000005,
+    6.9552000000000005,
+    6.9552000000000005,
+    6.9552000000000005
+   ],
+   "finalYear": 6.9552000000000005,
+   "boundaryStatus": "internal",
+   "basis": "A-18"
+  },
+  "F-p-edgeC-lake-erosion": {
+   "source": "gls-hab-edgeC",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in residual erosion from Type C edges",
+   "unit": "kg/year",
+   "meanAnnual": 0.7047936,
+   "periodTotal": 7.047936,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    0.61824,
+    0.865536,
+    1.1128319999999998,
+    0.741888,
+    0.741888,
+    0.741888,
+    0.741888,
+    0.741888,
+    0.741888
+   ],
+   "finalYear": 0.741888,
+   "boundaryStatus": "internal",
+   "basis": "A-18"
+  },
+  "F-p-catch-turf": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-turf",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in sheet flow reaching untreated turf banks",
+   "unit": "kg/year",
+   "meanAnnual": 3.7260000000000004,
+   "periodTotal": 37.260000000000005,
+   "periodTotalUnit": "kg",
+   "annual": [
+    18.63,
+    12.420000000000002,
+    6.210000000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "A-10"
+  },
+  "F-p-turf-lake-runoff": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Sheet-flow phosphorus passed over turf banks to the lake",
+   "unit": "kg/year",
+   "meanAnnual": 3.7260000000000004,
+   "periodTotal": 37.260000000000005,
+   "periodTotalUnit": "kg",
+   "annual": [
+    18.63,
+    12.420000000000002,
+    6.210000000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "no retention credited"
+  },
+  "F-p-catch-buffer": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-buffer",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in sheet flow reaching the native buffer",
+   "unit": "kg/year",
+   "meanAnnual": 9.6876,
+   "periodTotal": 96.87599999999999,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    4.036499999999999,
+    8.072999999999999,
+    12.109499999999999,
+    12.109499999999999,
+    12.109499999999999,
+    12.109499999999999,
+    12.109499999999999,
+    12.109499999999999,
+    12.109499999999999
+   ],
+   "finalYear": 12.109499999999999,
+   "boundaryStatus": "import",
+   "basis": "A-10"
+  },
+  "F-p-buffer-slope": {
+   "source": "gls-hab-buffer",
+   "target": "gls-hab-slope",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus not retained by the buffer",
+   "unit": "kg/year",
+   "meanAnnual": 5.2676324999999995,
+   "periodTotal": 52.67632499999999,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    3.0273749999999993,
+    5.449274999999998,
+    7.467524999999999,
+    6.4584,
+    6.054749999999999,
+    6.054749999999999,
+    6.054749999999999,
+    6.054749999999999,
+    6.054749999999999
+   ],
+   "finalYear": 6.054749999999999,
+   "boundaryStatus": "internal",
+   "basis": "A-19"
+  },
+  "F-p-slope-lake-runoff": {
+   "source": "gls-hab-slope",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Sheet-flow phosphorus passed over the slope to the lake",
+   "unit": "kg/year",
+   "meanAnnual": 5.2676324999999995,
+   "periodTotal": 52.67632499999999,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    3.0273749999999993,
+    5.449274999999998,
+    7.467524999999999,
+    6.4584,
+    6.054749999999999,
+    6.054749999999999,
+    6.054749999999999,
+    6.054749999999999,
+    6.054749999999999
+   ],
+   "finalYear": 6.054749999999999,
+   "boundaryStatus": "internal",
+   "basis": "no retention credited"
+  },
+  "F-p-catch-bankB": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-bankB",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in sheet flow reaching Type B banks",
+   "unit": "kg/year",
+   "meanAnnual": 3.726,
+   "periodTotal": 37.26,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    1.5524999999999998,
+    3.1049999999999995,
+    4.6575,
+    4.6575,
+    4.6575,
+    4.6575,
+    4.6575,
+    4.6575,
+    4.6575
+   ],
+   "finalYear": 4.6575,
+   "boundaryStatus": "import",
+   "basis": "A-10"
+  },
+  "F-p-bankB-lake-runoff": {
+   "source": "gls-hab-bankB",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus not retained by the Type B native strip",
+   "unit": "kg/year",
+   "meanAnnual": 2.7060074999999997,
+   "periodTotal": 27.060074999999998,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    1.3196249999999998,
+    2.4995249999999998,
+    3.5862749999999997,
+    3.3533999999999997,
+    3.26025,
+    3.26025,
+    3.26025,
+    3.26025,
+    3.26025
+   ],
+   "finalYear": 3.26025,
+   "boundaryStatus": "internal",
+   "basis": "A-19"
+  },
+  "F-p-catch-edgeC": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-edgeC",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in sheet flow reaching Type C edges",
+   "unit": "kg/year",
+   "meanAnnual": 1.4903999999999997,
+   "periodTotal": 14.903999999999998,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    0.621,
+    1.242,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998
+   ],
+   "finalYear": 1.8629999999999998,
+   "boundaryStatus": "import",
+   "basis": "A-10"
+  },
+  "F-p-edgeC-lake-runoff": {
+   "source": "gls-hab-edgeC",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Sheet-flow phosphorus passed over stone edges to the lake",
+   "unit": "kg/year",
+   "meanAnnual": 1.4903999999999997,
+   "periodTotal": 14.903999999999998,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    0.621,
+    1.242,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998,
+    1.8629999999999998
+   ],
+   "finalYear": 1.8629999999999998,
+   "boundaryStatus": "internal",
+   "basis": "no retention"
+  },
+  "F-p-catch-pocket": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-pocket",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in storm-drain flow entering wetland pockets",
+   "unit": "kg/year",
+   "meanAnnual": 39.916799999999995,
+   "periodTotal": 399.16799999999995,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    16.631999999999998,
+    33.263999999999996,
+    49.895999999999994,
+    49.895999999999994,
+    49.895999999999994,
+    49.895999999999994,
+    49.895999999999994,
+    49.895999999999994,
+    49.895999999999994
+   ],
+   "finalYear": 49.895999999999994,
+   "boundaryStatus": "import",
+   "basis": "A-10, A-16"
+  },
+  "F-p-pocket-lake": {
+   "source": "gls-hab-pocket",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus passing the wetland pockets",
+   "unit": "kg/year",
+   "meanAnnual": 23.40010417546839,
+   "periodTotal": 234.00104175468388,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    13.394957552771281,
+    24.041954453875064,
+    32.75532087494186,
+    28.69693395071698,
+    27.02237498447574,
+    27.02237498447574,
+    27.02237498447574,
+    27.02237498447574,
+    27.02237498447574
+   ],
+   "finalYear": 27.02237498447574,
+   "boundaryStatus": "internal",
+   "basis": "A-14 k-C model"
+  },
+  "F-p-catch-lake": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-lake",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus in storm-drain flow entering the lake untreated",
+   "unit": "kg/year",
+   "meanAnnual": 22.4532,
+   "periodTotal": 224.53199999999998,
+   "periodTotalUnit": "kg",
+   "annual": [
+    62.37,
+    45.738,
+    29.105999999999998,
+    12.473999999999997,
+    12.473999999999997,
+    12.473999999999997,
+    12.473999999999997,
+    12.473999999999997,
+    12.473999999999997,
+    12.473999999999997
+   ],
+   "finalYear": 12.473999999999997,
+   "boundaryStatus": "import",
+   "basis": "A-10"
+  },
+  "F-p-lake-shelf": {
+   "source": "gls-hab-lake",
+   "target": "gls-hab-shelf",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus retained from lake water by the emergent shelf",
+   "unit": "kg/year",
+   "meanAnnual": 8.31000009898097,
+   "periodTotal": 83.1000009898097,
+   "periodTotalUnit": "kg",
+   "annual": [
+    0.0,
+    5.0380700502930384,
+    11.467242024373377,
+    12.340369190392254,
+    10.306002285997273,
+    9.01443469164843,
+    8.733651003355453,
+    8.733410717659348,
+    8.733410513132275,
+    8.733410512958256
+   ],
+   "finalYear": 8.733410512958256,
+   "boundaryStatus": "internal",
+   "basis": "A-14 areal removal on established cover"
+  },
+  "F-p-lake-down": {
+   "source": "gls-hab-lake",
+   "target": "gls-hab-down",
+   "system": "phosphorus",
+   "quantityName": "Phosphorus leaving through the lake outlet",
+   "unit": "kg/year",
+   "meanAnnual": 23.998493781103104,
+   "periodTotal": 239.98493781103105,
+   "periodTotalUnit": "kg",
+   "annual": [
+    60.8163697036273,
+    52.98311532223905,
+    39.85384291082649,
+    21.16739274537552,
+    13.447260661787316,
+    10.607904350242107,
+    10.277475219910393,
+    10.27719245952973,
+    10.27719221884895,
+    10.27719221864417
+   ],
+   "finalYear": 10.27719221864417,
+   "boundaryStatus": "export",
+   "basis": "first-order lake model, A-12"
+  },
+  "F-w-catch-lake": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Storm-drain runoff entering the lake untreated",
+   "unit": "m3/year",
+   "meanAnnual": 74844.0,
+   "periodTotal": 748440.0,
+   "periodTotalUnit": "m3",
+   "annual": [
+    207900.0,
+    152460.0,
+    97020.0,
+    41579.99999999999,
+    41579.99999999999,
+    41579.99999999999,
+    41579.99999999999,
+    41579.99999999999,
+    41579.99999999999,
+    41579.99999999999
+   ],
+   "finalYear": 41579.99999999999,
+   "boundaryStatus": "import",
+   "basis": "A-09"
+  },
+  "F-w-catch-pocket": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-pocket",
+   "system": "water",
+   "quantityName": "Storm-drain runoff routed through wetland pockets",
+   "unit": "m3/year",
+   "meanAnnual": 133056.0,
+   "periodTotal": 1330560.0,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    55440.0,
+    110880.0,
+    166320.0,
+    166320.0,
+    166320.0,
+    166320.0,
+    166320.0,
+    166320.0,
+    166320.0
+   ],
+   "finalYear": 166320.0,
+   "boundaryStatus": "import",
+   "basis": "A-16"
+  },
+  "F-w-pocket-lake": {
+   "source": "gls-hab-pocket",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Storm-drain runoff leaving the wetland pockets",
+   "unit": "m3/year",
+   "meanAnnual": 133056.0,
+   "periodTotal": 1330560.0,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    55440.0,
+    110880.0,
+    166320.0,
+    166320.0,
+    166320.0,
+    166320.0,
+    166320.0,
+    166320.0,
+    166320.0
+   ],
+   "finalYear": 166320.0,
+   "boundaryStatus": "internal",
+   "basis": "pocket evapotranspiration is counted in lake evaporation"
+  },
+  "F-w-catch-turf": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-turf",
+   "system": "water",
+   "quantityName": "Sheet-flow runoff reaching untreated turf banks",
+   "unit": "m3/year",
+   "meanAnnual": 12420.000000000002,
+   "periodTotal": 124200.00000000001,
+   "periodTotalUnit": "m3",
+   "annual": [
+    62100.0,
+    41400.00000000001,
+    20700.000000000004,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "A-09"
+  },
+  "F-w-turf-lake-surface": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Surface runoff from turf banks to the lake",
+   "unit": "m3/year",
+   "meanAnnual": 16138.272000000003,
+   "periodTotal": 161382.72000000003,
+   "periodTotalUnit": "m3",
+   "annual": [
+    80720.8,
+    53784.42666666667,
+    26877.49333333334,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "run-on plus runoff of rain on turf, A-15"
+  },
+  "F-w-turf-lake-seep": {
+   "source": "gls-hab-turf",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Shallow seepage from turf banks to the lake",
+   "unit": "m3/year",
+   "meanAnnual": 3253.4880000000003,
+   "periodTotal": 32534.880000000005,
+   "periodTotalUnit": "m3",
+   "annual": [
+    16293.2,
+    10836.373333333335,
+    5405.306666666668,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "internal",
+   "basis": "A-15"
+  },
+  "F-w-catch-buffer": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-buffer",
+   "system": "water",
+   "quantityName": "Sheet-flow runoff reaching the native buffer",
+   "unit": "m3/year",
+   "meanAnnual": 32292.0,
+   "periodTotal": 322920.0,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    13455.0,
+    26910.0,
+    40365.0,
+    40365.0,
+    40365.0,
+    40365.0,
+    40365.0,
+    40365.0,
+    40365.0
+   ],
+   "finalYear": 40365.0,
+   "boundaryStatus": "import",
+   "basis": "A-09"
+  },
+  "F-w-buffer-slope": {
+   "source": "gls-hab-buffer",
+   "target": "gls-hab-slope",
+   "system": "water",
+   "quantityName": "Surface flow leaving the buffer onto the slope",
+   "unit": "m3/year",
+   "meanAnnual": 24518.0,
+   "periodTotal": 245180.0,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    10215.833333333334,
+    20431.666666666668,
+    30647.5,
+    30647.5,
+    30647.5,
+    30647.5,
+    30647.5,
+    30647.5,
+    30647.5
+   ],
+   "finalYear": 30647.5,
+   "boundaryStatus": "internal",
+   "basis": "A-15, A-19"
+  },
+  "F-w-buffer-lake-seep": {
+   "source": "gls-hab-buffer",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Shallow seepage from the buffer to the lake",
+   "unit": "m3/year",
+   "meanAnnual": 18298.8,
+   "periodTotal": 182988.0,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    7624.5,
+    15249.0,
+    22873.5,
+    22873.5,
+    22873.5,
+    22873.5,
+    22873.5,
+    22873.5,
+    22873.5
+   ],
+   "finalYear": 22873.5,
+   "boundaryStatus": "internal",
+   "basis": "A-15, A-19"
+  },
+  "F-w-slope-lake-surface": {
+   "source": "gls-hab-slope",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Surface runoff from the slope to the lake",
+   "unit": "m3/year",
+   "meanAnnual": 25742.704,
+   "periodTotal": 257427.04,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    10726.126666666667,
+    21452.253333333334,
+    32178.38,
+    32178.38,
+    32178.38,
+    32178.38,
+    32178.38,
+    32178.38,
+    32178.38
+   ],
+   "finalYear": 32178.38,
+   "boundaryStatus": "internal",
+   "basis": "A-15"
+  },
+  "F-w-slope-lake-seep": {
+   "source": "gls-hab-slope",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Shallow seepage from the slope to the lake",
+   "unit": "m3/year",
+   "meanAnnual": 5511.168,
+   "periodTotal": 55111.68,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    2296.32,
+    4592.64,
+    6888.96,
+    6888.96,
+    6888.96,
+    6888.96,
+    6888.96,
+    6888.96,
+    6888.96
+   ],
+   "finalYear": 6888.96,
+   "boundaryStatus": "internal",
+   "basis": "A-15"
+  },
+  "F-w-catch-bankB": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-bankB",
+   "system": "water",
+   "quantityName": "Sheet-flow runoff reaching Type B banks",
+   "unit": "m3/year",
+   "meanAnnual": 12420.0,
+   "periodTotal": 124200.0,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    5175.0,
+    10350.0,
+    15525.0,
+    15525.0,
+    15525.0,
+    15525.0,
+    15525.0,
+    15525.0,
+    15525.0
+   ],
+   "finalYear": 15525.0,
+   "boundaryStatus": "import",
+   "basis": "A-09"
+  },
+  "F-w-bankB-lake-surface": {
+   "source": "gls-hab-bankB",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Surface runoff from Type B banks to the lake",
+   "unit": "m3/year",
+   "meanAnnual": 11013.32,
+   "periodTotal": 110133.2,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    4588.883333333333,
+    9177.766666666666,
+    13766.65,
+    13766.65,
+    13766.65,
+    13766.65,
+    13766.65,
+    13766.65,
+    13766.65
+   ],
+   "finalYear": 13766.65,
+   "boundaryStatus": "internal",
+   "basis": "A-15, A-19"
+  },
+  "F-w-bankB-lake-seep": {
+   "source": "gls-hab-bankB",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Shallow seepage from Type B banks to the lake",
+   "unit": "m3/year",
+   "meanAnnual": 3916.44,
+   "periodTotal": 39164.4,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    1631.85,
+    3263.7,
+    4895.55,
+    4895.55,
+    4895.55,
+    4895.55,
+    4895.55,
+    4895.55,
+    4895.55
+   ],
+   "finalYear": 4895.55,
+   "boundaryStatus": "internal",
+   "basis": "A-15, A-19"
+  },
+  "F-w-catch-edgeC": {
+   "source": "gls-hab-catch",
+   "target": "gls-hab-edgeC",
+   "system": "water",
+   "quantityName": "Sheet-flow runoff reaching Type C edges",
+   "unit": "m3/year",
+   "meanAnnual": 4968.0,
+   "periodTotal": 49680.0,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    2070.0,
+    4140.0,
+    6210.0,
+    6210.0,
+    6210.0,
+    6210.0,
+    6210.0,
+    6210.0,
+    6210.0
+   ],
+   "finalYear": 6210.0,
+   "boundaryStatus": "import",
+   "basis": "A-09"
+  },
+  "F-w-edgeC-lake-surface": {
+   "source": "gls-hab-edgeC",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Surface runoff from Type C edges to the lake",
+   "unit": "m3/year",
+   "meanAnnual": 6145.6,
+   "periodTotal": 61456.0,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    2560.6666666666665,
+    5121.333333333333,
+    7682.0,
+    7682.0,
+    7682.0,
+    7682.0,
+    7682.0,
+    7682.0,
+    7682.0
+   ],
+   "finalYear": 7682.0,
+   "boundaryStatus": "internal",
+   "basis": "A-15"
+  },
+  "F-w-edgeC-lake-seep": {
+   "source": "gls-hab-edgeC",
+   "target": "gls-hab-lake",
+   "system": "water",
+   "quantityName": "Shallow seepage from Type C edges to the lake",
+   "unit": "m3/year",
+   "meanAnnual": 235.51999999999998,
+   "periodTotal": 2355.2,
+   "periodTotalUnit": "m3",
+   "annual": [
+    0.0,
+    98.13333333333333,
+    196.26666666666665,
+    294.4,
+    294.4,
+    294.4,
+    294.4,
+    294.4,
+    294.4,
+    294.4
+   ],
+   "finalYear": 294.4,
+   "boundaryStatus": "internal",
+   "basis": "A-15"
+  },
+  "F-w-lake-down": {
+   "source": "gls-hab-lake",
+   "target": "gls-hab-down",
+   "system": "water",
+   "quantityName": "Lake outflow over the outlet to the downstream watercourse",
+   "unit": "m3/year",
+   "meanAnnual": 349861.67392669606,
+   "periodTotal": 3498616.739266961,
+   "periodTotalUnit": "m3",
+   "annual": [
+    365349.55872410536,
+    362240.4596270568,
+    359133.69022221805,
+    344651.1059696765,
+    344567.12368049397,
+    344535.2735058111,
+    344534.8818849608,
+    344534.8818842128,
+    344534.8818842128,
+    344534.8818842128
+   ],
+   "finalYear": 344534.8818842128,
+   "boundaryStatus": "export",
+   "basis": "closure of the lake water balance (no gauge data); includes water displaced by fill and deposit"
+  },
+  "F-bio-buffer-yard": {
+   "source": "gls-hab-buffer",
+   "target": "gls-hab-yard",
+   "system": "biomass",
+   "quantityName": "Mown buffer vegetation removed to the green-waste yard",
+   "unit": "t DM/year",
+   "meanAnnual": 5.382,
+   "periodTotal": 53.82,
+   "periodTotalUnit": "t DM",
+   "annual": [
+    0.0,
+    0.0,
+    0.0,
+    1.9933333333333332,
+    4.651111111111111,
+    7.973333333333333,
+    9.302222222222222,
+    9.966666666666667,
+    9.966666666666667,
+    9.966666666666667
+   ],
+   "finalYear": 9.966666666666667,
+   "boundaryStatus": "export",
+   "basis": "D-12"
+  },
+  "F-bio-yard-sav-logs": {
+   "source": "gls-hab-yard",
+   "target": "gls-hab-sav",
+   "system": "biomass",
+   "quantityName": "Salvaged logs and root wads anchored as aquatic habitat structure",
+   "unit": "t DM/year",
+   "meanAnnual": 9.0,
+   "periodTotal": 90.0,
+   "periodTotalUnit": "t DM",
+   "annual": [
+    30.0,
+    30.0,
+    30.000000000000004,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-11"
+  },
+  "F-pl-nursery-buffer": {
+   "source": "gls-hab-nursery",
+   "target": "gls-hab-buffer",
+   "system": "plants",
+   "quantityName": "Native plants supplied and installed in native upland buffer",
+   "unit": "plants/year",
+   "meanAnnual": 1933.9320000000002,
+   "periodTotal": 19339.320000000003,
+   "periodTotalUnit": "plants",
+   "annual": [
+    0.0,
+    5860.400000000001,
+    6446.4400000000005,
+    6446.4400000000005,
+    586.0400000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-13 densities; planted the spring after construction, 10% replacement a year later"
+  },
+  "F-pl-nursery-slope": {
+   "source": "gls-hab-nursery",
+   "target": "gls-hab-slope",
+   "system": "plants",
+   "quantityName": "Native plants supplied and installed in wet-meadow slope",
+   "unit": "plants/year",
+   "meanAnnual": 4209.92,
+   "periodTotal": 42099.200000000004,
+   "periodTotalUnit": "plants",
+   "annual": [
+    0.0,
+    12757.333333333334,
+    14033.066666666668,
+    14033.066666666668,
+    1275.7333333333333,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-13 densities; planted the spring after construction, 10% replacement a year later"
+  },
+  "F-pl-nursery-shelf": {
+   "source": "gls-hab-nursery",
+   "target": "gls-hab-shelf",
+   "system": "plants",
+   "quantityName": "Native plants supplied and installed in emergent marsh",
+   "unit": "plants/year",
+   "meanAnnual": 7893.6,
+   "periodTotal": 78936.0,
+   "periodTotalUnit": "plants",
+   "annual": [
+    0.0,
+    23920.0,
+    26312.0,
+    26312.0,
+    2392.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-13 densities; planted the spring after construction, 10% replacement a year later"
+  },
+  "F-pl-nursery-pocket": {
+   "source": "gls-hab-nursery",
+   "target": "gls-hab-pocket",
+   "system": "plants",
+   "quantityName": "Native plants supplied and installed in outfall wetland",
+   "unit": "plants/year",
+   "meanAnnual": 2750.0000000000005,
+   "periodTotal": 27500.000000000004,
+   "periodTotalUnit": "plants",
+   "annual": [
+    0.0,
+    8333.333333333334,
+    9166.666666666668,
+    9166.666666666668,
+    833.3333333333334,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-13 densities; planted the spring after construction, 10% replacement a year later"
+  },
+  "F-pl-nursery-sav": {
+   "source": "gls-hab-nursery",
+   "target": "gls-hab-sav",
+   "system": "plants",
+   "quantityName": "Native plants supplied and installed in aquatic bed",
+   "unit": "plants/year",
+   "meanAnnual": 493.35,
+   "periodTotal": 4933.5,
+   "periodTotalUnit": "plants",
+   "annual": [
+    0.0,
+    1495.0,
+    1644.5,
+    1644.5,
+    149.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-13 densities; planted the spring after construction, 10% replacement a year later"
+  },
+  "F-pl-nursery-bankB": {
+   "source": "gls-hab-nursery",
+   "target": "gls-hab-bankB",
+   "system": "plants",
+   "quantityName": "Native plants supplied and installed in vegetated lift bank",
+   "unit": "plants/year",
+   "meanAnnual": 3896.2,
+   "periodTotal": 38962.0,
+   "periodTotalUnit": "plants",
+   "annual": [
+    0.0,
+    11806.666666666666,
+    12987.333333333332,
+    12987.333333333332,
+    1180.6666666666667,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-13 densities; planted the spring after construction, 10% replacement a year later"
+  },
+  "F-seed-nursery-buffer": {
+   "source": "gls-hab-nursery",
+   "target": "gls-hab-buffer",
+   "system": "seed",
+   "quantityName": "Native seed mix sown on native upland buffer",
+   "unit": "kg seed/year",
+   "meanAnnual": 7.176,
+   "periodTotal": 71.76,
+   "periodTotalUnit": "kg seed",
+   "annual": [
+    23.92,
+    23.92,
+    23.920000000000005,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-13"
+  },
+  "F-seed-nursery-slope": {
+   "source": "gls-hab-nursery",
+   "target": "gls-hab-slope",
+   "system": "seed",
+   "quantityName": "Native seed mix sown on wet-meadow slope",
+   "unit": "kg seed/year",
+   "meanAnnual": 4.59264,
+   "periodTotal": 45.9264,
+   "periodTotalUnit": "kg seed",
+   "annual": [
+    15.3088,
+    15.3088,
+    15.308800000000002,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-13"
+  },
+  "F-seed-nursery-bankB": {
+   "source": "gls-hab-nursery",
+   "target": "gls-hab-bankB",
+   "system": "seed",
+   "quantityName": "Native seed mix sown on vegetated lift bank",
+   "unit": "kg seed/year",
+   "meanAnnual": 1.7111999999999998,
+   "periodTotal": 17.112,
+   "periodTotalUnit": "kg seed",
+   "annual": [
+    5.703999999999999,
+    5.703999999999999,
+    5.704,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-13"
+  },
+  "F-st-quarry-bankB": {
+   "source": "gls-hab-quarry",
+   "target": "gls-hab-bankB",
+   "system": "stone",
+   "quantityName": "Stone toe placed along Type B banks",
+   "unit": "t stone/year",
+   "meanAnnual": 207.0,
+   "periodTotal": 2070.0,
+   "periodTotalUnit": "t stone",
+   "annual": [
+    690.0,
+    690.0,
+    690.0000000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-10, D-11"
+  },
+  "F-st-quarry-edgeC": {
+   "source": "gls-hab-quarry",
+   "target": "gls-hab-edgeC",
+   "system": "stone",
+   "quantityName": "Stone ledges placed along Type C edges",
+   "unit": "t stone/year",
+   "meanAnnual": 276.0,
+   "periodTotal": 2760.0,
+   "periodTotalUnit": "t stone",
+   "annual": [
+    920.0,
+    920.0,
+    920.0000000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-10, D-11"
+  },
+  "F-st-quarry-sav": {
+   "source": "gls-hab-quarry",
+   "target": "gls-hab-sav",
+   "system": "stone",
+   "quantityName": "Gravel and cobble placed as spawning beds",
+   "unit": "t stone/year",
+   "meanAnnual": 30.6,
+   "periodTotal": 306.0,
+   "periodTotalUnit": "t stone",
+   "annual": [
+    102.0,
+    102.0,
+    102.00000000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-10, D-11"
+  },
+  "F-coir-supplier-shelf": {
+   "source": "gls-hab-coir",
+   "target": "gls-hab-shelf",
+   "system": "coir",
+   "quantityName": "Coir logs, blankets or fabric installed in emergent marsh",
+   "unit": "t coir/year",
+   "meanAnnual": 7.176,
+   "periodTotal": 71.76,
+   "periodTotalUnit": "t coir",
+   "annual": [
+    23.92,
+    23.92,
+    23.920000000000005,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-14"
+  },
+  "F-coir-supplier-pocket": {
+   "source": "gls-hab-coir",
+   "target": "gls-hab-pocket",
+   "system": "coir",
+   "quantityName": "Coir logs, blankets or fabric installed in outfall wetland",
+   "unit": "t coir/year",
+   "meanAnnual": 1.44,
+   "periodTotal": 14.4,
+   "periodTotalUnit": "t coir",
+   "annual": [
+    4.8,
+    4.8,
+    4.800000000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-14"
+  },
+  "F-coir-supplier-slope": {
+   "source": "gls-hab-coir",
+   "target": "gls-hab-slope",
+   "system": "coir",
+   "quantityName": "Coir logs, blankets or fabric installed in wet-meadow slope",
+   "unit": "t coir/year",
+   "meanAnnual": 2.761491223813684,
+   "periodTotal": 27.61491223813684,
+   "periodTotalUnit": "t coir",
+   "annual": [
+    9.204970746045612,
+    9.204970746045612,
+    9.204970746045614,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-14"
+  },
+  "F-coir-supplier-bankB": {
+   "source": "gls-hab-coir",
+   "target": "gls-hab-bankB",
+   "system": "coir",
+   "quantityName": "Coir logs, blankets or fabric installed in vegetated lift bank",
+   "unit": "t coir/year",
+   "meanAnnual": 1.3800000000000001,
+   "periodTotal": 13.8,
+   "periodTotalUnit": "t coir",
+   "annual": [
+    4.6,
+    4.6,
+    4.6000000000000005,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "boundaryStatus": "import",
+   "basis": "D-14"
+  }
+ },
+ "exchanges": {
+  "gls-hab-X-p-lake-atm": {
+   "twin": "gls-hab-lake",
+   "direction": "inflow",
+   "system": "phosphorus",
+   "quantityName": "Atmospheric phosphorus deposition on the lake surface",
+   "unit": "kg/year",
+   "meanAnnual": 7.2,
+   "periodTotal": 72.0,
+   "annual": [
+    7.199999999999999,
+    7.199999999999999,
+    7.199999999999999,
+    7.199999999999999,
+    7.199999999999999,
+    7.199999999999999,
+    7.199999999999999,
+    7.199999999999999,
+    7.199999999999999,
+    7.199999999999999
+   ],
+   "finalYear": 7.199999999999999,
+   "basis": "A-11"
+  },
+  "gls-hab-X-w-lake-rain": {
+   "twin": "gls-hab-lake",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Precipitation on the lake surface",
+   "unit": "m3/year",
+   "meanAnnual": 216000.0,
+   "periodTotal": 2160000.0,
+   "annual": [
+    216000.0,
+    216000.0,
+    216000.0,
+    216000.0,
+    216000.0,
+    216000.0,
+    216000.0,
+    216000.0,
+    216000.0,
+    216000.0
+   ],
+   "finalYear": 216000.0,
+   "basis": "A-08"
+  },
+  "gls-hab-X-w-lake-evap": {
+   "twin": "gls-hab-lake",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Evaporation from the lake surface",
+   "unit": "m3/year",
+   "meanAnnual": 168000.0,
+   "periodTotal": 1680000.0,
+   "annual": [
+    168000.0,
+    168000.0,
+    168000.0,
+    168000.0,
+    168000.0,
+    168000.0,
+    168000.0,
+    168000.0,
+    168000.0,
+    168000.0
+   ],
+   "finalYear": 168000.0,
+   "basis": "A-08"
+  },
+  "gls-hab-X-w-turf-rain": {
+   "twin": "gls-hab-turf",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Precipitation on turf banks",
+   "unit": "m3/year",
+   "meanAnnual": 20915.280000000002,
+   "periodTotal": 209152.80000000002,
+   "annual": [
+    104742.0,
+    69662.40000000001,
+    34748.40000000001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-08 x area in each year"
+  },
+  "gls-hab-X-w-turf-et": {
+   "twin": "gls-hab-turf",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Evapotranspiration from turf banks",
+   "unit": "m3/year",
+   "meanAnnual": 13943.52,
+   "periodTotal": 139435.2,
+   "annual": [
+    69828.0,
+    46441.6,
+    23165.600000000006,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-15"
+  },
+  "gls-hab-X-w-buffer-rain": {
+   "twin": "gls-hab-buffer",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Precipitation on buffer",
+   "unit": "m3/year",
+   "meanAnnual": 43056.00000000001,
+   "periodTotal": 430560.00000000006,
+   "annual": [
+    0.0,
+    17940.000000000004,
+    35880.00000000001,
+    53820.00000000001,
+    53820.00000000001,
+    53820.00000000001,
+    53820.00000000001,
+    53820.00000000001,
+    53820.00000000001,
+    53820.00000000001
+   ],
+   "finalYear": 53820.00000000001,
+   "basis": "A-08 x area in each year"
+  },
+  "gls-hab-X-w-buffer-et": {
+   "twin": "gls-hab-buffer",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Evapotranspiration from buffer",
+   "unit": "m3/year",
+   "meanAnnual": 32531.200000000004,
+   "periodTotal": 325312.00000000006,
+   "annual": [
+    0.0,
+    13554.666666666668,
+    27109.333333333336,
+    40664.00000000001,
+    40664.00000000001,
+    40664.00000000001,
+    40664.00000000001,
+    40664.00000000001,
+    40664.00000000001,
+    40664.00000000001
+   ],
+   "finalYear": 40664.00000000001,
+   "basis": "A-15"
+  },
+  "gls-hab-X-w-slope-rain": {
+   "twin": "gls-hab-slope",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Precipitation on slope",
+   "unit": "m3/year",
+   "meanAnnual": 27555.840000000004,
+   "periodTotal": 275558.4,
+   "annual": [
+    0.0,
+    11481.599999999999,
+    22963.199999999997,
+    34444.8,
+    34444.8,
+    34444.8,
+    34444.8,
+    34444.8,
+    34444.8,
+    34444.8
+   ],
+   "finalYear": 34444.8,
+   "basis": "A-08 x area in each year"
+  },
+  "gls-hab-X-w-slope-et": {
+   "twin": "gls-hab-slope",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Evapotranspiration from slope",
+   "unit": "m3/year",
+   "meanAnnual": 20819.968,
+   "periodTotal": 208199.68,
+   "annual": [
+    0.0,
+    8674.986666666666,
+    17349.97333333333,
+    26024.96,
+    26024.96,
+    26024.96,
+    26024.96,
+    26024.96,
+    26024.96,
+    26024.96
+   ],
+   "finalYear": 26024.96,
+   "basis": "A-15"
+  },
+  "gls-hab-X-w-bankB-rain": {
+   "twin": "gls-hab-bankB",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Precipitation on Type B banks",
+   "unit": "m3/year",
+   "meanAnnual": 10267.2,
+   "periodTotal": 102672.0,
+   "annual": [
+    0.0,
+    4278.0,
+    8556.0,
+    12834.0,
+    12834.0,
+    12834.0,
+    12834.0,
+    12834.0,
+    12834.0,
+    12834.0
+   ],
+   "finalYear": 12834.0,
+   "basis": "A-08 x area in each year"
+  },
+  "gls-hab-X-w-bankB-et": {
+   "twin": "gls-hab-bankB",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Evapotranspiration from Type B banks",
+   "unit": "m3/year",
+   "meanAnnual": 7757.44,
+   "periodTotal": 77574.4,
+   "annual": [
+    0.0,
+    3232.2666666666664,
+    6464.533333333333,
+    9696.8,
+    9696.8,
+    9696.8,
+    9696.8,
+    9696.8,
+    9696.8,
+    9696.8
+   ],
+   "finalYear": 9696.8,
+   "basis": "A-15"
+  },
+  "gls-hab-X-w-edgeC-rain": {
+   "twin": "gls-hab-edgeC",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Precipitation on Type C edges",
+   "unit": "m3/year",
+   "meanAnnual": 2119.68,
+   "periodTotal": 21196.8,
+   "annual": [
+    0.0,
+    883.1999999999999,
+    1766.3999999999999,
+    2649.6,
+    2649.6,
+    2649.6,
+    2649.6,
+    2649.6,
+    2649.6,
+    2649.6
+   ],
+   "finalYear": 2649.6,
+   "basis": "A-08 x area in each year"
+  },
+  "gls-hab-X-w-edgeC-et": {
+   "twin": "gls-hab-edgeC",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Evapotranspiration from Type C edges",
+   "unit": "m3/year",
+   "meanAnnual": 706.5600000000001,
+   "periodTotal": 7065.6,
+   "annual": [
+    0.0,
+    294.4,
+    588.8,
+    883.2,
+    883.2,
+    883.2,
+    883.2,
+    883.2,
+    883.2,
+    883.2
+   ],
+   "finalYear": 883.2,
+   "basis": "A-15"
+  },
+  "gls-hab-X-bio-turf-decay": {
+   "twin": "gls-hab-turf",
+   "direction": "outflow",
+   "system": "biomass",
+   "quantityName": "Turf biomass killed by conversion or lost with the bank, decomposed",
+   "unit": "t DM/year",
+   "meanAnnual": 6.9828,
+   "periodTotal": 69.828,
+   "annual": [
+    23.3864,
+    23.275999999999996,
+    23.165600000000005,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-21"
+  },
+  "gls-hab-X-bio-buffer-growth": {
+   "twin": "gls-hab-buffer",
+   "direction": "inflow",
+   "system": "biomass",
+   "quantityName": "Net biomass growth (production less decomposition) in native upland buffer",
+   "unit": "t DM/year",
+   "meanAnnual": 14.95,
+   "periodTotal": 149.5,
+   "annual": [
+    6.378666666666667,
+    12.757333333333339,
+    19.135999999999992,
+    21.129333333333335,
+    23.787111111111106,
+    20.730666666666668,
+    15.680888888888896,
+    9.966666666666667,
+    9.966666666666667,
+    9.966666666666667
+   ],
+   "finalYear": 9.966666666666667,
+   "basis": "A-21; stock change plus harvest"
+  },
+  "gls-hab-X-bio-slope-growth": {
+   "twin": "gls-hab-slope",
+   "direction": "inflow",
+   "system": "biomass",
+   "quantityName": "Net biomass growth (production less decomposition) in wet-meadow slope",
+   "unit": "t DM/year",
+   "meanAnnual": 5.358079999999999,
+   "periodTotal": 53.580799999999996,
+   "annual": [
+    3.572053333333333,
+    7.144106666666669,
+    10.716159999999995,
+    10.716160000000002,
+    10.716159999999995,
+    7.144106666666666,
+    3.5720533333333364,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-21; stock change plus harvest"
+  },
+  "gls-hab-X-bio-shelf-growth": {
+   "twin": "gls-hab-shelf",
+   "direction": "inflow",
+   "system": "biomass",
+   "quantityName": "Net biomass growth (production less decomposition) in emergent marsh",
+   "unit": "t DM/year",
+   "meanAnnual": 5.7408,
+   "periodTotal": 57.408,
+   "annual": [
+    3.8272,
+    7.6544000000000025,
+    11.481599999999995,
+    11.481600000000004,
+    11.481599999999993,
+    7.6544000000000025,
+    3.827200000000005,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-21; stock change plus harvest"
+  },
+  "gls-hab-X-bio-pocket-growth": {
+   "twin": "gls-hab-pocket",
+   "direction": "inflow",
+   "system": "biomass",
+   "quantityName": "Net biomass growth (production less decomposition) in outfall wetland",
+   "unit": "t DM/year",
+   "meanAnnual": 2.0,
+   "periodTotal": 20.0,
+   "annual": [
+    1.3333333333333333,
+    2.666666666666668,
+    3.9999999999999982,
+    4.000000000000001,
+    3.9999999999999982,
+    2.666666666666666,
+    1.3333333333333357,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-21; stock change plus harvest"
+  },
+  "gls-hab-X-bio-sav-growth": {
+   "twin": "gls-hab-sav",
+   "direction": "inflow",
+   "system": "biomass",
+   "quantityName": "Net biomass growth (production less decomposition) in aquatic bed",
+   "unit": "t DM/year",
+   "meanAnnual": 0.4485,
+   "periodTotal": 4.485,
+   "annual": [
+    0.29900000000000004,
+    0.5980000000000002,
+    0.8969999999999998,
+    0.8970000000000002,
+    0.8969999999999998,
+    0.5979999999999999,
+    0.2990000000000004,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-21; stock change plus harvest"
+  },
+  "gls-hab-X-bio-bankB-growth": {
+   "twin": "gls-hab-bankB",
+   "direction": "inflow",
+   "system": "biomass",
+   "quantityName": "Net biomass growth (production less decomposition) in vegetated lift bank",
+   "unit": "t DM/year",
+   "meanAnnual": 1.9964,
+   "periodTotal": 19.964,
+   "annual": [
+    1.3309333333333333,
+    2.661866666666667,
+    3.9927999999999986,
+    3.9928,
+    3.992799999999999,
+    2.6618666666666666,
+    1.3309333333333342,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-21; stock change plus harvest"
+  },
+  "gls-hab-X-pl-buffer-mortality": {
+   "twin": "gls-hab-buffer",
+   "direction": "outflow",
+   "system": "plants",
+   "quantityName": "Installed plants that die in the first season in native upland buffer",
+   "unit": "plants/year",
+   "meanAnnual": 351.6240000000001,
+   "periodTotal": 3516.2400000000007,
+   "annual": [
+    0.0,
+    1172.0800000000002,
+    1172.0800000000002,
+    1172.0800000000002,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-22"
+  },
+  "gls-hab-X-pl-slope-mortality": {
+   "twin": "gls-hab-slope",
+   "direction": "outflow",
+   "system": "plants",
+   "quantityName": "Installed plants that die in the first season in wet-meadow slope",
+   "unit": "plants/year",
+   "meanAnnual": 765.4399999999999,
+   "periodTotal": 7654.4,
+   "annual": [
+    0.0,
+    2551.4666666666667,
+    2551.4666666666667,
+    2551.4666666666667,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-22"
+  },
+  "gls-hab-X-pl-shelf-mortality": {
+   "twin": "gls-hab-shelf",
+   "direction": "outflow",
+   "system": "plants",
+   "quantityName": "Installed plants that die in the first season in emergent marsh",
+   "unit": "plants/year",
+   "meanAnnual": 1435.2,
+   "periodTotal": 14352.0,
+   "annual": [
+    0.0,
+    4784.0,
+    4784.0,
+    4784.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-22"
+  },
+  "gls-hab-X-pl-pocket-mortality": {
+   "twin": "gls-hab-pocket",
+   "direction": "outflow",
+   "system": "plants",
+   "quantityName": "Installed plants that die in the first season in outfall wetland",
+   "unit": "plants/year",
+   "meanAnnual": 500.0,
+   "periodTotal": 5000.0,
+   "annual": [
+    0.0,
+    1666.6666666666667,
+    1666.6666666666667,
+    1666.6666666666667,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-22"
+  },
+  "gls-hab-X-pl-sav-mortality": {
+   "twin": "gls-hab-sav",
+   "direction": "outflow",
+   "system": "plants",
+   "quantityName": "Installed plants that die in the first season in aquatic bed",
+   "unit": "plants/year",
+   "meanAnnual": 89.7,
+   "periodTotal": 897.0,
+   "annual": [
+    0.0,
+    299.0,
+    299.0,
+    299.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-22"
+  },
+  "gls-hab-X-pl-bankB-mortality": {
+   "twin": "gls-hab-bankB",
+   "direction": "outflow",
+   "system": "plants",
+   "quantityName": "Installed plants that die in the first season in vegetated lift bank",
+   "unit": "plants/year",
+   "meanAnnual": 708.4,
+   "periodTotal": 7084.0,
+   "annual": [
+    0.0,
+    2361.3333333333335,
+    2361.3333333333335,
+    2361.3333333333335,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-22"
+  },
+  "gls-hab-X-coir-shelf-decay": {
+   "twin": "gls-hab-shelf",
+   "direction": "outflow",
+   "system": "coir",
+   "quantityName": "Coir fibre biodegraded in emergent marsh",
+   "unit": "t coir/year",
+   "meanAnnual": 7.176,
+   "periodTotal": 71.76,
+   "annual": [
+    0.0,
+    4.784000000000001,
+    9.568000000000001,
+    14.352000000000002,
+    14.352000000000002,
+    14.352000000000002,
+    9.568000000000001,
+    4.784000000000001,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-23 linear over 5 years"
+  },
+  "gls-hab-X-coir-pocket-decay": {
+   "twin": "gls-hab-pocket",
+   "direction": "outflow",
+   "system": "coir",
+   "quantityName": "Coir fibre biodegraded in outfall wetland",
+   "unit": "t coir/year",
+   "meanAnnual": 1.44,
+   "periodTotal": 14.399999999999999,
+   "annual": [
+    0.0,
+    0.96,
+    1.92,
+    2.88,
+    2.88,
+    2.88,
+    1.92,
+    0.96,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-23 linear over 5 years"
+  },
+  "gls-hab-X-coir-slope-decay": {
+   "twin": "gls-hab-slope",
+   "direction": "outflow",
+   "system": "coir",
+   "quantityName": "Coir fibre biodegraded in wet-meadow slope",
+   "unit": "t coir/year",
+   "meanAnnual": 2.7614912238136835,
+   "periodTotal": 27.614912238136835,
+   "annual": [
+    0.0,
+    1.8409941492091224,
+    3.681988298418245,
+    5.522982447627367,
+    5.522982447627367,
+    5.522982447627367,
+    3.681988298418245,
+    1.8409941492091224,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-23 linear over 5 years"
+  },
+  "gls-hab-X-coir-bankB-decay": {
+   "twin": "gls-hab-bankB",
+   "direction": "outflow",
+   "system": "coir",
+   "quantityName": "Coir fibre biodegraded in vegetated lift bank",
+   "unit": "t coir/year",
+   "meanAnnual": 1.3800000000000003,
+   "periodTotal": 13.800000000000002,
+   "annual": [
+    0.0,
+    0.9200000000000002,
+    1.8400000000000003,
+    2.7600000000000007,
+    2.7600000000000007,
+    2.7600000000000007,
+    1.8400000000000003,
+    0.9200000000000002,
+    0.0,
+    0.0
+   ],
+   "finalYear": 0.0,
+   "basis": "A-23 linear over 5 years"
+  }
+ },
+ "internalTransfers": [
+  {
+   "id": "I-soil-lake-settling",
+   "twin": "gls-hab-lake",
+   "system": "soil",
+   "fromStock": "S-soil-lake-suspended",
+   "toStock": "S-soil-lake-bed",
+   "unit": "t/year",
+   "annual": [
+    698.1042213073395,
+    556.6573048490061,
+    380.20505904257385,
+    111.40844361180093,
+    57.61593659277433,
+    37.94292697332923,
+    37.472981952938945,
+    37.47298105536667,
+    37.472981055364954,
+    37.472981055364954
+   ],
+   "periodTotal": 1991.8258174958594,
+   "basis": "A-13"
+  },
+  {
+   "id": "I-p-lake-settling",
+   "twin": "gls-hab-lake",
+   "system": "phosphorus",
+   "fromStock": "S-p-lake-water",
+   "toStock": "S-p-lake-bed",
+   "unit": "kg/year",
+   "annual": [
+    399.50585351309275,
+    346.83770432633327,
+    256.7771595257075,
+    137.11685100982507,
+    85.07534701771513,
+    66.38162552376755,
+    64.31395536063299,
+    64.31218591466735,
+    64.31218440854522,
+    64.31218440726376
+   ],
+   "periodTotal": 1548.9450510075505,
+   "basis": "A-12"
+  }
+ ],
+ "baseline": {
+  "description": "Pre-project steady state: all 9.2 km untreated",
+  "bankErosion_t_per_year": 1236.48,
+  "externalSediment_t_per_year": 1258.08,
+  "externalPhosphorus_kg_per_year": 528.6960000000001,
+  "phosphorusBySource_kg_per_year": {
+   "bank_erosion": 440.49600000000004,
+   "sheet_flow": 18.63,
+   "storm_drains": 62.37,
+   "atmosphere": 7.199999999999999
+  },
+  "lakeOutflow_m3_per_year": 352914.0,
+  "residenceTime_years": 1.2240942552576548,
+  "equilibriumTP_ug_per_L": 160.04742610920647,
+  "equilibriumTSS_mg_per_L": 40.10803292740123,
+  "landLostToRecession_ha_per_year": 0.0552
+ },
+ "finalYear2036": {
+  "bankErosion_t_per_year": 58.11456000000001,
+  "externalSediment_t_per_year": 67.35774,
+  "externalPhosphorus_kg_per_year": 89.68282298447573,
+  "phosphorusBySource_kg_per_year": {
+   "bank_erosion": 31.808448000000006,
+   "sheet_flow": 11.177999999999999,
+   "storm_drains": 39.496374984475736,
+   "atmosphere": 7.199999999999999
+  },
+  "equilibriumTP_ug_per_L": 29.82917770891485,
+  "equilibriumTSS_mg_per_L": 2.402114170215702
+ },
+ "capacities": [
+  {
+   "asset": "gls-hab-lake",
+   "quantity": "Lake volume at normal water level",
+   "opening": 432000.0,
+   "closing": 394936.3807330391,
+   "unit": "m3"
+  },
+  {
+   "asset": "gls-hab-shelf",
+   "quantity": "Shelf width / length / edge depth",
+   "value": [
+    4.8,
+    5980.0,
+    0.3
+   ],
+   "unit": "m"
+  },
+  {
+   "asset": "gls-hab-pocket",
+   "quantity": "Hydraulic loading at full build",
+   "value": 16.632,
+   "unit": "m/year"
+  },
+  {
+   "asset": "gls-hab-slope",
+   "quantity": "Regraded slope (horizontal : vertical) / footprint width",
+   "value": [
+    4.0,
+    6.4
+   ],
+   "unit": "-, m"
+  },
+  {
+   "asset": "gls-hab-shelf",
+   "quantity": "Coir-log toe wave limit / estimated design wave",
+   "value": [
+    0.3,
+    0.22845489966833032
+   ],
+   "unit": "m"
+  }
+ ],
+ "billOfQuantities": {
+  "lengths_m": {
+   "typeA": 5980.0,
+   "typeB": 2300.0,
+   "typeC": 920.0
+  },
+  "areas_ha": {
+   "buffer": 5.98,
+   "slope": 3.8272,
+   "shelf": 2.8704,
+   "sav": 2.99,
+   "pocket": 1.0,
+   "bankB": 1.426,
+   "edgeC": 0.2944
+  },
+  "excavation_m3": 47814.28119388647,
+  "shelfFill_m3": 22860.68571428571,
+  "pocketFill_m3": 10000.0,
+  "topsoilToReuse_m3": 5909.1188061135335,
+  "subsoilToReuse_m3": 90.99547960076598,
+  "plants": {
+   "buffer": 17581.2,
+   "slope": 38272.0,
+   "shelf": 71760.0,
+   "pocket": 25000.0,
+   "sav": 4485.0,
+   "bankB": 35420.0
+  },
+  "seed_kg": {
+   "buffer": 71.76,
+   "slope": 45.9264,
+   "bankB": 17.112
+  },
+  "stone_t": {
+   "toe": 2070.0,
+   "ledges": 2760.0,
+   "spawning": 306.0
+  },
+  "coir_t": {
+   "shelf": 71.76,
+   "pocket": 14.4,
+   "slope": 27.61491223813684,
+   "bankB": 13.8
+  },
+  "logClusters": 120,
+  "spawningBeds": 30
+ },
+ "kpis": [
+  {
+   "id": "K-01",
+   "goal": "habitat",
+   "name": "Shoreline length with a native vegetated edge",
+   "value": 0.9,
+   "unit": "fraction",
+   "target": ">= 0.85",
+   "passed": true,
+   "basis": "Type A + Type B length share"
+  },
+  {
+   "id": "K-02",
+   "goal": "habitat",
+   "name": "Native habitat created",
+   "value": 18.093600000000002,
+   "unit": "ha",
+   "target": ">= 15",
+   "passed": true,
+   "basis": "sum of closing native habitat stocks"
+  },
+  {
+   "id": "K-03",
+   "goal": "habitat",
+   "name": "Shoreline with the full upland-to-submerged gradient",
+   "value": 0.65,
+   "unit": "fraction",
+   "target": ">= 0.60",
+   "passed": true,
+   "basis": "Type A length share"
+  },
+  {
+   "id": "K-04",
+   "goal": "habitat",
+   "name": "Vegetated littoral area as share of lake area",
+   "value": 0.28585,
+   "unit": "fraction",
+   "target": "0.20 to 0.35",
+   "passed": true,
+   "basis": "shelf + pockets + aquatic bed over 24 ha"
+  },
+  {
+   "id": "K-05",
+   "goal": "erosion",
+   "name": "Reduction in bank sediment load, 2036 against baseline",
+   "value": 0.953,
+   "unit": "fraction",
+   "target": ">= 0.90",
+   "passed": true,
+   "basis": "follows from assumption A-18; fails at 15% residual erosion (0.86)"
+  },
+  {
+   "id": "K-06",
+   "goal": "erosion",
+   "name": "Steepest unarmoured bank slope",
+   "value": 4.0,
+   "unit": "horizontal:1",
+   "target": ">= 3",
+   "passed": true,
+   "basis": "Type A; Type B and C are structurally supported"
+  },
+  {
+   "id": "K-07",
+   "goal": "water quality",
+   "name": "Reduction in external suspended-sediment load to the lakes",
+   "value": 0.9464598912628768,
+   "unit": "fraction",
+   "target": ">= 0.80",
+   "passed": true,
+   "basis": "2036 against baseline"
+  },
+  {
+   "id": "K-08",
+   "goal": "water quality",
+   "name": "Reduction in external phosphorus load to the lakes",
+   "value": 0.8303697720722765,
+   "unit": "fraction",
+   "target": ">= 0.60",
+   "passed": true,
+   "basis": "2036 against baseline; waterfowl and internal load excluded (U-01, U-02)"
+  },
+  {
+   "id": "K-09",
+   "goal": "water quality",
+   "name": "External-load equilibrium total P in the lakes, 2036",
+   "value": 29.82917770891485,
+   "unit": "ug/L",
+   "target": "<= 50",
+   "passed": true,
+   "basis": "indicative only; excludes internal loading"
+  },
+  {
+   "id": "C-01",
+   "goal": "physics",
+   "name": "Wave height at the shelf edge against coir-log limit",
+   "value": 0.22845489966833032,
+   "unit": "m",
+   "target": "<= 0.30",
+   "passed": true,
+   "basis": "fetch-limited deep-water estimate H = 0.0016 U sqrt(F/g), U = 20 m/s, F = 500 m (A-24)"
+  },
+  {
+   "id": "C-02",
+   "goal": "physics",
+   "name": "Subsoil leaving the corridor as share of excavated subsoil",
+   "value": 0.002761482155200274,
+   "unit": "fraction",
+   "target": "<= 0.02",
+   "passed": true,
+   "basis": "cut-fill balance"
+  },
+  {
+   "id": "C-03",
+   "goal": "physics",
+   "name": "Lake volume lost to fill, stone and new deposit",
+   "value": 0.08579541496981691,
+   "unit": "fraction",
+   "target": "<= 0.10",
+   "passed": true,
+   "basis": "closing against opening lake volume"
+  },
+  {
+   "id": "C-04",
+   "goal": "physics",
+   "name": "Shelf width",
+   "value": 4.8,
+   "unit": "m",
+   "target": ">= 4.0",
+   "passed": true,
+   "basis": "solved from cut-fill balance"
+  },
+  {
+   "id": "C-05",
+   "goal": "physics",
+   "name": "Coir service life against years for vegetation to reach design erosion resistance",
+   "value": 2,
+   "unit": "years of margin",
+   "target": ">= 1",
+   "passed": true,
+   "basis": "A-23 against A-18 (design rate from year 3)"
+  },
+  {
+   "id": "C-06",
+   "goal": "physics",
+   "name": "Hydraulic loading on outfall wetland pockets",
+   "value": 16.632,
+   "unit": "m/year",
+   "target": "<= 25",
+   "passed": true,
+   "basis": "treated drain volume over pocket area"
+  },
+  {
+   "id": "C-07",
+   "goal": "space",
+   "name": "Turf land converted",
+   "value": 11.5276,
+   "unit": "ha",
+   "target": "reported; no limit in brief",
+   "passed": null,
+   "basis": "16.4 m strip on Type A, 6.2 m on Type B, 3.2 m on Type C"
+  },
+  {
+   "id": "C-08",
+   "goal": "space",
+   "name": "Spacing of public access edges",
+   "value": 200.0,
+   "unit": "m",
+   "target": "<= 250",
+   "passed": true,
+   "basis": "46 access nodes of 20 m each"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "U-01",
+   "asset": "gls-hab-lake",
+   "direction": "inflow",
+   "system": "phosphorus",
+   "quantity": "Phosphorus from waterfowl droppings",
+   "unit": "kg/year",
+   "reason": "Bird numbers are unknown. The lake phosphorus balance and the in-lake concentration are incomplete without it. Tall shoreline vegetation is expected to reduce goose use, which is not credited."
+  },
+  {
+   "id": "U-02",
+   "asset": "gls-hab-lake",
+   "direction": "inflow",
+   "system": "phosphorus",
+   "quantity": "Internal phosphorus release from legacy lake sediment",
+   "unit": "kg/year",
+   "reason": "No sediment chemistry. In-lake concentrations are therefore external-load equilibrium values and will be reached only as the legacy store is buried or treated."
+  },
+  {
+   "id": "U-03",
+   "asset": "gls-hab-lake",
+   "direction": "stock",
+   "system": "soil",
+   "quantity": "Legacy lake-bed sediment and its phosphorus content",
+   "unit": "t",
+   "reason": "No sediment survey. Only deposit since 2027 is carried as a stock."
+  },
+  {
+   "id": "U-04",
+   "asset": "gls-hab-lake",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "Net groundwater exchange with the lakes",
+   "unit": "m3/year",
+   "reason": "No hydrogeological data. The outlet flow is a closure term and absorbs this."
+  },
+  {
+   "id": "U-05",
+   "asset": "gls-hab-buffer",
+   "direction": "outflow",
+   "system": "phosphorus",
+   "quantity": "Phosphorus removed in mown buffer biomass, and phosphorus in runoff generated on corridor land",
+   "unit": "kg/year",
+   "reason": "Both draw on the legacy soil phosphorus of the corridor land, which is unsurveyed. Mown biomass is recorded in the biomass system only."
+  },
+  {
+   "id": "U-06",
+   "asset": "gls-hab-turf",
+   "direction": "inflow",
+   "system": "phosphorus",
+   "quantity": "Fertiliser applied to the shoreline turf",
+   "unit": "kg/year",
+   "reason": "Management records not provided. Ending fertiliser use on 11.5 ha is not credited."
+  },
+  {
+   "id": "U-07",
+   "asset": "gls-hab-site",
+   "direction": "inflow",
+   "system": "cost",
+   "quantity": "Capital and maintenance cost",
+   "unit": "currency/year",
+   "reason": "No location, currency or unit rates. A bill of quantities is provided for pricing."
+  },
+  {
+   "id": "U-08",
+   "asset": "gls-hab-site",
+   "direction": "stock",
+   "system": "habitat",
+   "quantity": "Number of lakes, bathymetry, fetch, outfall positions, and the paths, trees and structures that set the Type A/B/C split",
+   "unit": "various",
+   "reason": "No site survey. The typology shares, shelf width and pocket layout must be confirmed reach by reach."
+  },
+  {
+   "id": "U-09",
+   "asset": "gls-hab-nursery",
+   "direction": "outflow",
+   "system": "plants",
+   "quantity": "Species list and provenance",
+   "unit": "species",
+   "reason": "The region is not stated. Native species lists differ between humid continental regions and must be set locally."
+  },
+  {
+   "id": "U-10",
+   "asset": "gls-hab-lake",
+   "direction": "stock",
+   "system": "habitat",
+   "quantity": "Fish community, including bottom-feeding fish that uproot plants and stir sediment",
+   "unit": "kg",
+   "reason": "No fish survey. Affects aquatic plant establishment and turbidity."
+  },
+  {
+   "id": "U-11",
+   "asset": "gls-hab-lake",
+   "direction": "stock",
+   "system": "water",
+   "quantity": "Nitrogen, dissolved oxygen, chlorophyll and clarity",
+   "unit": "various",
+   "reason": "Not modelled. Phosphorus and suspended sediment are used as the water-quality indicators."
+  },
+  {
+   "id": "U-12",
+   "asset": "gls-hab-quarry",
+   "direction": "outflow",
+   "system": "carbon",
+   "quantity": "Embodied carbon and haulage of stone, coir and plants",
+   "unit": "t CO2e",
+   "reason": "Not modelled; source locations are unknown."
+  },
+  {
+   "id": "U-13",
+   "asset": "gls-hab-shelf",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "Extra evapotranspiration of emergent marsh over open water",
+   "unit": "m3/year",
+   "reason": "Treated as equal to open-water evaporation."
+  },
+  {
+   "id": "U-14",
+   "asset": "gls-hab-shelf",
+   "direction": "inflow",
+   "system": "soil",
+   "quantity": "Fine sediment trapped among shelf vegetation",
+   "unit": "t/year",
+   "reason": "Not credited separately from lake settling."
+  }
+ ],
+ "incompleteBalances": [
+  "Lake phosphorus balance: waterfowl (U-01) and internal loading (U-02) are missing, so in-lake concentrations are indicative.",
+  "Lake water balance: groundwater exchange (U-04) is missing; the outlet flow is a closure term, not an independent check.",
+  "Corridor-land phosphorus: legacy soil P, fertiliser and mown-biomass P (U-05, U-06) are missing."
+ ],
+ "schemaLimitations": [
+  "A flow record holds one number. The graph holds the mean annual rate over the 10-year period; the ten annual values, period total and final-year rate are in ledger.json.",
+  "A twin has one system string, but the shoreline assets take part in nine systems. Twin.system names the requested system (habitat) for corridor assets; each flowsTo relationship and each stock record carries its own system.",
+  "There is no field for capacities, targets, opening and closing dates, or evidence. These are in ledger.json.",
+  "Transfers inside one asset cannot be a flowsTo relationship. Settling from lake water to the lake bed (sediment and phosphorus) is recorded under internalTransfers in ledger.json and both stocks are on the lake twin.",
+  "A stock record holds a quantity but not habitat condition. Vegetation cover and habitat-structure criteria are recorded as KPIs in ledger.json."
+ ]
+}

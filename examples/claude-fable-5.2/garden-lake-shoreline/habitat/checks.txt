@@ -1,0 +1,115 @@
+Local checks of the exported files (not a DTDL-parser run, not an Azure import)
+
+S-01  PASS Explorer envelope and file version
+S-02  PASS Twin IDs unique and share the design prefix  [19 twins]
+S-03  PASS Every twin references a model in model.json
+S-04  PASS Exactly one boundary, isEnvironment true, with period and extent
+S-05  PASS Twins use only declared properties
+S-06  PASS Display names are 30 characters or fewer
+S-07  PASS Relationship IDs unique  [122 relationships]
+S-08  PASS Relationship names and endpoints valid
+S-09  PASS Stock, flow and exchange records have the declared structure; IDs unique across the graph  [52 stocks, 97 flows]
+S-10  PASS All numeric values finite, flows and exchanges non-negative
+S-11  PASS No empty stock or flow maps (every definition is populated)
+S-12  PASS Containment is acyclic and one site twin is bounded by the boundary
+S-13  PASS No stocks or flows attached to container twins
+S-14  PASS Boundary stockIds = stocks of twins inside the boundary  [52 stock IDs]
+S-15  PASS Boundary flowIds = flows with at least one end inside  [97 flow IDs]
+S-16  PASS One boundarySystemDefinition entry, for the requested system
+S-17  PASS One flow unit and one stock unit per system  [biomass, coir, habitat, phosphorus, plants, seed, soil, stone, water]
+A-01  PASS Ledger stocks agree with graph stocks
+A-02  PASS Ledger flows agree with graph flows; annual series sum to period totals
+A-03  PASS Ledger exchanges agree with graph exchanges
+A-04  PASS Reported 2036 bank erosion equals the sum of exported erosion flows  [58.1 t/year]
+A-05  PASS Reported 2036 external P load equals the sum of exported P flows into the lake  [89.7 kg/year]
+A-06  PASS Reported native habitat equals the sum of exported habitat stocks  [18.09 ha]
+A-07  PASS Total plan area is conserved (habitat stocks)  [35.638 ha]
+A-08  PASS Reported lake volume loss agrees with the exported lake water stock
+A-09  PASS Every unresolved quantity has ID, asset, direction, system, quantity, unit and reason  [14 unresolved]
+B-01  PASS Every in-boundary asset balances in every system (stock change = in - out over 2027-2036)  [55 asset-system balances]
+B-02  PASS The boundary balances in every system  [9 systems]
+
+Balances (period totals 2027-2036)
+PASS bankB              biomass     change         19.964  in         19.964  out          0.000  residual   0.00e+00 t DM
+PASS buffer             biomass     change         95.680  in        149.500  out         53.820  residual   0.00e+00 t DM
+PASS pocket             biomass     change         20.000  in         20.000  out          0.000  residual   0.00e+00 t DM
+PASS sav                biomass     change         94.485  in         94.485  out          0.000  residual   1.42e-14 t DM
+PASS shelf              biomass     change         57.408  in         57.408  out          0.000  residual   0.00e+00 t DM
+PASS slope              biomass     change         53.581  in         53.581  out          0.000  residual   0.00e+00 t DM
+PASS turf               biomass     change        -69.828  in          0.000  out         69.828  residual   0.00e+00 t DM
+PASS boundary           biomass     change        271.290  in        394.938  out        123.648  residual   0.00e+00 t DM
+PASS bankB              coir        change         -0.000  in         13.800  out         13.800  residual   1.78e-15 t coir
+PASS pocket             coir        change          0.000  in         14.400  out         14.400  residual   1.78e-15 t coir
+PASS shelf              coir        change          0.000  in         71.760  out         71.760  residual   0.00e+00 t coir
+PASS slope              coir        change          0.000  in         27.615  out         27.615  residual   0.00e+00 t coir
+PASS boundary           coir        change          0.000  in        127.575  out        127.575  residual   3.55e-15 t coir
+PASS bankB              habitat     change          1.426  in          1.426  out          0.000  residual  -2.22e-16 ha
+PASS buffer             habitat     change          5.980  in          5.980  out          0.000  residual   0.00e+00 ha
+PASS edgeC              habitat     change          0.294  in          0.294  out          0.000  residual   0.00e+00 ha
+PASS lake               habitat     change         -6.750  in          0.110  out          6.860  residual   8.88e-16 ha
+PASS pocket             habitat     change          1.000  in          1.000  out          0.000  residual   0.00e+00 ha
+PASS sav                habitat     change          2.990  in          2.990  out          0.000  residual   0.00e+00 ha
+PASS shelf              habitat     change          2.870  in          2.870  out          0.000  residual   0.00e+00 ha
+PASS slope              habitat     change          3.827  in          3.827  out          0.000  residual   4.44e-16 ha
+PASS turf               habitat     change        -11.638  in          0.000  out         11.638  residual   0.00e+00 ha
+PASS boundary           habitat     change          0.000  in          0.000  out          0.000  residual   0.00e+00 ha
+PASS bankB              phosphorus  change       1644.672  in       1776.060  out        131.388  residual   2.27e-13 kg
+PASS buffer             phosphorus  change         44.200  in         96.876  out         52.676  residual  -2.13e-14 kg
+PASS edgeC              phosphorus  change        108.872  in        130.824  out         21.952  residual   0.00e+00 kg
+PASS lake               phosphorus  change       1762.394  in       2085.479  out        323.085  residual   0.00e+00 kg
+PASS pocket             phosphorus  change       4344.167  in       4599.168  out        255.001  residual   0.00e+00 kg
+PASS shelf              phosphorus  change       9636.581  in       9684.588  out         48.007  residual   0.00e+00 kg
+PASS slope              phosphorus  change       4609.014  in       5023.361  out        414.347  residual  -9.09e-13 kg
+PASS turf               phosphorus  change     -26509.762  in         37.260  out      26547.022  residual   3.64e-12 kg
+PASS boundary           phosphorus  change      -4359.863  in        882.000  out       5241.863  residual   0.00e+00 kg
+PASS bankB              plants      change      31878.000  in      38962.000  out       7084.000  residual   0.00e+00 plants
+PASS buffer             plants      change      15823.080  in      19339.320  out       3516.240  residual   0.00e+00 plants
+PASS pocket             plants      change      22500.000  in      27500.000  out       5000.000  residual   0.00e+00 plants
+PASS sav                plants      change       4036.500  in       4933.500  out        897.000  residual   0.00e+00 plants
+PASS shelf              plants      change      64584.000  in      78936.000  out      14352.000  residual   0.00e+00 plants
+PASS slope              plants      change      34444.800  in      42099.200  out       7654.400  residual   7.28e-12 plants
+PASS boundary           plants      change     173266.380  in     211770.020  out      38503.640  residual   0.00e+00 plants
+PASS bankB              seed        change         17.112  in         17.112  out          0.000  residual   0.00e+00 kg seed
+PASS buffer             seed        change         71.760  in         71.760  out          0.000  residual   0.00e+00 kg seed
+PASS slope              seed        change         45.926  in         45.926  out          0.000  residual   0.00e+00 kg seed
+PASS boundary           seed        change        134.798  in        134.798  out          0.000  residual   2.84e-14 kg seed
+PASS bankB              soil        change       3636.693  in       3873.936  out        237.243  residual  -4.55e-13 t
+PASS buffer             soil        change         17.680  in         25.834  out          8.154  residual   3.55e-15 t
+PASS edgeC              soil        change        362.907  in        390.374  out         27.468  residual  -5.68e-14 t
+PASS lake               soil        change       3640.987  in       3686.897  out         45.911  residual   0.00e+00 t
+PASS pocket             soil        change      13997.992  in      14106.445  out        108.453  residual   0.00e+00 t
+PASS shelf              soil        change      31844.935  in      32004.960  out        160.025  residual   0.00e+00 t
+PASS slope              soil        change       7681.690  in       8292.627  out        610.938  residual   0.00e+00 t
+PASS turf               soil        change     -69412.954  in          9.936  out      69422.890  residual   0.00e+00 t
+PASS boundary           soil        change      -8230.071  in        216.000  out       8446.071  residual   0.00e+00 t
+PASS bankB              stone       change       2070.000  in       2070.000  out          0.000  residual   0.00e+00 t stone
+PASS edgeC              stone       change       2760.000  in       2760.000  out          0.000  residual   0.00e+00 t stone
+PASS sav                stone       change        306.000  in        306.000  out          0.000  residual   0.00e+00 t stone
+PASS boundary           stone       change       5136.000  in       5136.000  out          0.000  residual   0.00e+00 t stone
+PASS bankB              water       change          0.000  in     226872.000  out     226872.000  residual   0.00e+00 m3
+PASS buffer             water       change          0.000  in     753480.000  out     753480.000  residual   0.00e+00 m3
+PASS edgeC              water       change          0.000  in      70876.800  out      70876.800  residual   1.46e-11 m3
+PASS lake               water       change     -37063.619  in    5141553.120  out    5178616.739  residual  -1.16e-10 m3
+PASS pocket             water       change          0.000  in    1330560.000  out    1330560.000  residual   0.00e+00 m3
+PASS slope              water       change          0.000  in     520738.400  out     520738.400  residual   0.00e+00 m3
+PASS turf               water       change          0.000  in     333352.800  out     333352.800  residual  -5.82e-11 m3
+PASS boundary           water       change     -37063.619  in    5899140.000  out    5936203.619  residual  -1.16e-10 m3
+
+Performance and physical checks
+K-01  PASS Shoreline length with a native vegetated edge: 0.9 fraction (target >= 0.85)
+K-02  PASS Native habitat created: 18.09 ha (target >= 15)
+K-03  PASS Shoreline with the full upland-to-submerged gradient: 0.65 fraction (target >= 0.60)
+K-04  PASS Vegetated littoral area as share of lake area: 0.2858 fraction (target 0.20 to 0.35)
+K-05  PASS Reduction in bank sediment load, 2036 against baseline: 0.953 fraction (target >= 0.90)
+K-06  PASS Steepest unarmoured bank slope: 4 horizontal:1 (target >= 3)
+K-07  PASS Reduction in external suspended-sediment load to the lakes: 0.9465 fraction (target >= 0.80)
+K-08  PASS Reduction in external phosphorus load to the lakes: 0.8304 fraction (target >= 0.60)
+K-09  PASS External-load equilibrium total P in the lakes, 2036: 29.83 ug/L (target <= 50)
+C-01  PASS Wave height at the shelf edge against coir-log limit: 0.2285 m (target <= 0.30)
+C-02  PASS Subsoil leaving the corridor as share of excavated subsoil: 0.002761 fraction (target <= 0.02)
+C-03  PASS Lake volume lost to fill, stone and new deposit: 0.0858 fraction (target <= 0.10)
+C-04  PASS Shelf width: 4.8 m (target >= 4.0)
+C-05  PASS Coir service life against years for vegetation to reach design erosion resistance: 2 years of margin (target >= 1)
+C-06  PASS Hydraulic loading on outfall wetland pockets: 16.63 m/year (target <= 25)
+C-07  INFO Turf land converted: 11.53 ha (target reported; no limit in brief)
+C-08  PASS Spacing of public access edges: 200 m (target <= 250)

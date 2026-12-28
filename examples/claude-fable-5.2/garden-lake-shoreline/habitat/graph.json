@@ -1,0 +1,2860 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "gls-hab-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "Public garden lakes (24 ha) and their shoreline corridor: 9.2 km of bank with the strip of land reworked by the design (about 16 m wide on Type A reaches)",
+    "period": "2027-01-01/2036-12-31",
+    "isEnvironment": true,
+    "stockIds": {
+     "S-hab-turf": true,
+     "S-hab-lake": true,
+     "S-hab-buffer": true,
+     "S-hab-slope": true,
+     "S-hab-shelf": true,
+     "S-hab-sav": true,
+     "S-hab-pocket": true,
+     "S-hab-bankB": true,
+     "S-hab-edgeC": true,
+     "S-soil-turf-prism": true,
+     "S-soil-shelf-fill": true,
+     "S-soil-pocket": true,
+     "S-soil-slope-topsoil": true,
+     "S-soil-buffer-trapped": true,
+     "S-soil-bankB": true,
+     "S-soil-edgeC": true,
+     "S-soil-lake-suspended": true,
+     "S-soil-lake-bed": true,
+     "S-p-turf-prism": true,
+     "S-p-shelf": true,
+     "S-p-pocket": true,
+     "S-p-slope": true,
+     "S-p-buffer": true,
+     "S-p-bankB": true,
+     "S-p-edgeC": true,
+     "S-p-lake-water": true,
+     "S-p-lake-bed": true,
+     "S-w-lake": true,
+     "S-bio-turf": true,
+     "S-bio-buffer": true,
+     "S-bio-slope": true,
+     "S-bio-shelf": true,
+     "S-bio-pocket": true,
+     "S-bio-sav": true,
+     "S-bio-bankB": true,
+     "S-bio-sav-wood": true,
+     "S-pl-buffer": true,
+     "S-pl-slope": true,
+     "S-pl-shelf": true,
+     "S-pl-pocket": true,
+     "S-pl-sav": true,
+     "S-pl-bankB": true,
+     "S-seed-buffer": true,
+     "S-seed-slope": true,
+     "S-seed-bankB": true,
+     "S-st-bankB": true,
+     "S-st-edgeC": true,
+     "S-st-sav": true,
+     "S-coir-shelf": true,
+     "S-coir-pocket": true,
+     "S-coir-slope": true,
+     "S-coir-bankB": true
+    },
+    "flowIds": {
+     "F-hab-turf-buffer": true,
+     "F-hab-turf-slope": true,
+     "F-hab-turf-bankB": true,
+     "F-hab-turf-edgeC": true,
+     "F-hab-turf-lake": true,
+     "F-hab-lake-shelf": true,
+     "F-hab-lake-sav": true,
+     "F-hab-lake-pocket": true,
+     "F-soil-turf-lake-erosion": true,
+     "F-soil-turf-shelf-fill": true,
+     "F-soil-turf-pocket-fill": true,
+     "F-soil-turf-slope-topsoil": true,
+     "F-soil-turf-bankB-lifts": true,
+     "F-soil-turf-edgeC-backfill": true,
+     "F-soil-turf-reuse-topsoil": true,
+     "F-soil-turf-reuse-subsoil": true,
+     "F-soil-shelf-lake-loss": true,
+     "F-soil-pocket-lake-loss": true,
+     "F-soil-slope-lake-erosion": true,
+     "F-soil-bankB-lake-erosion": true,
+     "F-soil-edgeC-lake-erosion": true,
+     "F-soil-catch-turf-tss": true,
+     "F-soil-turf-lake-tss": true,
+     "F-soil-catch-buffer-tss": true,
+     "F-soil-buffer-slope-tss": true,
+     "F-soil-slope-lake-tss": true,
+     "F-soil-catch-bankB-tss": true,
+     "F-soil-bankB-lake-tss": true,
+     "F-soil-catch-edgeC-tss": true,
+     "F-soil-edgeC-lake-tss": true,
+     "F-soil-catch-pocket-tss": true,
+     "F-soil-pocket-lake-tss": true,
+     "F-soil-catch-lake-tss": true,
+     "F-soil-lake-down": true,
+     "F-p-turf-lake-erosion": true,
+     "F-p-turf-shelf-fill": true,
+     "F-p-turf-pocket-fill": true,
+     "F-p-turf-slope-topsoil": true,
+     "F-p-turf-bankB-lifts": true,
+     "F-p-turf-edgeC-backfill": true,
+     "F-p-turf-reuse-topsoil": true,
+     "F-p-turf-reuse-subsoil": true,
+     "F-p-shelf-lake-loss": true,
+     "F-p-pocket-lake-loss": true,
+     "F-p-slope-lake-erosion": true,
+     "F-p-bankB-lake-erosion": true,
+     "F-p-edgeC-lake-erosion": true,
+     "F-p-catch-turf": true,
+     "F-p-turf-lake-runoff": true,
+     "F-p-catch-buffer": true,
+     "F-p-buffer-slope": true,
+     "F-p-slope-lake-runoff": true,
+     "F-p-catch-bankB": true,
+     "F-p-bankB-lake-runoff": true,
+     "F-p-catch-edgeC": true,
+     "F-p-edgeC-lake-runoff": true,
+     "F-p-catch-pocket": true,
+     "F-p-pocket-lake": true,
+     "F-p-catch-lake": true,
+     "F-p-lake-shelf": true,
+     "F-p-lake-down": true,
+     "F-w-catch-lake": true,
+     "F-w-catch-pocket": true,
+     "F-w-pocket-lake": true,
+     "F-w-catch-turf": true,
+     "F-w-turf-lake-surface": true,
+     "F-w-turf-lake-seep": true,
+     "F-w-catch-buffer": true,
+     "F-w-buffer-slope": true,
+     "F-w-buffer-lake-seep": true,
+     "F-w-slope-lake-surface": true,
+     "F-w-slope-lake-seep": true,
+     "F-w-catch-bankB": true,
+     "F-w-bankB-lake-surface": true,
+     "F-w-bankB-lake-seep": true,
+     "F-w-catch-edgeC": true,
+     "F-w-edgeC-lake-surface": true,
+     "F-w-edgeC-lake-seep": true,
+     "F-w-lake-down": true,
+     "F-bio-buffer-yard": true,
+     "F-bio-yard-sav-logs": true,
+     "F-pl-nursery-buffer": true,
+     "F-pl-nursery-slope": true,
+     "F-pl-nursery-shelf": true,
+     "F-pl-nursery-pocket": true,
+     "F-pl-nursery-sav": true,
+     "F-pl-nursery-bankB": true,
+     "F-seed-nursery-buffer": true,
+     "F-seed-nursery-slope": true,
+     "F-seed-nursery-bankB": true,
+     "F-st-quarry-bankB": true,
+     "F-st-quarry-edgeC": true,
+     "F-st-quarry-sav": true,
+     "F-coir-supplier-shelf": true,
+     "F-coir-supplier-pocket": true,
+     "F-coir-supplier-slope": true,
+     "F-coir-supplier-bankB": true
+    },
+    "boundarySystemDefinition": {
+     "habitat": {
+      "flowUnit": "ha/year",
+      "stockUnit": "ha",
+      "flowToStockFactor": 10.0
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Public garden lake shoreline corridor (24 ha of lakes and 9.2 km of shoreline)",
+    "displayName": "Lake shoreline corridor",
+    "system": "habitat"
+   },
+   {
+    "$dtId": "gls-hab-turf",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing eroding turf-grass banks, 9.2 km, near vertical, 1.6 m high",
+    "displayName": "Eroding turf banks",
+    "system": "habitat",
+    "stock": {
+     "S-hab-turf": {
+      "quantityName": "Mown turf-grass bank strip (non-native)",
+      "displayName": "Turf bank strip",
+      "opening": 11.638,
+      "closing": 0.0,
+      "unit": "ha"
+     },
+     "S-soil-turf-prism": {
+      "quantityName": "Bank soil in the excavation prism and in the strip eroded before treatment",
+      "displayName": "Bank soil to be moved",
+      "opening": 69412.95367144106,
+      "closing": 0.0,
+      "unit": "t"
+     },
+     "S-p-turf-prism": {
+      "quantityName": "Phosphorus in bank soil to be excavated or eroded before treatment",
+      "displayName": "P in bank soil to move",
+      "opening": 26509.762101432316,
+      "closing": 0.0,
+      "unit": "kg"
+     },
+     "S-bio-turf": {
+      "quantityName": "Live turf biomass, shoots and roots",
+      "displayName": "Turf biomass",
+      "opening": 69.828,
+      "closing": 0.0,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-lake",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Existing garden lakes, 24 ha",
+    "displayName": "Garden lakes",
+    "system": "habitat",
+    "stock": {
+     "S-hab-lake": {
+      "quantityName": "Unvegetated open water and bare lake bed",
+      "displayName": "Unvegetated open water",
+      "opening": 24.0,
+      "closing": 17.25,
+      "unit": "ha"
+     },
+     "S-soil-lake-suspended": {
+      "quantityName": "Fine sediment suspended in the lake water",
+      "displayName": "Suspended sediment",
+      "opening": 17.326670224637333,
+      "closing": 0.948812155045528,
+      "unit": "t"
+     },
+     "S-soil-lake-bed": {
+      "quantityName": "Sediment deposited on the lake bed since 2027-01-01",
+      "displayName": "New bed deposit",
+      "opening": 0.0,
+      "closing": 3657.3643774958596,
+      "unit": "t"
+     },
+     "S-p-lake-water": {
+      "quantityName": "Total phosphorus in the lake water column",
+      "displayName": "Water-column P",
+      "opening": 69.1404880791772,
+      "closing": 11.782048825469742,
+      "unit": "kg"
+     },
+     "S-p-lake-bed": {
+      "quantityName": "Phosphorus deposited on the lake bed since 2027-01-01",
+      "displayName": "New bed P",
+      "opening": 0.0,
+      "closing": 1819.7527182075505,
+      "unit": "kg"
+     },
+     "S-w-lake": {
+      "quantityName": "Water stored in the lakes at normal water level",
+      "displayName": "Lake water volume",
+      "opening": 432000.0,
+      "closing": 394936.3807330391,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-typeA",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Type A naturalised shoreline reaches, 5.98 km (buffer, slope, shelf, aquatic bed)",
+    "displayName": "Type A naturalised reaches",
+    "system": "habitat"
+   },
+   {
+    "$dtId": "gls-hab-buffer",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Upland native buffer, 10 m wide, Type A reaches",
+    "displayName": "Upland native buffer",
+    "system": "habitat",
+    "stock": {
+     "S-hab-buffer": {
+      "quantityName": "Native upland buffer (prairie-savanna-shrub mosaic)",
+      "displayName": "Native upland buffer",
+      "opening": 0.0,
+      "closing": 5.98,
+      "unit": "ha"
+     },
+     "S-soil-buffer-trapped": {
+      "quantityName": "Sediment trapped in the native buffer since 2027",
+      "displayName": "Trapped sediment",
+      "opening": 0.0,
+      "closing": 17.679869999999998,
+      "unit": "t"
+     },
+     "S-p-buffer": {
+      "quantityName": "Phosphorus retained from sheet flow by the buffer since 2027",
+      "displayName": "Retained runoff P",
+      "opening": 0.0,
+      "closing": 44.19967499999999,
+      "unit": "kg"
+     },
+     "S-bio-buffer": {
+      "quantityName": "Live plant biomass, shoots and roots, in native upland buffer",
+      "displayName": "Live biomass",
+      "opening": 0.0,
+      "closing": 95.68,
+      "unit": "t DM"
+     },
+     "S-pl-buffer": {
+      "quantityName": "Surviving installed native plants in native upland buffer",
+      "displayName": "Installed plants alive",
+      "opening": 0.0,
+      "closing": 15823.080000000002,
+      "unit": "plants"
+     },
+     "S-seed-buffer": {
+      "quantityName": "Native seed sown since 2027 on native upland buffer",
+      "displayName": "Seed sown",
+      "opening": 0.0,
+      "closing": 71.76,
+      "unit": "kg seed"
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-slope",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Regraded 4:1 wet-meadow bank slopes with coir blanket, Type A reaches",
+    "displayName": "Regraded wet-meadow slope",
+    "system": "habitat",
+    "stock": {
+     "S-hab-slope": {
+      "quantityName": "Native wet-meadow and sedge bank slope",
+      "displayName": "Wet-meadow slope",
+      "opening": 0.0,
+      "closing": 3.8272,
+      "unit": "ha"
+     },
+     "S-soil-slope-topsoil": {
+      "quantityName": "Respread topsoil on the regraded slope",
+      "displayName": "Slope topsoil",
+      "opening": 0.0,
+      "closing": 7681.689671441052,
+      "unit": "t"
+     },
+     "S-p-slope": {
+      "quantityName": "Phosphorus in respread slope topsoil",
+      "displayName": "Slope topsoil P",
+      "opening": 0.0,
+      "closing": 4609.013802864631,
+      "unit": "kg"
+     },
+     "S-bio-slope": {
+      "quantityName": "Live plant biomass, shoots and roots, in wet-meadow slope",
+      "displayName": "Live biomass",
+      "opening": 0.0,
+      "closing": 53.580799999999996,
+      "unit": "t DM"
+     },
+     "S-pl-slope": {
+      "quantityName": "Surviving installed native plants in wet-meadow slope",
+      "displayName": "Installed plants alive",
+      "opening": 0.0,
+      "closing": 34444.8,
+      "unit": "plants"
+     },
+     "S-seed-slope": {
+      "quantityName": "Native seed sown since 2027 on wet-meadow slope",
+      "displayName": "Seed sown",
+      "opening": 0.0,
+      "closing": 45.9264,
+      "unit": "kg seed"
+     },
+     "S-coir-slope": {
+      "quantityName": "Coir fibre remaining in wet-meadow slope",
+      "displayName": "Coir in place",
+      "opening": 0.0,
+      "closing": 3.552713678800501e-15,
+      "unit": "t coir"
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-shelf",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Emergent marsh shelf with coir-log toe, Type A reaches",
+    "displayName": "Emergent marsh shelf",
+    "system": "habitat",
+    "stock": {
+     "S-hab-shelf": {
+      "quantityName": "Emergent marsh shelf",
+      "displayName": "Emergent marsh",
+      "opening": 0.0,
+      "closing": 2.8704,
+      "unit": "ha"
+     },
+     "S-soil-shelf-fill": {
+      "quantityName": "Subsoil fill in place under the emergent shelf",
+      "displayName": "Shelf fill in place",
+      "opening": 0.0,
+      "closing": 31844.935199999996,
+      "unit": "t"
+     },
+     "S-p-shelf": {
+      "quantityName": "Phosphorus in shelf fill and retained by the marsh",
+      "displayName": "Shelf P",
+      "opening": 0.0,
+      "closing": 9636.580560989807,
+      "unit": "kg"
+     },
+     "S-bio-shelf": {
+      "quantityName": "Live plant biomass, shoots and roots, in emergent marsh",
+      "displayName": "Live biomass",
+      "opening": 0.0,
+      "closing": 57.408,
+      "unit": "t DM"
+     },
+     "S-pl-shelf": {
+      "quantityName": "Surviving installed native plants in emergent marsh",
+      "displayName": "Installed plants alive",
+      "opening": 0.0,
+      "closing": 64584.0,
+      "unit": "plants"
+     },
+     "S-coir-shelf": {
+      "quantityName": "Coir fibre remaining in emergent marsh",
+      "displayName": "Coir in place",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t coir"
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-sav",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Submerged aquatic bed with log clusters and spawning gravel, Type A reaches",
+    "displayName": "Submerged aquatic bed",
+    "system": "habitat",
+    "stock": {
+     "S-hab-sav": {
+      "quantityName": "Submerged and floating-leaved aquatic bed",
+      "displayName": "Aquatic bed",
+      "opening": 0.0,
+      "closing": 2.99,
+      "unit": "ha"
+     },
+     "S-bio-sav": {
+      "quantityName": "Live plant biomass, shoots and roots, in aquatic bed",
+      "displayName": "Live biomass",
+      "opening": 0.0,
+      "closing": 4.485,
+      "unit": "t DM"
+     },
+     "S-bio-sav-wood": {
+      "quantityName": "Anchored dead wood habitat structures",
+      "displayName": "Habitat logs",
+      "opening": 0.0,
+      "closing": 90.0,
+      "unit": "t DM"
+     },
+     "S-pl-sav": {
+      "quantityName": "Surviving installed native plants in aquatic bed",
+      "displayName": "Installed plants alive",
+      "opening": 0.0,
+      "closing": 4036.5,
+      "unit": "plants"
+     },
+     "S-st-sav": {
+      "quantityName": "Gravel and cobble in place as spawning beds",
+      "displayName": "Spawning gravel in place",
+      "opening": 0.0,
+      "closing": 306.0,
+      "unit": "t stone"
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-pocket",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Outfall wetland pockets at storm-drain outlets, 1.0 ha in total",
+    "displayName": "Outfall wetland pockets",
+    "system": "habitat",
+    "stock": {
+     "S-hab-pocket": {
+      "quantityName": "Emergent wetland pockets at storm outfalls",
+      "displayName": "Outfall wetland",
+      "opening": 0.0,
+      "closing": 1.0,
+      "unit": "ha"
+     },
+     "S-soil-pocket": {
+      "quantityName": "Pocket fill in place plus sediment trapped from storm drains",
+      "displayName": "Pocket fill and sediment",
+      "opening": 0.0,
+      "closing": 13997.991616,
+      "unit": "t"
+     },
+     "S-p-pocket": {
+      "quantityName": "Phosphorus in pocket fill and retained from storm-drain flow",
+      "displayName": "Pocket P",
+      "opening": 0.0,
+      "closing": 4344.166958245316,
+      "unit": "kg"
+     },
+     "S-bio-pocket": {
+      "quantityName": "Live plant biomass, shoots and roots, in outfall wetland",
+      "displayName": "Live biomass",
+      "opening": 0.0,
+      "closing": 20.0,
+      "unit": "t DM"
+     },
+     "S-pl-pocket": {
+      "quantityName": "Surviving installed native plants in outfall wetland",
+      "displayName": "Installed plants alive",
+      "opening": 0.0,
+      "closing": 22500.000000000004,
+      "unit": "plants"
+     },
+     "S-coir-pocket": {
+      "quantityName": "Coir fibre remaining in outfall wetland",
+      "displayName": "Coir in place",
+      "opening": 0.0,
+      "closing": 1.7763568394002505e-15,
+      "unit": "t coir"
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-bankB",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Type B bioengineered banks, 2.3 km: stone toe, coir soil lifts, 3 m native strip",
+    "displayName": "Type B soil-lift banks",
+    "system": "habitat",
+    "stock": {
+     "S-hab-bankB": {
+      "quantityName": "Vegetated soil-lift bank and native strip",
+      "displayName": "Vegetated lift bank",
+      "opening": 0.0,
+      "closing": 1.426,
+      "unit": "ha"
+     },
+     "S-soil-bankB": {
+      "quantityName": "Soil in coir lifts plus sediment trapped by the native strip",
+      "displayName": "Lift soil and sediment",
+      "opening": 0.0,
+      "closing": 3636.6932999999995,
+      "unit": "t"
+     },
+     "S-p-bankB": {
+      "quantityName": "Phosphorus in lift soil and retained by the native strip",
+      "displayName": "Lift soil P",
+      "opening": 0.0,
+      "closing": 1644.6719249999996,
+      "unit": "kg"
+     },
+     "S-bio-bankB": {
+      "quantityName": "Live plant biomass, shoots and roots, in vegetated lift bank",
+      "displayName": "Live biomass",
+      "opening": 0.0,
+      "closing": 19.964,
+      "unit": "t DM"
+     },
+     "S-pl-bankB": {
+      "quantityName": "Surviving installed native plants in vegetated lift bank",
+      "displayName": "Installed plants alive",
+      "opening": 0.0,
+      "closing": 31878.0,
+      "unit": "plants"
+     },
+     "S-seed-bankB": {
+      "quantityName": "Native seed sown since 2027 on vegetated lift bank",
+      "displayName": "Seed sown",
+      "opening": 0.0,
+      "closing": 17.112,
+      "unit": "kg seed"
+     },
+     "S-st-bankB": {
+      "quantityName": "Stone toe in place along Type B banks",
+      "displayName": "Toe stone in place",
+      "opening": 0.0,
+      "closing": 2070.0,
+      "unit": "t stone"
+     },
+     "S-coir-bankB": {
+      "quantityName": "Coir fibre remaining in vegetated lift bank",
+      "displayName": "Coir in place",
+      "opening": 0.0,
+      "closing": -1.7763568394002505e-15,
+      "unit": "t coir"
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-edgeC",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Type C public access edges, 0.92 km: stone ledges and overlooks",
+    "displayName": "Type C stone access edges",
+    "system": "habitat",
+    "stock": {
+     "S-hab-edgeC": {
+      "quantityName": "Stone-ledge public access edge (built, not counted as native habitat)",
+      "displayName": "Stone access edge",
+      "opening": 0.0,
+      "closing": 0.2944,
+      "unit": "ha"
+     },
+     "S-soil-edgeC": {
+      "quantityName": "Backfill behind stone ledges",
+      "displayName": "Ledge backfill",
+      "opening": 0.0,
+      "closing": 362.90688,
+      "unit": "t"
+     },
+     "S-p-edgeC": {
+      "quantityName": "Phosphorus in backfill behind stone ledges",
+      "displayName": "Backfill P",
+      "opening": 0.0,
+      "closing": 108.872064,
+      "unit": "kg"
+     },
+     "S-st-edgeC": {
+      "quantityName": "Stone ledges in place along Type C edges",
+      "displayName": "Ledge stone in place",
+      "opening": 0.0,
+      "closing": 2760.0,
+      "unit": "t stone"
+     }
+    }
+   },
+   {
+    "$dtId": "gls-hab-catch",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Garden catchment landscape and storm drains draining to the lakes",
+    "displayName": "Garden catchment and drains",
+    "system": "water"
+   },
+   {
+    "$dtId": "gls-hab-nursery",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Native plant nursery (local-ecotype plugs, shrubs, trees and seed)",
+    "displayName": "Native plant nursery",
+    "system": "plants"
+   },
+   {
+    "$dtId": "gls-hab-quarry",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Stone quarry supplying toe stone, ledge stone and gravel",
+    "displayName": "Stone quarry",
+    "system": "stone"
+   },
+   {
+    "$dtId": "gls-hab-coir",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Erosion-control fibre supplier (coir logs, blankets and fabric)",
+    "displayName": "Coir product supplier",
+    "system": "coir"
+   },
+   {
+    "$dtId": "gls-hab-yard",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Garden green-waste and wood yard (receives mowings, supplies salvaged logs)",
+    "displayName": "Green-waste and wood yard",
+    "system": "biomass"
+   },
+   {
+    "$dtId": "gls-hab-reuse",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Garden soil reuse area for surplus topsoil and subsoil",
+    "displayName": "Garden soil reuse area",
+    "system": "soil"
+   },
+   {
+    "$dtId": "gls-hab-down",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Downstream watercourse receiving the lake outflow",
+    "displayName": "Downstream watercourse",
+    "system": "water"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "gls-hab-site-boundedBy",
+    "$sourceId": "gls-hab-site",
+    "$targetId": "gls-hab-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "gls-hab-site-contains-turf",
+    "$sourceId": "gls-hab-site",
+    "$targetId": "gls-hab-turf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-site-contains-lake",
+    "$sourceId": "gls-hab-site",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-site-contains-typeA",
+    "$sourceId": "gls-hab-site",
+    "$targetId": "gls-hab-typeA",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-typeA-contains-buffer",
+    "$sourceId": "gls-hab-typeA",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-typeA-contains-slope",
+    "$sourceId": "gls-hab-typeA",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-typeA-contains-shelf",
+    "$sourceId": "gls-hab-typeA",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-typeA-contains-sav",
+    "$sourceId": "gls-hab-typeA",
+    "$targetId": "gls-hab-sav",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-site-contains-pocket",
+    "$sourceId": "gls-hab-site",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-site-contains-bankB",
+    "$sourceId": "gls-hab-site",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-site-contains-edgeC",
+    "$sourceId": "gls-hab-site",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "gls-hab-flow-habitat-turf-buffer",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "flowsTo",
+    "name": "habitat: Eroding turf banks to Upland native buffer",
+    "system": "habitat",
+    "flow": {
+     "F-hab-turf-buffer": {
+      "quantityName": "Turf converted to native upland buffer",
+      "displayName": "Turf to native buffer",
+      "value": 0.5980000000000001,
+      "unit": "ha/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-habitat-turf-slope",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "flowsTo",
+    "name": "habitat: Eroding turf banks to Regraded wet-meadow slope",
+    "system": "habitat",
+    "flow": {
+     "F-hab-turf-slope": {
+      "quantityName": "Turf bank regraded to native wet-meadow slope",
+      "displayName": "Turf to wet-meadow slope",
+      "value": 0.38271999999999995,
+      "unit": "ha/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-habitat-turf-bankB",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "habitat: Eroding turf banks to Type B soil-lift banks",
+    "system": "habitat",
+    "flow": {
+     "F-hab-turf-bankB": {
+      "quantityName": "Turf bank rebuilt as vegetated soil-lift bank with native strip",
+      "displayName": "Turf to soil-lift bank",
+      "value": 0.1426,
+      "unit": "ha/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-habitat-turf-edgeC",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "flowsTo",
+    "name": "habitat: Eroding turf banks to Type C stone access edges",
+    "system": "habitat",
+    "flow": {
+     "F-hab-turf-edgeC": {
+      "quantityName": "Turf bank rebuilt as stone-ledge access edge",
+      "displayName": "Turf to stone edge",
+      "value": 0.02944,
+      "unit": "ha/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-habitat-turf-lake",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "habitat: Eroding turf banks to Garden lakes",
+    "system": "habitat",
+    "flow": {
+     "F-hab-turf-lake": {
+      "quantityName": "Turf land lost to open water by bank recession before treatment",
+      "displayName": "Bank retreat to water",
+      "value": 0.011040000000000001,
+      "unit": "ha/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-habitat-lake-shelf",
+    "$sourceId": "gls-hab-lake",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "habitat: Garden lakes to Emergent marsh shelf",
+    "system": "habitat",
+    "flow": {
+     "F-hab-lake-shelf": {
+      "quantityName": "Bare littoral bed converted to emergent marsh shelf",
+      "displayName": "Bed to emergent shelf",
+      "value": 0.28704,
+      "unit": "ha/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-habitat-lake-sav",
+    "$sourceId": "gls-hab-lake",
+    "$targetId": "gls-hab-sav",
+    "$relationshipName": "flowsTo",
+    "name": "habitat: Garden lakes to Submerged aquatic bed",
+    "system": "habitat",
+    "flow": {
+     "F-hab-lake-sav": {
+      "quantityName": "Bare littoral bed converted to submerged aquatic bed",
+      "displayName": "Bed to aquatic bed",
+      "value": 0.29900000000000004,
+      "unit": "ha/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-habitat-lake-pocket",
+    "$sourceId": "gls-hab-lake",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "flowsTo",
+    "name": "habitat: Garden lakes to Outfall wetland pockets",
+    "system": "habitat",
+    "flow": {
+     "F-hab-lake-pocket": {
+      "quantityName": "Open water at outfalls converted to wetland pockets",
+      "displayName": "Water to wetland pocket",
+      "value": 0.1,
+      "unit": "ha/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-turf-lake",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Eroding turf banks to Garden lakes",
+    "system": "soil",
+    "flow": {
+     "F-soil-turf-lake-erosion": {
+      "quantityName": "Bank soil eroded from untreated turf banks into the lake",
+      "displayName": "Bank erosion",
+      "value": 247.296,
+      "unit": "t/year"
+     },
+     "F-soil-turf-lake-tss": {
+      "quantityName": "Sheet-flow suspended solids passed over turf banks to the lake",
+      "displayName": "Sheet-flow solids out",
+      "value": 0.9936000000000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-turf-shelf",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Eroding turf banks to Emergent marsh shelf",
+    "system": "soil",
+    "flow": {
+     "F-soil-turf-shelf-fill": {
+      "quantityName": "Excavated subsoil placed as emergent shelf fill",
+      "displayName": "Subsoil to shelf fill",
+      "value": 3200.4959999999996,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-turf-pocket",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Eroding turf banks to Outfall wetland pockets",
+    "system": "soil",
+    "flow": {
+     "F-soil-turf-pocket-fill": {
+      "quantityName": "Excavated subsoil placed as outfall wetland pocket fill",
+      "displayName": "Subsoil to pocket fill",
+      "value": 1400.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-turf-slope",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Eroding turf banks to Regraded wet-meadow slope",
+    "system": "soil",
+    "flow": {
+     "F-soil-turf-slope-topsoil": {
+      "quantityName": "Stripped topsoil respread on the regraded slope",
+      "displayName": "Topsoil to slope",
+      "value": 828.4473671441052,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-turf-bankB",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Eroding turf banks to Type B soil-lift banks",
+    "system": "soil",
+    "flow": {
+     "F-soil-turf-bankB-lifts": {
+      "quantityName": "Excavated soil wrapped into coir soil lifts",
+      "displayName": "Soil to lifts",
+      "value": 386.4,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-turf-edgeC",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Eroding turf banks to Type C stone access edges",
+    "system": "soil",
+    "flow": {
+     "F-soil-turf-edgeC-backfill": {
+      "quantityName": "Excavated subsoil used as backfill behind stone ledges",
+      "displayName": "Backfill to stone edge",
+      "value": 38.64,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-turf-reuse",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-reuse",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Eroding turf banks to Garden soil reuse area",
+    "system": "soil",
+    "flow": {
+     "F-soil-turf-reuse-topsoil": {
+      "quantityName": "Surplus topsoil hauled to garden soil reuse area",
+      "displayName": "Surplus topsoil",
+      "value": 827.2766328558946,
+      "unit": "t/year"
+     },
+     "F-soil-turf-reuse-subsoil": {
+      "quantityName": "Subsoil remainder after rounding the shelf width",
+      "displayName": "Surplus subsoil",
+      "value": 12.739367144107236,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-shelf-lake",
+    "$sourceId": "gls-hab-shelf",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Emergent marsh shelf to Garden lakes",
+    "system": "soil",
+    "flow": {
+     "F-soil-shelf-lake-loss": {
+      "quantityName": "Shelf fill lost to the lake as turbidity during placement",
+      "displayName": "Shelf fill loss",
+      "value": 16.00248,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-pocket-lake",
+    "$sourceId": "gls-hab-pocket",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Outfall wetland pockets to Garden lakes",
+    "system": "soil",
+    "flow": {
+     "F-soil-pocket-lake-loss": {
+      "quantityName": "Pocket fill lost to the lake as turbidity during placement",
+      "displayName": "Pocket fill loss",
+      "value": 7.0,
+      "unit": "t/year"
+     },
+     "F-soil-pocket-lake-tss": {
+      "quantityName": "Suspended solids passing the wetland pockets",
+      "displayName": "Drain solids passed",
+      "value": 3.845318400000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-slope-lake",
+    "$sourceId": "gls-hab-slope",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Regraded wet-meadow slope to Garden lakes",
+    "system": "soil",
+    "flow": {
+     "F-soil-slope-lake-erosion": {
+      "quantityName": "Residual erosion from regraded Type A slopes",
+      "displayName": "Residual erosion A",
+      "value": 60.2784,
+      "unit": "t/year"
+     },
+     "F-soil-slope-lake-tss": {
+      "quantityName": "Sheet-flow suspended solids passed over the slope to the lake",
+      "displayName": "Sheet-flow solids out",
+      "value": 0.8153730000000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-bankB-lake",
+    "$sourceId": "gls-hab-bankB",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Type B soil-lift banks to Garden lakes",
+    "system": "soil",
+    "flow": {
+     "F-soil-bankB-lake-erosion": {
+      "quantityName": "Residual erosion from Type B soil-lift banks",
+      "displayName": "Residual erosion B",
+      "value": 23.184,
+      "unit": "t/year"
+     },
+     "F-soil-bankB-lake-tss": {
+      "quantityName": "Suspended solids not trapped by the Type B native strip",
+      "displayName": "Untrapped solids",
+      "value": 0.54027,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-edgeC-lake",
+    "$sourceId": "gls-hab-edgeC",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Type C stone access edges to Garden lakes",
+    "system": "soil",
+    "flow": {
+     "F-soil-edgeC-lake-erosion": {
+      "quantityName": "Residual erosion from Type C stone edges",
+      "displayName": "Residual erosion C",
+      "value": 2.3493120000000003,
+      "unit": "t/year"
+     },
+     "F-soil-edgeC-lake-tss": {
+      "quantityName": "Sheet-flow suspended solids passed over stone edges to the lake",
+      "displayName": "Sheet-flow solids out",
+      "value": 0.39744,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-catch-turf",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-turf",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Garden catchment and drains to Eroding turf banks",
+    "system": "soil",
+    "flow": {
+     "F-soil-catch-turf-tss": {
+      "quantityName": "Suspended solids in sheet flow reaching untreated turf banks",
+      "displayName": "Sheet-flow solids in",
+      "value": 0.9936000000000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-catch-buffer",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Garden catchment and drains to Upland native buffer",
+    "system": "soil",
+    "flow": {
+     "F-soil-catch-buffer-tss": {
+      "quantityName": "Suspended solids in sheet flow reaching the native buffer",
+      "displayName": "Sheet-flow solids in",
+      "value": 2.58336,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-buffer-slope",
+    "$sourceId": "gls-hab-buffer",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Upland native buffer to Regraded wet-meadow slope",
+    "system": "soil",
+    "flow": {
+     "F-soil-buffer-slope-tss": {
+      "quantityName": "Suspended solids not trapped by the buffer",
+      "displayName": "Untrapped solids",
+      "value": 0.8153730000000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-catch-bankB",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Garden catchment and drains to Type B soil-lift banks",
+    "system": "soil",
+    "flow": {
+     "F-soil-catch-bankB-tss": {
+      "quantityName": "Suspended solids in sheet flow reaching Type B banks",
+      "displayName": "Sheet-flow solids in",
+      "value": 0.9936,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-catch-edgeC",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Garden catchment and drains to Type C stone access edges",
+    "system": "soil",
+    "flow": {
+     "F-soil-catch-edgeC-tss": {
+      "quantityName": "Suspended solids in sheet flow reaching Type C edges",
+      "displayName": "Sheet-flow solids in",
+      "value": 0.39744,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-catch-pocket",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Garden catchment and drains to Outfall wetland pockets",
+    "system": "soil",
+    "flow": {
+     "F-soil-catch-pocket-tss": {
+      "quantityName": "Suspended solids in storm-drain flow entering wetland pockets",
+      "displayName": "Drain solids in",
+      "value": 10.644480000000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-catch-lake",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Garden catchment and drains to Garden lakes",
+    "system": "soil",
+    "flow": {
+     "F-soil-catch-lake-tss": {
+      "quantityName": "Suspended solids in storm-drain flow entering the lake untreated",
+      "displayName": "Untreated drain solids",
+      "value": 5.98752,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-soil-lake-down",
+    "$sourceId": "gls-hab-lake",
+    "$targetId": "gls-hab-down",
+    "$relationshipName": "flowsTo",
+    "name": "soil: Garden lakes to Downstream watercourse",
+    "system": "soil",
+    "flow": {
+     "F-soil-lake-down": {
+      "quantityName": "Suspended sediment leaving through the lake outlet",
+      "displayName": "Outlet sediment",
+      "value": 4.5910614573732484,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-turf-lake",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Eroding turf banks to Garden lakes",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-turf-lake-erosion": {
+      "quantityName": "Phosphorus in bank soil eroded from untreated turf banks",
+      "displayName": "Bank erosion P",
+      "value": 88.09920000000001,
+      "unit": "kg/year"
+     },
+     "F-p-turf-lake-runoff": {
+      "quantityName": "Sheet-flow phosphorus passed over turf banks to the lake",
+      "displayName": "Sheet-flow P out",
+      "value": 3.7260000000000004,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-turf-shelf",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Eroding turf banks to Emergent marsh shelf",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-turf-shelf-fill": {
+      "quantityName": "Phosphorus in subsoil placed as shelf fill",
+      "displayName": "Shelf fill P",
+      "value": 960.1487999999997,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-turf-pocket",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Eroding turf banks to Outfall wetland pockets",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-turf-pocket-fill": {
+      "quantityName": "Phosphorus in subsoil placed as pocket fill",
+      "displayName": "Pocket fill P",
+      "value": 420.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-turf-slope",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Eroding turf banks to Regraded wet-meadow slope",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-turf-slope-topsoil": {
+      "quantityName": "Phosphorus in topsoil respread on the slope",
+      "displayName": "Slope topsoil P",
+      "value": 497.06842028646315,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-turf-bankB",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Eroding turf banks to Type B soil-lift banks",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-turf-bankB-lifts": {
+      "quantityName": "Phosphorus in soil wrapped into coir lifts",
+      "displayName": "Lift soil P",
+      "value": 173.87999999999994,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-turf-edgeC",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Eroding turf banks to Type C stone access edges",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-turf-edgeC-backfill": {
+      "quantityName": "Phosphorus in backfill behind stone ledges",
+      "displayName": "Backfill P",
+      "value": 11.591999999999999,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-turf-reuse",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-reuse",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Eroding turf banks to Garden soil reuse area",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-turf-reuse-topsoil": {
+      "quantityName": "Phosphorus in surplus topsoil hauled to the reuse area",
+      "displayName": "Surplus topsoil P",
+      "value": 496.3659797135368,
+      "unit": "kg/year"
+     },
+     "F-p-turf-reuse-subsoil": {
+      "quantityName": "Phosphorus in surplus subsoil hauled to the reuse area",
+      "displayName": "Surplus subsoil P",
+      "value": 3.8218101432321703,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-shelf-lake",
+    "$sourceId": "gls-hab-shelf",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Emergent marsh shelf to Garden lakes",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-shelf-lake-loss": {
+      "quantityName": "Phosphorus in shelf fill lost during placement",
+      "displayName": "Shelf fill loss P",
+      "value": 4.800744,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-pocket-lake",
+    "$sourceId": "gls-hab-pocket",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Outfall wetland pockets to Garden lakes",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-pocket-lake-loss": {
+      "quantityName": "Phosphorus in pocket fill lost during placement",
+      "displayName": "Pocket fill loss P",
+      "value": 2.1,
+      "unit": "kg/year"
+     },
+     "F-p-pocket-lake": {
+      "quantityName": "Phosphorus passing the wetland pockets",
+      "displayName": "Drain P passed",
+      "value": 23.40010417546839,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-slope-lake",
+    "$sourceId": "gls-hab-slope",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Regraded wet-meadow slope to Garden lakes",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-slope-lake-erosion": {
+      "quantityName": "Phosphorus in residual erosion from Type A slopes",
+      "displayName": "Residual erosion P, A",
+      "value": 36.16704,
+      "unit": "kg/year"
+     },
+     "F-p-slope-lake-runoff": {
+      "quantityName": "Sheet-flow phosphorus passed over the slope to the lake",
+      "displayName": "Sheet-flow P out",
+      "value": 5.2676324999999995,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-bankB-lake",
+    "$sourceId": "gls-hab-bankB",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Type B soil-lift banks to Garden lakes",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-bankB-lake-erosion": {
+      "quantityName": "Phosphorus in residual erosion from Type B banks",
+      "displayName": "Residual erosion P, B",
+      "value": 10.4328,
+      "unit": "kg/year"
+     },
+     "F-p-bankB-lake-runoff": {
+      "quantityName": "Phosphorus not retained by the Type B native strip",
+      "displayName": "Unretained P",
+      "value": 2.7060074999999997,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-edgeC-lake",
+    "$sourceId": "gls-hab-edgeC",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Type C stone access edges to Garden lakes",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-edgeC-lake-erosion": {
+      "quantityName": "Phosphorus in residual erosion from Type C edges",
+      "displayName": "Residual erosion P, C",
+      "value": 0.7047936,
+      "unit": "kg/year"
+     },
+     "F-p-edgeC-lake-runoff": {
+      "quantityName": "Sheet-flow phosphorus passed over stone edges to the lake",
+      "displayName": "Sheet-flow P out",
+      "value": 1.4903999999999997,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-catch-turf",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-turf",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Garden catchment and drains to Eroding turf banks",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-catch-turf": {
+      "quantityName": "Phosphorus in sheet flow reaching untreated turf banks",
+      "displayName": "Sheet-flow P in",
+      "value": 3.7260000000000004,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-catch-buffer",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Garden catchment and drains to Upland native buffer",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-catch-buffer": {
+      "quantityName": "Phosphorus in sheet flow reaching the native buffer",
+      "displayName": "Sheet-flow P in",
+      "value": 9.6876,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-buffer-slope",
+    "$sourceId": "gls-hab-buffer",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Upland native buffer to Regraded wet-meadow slope",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-buffer-slope": {
+      "quantityName": "Phosphorus not retained by the buffer",
+      "displayName": "Unretained P",
+      "value": 5.2676324999999995,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-catch-bankB",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Garden catchment and drains to Type B soil-lift banks",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-catch-bankB": {
+      "quantityName": "Phosphorus in sheet flow reaching Type B banks",
+      "displayName": "Sheet-flow P in",
+      "value": 3.726,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-catch-edgeC",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Garden catchment and drains to Type C stone access edges",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-catch-edgeC": {
+      "quantityName": "Phosphorus in sheet flow reaching Type C edges",
+      "displayName": "Sheet-flow P in",
+      "value": 1.4903999999999997,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-catch-pocket",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Garden catchment and drains to Outfall wetland pockets",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-catch-pocket": {
+      "quantityName": "Phosphorus in storm-drain flow entering wetland pockets",
+      "displayName": "Drain P in",
+      "value": 39.916799999999995,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-catch-lake",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Garden catchment and drains to Garden lakes",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-catch-lake": {
+      "quantityName": "Phosphorus in storm-drain flow entering the lake untreated",
+      "displayName": "Untreated drain P",
+      "value": 22.4532,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-lake-shelf",
+    "$sourceId": "gls-hab-lake",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Garden lakes to Emergent marsh shelf",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-lake-shelf": {
+      "quantityName": "Phosphorus retained from lake water by the emergent shelf",
+      "displayName": "Marsh P retention",
+      "value": 8.31000009898097,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-phosphorus-lake-down",
+    "$sourceId": "gls-hab-lake",
+    "$targetId": "gls-hab-down",
+    "$relationshipName": "flowsTo",
+    "name": "phosphorus: Garden lakes to Downstream watercourse",
+    "system": "phosphorus",
+    "flow": {
+     "F-p-lake-down": {
+      "quantityName": "Phosphorus leaving through the lake outlet",
+      "displayName": "Outlet P",
+      "value": 23.998493781103104,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-catch-lake",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "water: Garden catchment and drains to Garden lakes",
+    "system": "water",
+    "flow": {
+     "F-w-catch-lake": {
+      "quantityName": "Storm-drain runoff entering the lake untreated",
+      "displayName": "Untreated drain flow",
+      "value": 74844.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-catch-pocket",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "flowsTo",
+    "name": "water: Garden catchment and drains to Outfall wetland pockets",
+    "system": "water",
+    "flow": {
+     "F-w-catch-pocket": {
+      "quantityName": "Storm-drain runoff routed through wetland pockets",
+      "displayName": "Drain flow to pockets",
+      "value": 133056.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-pocket-lake",
+    "$sourceId": "gls-hab-pocket",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "water: Outfall wetland pockets to Garden lakes",
+    "system": "water",
+    "flow": {
+     "F-w-pocket-lake": {
+      "quantityName": "Storm-drain runoff leaving the wetland pockets",
+      "displayName": "Pocket outflow",
+      "value": 133056.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-catch-turf",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-turf",
+    "$relationshipName": "flowsTo",
+    "name": "water: Garden catchment and drains to Eroding turf banks",
+    "system": "water",
+    "flow": {
+     "F-w-catch-turf": {
+      "quantityName": "Sheet-flow runoff reaching untreated turf banks",
+      "displayName": "Sheet flow in",
+      "value": 12420.000000000002,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-turf-lake",
+    "$sourceId": "gls-hab-turf",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "water: Eroding turf banks to Garden lakes",
+    "system": "water",
+    "flow": {
+     "F-w-turf-lake-surface": {
+      "quantityName": "Surface runoff from turf banks to the lake",
+      "displayName": "Turf surface runoff",
+      "value": 16138.272000000003,
+      "unit": "m3/year"
+     },
+     "F-w-turf-lake-seep": {
+      "quantityName": "Shallow seepage from turf banks to the lake",
+      "displayName": "Turf seepage",
+      "value": 3253.4880000000003,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-catch-buffer",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "flowsTo",
+    "name": "water: Garden catchment and drains to Upland native buffer",
+    "system": "water",
+    "flow": {
+     "F-w-catch-buffer": {
+      "quantityName": "Sheet-flow runoff reaching the native buffer",
+      "displayName": "Sheet flow in",
+      "value": 32292.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-buffer-slope",
+    "$sourceId": "gls-hab-buffer",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "flowsTo",
+    "name": "water: Upland native buffer to Regraded wet-meadow slope",
+    "system": "water",
+    "flow": {
+     "F-w-buffer-slope": {
+      "quantityName": "Surface flow leaving the buffer onto the slope",
+      "displayName": "Buffer surface flow",
+      "value": 24518.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-buffer-lake",
+    "$sourceId": "gls-hab-buffer",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "water: Upland native buffer to Garden lakes",
+    "system": "water",
+    "flow": {
+     "F-w-buffer-lake-seep": {
+      "quantityName": "Shallow seepage from the buffer to the lake",
+      "displayName": "Buffer seepage",
+      "value": 18298.8,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-slope-lake",
+    "$sourceId": "gls-hab-slope",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "water: Regraded wet-meadow slope to Garden lakes",
+    "system": "water",
+    "flow": {
+     "F-w-slope-lake-surface": {
+      "quantityName": "Surface runoff from the slope to the lake",
+      "displayName": "Slope surface runoff",
+      "value": 25742.704,
+      "unit": "m3/year"
+     },
+     "F-w-slope-lake-seep": {
+      "quantityName": "Shallow seepage from the slope to the lake",
+      "displayName": "Slope seepage",
+      "value": 5511.168,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-catch-bankB",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "water: Garden catchment and drains to Type B soil-lift banks",
+    "system": "water",
+    "flow": {
+     "F-w-catch-bankB": {
+      "quantityName": "Sheet-flow runoff reaching Type B banks",
+      "displayName": "Sheet flow in",
+      "value": 12420.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-bankB-lake",
+    "$sourceId": "gls-hab-bankB",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "water: Type B soil-lift banks to Garden lakes",
+    "system": "water",
+    "flow": {
+     "F-w-bankB-lake-surface": {
+      "quantityName": "Surface runoff from Type B banks to the lake",
+      "displayName": "Type B surface runoff",
+      "value": 11013.32,
+      "unit": "m3/year"
+     },
+     "F-w-bankB-lake-seep": {
+      "quantityName": "Shallow seepage from Type B banks to the lake",
+      "displayName": "Type B seepage",
+      "value": 3916.44,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-catch-edgeC",
+    "$sourceId": "gls-hab-catch",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "flowsTo",
+    "name": "water: Garden catchment and drains to Type C stone access edges",
+    "system": "water",
+    "flow": {
+     "F-w-catch-edgeC": {
+      "quantityName": "Sheet-flow runoff reaching Type C edges",
+      "displayName": "Sheet flow in",
+      "value": 4968.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-edgeC-lake",
+    "$sourceId": "gls-hab-edgeC",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "flowsTo",
+    "name": "water: Type C stone access edges to Garden lakes",
+    "system": "water",
+    "flow": {
+     "F-w-edgeC-lake-surface": {
+      "quantityName": "Surface runoff from Type C edges to the lake",
+      "displayName": "Type C surface runoff",
+      "value": 6145.6,
+      "unit": "m3/year"
+     },
+     "F-w-edgeC-lake-seep": {
+      "quantityName": "Shallow seepage from Type C edges to the lake",
+      "displayName": "Type C seepage",
+      "value": 235.51999999999998,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-water-lake-down",
+    "$sourceId": "gls-hab-lake",
+    "$targetId": "gls-hab-down",
+    "$relationshipName": "flowsTo",
+    "name": "water: Garden lakes to Downstream watercourse",
+    "system": "water",
+    "flow": {
+     "F-w-lake-down": {
+      "quantityName": "Lake outflow over the outlet to the downstream watercourse",
+      "displayName": "Lake outflow",
+      "value": 349861.67392669606,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-biomass-buffer-yard",
+    "$sourceId": "gls-hab-buffer",
+    "$targetId": "gls-hab-yard",
+    "$relationshipName": "flowsTo",
+    "name": "biomass: Upland native buffer to Green-waste and wood yard",
+    "system": "biomass",
+    "flow": {
+     "F-bio-buffer-yard": {
+      "quantityName": "Mown buffer vegetation removed to the green-waste yard",
+      "displayName": "Mown biomass",
+      "value": 5.382,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-biomass-yard-sav",
+    "$sourceId": "gls-hab-yard",
+    "$targetId": "gls-hab-sav",
+    "$relationshipName": "flowsTo",
+    "name": "biomass: Green-waste and wood yard to Submerged aquatic bed",
+    "system": "biomass",
+    "flow": {
+     "F-bio-yard-sav-logs": {
+      "quantityName": "Salvaged logs and root wads anchored as aquatic habitat structure",
+      "displayName": "Salvaged logs",
+      "value": 9.0,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-plants-nursery-buffer",
+    "$sourceId": "gls-hab-nursery",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "flowsTo",
+    "name": "plants: Native plant nursery to Upland native buffer",
+    "system": "plants",
+    "flow": {
+     "F-pl-nursery-buffer": {
+      "quantityName": "Native plants supplied and installed in native upland buffer",
+      "displayName": "Native plants",
+      "value": 1933.9320000000002,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-plants-nursery-slope",
+    "$sourceId": "gls-hab-nursery",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "flowsTo",
+    "name": "plants: Native plant nursery to Regraded wet-meadow slope",
+    "system": "plants",
+    "flow": {
+     "F-pl-nursery-slope": {
+      "quantityName": "Native plants supplied and installed in wet-meadow slope",
+      "displayName": "Native plants",
+      "value": 4209.92,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-plants-nursery-shelf",
+    "$sourceId": "gls-hab-nursery",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "plants: Native plant nursery to Emergent marsh shelf",
+    "system": "plants",
+    "flow": {
+     "F-pl-nursery-shelf": {
+      "quantityName": "Native plants supplied and installed in emergent marsh",
+      "displayName": "Native plants",
+      "value": 7893.6,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-plants-nursery-pocket",
+    "$sourceId": "gls-hab-nursery",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "flowsTo",
+    "name": "plants: Native plant nursery to Outfall wetland pockets",
+    "system": "plants",
+    "flow": {
+     "F-pl-nursery-pocket": {
+      "quantityName": "Native plants supplied and installed in outfall wetland",
+      "displayName": "Native plants",
+      "value": 2750.0000000000005,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-plants-nursery-sav",
+    "$sourceId": "gls-hab-nursery",
+    "$targetId": "gls-hab-sav",
+    "$relationshipName": "flowsTo",
+    "name": "plants: Native plant nursery to Submerged aquatic bed",
+    "system": "plants",
+    "flow": {
+     "F-pl-nursery-sav": {
+      "quantityName": "Native plants supplied and installed in aquatic bed",
+      "displayName": "Native plants",
+      "value": 493.35,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-plants-nursery-bankB",
+    "$sourceId": "gls-hab-nursery",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "plants: Native plant nursery to Type B soil-lift banks",
+    "system": "plants",
+    "flow": {
+     "F-pl-nursery-bankB": {
+      "quantityName": "Native plants supplied and installed in vegetated lift bank",
+      "displayName": "Native plants",
+      "value": 3896.2,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-seed-nursery-buffer",
+    "$sourceId": "gls-hab-nursery",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "flowsTo",
+    "name": "seed: Native plant nursery to Upland native buffer",
+    "system": "seed",
+    "flow": {
+     "F-seed-nursery-buffer": {
+      "quantityName": "Native seed mix sown on native upland buffer",
+      "displayName": "Native seed",
+      "value": 7.176,
+      "unit": "kg seed/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-seed-nursery-slope",
+    "$sourceId": "gls-hab-nursery",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "flowsTo",
+    "name": "seed: Native plant nursery to Regraded wet-meadow slope",
+    "system": "seed",
+    "flow": {
+     "F-seed-nursery-slope": {
+      "quantityName": "Native seed mix sown on wet-meadow slope",
+      "displayName": "Native seed",
+      "value": 4.59264,
+      "unit": "kg seed/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-seed-nursery-bankB",
+    "$sourceId": "gls-hab-nursery",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "seed: Native plant nursery to Type B soil-lift banks",
+    "system": "seed",
+    "flow": {
+     "F-seed-nursery-bankB": {
+      "quantityName": "Native seed mix sown on vegetated lift bank",
+      "displayName": "Native seed",
+      "value": 1.7111999999999998,
+      "unit": "kg seed/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-stone-quarry-bankB",
+    "$sourceId": "gls-hab-quarry",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "stone: Stone quarry to Type B soil-lift banks",
+    "system": "stone",
+    "flow": {
+     "F-st-quarry-bankB": {
+      "quantityName": "Stone toe placed along Type B banks",
+      "displayName": "Toe stone",
+      "value": 207.0,
+      "unit": "t stone/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-stone-quarry-edgeC",
+    "$sourceId": "gls-hab-quarry",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "flowsTo",
+    "name": "stone: Stone quarry to Type C stone access edges",
+    "system": "stone",
+    "flow": {
+     "F-st-quarry-edgeC": {
+      "quantityName": "Stone ledges placed along Type C edges",
+      "displayName": "Ledge stone",
+      "value": 276.0,
+      "unit": "t stone/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-stone-quarry-sav",
+    "$sourceId": "gls-hab-quarry",
+    "$targetId": "gls-hab-sav",
+    "$relationshipName": "flowsTo",
+    "name": "stone: Stone quarry to Submerged aquatic bed",
+    "system": "stone",
+    "flow": {
+     "F-st-quarry-sav": {
+      "quantityName": "Gravel and cobble placed as spawning beds",
+      "displayName": "Spawning gravel",
+      "value": 30.6,
+      "unit": "t stone/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-coir-coir-shelf",
+    "$sourceId": "gls-hab-coir",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "coir: Coir product supplier to Emergent marsh shelf",
+    "system": "coir",
+    "flow": {
+     "F-coir-supplier-shelf": {
+      "quantityName": "Coir logs, blankets or fabric installed in emergent marsh",
+      "displayName": "Coir products",
+      "value": 7.176,
+      "unit": "t coir/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-coir-coir-pocket",
+    "$sourceId": "gls-hab-coir",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "flowsTo",
+    "name": "coir: Coir product supplier to Outfall wetland pockets",
+    "system": "coir",
+    "flow": {
+     "F-coir-supplier-pocket": {
+      "quantityName": "Coir logs, blankets or fabric installed in outfall wetland",
+      "displayName": "Coir products",
+      "value": 1.44,
+      "unit": "t coir/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-coir-coir-slope",
+    "$sourceId": "gls-hab-coir",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "flowsTo",
+    "name": "coir: Coir product supplier to Regraded wet-meadow slope",
+    "system": "coir",
+    "flow": {
+     "F-coir-supplier-slope": {
+      "quantityName": "Coir logs, blankets or fabric installed in wet-meadow slope",
+      "displayName": "Coir products",
+      "value": 2.761491223813684,
+      "unit": "t coir/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-flow-coir-coir-bankB",
+    "$sourceId": "gls-hab-coir",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "flowsTo",
+    "name": "coir: Coir product supplier to Type B soil-lift banks",
+    "system": "coir",
+    "flow": {
+     "F-coir-supplier-bankB": {
+      "quantityName": "Coir logs, blankets or fabric installed in vegetated lift bank",
+      "displayName": "Coir products",
+      "value": 1.3800000000000001,
+      "unit": "t coir/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "gls-hab-X-p-lake-atm",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "phosphorus",
+    "quantityName": "Atmospheric phosphorus deposition on the lake surface",
+    "displayName": "Atmospheric P",
+    "value": 7.2,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-lake-rain",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on the lake surface",
+    "displayName": "Rain on lake",
+    "value": 216000.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-lake-evap",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-lake",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evaporation from the lake surface",
+    "displayName": "Lake evaporation",
+    "value": 168000.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-turf-rain",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-turf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on turf banks",
+    "displayName": "Rain on turf banks",
+    "value": 20915.280000000002,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-turf-et",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-turf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from turf banks",
+    "displayName": "ET from turf banks",
+    "value": 13943.52,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-buffer-rain",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on buffer",
+    "displayName": "Rain on buffer",
+    "value": 43056.00000000001,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-buffer-et",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from buffer",
+    "displayName": "ET from buffer",
+    "value": 32531.200000000004,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-slope-rain",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on slope",
+    "displayName": "Rain on slope",
+    "value": 27555.840000000004,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-slope-et",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from slope",
+    "displayName": "ET from slope",
+    "value": 20819.968,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-bankB-rain",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on Type B banks",
+    "displayName": "Rain on Type B banks",
+    "value": 10267.2,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-bankB-et",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from Type B banks",
+    "displayName": "ET from Type B banks",
+    "value": 7757.44,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-edgeC-rain",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Precipitation on Type C edges",
+    "displayName": "Rain on Type C edges",
+    "value": 2119.68,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-w-edgeC-et",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-edgeC",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from Type C edges",
+    "displayName": "ET from Type C edges",
+    "value": 706.5600000000001,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-bio-turf-decay",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-turf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "biomass",
+    "quantityName": "Turf biomass killed by conversion or lost with the bank, decomposed",
+    "displayName": "Turf biomass lost",
+    "value": 6.9828,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-bio-buffer-growth",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "Net biomass growth (production less decomposition) in native upland buffer",
+    "displayName": "Net growth",
+    "value": 14.95,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-bio-slope-growth",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "Net biomass growth (production less decomposition) in wet-meadow slope",
+    "displayName": "Net growth",
+    "value": 5.358079999999999,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-bio-shelf-growth",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "Net biomass growth (production less decomposition) in emergent marsh",
+    "displayName": "Net growth",
+    "value": 5.7408,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-bio-pocket-growth",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "Net biomass growth (production less decomposition) in outfall wetland",
+    "displayName": "Net growth",
+    "value": 2.0,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-bio-sav-growth",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-sav",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "Net biomass growth (production less decomposition) in aquatic bed",
+    "displayName": "Net growth",
+    "value": 0.4485,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-bio-bankB-growth",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "biomass",
+    "quantityName": "Net biomass growth (production less decomposition) in vegetated lift bank",
+    "displayName": "Net growth",
+    "value": 1.9964,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-pl-buffer-mortality",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-buffer",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "plants",
+    "quantityName": "Installed plants that die in the first season in native upland buffer",
+    "displayName": "Plant mortality",
+    "value": 351.6240000000001,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-pl-slope-mortality",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "plants",
+    "quantityName": "Installed plants that die in the first season in wet-meadow slope",
+    "displayName": "Plant mortality",
+    "value": 765.4399999999999,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-pl-shelf-mortality",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "plants",
+    "quantityName": "Installed plants that die in the first season in emergent marsh",
+    "displayName": "Plant mortality",
+    "value": 1435.2,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-pl-pocket-mortality",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "plants",
+    "quantityName": "Installed plants that die in the first season in outfall wetland",
+    "displayName": "Plant mortality",
+    "value": 500.0,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-pl-sav-mortality",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-sav",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "plants",
+    "quantityName": "Installed plants that die in the first season in aquatic bed",
+    "displayName": "Plant mortality",
+    "value": 89.7,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-pl-bankB-mortality",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "plants",
+    "quantityName": "Installed plants that die in the first season in vegetated lift bank",
+    "displayName": "Plant mortality",
+    "value": 708.4,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-coir-shelf-decay",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-shelf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "coir",
+    "quantityName": "Coir fibre biodegraded in emergent marsh",
+    "displayName": "Coir biodegraded",
+    "value": 7.176,
+    "unit": "t coir/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-coir-pocket-decay",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-pocket",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "coir",
+    "quantityName": "Coir fibre biodegraded in outfall wetland",
+    "displayName": "Coir biodegraded",
+    "value": 1.44,
+    "unit": "t coir/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-coir-slope-decay",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-slope",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "coir",
+    "quantityName": "Coir fibre biodegraded in wet-meadow slope",
+    "displayName": "Coir biodegraded",
+    "value": 2.7614912238136835,
+    "unit": "t coir/year"
+   },
+   {
+    "$relationshipId": "gls-hab-X-coir-bankB-decay",
+    "$sourceId": "gls-hab-boundary",
+    "$targetId": "gls-hab-bankB",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "coir",
+    "quantityName": "Coir fibre biodegraded in vegetated lift bank",
+    "displayName": "Coir biodegraded",
+    "value": 1.3800000000000003,
+    "unit": "t coir/year"
+   }
+  ]
+ }
+}
