@@ -1,0 +1,1890 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "ulh-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "2.3 ha (23,000 m2) urban lakefront brownfield parcel, 180 m frontage x 127.8 m, ground surface to -4.5 m LWD, landward of the existing shoreline",
+    "period": "2028-04-01/2029-03-31",
+    "isEnvironment": true,
+    "stockIds": {
+     "ulh-stk-terrace-area": true,
+     "ulh-stk-inlet-channel-fish-area": true,
+     "ulh-stk-overwinter-pool-fish-area": true,
+     "ulh-stk-submergent-shelf-fish-area": true,
+     "ulh-stk-emergent-marsh-fish-area": true,
+     "ulh-stk-spawning-shoal-fish-area": true,
+     "ulh-stk-channel-bank-area": true,
+     "ulh-stk-bench-area": true,
+     "ulh-stk-buffer-area": true,
+     "ulh-stk-landform-area": true,
+     "ulh-stk-terrace-contaminated": true,
+     "ulh-stk-landform-contaminated": true,
+     "ulh-stk-native-clay": true,
+     "ulh-stk-cap-clay": true,
+     "ulh-stk-landform-cap-clay": true,
+     "ulh-stk-landform-cover-soil": true,
+     "ulh-stk-inlet-channel-substrate": true,
+     "ulh-stk-overwinter-pool-substrate": true,
+     "ulh-stk-spawning-shoal-substrate": true,
+     "ulh-stk-submergent-shelf-substrate": true,
+     "ulh-stk-emergent-marsh-substrate": true,
+     "ulh-stk-bench-topsoil": true,
+     "ulh-stk-buffer-cover-soil": true,
+     "ulh-stk-inlet-channel-water": true,
+     "ulh-stk-overwinter-pool-water": true,
+     "ulh-stk-submergent-shelf-water": true,
+     "ulh-stk-spawning-shoal-water": true,
+     "ulh-stk-emergent-marsh-water": true,
+     "ulh-stk-flood-bench-water": true,
+     "ulh-stk-emergent-marsh-plants": true,
+     "ulh-stk-submergent-shelf-plants": true,
+     "ulh-stk-flood-bench-plants": true,
+     "ulh-stk-riparian-buffer-plants": true,
+     "ulh-stk-overwinter-pool-logs": true,
+     "ulh-stk-submergent-shelf-logs": true
+    },
+    "flowIds": {
+     "ulh-flw-area-to-inlet-channel": true,
+     "ulh-flw-area-to-overwinter-pool": true,
+     "ulh-flw-area-to-submergent-shelf": true,
+     "ulh-flw-area-to-emergent-marsh": true,
+     "ulh-flw-area-to-spawning-shoal": true,
+     "ulh-flw-area-to-channel-banks": true,
+     "ulh-flw-area-to-bench": true,
+     "ulh-flw-area-to-buffer": true,
+     "ulh-flw-area-to-landform": true,
+     "ulh-flw-contaminated-to-landform": true,
+     "ulh-flw-contaminated-to-landfill": true,
+     "ulh-flw-clay-to-cap": true,
+     "ulh-flw-clay-to-landform": true,
+     "ulh-flw-import-clay-landform": true,
+     "ulh-flw-import-soil-landform": true,
+     "ulh-flw-import-inlet-channel": true,
+     "ulh-flw-import-overwinter-pool": true,
+     "ulh-flw-import-spawning-shoal": true,
+     "ulh-flw-import-submergent-shelf": true,
+     "ulh-flw-import-emergent-marsh": true,
+     "ulh-flw-import-bench-topsoil": true,
+     "ulh-flw-import-buffer-soil": true,
+     "ulh-flw-water-lake-to-inlet-channel": true,
+     "ulh-flw-water-inlet-channel-to-lake": true,
+     "ulh-flw-water-inlet-channel-to-overwinter-pool": true,
+     "ulh-flw-water-overwinter-pool-to-inlet-channel": true,
+     "ulh-flw-water-overwinter-pool-to-submergent-shelf": true,
+     "ulh-flw-water-submergent-shelf-to-overwinter-pool": true,
+     "ulh-flw-water-overwinter-pool-to-spawning-shoal": true,
+     "ulh-flw-water-spawning-shoal-to-overwinter-pool": true,
+     "ulh-flw-water-submergent-shelf-to-emergent-marsh": true,
+     "ulh-flw-water-emergent-marsh-to-submergent-shelf": true,
+     "ulh-flw-water-emergent-marsh-to-flood-bench": true,
+     "ulh-flw-water-flood-bench-to-emergent-marsh": true,
+     "ulh-flw-runoff-buffer-to-bench": true,
+     "ulh-flw-seep-terrace-to-cap": true,
+     "ulh-flw-seep-cap-to-marsh": true,
+     "ulh-flw-plants-to-emergent-marsh": true,
+     "ulh-flw-plants-to-submergent-shelf": true,
+     "ulh-flw-plants-to-flood-bench": true,
+     "ulh-flw-plants-to-riparian-buffer": true,
+     "ulh-flw-logs-to-overwinter-pool": true,
+     "ulh-flw-logs-to-submergent-shelf": true,
+     "ulh-flw-grid-to-aerator": true
+    },
+    "boundarySystemDefinition": {
+     "habitat": {
+      "flowUnit": "m2/year",
+      "stockUnit": "m2",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Urban lakefront brownfield site (2.3 ha parcel)",
+    "displayName": "Lakefront brownfield site",
+    "system": "habitat"
+   },
+   {
+    "$dtId": "ulh-terrace",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing contaminated made-ground terrace (brownfield fill)",
+    "displayName": "Contaminated fill terrace",
+    "system": "habitat",
+    "stock": {
+     "ulh-stk-terrace-area": {
+      "quantityName": "brownfield terrace land area",
+      "displayName": "Brownfield land area",
+      "opening": 23000.0,
+      "closing": 10560.542,
+      "unit": "m2"
+     },
+     "ulh-stk-terrace-contaminated": {
+      "quantityName": "contaminated fill in place",
+      "displayName": "Contaminated fill in place",
+      "opening": 136620.0,
+      "closing": 117682.675,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-clay-stratum",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Native lakebed clay stratum beneath the fill",
+    "displayName": "Native clay stratum",
+    "system": "clean earth materials",
+    "stock": {
+     "ulh-stk-native-clay": {
+      "quantityName": "native clay in place (to -4.5 m LWD under the site)",
+      "displayName": "Native clay in place",
+      "opening": 170200.0,
+      "closing": 165111.4,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-embayment",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Lake-connected fish habitat embayment (assembly of habitat zones)",
+    "displayName": "Fish habitat embayment",
+    "system": "habitat"
+   },
+   {
+    "$dtId": "ulh-inlet-channel",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Armoured inlet channel and rock sill connecting embayment to lake",
+    "displayName": "Inlet channel",
+    "system": "habitat",
+    "stock": {
+     "ulh-stk-inlet-channel-fish-area": {
+      "quantityName": "fish habitat area (wetted at design low water)",
+      "displayName": "Fish habitat area",
+      "opening": 0,
+      "closing": 270.0,
+      "unit": "m2"
+     },
+     "ulh-stk-channel-bank-area": {
+      "quantityName": "armoured channel bank area above low water",
+      "displayName": "Armoured bank area",
+      "opening": 0,
+      "closing": 126.0,
+      "unit": "m2"
+     },
+     "ulh-stk-inlet-channel-substrate": {
+      "quantityName": "armour stone and filter layer",
+      "displayName": "Armour stone",
+      "opening": 0,
+      "closing": 538.56,
+      "unit": "t"
+     },
+     "ulh-stk-inlet-channel-water": {
+      "quantityName": "water volume (incl. ice)",
+      "displayName": "Water volume",
+      "opening": 0,
+      "closing": 411.75,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-overwinter-pool",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Deep overwintering pool with boulder clusters and anchored logs",
+    "displayName": "Overwintering pool",
+    "system": "habitat",
+    "stock": {
+     "ulh-stk-overwinter-pool-fish-area": {
+      "quantityName": "fish habitat area (wetted at design low water)",
+      "displayName": "Fish habitat area",
+      "opening": 0,
+      "closing": 520.0,
+      "unit": "m2"
+     },
+     "ulh-stk-overwinter-pool-substrate": {
+      "quantityName": "sand-gravel bed veneer and boulder clusters",
+      "displayName": "Bed veneer and boulders",
+      "opening": 0,
+      "closing": 207.2,
+      "unit": "t"
+     },
+     "ulh-stk-overwinter-pool-water": {
+      "quantityName": "water volume (incl. ice)",
+      "displayName": "Water volume",
+      "opening": 0,
+      "closing": 1924.0,
+      "unit": "m3"
+     },
+     "ulh-stk-overwinter-pool-logs": {
+      "quantityName": "anchored hardwood logs with root wads",
+      "displayName": "Anchored logs",
+      "opening": 0,
+      "closing": 8,
+      "unit": "pieces"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-submergent-shelf",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Submergent-vegetation littoral shelf",
+    "displayName": "Submergent shelf",
+    "system": "habitat",
+    "stock": {
+     "ulh-stk-submergent-shelf-fish-area": {
+      "quantityName": "fish habitat area (wetted at design low water)",
+      "displayName": "Fish habitat area",
+      "opening": 0,
+      "closing": 560.0,
+      "unit": "m2"
+     },
+     "ulh-stk-submergent-shelf-substrate": {
+      "quantityName": "clean sandy planting substrate",
+      "displayName": "Planting substrate",
+      "opening": 0,
+      "closing": 252.0,
+      "unit": "t"
+     },
+     "ulh-stk-submergent-shelf-water": {
+      "quantityName": "water volume (incl. ice)",
+      "displayName": "Water volume",
+      "opening": 0,
+      "closing": 784.0,
+      "unit": "m3"
+     },
+     "ulh-stk-submergent-shelf-plants": {
+      "quantityName": "live submergent plants",
+      "displayName": "Live plants",
+      "opening": 0,
+      "closing": 448.0,
+      "unit": "plants"
+     },
+     "ulh-stk-submergent-shelf-logs": {
+      "quantityName": "anchored hardwood logs with root wads",
+      "displayName": "Anchored logs",
+      "opening": 0,
+      "closing": 6,
+      "unit": "pieces"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-emergent-marsh",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Emergent marsh fringe",
+    "displayName": "Emergent marsh fringe",
+    "system": "habitat",
+    "stock": {
+     "ulh-stk-emergent-marsh-fish-area": {
+      "quantityName": "fish habitat area (wetted at design low water)",
+      "displayName": "Fish habitat area",
+      "opening": 0,
+      "closing": 290.0,
+      "unit": "m2"
+     },
+     "ulh-stk-emergent-marsh-substrate": {
+      "quantityName": "clean sandy planting substrate",
+      "displayName": "Planting substrate",
+      "opening": 0,
+      "closing": 174.0,
+      "unit": "t"
+     },
+     "ulh-stk-emergent-marsh-water": {
+      "quantityName": "water volume (incl. ice)",
+      "displayName": "Water volume",
+      "opening": 0,
+      "closing": 217.5,
+      "unit": "m3"
+     },
+     "ulh-stk-emergent-marsh-plants": {
+      "quantityName": "live emergent plugs",
+      "displayName": "Live plants",
+      "opening": 0,
+      "closing": 928.0,
+      "unit": "plants"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-spawning-shoal",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Washed cobble-gravel spawning shoal",
+    "displayName": "Spawning shoal",
+    "system": "habitat",
+    "stock": {
+     "ulh-stk-spawning-shoal-fish-area": {
+      "quantityName": "fish habitat area (wetted at design low water)",
+      "displayName": "Fish habitat area",
+      "opening": 0,
+      "closing": 230.0,
+      "unit": "m2"
+     },
+     "ulh-stk-spawning-shoal-substrate": {
+      "quantityName": "washed cobble-gravel spawning substrate",
+      "displayName": "Cobble-gravel substrate",
+      "opening": 0,
+      "closing": 281.75,
+      "unit": "t"
+     },
+     "ulh-stk-spawning-shoal-water": {
+      "quantityName": "water volume (incl. ice)",
+      "displayName": "Water volume",
+      "opening": 0,
+      "closing": 287.5,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-flood-bench",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Seasonally flooded wet-meadow bench (LWD to high water)",
+    "displayName": "Seasonal flood bench",
+    "system": "habitat",
+    "stock": {
+     "ulh-stk-bench-area": {
+      "quantityName": "seasonally flooded bench area (LWD to +1.2 m)",
+      "displayName": "Seasonal flood bench area",
+      "opening": 0,
+      "closing": 1056.0,
+      "unit": "m2"
+     },
+     "ulh-stk-bench-topsoil": {
+      "quantityName": "clean topsoil",
+      "displayName": "Clean topsoil",
+      "opening": 0,
+      "closing": 443.52,
+      "unit": "t"
+     },
+     "ulh-stk-flood-bench-water": {
+      "quantityName": "water volume (incl. ice)",
+      "displayName": "Water volume",
+      "opening": 0,
+      "closing": 62.933,
+      "unit": "m3"
+     },
+     "ulh-stk-flood-bench-plants": {
+      "quantityName": "live wet-meadow plugs",
+      "displayName": "Live plants",
+      "opening": 0,
+      "closing": 1689.6,
+      "unit": "plants"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-isolation-cap",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Compacted clay isolation cap on embayment banks and shallow bed",
+    "displayName": "Clay isolation cap",
+    "system": "clean earth materials",
+    "stock": {
+     "ulh-stk-cap-clay": {
+      "quantityName": "compacted clay barrier",
+      "displayName": "Compacted clay barrier",
+      "opening": 0,
+      "closing": 2819.94,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-riparian-buffer",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Clean-capped riparian buffer and upper bank with runoff diversion",
+    "displayName": "Riparian buffer",
+    "system": "habitat",
+    "stock": {
+     "ulh-stk-buffer-area": {
+      "quantityName": "clean-capped riparian buffer and upper bank area",
+      "displayName": "Riparian buffer area",
+      "opening": 0,
+      "closing": 4872.12,
+      "unit": "m2"
+     },
+     "ulh-stk-buffer-cover-soil": {
+      "quantityName": "clean cover soil",
+      "displayName": "Clean cover soil",
+      "opening": 0,
+      "closing": 2046.29,
+      "unit": "t"
+     },
+     "ulh-stk-riparian-buffer-plants": {
+      "quantityName": "live native shrubs and trees",
+      "displayName": "Live plants",
+      "opening": 0,
+      "closing": 779.2,
+      "unit": "plants"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-landform",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Capped on-site containment landform for excavated contaminated soil",
+    "displayName": "Containment landform",
+    "system": "contaminated soil",
+    "stock": {
+     "ulh-stk-landform-area": {
+      "quantityName": "containment landform footprint area",
+      "displayName": "Landform footprint",
+      "opening": 0,
+      "closing": 4515.338,
+      "unit": "m2"
+     },
+     "ulh-stk-landform-contaminated": {
+      "quantityName": "contained contaminated soil",
+      "displayName": "Contained contaminated soil",
+      "opening": 0,
+      "closing": 17043.592,
+      "unit": "t"
+     },
+     "ulh-stk-landform-cap-clay": {
+      "quantityName": "landform clay cap",
+      "displayName": "Landform clay cap",
+      "opening": 0,
+      "closing": 3253.261,
+      "unit": "t"
+     },
+     "ulh-stk-landform-cover-soil": {
+      "quantityName": "landform clean cover soil",
+      "displayName": "Landform cover soil",
+      "opening": 0,
+      "closing": 1707.962,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "ulh-aeration-unit",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "DO-triggered diffused aeration unit with oxygen/temperature/level sonde",
+    "displayName": "Winter aeration unit",
+    "system": "electricity"
+   },
+   {
+    "$dtId": "ulh-lake",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Urban lake adjoining the site (nearshore waters)",
+    "displayName": "Lake",
+    "system": "water"
+   },
+   {
+    "$dtId": "ulh-landfill",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Licensed off-site landfill for contaminated soil",
+    "displayName": "Licensed landfill",
+    "system": "contaminated soil"
+   },
+   {
+    "$dtId": "ulh-quarry",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional aggregate quarry and clay borrow pit",
+    "displayName": "Quarry and clay borrow",
+    "system": "clean earth materials"
+   },
+   {
+    "$dtId": "ulh-soil-supplier",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Certified clean topsoil and planting-substrate supply yard",
+    "displayName": "Clean soil supplier",
+    "system": "clean earth materials"
+   },
+   {
+    "$dtId": "ulh-nursery",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Native plant nursery (local-provenance stock)",
+    "displayName": "Native plant nursery",
+    "system": "planting"
+   },
+   {
+    "$dtId": "ulh-wood-yard",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Municipal urban-wood yard (salvaged hardwood logs with root wads)",
+    "displayName": "Urban wood yard",
+    "system": "habitat structures"
+   },
+   {
+    "$dtId": "ulh-grid",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Utility electricity distribution grid service connection",
+    "displayName": "Electricity grid",
+    "system": "electricity"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "ulh-con-site--terrace",
+    "$sourceId": "ulh-site",
+    "$targetId": "ulh-terrace",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-site--clay-stratum",
+    "$sourceId": "ulh-site",
+    "$targetId": "ulh-clay-stratum",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-site--embayment",
+    "$sourceId": "ulh-site",
+    "$targetId": "ulh-embayment",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-site--riparian-buffer",
+    "$sourceId": "ulh-site",
+    "$targetId": "ulh-riparian-buffer",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-site--landform",
+    "$sourceId": "ulh-site",
+    "$targetId": "ulh-landform",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-embayment--inlet-channel",
+    "$sourceId": "ulh-embayment",
+    "$targetId": "ulh-inlet-channel",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-embayment--overwinter-pool",
+    "$sourceId": "ulh-embayment",
+    "$targetId": "ulh-overwinter-pool",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-embayment--submergent-shelf",
+    "$sourceId": "ulh-embayment",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-embayment--emergent-marsh",
+    "$sourceId": "ulh-embayment",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-embayment--spawning-shoal",
+    "$sourceId": "ulh-embayment",
+    "$targetId": "ulh-spawning-shoal",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-embayment--flood-bench",
+    "$sourceId": "ulh-embayment",
+    "$targetId": "ulh-flood-bench",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-embayment--isolation-cap",
+    "$sourceId": "ulh-embayment",
+    "$targetId": "ulh-isolation-cap",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-con-embayment--aeration-unit",
+    "$sourceId": "ulh-embayment",
+    "$targetId": "ulh-aeration-unit",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "ulh-bnd-site",
+    "$sourceId": "ulh-site",
+    "$targetId": "ulh-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--inlet-channel--habitat",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-inlet-channel",
+    "$relationshipName": "flowsTo",
+    "name": "habitat from Contaminated fill terrace to Inlet channel",
+    "system": "habitat",
+    "flow": {
+     "ulh-flw-area-to-inlet-channel": {
+      "quantityName": "land converted to fish habitat",
+      "displayName": "Land to fish habitat",
+      "value": 270.0,
+      "unit": "m2/year"
+     },
+     "ulh-flw-area-to-channel-banks": {
+      "quantityName": "land converted to armoured channel bank",
+      "displayName": "Land to armoured bank",
+      "value": 126.0,
+      "unit": "m2/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--overwinter-pool--habitat",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-overwinter-pool",
+    "$relationshipName": "flowsTo",
+    "name": "habitat from Contaminated fill terrace to Overwintering pool",
+    "system": "habitat",
+    "flow": {
+     "ulh-flw-area-to-overwinter-pool": {
+      "quantityName": "land converted to fish habitat",
+      "displayName": "Land to fish habitat",
+      "value": 520.0,
+      "unit": "m2/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--submergent-shelf--habitat",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "habitat from Contaminated fill terrace to Submergent shelf",
+    "system": "habitat",
+    "flow": {
+     "ulh-flw-area-to-submergent-shelf": {
+      "quantityName": "land converted to fish habitat",
+      "displayName": "Land to fish habitat",
+      "value": 560.0,
+      "unit": "m2/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--emergent-marsh--habitat",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "flowsTo",
+    "name": "habitat from Contaminated fill terrace to Emergent marsh fringe",
+    "system": "habitat",
+    "flow": {
+     "ulh-flw-area-to-emergent-marsh": {
+      "quantityName": "land converted to fish habitat",
+      "displayName": "Land to fish habitat",
+      "value": 290.0,
+      "unit": "m2/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--spawning-shoal--habitat",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-spawning-shoal",
+    "$relationshipName": "flowsTo",
+    "name": "habitat from Contaminated fill terrace to Spawning shoal",
+    "system": "habitat",
+    "flow": {
+     "ulh-flw-area-to-spawning-shoal": {
+      "quantityName": "land converted to fish habitat",
+      "displayName": "Land to fish habitat",
+      "value": 230.0,
+      "unit": "m2/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--flood-bench--habitat",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-flood-bench",
+    "$relationshipName": "flowsTo",
+    "name": "habitat from Contaminated fill terrace to Seasonal flood bench",
+    "system": "habitat",
+    "flow": {
+     "ulh-flw-area-to-bench": {
+      "quantityName": "land converted to seasonally flooded bench",
+      "displayName": "Land to flood bench",
+      "value": 1056.0,
+      "unit": "m2/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--riparian-buffer--habitat",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-riparian-buffer",
+    "$relationshipName": "flowsTo",
+    "name": "habitat from Contaminated fill terrace to Riparian buffer",
+    "system": "habitat",
+    "flow": {
+     "ulh-flw-area-to-buffer": {
+      "quantityName": "land converted to capped riparian buffer",
+      "displayName": "Land to riparian buffer",
+      "value": 4872.12,
+      "unit": "m2/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--landform--habitat",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-landform",
+    "$relationshipName": "flowsTo",
+    "name": "habitat from Contaminated fill terrace to Containment landform",
+    "system": "habitat",
+    "flow": {
+     "ulh-flw-area-to-landform": {
+      "quantityName": "land converted to containment landform",
+      "displayName": "Land to landform",
+      "value": 4515.338,
+      "unit": "m2/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--landform--contaminated-soil",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-landform",
+    "$relationshipName": "flowsTo",
+    "name": "contaminated soil from Contaminated fill terrace to Containment landform",
+    "system": "contaminated soil",
+    "flow": {
+     "ulh-flw-contaminated-to-landform": {
+      "quantityName": "excavated contaminated soil to on-site containment",
+      "displayName": "Soil to containment",
+      "value": 17043.592,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--landfill--contaminated-soil",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "contaminated soil from Contaminated fill terrace to Licensed landfill",
+    "system": "contaminated soil",
+    "flow": {
+     "ulh-flw-contaminated-to-landfill": {
+      "quantityName": "hot-spot contaminated soil to licensed landfill",
+      "displayName": "Hot-spot soil to landfill",
+      "value": 1893.732,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-clay-stratum--isolation-cap--clean-earth-materials",
+    "$sourceId": "ulh-clay-stratum",
+    "$targetId": "ulh-isolation-cap",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Native clay stratum to Clay isolation cap",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-clay-to-cap": {
+      "quantityName": "excavated native clay reused as isolation barrier",
+      "displayName": "Native clay to cap",
+      "value": 2819.94,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-clay-stratum--landform--clean-earth-materials",
+    "$sourceId": "ulh-clay-stratum",
+    "$targetId": "ulh-landform",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Native clay stratum to Containment landform",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-clay-to-landform": {
+      "quantityName": "excavated native clay reused in landform cap",
+      "displayName": "Native clay to landform",
+      "value": 2268.66,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-quarry--landform--clean-earth-materials",
+    "$sourceId": "ulh-quarry",
+    "$targetId": "ulh-landform",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Quarry and clay borrow to Containment landform",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-import-clay-landform": {
+      "quantityName": "imported clay for landform cap",
+      "displayName": "Imported cap clay",
+      "value": 984.601,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-soil-supplier--landform--clean-earth-materials",
+    "$sourceId": "ulh-soil-supplier",
+    "$targetId": "ulh-landform",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Clean soil supplier to Containment landform",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-import-soil-landform": {
+      "quantityName": "imported clean cover soil for landform",
+      "displayName": "Imported cover soil",
+      "value": 1707.962,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-quarry--inlet-channel--clean-earth-materials",
+    "$sourceId": "ulh-quarry",
+    "$targetId": "ulh-inlet-channel",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Quarry and clay borrow to Inlet channel",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-import-inlet-channel": {
+      "quantityName": "imported armour stone and filter layer",
+      "displayName": "Armour stone import",
+      "value": 538.56,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-quarry--overwinter-pool--clean-earth-materials",
+    "$sourceId": "ulh-quarry",
+    "$targetId": "ulh-overwinter-pool",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Quarry and clay borrow to Overwintering pool",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-import-overwinter-pool": {
+      "quantityName": "imported sand-gravel bed veneer and boulder clusters",
+      "displayName": "Bed veneer and boulders import",
+      "value": 207.2,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-quarry--spawning-shoal--clean-earth-materials",
+    "$sourceId": "ulh-quarry",
+    "$targetId": "ulh-spawning-shoal",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Quarry and clay borrow to Spawning shoal",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-import-spawning-shoal": {
+      "quantityName": "imported washed cobble-gravel spawning substrate",
+      "displayName": "Cobble-gravel substrate import",
+      "value": 281.75,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-soil-supplier--submergent-shelf--clean-earth-materials",
+    "$sourceId": "ulh-soil-supplier",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Clean soil supplier to Submergent shelf",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-import-submergent-shelf": {
+      "quantityName": "imported clean sandy planting substrate",
+      "displayName": "Planting substrate import",
+      "value": 252.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-soil-supplier--emergent-marsh--clean-earth-materials",
+    "$sourceId": "ulh-soil-supplier",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Clean soil supplier to Emergent marsh fringe",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-import-emergent-marsh": {
+      "quantityName": "imported clean sandy planting substrate",
+      "displayName": "Planting substrate import",
+      "value": 174.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-soil-supplier--flood-bench--clean-earth-materials",
+    "$sourceId": "ulh-soil-supplier",
+    "$targetId": "ulh-flood-bench",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Clean soil supplier to Seasonal flood bench",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-import-bench-topsoil": {
+      "quantityName": "imported clean topsoil",
+      "displayName": "Topsoil import",
+      "value": 443.52,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-soil-supplier--riparian-buffer--clean-earth-materials",
+    "$sourceId": "ulh-soil-supplier",
+    "$targetId": "ulh-riparian-buffer",
+    "$relationshipName": "flowsTo",
+    "name": "clean earth materials from Clean soil supplier to Riparian buffer",
+    "system": "clean earth materials",
+    "flow": {
+     "ulh-flw-import-buffer-soil": {
+      "quantityName": "imported clean cover soil",
+      "displayName": "Cover soil import",
+      "value": 2046.29,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-lake--inlet-channel--water",
+    "$sourceId": "ulh-lake",
+    "$targetId": "ulh-inlet-channel",
+    "$relationshipName": "flowsTo",
+    "name": "water from Lake to Inlet channel",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-lake-to-inlet-channel": {
+      "quantityName": "water inflow (initial fill, exchange and make-up)",
+      "displayName": "Water in",
+      "value": 28706.453,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-inlet-channel--lake--water",
+    "$sourceId": "ulh-inlet-channel",
+    "$targetId": "ulh-lake",
+    "$relationshipName": "flowsTo",
+    "name": "water from Inlet channel to Lake",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-inlet-channel-to-lake": {
+      "quantityName": "water return flow (exchange and surplus)",
+      "displayName": "Water return",
+      "value": 26344.5,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-precip-inlet-channel",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-inlet-channel",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct precipitation",
+    "displayName": "Precipitation",
+    "value": 151.2,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-exc-evap-inlet-channel",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-inlet-channel",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation and evapotranspiration",
+    "displayName": "Evaporation",
+    "value": 86.4,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-inlet-channel--overwinter-pool--water",
+    "$sourceId": "ulh-inlet-channel",
+    "$targetId": "ulh-overwinter-pool",
+    "$relationshipName": "flowsTo",
+    "name": "water from Inlet channel to Overwintering pool",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-inlet-channel-to-overwinter-pool": {
+      "quantityName": "water inflow (initial fill, exchange and make-up)",
+      "displayName": "Water in",
+      "value": 25232.903,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-overwinter-pool--inlet-channel--water",
+    "$sourceId": "ulh-overwinter-pool",
+    "$targetId": "ulh-inlet-channel",
+    "$relationshipName": "flowsTo",
+    "name": "water from Overwintering pool to Inlet channel",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-overwinter-pool-to-inlet-channel": {
+      "quantityName": "water return flow (exchange and surplus)",
+      "displayName": "Water return",
+      "value": 23217.9,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-precip-overwinter-pool",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-overwinter-pool",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct precipitation",
+    "displayName": "Precipitation",
+    "value": 291.2,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-exc-evap-overwinter-pool",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-overwinter-pool",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation and evapotranspiration",
+    "displayName": "Evaporation",
+    "value": 166.4,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-overwinter-pool--submergent-shelf--water",
+    "$sourceId": "ulh-overwinter-pool",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "water from Overwintering pool to Submergent shelf",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-overwinter-pool-to-submergent-shelf": {
+      "quantityName": "water inflow (initial fill, exchange and make-up)",
+      "displayName": "Water in",
+      "value": 14532.9,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-submergent-shelf--overwinter-pool--water",
+    "$sourceId": "ulh-submergent-shelf",
+    "$targetId": "ulh-overwinter-pool",
+    "$relationshipName": "flowsTo",
+    "name": "water from Submergent shelf to Overwintering pool",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-submergent-shelf-to-overwinter-pool": {
+      "quantityName": "water return flow (exchange and surplus)",
+      "displayName": "Water return",
+      "value": 14549.397,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-precip-submergent-shelf",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct precipitation",
+    "displayName": "Precipitation",
+    "value": 313.6,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-exc-evap-submergent-shelf",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation and evapotranspiration",
+    "displayName": "Evaporation",
+    "value": 179.2,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-overwinter-pool--spawning-shoal--water",
+    "$sourceId": "ulh-overwinter-pool",
+    "$targetId": "ulh-spawning-shoal",
+    "$relationshipName": "flowsTo",
+    "name": "water from Overwintering pool to Spawning shoal",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-overwinter-pool-to-spawning-shoal": {
+      "quantityName": "water inflow (initial fill, exchange and make-up)",
+      "displayName": "Water in",
+      "value": 2895.7,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-spawning-shoal--overwinter-pool--water",
+    "$sourceId": "ulh-spawning-shoal",
+    "$targetId": "ulh-overwinter-pool",
+    "$relationshipName": "flowsTo",
+    "name": "water from Spawning shoal to Overwintering pool",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-spawning-shoal-to-overwinter-pool": {
+      "quantityName": "water return flow (exchange and surplus)",
+      "displayName": "Water return",
+      "value": 2663.4,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-precip-spawning-shoal",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-spawning-shoal",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct precipitation",
+    "displayName": "Precipitation",
+    "value": 128.8,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-exc-evap-spawning-shoal",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-spawning-shoal",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation and evapotranspiration",
+    "displayName": "Evaporation",
+    "value": 73.6,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-submergent-shelf--emergent-marsh--water",
+    "$sourceId": "ulh-submergent-shelf",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "flowsTo",
+    "name": "water from Submergent shelf to Emergent marsh fringe",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-submergent-shelf-to-emergent-marsh": {
+      "quantityName": "water inflow (initial fill, exchange and make-up)",
+      "displayName": "Water in",
+      "value": 8048.1,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-emergent-marsh--submergent-shelf--water",
+    "$sourceId": "ulh-emergent-marsh",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "water from Emergent marsh fringe to Submergent shelf",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-emergent-marsh-to-submergent-shelf": {
+      "quantityName": "water return flow (exchange and surplus)",
+      "displayName": "Water return",
+      "value": 8714.197,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-precip-emergent-marsh",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct precipitation",
+    "displayName": "Precipitation",
+    "value": 162.4,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-exc-evap-emergent-marsh",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation and evapotranspiration",
+    "displayName": "Evaporation",
+    "value": 92.8,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-emergent-marsh--flood-bench--water",
+    "$sourceId": "ulh-emergent-marsh",
+    "$targetId": "ulh-flood-bench",
+    "$relationshipName": "flowsTo",
+    "name": "water from Emergent marsh fringe to Seasonal flood bench",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-emergent-marsh-to-flood-bench": {
+      "quantityName": "water inflow (initial fill, exchange and make-up)",
+      "displayName": "Water in",
+      "value": 4689.9,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-flood-bench--emergent-marsh--water",
+    "$sourceId": "ulh-flood-bench",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "flowsTo",
+    "name": "water from Seasonal flood bench to Emergent marsh fringe",
+    "system": "water",
+    "flow": {
+     "ulh-flw-water-flood-bench-to-emergent-marsh": {
+      "quantityName": "water return flow (exchange and surplus)",
+      "displayName": "Water return",
+      "value": 5426.084,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-precip-flood-bench",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-flood-bench",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "direct precipitation",
+    "displayName": "Precipitation",
+    "value": 591.36,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-exc-evap-flood-bench",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-flood-bench",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation and evapotranspiration",
+    "displayName": "Evaporation",
+    "value": 337.92,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-exc-precip-buffer",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-riparian-buffer",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "precipitation on buffer",
+    "displayName": "Precipitation",
+    "value": 2728.387,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-exc-et-buffer",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-riparian-buffer",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration and infiltration (closure term)",
+    "displayName": "ET and infiltration",
+    "value": 2182.71,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-riparian-buffer--flood-bench--water",
+    "$sourceId": "ulh-riparian-buffer",
+    "$targetId": "ulh-flood-bench",
+    "$relationshipName": "flowsTo",
+    "name": "water from Riparian buffer to Seasonal flood bench",
+    "system": "water",
+    "flow": {
+     "ulh-flw-runoff-buffer-to-bench": {
+      "quantityName": "filtered runoff from clean-capped buffer",
+      "displayName": "Buffer runoff",
+      "value": 545.677,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-terrace--isolation-cap--water",
+    "$sourceId": "ulh-terrace",
+    "$targetId": "ulh-isolation-cap",
+    "$relationshipName": "flowsTo",
+    "name": "water from Contaminated fill terrace to Clay isolation cap",
+    "system": "water",
+    "flow": {
+     "ulh-flw-seep-terrace-to-cap": {
+      "quantityName": "groundwater seepage into clay barrier",
+      "displayName": "Groundwater seepage",
+      "value": 77.812,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-isolation-cap--emergent-marsh--water",
+    "$sourceId": "ulh-isolation-cap",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "flowsTo",
+    "name": "water from Clay isolation cap to Emergent marsh fringe",
+    "system": "water",
+    "flow": {
+     "ulh-flw-seep-cap-to-marsh": {
+      "quantityName": "seepage through clay barrier into embayment",
+      "displayName": "Seepage through cap",
+      "value": 77.812,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-nursery--emergent-marsh--planting",
+    "$sourceId": "ulh-nursery",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "flowsTo",
+    "name": "planting from Native plant nursery to Emergent marsh fringe",
+    "system": "planting",
+    "flow": {
+     "ulh-flw-plants-to-emergent-marsh": {
+      "quantityName": "emergent plugs installed",
+      "displayName": "Plants installed",
+      "value": 1160.0,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-mortality-emergent-marsh",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-emergent-marsh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "planting",
+    "quantityName": "first-season plant mortality",
+    "displayName": "Plant mortality",
+    "value": 232.0,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-nursery--submergent-shelf--planting",
+    "$sourceId": "ulh-nursery",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "planting from Native plant nursery to Submergent shelf",
+    "system": "planting",
+    "flow": {
+     "ulh-flw-plants-to-submergent-shelf": {
+      "quantityName": "submergent plants installed",
+      "displayName": "Plants installed",
+      "value": 560.0,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-mortality-submergent-shelf",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "planting",
+    "quantityName": "first-season plant mortality",
+    "displayName": "Plant mortality",
+    "value": 112.0,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-nursery--flood-bench--planting",
+    "$sourceId": "ulh-nursery",
+    "$targetId": "ulh-flood-bench",
+    "$relationshipName": "flowsTo",
+    "name": "planting from Native plant nursery to Seasonal flood bench",
+    "system": "planting",
+    "flow": {
+     "ulh-flw-plants-to-flood-bench": {
+      "quantityName": "wet-meadow plugs installed",
+      "displayName": "Plants installed",
+      "value": 2112,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-mortality-flood-bench",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-flood-bench",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "planting",
+    "quantityName": "first-season plant mortality",
+    "displayName": "Plant mortality",
+    "value": 422.4,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-nursery--riparian-buffer--planting",
+    "$sourceId": "ulh-nursery",
+    "$targetId": "ulh-riparian-buffer",
+    "$relationshipName": "flowsTo",
+    "name": "planting from Native plant nursery to Riparian buffer",
+    "system": "planting",
+    "flow": {
+     "ulh-flw-plants-to-riparian-buffer": {
+      "quantityName": "native shrubs and trees installed",
+      "displayName": "Plants installed",
+      "value": 974,
+      "unit": "plants/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-mortality-riparian-buffer",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-riparian-buffer",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "planting",
+    "quantityName": "first-season plant mortality",
+    "displayName": "Plant mortality",
+    "value": 194.8,
+    "unit": "plants/year"
+   },
+   {
+    "$relationshipId": "ulh-rel-wood-yard--overwinter-pool--habitat-structures",
+    "$sourceId": "ulh-wood-yard",
+    "$targetId": "ulh-overwinter-pool",
+    "$relationshipName": "flowsTo",
+    "name": "habitat structures from Urban wood yard to Overwintering pool",
+    "system": "habitat structures",
+    "flow": {
+     "ulh-flw-logs-to-overwinter-pool": {
+      "quantityName": "salvaged logs with root wads installed",
+      "displayName": "Logs installed",
+      "value": 8,
+      "unit": "pieces/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-wood-yard--submergent-shelf--habitat-structures",
+    "$sourceId": "ulh-wood-yard",
+    "$targetId": "ulh-submergent-shelf",
+    "$relationshipName": "flowsTo",
+    "name": "habitat structures from Urban wood yard to Submergent shelf",
+    "system": "habitat structures",
+    "flow": {
+     "ulh-flw-logs-to-submergent-shelf": {
+      "quantityName": "salvaged logs with root wads installed",
+      "displayName": "Logs installed",
+      "value": 6,
+      "unit": "pieces/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-rel-grid--aeration-unit--electricity",
+    "$sourceId": "ulh-grid",
+    "$targetId": "ulh-aeration-unit",
+    "$relationshipName": "flowsTo",
+    "name": "electricity from Electricity grid to Winter aeration unit",
+    "system": "electricity",
+    "flow": {
+     "ulh-flw-grid-to-aerator": {
+      "quantityName": "electricity supplied to aeration compressor",
+      "displayName": "Aerator electricity",
+      "value": 1200.0,
+      "unit": "kWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "ulh-exc-aerator-dissipation",
+    "$sourceId": "ulh-boundary",
+    "$targetId": "ulh-aeration-unit",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "electricity",
+    "quantityName": "electricity dissipated as heat and compression work",
+    "displayName": "Dissipated energy",
+    "value": 1200.0,
+    "unit": "kWh/year"
+   }
+  ]
+ }
+}
