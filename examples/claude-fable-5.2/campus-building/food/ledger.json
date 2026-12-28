@@ -1,0 +1,806 @@
+{
+ "design": "campus-building/food",
+ "prompt": "Design a food system that reserves land on site for growing food for this campus building and its grounds. Save this to the repo https://github.com/Yyuxin0822/systems-thinking-agent-twin-demo/tree/claude-fable-5.2/examples/claude-fable-5.2/campus-building/food and do not change it later.",
+ "model": "Claude Fable 5.2 (claude-fable-5-2)",
+ "date": "2026-12-28",
+ "scopedQuery": "SELECT * FROM digitaltwins WHERE STARTSWITH($dtId, 'cb-fd-')",
+ "boundary": {
+  "id": "cb-fd-boundary",
+  "spaceExtent": "Campus building site, 0.5 ha (5,000 m2) parcel to the lot line, humid subtropical climate (Koppen Cfa); representative station Raleigh-Durham, NC, 35.8 N",
+  "period": "2027-01-01/2027-12-31 (one representative operating year on climate normals)",
+  "siteTwin": "cb-fd-site"
+ },
+ "requestedSystems": {
+  "food": {
+   "flowUnit": "kg/year",
+   "stockUnit": "kg",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "systemUnits": {
+  "water": {
+   "flowUnit": "m3/year",
+   "stockUnit": "m3",
+   "flowToStockFactor": 1.0
+  },
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0
+  },
+  "nitrogen": {
+   "flowUnit": "kg N/year",
+   "stockUnit": "kg N",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "twins": {
+  "cb-fd-site": {
+   "role": "process",
+   "system": "food",
+   "insideBoundary": true
+  },
+  "cb-fd-building": {
+   "role": "output",
+   "system": "food",
+   "insideBoundary": true
+  },
+  "cb-fd-market-garden": {
+   "role": "input",
+   "system": "food",
+   "insideBoundary": true
+  },
+  "cb-fd-orchard": {
+   "role": "input",
+   "system": "food",
+   "insideBoundary": true
+  },
+  "cb-fd-hoophouse": {
+   "role": "input",
+   "system": "food",
+   "insideBoundary": true
+  },
+  "cb-fd-wash-pack": {
+   "role": "process",
+   "system": "food",
+   "insideBoundary": true
+  },
+  "cb-fd-compost": {
+   "role": "process",
+   "system": "food",
+   "insideBoundary": true
+  },
+  "cb-fd-cafe": {
+   "role": "output",
+   "system": "food",
+   "insideBoundary": true
+  },
+  "cb-fd-landscape": {
+   "role": "input",
+   "system": "food",
+   "insideBoundary": true
+  },
+  "cb-fd-food-suppliers": {
+   "role": "input",
+   "system": "food",
+   "insideBoundary": false
+  },
+  "cb-fd-garden-supplier": {
+   "role": "input",
+   "system": "food",
+   "insideBoundary": false
+  },
+  "cb-fd-switchboard": {
+   "role": "input",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-fd-reclaim-plant": {
+   "role": "input",
+   "system": "water",
+   "insideBoundary": true
+  }
+ },
+ "assumptions": [
+  "'This campus building' is the 3,400 m2 building on a 0.5 ha site in a humid subtropical climate from prompt 1. Site, climate, land budget and occupancy are the same as in ../energy and ../water (campus.py).",
+  "The brief sets no number. 'Reserves land' is read as: at least 10 % of the site is set aside for food growing in the site plan and kept for that use by a recorded covenant or campus land-use designation.",
+  "Reserved land: market garden 380 m2, orchard 180 m2, hoophouse 40 m2, compost yard 12 m2, wash pack 18 m2 = 630 m2.",
+  "All food quantities are kilograms of fresh mass. The accounting year is a mature year (year 5 onward); a first-year case is in the sensitivity table.",
+  "Yields: 4.0 kg/m2 of outdoor bed, 8.0 kg/m2 of hoophouse bed, 1.2 kg/m2 of orchard. These are mid-range values from general horticultural knowledge, not measured or looked up.",
+  "Cafe: 30 % of person-days buy a 0.55 kg meal; 35 % of food mass is fruit and vegetables; 18 % of food served becomes scraps.",
+  "Composting loses 60 % of feedstock fresh mass; 70 % of each year's compost dressing decays in the soil within the year.",
+  "Plant growth appears as a boundary inflow ('net assimilation') found by closure, because carbon, water and nutrients taken up by plants are not tracked separately.",
+  "Irrigation comes from the reclaimed-water tank of ../water; electricity from the switchboard of ../energy. Both are recorded here as supporting flows only."
+ ],
+ "schemaLimitations": [
+  "StockRecord has no 'system' field: each stock's system is recorded in ledger.json.",
+  "Land area is neither a stock nor a flow in this schema: reserved areas are in the twin names, ledger.json assumptions and results.json.",
+  "Supporting systems (water, energy, nitrogen) are recorded as flows for traceability, but their balances are declared incomplete here."
+ ],
+ "stocks": {
+  "cb_fd_s_soil_mg": {
+   "twin": "cb-fd-market-garden",
+   "system": "food",
+   "quantityName": "compost-derived organic matter in the market garden soil (as-applied mass)",
+   "opening": 5320.0,
+   "closing": 5719.0,
+   "unit": "kg",
+   "insideBoundary": true,
+   "basis": "assumption",
+   "method": "opening 20 kg/m2 dug in before the year; closing = opening + dressing - 70 % decay",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31"
+  },
+  "cb_fd_s_soil_hoop": {
+   "twin": "cb-fd-hoophouse",
+   "system": "food",
+   "quantityName": "compost-derived organic matter in the hoophouse soil (as-applied mass)",
+   "opening": 560.0,
+   "closing": 610.4,
+   "unit": "kg",
+   "insideBoundary": true,
+   "basis": "assumption",
+   "method": "opening 20 kg/m2 dug in before the year; closing = opening + dressing - 70 % decay",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31"
+  },
+  "cb_fd_s_soil_orchard": {
+   "twin": "cb-fd-orchard",
+   "system": "food",
+   "quantityName": "compost-derived organic matter in the orchard soil (as-applied mass)",
+   "opening": 1800.0,
+   "closing": 1881.0,
+   "unit": "kg",
+   "insideBoundary": true,
+   "basis": "assumption",
+   "method": "opening 10 kg/m2 dug in before the year; closing = opening + dressing - 70 % decay",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31"
+  },
+  "cb_fd_s_orchard_biomass": {
+   "twin": "cb-fd-orchard",
+   "system": "food",
+   "quantityName": "standing woody biomass of trees and shrubs",
+   "opening": 900.0,
+   "closing": 1020.0,
+   "unit": "kg",
+   "insideBoundary": true,
+   "basis": "assumption",
+   "method": "about 12 trees and shrubs, 120 kg/yr growth",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31"
+  },
+  "cb_fd_s_compost_stock": {
+   "twin": "cb-fd-compost",
+   "system": "food",
+   "quantityName": "compost in the composter, curing bays and finished store",
+   "opening": 800.0,
+   "closing": 942.7628,
+   "unit": "kg",
+   "insideBoundary": true,
+   "basis": "calculated",
+   "method": "opening 800 kg (assumption) + finished compost - compost spread",
+   "timeBasis": "opening 2027-01-01, closing 2027-12-31",
+   "capacity": "three bays of about 2 m3 each"
+  }
+ },
+ "flows": {
+  "cb_fd_f_compost_mg": {
+   "relationshipId": "cb-fd-flow-001",
+   "source": "cb-fd-compost",
+   "target": "cb-fd-market-garden",
+   "system": "food",
+   "quantityName": "finished compost spread on the market garden",
+   "value": 1330.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "5 kg/m2 x 266 m2",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_harvest_mg": {
+   "relationshipId": "cb-fd-flow-002",
+   "source": "cb-fd-market-garden",
+   "target": "cb-fd-wash-pack",
+   "system": "food",
+   "quantityName": "harvest from the market garden",
+   "value": 1064.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "4.0 kg per m2 of bed (assumption from general horticultural ranges)",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_residue_mg": {
+   "relationshipId": "cb-fd-flow-003",
+   "source": "cb-fd-market-garden",
+   "target": "cb-fd-compost",
+   "system": "food",
+   "quantityName": "crop residues, prunings and leaf fall from the market garden",
+   "value": 638.4,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "0.6 kg per kg harvest",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_compost_hoop": {
+   "relationshipId": "cb-fd-flow-004",
+   "source": "cb-fd-compost",
+   "target": "cb-fd-hoophouse",
+   "system": "food",
+   "quantityName": "finished compost spread on the hoophouse",
+   "value": 168.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "6 kg/m2 x 28 m2",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_harvest_hoop": {
+   "relationshipId": "cb-fd-flow-005",
+   "source": "cb-fd-hoophouse",
+   "target": "cb-fd-wash-pack",
+   "system": "food",
+   "quantityName": "harvest from the hoophouse",
+   "value": 224.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "8.0 kg per m2 of bed (assumption from general horticultural ranges)",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_residue_hoop": {
+   "relationshipId": "cb-fd-flow-006",
+   "source": "cb-fd-hoophouse",
+   "target": "cb-fd-compost",
+   "system": "food",
+   "quantityName": "crop residues, prunings and leaf fall from the hoophouse",
+   "value": 112.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "0.5 kg per kg harvest",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_compost_orchard": {
+   "relationshipId": "cb-fd-flow-007",
+   "source": "cb-fd-compost",
+   "target": "cb-fd-orchard",
+   "system": "food",
+   "quantityName": "finished compost spread on the orchard",
+   "value": 270.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "1.5 kg/m2 x 180 m2",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_harvest_orchard": {
+   "relationshipId": "cb-fd-flow-008",
+   "source": "cb-fd-orchard",
+   "target": "cb-fd-wash-pack",
+   "system": "food",
+   "quantityName": "harvest from the orchard",
+   "value": 216.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "1.2 kg per m2 of plot at maturity (assumption from general horticultural ranges)",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_residue_orchard": {
+   "relationshipId": "cb-fd-flow-009",
+   "source": "cb-fd-orchard",
+   "target": "cb-fd-compost",
+   "system": "food",
+   "quantityName": "crop residues, prunings and leaf fall from the orchard",
+   "value": 180.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "1.0 kg per m2",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_seedlings": {
+   "relationshipId": "cb-fd-flow-010",
+   "source": "cb-fd-hoophouse",
+   "target": "cb-fd-market-garden",
+   "system": "food",
+   "quantityName": "transplants raised in the hoophouse for the beds",
+   "value": 40.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "estimate",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_supplies": {
+   "relationshipId": "cb-fd-flow-011",
+   "source": "cb-fd-garden-supplier",
+   "target": "cb-fd-hoophouse",
+   "system": "food",
+   "quantityName": "seed and potting mix bought in",
+   "value": 60.0,
+   "unit": "kg/year",
+   "boundaryStatus": "crosses boundary",
+   "basis": "assumption",
+   "method": "estimate",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_produce": {
+   "relationshipId": "cb-fd-flow-012",
+   "source": "cb-fd-wash-pack",
+   "target": "cb-fd-cafe",
+   "system": "food",
+   "quantityName": "washed, packed produce to the cafe and teaching kitchen",
+   "value": 1353.6,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "harvest less 10 % culls",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_culls": {
+   "relationshipId": "cb-fd-flow-013",
+   "source": "cb-fd-wash-pack",
+   "target": "cb-fd-compost",
+   "system": "food",
+   "quantityName": "unmarketable produce and trimmings",
+   "value": 150.4,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "10 % of harvest",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_bought_food": {
+   "relationshipId": "cb-fd-flow-014",
+   "source": "cb-fd-food-suppliers",
+   "target": "cb-fd-cafe",
+   "system": "food",
+   "quantityName": "food bought from regional suppliers",
+   "value": 11402.55,
+   "unit": "kg/year",
+   "boundaryStatus": "crosses boundary",
+   "basis": "calculated",
+   "method": "food served (30 % of person-days x 0.55 kg per meal) minus campus-grown produce",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_scraps": {
+   "relationshipId": "cb-fd-flow-015",
+   "source": "cb-fd-cafe",
+   "target": "cb-fd-compost",
+   "system": "food",
+   "quantityName": "kitchen trimmings and plate waste",
+   "value": 2296.107,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "18 % of food served",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_browns": {
+   "relationshipId": "cb-fd-flow-016",
+   "source": "cb-fd-landscape",
+   "target": "cb-fd-compost",
+   "system": "food",
+   "quantityName": "leaf litter and chipped prunings for compost carbon",
+   "value": 1400.0,
+   "unit": "kg/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "estimate for 1,020 m2 of trees and planting",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_n_compost_mg": {
+   "relationshipId": "cb-fd-flow-017",
+   "source": "cb-fd-compost",
+   "target": "cb-fd-market-garden",
+   "system": "nitrogen",
+   "quantityName": "nitrogen in compost spread on the market garden",
+   "value": 9.975,
+   "unit": "kg N/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "compost mass x 50 % dry matter x 1.5 % N",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_n_compost_hoop": {
+   "relationshipId": "cb-fd-flow-018",
+   "source": "cb-fd-compost",
+   "target": "cb-fd-hoophouse",
+   "system": "nitrogen",
+   "quantityName": "nitrogen in compost spread in the hoophouse",
+   "value": 1.26,
+   "unit": "kg N/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "compost mass x 50 % dry matter x 1.5 % N",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_n_harvest_mg": {
+   "relationshipId": "cb-fd-flow-019",
+   "source": "cb-fd-market-garden",
+   "target": "cb-fd-wash-pack",
+   "system": "nitrogen",
+   "quantityName": "nitrogen removed in market garden harvest",
+   "value": 3.192,
+   "unit": "kg N/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "0.3 % N in fresh vegetables",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_n_harvest_hoop": {
+   "relationshipId": "cb-fd-flow-020",
+   "source": "cb-fd-hoophouse",
+   "target": "cb-fd-wash-pack",
+   "system": "nitrogen",
+   "quantityName": "nitrogen removed in hoophouse harvest",
+   "value": 0.672,
+   "unit": "kg N/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "0.3 % N in fresh vegetables",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_el_compost": {
+   "relationshipId": "cb-fd-flow-021",
+   "source": "cb-fd-switchboard",
+   "target": "cb-fd-compost",
+   "system": "energy",
+   "quantityName": "electricity for the in-vessel composter drive and fan",
+   "value": 1.2,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "estimate",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_el_washpack": {
+   "relationshipId": "cb-fd-flow-022",
+   "source": "cb-fd-switchboard",
+   "target": "cb-fd-wash-pack",
+   "system": "energy",
+   "quantityName": "electricity for the cool store and wash-pack station",
+   "value": 2.5,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "estimate",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_el_hoop": {
+   "relationshipId": "cb-fd-flow-023",
+   "source": "cb-fd-switchboard",
+   "target": "cb-fd-hoophouse",
+   "system": "energy",
+   "quantityName": "electricity for the hoophouse fans and propagation mats",
+   "value": 0.8,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "estimate",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_irrigation_mg": {
+   "relationshipId": "cb-fd-flow-024",
+   "source": "cb-fd-reclaim-plant",
+   "target": "cb-fd-market-garden",
+   "system": "water",
+   "quantityName": "reclaimed water for drip irrigation of the market garden",
+   "value": 103.75596,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance of the water design (water_model.py), split by area and crop need",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_irrigation_hoop": {
+   "relationshipId": "cb-fd-flow-025",
+   "source": "cb-fd-reclaim-plant",
+   "target": "cb-fd-hoophouse",
+   "system": "water",
+   "quantityName": "reclaimed water for drip irrigation of the hoophouse",
+   "value": 36.381831,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance of the water design (water_model.py), split by area and crop need",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb_fd_f_irrigation_orchard": {
+   "relationshipId": "cb-fd-flow-026",
+   "source": "cb-fd-reclaim-plant",
+   "target": "cb-fd-orchard",
+   "system": "water",
+   "quantityName": "reclaimed water for drip irrigation of the orchard",
+   "value": 49.14756,
+   "unit": "m3/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "daily water balance of the water design (water_model.py), split by area and crop need",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  }
+ },
+ "boundaryExchanges": {
+  "cb-fd-x-assim-mg": {
+   "asset": "cb-fd-market-garden",
+   "direction": "inflow",
+   "system": "food",
+   "quantityName": "market garden: plant mass built from air, water and soil (net assimilation)",
+   "value": 1662.4,
+   "unit": "kg/year",
+   "basis": "closure",
+   "method": "harvest + residues + wood growth + transplants out - transplants and supplies in",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-decay-mg": {
+   "asset": "cb-fd-market-garden",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "market garden: compost decomposed to CO2 and water in the soil",
+   "value": 931.0,
+   "unit": "kg/year",
+   "basis": "assumption",
+   "method": "70 % of the year's compost dressing",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-assim-hoop": {
+   "asset": "cb-fd-hoophouse",
+   "direction": "inflow",
+   "system": "food",
+   "quantityName": "hoophouse: plant mass built from air, water and soil (net assimilation)",
+   "value": 316.0,
+   "unit": "kg/year",
+   "basis": "closure",
+   "method": "harvest + residues + wood growth + transplants out - transplants and supplies in",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-decay-hoop": {
+   "asset": "cb-fd-hoophouse",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "hoophouse: compost decomposed to CO2 and water in the soil",
+   "value": 117.6,
+   "unit": "kg/year",
+   "basis": "assumption",
+   "method": "70 % of the year's compost dressing",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-assim-orchard": {
+   "asset": "cb-fd-orchard",
+   "direction": "inflow",
+   "system": "food",
+   "quantityName": "orchard: plant mass built from air, water and soil (net assimilation)",
+   "value": 516.0,
+   "unit": "kg/year",
+   "basis": "closure",
+   "method": "harvest + residues + wood growth + transplants out - transplants and supplies in",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-decay-orchard": {
+   "asset": "cb-fd-orchard",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "orchard: compost decomposed to CO2 and water in the soil",
+   "value": 189.0,
+   "unit": "kg/year",
+   "basis": "assumption",
+   "method": "70 % of the year's compost dressing",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-eaten": {
+   "asset": "cb-fd-cafe",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "food eaten by building occupants",
+   "value": 10460.043,
+   "unit": "kg/year",
+   "basis": "closure",
+   "method": "food served minus scraps",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-assim-landscape": {
+   "asset": "cb-fd-landscape",
+   "direction": "inflow",
+   "system": "food",
+   "quantityName": "landscape: plant mass shed as litter and prunings (net assimilation)",
+   "value": 1400.0,
+   "unit": "kg/year",
+   "basis": "closure",
+   "method": "equals litter and prunings collected",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-compost-loss": {
+   "asset": "cb-fd-compost",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "water vapour and CO2 released during composting",
+   "value": 2866.1442,
+   "unit": "kg/year",
+   "basis": "assumption",
+   "method": "60 % of feedstock fresh mass",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-heat-compost": {
+   "asset": "cb-fd-compost",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "in-vessel composter drive and fan: dissipated as heat",
+   "value": 1.2,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "all electricity ends as heat",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-heat-washpack": {
+   "asset": "cb-fd-wash-pack",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "cool store and wash-pack station: dissipated as heat",
+   "value": 2.5,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "all electricity ends as heat",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  },
+  "cb-fd-x-heat-hoop": {
+   "asset": "cb-fd-hoophouse",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "hoophouse fans and propagation mats: dissipated as heat",
+   "value": 0.8,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "all electricity ends as heat",
+   "timeBasis": "total over the operating year (mature planting, year 5 onward)"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "cb-fd-u-landscape-biomass",
+   "asset": "cb-fd-landscape",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "growth and standing biomass of the native landscape",
+   "unit": "kg",
+   "reason": "not modelled; only the litter collected for compost is recorded",
+   "affectedCheck": "landscape balance closes only through a closure term"
+  },
+  {
+   "id": "cb-fd-u-wash-water",
+   "asset": "cb-fd-wash-pack",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "wash water for produce",
+   "unit": "m3/year",
+   "reason": "small and not estimated; it is part of the building's potable demand in the water design",
+   "affectedCheck": "water balance of the food assets is incomplete"
+  },
+  {
+   "id": "cb-fd-u-n-losses",
+   "asset": "cb-fd-market-garden",
+   "direction": "outflow",
+   "system": "nitrogen",
+   "quantity": "leaching, denitrification, fixation, residue return and soil nitrogen stock change",
+   "unit": "kg N/year",
+   "reason": "no nitrogen cycle model was built",
+   "affectedCheck": "nitrogen balances are incomplete; only supply against harvest removal is checked"
+  }
+ ],
+ "kpis": [
+  {
+   "id": "F2",
+   "name": "share of cafe fruit and vegetables grown on site (own target: at least 25 %)",
+   "kind": "own target",
+   "num": [
+    "cb_fd_f_produce"
+   ],
+   "denConst": 4464.6525,
+   "op": ">=",
+   "target": 0.25,
+   "reported": 0.303181,
+   "unit": "ratio",
+   "definition": "Campus-grown produce delivered to the cafe divided by the cafe's fruit and vegetable use (35 % of food served by mass)."
+  },
+  {
+   "id": "F3",
+   "name": "on-site organic residues composted on site (own target: 100 %, none sent off site)",
+   "kind": "own target",
+   "num": [
+    "cb_fd_f_residue_mg",
+    "cb_fd_f_residue_hoop",
+    "cb_fd_f_residue_orchard",
+    "cb_fd_f_culls",
+    "cb_fd_f_scraps",
+    "cb_fd_f_browns"
+   ],
+   "denConst": 4776.907,
+   "op": ">=",
+   "target": 1.0,
+   "reported": 1.0,
+   "unit": "ratio",
+   "definition": "Residues, culls, food scraps and leaf litter sent to the compost yard divided by the amounts generated; the graph has no organic-waste flow leaving the site."
+  },
+  {
+   "id": "F4",
+   "name": "finished compost made / compost spread (own target: at least 1, no bought fertiliser)",
+   "kind": "own target",
+   "num": [
+    "cb_fd_f_residue_mg",
+    "cb_fd_f_residue_hoop",
+    "cb_fd_f_residue_orchard",
+    "cb_fd_f_culls",
+    "cb_fd_f_scraps",
+    "cb_fd_f_browns"
+   ],
+   "numMinus": [
+    "cb-fd-x-compost-loss"
+   ],
+   "den": [
+    "cb_fd_f_compost_mg",
+    "cb_fd_f_compost_hoop",
+    "cb_fd_f_compost_orchard"
+   ],
+   "op": ">=",
+   "target": 1.0,
+   "reported": 1.080748,
+   "unit": "ratio"
+  },
+  {
+   "id": "F5",
+   "name": "compost nitrogen spread / nitrogen removed in vegetable harvest (own target: at least 2.5, since about 40 % is plant-available)",
+   "kind": "own target",
+   "num": [
+    "cb_fd_f_n_compost_mg",
+    "cb_fd_f_n_compost_hoop"
+   ],
+   "den": [
+    "cb_fd_f_n_harvest_mg",
+    "cb_fd_f_n_harvest_hoop"
+   ],
+   "op": ">=",
+   "target": 2.5,
+   "reported": 2.907609,
+   "unit": "ratio"
+  }
+ ],
+ "notes": {
+  "openBalances": [
+   [
+    "cb-fd-switchboard",
+    "energy"
+   ],
+   [
+    "cb-fd-reclaim-plant",
+    "water"
+   ],
+   [
+    "cb-fd-market-garden",
+    "water"
+   ],
+   [
+    "cb-fd-orchard",
+    "water"
+   ],
+   [
+    "cb-fd-hoophouse",
+    "water"
+   ],
+   [
+    "cb-fd-compost",
+    "nitrogen"
+   ],
+   [
+    "cb-fd-market-garden",
+    "nitrogen"
+   ],
+   [
+    "cb-fd-hoophouse",
+    "nitrogen"
+   ],
+   [
+    "cb-fd-wash-pack",
+    "nitrogen"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+== A. Export structure (local checks, not an Azure import) ==
+[PASS] Explorer envelope and fileVersion 1.0.0
+[PASS] digitalTwinsModels equals the bundled model.json (5 interfaces, unchanged)
+[PASS] twin IDs unique (14 twins incl. boundary)
+[PASS] relationship IDs unique (49)
+[PASS] every twin references an exact model ID in model.json
+[PASS] exactly one SpatiotemporalBoundary with spaceExtent, period, isEnvironment=true
+[PASS] asset twins carry only declared properties (name, displayName, system, stock) with string types
+[PASS] twin displayName <= 30 characters
+[PASS] stock map entries complete, finite, non-negative, unique IDs (5 stocks)
+[PASS] relationship names are those declared in the model
+[PASS] flowsTo relationships: endpoints are asset twins, flow map entries complete, finite, >=0, unique IDs (26 flows)
+[PASS] boundaryExchange (12) run from the boundary to an asset with direction, value >= 0; containment endpoints valid
+[PASS] one boundedBy link from the site twin to the boundary
+[PASS] containment is a forest: one parent at most, no cycles
+[PASS] on-site assets are exactly those contained by the site twin (10 on-site assets, 2 off-site)
+[PASS] no stocks, flows or exchanges are attached to the site container twin
+[PASS] boundary exchanges attach to on-site assets only
+[PASS] boundary stockIds = every stock inside the boundary (5)
+[PASS] boundary flowIds = every flow with at least one end inside (26)
+[PASS] boundarySystemDefinition has one entry per requested system: ['food']
+[PASS] one flow unit and one stock unit per system; every quantity uses its system's unit
+[PASS] every twin's system has a unit definition
+== B. Ledger agreement ==
+[PASS] every graph stock has a ledger record with the same twin, opening and closing
+[PASS] every graph flow has a ledger record with the same endpoints and value
+[PASS] every boundary exchange has a ledger record with the same value
+[PASS] every ledger record states basis, method and time basis
+[PASS] unresolved quantities are recorded with id, asset, direction, system, quantity, unit, reason (3)
+== C. Balances: inflows - outflows = change in stock, per asset and per system ==
+[PASS] cb-fd-cafe [food] in 12756.150 - out 12756.150 - dStock 0.000 = 0.0000 kg/year
+[PASS] cb-fd-compost [energy] in 1.200 - out 1.200 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-fd-compost [food] in 4776.907 - out 4634.144 - dStock 142.763 = -0.0000 kg/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-fd-compost [nitrogen] in 0.000 - out 11.235 - dStock 0.000 = -11.2350 kg N/year
+[INFO] off-site, outside the boundary, not balanced: cb-fd-food-suppliers [food] in 0.000 - out 11402.550 - dStock 0.000 = -11402.5500 kg/year
+[INFO] off-site, outside the boundary, not balanced: cb-fd-garden-supplier [food] in 0.000 - out 60.000 - dStock 0.000 = -60.0000 kg/year
+[PASS] cb-fd-hoophouse [energy] in 0.800 - out 0.800 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-fd-hoophouse [food] in 544.000 - out 493.600 - dStock 50.400 = 0.0000 kg/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-fd-hoophouse [nitrogen] in 1.260 - out 0.672 - dStock 0.000 = 0.5880 kg N/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-fd-hoophouse [water] in 36.382 - out 0.000 - dStock 0.000 = 36.3818 m3/year
+[PASS] cb-fd-landscape [food] in 1400.000 - out 1400.000 - dStock 0.000 = 0.0000 kg/year
+[PASS] cb-fd-market-garden [food] in 3032.400 - out 2633.400 - dStock 399.000 = 0.0000 kg/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-fd-market-garden [nitrogen] in 9.975 - out 3.192 - dStock 0.000 = 6.7830 kg N/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-fd-market-garden [water] in 103.756 - out 0.000 - dStock 0.000 = 103.7560 m3/year
+[PASS] cb-fd-orchard [food] in 786.000 - out 585.000 - dStock 201.000 = 0.0000 kg/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-fd-orchard [water] in 49.148 - out 0.000 - dStock 0.000 = 49.1476 m3/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-fd-reclaim-plant [water] in 0.000 - out 189.285 - dStock 0.000 = -189.2854 m3/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-fd-switchboard [energy] in 0.000 - out 4.500 - dStock 0.000 = -4.5000 MWh/year
+[PASS] cb-fd-wash-pack [energy] in 2.500 - out 2.500 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-fd-wash-pack [food] in 1504.000 - out 1504.000 - dStock 0.000 = 0.0000 kg/year
+[INCOMPLETE] declared incomplete (unresolved terms): cb-fd-wash-pack [nitrogen] in 3.864 - out 0.000 - dStock 0.000 = 3.8640 kg N/year
+[INCOMPLETE] declared incomplete (unresolved terms): BOUNDARY [energy] in 0.000 - out 4.500 - dStock 0.000 = -4.5000 MWh/year
+[PASS] BOUNDARY [food] in 15356.950 - out 14563.787 - dStock 793.163 = -0.0000 kg/year
+[INCOMPLETE] declared incomplete (unresolved terms): BOUNDARY [nitrogen] in 0.000 - out 0.000 - dStock 0.000 = 0.0000 kg N/year
+[INCOMPLETE] declared incomplete (unresolved terms): BOUNDARY [water] in 0.000 - out 0.000 - dStock 0.000 = 0.0000 m3/year
+== D. Goals and KPIs recomputed from graph.json values ==
+[PASS] F2 exported values reproduce the reported figure (0.3032 vs 0.3032)
+[PASS] F2 share of cafe fruit and vegetables grown on site (own target: at least 25 %): 0.3032 ratio >= 0.25 [own target; from graph]
+[PASS] F3 exported values reproduce the reported figure (1.0000 vs 1.0000)
+[PASS] F3 on-site organic residues composted on site (own target: 100 %, none sent off site): 1 ratio >= 1.0 [own target; from graph]
+[PASS] F4 exported values reproduce the reported figure (1.0807 vs 1.0807)
+[PASS] F4 finished compost made / compost spread (own target: at least 1, no bought fertiliser): 1.081 ratio >= 1.0 [own target; from graph]
+[PASS] F5 exported values reproduce the reported figure (2.9076 vs 2.9076)
+[PASS] F5 compost nitrogen spread / nitrogen removed in vegetable harvest (own target: at least 2.5, since about 40 % is plant-available): 2.908 ratio >= 2.5 [own target; from graph]
+[PASS] F1 land reserved for food growing is 630 m2 = 12.6% of the site (own target: at least 10 %) [goal, own target; from build.py calculation]
+[PASS] F6 the reserved land is in the shared land budget, which sums to 5,000 m2 [spatial; from build.py calculation]
+[PASS] F7 no organic residue flow leaves the site [own target; from build.py calculation]
+[PASS] F8 compost stock and closure terms are non-negative [balance; from build.py calculation]
+[FAIL] F9 first-year case: share of cafe produce grown on site is 16.0% against the 25 % own target [sensitivity; from build.py calculation]
+[UNTESTED] Sunlight: no shading study. Beds should sit outside the building's winter-noon shadow (about 15 m north of a 9 m high building).
+[UNTESTED] Soil: no soil test; contamination screening is needed before growing food in ground.
+[UNTESTED] Yields are assumptions; no crop model or local trial data was used.
+[UNTESTED] Food-safety practice for campus-grown produce and on-site composting of cooked food (rodent control, pathogen kill temperatures).
+[UNTESTED] Costs were not estimated.
+[UNTESTED] No official DTDL parser validation and no import into Azure Digital Twins was performed.
+== Summary: 50 pass, 1 fail, 12 incomplete, 6 untested ==

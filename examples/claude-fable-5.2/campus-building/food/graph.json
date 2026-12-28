@@ -1,0 +1,1166 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "cb-fd-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "Campus building site, 0.5 ha (5,000 m2) parcel to the lot line, humid subtropical climate (Koppen Cfa); representative station Raleigh-Durham, NC, 35.8 N",
+    "period": "2027-01-01/2027-12-31 (one representative operating year on climate normals)",
+    "isEnvironment": true,
+    "stockIds": {
+     "cb_fd_s_soil_mg": true,
+     "cb_fd_s_soil_hoop": true,
+     "cb_fd_s_soil_orchard": true,
+     "cb_fd_s_orchard_biomass": true,
+     "cb_fd_s_compost_stock": true
+    },
+    "flowIds": {
+     "cb_fd_f_compost_mg": true,
+     "cb_fd_f_harvest_mg": true,
+     "cb_fd_f_residue_mg": true,
+     "cb_fd_f_compost_hoop": true,
+     "cb_fd_f_harvest_hoop": true,
+     "cb_fd_f_residue_hoop": true,
+     "cb_fd_f_compost_orchard": true,
+     "cb_fd_f_harvest_orchard": true,
+     "cb_fd_f_residue_orchard": true,
+     "cb_fd_f_seedlings": true,
+     "cb_fd_f_supplies": true,
+     "cb_fd_f_produce": true,
+     "cb_fd_f_culls": true,
+     "cb_fd_f_bought_food": true,
+     "cb_fd_f_scraps": true,
+     "cb_fd_f_browns": true,
+     "cb_fd_f_n_compost_mg": true,
+     "cb_fd_f_n_compost_hoop": true,
+     "cb_fd_f_n_harvest_mg": true,
+     "cb_fd_f_n_harvest_hoop": true,
+     "cb_fd_f_el_compost": true,
+     "cb_fd_f_el_washpack": true,
+     "cb_fd_f_el_hoop": true,
+     "cb_fd_f_irrigation_mg": true,
+     "cb_fd_f_irrigation_hoop": true,
+     "cb_fd_f_irrigation_orchard": true
+    },
+    "boundarySystemDefinition": {
+     "food": {
+      "flowUnit": "kg/year",
+      "stockUnit": "kg",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "cb-fd-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Campus site, 0.5 ha parcel (container for on-site assets)",
+    "displayName": "Campus site 0.5 ha",
+    "system": "food"
+   },
+   {
+    "$dtId": "cb-fd-building",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Campus building, 3,400 m2 GFA (houses the cafe and teaching kitchen)",
+    "displayName": "Campus building",
+    "system": "food"
+   },
+   {
+    "$dtId": "cb-fd-market-garden",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Market garden, 380 m2 plot with 266 m2 of raised and in-ground beds",
+    "displayName": "Market garden beds",
+    "system": "food",
+    "stock": {
+     "cb_fd_s_soil_mg": {
+      "quantityName": "compost-derived organic matter in the market garden soil (as-applied mass)",
+      "displayName": "Soil organic amendment",
+      "opening": 5320.0,
+      "closing": 5719.0,
+      "unit": "kg"
+     }
+    }
+   },
+   {
+    "$dtId": "cb-fd-orchard",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Orchard and food forest, 180 m2: about 12 fruit and nut trees over berries and herbs",
+    "displayName": "Orchard & food forest",
+    "system": "food",
+    "stock": {
+     "cb_fd_s_soil_orchard": {
+      "quantityName": "compost-derived organic matter in the orchard soil (as-applied mass)",
+      "displayName": "Soil organic amendment",
+      "opening": 1800.0,
+      "closing": 1881.0,
+      "unit": "kg"
+     },
+     "cb_fd_s_orchard_biomass": {
+      "quantityName": "standing woody biomass of trees and shrubs",
+      "displayName": "Tree & shrub biomass",
+      "opening": 900.0,
+      "closing": 1020.0,
+      "unit": "kg"
+     }
+    }
+   },
+   {
+    "$dtId": "cb-fd-hoophouse",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Hoophouse, 40 m2 with 28 m2 of beds, for season extension and transplants",
+    "displayName": "Hoophouse",
+    "system": "food",
+    "stock": {
+     "cb_fd_s_soil_hoop": {
+      "quantityName": "compost-derived organic matter in the hoophouse soil (as-applied mass)",
+      "displayName": "Soil organic amendment",
+      "opening": 560.0,
+      "closing": 610.4,
+      "unit": "kg"
+     }
+    }
+   },
+   {
+    "$dtId": "cb-fd-wash-pack",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Wash-pack station, cool store and tool shed, 18 m2",
+    "displayName": "Wash-pack & cool store",
+    "system": "food"
+   },
+   {
+    "$dtId": "cb-fd-compost",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Compost yard, 12 m2: in-vessel rotary composter and three curing bays",
+    "displayName": "Compost yard",
+    "system": "food",
+    "stock": {
+     "cb_fd_s_compost_stock": {
+      "quantityName": "compost in the composter, curing bays and finished store",
+      "displayName": "Compost in process",
+      "opening": 800.0,
+      "closing": 942.7628,
+      "unit": "kg"
+     }
+    }
+   },
+   {
+    "$dtId": "cb-fd-cafe",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Campus cafe and teaching kitchen",
+    "displayName": "Cafe & teaching kitchen",
+    "system": "food"
+   },
+   {
+    "$dtId": "cb-fd-landscape",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Native landscape and trees, 1,020 m2 (leaf litter and chipped prunings)",
+    "displayName": "Native landscape & trees",
+    "system": "food"
+   },
+   {
+    "$dtId": "cb-fd-food-suppliers",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional food suppliers (off site)",
+    "displayName": "Regional food suppliers",
+    "system": "food"
+   },
+   {
+    "$dtId": "cb-fd-garden-supplier",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Seed and garden supplier (off site)",
+    "displayName": "Seed & garden supplier",
+    "system": "food"
+   },
+   {
+    "$dtId": "cb-fd-switchboard",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Main switchboard (energy system) supplying the food assets",
+    "displayName": "Main switchboard",
+    "system": "energy"
+   },
+   {
+    "$dtId": "cb-fd-reclaim-plant",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Reclaimed-water plant (water system): sand filter, UV and 20 m3 tank",
+    "displayName": "Reclaimed water tank & UV",
+    "system": "water"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "cb-fd-bounded-001",
+    "$sourceId": "cb-fd-site",
+    "$targetId": "cb-fd-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-001",
+    "$sourceId": "cb-fd-site",
+    "$targetId": "cb-fd-building",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-002",
+    "$sourceId": "cb-fd-site",
+    "$targetId": "cb-fd-market-garden",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-003",
+    "$sourceId": "cb-fd-site",
+    "$targetId": "cb-fd-orchard",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-004",
+    "$sourceId": "cb-fd-site",
+    "$targetId": "cb-fd-hoophouse",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-005",
+    "$sourceId": "cb-fd-site",
+    "$targetId": "cb-fd-wash-pack",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-006",
+    "$sourceId": "cb-fd-site",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-007",
+    "$sourceId": "cb-fd-building",
+    "$targetId": "cb-fd-cafe",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-008",
+    "$sourceId": "cb-fd-site",
+    "$targetId": "cb-fd-landscape",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-009",
+    "$sourceId": "cb-fd-building",
+    "$targetId": "cb-fd-switchboard",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-contains-010",
+    "$sourceId": "cb-fd-site",
+    "$targetId": "cb-fd-reclaim-plant",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "cb-fd-flow-001",
+    "$sourceId": "cb-fd-compost",
+    "$targetId": "cb-fd-market-garden",
+    "$relationshipName": "flowsTo",
+    "name": "finished compost spread on the market garden",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_compost_mg": {
+      "quantityName": "finished compost spread on the market garden",
+      "displayName": "Finished compost",
+      "value": 1330.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-002",
+    "$sourceId": "cb-fd-market-garden",
+    "$targetId": "cb-fd-wash-pack",
+    "$relationshipName": "flowsTo",
+    "name": "harvest from the market garden",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_harvest_mg": {
+      "quantityName": "harvest from the market garden",
+      "displayName": "Harvest",
+      "value": 1064.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-003",
+    "$sourceId": "cb-fd-market-garden",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "flowsTo",
+    "name": "crop residues, prunings and leaf fall from the market garden",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_residue_mg": {
+      "quantityName": "crop residues, prunings and leaf fall from the market garden",
+      "displayName": "Crop residues",
+      "value": 638.4,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-004",
+    "$sourceId": "cb-fd-compost",
+    "$targetId": "cb-fd-hoophouse",
+    "$relationshipName": "flowsTo",
+    "name": "finished compost spread on the hoophouse",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_compost_hoop": {
+      "quantityName": "finished compost spread on the hoophouse",
+      "displayName": "Finished compost",
+      "value": 168.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-005",
+    "$sourceId": "cb-fd-hoophouse",
+    "$targetId": "cb-fd-wash-pack",
+    "$relationshipName": "flowsTo",
+    "name": "harvest from the hoophouse",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_harvest_hoop": {
+      "quantityName": "harvest from the hoophouse",
+      "displayName": "Harvest",
+      "value": 224.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-006",
+    "$sourceId": "cb-fd-hoophouse",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "flowsTo",
+    "name": "crop residues, prunings and leaf fall from the hoophouse",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_residue_hoop": {
+      "quantityName": "crop residues, prunings and leaf fall from the hoophouse",
+      "displayName": "Crop residues",
+      "value": 112.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-007",
+    "$sourceId": "cb-fd-compost",
+    "$targetId": "cb-fd-orchard",
+    "$relationshipName": "flowsTo",
+    "name": "finished compost spread on the orchard",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_compost_orchard": {
+      "quantityName": "finished compost spread on the orchard",
+      "displayName": "Finished compost",
+      "value": 270.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-008",
+    "$sourceId": "cb-fd-orchard",
+    "$targetId": "cb-fd-wash-pack",
+    "$relationshipName": "flowsTo",
+    "name": "harvest from the orchard",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_harvest_orchard": {
+      "quantityName": "harvest from the orchard",
+      "displayName": "Harvest",
+      "value": 216.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-009",
+    "$sourceId": "cb-fd-orchard",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "flowsTo",
+    "name": "crop residues, prunings and leaf fall from the orchard",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_residue_orchard": {
+      "quantityName": "crop residues, prunings and leaf fall from the orchard",
+      "displayName": "Crop residues",
+      "value": 180.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-010",
+    "$sourceId": "cb-fd-hoophouse",
+    "$targetId": "cb-fd-market-garden",
+    "$relationshipName": "flowsTo",
+    "name": "transplants raised in the hoophouse for the beds",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_seedlings": {
+      "quantityName": "transplants raised in the hoophouse for the beds",
+      "displayName": "Transplants",
+      "value": 40.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-011",
+    "$sourceId": "cb-fd-garden-supplier",
+    "$targetId": "cb-fd-hoophouse",
+    "$relationshipName": "flowsTo",
+    "name": "seed and potting mix bought in",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_supplies": {
+      "quantityName": "seed and potting mix bought in",
+      "displayName": "Seed & potting mix",
+      "value": 60.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-012",
+    "$sourceId": "cb-fd-wash-pack",
+    "$targetId": "cb-fd-cafe",
+    "$relationshipName": "flowsTo",
+    "name": "washed, packed produce to the cafe and teaching kitchen",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_produce": {
+      "quantityName": "washed, packed produce to the cafe and teaching kitchen",
+      "displayName": "Campus-grown produce",
+      "value": 1353.6,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-013",
+    "$sourceId": "cb-fd-wash-pack",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "flowsTo",
+    "name": "unmarketable produce and trimmings",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_culls": {
+      "quantityName": "unmarketable produce and trimmings",
+      "displayName": "Culls & trimmings",
+      "value": 150.4,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-014",
+    "$sourceId": "cb-fd-food-suppliers",
+    "$targetId": "cb-fd-cafe",
+    "$relationshipName": "flowsTo",
+    "name": "food bought from regional suppliers",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_bought_food": {
+      "quantityName": "food bought from regional suppliers",
+      "displayName": "Purchased food",
+      "value": 11402.55,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-015",
+    "$sourceId": "cb-fd-cafe",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "flowsTo",
+    "name": "kitchen trimmings and plate waste",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_scraps": {
+      "quantityName": "kitchen trimmings and plate waste",
+      "displayName": "Food scraps",
+      "value": 2296.107,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-016",
+    "$sourceId": "cb-fd-landscape",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "flowsTo",
+    "name": "leaf litter and chipped prunings for compost carbon",
+    "system": "food",
+    "flow": {
+     "cb_fd_f_browns": {
+      "quantityName": "leaf litter and chipped prunings for compost carbon",
+      "displayName": "Leaves & wood chips",
+      "value": 1400.0,
+      "unit": "kg/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-017",
+    "$sourceId": "cb-fd-compost",
+    "$targetId": "cb-fd-market-garden",
+    "$relationshipName": "flowsTo",
+    "name": "nitrogen in compost spread on the market garden",
+    "system": "nitrogen",
+    "flow": {
+     "cb_fd_f_n_compost_mg": {
+      "quantityName": "nitrogen in compost spread on the market garden",
+      "displayName": "Compost nitrogen",
+      "value": 9.975,
+      "unit": "kg N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-018",
+    "$sourceId": "cb-fd-compost",
+    "$targetId": "cb-fd-hoophouse",
+    "$relationshipName": "flowsTo",
+    "name": "nitrogen in compost spread in the hoophouse",
+    "system": "nitrogen",
+    "flow": {
+     "cb_fd_f_n_compost_hoop": {
+      "quantityName": "nitrogen in compost spread in the hoophouse",
+      "displayName": "Compost nitrogen",
+      "value": 1.26,
+      "unit": "kg N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-019",
+    "$sourceId": "cb-fd-market-garden",
+    "$targetId": "cb-fd-wash-pack",
+    "$relationshipName": "flowsTo",
+    "name": "nitrogen removed in market garden harvest",
+    "system": "nitrogen",
+    "flow": {
+     "cb_fd_f_n_harvest_mg": {
+      "quantityName": "nitrogen removed in market garden harvest",
+      "displayName": "Harvest nitrogen",
+      "value": 3.192,
+      "unit": "kg N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-020",
+    "$sourceId": "cb-fd-hoophouse",
+    "$targetId": "cb-fd-wash-pack",
+    "$relationshipName": "flowsTo",
+    "name": "nitrogen removed in hoophouse harvest",
+    "system": "nitrogen",
+    "flow": {
+     "cb_fd_f_n_harvest_hoop": {
+      "quantityName": "nitrogen removed in hoophouse harvest",
+      "displayName": "Harvest nitrogen",
+      "value": 0.672,
+      "unit": "kg N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-021",
+    "$sourceId": "cb-fd-switchboard",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "flowsTo",
+    "name": "electricity for the in-vessel composter drive and fan",
+    "system": "energy",
+    "flow": {
+     "cb_fd_f_el_compost": {
+      "quantityName": "electricity for the in-vessel composter drive and fan",
+      "displayName": "Electricity",
+      "value": 1.2,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-022",
+    "$sourceId": "cb-fd-switchboard",
+    "$targetId": "cb-fd-wash-pack",
+    "$relationshipName": "flowsTo",
+    "name": "electricity for the cool store and wash-pack station",
+    "system": "energy",
+    "flow": {
+     "cb_fd_f_el_washpack": {
+      "quantityName": "electricity for the cool store and wash-pack station",
+      "displayName": "Electricity",
+      "value": 2.5,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-023",
+    "$sourceId": "cb-fd-switchboard",
+    "$targetId": "cb-fd-hoophouse",
+    "$relationshipName": "flowsTo",
+    "name": "electricity for the hoophouse fans and propagation mats",
+    "system": "energy",
+    "flow": {
+     "cb_fd_f_el_hoop": {
+      "quantityName": "electricity for the hoophouse fans and propagation mats",
+      "displayName": "Electricity",
+      "value": 0.8,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-024",
+    "$sourceId": "cb-fd-reclaim-plant",
+    "$targetId": "cb-fd-market-garden",
+    "$relationshipName": "flowsTo",
+    "name": "reclaimed water for drip irrigation of the market garden",
+    "system": "water",
+    "flow": {
+     "cb_fd_f_irrigation_mg": {
+      "quantityName": "reclaimed water for drip irrigation of the market garden",
+      "displayName": "Drip irrigation",
+      "value": 103.75596,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-025",
+    "$sourceId": "cb-fd-reclaim-plant",
+    "$targetId": "cb-fd-hoophouse",
+    "$relationshipName": "flowsTo",
+    "name": "reclaimed water for drip irrigation of the hoophouse",
+    "system": "water",
+    "flow": {
+     "cb_fd_f_irrigation_hoop": {
+      "quantityName": "reclaimed water for drip irrigation of the hoophouse",
+      "displayName": "Drip irrigation",
+      "value": 36.381831,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-flow-026",
+    "$sourceId": "cb-fd-reclaim-plant",
+    "$targetId": "cb-fd-orchard",
+    "$relationshipName": "flowsTo",
+    "name": "reclaimed water for drip irrigation of the orchard",
+    "system": "water",
+    "flow": {
+     "cb_fd_f_irrigation_orchard": {
+      "quantityName": "reclaimed water for drip irrigation of the orchard",
+      "displayName": "Drip irrigation",
+      "value": 49.14756,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "cb-fd-x-assim-mg",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-market-garden",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "food",
+    "quantityName": "market garden: plant mass built from air, water and soil (net assimilation)",
+    "displayName": "Net plant growth",
+    "value": 1662.4,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-decay-mg",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-market-garden",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "market garden: compost decomposed to CO2 and water in the soil",
+    "displayName": "Soil decomposition",
+    "value": 931.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-assim-hoop",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-hoophouse",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "food",
+    "quantityName": "hoophouse: plant mass built from air, water and soil (net assimilation)",
+    "displayName": "Net plant growth",
+    "value": 316.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-decay-hoop",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-hoophouse",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "hoophouse: compost decomposed to CO2 and water in the soil",
+    "displayName": "Soil decomposition",
+    "value": 117.6,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-assim-orchard",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-orchard",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "food",
+    "quantityName": "orchard: plant mass built from air, water and soil (net assimilation)",
+    "displayName": "Net plant growth",
+    "value": 516.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-decay-orchard",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-orchard",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "orchard: compost decomposed to CO2 and water in the soil",
+    "displayName": "Soil decomposition",
+    "value": 189.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-eaten",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-cafe",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "food eaten by building occupants",
+    "displayName": "Food eaten",
+    "value": 10460.043,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-assim-landscape",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-landscape",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "food",
+    "quantityName": "landscape: plant mass shed as litter and prunings (net assimilation)",
+    "displayName": "Net plant growth",
+    "value": 1400.0,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-compost-loss",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "water vapour and CO2 released during composting",
+    "displayName": "Composting losses",
+    "value": 2866.1442,
+    "unit": "kg/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-heat-compost",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-compost",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "in-vessel composter drive and fan: dissipated as heat",
+    "displayName": "Dissipated heat",
+    "value": 1.2,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-heat-washpack",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-wash-pack",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "cool store and wash-pack station: dissipated as heat",
+    "displayName": "Dissipated heat",
+    "value": 2.5,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "cb-fd-x-heat-hoop",
+    "$sourceId": "cb-fd-boundary",
+    "$targetId": "cb-fd-hoophouse",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "hoophouse fans and propagation mats: dissipated as heat",
+    "displayName": "Dissipated heat",
+    "value": 0.8,
+    "unit": "MWh/year"
+   }
+  ]
+ }
+}
