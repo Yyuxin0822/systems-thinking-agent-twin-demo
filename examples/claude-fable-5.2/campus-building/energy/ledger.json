@@ -1,0 +1,539 @@
+{
+ "design": "campus-building/energy",
+ "prompt": "Design an energy system that generates at least 105% of annual energy use on site for a 3,400 m\u00b2 campus building and its grounds, occupying 0.5 hectares in a humid subtropical climate. Save this to the repo https://github.com/Yyuxin0822/systems-thinking-agent-twin-demo/tree/claude-fable-5.2/examples/claude-fable-5.2/campus-building/energy and do not change it later.",
+ "model": "Claude Fable 5.2 (claude-fable-5-2)",
+ "date": "2026-12-28",
+ "scopedQuery": "SELECT * FROM digitaltwins WHERE STARTSWITH($dtId, 'cb-en-')",
+ "boundary": {
+  "id": "cb-en-boundary",
+  "spaceExtent": "Campus building site, 0.5 ha (5,000 m2) parcel to the lot line, humid subtropical climate (Koppen Cfa); representative station Raleigh-Durham, NC, 35.8 N",
+  "period": "2027-01-01/2027-12-31 (one representative operating year on climate normals)",
+  "siteTwin": "cb-en-site"
+ },
+ "requestedSystems": {
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "systemUnits": {},
+ "twins": {
+  "cb-en-site": {
+   "role": "process",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-building": {
+   "role": "output",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-roof-pv": {
+   "role": "input",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-canopy-pv": {
+   "role": "input",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-inverters": {
+   "role": "process",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-switchboard": {
+   "role": "process",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-bess": {
+   "role": "process",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-heat-pumps": {
+   "role": "process",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-hpwh": {
+   "role": "process",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-ev-chargers": {
+   "role": "output",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-site-lighting": {
+   "role": "output",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-water-plant": {
+   "role": "output",
+   "system": "energy",
+   "insideBoundary": true
+  },
+  "cb-en-grid": {
+   "role": "output",
+   "system": "energy",
+   "insideBoundary": false,
+   "note": "Acts as both source and sink; classed as output because the annual net flow is export."
+  }
+ },
+ "assumptions": [
+  "Location not given: Raleigh-Durham, NC climate normals stand in for 'humid subtropical' (precipitation, temperature and ET0 looked up; monthly solar irradiation recalled from the NREL data manual and not re-verified).",
+  "Building form not given: 3,400 m2 GFA on two storeys, so 1,700 m2 footprint and roof.",
+  "Land budget (m2): building footprint (roof 1,700 m2) 1700; parking and drive, permeable paving (160 m2 under PV canopy) 600; paths, plaza and service yard (cistern below plaza) 500; food-growing land (beds, orchard, hoophouse, compost, wash-pack) 630; treatment wetland 250; bioretention rain garden and infiltration 300; native landscape and trees 1020.",
+  "Occupancy: 300 students, 40 staff, 20 visitors on a full-term weekday; monthly occupancy factors [0.9, 1.0, 0.95, 1.0, 0.7, 0.5, 0.5, 0.8, 1.0, 1.0, 0.95, 0.6].",
+  "All-electric building, no on-site combustion. End-use intensities (kWh/m2.yr): lighting 9, plug 20, fans_pumps 9, cooling 14, heating 6, dhw 3, misc 5 = 66 in total. These are design targets, not simulation results.",
+  "'Energy use on site' includes EV charging, site lighting, a 4 MWh/yr water-plant allowance and battery losses.",
+  "'Generated on site' is PV AC output; net-positive is judged over the year with the grid taking surplus and covering shortfall.",
+  "PV: 440 Wp, 2.0 m2 modules at 10 deg south; DC factor 0.92; temperature coefficient -0.35 %/K; inverter 97.5 %; DC/AC 1.2.",
+  "Hourly profile is synthetic: monthly mean irradiation with a fixed 10-day clearness cycle and schedule-based loads. It is not a weather-file simulation.",
+  "Heat and electricity are both recorded in MWh in the 'energy' system; quantity names say which is which."
+ ],
+ "schemaLimitations": [
+  "StockRecord has no 'system' field: each stock's system is recorded in ledger.json (stocks.<id>.system).",
+  "Twin roles are single-valued: the utility grid both supplies and receives; it is classed OutputTwin and the reason is in ledger.json.",
+  "Capacities (kWp, kWh, kW) have no schema field: they are in the twin name and in ledger.json / results.json."
+ ],
+ "stocks": {
+  "cb_en_s_bess_energy": {
+   "twin": "cb-en-bess",
+   "system": "energy",
+   "quantityName": "electricity stored in the battery",
+   "opening": 0.1,
+   "closing": 0.04,
+   "unit": "MWh",
+   "insideBoundary": true,
+   "basis": "calculated",
+   "method": "hourly dispatch simulation, opening state of charge 50 %",
+   "timeBasis": "opening 2027-01-01 00:00, closing 2027-12-31 24:00",
+   "capacity": "200 kWh usable energy, 100 kW power; 20 % reserve kept for critical loads"
+  }
+ },
+ "flows": {
+  "cb_en_f_dc_roof": {
+   "relationshipId": "cb-en-flow-001",
+   "source": "cb-en-roof-pv",
+   "target": "cb-en-inverters",
+   "system": "energy",
+   "quantityName": "DC electricity from PV modules",
+   "value": 327.978152,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "hourly PV-load-battery simulation over 365 days (energy_model.py); kWp x plane irradiation x 0.92 x temperature factor",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_dc_canopy": {
+   "relationshipId": "cb-en-flow-002",
+   "source": "cb-en-canopy-pv",
+   "target": "cb-en-inverters",
+   "system": "energy",
+   "quantityName": "DC electricity from PV modules",
+   "value": 44.471614,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "hourly PV-load-battery simulation over 365 days (energy_model.py); kWp x plane irradiation x 0.92 x temperature factor",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_ac_pv": {
+   "relationshipId": "cb-en-flow-003",
+   "source": "cb-en-inverters",
+   "target": "cb-en-switchboard",
+   "system": "energy",
+   "quantityName": "AC electricity generated on site by PV",
+   "value": 363.138522,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "hourly PV-load-battery simulation over 365 days (energy_model.py); inverter efficiency 97.5 %, DC/AC 1.2",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_bess_charge": {
+   "relationshipId": "cb-en-flow-004",
+   "source": "cb-en-switchboard",
+   "target": "cb-en-bess",
+   "system": "energy",
+   "quantityName": "electricity charged to the battery",
+   "value": 50.380742,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "hourly PV-load-battery simulation over 365 days (energy_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_bess_discharge": {
+   "relationshipId": "cb-en-flow-005",
+   "source": "cb-en-bess",
+   "target": "cb-en-switchboard",
+   "system": "energy",
+   "quantityName": "electricity discharged from the battery",
+   "value": 45.52562,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "hourly PV-load-battery simulation over 365 days (energy_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_grid_import": {
+   "relationshipId": "cb-en-flow-006",
+   "source": "cb-en-grid",
+   "target": "cb-en-switchboard",
+   "system": "energy",
+   "quantityName": "electricity imported from the utility grid",
+   "value": 45.400192,
+   "unit": "MWh/year",
+   "boundaryStatus": "crosses boundary",
+   "basis": "calculated",
+   "method": "hourly PV-load-battery simulation over 365 days (energy_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_grid_export": {
+   "relationshipId": "cb-en-flow-007",
+   "source": "cb-en-switchboard",
+   "target": "cb-en-grid",
+   "system": "energy",
+   "quantityName": "surplus electricity exported to the utility grid",
+   "value": 158.183591,
+   "unit": "MWh/year",
+   "boundaryStatus": "crosses boundary",
+   "basis": "calculated",
+   "method": "hourly PV-load-battery simulation over 365 days (energy_model.py)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_el_building": {
+   "relationshipId": "cb-en-flow-008",
+   "source": "cb-en-switchboard",
+   "target": "cb-en-building",
+   "system": "energy",
+   "quantityName": "electricity for lighting, plug loads, fans, pumps, lift and IT",
+   "value": 146.2,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "end-use intensity x 3,400 m2 (assumption), shaped by occupancy and climate: lighting 9, plug 20, fans/pumps 9, misc 5 kWh/m2.yr",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_el_hvac": {
+   "relationshipId": "cb-en-flow-009",
+   "source": "cb-en-switchboard",
+   "target": "cb-en-heat-pumps",
+   "system": "energy",
+   "quantityName": "electricity for space cooling, dehumidification and heating",
+   "value": 68.0,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "end-use intensity x 3,400 m2 (assumption), shaped by occupancy and climate: cooling 14, heating 6 kWh/m2.yr",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_el_dhw": {
+   "relationshipId": "cb-en-flow-010",
+   "source": "cb-en-switchboard",
+   "target": "cb-en-hpwh",
+   "system": "energy",
+   "quantityName": "electricity for water heating",
+   "value": 10.2,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "end-use intensity x 3,400 m2 (assumption), shaped by occupancy and climate: 3 kWh/m2.yr",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_el_ev": {
+   "relationshipId": "cb-en-flow-011",
+   "source": "cb-en-switchboard",
+   "target": "cb-en-ev-chargers",
+   "system": "energy",
+   "quantityName": "electricity for EV charging",
+   "value": 12.0,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "6 ports x 8 kWh/day x 250 days",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_el_site": {
+   "relationshipId": "cb-en-flow-012",
+   "source": "cb-en-switchboard",
+   "target": "cb-en-site-lighting",
+   "system": "energy",
+   "quantityName": "electricity for site lighting and grounds equipment",
+   "value": 5.1,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "25 x 40 W x 4,100 h + 1 MWh equipment charging",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_el_water": {
+   "relationshipId": "cb-en-flow-013",
+   "source": "cb-en-switchboard",
+   "target": "cb-en-water-plant",
+   "system": "energy",
+   "quantityName": "electricity for water pumping and treatment",
+   "value": 4.0,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "assumption",
+   "method": "allowance of 4 MWh/yr pending the water design",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_heat_delivered": {
+   "relationshipId": "cb-en-flow-014",
+   "source": "cb-en-heat-pumps",
+   "target": "cb-en-building",
+   "system": "energy",
+   "quantityName": "space heat delivered to the building",
+   "value": 65.28,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "electricity x seasonal COP (cooling 4.0, heating 3.2, hot water 3.0; assumptions)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_cool_extracted": {
+   "relationshipId": "cb-en-flow-015",
+   "source": "cb-en-building",
+   "target": "cb-en-heat-pumps",
+   "system": "energy",
+   "quantityName": "heat removed from the building by cooling",
+   "value": 190.4,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "electricity x seasonal COP (cooling 4.0, heating 3.2, hot water 3.0; assumptions)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb_en_f_dhw_heat": {
+   "relationshipId": "cb-en-flow-016",
+   "source": "cb-en-hpwh",
+   "target": "cb-en-building",
+   "system": "energy",
+   "quantityName": "heat delivered in domestic hot water",
+   "value": 30.6,
+   "unit": "MWh/year",
+   "boundaryStatus": "internal",
+   "basis": "calculated",
+   "method": "electricity x seasonal COP (cooling 4.0, heating 3.2, hot water 3.0; assumptions)",
+   "timeBasis": "total over the operating year"
+  }
+ },
+ "boundaryExchanges": {
+  "cb-en-x-solar-roof": {
+   "asset": "cb-en-roof-pv",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "solar irradiation on the module plane",
+   "value": 1756.276128,
+   "unit": "MWh/year",
+   "basis": "calculated",
+   "method": "monthly GHI x tilt factor x module area",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-pvloss-roof": {
+   "asset": "cb-en-roof-pv",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "sunlight reflected or released as heat by the modules",
+   "value": 1428.297976,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "irradiation minus DC output",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-solar-canopy": {
+   "asset": "cb-en-canopy-pv",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "solar irradiation on the module plane",
+   "value": 238.139136,
+   "unit": "MWh/year",
+   "basis": "calculated",
+   "method": "monthly GHI x tilt factor x module area",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-pvloss-canopy": {
+   "asset": "cb-en-canopy-pv",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "sunlight reflected or released as heat by the modules",
+   "value": 193.667522,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "irradiation minus DC output",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-inv-loss": {
+   "asset": "cb-en-inverters",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "inverter conversion heat loss",
+   "value": 9.311244,
+   "unit": "MWh/year",
+   "basis": "calculated",
+   "method": "DC in minus AC out",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-bess-loss": {
+   "asset": "cb-en-bess",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "battery charge and discharge heat loss",
+   "value": 4.915122,
+   "unit": "MWh/year",
+   "basis": "calculated",
+   "method": "charge - discharge - change in stored energy; 95 % each way",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-hp-ambient-in": {
+   "asset": "cb-en-heat-pumps",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "heat drawn from outdoor air in heating mode",
+   "value": 44.88,
+   "unit": "MWh/year",
+   "basis": "calculated",
+   "method": "electricity x seasonal COP (cooling 4.0, heating 3.2, hot water 3.0; assumptions)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-hp-reject": {
+   "asset": "cb-en-heat-pumps",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "heat rejected to outdoor air in cooling mode",
+   "value": 238.0,
+   "unit": "MWh/year",
+   "basis": "calculated",
+   "method": "electricity x seasonal COP (cooling 4.0, heating 3.2, hot water 3.0; assumptions)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-hpwh-ambient-in": {
+   "asset": "cb-en-hpwh",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "heat drawn from plant-room air by the water heater",
+   "value": 20.4,
+   "unit": "MWh/year",
+   "basis": "calculated",
+   "method": "electricity x seasonal COP (cooling 4.0, heating 3.2, hot water 3.0; assumptions)",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-bldg-net-heat": {
+   "asset": "cb-en-building",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "net heat lost by the building through envelope, ventilation and drains, after solar and occupant gains",
+   "value": 51.68,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "building electricity + heating + hot water heat - heat removed by cooling; gross gains and losses not simulated",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-ev-out": {
+   "asset": "cb-en-ev-chargers",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "energy leaving the site in vehicle batteries, plus charger heat loss",
+   "value": 12.0,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "all charging energy leaves in vehicles or as heat",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-site-light-out": {
+   "asset": "cb-en-site-lighting",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "site lighting and tools: light and heat released outdoors",
+   "value": 5.1,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "all electricity ends as light and heat",
+   "timeBasis": "total over the operating year"
+  },
+  "cb-en-x-water-plant-heat": {
+   "asset": "cb-en-water-plant",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "water plant: pump work and UV dissipated as heat",
+   "value": 4.0,
+   "unit": "MWh/year",
+   "basis": "closure",
+   "method": "all electricity ends as heat",
+   "timeBasis": "total over the operating year"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "cb-en-u-bldg-gross-gains",
+   "asset": "cb-en-building",
+   "direction": "inflow",
+   "system": "energy",
+   "quantity": "gross solar and occupant heat gains to the building",
+   "unit": "MWh/year",
+   "reason": "no building thermal simulation was run; only the net of gains and losses is derived by closure",
+   "affectedCheck": "building heat balance closes only through the net closure term; end-use intensities are assumptions, not simulated"
+  },
+  {
+   "id": "cb-en-u-bldg-gross-losses",
+   "asset": "cb-en-building",
+   "direction": "outflow",
+   "system": "energy",
+   "quantity": "gross envelope, ventilation and drain heat losses from the building",
+   "unit": "MWh/year",
+   "reason": "no building thermal simulation was run",
+   "affectedCheck": "as above"
+  }
+ ],
+ "kpis": [
+  {
+   "id": "E1",
+   "name": "on-site generation / annual site energy use (goal: at least 105 %)",
+   "kind": "goal",
+   "num": [
+    "cb_en_f_ac_pv"
+   ],
+   "den": [
+    "cb_en_f_el_building",
+    "cb_en_f_el_hvac",
+    "cb_en_f_el_dhw",
+    "cb_en_f_el_ev",
+    "cb_en_f_el_site",
+    "cb_en_f_el_water",
+    "cb-en-x-bess-loss"
+   ],
+   "op": ">=",
+   "target": 1.05,
+   "reported": 1.450146,
+   "unit": "ratio",
+   "definition": "PV AC output at the inverter terminals over the year, divided by all electricity used on site: building, heat pumps, water heating, EV charging, site lighting, water plant and battery losses. Boundary: the 0.5 ha parcel. Grid exchange is netted annually."
+  },
+  {
+   "id": "E2",
+   "name": "net annual export to grid (export - import)",
+   "kind": "derived",
+   "num": [
+    "cb_en_f_grid_export"
+   ],
+   "numMinus": [
+    "cb_en_f_grid_import"
+   ],
+   "reported": 112.7834,
+   "unit": "MWh/year"
+  }
+ ],
+ "notes": {
+  "openBalances": [],
+  "gridRole": "Utility grid classed as OutputTwin: net annual flow is export."
+ }
+}

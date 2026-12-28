@@ -1,0 +1,155 @@
+{
+ "requestedSystems": [
+  "energy"
+ ],
+ "design": "campus-building/energy",
+ "summary": {
+  "pv_kwp": 265.32,
+  "pv_kwp_roof": 233.64,
+  "pv_kwp_canopy": 31.68,
+  "generation_MWh": 363.13852198939344,
+  "energy_use_MWh": 250.41512234394028,
+  "end_use_MWh": 245.5,
+  "ratio": 1.450146135705933,
+  "grid_import_MWh": 45.40019171822056,
+  "grid_export_MWh": 158.1835913636736,
+  "self_sufficiency": 0.8150705021661077,
+  "self_consumption": 0.564398757539984,
+  "yield_kwh_per_kwp": 1368.6812980152022,
+  "peak_load_kw": 79.42882492344286,
+  "peak_export_kw": 196.06364414737857,
+  "peak_import_kw": 67.44451973675005,
+  "site_eui_kwh_m2": 73.65150657174715,
+  "bess_open_MWh": 0.1,
+  "bess_close_MWh": 0.04,
+  "bess_loss_MWh": 4.915122343940287
+ },
+ "annual_load_MWh": {
+  "lighting": 30.6,
+  "plug": 68.0,
+  "fans_pumps": 30.6,
+  "cooling": 47.6,
+  "heating": 20.4,
+  "dhw": 10.2,
+  "misc": 17.0,
+  "site_lighting": 4.1,
+  "grounds_tools": 1.0,
+  "ev": 12.0,
+  "water_plant": 4.0
+ },
+ "month_generation_MWh": [
+  20.027899788914144,
+  22.94676449191525,
+  32.162927917734905,
+  36.93155716879198,
+  39.81138936849355,
+  39.40640973764353,
+  39.08430440893838,
+  36.36981503709837,
+  30.885985791975624,
+  27.366204182339896,
+  20.418083454637454,
+  17.727180640909758
+ ],
+ "month_load_MWh": [
+  21.48304854439251,
+  20.088836544638653,
+  19.46211612049728,
+  19.39307712412715,
+  18.85344115556772,
+  18.88859297646853,
+  20.544650040081923,
+  25.406364700682037,
+  25.46395381743315,
+  19.701530532931077,
+  18.847971449313274,
+  17.36641699386693
+ ],
+ "sensitivity_ratio": {
+  "P90 solar year (-7 %)": 1.349,
+  "year 25, 0.5 %/yr degradation": 1.2798,
+  "year 25 and P90": 1.1907,
+  "loads +10 %": 1.3207,
+  "year 25, P90 and loads +10 %": 1.0845
+ },
+ "sizing_passes": {
+  "A: roof array of 495 modules": {
+   "kwp": 217.8,
+   "design year": 1.1916,
+   "year 25 and P90": 0.9792,
+   "year 25, P90 and loads +10 %": 0.8923
+  },
+  "B: A plus 72-module parking canopy": {
+   "kwp": 249.48,
+   "design year": 1.3639,
+   "year 25 and P90": 1.12,
+   "year 25, P90 and loads +10 %": 1.0203
+  },
+  "C (final): B plus 36 more roof modules": {
+   "kwp": 265.32,
+   "design year": 1.4501,
+   "year 25 and P90": 1.1907,
+   "year 25, P90 and loads +10 %": 1.0845
+  }
+ },
+ "indicative": {
+  "capex_usd": 568864.0,
+  "capex_basis": "rooftop PV 1.6 USD/W, canopy PV 3.0 USD/W, battery 500 USD/kWh (rough assumptions, not quotes)",
+  "bill_value_usd_per_year": 36313.85219893935,
+  "bill_basis": "0.10 USD/kWh blended value, net metering assumed",
+  "simple_payback_years": 15.665206678806038,
+  "avoided_tCO2_per_year": 127.09848269628769,
+  "co2_basis": "0.35 t CO2/MWh grid factor (assumption)"
+ },
+ "modelChecks": [
+  {
+   "id": "E3",
+   "text": "roof array field 1180 m2 fits within 70 % of the 1,700 m2 roof (69.4%)",
+   "kind": "spatial",
+   "pass": true
+  },
+  {
+   "id": "E4",
+   "text": "module area fits the array fields (roof 1062/1180 m2, canopy 144/160 m2)",
+   "kind": "spatial",
+   "pass": true
+  },
+  {
+   "id": "E5",
+   "text": "robustness: ratio stays at or above 1.05 in year 25 of a P90 solar year (1.191)",
+   "kind": "sensitivity",
+   "pass": true
+  },
+  {
+   "id": "E6",
+   "text": "robustness: ratio stays at or above 1.05 in year 25, P90 solar and loads 10 % above target (1.085)",
+   "kind": "sensitivity",
+   "pass": true
+  },
+  {
+   "id": "E7",
+   "text": "plausibility: specific yield 1369 kWh/kWp.yr lies in the 1,250-1,500 band expected for this latitude and climate",
+   "kind": "evidence",
+   "pass": true
+  },
+  {
+   "id": "E8",
+   "text": "plausibility: site energy use intensity 73.7 kWh/m2.yr lies within the 60-110 band of verified zero-energy education buildings (general knowledge, not looked up)",
+   "kind": "evidence",
+   "pass": true
+  },
+  {
+   "id": "E9",
+   "text": "battery never drops below its 20 % critical-load reserve in the simulation (minimum 40 kWh)",
+   "kind": "operation",
+   "pass": true
+  }
+ ],
+ "untested": [
+  "Building loads are intensity targets; no building energy simulation (envelope, ventilation, humidity) was run.",
+  "No weather-file (TMY) PV simulation, shading study or structural check of the roof and canopy.",
+  "Utility interconnection, export limits and net-metering terms: 196 kW peak export assumed acceptable.",
+  "Costs and carbon figures are indicative only.",
+  "No official DTDL parser validation and no import into Azure Digital Twins was performed."
+ ]
+}

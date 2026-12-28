@@ -1,0 +1,61 @@
+== A. Export structure (local checks, not an Azure import) ==
+[PASS] Explorer envelope and fileVersion 1.0.0
+[PASS] digitalTwinsModels equals the bundled model.json (5 interfaces, unchanged)
+[PASS] twin IDs unique (14 twins incl. boundary)
+[PASS] relationship IDs unique (41)
+[PASS] every twin references an exact model ID in model.json
+[PASS] exactly one SpatiotemporalBoundary with spaceExtent, period, isEnvironment=true
+[PASS] asset twins carry only declared properties (name, displayName, system, stock) with string types
+[PASS] twin displayName <= 30 characters
+[PASS] stock map entries complete, finite, non-negative, unique IDs (1 stocks)
+[PASS] relationship names are those declared in the model
+[PASS] flowsTo relationships: endpoints are asset twins, flow map entries complete, finite, >=0, unique IDs (16 flows)
+[PASS] boundaryExchange (13) run from the boundary to an asset with direction, value >= 0; containment endpoints valid
+[PASS] one boundedBy link from the site twin to the boundary
+[PASS] containment is a forest: one parent at most, no cycles
+[PASS] on-site assets are exactly those contained by the site twin (11 on-site assets, 1 off-site)
+[PASS] no stocks, flows or exchanges are attached to the site container twin
+[PASS] boundary exchanges attach to on-site assets only
+[PASS] boundary stockIds = every stock inside the boundary (1)
+[PASS] boundary flowIds = every flow with at least one end inside (16)
+[PASS] boundarySystemDefinition has one entry per requested system: ['energy']
+[PASS] one flow unit and one stock unit per system; every quantity uses its system's unit
+[PASS] every twin's system has a unit definition
+== B. Ledger agreement ==
+[PASS] every graph stock has a ledger record with the same twin, opening and closing
+[PASS] every graph flow has a ledger record with the same endpoints and value
+[PASS] every boundary exchange has a ledger record with the same value
+[PASS] every ledger record states basis, method and time basis
+[PASS] unresolved quantities are recorded with id, asset, direction, system, quantity, unit, reason (2)
+== C. Balances: inflows - outflows = change in stock, per asset and per system ==
+[PASS] cb-en-bess [energy] in 50.381 - out 50.441 - dStock -0.060 = -0.0000 MWh/year
+[PASS] cb-en-building [energy] in 242.080 - out 242.080 - dStock 0.000 = -0.0000 MWh/year
+[PASS] cb-en-canopy-pv [energy] in 238.139 - out 238.139 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-en-ev-chargers [energy] in 12.000 - out 12.000 - dStock 0.000 = 0.0000 MWh/year
+[INFO] off-site, outside the boundary, not balanced: cb-en-grid [energy] in 158.184 - out 45.400 - dStock 0.000 = 112.7834 MWh/year
+[PASS] cb-en-heat-pumps [energy] in 303.280 - out 303.280 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-en-hpwh [energy] in 30.600 - out 30.600 - dStock 0.000 = -0.0000 MWh/year
+[PASS] cb-en-inverters [energy] in 372.450 - out 372.450 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-en-roof-pv [energy] in 1756.276 - out 1756.276 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-en-site-lighting [energy] in 5.100 - out 5.100 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-en-switchboard [energy] in 454.064 - out 454.064 - dStock 0.000 = 0.0000 MWh/year
+[PASS] cb-en-water-plant [energy] in 4.000 - out 4.000 - dStock 0.000 = 0.0000 MWh/year
+[PASS] BOUNDARY [energy] in 2105.095 - out 2105.155 - dStock -0.060 = 0.0000 MWh/year
+== D. Goals and KPIs recomputed from graph.json values ==
+[PASS] E1 exported values reproduce the reported figure (1.4501 vs 1.4501)
+[PASS] E1 on-site generation / annual site energy use (goal: at least 105 %): 1.45 ratio >= 1.05 [goal; from graph]
+[PASS] E2 exported values reproduce the reported figure (112.7834 vs 112.7834)
+[INFO] E2 net annual export to grid (export - import): 112.8 MWh/year [derived; from graph]
+[PASS] E3 roof array field 1180 m2 fits within 70 % of the 1,700 m2 roof (69.4%) [spatial; from build.py calculation]
+[PASS] E4 module area fits the array fields (roof 1062/1180 m2, canopy 144/160 m2) [spatial; from build.py calculation]
+[PASS] E5 robustness: ratio stays at or above 1.05 in year 25 of a P90 solar year (1.191) [sensitivity; from build.py calculation]
+[PASS] E6 robustness: ratio stays at or above 1.05 in year 25, P90 solar and loads 10 % above target (1.085) [sensitivity; from build.py calculation]
+[PASS] E7 plausibility: specific yield 1369 kWh/kWp.yr lies in the 1,250-1,500 band expected for this latitude and climate [evidence; from build.py calculation]
+[PASS] E8 plausibility: site energy use intensity 73.7 kWh/m2.yr lies within the 60-110 band of verified zero-energy education buildings (general knowledge, not looked up) [evidence; from build.py calculation]
+[PASS] E9 battery never drops below its 20 % critical-load reserve in the simulation (minimum 40 kWh) [operation; from build.py calculation]
+[UNTESTED] Building loads are intensity targets; no building energy simulation (envelope, ventilation, humidity) was run.
+[UNTESTED] No weather-file (TMY) PV simulation, shading study or structural check of the roof and canopy.
+[UNTESTED] Utility interconnection, export limits and net-metering terms: 196 kW peak export assumed acceptable.
+[UNTESTED] Costs and carbon figures are indicative only.
+[UNTESTED] No official DTDL parser validation and no import into Azure Digital Twins was performed.
+== Summary: 49 pass, 0 fail, 0 incomplete, 5 untested ==
