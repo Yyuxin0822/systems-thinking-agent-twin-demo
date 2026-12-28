@@ -1,0 +1,880 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "cr-en-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus building roof site: 2,000 m2 dual-pitch roof (20 degree slope), the top-floor zone beneath it and the building electrical and HVAC plant",
+        "displayName": "Campus Roof Site",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cr-en-roof-south",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "South roof plane, 1,000 m2 at 20 degrees: white cool-coated standing-seam metal roof assembly (aged albedo 0.60, U 0.25 W/m2K) carrying the PV array",
+        "displayName": "South Cool Roof Plane",
+        "system": "energy",
+        "stock": {
+          "cr-en-stk-roof-south-heat": {
+            "quantityName": "Sensible heat stored in south roof assembly (0 degC datum)",
+            "displayName": "South roof stored heat",
+            "opening": 18.25,
+            "closing": 18.25,
+            "unit": "kWh"
+          }
+        }
+      },
+      {
+        "$dtId": "cr-en-roof-north",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "North roof plane, 1,000 m2 at 20 degrees: white cool-coated standing-seam metal roof assembly (aged albedo 0.60, U 0.25 W/m2K)",
+        "displayName": "North Cool Roof Plane",
+        "system": "energy",
+        "stock": {
+          "cr-en-stk-roof-north-heat": {
+            "quantityName": "Sensible heat stored in north roof assembly (0 degC datum)",
+            "displayName": "North roof stored heat",
+            "opening": 17.61,
+            "closing": 17.61,
+            "unit": "kWh"
+          }
+        }
+      },
+      {
+        "$dtId": "cr-en-pv-array",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Roof-parallel photovoltaic array on the south plane: 38 modules x 430 Wp = 16.34 kWp, 74.2 m2, two strings",
+        "displayName": "PV Array",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cr-en-inverter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "String inverter, 15 kW AC, with AC feeder to the switchboard",
+        "displayName": "String Inverter",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cr-en-switchboard",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Building main low-voltage switchboard with utility revenue meter",
+        "displayName": "Main Switchboard",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cr-en-heat-pump",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Air-source heat pump plant conditioning the top-floor zone (roof-attributable share of its duty)",
+        "displayName": "Heat Pump Plant",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cr-en-top-floor-zone",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Conditioned top-floor zone directly beneath the roof",
+        "displayName": "Top-Floor Zone",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cr-en-building-loads",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Other building electrical end uses: lighting, plug loads, ventilation and HVAC duty not caused by the roof",
+        "displayName": "Other Building Loads",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cr-en-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Utility distribution grid service connection (off-site)",
+        "displayName": "Utility Grid",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cr-en-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "Campus building plot: the 2,000 m2 dual-pitch roof (20 degree slope, ridge east-west), the top-floor zone beneath it and the building electrical and HVAC plant; humid continental climate (representative site Chicago, IL, 41.98 N)",
+        "period": "One typical meteorological year (8,760 h, 1991-2020 climate normals), year 1 of operation",
+        "isEnvironment": true,
+        "stockIds": {
+          "cr-en-stk-roof-south-heat": true,
+          "cr-en-stk-roof-north-heat": true
+        },
+        "flowIds": {
+          "cr-en-flw-pv-dc": true,
+          "cr-en-flw-pv-ac": true,
+          "cr-en-flw-grid-import": true,
+          "cr-en-flw-hp-elec-cool": true,
+          "cr-en-flw-hp-elec-heat": true,
+          "cr-en-flw-other-loads": true,
+          "cr-en-flw-roof-south-gain": true,
+          "cr-en-flw-roof-south-loss": true,
+          "cr-en-flw-roof-north-gain": true,
+          "cr-en-flw-roof-north-loss": true,
+          "cr-en-flw-pv-roof-heat": true,
+          "cr-en-flw-zone-cooling": true,
+          "cr-en-flw-zone-heating": true
+        },
+        "boundarySystemDefinition": {
+          "energy": {
+            "flowUnit": "kWh/year",
+            "stockUnit": "kWh",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "cr-en-rel-site-boundedBy",
+        "$sourceId": "cr-en-site",
+        "$targetId": "cr-en-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "cr-en-rel-site-contains-roof-south",
+        "$sourceId": "cr-en-site",
+        "$targetId": "cr-en-roof-south",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cr-en-rel-site-contains-roof-north",
+        "$sourceId": "cr-en-site",
+        "$targetId": "cr-en-roof-north",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cr-en-rel-site-contains-pv-array",
+        "$sourceId": "cr-en-site",
+        "$targetId": "cr-en-pv-array",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cr-en-rel-site-contains-inverter",
+        "$sourceId": "cr-en-site",
+        "$targetId": "cr-en-inverter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cr-en-rel-site-contains-switchboard",
+        "$sourceId": "cr-en-site",
+        "$targetId": "cr-en-switchboard",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cr-en-rel-site-contains-heat-pump",
+        "$sourceId": "cr-en-site",
+        "$targetId": "cr-en-heat-pump",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cr-en-rel-site-contains-top-floor-zone",
+        "$sourceId": "cr-en-site",
+        "$targetId": "cr-en-top-floor-zone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cr-en-rel-site-contains-building-loads",
+        "$sourceId": "cr-en-site",
+        "$targetId": "cr-en-building-loads",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cr-en-rel-pv-array-to-inverter",
+        "$sourceId": "cr-en-pv-array",
+        "$targetId": "cr-en-inverter",
+        "$relationshipName": "flowsTo",
+        "name": "PV DC electricity to inverter",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-pv-dc": {
+            "quantityName": "DC electricity generated by PV array",
+            "displayName": "PV DC electricity",
+            "value": 21650.8,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-rel-inverter-to-switchboard",
+        "$sourceId": "cr-en-inverter",
+        "$targetId": "cr-en-switchboard",
+        "$relationshipName": "flowsTo",
+        "name": "PV AC electricity to switchboard",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-pv-ac": {
+            "quantityName": "AC electricity delivered by inverter (self-consumed)",
+            "displayName": "PV AC electricity",
+            "value": 20791.3,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-rel-grid-to-switchboard",
+        "$sourceId": "cr-en-grid",
+        "$targetId": "cr-en-switchboard",
+        "$relationshipName": "flowsTo",
+        "name": "Grid electricity import",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-grid-import": {
+            "quantityName": "Electricity imported from utility grid",
+            "displayName": "Grid import",
+            "value": 542251.3,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-rel-switchboard-to-heat-pump",
+        "$sourceId": "cr-en-switchboard",
+        "$targetId": "cr-en-heat-pump",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity to heat pump plant (roof-attributable)",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-hp-elec-cool": {
+            "quantityName": "Electricity for cooling duty caused by roof heat gain",
+            "displayName": "Cooling electricity",
+            "value": 1186.8,
+            "unit": "kWh/year"
+          },
+          "cr-en-flw-hp-elec-heat": {
+            "quantityName": "Electricity for heating duty caused by roof heat loss",
+            "displayName": "Heating electricity",
+            "value": 18123.2,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-rel-switchboard-to-building-loads",
+        "$sourceId": "cr-en-switchboard",
+        "$targetId": "cr-en-building-loads",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity to other building end uses",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-other-loads": {
+            "quantityName": "Electricity to end uses not affected by the roof",
+            "displayName": "Other loads electricity",
+            "value": 543732.6,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-rel-roof-south-to-top-floor-zone",
+        "$sourceId": "cr-en-roof-south",
+        "$targetId": "cr-en-top-floor-zone",
+        "$relationshipName": "flowsTo",
+        "name": "South roof heat gain into zone",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-roof-south-gain": {
+            "quantityName": "Heat conducted from south roof plane into zone (gross, all hours)",
+            "displayName": "South roof heat gain",
+            "value": 3787.7,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-rel-top-floor-zone-to-roof-south",
+        "$sourceId": "cr-en-top-floor-zone",
+        "$targetId": "cr-en-roof-south",
+        "$relationshipName": "flowsTo",
+        "name": "Zone heat loss through south roof",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-roof-south-loss": {
+            "quantityName": "Heat conducted from zone into south roof plane (gross, all hours)",
+            "displayName": "South roof heat loss",
+            "value": 25510.1,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-exc-roof-south-solar",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-roof-south",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar radiation incident on exposed south roof plane",
+        "displayName": "Solar on south roof",
+        "value": 1453632.7,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-roof-south-reflected",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-roof-south",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Solar radiation reflected by south roof plane",
+        "displayName": "Reflected by south roof",
+        "value": 872179.6,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-roof-south-ambient",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-roof-south",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Net convective and long-wave heat from south roof plane to outdoor air and sky",
+        "displayName": "South roof heat to air",
+        "value": 611243.7,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-rel-roof-north-to-top-floor-zone",
+        "$sourceId": "cr-en-roof-north",
+        "$targetId": "cr-en-top-floor-zone",
+        "$relationshipName": "flowsTo",
+        "name": "North roof heat gain into zone",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-roof-north-gain": {
+            "quantityName": "Heat conducted from north roof plane into zone (gross, all hours)",
+            "displayName": "North roof heat gain",
+            "value": 3050.8,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-rel-top-floor-zone-to-roof-north",
+        "$sourceId": "cr-en-top-floor-zone",
+        "$targetId": "cr-en-roof-north",
+        "$relationshipName": "flowsTo",
+        "name": "Zone heat loss through north roof",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-roof-north-loss": {
+            "quantityName": "Heat conducted from zone into north roof plane (gross, all hours)",
+            "displayName": "North roof heat loss",
+            "value": 27120.1,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-exc-roof-north-solar",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-roof-north",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar radiation incident on exposed north roof plane",
+        "displayName": "Solar on north roof",
+        "value": 1158318.8,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-roof-north-reflected",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-roof-north",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Solar radiation reflected by north roof plane",
+        "displayName": "Reflected by north roof",
+        "value": 694991.3,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-roof-north-ambient",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-roof-north",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Net convective and long-wave heat from north roof plane to outdoor air and sky",
+        "displayName": "North roof heat to air",
+        "value": 487396.8,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-rel-pv-array-to-roof-south",
+        "$sourceId": "cr-en-pv-array",
+        "$targetId": "cr-en-roof-south",
+        "$relationshipName": "flowsTo",
+        "name": "Heat radiated from module backs to the roof beneath",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-pv-roof-heat": {
+            "quantityName": "Net long-wave heat from PV module backs to shaded south roof",
+            "displayName": "PV heat to roof",
+            "value": 8068.2,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-rel-top-floor-zone-to-heat-pump",
+        "$sourceId": "cr-en-top-floor-zone",
+        "$targetId": "cr-en-heat-pump",
+        "$relationshipName": "flowsTo",
+        "name": "Heat extracted from zone (cooling)",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-zone-cooling": {
+            "quantityName": "Roof heat gain removed from zone by heat pump in cooling hours",
+            "displayName": "Cooling heat removed",
+            "value": 4153.8,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-rel-heat-pump-to-top-floor-zone",
+        "$sourceId": "cr-en-heat-pump",
+        "$targetId": "cr-en-top-floor-zone",
+        "$relationshipName": "flowsTo",
+        "name": "Heat delivered to zone (heating)",
+        "system": "energy",
+        "flow": {
+          "cr-en-flw-zone-heating": {
+            "quantityName": "Roof heat loss made up by heat pump in heating hours",
+            "displayName": "Heating heat delivered",
+            "value": 45307.9,
+            "unit": "kWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cr-en-exc-pv-solar",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-pv-array",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar radiation incident on PV modules",
+        "displayName": "Solar on PV",
+        "value": 116527.9,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-pv-losses",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-pv-array",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Solar radiation reflected and heat released by PV modules to outdoor air and sky",
+        "displayName": "PV optical+heat loss",
+        "value": 86808.9,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-inverter-loss",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-inverter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Inverter and AC feeder conversion heat loss",
+        "displayName": "Inverter heat loss",
+        "value": 859.5,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-hp-ambient-in",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-heat-pump",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Heat drawn from outdoor air by heat pump (heating)",
+        "displayName": "Outdoor air heat in",
+        "value": 27184.7,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-hp-reject",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-heat-pump",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Heat rejected to outdoor air by heat pump (cooling)",
+        "displayName": "Heat rejected outdoors",
+        "value": 5340.6,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-zone-deadband",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-top-floor-zone",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Net roof heat loss in economiser/deadband hours made up by internal gains and ventilation air",
+        "displayName": "Deadband heat make-up",
+        "value": 4637.6,
+        "unit": "kWh/year"
+      },
+      {
+        "$relationshipId": "cr-en-exc-loads-dissipation",
+        "$sourceId": "cr-en-boundary",
+        "$targetId": "cr-en-building-loads",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electricity dissipated by other building end uses as heat and work",
+        "displayName": "End-use dissipation",
+        "value": 543732.6,
+        "unit": "kWh/year"
+      }
+    ]
+  }
+}
