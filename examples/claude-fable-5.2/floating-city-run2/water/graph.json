@@ -1,0 +1,1465 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "fc2w-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+    "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2w_s_cistern": true,
+     "fc2w_s_potres": true,
+     "fc2w_s_rectank": true,
+     "fc2w_s_wetvol": true
+    },
+    "flowIds": {
+     "fc2w_f_roofs_pot": true,
+     "fc2w_f_swro_pot": true,
+     "fc2w_f_awp_pot": true,
+     "fc2w_f_awp_main": true,
+     "fc2w_f_pot_res": true,
+     "fc2w_f_pot_com": true,
+     "fc2w_f_pot_bw": true,
+     "fc2w_f_rec_res": true,
+     "fc2w_f_rec_com": true,
+     "fc2w_f_rec_decks": true,
+     "fc2w_f_rec_awp": true,
+     "fc2w_f_decks_rec": true,
+     "fc2w_f_res_gw": true,
+     "fc2w_f_res_bw": true,
+     "fc2w_f_com_gw": true,
+     "fc2w_f_com_bw": true,
+     "fc2w_f_gw_rec": true,
+     "fc2w_f_gw_bw": true,
+     "fc2w_f_bw_wet": true,
+     "fc2w_f_bw_dew": true,
+     "fc2w_f_dew_bw": true,
+     "fc2w_f_dew_comp": true,
+     "fc2w_f_wet_awp": true,
+     "fc2w_f_awp_out": true,
+     "fc2w_f_swro_out": true,
+     "fc2w_f_res_bw_n": true,
+     "fc2w_f_com_bw_n": true,
+     "fc2w_f_bw_comp_n": true,
+     "fc2w_f_bw_wet_n": true,
+     "fc2w_f_wet_awp_n": true,
+     "fc2w_f_awp_out_n": true,
+     "fc2w_f_esup_swro_e": true,
+     "fc2w_f_esup_awp_e": true,
+     "fc2w_f_esup_gw_e": true,
+     "fc2w_f_esup_bw_e": true,
+     "fc2w_f_esup_pot_e": true,
+     "fc2w_f_esup_rec_e": true
+    },
+    "boundarySystemDefinition": {
+     "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "fc2w-platform",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platform (6.3 ha)",
+    "displayName": "City platform",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-roofs",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Roof catchments and rainwater cisterns",
+    "displayName": "Roofs & rain cisterns",
+    "system": "water",
+    "stock": {
+     "fc2w_s_cistern": {
+      "quantityName": "Rainwater held in cisterns",
+      "displayName": "Cistern water",
+      "opening": 2400.0,
+      "closing": 3000.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2w-decks",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Planted decks, green roofs and bioretention planters",
+    "displayName": "Planted decks & bioretention",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-swro",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Seawater reverse-osmosis plant (2 x 600 m3/day)",
+    "displayName": "Seawater RO plant",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-pot",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Potable blend reservoir, treatment and network",
+    "displayName": "Potable reservoir & network",
+    "system": "water",
+    "stock": {
+     "fc2w_s_potres": {
+      "quantityName": "Treated water in potable reservoir",
+      "displayName": "Potable reservoir water",
+      "opening": 3000.0,
+      "closing": 3000.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2w-rec",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Reclaimed-water tank and non-potable network",
+    "displayName": "Reclaimed tank & network",
+    "system": "water",
+    "stock": {
+     "fc2w_s_rectank": {
+      "quantityName": "Reclaimed water in tank",
+      "displayName": "Reclaimed tank water",
+      "opening": 1800.0,
+      "closing": 1800.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2w-awp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Advanced water purification plant",
+    "displayName": "Advanced purification plant",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-res",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Residential buildings (dual-plumbed fixtures)",
+    "displayName": "Residential buildings",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-com",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Commercial and civic buildings (dual-plumbed)",
+    "displayName": "Commercial & civic bldgs",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-gw",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Greywater membrane bioreactor",
+    "displayName": "Greywater bioreactor",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-bw",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery",
+    "displayName": "Blackwater bioreactor",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-dew",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Sludge dewatering press",
+    "displayName": "Sludge dewatering",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-wet",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Polishing wetland in lagoon basins",
+    "displayName": "Polishing wetland",
+    "system": "water",
+    "stock": {
+     "fc2w_s_wetvol": {
+      "quantityName": "Water standing in wetland basins",
+      "displayName": "Wetland water volume",
+      "opening": 3600.0,
+      "closing": 3600.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2w-out",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Sea outfall diffuser",
+    "displayName": "Sea outfall diffuser",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-main",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland water utility reservoir (via 2 km pipeline)",
+    "displayName": "Mainland water utility",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-comp",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland compost and fertiliser works",
+    "displayName": "Mainland fertiliser works",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2w-esup",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "City microgrid substation (energy model)",
+    "displayName": "Microgrid substation",
+    "system": "energy"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "fc2w-bounded-platform",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-roofs",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-roofs",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-decks",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-decks",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-swro",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-swro",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-pot",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-pot",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-rec",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-rec",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-awp",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-awp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-res",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-res",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-com",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-com",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-gw",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-gw",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-bw",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-bw",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-dew",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-dew",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-wet",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-wet",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-out",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-out",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-contains-platform-esup",
+    "$sourceId": "fc2w-platform",
+    "$targetId": "fc2w-esup",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2w-flow-roofs-pot-water",
+    "$sourceId": "fc2w-roofs",
+    "$targetId": "fc2w-pot",
+    "$relationshipName": "flowsTo",
+    "name": "Roof catchments and rainwater cisterns to Potable blend reservoir, treatment and network (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_roofs_pot": {
+      "quantityName": "Harvested rainwater to potable treatment",
+      "displayName": "Harvested rain",
+      "value": 42775.5,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-swro-pot-water",
+    "$sourceId": "fc2w-swro",
+    "$targetId": "fc2w-pot",
+    "$relationshipName": "flowsTo",
+    "name": "Seawater reverse-osmosis plant (2 x 600 m3/day) to Potable blend reservoir, treatment and network (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_swro_pot": {
+      "quantityName": "Desalinated water to potable reservoir",
+      "displayName": "Desalinated water",
+      "value": 175250.03304123713,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-awp-pot-water",
+    "$sourceId": "fc2w-awp",
+    "$targetId": "fc2w-pot",
+    "$relationshipName": "flowsTo",
+    "name": "Advanced water purification plant to Potable blend reservoir, treatment and network (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_awp_pot": {
+      "quantityName": "Purified recycled water to potable reservoir",
+      "displayName": "Purified recycled water",
+      "value": 145350.35536082476,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-awp-main-water",
+    "$sourceId": "fc2w-awp",
+    "$targetId": "fc2w-main",
+    "$relationshipName": "flowsTo",
+    "name": "Advanced water purification plant to Mainland water utility reservoir (via 2 km pipeline) (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_awp_main": {
+      "quantityName": "Purified water exported to mainland utility",
+      "displayName": "Purified water export",
+      "value": 112087.90216366781,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-pot-res-water",
+    "$sourceId": "fc2w-pot",
+    "$targetId": "fc2w-res",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Residential buildings (dual-plumbed fixtures) (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_pot_res": {
+      "quantityName": "Potable water to residential buildings",
+      "displayName": "Residential potable",
+      "value": 306600.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-pot-com-water",
+    "$sourceId": "fc2w-pot",
+    "$targetId": "fc2w-com",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Commercial and civic buildings (dual-plumbed) (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_pot_com": {
+      "quantityName": "Potable water to commercial buildings",
+      "displayName": "Commercial potable",
+      "value": 43800.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-pot-bw-water",
+    "$sourceId": "fc2w-pot",
+    "$targetId": "fc2w-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_pot_bw": {
+      "quantityName": "Rain-filter backwash to blackwater plant",
+      "displayName": "Filter backwash",
+      "value": 2138.775,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-rec-res-water",
+    "$sourceId": "fc2w-rec",
+    "$targetId": "fc2w-res",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and non-potable network to Residential buildings (dual-plumbed fixtures) (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_rec_res": {
+      "quantityName": "Reclaimed water to residential toilets and laundry",
+      "displayName": "Residential non-potable",
+      "value": 153300.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-rec-com-water",
+    "$sourceId": "fc2w-rec",
+    "$targetId": "fc2w-com",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and non-potable network to Commercial and civic buildings (dual-plumbed) (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_rec_com": {
+      "quantityName": "Reclaimed water to commercial toilets and cleaning",
+      "displayName": "Commercial non-potable",
+      "value": 43800.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-rec-decks-water",
+    "$sourceId": "fc2w-rec",
+    "$targetId": "fc2w-decks",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and non-potable network to Planted decks, green roofs and bioretention planters (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_rec_decks": {
+      "quantityName": "Reclaimed water for irrigation and washdown",
+      "displayName": "Irrigation & washdown",
+      "value": 10200.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-rec-awp-water",
+    "$sourceId": "fc2w-rec",
+    "$targetId": "fc2w-awp",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and non-potable network to Advanced water purification plant (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_rec_awp": {
+      "quantityName": "Surplus reclaimed water to purification",
+      "displayName": "Surplus reclaimed water",
+      "value": 95419.75979381448,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-decks-rec-water",
+    "$sourceId": "fc2w-decks",
+    "$targetId": "fc2w-rec",
+    "$relationshipName": "flowsTo",
+    "name": "Planted decks, green roofs and bioretention planters to Reclaimed-water tank and non-potable network (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_decks_rec": {
+      "quantityName": "Filtered deck runoff to reclaimed tank",
+      "displayName": "Filtered deck runoff",
+      "value": 28066.5,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-res-gw-water",
+    "$sourceId": "fc2w-res",
+    "$targetId": "fc2w-gw",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (dual-plumbed fixtures) to Greywater membrane bioreactor (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_res_gw": {
+      "quantityName": "Greywater from residential buildings",
+      "displayName": "Greywater",
+      "value": 253864.8,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-res-bw-water",
+    "$sourceId": "fc2w-res",
+    "$targetId": "fc2w-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (dual-plumbed fixtures) to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_res_bw": {
+      "quantityName": "Blackwater from residential buildings",
+      "displayName": "Blackwater",
+      "value": 169243.2,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-com-gw-water",
+    "$sourceId": "fc2w-com",
+    "$targetId": "fc2w-gw",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (dual-plumbed) to Greywater membrane bioreactor (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_com_gw": {
+      "quantityName": "Greywater from commercial buildings",
+      "displayName": "Greywater",
+      "value": 48355.2,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-com-bw-water",
+    "$sourceId": "fc2w-com",
+    "$targetId": "fc2w-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (dual-plumbed) to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_com_bw": {
+      "quantityName": "Blackwater from commercial buildings",
+      "displayName": "Blackwater",
+      "value": 32236.800000000003,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-gw-rec-water",
+    "$sourceId": "fc2w-gw",
+    "$targetId": "fc2w-rec",
+    "$relationshipName": "flowsTo",
+    "name": "Greywater membrane bioreactor to Reclaimed-water tank and non-potable network (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_gw_rec": {
+      "quantityName": "Reclaimed greywater to tank",
+      "displayName": "Reclaimed greywater",
+      "value": 281064.60000000003,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-gw-bw-water",
+    "$sourceId": "fc2w-gw",
+    "$targetId": "fc2w-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Greywater membrane bioreactor to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_gw_bw": {
+      "quantityName": "Waste sludge stream from greywater plant",
+      "displayName": "Greywater waste sludge",
+      "value": 21155.399999999965,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-bw-wet-water",
+    "$sourceId": "fc2w-bw",
+    "$targetId": "fc2w-wet",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Polishing wetland in lagoon basins (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_bw_wet": {
+      "quantityName": "Blackwater-plant effluent to wetland",
+      "displayName": "Treated effluent",
+      "value": 223378.0621118012,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-bw-dew-water",
+    "$sourceId": "fc2w-bw",
+    "$targetId": "fc2w-dew",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Sludge dewatering press (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_bw_dew": {
+      "quantityName": "Thickened sludge to dewatering",
+      "displayName": "Sludge",
+      "value": 9307.419254658393,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-dew-bw-water",
+    "$sourceId": "fc2w-dew",
+    "$targetId": "fc2w-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Sludge dewatering press to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_dew_bw": {
+      "quantityName": "Centrate returned to blackwater plant",
+      "displayName": "Centrate",
+      "value": 7911.306366459634,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-dew-comp-water",
+    "$sourceId": "fc2w-dew",
+    "$targetId": "fc2w-comp",
+    "$relationshipName": "flowsTo",
+    "name": "Sludge dewatering press to Mainland compost and fertiliser works (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_dew_comp": {
+      "quantityName": "Water leaving in dewatered sludge cake",
+      "displayName": "Sludge cake water",
+      "value": 1396.1128881987588,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-wet-awp-water",
+    "$sourceId": "fc2w-wet",
+    "$targetId": "fc2w-awp",
+    "$relationshipName": "flowsTo",
+    "name": "Polishing wetland in lagoon basins to Advanced water purification plant (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_wet_awp": {
+      "quantityName": "Wetland outflow to purification",
+      "displayName": "Polished effluent",
+      "value": 226378.0621118012,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-awp-out-water",
+    "$sourceId": "fc2w-awp",
+    "$targetId": "fc2w-out",
+    "$relationshipName": "flowsTo",
+    "name": "Advanced water purification plant to Sea outfall diffuser (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_awp_out": {
+      "quantityName": "Purification concentrate to outfall",
+      "displayName": "RO concentrate",
+      "value": 64359.56438112311,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-swro-out-water",
+    "$sourceId": "fc2w-swro",
+    "$targetId": "fc2w-out",
+    "$relationshipName": "flowsTo",
+    "name": "Seawater reverse-osmosis plant (2 x 600 m3/day) to Sea outfall diffuser (water)",
+    "system": "water",
+    "flow": {
+     "fc2w_f_swro_out": {
+      "quantityName": "Desalination brine to outfall",
+      "displayName": "Desalination brine",
+      "value": 214194.48482817868,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-res-bw-nitrogen",
+    "$sourceId": "fc2w-res",
+    "$targetId": "fc2w-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (dual-plumbed fixtures) to Blackwater anaerobic membrane bioreactor with nutrient recovery (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2w_f_res_bw_n": {
+      "quantityName": "Nitrogen in residential wastewater",
+      "displayName": "Residential wastewater N",
+      "value": 44.1504,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-com-bw-nitrogen",
+    "$sourceId": "fc2w-com",
+    "$targetId": "fc2w-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (dual-plumbed) to Blackwater anaerobic membrane bioreactor with nutrient recovery (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2w_f_com_bw_n": {
+      "quantityName": "Nitrogen in commercial wastewater",
+      "displayName": "Commercial wastewater N",
+      "value": 8.409600000000005,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-bw-comp-nitrogen",
+    "$sourceId": "fc2w-bw",
+    "$targetId": "fc2w-comp",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Mainland compost and fertiliser works (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2w_f_bw_comp_n": {
+      "quantityName": "Nitrogen recovered as struvite and ammonium sulphate",
+      "displayName": "Recovered fertiliser N",
+      "value": 31.536,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-bw-wet-nitrogen",
+    "$sourceId": "fc2w-bw",
+    "$targetId": "fc2w-wet",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Polishing wetland in lagoon basins (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2w_f_bw_wet_n": {
+      "quantityName": "Nitrogen in effluent to wetland",
+      "displayName": "Effluent N",
+      "value": 21.024,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-wet-awp-nitrogen",
+    "$sourceId": "fc2w-wet",
+    "$targetId": "fc2w-awp",
+    "$relationshipName": "flowsTo",
+    "name": "Polishing wetland in lagoon basins to Advanced water purification plant (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2w_f_wet_awp_n": {
+      "quantityName": "Nitrogen in wetland outflow",
+      "displayName": "Wetland outflow N",
+      "value": 10.512,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-awp-out-nitrogen",
+    "$sourceId": "fc2w-awp",
+    "$targetId": "fc2w-out",
+    "$relationshipName": "flowsTo",
+    "name": "Advanced water purification plant to Sea outfall diffuser (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2w_f_awp_out_n": {
+      "quantityName": "Nitrogen in purification concentrate",
+      "displayName": "Concentrate N",
+      "value": 10.512,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-esup-swro-energy",
+    "$sourceId": "fc2w-esup",
+    "$targetId": "fc2w-swro",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Seawater reverse-osmosis plant (2 x 600 m3/day) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2w_f_esup_swro_e": {
+      "quantityName": "Electricity to seawater RO",
+      "displayName": "Electricity",
+      "value": 560.8001057319589,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-esup-awp-energy",
+    "$sourceId": "fc2w-esup",
+    "$targetId": "fc2w-awp",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Advanced water purification plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2w_f_esup_awp_e": {
+      "quantityName": "Electricity to advanced purification",
+      "displayName": "Electricity",
+      "value": 353.9776040961773,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-esup-gw-energy",
+    "$sourceId": "fc2w-esup",
+    "$targetId": "fc2w-gw",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Greywater membrane bioreactor (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2w_f_esup_gw_e": {
+      "quantityName": "Electricity to greywater bioreactor",
+      "displayName": "Electricity",
+      "value": 181.332,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-esup-bw-energy",
+    "$sourceId": "fc2w-esup",
+    "$targetId": "fc2w-bw",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Blackwater anaerobic membrane bioreactor with nutrient recovery (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2w_f_esup_bw_e": {
+      "quantityName": "Electricity to blackwater bioreactor",
+      "displayName": "Electricity",
+      "value": 116.3427406832298,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-esup-pot-energy",
+    "$sourceId": "fc2w-esup",
+    "$targetId": "fc2w-pot",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Potable blend reservoir, treatment and network (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2w_f_esup_pot_e": {
+      "quantityName": "Electricity to potable treatment and pumping",
+      "displayName": "Electricity",
+      "value": 108.37113402061856,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-flow-esup-rec-energy",
+    "$sourceId": "fc2w-esup",
+    "$targetId": "fc2w-rec",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Reclaimed-water tank and non-potable network (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2w_f_esup_rec_e": {
+      "quantityName": "Electricity to reclaimed-water pumping",
+      "displayName": "Electricity",
+      "value": 53.42783505154639,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2w-x-roofs_rain",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rain falling on roofs",
+    "displayName": "Rain on roofs",
+    "value": 51030.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-roofs_loss",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "First flush, evaporation and storm overflow from roofs",
+    "displayName": "Roof losses & overflow",
+    "value": 7654.5,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-decks_rain",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-decks",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rain falling on open decks",
+    "displayName": "Rain on decks",
+    "value": 51570.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-decks_et",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-decks",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from planting and wet decks",
+    "displayName": "Deck evapotranspiration",
+    "value": 19555.5,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-decks_unc",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-decks",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Uncaptured runoff from unplumbed deck to sea",
+    "displayName": "Uncaptured deck runoff",
+    "value": 14148.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-swro_intake",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-swro",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Seawater drawn into RO plant",
+    "displayName": "Seawater intake",
+    "value": 389444.5178694158,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-pot_leak",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-pot",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Potable network leakage to bilge and sea",
+    "displayName": "Potable leakage",
+    "value": 10837.113402061863,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-rec_leak",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-rec",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Reclaimed network leakage",
+    "displayName": "Reclaimed leakage",
+    "value": 6411.3402061855595,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-res_cons",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Water evaporated or consumed in residential buildings",
+    "displayName": "Consumptive use",
+    "value": 36792.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-com_cons",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Water evaporated or consumed in commercial buildings",
+    "displayName": "Consumptive use",
+    "value": 7008.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-wet_rain",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-wet",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rain falling on wetland",
+    "displayName": "Rain on wetland",
+    "value": 10800.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-wet_et",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-wet",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Wetland evapotranspiration",
+    "displayName": "Wetland evapotranspiration",
+    "value": 7800.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-out_sea",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-out",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Brine and concentrate discharged to sea",
+    "displayName": "Discharge to sea",
+    "value": 278554.0492093018,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-res_n",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "nitrogen",
+    "quantityName": "Nitrogen excreted and washed to drain in homes",
+    "displayName": "N entering wastewater",
+    "value": 44.1504,
+    "unit": "t N/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-com_n",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "nitrogen",
+    "quantityName": "Nitrogen excreted and washed to drain in commercial buildings",
+    "displayName": "N entering wastewater",
+    "value": 8.409600000000005,
+    "unit": "t N/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-wet_n",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-wet",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "nitrogen",
+    "quantityName": "Nitrogen denitrified to air or removed in harvested plants",
+    "displayName": "Wetland N removal",
+    "value": 10.512,
+    "unit": "t N/year"
+   },
+   {
+    "$relationshipId": "fc2w-x-out_n",
+    "$sourceId": "fc2w-boundary",
+    "$targetId": "fc2w-out",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "nitrogen",
+    "quantityName": "Nitrogen discharged to sea in concentrate",
+    "displayName": "N discharged to sea",
+    "value": 10.512,
+    "unit": "t N/year"
+   }
+  ]
+ }
+}

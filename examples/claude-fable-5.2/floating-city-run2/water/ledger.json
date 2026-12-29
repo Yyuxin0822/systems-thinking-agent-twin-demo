@@ -1,0 +1,1698 @@
+{
+ "design": "Floating city - net-positive water system",
+ "idPrefix": "fc2w",
+ "boundary": {
+  "id": "fc2w-boundary",
+  "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+  "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+  "requestedSystems": {
+   "water": {
+    "flowUnit": "m3/year",
+    "stockUnit": "m3",
+    "flowToStockFactor": 1.0
+   }
+  }
+ },
+ "systemUnits": {
+  "nitrogen": {
+   "flowUnit": "t N/year",
+   "stockUnit": "t N",
+   "flowToStockFactor": 1.0
+  },
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "closureGroups": [
+  {
+   "group": "water",
+   "factorsToCommonUnit": {
+    "water": 1.0
+   }
+  },
+  {
+   "group": "nitrogen",
+   "factorsToCommonUnit": {
+    "nitrogen": 1.0
+   }
+  }
+ ],
+ "assets": {
+  "fc2w-platform": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "The site. Container only; no stocks or flows attached."
+  },
+  "fc2w-roofs": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "28,350 m2 of roofs draining through first-flush diverters to 6,000 m3 of cisterns in the hull."
+  },
+  "fc2w-decks": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Green infrastructure: 20,790 m2 of planted, permeable deck that filters runoff to the reclaimed tank; also receives irrigation. Includes 7,860 m2 of unplumbed deck that sheds rain to the sea."
+  },
+  "fc2w-swro": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Screened subsurface intake, two RO trains with energy recovery; either train covers average desalinated demand."
+  },
+  "fc2w-pot": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Rain filtration/UV, remineralisation, 4,000 m3 engineered storage buffer, chlorination and potable distribution."
+  },
+  "fc2w-rec": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "3,000 m3 tank and purple-pipe network for toilets, laundry, irrigation and washdown."
+  },
+  "fc2w-awp": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Ultrafiltration, reverse osmosis and UV-advanced oxidation producing drinking-grade water from reclaimed water and wetland outflow."
+  },
+  "fc2w-res": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Homes of 12,000 people with separate potable and non-potable supply and separate grey/black stacks."
+  },
+  "fc2w-com": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Shops, offices, schools, clinic."
+  },
+  "fc2w-gw": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Aerobic membrane bioreactor + UV for shower, basin and laundry water."
+  },
+  "fc2w-bw": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Anaerobic membrane bioreactor for toilet and kitchen water; struvite and ammonia recovery; sends sludge to dewatering."
+  },
+  "fc2w-dew": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Screw press; centrate returns to the blackwater plant, cake leaves by barge."
+  },
+  "fc2w-wet": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Green infrastructure: 6,000 m2 of planted free-water wetland polishing blackwater-plant effluent; habitat and public amenity."
+  },
+  "fc2w-out": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Multiport diffuser below the hull discharging RO brine and purification concentrate."
+  },
+  "fc2w-main": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Receives the city surplus of purified water for industrial, irrigation or recharge use."
+  },
+  "fc2w-comp": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Receives dewatered sludge cake and recovered nutrient products by barge."
+  },
+  "fc2w-esup": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: supplies electricity to the water plants. Designed in the energy model; not balanced here."
+  }
+ },
+ "assumptions": [
+  {
+   "id": "A1",
+   "text": "Platform area (given)",
+   "value": 63000.0,
+   "unit": "m2",
+   "basis": "prompt"
+  },
+  {
+   "id": "A2",
+   "text": "Population (given)",
+   "value": 12000,
+   "unit": "people",
+   "basis": "prompt"
+  },
+  {
+   "id": "A3",
+   "text": "Setting: sheltered subtropical coastal bay, 2 km from mainland port; seawater 35 g/L",
+   "value": null,
+   "unit": "",
+   "basis": "assumed - no site given"
+  },
+  {
+   "id": "A4",
+   "text": "Annual rainfall",
+   "value": 1.8,
+   "unit": "m/yr",
+   "basis": "assumed subtropical monsoon coast"
+  },
+  {
+   "id": "A5",
+   "text": "Roof area (45 % coverage), all plumbed to cisterns",
+   "value": 28350.0,
+   "unit": "m2",
+   "basis": "assumed built form"
+  },
+  {
+   "id": "A6",
+   "text": "Polishing wetland in platform lagoon basins",
+   "value": 6000.0,
+   "unit": "m2",
+   "basis": "design choice; hydraulic loading about 0.1 m/day"
+  },
+  {
+   "id": "A7",
+   "text": "Planted decks and bioretention planters draining to the reclaimed tank",
+   "value": 20790.0,
+   "unit": "m2",
+   "basis": "design choice, 60 % of open deck"
+  },
+  {
+   "id": "A8",
+   "text": "Roof runoff capture after first flush, evaporation and overflow",
+   "value": 0.85,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A9",
+   "text": "Planted-deck runoff capture through bioretention",
+   "value": 0.75,
+   "unit": "fraction of rain",
+   "basis": "assumed"
+  },
+  {
+   "id": "A10",
+   "text": "Residential potable use (shower 35, taps 15, kitchen 12, dishwasher 8)",
+   "value": 70.0,
+   "unit": "L/person/day",
+   "basis": "assumed efficient fixtures"
+  },
+  {
+   "id": "A11",
+   "text": "Residential non-potable use (toilets 18, laundry 17)",
+   "value": 35.0,
+   "unit": "L/person/day",
+   "basis": "assumed"
+  },
+  {
+   "id": "A12",
+   "text": "Commercial/civic potable use",
+   "value": 10.0,
+   "unit": "L/person/day",
+   "basis": "assumed"
+  },
+  {
+   "id": "A13",
+   "text": "Commercial/civic non-potable use",
+   "value": 10.0,
+   "unit": "L/person/day",
+   "basis": "assumed"
+  },
+  {
+   "id": "A14",
+   "text": "Irrigation (12,000 m2 planting x 0.6 m) + deck washdown",
+   "value": 10200.0,
+   "unit": "m3/yr",
+   "basis": "assumed"
+  },
+  {
+   "id": "A15",
+   "text": "Consumptive loss in buildings (evaporation, drinking, cleaning)",
+   "value": 0.08,
+   "unit": "fraction of supply",
+   "basis": "assumed"
+  },
+  {
+   "id": "A16",
+   "text": "Greywater share of building wastewater (separate stacks)",
+   "value": 0.6,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A17",
+   "text": "Network leakage (potable and reclaimed)",
+   "value": 0.03,
+   "unit": "fraction of tank output",
+   "basis": "assumed; new pressure-managed network"
+  },
+  {
+   "id": "A18",
+   "text": "Greywater membrane bioreactor recovery",
+   "value": 0.93,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A19",
+   "text": "Blackwater anaerobic membrane bioreactor effluent share",
+   "value": 0.96,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A20",
+   "text": "Centrate share of sludge returned by dewatering",
+   "value": 0.85,
+   "unit": "fraction",
+   "basis": "assumed (3 % to 20 % dry solids)"
+  },
+  {
+   "id": "A21",
+   "text": "Advanced purification (UF + RO + UV-AOP) recovery",
+   "value": 0.8,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A22",
+   "text": "Seawater RO recovery",
+   "value": 0.45,
+   "unit": "fraction",
+   "basis": "assumed typical"
+  },
+  {
+   "id": "A23",
+   "text": "Cap on purified recycled water in the potable blend",
+   "value": 0.4,
+   "unit": "fraction of reservoir inflow",
+   "basis": "design choice for public acceptance and regulation"
+  },
+  {
+   "id": "A24",
+   "text": "Rainwater filter backwash",
+   "value": 0.05,
+   "unit": "fraction of roof water",
+   "basis": "assumed"
+  },
+  {
+   "id": "A25",
+   "text": "Wetland evapotranspiration",
+   "value": 1.3,
+   "unit": "m/yr",
+   "basis": "assumed"
+  },
+  {
+   "id": "A26",
+   "text": "Cistern level change over the year (end of year fuller than start)",
+   "value": 600.0,
+   "unit": "m3",
+   "basis": "assumed, to show stock accounting"
+  },
+  {
+   "id": "A27",
+   "text": "Nitrogen entering wastewater",
+   "value": 12.0,
+   "unit": "g N/person/day",
+   "basis": "assumed typical excretion + kitchen"
+  },
+  {
+   "id": "A28",
+   "text": "Nitrogen recovered as struvite and ammonium sulphate at the blackwater plant",
+   "value": 0.6,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A29",
+   "text": "Nitrogen removed in the wetland (denitrification, plant harvest)",
+   "value": 0.5,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A30",
+   "text": "Specific electricity: seawater RO 3.2 kWh/m3 product; purification 1.1 and bioreactors 0.6/0.5 kWh/m3 feed; pumping 0.3/0.25 kWh/m3 delivered",
+   "value": null,
+   "unit": "kWh/m3",
+   "basis": "assumed typical"
+  },
+  {
+   "id": "A31",
+   "text": "Indicative capital cost of plants, tanks, dual plumbing and export pipeline",
+   "value": 22.0,
+   "unit": "M$",
+   "basis": "order-of-magnitude assumption, not a quote"
+  }
+ ],
+ "stocks": {
+  "fc2w_s_cistern": {
+   "asset": "fc2w-roofs",
+   "system": "water",
+   "quantityName": "Rainwater held in cisterns",
+   "opening": 2400.0,
+   "closing": 3000.0,
+   "unit": "m3",
+   "capacity": "6,000 m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "A26: assumed 40 % full at start, 50 % at end"
+  },
+  "fc2w_s_potres": {
+   "asset": "fc2w-pot",
+   "system": "water",
+   "quantityName": "Treated water in potable reservoir",
+   "opening": 3000.0,
+   "closing": 3000.0,
+   "unit": "m3",
+   "capacity": "4,000 m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Operated at 75 % full; about 3 days of potable demand"
+  },
+  "fc2w_s_rectank": {
+   "asset": "fc2w-rec",
+   "system": "water",
+   "quantityName": "Reclaimed water in tank",
+   "opening": 1800.0,
+   "closing": 1800.0,
+   "unit": "m3",
+   "capacity": "3,000 m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Operated at 60 % full"
+  },
+  "fc2w_s_wetvol": {
+   "asset": "fc2w-wet",
+   "system": "water",
+   "quantityName": "Water standing in wetland basins",
+   "opening": 3600.0,
+   "closing": 3600.0,
+   "unit": "m3",
+   "capacity": "3,600 m3 at 0.6 m depth",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Constant operating depth"
+  }
+ },
+ "flows": {
+  "fc2w_f_roofs_pot": {
+   "source": "fc2w-roofs",
+   "target": "fc2w-pot",
+   "system": "water",
+   "quantityName": "Harvested rainwater to potable treatment",
+   "value": 42775.5,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "roof rain x A8 - cistern change"
+  },
+  "fc2w_f_swro_pot": {
+   "source": "fc2w-swro",
+   "target": "fc2w-pot",
+   "system": "water",
+   "quantityName": "Desalinated water to potable reservoir",
+   "value": 175250.03304123713,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "closes potable reservoir after rain and recycled cap"
+  },
+  "fc2w_f_awp_pot": {
+   "source": "fc2w-awp",
+   "target": "fc2w-pot",
+   "system": "water",
+   "quantityName": "Purified recycled water to potable reservoir",
+   "value": 145350.35536082476,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A23 x reservoir inflow"
+  },
+  "fc2w_f_awp_main": {
+   "source": "fc2w-awp",
+   "target": "fc2w-main",
+   "system": "water",
+   "quantityName": "Purified water exported to mainland utility",
+   "value": 112087.90216366781,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "purification product - recycled water used on platform"
+  },
+  "fc2w_f_pot_res": {
+   "source": "fc2w-pot",
+   "target": "fc2w-res",
+   "system": "water",
+   "quantityName": "Potable water to residential buildings",
+   "value": 306600.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A10 x population"
+  },
+  "fc2w_f_pot_com": {
+   "source": "fc2w-pot",
+   "target": "fc2w-com",
+   "system": "water",
+   "quantityName": "Potable water to commercial buildings",
+   "value": 43800.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A12 x population"
+  },
+  "fc2w_f_pot_bw": {
+   "source": "fc2w-pot",
+   "target": "fc2w-bw",
+   "system": "water",
+   "quantityName": "Rain-filter backwash to blackwater plant",
+   "value": 2138.775,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A24"
+  },
+  "fc2w_f_rec_res": {
+   "source": "fc2w-rec",
+   "target": "fc2w-res",
+   "system": "water",
+   "quantityName": "Reclaimed water to residential toilets and laundry",
+   "value": 153300.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A11 x population"
+  },
+  "fc2w_f_rec_com": {
+   "source": "fc2w-rec",
+   "target": "fc2w-com",
+   "system": "water",
+   "quantityName": "Reclaimed water to commercial toilets and cleaning",
+   "value": 43800.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A13 x population"
+  },
+  "fc2w_f_rec_decks": {
+   "source": "fc2w-rec",
+   "target": "fc2w-decks",
+   "system": "water",
+   "quantityName": "Reclaimed water for irrigation and washdown",
+   "value": 10200.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A14"
+  },
+  "fc2w_f_rec_awp": {
+   "source": "fc2w-rec",
+   "target": "fc2w-awp",
+   "system": "water",
+   "quantityName": "Surplus reclaimed water to purification",
+   "value": 95419.75979381448,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "tank inflow - non-potable supply"
+  },
+  "fc2w_f_decks_rec": {
+   "source": "fc2w-decks",
+   "target": "fc2w-rec",
+   "system": "water",
+   "quantityName": "Filtered deck runoff to reclaimed tank",
+   "value": 28066.5,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A7 x A4 x A9"
+  },
+  "fc2w_f_res_gw": {
+   "source": "fc2w-res",
+   "target": "fc2w-gw",
+   "system": "water",
+   "quantityName": "Greywater from residential buildings",
+   "value": 253864.8,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A16 x wastewater"
+  },
+  "fc2w_f_res_bw": {
+   "source": "fc2w-res",
+   "target": "fc2w-bw",
+   "system": "water",
+   "quantityName": "Blackwater from residential buildings",
+   "value": 169243.2,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "(1 - A16) x wastewater"
+  },
+  "fc2w_f_com_gw": {
+   "source": "fc2w-com",
+   "target": "fc2w-gw",
+   "system": "water",
+   "quantityName": "Greywater from commercial buildings",
+   "value": 48355.2,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A16 x wastewater"
+  },
+  "fc2w_f_com_bw": {
+   "source": "fc2w-com",
+   "target": "fc2w-bw",
+   "system": "water",
+   "quantityName": "Blackwater from commercial buildings",
+   "value": 32236.800000000003,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "(1 - A16) x wastewater"
+  },
+  "fc2w_f_gw_rec": {
+   "source": "fc2w-gw",
+   "target": "fc2w-rec",
+   "system": "water",
+   "quantityName": "Reclaimed greywater to tank",
+   "value": 281064.60000000003,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A18"
+  },
+  "fc2w_f_gw_bw": {
+   "source": "fc2w-gw",
+   "target": "fc2w-bw",
+   "system": "water",
+   "quantityName": "Waste sludge stream from greywater plant",
+   "value": 21155.399999999965,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "1 - A18"
+  },
+  "fc2w_f_bw_wet": {
+   "source": "fc2w-bw",
+   "target": "fc2w-wet",
+   "system": "water",
+   "quantityName": "Blackwater-plant effluent to wetland",
+   "value": 223378.0621118012,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A19"
+  },
+  "fc2w_f_bw_dew": {
+   "source": "fc2w-bw",
+   "target": "fc2w-dew",
+   "system": "water",
+   "quantityName": "Thickened sludge to dewatering",
+   "value": 9307.419254658393,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "1 - A19"
+  },
+  "fc2w_f_dew_bw": {
+   "source": "fc2w-dew",
+   "target": "fc2w-bw",
+   "system": "water",
+   "quantityName": "Centrate returned to blackwater plant",
+   "value": 7911.306366459634,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A20"
+  },
+  "fc2w_f_dew_comp": {
+   "source": "fc2w-dew",
+   "target": "fc2w-comp",
+   "system": "water",
+   "quantityName": "Water leaving in dewatered sludge cake",
+   "value": 1396.1128881987588,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "1 - A20; cake about 20 % dry solids"
+  },
+  "fc2w_f_wet_awp": {
+   "source": "fc2w-wet",
+   "target": "fc2w-awp",
+   "system": "water",
+   "quantityName": "Wetland outflow to purification",
+   "value": 226378.0621118012,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "effluent + rain - evapotranspiration"
+  },
+  "fc2w_f_awp_out": {
+   "source": "fc2w-awp",
+   "target": "fc2w-out",
+   "system": "water",
+   "quantityName": "Purification concentrate to outfall",
+   "value": 64359.56438112311,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "1 - A21"
+  },
+  "fc2w_f_swro_out": {
+   "source": "fc2w-swro",
+   "target": "fc2w-out",
+   "system": "water",
+   "quantityName": "Desalination brine to outfall",
+   "value": 214194.48482817868,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "intake - product"
+  },
+  "fc2w_f_res_bw_n": {
+   "source": "fc2w-res",
+   "target": "fc2w-bw",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in residential wastewater",
+   "value": 44.1504,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A27, by water use; all assigned to the blackwater path"
+  },
+  "fc2w_f_com_bw_n": {
+   "source": "fc2w-com",
+   "target": "fc2w-bw",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in commercial wastewater",
+   "value": 8.409600000000005,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A27"
+  },
+  "fc2w_f_bw_comp_n": {
+   "source": "fc2w-bw",
+   "target": "fc2w-comp",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen recovered as struvite and ammonium sulphate",
+   "value": 31.536,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A28"
+  },
+  "fc2w_f_bw_wet_n": {
+   "source": "fc2w-bw",
+   "target": "fc2w-wet",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in effluent to wetland",
+   "value": 21.024,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "1 - A28"
+  },
+  "fc2w_f_wet_awp_n": {
+   "source": "fc2w-wet",
+   "target": "fc2w-awp",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in wetland outflow",
+   "value": 10.512,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "1 - A29"
+  },
+  "fc2w_f_awp_out_n": {
+   "source": "fc2w-awp",
+   "target": "fc2w-out",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in purification concentrate",
+   "value": 10.512,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "RO rejection taken as 100 % (product N < 0.3 t/yr neglected)"
+  },
+  "fc2w_f_esup_swro_e": {
+   "source": "fc2w-esup",
+   "target": "fc2w-swro",
+   "system": "energy",
+   "quantityName": "Electricity to seawater RO",
+   "value": 560.8001057319589,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A30 x volume"
+  },
+  "fc2w_f_esup_awp_e": {
+   "source": "fc2w-esup",
+   "target": "fc2w-awp",
+   "system": "energy",
+   "quantityName": "Electricity to advanced purification",
+   "value": 353.9776040961773,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A30 x volume"
+  },
+  "fc2w_f_esup_gw_e": {
+   "source": "fc2w-esup",
+   "target": "fc2w-gw",
+   "system": "energy",
+   "quantityName": "Electricity to greywater bioreactor",
+   "value": 181.332,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A30 x volume"
+  },
+  "fc2w_f_esup_bw_e": {
+   "source": "fc2w-esup",
+   "target": "fc2w-bw",
+   "system": "energy",
+   "quantityName": "Electricity to blackwater bioreactor",
+   "value": 116.3427406832298,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A30 x volume"
+  },
+  "fc2w_f_esup_pot_e": {
+   "source": "fc2w-esup",
+   "target": "fc2w-pot",
+   "system": "energy",
+   "quantityName": "Electricity to potable treatment and pumping",
+   "value": 108.37113402061856,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A30 x volume"
+  },
+  "fc2w_f_esup_rec_e": {
+   "source": "fc2w-esup",
+   "target": "fc2w-rec",
+   "system": "energy",
+   "quantityName": "Electricity to reclaimed-water pumping",
+   "value": 53.42783505154639,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A30 x volume"
+  }
+ },
+ "boundaryExchanges": {
+  "fc2w-x-roofs_rain": {
+   "asset": "fc2w-roofs",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Rain falling on roofs",
+   "value": 51030.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "A5 x A4"
+  },
+  "fc2w-x-roofs_loss": {
+   "asset": "fc2w-roofs",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "First flush, evaporation and storm overflow from roofs",
+   "value": 7654.5,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "1 - A8"
+  },
+  "fc2w-x-decks_rain": {
+   "asset": "fc2w-decks",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Rain falling on open decks",
+   "value": 51570.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "deck area x A4"
+  },
+  "fc2w-x-decks_et": {
+   "asset": "fc2w-decks",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Evapotranspiration from planting and wet decks",
+   "value": 19555.5,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "rain + irrigation - runoff captured - uncaptured runoff"
+  },
+  "fc2w-x-decks_unc": {
+   "asset": "fc2w-decks",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Uncaptured runoff from unplumbed deck to sea",
+   "value": 14148.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "unplumbed deck x A4"
+  },
+  "fc2w-x-swro_intake": {
+   "asset": "fc2w-swro",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Seawater drawn into RO plant",
+   "value": 389444.5178694158,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "product / A22"
+  },
+  "fc2w-x-pot_leak": {
+   "asset": "fc2w-pot",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Potable network leakage to bilge and sea",
+   "value": 10837.113402061863,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "A17"
+  },
+  "fc2w-x-rec_leak": {
+   "asset": "fc2w-rec",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Reclaimed network leakage",
+   "value": 6411.3402061855595,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "A17"
+  },
+  "fc2w-x-res_cons": {
+   "asset": "fc2w-res",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Water evaporated or consumed in residential buildings",
+   "value": 36792.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "A15"
+  },
+  "fc2w-x-com_cons": {
+   "asset": "fc2w-com",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Water evaporated or consumed in commercial buildings",
+   "value": 7008.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "A15"
+  },
+  "fc2w-x-wet_rain": {
+   "asset": "fc2w-wet",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Rain falling on wetland",
+   "value": 10800.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "A6 x A4"
+  },
+  "fc2w-x-wet_et": {
+   "asset": "fc2w-wet",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Wetland evapotranspiration",
+   "value": 7800.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "A6 x A25"
+  },
+  "fc2w-x-out_sea": {
+   "asset": "fc2w-out",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Brine and concentrate discharged to sea",
+   "value": 278554.0492093018,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "sum of outfall inflows"
+  },
+  "fc2w-x-res_n": {
+   "asset": "fc2w-res",
+   "direction": "inflow",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen excreted and washed to drain in homes",
+   "value": 44.1504,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "A27; originates in food, outside the water system"
+  },
+  "fc2w-x-com_n": {
+   "asset": "fc2w-com",
+   "direction": "inflow",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen excreted and washed to drain in commercial buildings",
+   "value": 8.409600000000005,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "A27"
+  },
+  "fc2w-x-wet_n": {
+   "asset": "fc2w-wet",
+   "direction": "outflow",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen denitrified to air or removed in harvested plants",
+   "value": 10.512,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "A29"
+  },
+  "fc2w-x-out_n": {
+   "asset": "fc2w-out",
+   "direction": "outflow",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen discharged to sea in concentrate",
+   "value": 10.512,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "sum of outfall inflows"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "U1",
+   "asset": "fc2w-esup",
+   "direction": "inflow",
+   "system": "energy",
+   "quantity": "Electricity generation feeding the substation",
+   "unit": "MWh/year",
+   "reason": "Dependency asset; generation is designed in the energy model and not quantified here."
+  },
+  {
+   "id": "U2",
+   "asset": "fc2w-out",
+   "direction": "outflow",
+   "system": "salt",
+   "quantity": "Salt mass discharged at outfall",
+   "unit": "t/year",
+   "reason": "No salt system in this model; only end-of-pipe salinity was calculated (in calculations.md)."
+  },
+  {
+   "id": "U3",
+   "asset": "fc2w-bw",
+   "direction": "outflow",
+   "system": "energy",
+   "quantity": "Biogas produced by the anaerobic bioreactor",
+   "unit": "MWh/year",
+   "reason": "Not estimated here; netted into the assumed 0.5 kWh/m3 plant electricity. Quantified in the waste model."
+  },
+  {
+   "id": "U4",
+   "asset": "fc2w-dew",
+   "direction": "outflow",
+   "system": "nitrogen",
+   "quantity": "Nitrogen leaving in sludge cake",
+   "unit": "t N/year",
+   "reason": "Not separated from the recovered-fertiliser flow (A28)."
+  }
+ ],
+ "schemaLimitations": [
+  "Capacities, recoveries and evidence types have no field in the schema; they are in ledger.json keyed by ID.",
+  "Concentrations (salinity, nitrogen mg/L) cannot be attached to a flow record; salinity is kept in calculations.md and nitrogen is carried as its own system with separate flowsTo links.",
+  "The site twin cannot carry the rain that falls on the platform; rain is attached to the three receiving assets as boundary exchanges."
+ ],
+ "kpis": [
+  {
+   "id": "W1",
+   "name": "Freshwater imported from the mainland or any freshwater body",
+   "value": 0.0,
+   "target": "= 0",
+   "unit": "m3/yr",
+   "status": "PASS",
+   "note": "No import pipeline or tanker flow exists in the model"
+  },
+  {
+   "id": "W2",
+   "name": "Net freshwater balance with the mainland (drinking-grade export - import)",
+   "value": 112087.90216366781,
+   "target": "> 0",
+   "unit": "m3/yr",
+   "status": "PASS",
+   "note": "Net-positive headline; boundary-level flow awp > mainland utility"
+  },
+  {
+   "id": "W3",
+   "name": "Export as share of city demand",
+   "value": 20.1,
+   "target": ">= 10",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Margin chosen so the surplus is material to the neighbour"
+  },
+  {
+   "id": "W4",
+   "name": "Share of water supplied to networks that is rain or recycled",
+   "value": 69.9,
+   "target": ">= 60",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Desalination supplies the rest"
+  },
+  {
+   "id": "W5",
+   "name": "Seawater RO share of water supplied to networks",
+   "value": 30.5,
+   "target": "report",
+   "unit": "%",
+   "status": "REPORTED",
+   "note": "The export is smaller than desalination output: the surplus exists because seawater is desalinated"
+  },
+  {
+   "id": "W6",
+   "name": "Total water use per person",
+   "value": 127.0,
+   "target": "<= 130",
+   "unit": "L/person/day",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "W7",
+   "name": "Nitrogen discharged to sea as share of wastewater nitrogen",
+   "value": 20.0,
+   "target": "<= 25",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Depends on assumed recovery (A28) and wetland removal (A29)"
+  },
+  {
+   "id": "W8",
+   "name": "Potable storage at average potable demand",
+   "value": 3.1,
+   "target": ">= 3",
+   "unit": "days",
+   "status": "PASS",
+   "note": "Engineered buffer; plus cistern rain"
+  },
+  {
+   "id": "W9",
+   "name": "Electricity per m3 of demand (dependency on energy system)",
+   "value": 2.46,
+   "target": "<= 3.0",
+   "unit": "kWh/m3",
+   "status": "PASS",
+   "note": "1,374 MWh/yr requested from the microgrid"
+  },
+  {
+   "id": "W10",
+   "name": "End-of-pipe outfall salinity (ambient 35 g/L)",
+   "value": 49.6,
+   "target": "report",
+   "unit": "g/L",
+   "status": "REPORTED",
+   "note": "Mixing-zone dilution not modelled; co-discharge with cooling seawater would dilute it"
+  }
+ ],
+ "assetBalances": [
+  {
+   "twin": "roofs",
+   "group": "water",
+   "inflow": 51030.0,
+   "outflow": 50430.0,
+   "dstock": 600.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "decks",
+   "group": "water",
+   "inflow": 61770.0,
+   "outflow": 61770.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "swro",
+   "group": "water",
+   "inflow": 389444.5178694158,
+   "outflow": 389444.5178694158,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "pot",
+   "group": "water",
+   "inflow": 363375.8884020619,
+   "outflow": 363375.8884020619,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "rec",
+   "group": "water",
+   "inflow": 309131.10000000003,
+   "outflow": 309131.1000000001,
+   "dstock": 0.0,
+   "residual": -5.820766091346741e-11,
+   "status": "balanced"
+  },
+  {
+   "twin": "awp",
+   "group": "water",
+   "inflow": 321797.8219056157,
+   "outflow": 321797.8219056157,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "awp",
+   "group": "nitrogen",
+   "inflow": 10.512,
+   "outflow": 10.512,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "res",
+   "group": "water",
+   "inflow": 459900.0,
+   "outflow": 459900.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "res",
+   "group": "nitrogen",
+   "inflow": 44.1504,
+   "outflow": 44.1504,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "com",
+   "group": "water",
+   "inflow": 87600.0,
+   "outflow": 87600.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "com",
+   "group": "nitrogen",
+   "inflow": 8.409600000000005,
+   "outflow": 8.409600000000005,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "gw",
+   "group": "water",
+   "inflow": 302220.0,
+   "outflow": 302220.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bw",
+   "group": "water",
+   "inflow": 232685.4813664596,
+   "outflow": 232685.4813664596,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bw",
+   "group": "nitrogen",
+   "inflow": 52.56,
+   "outflow": 52.56,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dew",
+   "group": "water",
+   "inflow": 9307.419254658393,
+   "outflow": 9307.419254658393,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "wet",
+   "group": "water",
+   "inflow": 234178.0621118012,
+   "outflow": 234178.0621118012,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "wet",
+   "group": "nitrogen",
+   "inflow": 21.024,
+   "outflow": 21.024,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "out",
+   "group": "water",
+   "inflow": 278554.0492093018,
+   "outflow": 278554.0492093018,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "out",
+   "group": "nitrogen",
+   "inflow": 10.512,
+   "outflow": 10.512,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "main",
+   "group": "water",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "comp",
+   "group": "water",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "comp",
+   "group": "nitrogen",
+   "status": "outside boundary - not balanced"
+  }
+ ],
+ "boundaryBalances": [
+  {
+   "group": "water",
+   "inflow": 502844.5178694158,
+   "outflow": 502244.5178694158,
+   "dstock": 600.0,
+   "residual": 0.0,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Seawater RO plant: Seawater intake",
+     "value": 389444.5178694158,
+     "system": "water"
+    },
+    {
+     "item": "Planted decks & bioretention: Rain on decks",
+     "value": 51570.0,
+     "system": "water"
+    },
+    {
+     "item": "Roofs & rain cisterns: Rain on roofs",
+     "value": 51030.0,
+     "system": "water"
+    },
+    {
+     "item": "Polishing wetland: Rain on wetland",
+     "value": 10800.0,
+     "system": "water"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Sea outfall diffuser: Discharge to sea",
+     "value": 278554.0492093018,
+     "system": "water"
+    },
+    {
+     "item": "Advanced purification plant > Mainland water utility: Purified water export",
+     "value": 112087.90216366781,
+     "system": "water"
+    },
+    {
+     "item": "Residential buildings: Consumptive use",
+     "value": 36792.0,
+     "system": "water"
+    },
+    {
+     "item": "Planted decks & bioretention: Deck evapotranspiration",
+     "value": 19555.5,
+     "system": "water"
+    },
+    {
+     "item": "Planted decks & bioretention: Uncaptured deck runoff",
+     "value": 14148.0,
+     "system": "water"
+    },
+    {
+     "item": "Potable reservoir & network: Potable leakage",
+     "value": 10837.113402061863,
+     "system": "water"
+    },
+    {
+     "item": "Polishing wetland: Wetland evapotranspiration",
+     "value": 7800.0,
+     "system": "water"
+    },
+    {
+     "item": "Roofs & rain cisterns: Roof losses & overflow",
+     "value": 7654.5,
+     "system": "water"
+    },
+    {
+     "item": "Commercial & civic bldgs: Consumptive use",
+     "value": 7008.0,
+     "system": "water"
+    },
+    {
+     "item": "Reclaimed tank & network: Reclaimed leakage",
+     "value": 6411.3402061855595,
+     "system": "water"
+    },
+    {
+     "item": "Sludge dewatering > Mainland fertiliser works: Sludge cake water",
+     "value": 1396.1128881987588,
+     "system": "water"
+    }
+   ]
+  },
+  {
+   "group": "nitrogen",
+   "inflow": 52.56,
+   "outflow": 52.56,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Residential buildings: N entering wastewater",
+     "value": 44.1504,
+     "system": "nitrogen"
+    },
+    {
+     "item": "Commercial & civic bldgs: N entering wastewater",
+     "value": 8.409600000000005,
+     "system": "nitrogen"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Blackwater bioreactor > Mainland fertiliser works: Recovered fertiliser N",
+     "value": 31.536,
+     "system": "nitrogen"
+    },
+    {
+     "item": "Polishing wetland: Wetland N removal",
+     "value": 10.512,
+     "system": "nitrogen"
+    },
+    {
+     "item": "Sea outfall diffuser: N discharged to sea",
+     "value": 10.512,
+     "system": "nitrogen"
+    }
+   ]
+  }
+ ],
+ "spatialChecks": [
+  {
+   "item": "Roof catchment",
+   "required": "28,350",
+   "available": "28,350",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Uses every roof as catchment; compatible with rooftop PV, competes with rooftop greenhouses or deep green roofs (integrated design)."
+  },
+  {
+   "item": "Planted deck + bioretention",
+   "required": "20,790",
+   "available": "28,650",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "60 % of open deck planted or permeable; shared with public space."
+  },
+  {
+   "item": "Polishing wetland",
+   "required": "6,000",
+   "available": "8,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Hydraulic loading 102 mm/day; 8,000 m2 of lagoon basins assumed in the deck plan."
+  },
+  {
+   "item": "Tanks in hull (cisterns, reservoir, reclaimed tank)",
+   "required": "13,000",
+   "available": "47,250",
+   "unit": "m3",
+   "status": "PASS",
+   "note": "Available = 25 % of a 3 m hull void (assumed). The energy model also places a 10,000 m3 chilled-water tank in the hull."
+  },
+  {
+   "item": "Treatment plant floor (RO, bioreactors, purification, dewatering)",
+   "required": "2,200",
+   "available": "3,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Assumed footprints: RO 300, bioreactors 1,100, purification 500, dewatering 300 m2; 3,000 m2 of hull plant floor assumed available."
+  }
+ ],
+ "socioEconomicEnvironmental": [
+  {
+   "aspect": "Economic",
+   "finding": "Indicative capital cost about 22 M$ (1,833 $/person) for plants, tanks, dual plumbing and a 2 km export pipeline (A31). Electricity 1,374 MWh/yr. No tariff or life-cycle cost model was built; export value depends on a buyer on the mainland.",
+   "status": "indicative"
+  },
+  {
+   "aspect": "Social",
+   "finding": "40 % of drinking water is purified recycled water. Direct potable reuse needs a regulatory pathway, continuous monitoring and public consent; the cap, the engineered storage buffer and the visible wetland are included for that reason. If consent is not given, desalination must rise by 145,350 m3/yr (about 465 MWh) and the export rises equally.",
+   "status": "needs engagement"
+  },
+  {
+   "aspect": "Environmental",
+   "finding": "278,554 m3/yr of brine and concentrate at 50 g/L and 10.5 t N/yr go to the bay. Intake entrainment, diffuser dilution, antiscalant residues and micropollutants in concentrate were not assessed. The wetland adds 6,000 m2 of habitat.",
+   "status": "partly assessed"
+  },
+  {
+   "aspect": "Resilience",
+   "finding": "Three independent sources (rain, recycling, seawater). Either RO train (600 m3/day) covers the average desalinated share; both together (1,200 m3/day) exceed total potable demand of 990 m3/day. Drought-year rain was not tested.",
+   "status": "partly assessed"
+  }
+ ],
+ "findings": [
+  {
+   "check": "Water balance at every on-platform asset",
+   "result": "pass",
+   "note": "Inflow - outflow - stock change = 0 for 13 assets, including the cistern stock rise of 600 m3 (table 4.1)."
+  },
+  {
+   "check": "Nitrogen balance along the wastewater path",
+   "result": "pass",
+   "note": "Buildings, blackwater plant, wetland, purification, outfall all close (table 4.1)."
+  },
+  {
+   "check": "Boundary water balance",
+   "result": "pass",
+   "note": "Rain + seawater intake = export + discharge + evaporation + leakage + cake water + stock rise (table 4.2)."
+  },
+  {
+   "check": "Net-positive (W1-W3)",
+   "result": "pass",
+   "note": "Zero freshwater import; 112,088 m3/yr of drinking-grade water exported (20% of demand)."
+  },
+  {
+   "check": "Rain-only or reuse-only supply",
+   "result": "fail (by physics)",
+   "note": "Usable rain (70,842 m3) is 13% of demand and less than unavoidable losses, so desalination is required."
+  },
+  {
+   "check": "Monthly/seasonal storage adequacy",
+   "result": "untested",
+   "note": "No rainfall time series; cistern (6,000 m3 = 118 mm of roof rain) and annual capture factor are assumptions."
+  },
+  {
+   "check": "Treatment performance",
+   "result": "untested",
+   "note": "Recoveries, nitrogen removal and product quality are assumed typical values; no process model or pilot data."
+  },
+  {
+   "check": "Marine discharge impact",
+   "result": "untested",
+   "note": "End-of-pipe salinity and nitrogen load calculated; plume dispersion not modelled."
+  },
+  {
+   "check": "Spatial fit on the platform",
+   "result": "pass",
+   "note": "Table 4.3; hull volume and plant floor are assumed availabilities."
+  },
+  {
+   "check": "Azure Digital Twins import",
+   "result": "not performed",
+   "note": "Structure checked locally only."
+  }
+ ],
+ "exportStructureChecks": [
+  {
+   "check": "JSON round-trip of graph.json",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "unique twin IDs",
+   "result": "pass",
+   "detail": "18 twins"
+  },
+  {
+   "check": "unique relationship IDs",
+   "result": "pass",
+   "detail": "69 relationships"
+  },
+  {
+   "check": "every twin references a bundled model ID",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "relationship endpoints exist",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "stock and flow IDs unique across graph",
+   "result": "pass",
+   "detail": "4 stocks, 37 flows"
+  },
+  {
+   "check": "map keys are valid DTDL map keys",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "finite numeric values and declared map-entry fields only",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "displayName <= 30 characters",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "exactly one boundary twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundary stockIds/flowIds reference existing IDs",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundarySystemDefinition entry per requested system",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundedBy link from the site twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "no containment cycles",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundaryExchange targets are on-site assets",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "graph values agree with ledger values",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "importStatus": "Checked locally only (structure, IDs, units, balances). Not validated with the official DTDL parser and not imported into an Azure Digital Twins instance."
+}
