@@ -1,0 +1,1295 @@
+{
+ "design": "Floating city - net-positive materials system",
+ "idPrefix": "fc2m",
+ "boundary": {
+  "id": "fc2m-boundary",
+  "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+  "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+  "requestedSystems": {
+   "materials": {
+    "flowUnit": "t/year",
+    "stockUnit": "t",
+    "flowToStockFactor": 1.0
+   }
+  }
+ },
+ "systemUnits": {
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "closureGroups": [
+  {
+   "group": "materials",
+   "factorsToCommonUnit": {
+    "materials": 1.0
+   }
+  }
+ ],
+ "assets": {
+  "fc2m-platform": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "The site. Container only."
+  },
+  "fc2m-yard": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Suppliers of recycled-content, refurbished, bio-based and virgin materials and goods, consolidated for one barge run."
+  },
+  "fc2m-bio": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "35,000 m2 of low-voltage electrified steel mesh that grows limestone-like mineral from seawater; also reef habitat and hull armour. Green/blue infrastructure."
+  },
+  "fc2m-dock": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Receives barges, holds materials and goods, issues them to maintenance crews and shops."
+  },
+  "fc2m-reg": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Digital asset: database of every component in the stock (composition, fixings, condition, location); schedules recovery and matches bank stock to demand. No material flows."
+  },
+  "fc2m-resfab": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Structure, envelope, interiors and services of homes; bolted, layered, passport-tagged."
+  },
+  "fc2m-comfab": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Structure, envelope, interiors and services of non-residential buildings."
+  },
+  "fc2m-hull": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Floating concrete and steel pontoons, deck plates, moorings."
+  },
+  "fc2m-infra": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Pipes, cables, plant, paving, street furniture."
+  },
+  "fc2m-goods": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Furniture, appliances, equipment (stock) and packaged short-lived goods passing through."
+  },
+  "fc2m-bank": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Receives removed components, tests and stores them for reuse; sends the rest to remanufacture or recycling."
+  },
+  "fc2m-hub": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Workshops that repair goods and remanufacture building components."
+  },
+  "fc2m-mrf": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Sorts and bales packaging and short-lived goods."
+  },
+  "fc2m-rcy": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Receive secondary materials the platform cannot reuse."
+  },
+  "fc2m-therm": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: takes non-recoverable residue."
+  },
+  "fc2m-esub": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: electricity supply."
+  }
+ },
+ "assumptions": [
+  {
+   "id": "A1",
+   "text": "Platform area (given)",
+   "value": 63000.0,
+   "unit": "m2",
+   "basis": "prompt"
+  },
+  {
+   "id": "A2",
+   "text": "Population (given)",
+   "value": 12000,
+   "unit": "people",
+   "basis": "prompt"
+  },
+  {
+   "id": "A3",
+   "text": "Setting: city already built; the year modelled is an operating year (maintenance, refurbishment, goods), not construction",
+   "value": null,
+   "unit": "",
+   "basis": "assumed"
+  },
+  {
+   "id": "A4",
+   "text": "Hull and deck modules (concrete and steel pontoons), 2.6 t/m2 of platform",
+   "value": 163800.0,
+   "unit": "t",
+   "basis": "assumed"
+  },
+  {
+   "id": "A5",
+   "text": "Residential building fabric (mass-timber hybrid, demountable), 0.75 t/m2 floor",
+   "value": 270000.0,
+   "unit": "t",
+   "basis": "assumed lightweight construction"
+  },
+  {
+   "id": "A6",
+   "text": "Commercial and civic building fabric, 0.9 t/m2 floor",
+   "value": 86400.0,
+   "unit": "t",
+   "basis": "assumed"
+  },
+  {
+   "id": "A7",
+   "text": "Utility plant, networks and public-realm fit-out",
+   "value": 20000.0,
+   "unit": "t",
+   "basis": "assumed"
+  },
+  {
+   "id": "A8",
+   "text": "Durable goods in use (furniture, appliances, equipment), 1.5 t/person",
+   "value": 18000.0,
+   "unit": "t",
+   "basis": "assumed"
+  },
+  {
+   "id": "A9",
+   "text": "Annual replacement rate of building fabric",
+   "value": 0.009,
+   "unit": "1/yr",
+   "basis": "assumed; fit-out and services cycles in long-life structure"
+  },
+  {
+   "id": "A10",
+   "text": "Annual replacement rate of hull and deck",
+   "value": 0.002,
+   "unit": "1/yr",
+   "basis": "assumed; marine maintenance"
+  },
+  {
+   "id": "A11",
+   "text": "Annual replacement rate of plant and fit-out",
+   "value": 0.02,
+   "unit": "1/yr",
+   "basis": "assumed"
+  },
+  {
+   "id": "A12",
+   "text": "Durable goods purchased and discarded",
+   "value": 1440.0,
+   "unit": "t/yr",
+   "basis": "assumed 120 kg/person/yr"
+  },
+  {
+   "id": "A13",
+   "text": "Packaging and short-lived goods (paper, plastics, glass, metals)",
+   "value": 1226.0,
+   "unit": "t/yr",
+   "basis": "assumed; consistent with a 0.8 kg/person/day municipal waste target"
+  },
+  {
+   "id": "A14",
+   "text": "Construction inputs met by direct reuse from the material bank",
+   "value": 0.42,
+   "unit": "fraction",
+   "basis": "design target enabled by demountable construction and passports"
+  },
+  {
+   "id": "A15",
+   "text": "Removed construction components sent to remanufacture",
+   "value": 0.127,
+   "unit": "fraction",
+   "basis": "design target"
+  },
+  {
+   "id": "A16",
+   "text": "Remanufacturing yield",
+   "value": 0.95,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A17",
+   "text": "Construction inputs that are bio-based renewable (certified timber, bamboo, cork)",
+   "value": 0.14,
+   "unit": "fraction",
+   "basis": "design choice"
+  },
+  {
+   "id": "A18",
+   "text": "Construction inputs that are virgin non-renewable (sealants, coatings, specialist parts)",
+   "value": 0.076,
+   "unit": "fraction",
+   "basis": "assumed irreducible share"
+  },
+  {
+   "id": "A19",
+   "text": "Durable goods supply: 30 % repaired/reused on platform, 21 % refurbished imports, 24 % recycled-content, 10 % bio-based, 15 % virgin non-renewable",
+   "value": null,
+   "unit": "",
+   "basis": "design target"
+  },
+  {
+   "id": "A20",
+   "text": "Packaging supply: 70 % recycled content, 20 % bio-based, 10 % virgin non-renewable",
+   "value": null,
+   "unit": "",
+   "basis": "design target"
+  },
+  {
+   "id": "A21",
+   "text": "Residual share of deconstruction arisings",
+   "value": 0.03,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A22",
+   "text": "Durable discards: 30 % repaired, 62.5 % exported for recycling, 7.5 % residual; packaging: 90 % recycled, 10 % residual",
+   "value": null,
+   "unit": "",
+   "basis": "assumed"
+  },
+  {
+   "id": "A23",
+   "text": "Mineral accretion on electrified steel mesh (calcium carbonate / magnesium hydroxide from seawater)",
+   "value": 20.0,
+   "unit": "kg/m2/yr",
+   "basis": "assumed from reported 1-2 cm/yr growth; high uncertainty, no site trial"
+  },
+  {
+   "id": "A24",
+   "text": "Electrified mesh area under the hull and on breakwater frames",
+   "value": 35000.0,
+   "unit": "m2",
+   "basis": "design choice; 56 % of hull underside"
+  },
+  {
+   "id": "A25",
+   "text": "Electricity per kg of accreted mineral",
+   "value": 1.75,
+   "unit": "kWh/kg",
+   "basis": "assumed from reported 1-2 kWh/kg"
+  },
+  {
+   "id": "A26",
+   "text": "Accreted mineral harvested as panels and aggregate for maintenance",
+   "value": 200.0,
+   "unit": "t/yr",
+   "basis": "design choice; the rest stays as growing reef and hull armour"
+  },
+  {
+   "id": "A27",
+   "text": "Material-bank inventory growth in the year",
+   "value": 100.0,
+   "unit": "t",
+   "basis": "assumed"
+  },
+  {
+   "id": "A28",
+   "text": "Electricity: remanufacturing hub 300, material bank 100, sorting 30 kWh/t",
+   "value": null,
+   "unit": "MWh/yr",
+   "basis": "assumed"
+  },
+  {
+   "id": "A29",
+   "text": "Indicative capital cost (material bank, hub, dock, mesh arrays, passport platform)",
+   "value": 14.0,
+   "unit": "M$",
+   "basis": "order-of-magnitude assumption"
+  }
+ ],
+ "stocks": {
+  "fc2m_s_hull_mass": {
+   "asset": "fc2m-hull",
+   "system": "materials",
+   "quantityName": "Materials in hull and deck modules",
+   "opening": 163800.0,
+   "closing": 163800.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Replacement equals removal: stock held constant over the year"
+  },
+  "fc2m_s_resfab_mass": {
+   "asset": "fc2m-resfab",
+   "system": "materials",
+   "quantityName": "Materials in residential building fabric",
+   "opening": 270000.0,
+   "closing": 270000.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Replacement equals removal: stock held constant over the year"
+  },
+  "fc2m_s_comfab_mass": {
+   "asset": "fc2m-comfab",
+   "system": "materials",
+   "quantityName": "Materials in commercial building fabric",
+   "opening": 86400.0,
+   "closing": 86400.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Replacement equals removal: stock held constant over the year"
+  },
+  "fc2m_s_infra_mass": {
+   "asset": "fc2m-infra",
+   "system": "materials",
+   "quantityName": "Materials in plant, networks and fit-out",
+   "opening": 20000.0,
+   "closing": 20000.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Replacement equals removal: stock held constant over the year"
+  },
+  "fc2m_s_goods_mass": {
+   "asset": "fc2m-goods",
+   "system": "materials",
+   "quantityName": "Durable goods in use",
+   "opening": 18000.0,
+   "closing": 18000.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Replacement equals removal: stock held constant over the year"
+  },
+  "fc2m_s_bank_inv": {
+   "asset": "fc2m-bank",
+   "system": "materials",
+   "quantityName": "Recovered components held in material bank",
+   "opening": 600.0,
+   "closing": 700.0,
+   "unit": "t",
+   "capacity": "1,200 t",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "A27"
+  },
+  "fc2m_s_bio_mass": {
+   "asset": "fc2m-bio",
+   "system": "materials",
+   "quantityName": "Accreted mineral on mesh arrays",
+   "opening": 1000.0,
+   "closing": 1500.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Assumed 1,000 t at start of year; grows by accretion less harvest"
+  }
+ },
+ "flows": {
+  "fc2m_f_yard_dock_sec": {
+   "source": "fc2m-yard",
+   "target": "fc2m-dock",
+   "system": "materials",
+   "quantityName": "Recycled-content materials, goods and packaging",
+   "value": 1961.4309200000002,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "remainder of demand after other origins"
+  },
+  "fc2m_f_yard_dock_reman": {
+   "source": "fc2m-yard",
+   "target": "fc2m-dock",
+   "system": "materials",
+   "quantityName": "Refurbished and remanufactured goods",
+   "value": 302.4,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A19"
+  },
+  "fc2m_f_yard_dock_bio": {
+   "source": "fc2m-yard",
+   "target": "fc2m-dock",
+   "system": "materials",
+   "quantityName": "Bio-based renewable materials and goods",
+   "value": 940.128,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A17, A19, A20"
+  },
+  "fc2m_f_yard_dock_vir": {
+   "source": "fc2m-yard",
+   "target": "fc2m-dock",
+   "system": "materials",
+   "quantityName": "Virgin non-renewable materials and goods",
+   "value": 637.6752,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A18, A19, A20"
+  },
+  "fc2m_f_bio_dock": {
+   "source": "fc2m-bio",
+   "target": "fc2m-dock",
+   "system": "materials",
+   "quantityName": "Harvested accreted-mineral panels and aggregate",
+   "value": 200.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A26"
+  },
+  "fc2m_f_bank_dock": {
+   "source": "fc2m-bank",
+   "target": "fc2m-dock",
+   "system": "materials",
+   "quantityName": "Components issued for direct reuse",
+   "value": 1652.7839999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A14 x construction demand"
+  },
+  "fc2m_f_hub_dock": {
+   "source": "fc2m-hub",
+   "target": "fc2m-dock",
+   "system": "materials",
+   "quantityName": "Remanufactured components",
+   "value": 474.78188,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A15 x A16"
+  },
+  "fc2m_f_dock_resfab": {
+   "source": "fc2m-dock",
+   "target": "fc2m-resfab",
+   "system": "materials",
+   "quantityName": "Maintenance and refurbishment materials installed",
+   "value": 2430.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "stock x replacement rate"
+  },
+  "fc2m_f_resfab_bank": {
+   "source": "fc2m-resfab",
+   "target": "fc2m-bank",
+   "system": "materials",
+   "quantityName": "Components and materials removed",
+   "value": 2430.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals installation (constant stock)"
+  },
+  "fc2m_f_dock_comfab": {
+   "source": "fc2m-dock",
+   "target": "fc2m-comfab",
+   "system": "materials",
+   "quantityName": "Maintenance and refurbishment materials installed",
+   "value": 777.5999999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "stock x replacement rate"
+  },
+  "fc2m_f_comfab_bank": {
+   "source": "fc2m-comfab",
+   "target": "fc2m-bank",
+   "system": "materials",
+   "quantityName": "Components and materials removed",
+   "value": 777.5999999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals installation (constant stock)"
+  },
+  "fc2m_f_dock_hull": {
+   "source": "fc2m-dock",
+   "target": "fc2m-hull",
+   "system": "materials",
+   "quantityName": "Maintenance and refurbishment materials installed",
+   "value": 327.6,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "stock x replacement rate"
+  },
+  "fc2m_f_hull_bank": {
+   "source": "fc2m-hull",
+   "target": "fc2m-bank",
+   "system": "materials",
+   "quantityName": "Components and materials removed",
+   "value": 327.6,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals installation (constant stock)"
+  },
+  "fc2m_f_dock_infra": {
+   "source": "fc2m-dock",
+   "target": "fc2m-infra",
+   "system": "materials",
+   "quantityName": "Maintenance and refurbishment materials installed",
+   "value": 400.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "stock x replacement rate"
+  },
+  "fc2m_f_infra_bank": {
+   "source": "fc2m-infra",
+   "target": "fc2m-bank",
+   "system": "materials",
+   "quantityName": "Components and materials removed",
+   "value": 400.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals installation (constant stock)"
+  },
+  "fc2m_f_dock_goods_dur": {
+   "source": "fc2m-dock",
+   "target": "fc2m-goods",
+   "system": "materials",
+   "quantityName": "New and refurbished durable goods",
+   "value": 1008.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A12 less repaired goods"
+  },
+  "fc2m_f_dock_goods_pk": {
+   "source": "fc2m-dock",
+   "target": "fc2m-goods",
+   "system": "materials",
+   "quantityName": "Packaging and short-lived goods",
+   "value": 1226.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A13"
+  },
+  "fc2m_f_goods_hub": {
+   "source": "fc2m-goods",
+   "target": "fc2m-hub",
+   "system": "materials",
+   "quantityName": "Discarded durable goods",
+   "value": 1440.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A12 (constant stock)"
+  },
+  "fc2m_f_hub_goods": {
+   "source": "fc2m-hub",
+   "target": "fc2m-goods",
+   "system": "materials",
+   "quantityName": "Repaired goods returned to use",
+   "value": 432.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A22"
+  },
+  "fc2m_f_goods_mrf": {
+   "source": "fc2m-goods",
+   "target": "fc2m-mrf",
+   "system": "materials",
+   "quantityName": "Used packaging and short-lived goods",
+   "value": 1226.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A13"
+  },
+  "fc2m_f_bank_hub": {
+   "source": "fc2m-bank",
+   "target": "fc2m-hub",
+   "system": "materials",
+   "quantityName": "Components for remanufacture",
+   "value": 499.7704,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A15"
+  },
+  "fc2m_f_bank_rcy": {
+   "source": "fc2m-bank",
+   "target": "fc2m-rcy",
+   "system": "materials",
+   "quantityName": "Sorted materials for recycling",
+   "value": 1564.5896000000002,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "arisings - reuse - reman - residual - inventory growth"
+  },
+  "fc2m_f_bank_therm": {
+   "source": "fc2m-bank",
+   "target": "fc2m-therm",
+   "system": "materials",
+   "quantityName": "Non-recoverable deconstruction residue",
+   "value": 118.05599999999998,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A21"
+  },
+  "fc2m_f_hub_rcy": {
+   "source": "fc2m-hub",
+   "target": "fc2m-rcy",
+   "system": "materials",
+   "quantityName": "Goods and parts for recycling",
+   "value": 900.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A22"
+  },
+  "fc2m_f_hub_therm": {
+   "source": "fc2m-hub",
+   "target": "fc2m-therm",
+   "system": "materials",
+   "quantityName": "Non-recoverable workshop residue",
+   "value": 132.98852,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A22 + remanufacturing loss"
+  },
+  "fc2m_f_mrf_rcy": {
+   "source": "fc2m-mrf",
+   "target": "fc2m-rcy",
+   "system": "materials",
+   "quantityName": "Baled packaging materials",
+   "value": 1103.4,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A22"
+  },
+  "fc2m_f_mrf_therm": {
+   "source": "fc2m-mrf",
+   "target": "fc2m-therm",
+   "system": "materials",
+   "quantityName": "Sorting residue",
+   "value": 122.60000000000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A22"
+  },
+  "fc2m_f_esub_bio_e": {
+   "source": "fc2m-esub",
+   "target": "fc2m-bio",
+   "system": "energy",
+   "quantityName": "Electricity to mineral-accretion arrays",
+   "value": 1225.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A25 / A28"
+  },
+  "fc2m_f_esub_hub_e": {
+   "source": "fc2m-esub",
+   "target": "fc2m-hub",
+   "system": "energy",
+   "quantityName": "Electricity to repair and remanufacturing hub",
+   "value": 300.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A25 / A28"
+  },
+  "fc2m_f_esub_bank_e": {
+   "source": "fc2m-esub",
+   "target": "fc2m-bank",
+   "system": "energy",
+   "quantityName": "Electricity to material bank",
+   "value": 100.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A25 / A28"
+  },
+  "fc2m_f_esub_mrf_e": {
+   "source": "fc2m-esub",
+   "target": "fc2m-mrf",
+   "system": "energy",
+   "quantityName": "Electricity to sorting plant",
+   "value": 36.78,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A25 / A28"
+  }
+ },
+ "boundaryExchanges": {
+  "fc2m-x-bio_sea": {
+   "asset": "fc2m-bio",
+   "direction": "inflow",
+   "system": "materials",
+   "quantityName": "Dissolved calcium, magnesium and carbonate deposited from seawater",
+   "value": 700.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "A23 x A24"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "U1",
+   "asset": "fc2m-yard",
+   "direction": "inflow",
+   "system": "materials",
+   "quantity": "Upstream extraction behind imported materials",
+   "unit": "t/year",
+   "reason": "Outside the boundary; no life-cycle data."
+  },
+  {
+   "id": "U2",
+   "asset": "fc2m-bio",
+   "direction": "outflow",
+   "system": "materials",
+   "quantity": "Hydrogen and chlorine species released at electrodes",
+   "unit": "t/year",
+   "reason": "Not estimated."
+  },
+  {
+   "id": "U3",
+   "asset": "fc2m-hull",
+   "direction": "outflow",
+   "system": "materials",
+   "quantity": "Corrosion and abrasion losses to the sea",
+   "unit": "t/year",
+   "reason": "Not estimated; assumed inside the replacement rate."
+  },
+  {
+   "id": "U4",
+   "asset": "fc2m-reg",
+   "direction": "inflow",
+   "system": "energy",
+   "quantity": "Electricity for the passport registry servers",
+   "unit": "MWh/year",
+   "reason": "Negligible and not estimated."
+  }
+ ],
+ "schemaLimitations": [
+  "The registry is a digital asset with no material flow, so it appears only as a contained twin; its coverage KPI is in ledger.json.",
+  "Origin class (recycled, bio-based, virgin) is expressed as separate flow records between the same two twins; material composition cannot be attached to a record.",
+  "Replacement rates and capacities are in ledger.json because the schema has no fields for them."
+ ],
+ "kpis": [
+  {
+   "id": "M1",
+   "name": "Virgin non-renewable share of material inputs",
+   "value": 9.7,
+   "target": "<= 10",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Inputs = construction replacement + durables + packaging"
+  },
+  {
+   "id": "M2",
+   "name": "Material created from seawater / virgin non-renewable material consumed",
+   "value": 1.1,
+   "target": ">= 1.0",
+   "unit": "-",
+   "status": "PASS",
+   "note": "Net-positive headline; rests on assumed accretion rate (break-even 18.2 kg/m2/yr)"
+  },
+  {
+   "id": "M3",
+   "name": "Residual sent to thermal treatment as share of inputs",
+   "value": 5.7,
+   "target": "<= 6",
+   "unit": "%",
+   "status": "PASS",
+   "note": "No landfill of bulk materials"
+  },
+  {
+   "id": "M4",
+   "name": "Construction inputs met by reuse + remanufacture on the platform",
+   "value": 54.1,
+   "target": ">= 50",
+   "unit": "%",
+   "status": "PASS",
+   "note": "High-value retention"
+  },
+  {
+   "id": "M5",
+   "name": "Inputs met by on-platform loops (reuse, remanufacture, repair)",
+   "value": 38.8,
+   "target": "report",
+   "unit": "%",
+   "status": "REPORTED",
+   "note": "Rest is imported, mostly recycled-content or bio-based"
+  },
+  {
+   "id": "M6",
+   "name": "Net change in material stock on the platform",
+   "value": 600.0,
+   "target": ">= 0",
+   "unit": "t/yr",
+   "status": "PASS",
+   "note": "In-use stocks constant; bank and accreted mineral grow"
+  },
+  {
+   "id": "M7",
+   "name": "Stock covered by material passports",
+   "value": 100,
+   "target": "= 100",
+   "unit": "% of mass",
+   "status": "PASS",
+   "note": "Design requirement on the registry; not a modelled result"
+  },
+  {
+   "id": "M8",
+   "name": "Material inputs per person",
+   "value": 550.0,
+   "target": "report",
+   "unit": "kg/person/yr",
+   "status": "REPORTED",
+   "note": "Excludes food, water, fuels"
+  },
+  {
+   "id": "M9",
+   "name": "Electricity dependency",
+   "value": 1662.0,
+   "target": "report",
+   "unit": "MWh/yr",
+   "status": "REPORTED",
+   "note": "Accretion arrays 1,225 MWh"
+  }
+ ],
+ "assetBalances": [
+  {
+   "twin": "yard",
+   "group": "materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "bio",
+   "group": "materials",
+   "inflow": 700.0,
+   "outflow": 200.0,
+   "dstock": 500.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dock",
+   "group": "materials",
+   "inflow": 6169.2,
+   "outflow": 6169.2,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "resfab",
+   "group": "materials",
+   "inflow": 2430.0,
+   "outflow": 2430.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "comfab",
+   "group": "materials",
+   "inflow": 777.5999999999999,
+   "outflow": 777.5999999999999,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "hull",
+   "group": "materials",
+   "inflow": 327.6,
+   "outflow": 327.6,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "infra",
+   "group": "materials",
+   "inflow": 400.0,
+   "outflow": 400.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "goods",
+   "group": "materials",
+   "inflow": 2666.0,
+   "outflow": 2666.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bank",
+   "group": "materials",
+   "inflow": 3935.2,
+   "outflow": 3835.2000000000003,
+   "dstock": 100.0,
+   "residual": -4.547473508864641e-13,
+   "status": "balanced"
+  },
+  {
+   "twin": "hub",
+   "group": "materials",
+   "inflow": 1939.7703999999999,
+   "outflow": 1939.7703999999999,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mrf",
+   "group": "materials",
+   "inflow": 1226.0,
+   "outflow": 1226.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "rcy",
+   "group": "materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "therm",
+   "group": "materials",
+   "status": "dependency asset - internal process not modelled"
+  }
+ ],
+ "boundaryBalances": [
+  {
+   "group": "materials",
+   "inflow": 4541.634120000001,
+   "outflow": 3941.63412,
+   "dstock": 600.0,
+   "residual": 4.547473508864641e-13,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Mainland materials yard > Materials dock: Recycled-content inputs",
+     "value": 1961.4309200000002,
+     "system": "materials"
+    },
+    {
+     "item": "Mainland materials yard > Materials dock: Bio-based inputs",
+     "value": 940.128,
+     "system": "materials"
+    },
+    {
+     "item": "Mineral-accretion arrays: Minerals from seawater",
+     "value": 700.0,
+     "system": "materials"
+    },
+    {
+     "item": "Mainland materials yard > Materials dock: Virgin non-renewable inputs",
+     "value": 637.6752,
+     "system": "materials"
+    },
+    {
+     "item": "Mainland materials yard > Materials dock: Refurbished goods",
+     "value": 302.4,
+     "system": "materials"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Material bank > Mainland recyclers: Recycling export",
+     "value": 1564.5896000000002,
+     "system": "materials"
+    },
+    {
+     "item": "Sorting plant > Mainland recyclers: Recyclable bales",
+     "value": 1103.4,
+     "system": "materials"
+    },
+    {
+     "item": "Repair & reman hub > Mainland recyclers: Recycling export",
+     "value": 900.0,
+     "system": "materials"
+    },
+    {
+     "item": "Repair & reman hub > Residual waste gasifier: Residue",
+     "value": 132.98852,
+     "system": "materials"
+    },
+    {
+     "item": "Sorting plant > Residual waste gasifier: Residue",
+     "value": 122.60000000000001,
+     "system": "materials"
+    },
+    {
+     "item": "Material bank > Residual waste gasifier: Residue",
+     "value": 118.05599999999998,
+     "system": "materials"
+    }
+   ]
+  }
+ ],
+ "spatialChecks": [
+  {
+   "item": "Electrified mesh under hull and on breakwater",
+   "required": "35,000",
+   "available": "63,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Available = hull underside; competes with intakes, moorings and inspection access."
+  },
+  {
+   "item": "Material bank yard and store",
+   "required": "1,500",
+   "available": "2,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "700 t inventory at about 0.5 t/m2; hull service floor assumed."
+  },
+  {
+   "item": "Repair and remanufacturing hub",
+   "required": "1,200",
+   "available": "1,500",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Workshops at deck level in the commercial floor area."
+  },
+  {
+   "item": "Materials dock and barge berth",
+   "required": "800",
+   "available": "1,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "74 t/week inbound and 69 t/week outbound."
+  }
+ ],
+ "socioEconomicEnvironmental": [
+  {
+   "aspect": "Economic",
+   "finding": "Indicative capital cost about 14 M$ (A29). Reuse and remanufacture replace purchases of about 2,560 t/yr; labour for careful deconstruction is the main operating cost. No cost model built.",
+   "status": "indicative"
+  },
+  {
+   "aspect": "Social",
+   "finding": "Repair hub and material bank give skilled local jobs and low-cost goods. Reuse rates depend on building standards (bolted, layered, tagged construction) being enforced from the first build, and on residents accepting refurbished goods.",
+   "status": "qualitative"
+  },
+  {
+   "aspect": "Environmental",
+   "finding": "Virgin non-renewable input is 638 t/yr. Accretion arrays use 1,225 MWh/yr, release hydrogen at the cathode and chlorine species at the anode (not assessed), and create reef habitat. Embodied carbon of inputs not modelled.",
+   "status": "partly assessed"
+  },
+  {
+   "aspect": "Dependence on mainland",
+   "finding": "3,568 t/yr of secondary materials and 3,204 t/yr of circular or bio-based inputs rely on mainland markets and certification.",
+   "status": "not assessed"
+  }
+ ],
+ "findings": [
+  {
+   "check": "Mass balance at every on-platform asset",
+   "result": "pass",
+   "note": "Table 4.1, including bank inventory growth and accreted-mineral stock growth."
+  },
+  {
+   "check": "Boundary mass balance",
+   "result": "pass",
+   "note": "Imports + seawater minerals = exports + residue + stock growth of 600 t (table 4.2)."
+  },
+  {
+   "check": "Virgin input and residual limits (M1, M3)",
+   "result": "pass",
+   "note": "9.7% virgin; 5.7% residual."
+  },
+  {
+   "check": "Net-positive (M2)",
+   "result": "pass (assumption-dependent)",
+   "note": "Ratio 1.10; fails if accretion is below 18.2 kg/m2/yr or reuse targets are missed."
+  },
+  {
+   "check": "Mineral accretion rate, strength and energy",
+   "result": "untested",
+   "note": "Taken from reported ranges for electro-accretion; no trial, no structural test of harvested panels."
+  },
+  {
+   "check": "Reuse and remanufacturing rates",
+   "result": "untested",
+   "note": "Design targets, not observed rates; depend on demountable construction."
+  },
+  {
+   "check": "Construction-phase materials",
+   "result": "not modelled",
+   "note": "The initial build (about 560,000 t) is outside this operating-year balance."
+  },
+  {
+   "check": "Spatial fit on the platform",
+   "result": "pass",
+   "note": "Table 4.3."
+  },
+  {
+   "check": "Azure Digital Twins import",
+   "result": "not performed",
+   "note": "Structure checked locally only."
+  }
+ ],
+ "exportStructureChecks": [
+  {
+   "check": "JSON round-trip of graph.json",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "unique twin IDs",
+   "result": "pass",
+   "detail": "17 twins"
+  },
+  {
+   "check": "unique relationship IDs",
+   "result": "pass",
+   "detail": "42 relationships"
+  },
+  {
+   "check": "every twin references a bundled model ID",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "relationship endpoints exist",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "stock and flow IDs unique across graph",
+   "result": "pass",
+   "detail": "7 stocks, 31 flows"
+  },
+  {
+   "check": "map keys are valid DTDL map keys",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "finite numeric values and declared map-entry fields only",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "displayName <= 30 characters",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "exactly one boundary twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundary stockIds/flowIds reference existing IDs",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundarySystemDefinition entry per requested system",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundedBy link from the site twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "no containment cycles",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundaryExchange targets are on-site assets",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "graph values agree with ledger values",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "importStatus": "Checked locally only (structure, IDs, units, balances). Not validated with the official DTDL parser and not imported into an Azure Digital Twins instance."
+}

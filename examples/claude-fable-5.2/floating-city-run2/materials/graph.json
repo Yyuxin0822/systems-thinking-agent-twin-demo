@@ -1,0 +1,1146 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "fc2m-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+    "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2m_s_hull_mass": true,
+     "fc2m_s_resfab_mass": true,
+     "fc2m_s_comfab_mass": true,
+     "fc2m_s_infra_mass": true,
+     "fc2m_s_goods_mass": true,
+     "fc2m_s_bank_inv": true,
+     "fc2m_s_bio_mass": true
+    },
+    "flowIds": {
+     "fc2m_f_yard_dock_sec": true,
+     "fc2m_f_yard_dock_reman": true,
+     "fc2m_f_yard_dock_bio": true,
+     "fc2m_f_yard_dock_vir": true,
+     "fc2m_f_bio_dock": true,
+     "fc2m_f_bank_dock": true,
+     "fc2m_f_hub_dock": true,
+     "fc2m_f_dock_resfab": true,
+     "fc2m_f_resfab_bank": true,
+     "fc2m_f_dock_comfab": true,
+     "fc2m_f_comfab_bank": true,
+     "fc2m_f_dock_hull": true,
+     "fc2m_f_hull_bank": true,
+     "fc2m_f_dock_infra": true,
+     "fc2m_f_infra_bank": true,
+     "fc2m_f_dock_goods_dur": true,
+     "fc2m_f_dock_goods_pk": true,
+     "fc2m_f_goods_hub": true,
+     "fc2m_f_hub_goods": true,
+     "fc2m_f_goods_mrf": true,
+     "fc2m_f_bank_hub": true,
+     "fc2m_f_bank_rcy": true,
+     "fc2m_f_bank_therm": true,
+     "fc2m_f_hub_rcy": true,
+     "fc2m_f_hub_therm": true,
+     "fc2m_f_mrf_rcy": true,
+     "fc2m_f_mrf_therm": true,
+     "fc2m_f_esub_bio_e": true,
+     "fc2m_f_esub_hub_e": true,
+     "fc2m_f_esub_bank_e": true,
+     "fc2m_f_esub_mrf_e": true
+    },
+    "boundarySystemDefinition": {
+     "materials": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "fc2m-platform",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platform (6.3 ha)",
+    "displayName": "City platform",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2m-yard",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mainland materials consolidation yard (by barge)",
+    "displayName": "Mainland materials yard",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2m-bio",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mineral-accretion mesh arrays under hull and on breakwater",
+    "displayName": "Mineral-accretion arrays",
+    "system": "materials",
+    "stock": {
+     "fc2m_s_bio_mass": {
+      "quantityName": "Accreted mineral on mesh arrays",
+      "displayName": "Accreted mineral",
+      "opening": 1000.0,
+      "closing": 1500.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2m-dock",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Materials logistics dock and consolidation centre",
+    "displayName": "Materials dock",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2m-reg",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Material passport registry (digital platform)",
+    "displayName": "Material passport registry",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2m-resfab",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Residential building fabric (demountable, 360,000 m2)",
+    "displayName": "Residential building fabric",
+    "system": "materials",
+    "stock": {
+     "fc2m_s_resfab_mass": {
+      "quantityName": "Materials in residential building fabric",
+      "displayName": "Residential fabric stock",
+      "opening": 270000.0,
+      "closing": 270000.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2m-comfab",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Commercial and civic building fabric (96,000 m2)",
+    "displayName": "Commercial building fabric",
+    "system": "materials",
+    "stock": {
+     "fc2m_s_comfab_mass": {
+      "quantityName": "Materials in commercial building fabric",
+      "displayName": "Commercial fabric stock",
+      "opening": 86400.0,
+      "closing": 86400.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2m-hull",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Hull and deck modules",
+    "displayName": "Hull & deck modules",
+    "system": "materials",
+    "stock": {
+     "fc2m_s_hull_mass": {
+      "quantityName": "Materials in hull and deck modules",
+      "displayName": "Hull material stock",
+      "opening": 163800.0,
+      "closing": 163800.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2m-infra",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Utility plant, networks and public-realm fit-out",
+    "displayName": "Plant, networks & fit-out",
+    "system": "materials",
+    "stock": {
+     "fc2m_s_infra_mass": {
+      "quantityName": "Materials in plant, networks and fit-out",
+      "displayName": "Plant & fit-out stock",
+      "opening": 20000.0,
+      "closing": 20000.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2m-goods",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Goods in use in homes and businesses",
+    "displayName": "Goods in use",
+    "system": "materials",
+    "stock": {
+     "fc2m_s_goods_mass": {
+      "quantityName": "Durable goods in use",
+      "displayName": "Durable goods stock",
+      "opening": 18000.0,
+      "closing": 18000.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2m-bank",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Deconstruction yard and material bank",
+    "displayName": "Material bank",
+    "system": "materials",
+    "stock": {
+     "fc2m_s_bank_inv": {
+      "quantityName": "Recovered components held in material bank",
+      "displayName": "Material bank inventory",
+      "opening": 600.0,
+      "closing": 700.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2m-hub",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Repair and remanufacturing hub",
+    "displayName": "Repair & reman hub",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2m-mrf",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Dry recyclables sorting plant",
+    "displayName": "Sorting plant",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2m-rcy",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland recyclers and reprocessors (by barge)",
+    "displayName": "Mainland recyclers",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2m-therm",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Residual waste gasifier (waste model)",
+    "displayName": "Residual waste gasifier",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2m-esub",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "City microgrid substation (energy model)",
+    "displayName": "Microgrid substation",
+    "system": "energy"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "fc2m-bounded-platform",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-bio",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-bio",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-dock",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-dock",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-reg",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-reg",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-resfab",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-resfab",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-comfab",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-comfab",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-hull",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-hull",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-infra",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-infra",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-goods",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-goods",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-bank",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-bank",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-hub",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-hub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-mrf",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-mrf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-therm",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-therm",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-contains-platform-esub",
+    "$sourceId": "fc2m-platform",
+    "$targetId": "fc2m-esub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2m-flow-yard-dock-materials",
+    "$sourceId": "fc2m-yard",
+    "$targetId": "fc2m-dock",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland materials consolidation yard (by barge) to Materials logistics dock and consolidation centre (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_yard_dock_sec": {
+      "quantityName": "Recycled-content materials, goods and packaging",
+      "displayName": "Recycled-content inputs",
+      "value": 1961.4309200000002,
+      "unit": "t/year"
+     },
+     "fc2m_f_yard_dock_reman": {
+      "quantityName": "Refurbished and remanufactured goods",
+      "displayName": "Refurbished goods",
+      "value": 302.4,
+      "unit": "t/year"
+     },
+     "fc2m_f_yard_dock_bio": {
+      "quantityName": "Bio-based renewable materials and goods",
+      "displayName": "Bio-based inputs",
+      "value": 940.128,
+      "unit": "t/year"
+     },
+     "fc2m_f_yard_dock_vir": {
+      "quantityName": "Virgin non-renewable materials and goods",
+      "displayName": "Virgin non-renewable inputs",
+      "value": 637.6752,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-bio-dock-materials",
+    "$sourceId": "fc2m-bio",
+    "$targetId": "fc2m-dock",
+    "$relationshipName": "flowsTo",
+    "name": "Mineral-accretion mesh arrays under hull and on breakwater to Materials logistics dock and consolidation centre (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_bio_dock": {
+      "quantityName": "Harvested accreted-mineral panels and aggregate",
+      "displayName": "Accreted mineral products",
+      "value": 200.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-bank-dock-materials",
+    "$sourceId": "fc2m-bank",
+    "$targetId": "fc2m-dock",
+    "$relationshipName": "flowsTo",
+    "name": "Deconstruction yard and material bank to Materials logistics dock and consolidation centre (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_bank_dock": {
+      "quantityName": "Components issued for direct reuse",
+      "displayName": "Reused components",
+      "value": 1652.7839999999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-hub-dock-materials",
+    "$sourceId": "fc2m-hub",
+    "$targetId": "fc2m-dock",
+    "$relationshipName": "flowsTo",
+    "name": "Repair and remanufacturing hub to Materials logistics dock and consolidation centre (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_hub_dock": {
+      "quantityName": "Remanufactured components",
+      "displayName": "Remanufactured components",
+      "value": 474.78188,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-dock-resfab-materials",
+    "$sourceId": "fc2m-dock",
+    "$targetId": "fc2m-resfab",
+    "$relationshipName": "flowsTo",
+    "name": "Materials logistics dock and consolidation centre to Residential building fabric (demountable, 360,000 m2) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_dock_resfab": {
+      "quantityName": "Maintenance and refurbishment materials installed",
+      "displayName": "Materials installed",
+      "value": 2430.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-resfab-bank-materials",
+    "$sourceId": "fc2m-resfab",
+    "$targetId": "fc2m-bank",
+    "$relationshipName": "flowsTo",
+    "name": "Residential building fabric (demountable, 360,000 m2) to Deconstruction yard and material bank (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_resfab_bank": {
+      "quantityName": "Components and materials removed",
+      "displayName": "Materials removed",
+      "value": 2430.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-dock-comfab-materials",
+    "$sourceId": "fc2m-dock",
+    "$targetId": "fc2m-comfab",
+    "$relationshipName": "flowsTo",
+    "name": "Materials logistics dock and consolidation centre to Commercial and civic building fabric (96,000 m2) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_dock_comfab": {
+      "quantityName": "Maintenance and refurbishment materials installed",
+      "displayName": "Materials installed",
+      "value": 777.5999999999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-comfab-bank-materials",
+    "$sourceId": "fc2m-comfab",
+    "$targetId": "fc2m-bank",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic building fabric (96,000 m2) to Deconstruction yard and material bank (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_comfab_bank": {
+      "quantityName": "Components and materials removed",
+      "displayName": "Materials removed",
+      "value": 777.5999999999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-dock-hull-materials",
+    "$sourceId": "fc2m-dock",
+    "$targetId": "fc2m-hull",
+    "$relationshipName": "flowsTo",
+    "name": "Materials logistics dock and consolidation centre to Hull and deck modules (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_dock_hull": {
+      "quantityName": "Maintenance and refurbishment materials installed",
+      "displayName": "Materials installed",
+      "value": 327.6,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-hull-bank-materials",
+    "$sourceId": "fc2m-hull",
+    "$targetId": "fc2m-bank",
+    "$relationshipName": "flowsTo",
+    "name": "Hull and deck modules to Deconstruction yard and material bank (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_hull_bank": {
+      "quantityName": "Components and materials removed",
+      "displayName": "Materials removed",
+      "value": 327.6,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-dock-infra-materials",
+    "$sourceId": "fc2m-dock",
+    "$targetId": "fc2m-infra",
+    "$relationshipName": "flowsTo",
+    "name": "Materials logistics dock and consolidation centre to Utility plant, networks and public-realm fit-out (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_dock_infra": {
+      "quantityName": "Maintenance and refurbishment materials installed",
+      "displayName": "Materials installed",
+      "value": 400.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-infra-bank-materials",
+    "$sourceId": "fc2m-infra",
+    "$targetId": "fc2m-bank",
+    "$relationshipName": "flowsTo",
+    "name": "Utility plant, networks and public-realm fit-out to Deconstruction yard and material bank (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_infra_bank": {
+      "quantityName": "Components and materials removed",
+      "displayName": "Materials removed",
+      "value": 400.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-dock-goods-materials",
+    "$sourceId": "fc2m-dock",
+    "$targetId": "fc2m-goods",
+    "$relationshipName": "flowsTo",
+    "name": "Materials logistics dock and consolidation centre to Goods in use in homes and businesses (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_dock_goods_dur": {
+      "quantityName": "New and refurbished durable goods",
+      "displayName": "Durable goods",
+      "value": 1008.0,
+      "unit": "t/year"
+     },
+     "fc2m_f_dock_goods_pk": {
+      "quantityName": "Packaging and short-lived goods",
+      "displayName": "Packaging & short-lived",
+      "value": 1226.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-goods-hub-materials",
+    "$sourceId": "fc2m-goods",
+    "$targetId": "fc2m-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Goods in use in homes and businesses to Repair and remanufacturing hub (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_goods_hub": {
+      "quantityName": "Discarded durable goods",
+      "displayName": "Discarded durables",
+      "value": 1440.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-hub-goods-materials",
+    "$sourceId": "fc2m-hub",
+    "$targetId": "fc2m-goods",
+    "$relationshipName": "flowsTo",
+    "name": "Repair and remanufacturing hub to Goods in use in homes and businesses (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_hub_goods": {
+      "quantityName": "Repaired goods returned to use",
+      "displayName": "Repaired goods",
+      "value": 432.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-goods-mrf-materials",
+    "$sourceId": "fc2m-goods",
+    "$targetId": "fc2m-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "Goods in use in homes and businesses to Dry recyclables sorting plant (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_goods_mrf": {
+      "quantityName": "Used packaging and short-lived goods",
+      "displayName": "Used packaging",
+      "value": 1226.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-bank-hub-materials",
+    "$sourceId": "fc2m-bank",
+    "$targetId": "fc2m-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Deconstruction yard and material bank to Repair and remanufacturing hub (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_bank_hub": {
+      "quantityName": "Components for remanufacture",
+      "displayName": "Components to reman",
+      "value": 499.7704,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-bank-rcy-materials",
+    "$sourceId": "fc2m-bank",
+    "$targetId": "fc2m-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Deconstruction yard and material bank to Mainland recyclers and reprocessors (by barge) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_bank_rcy": {
+      "quantityName": "Sorted materials for recycling",
+      "displayName": "Recycling export",
+      "value": 1564.5896000000002,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-bank-therm-materials",
+    "$sourceId": "fc2m-bank",
+    "$targetId": "fc2m-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Deconstruction yard and material bank to Residual waste gasifier (waste model) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_bank_therm": {
+      "quantityName": "Non-recoverable deconstruction residue",
+      "displayName": "Residue",
+      "value": 118.05599999999998,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-hub-rcy-materials",
+    "$sourceId": "fc2m-hub",
+    "$targetId": "fc2m-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Repair and remanufacturing hub to Mainland recyclers and reprocessors (by barge) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_hub_rcy": {
+      "quantityName": "Goods and parts for recycling",
+      "displayName": "Recycling export",
+      "value": 900.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-hub-therm-materials",
+    "$sourceId": "fc2m-hub",
+    "$targetId": "fc2m-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Repair and remanufacturing hub to Residual waste gasifier (waste model) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_hub_therm": {
+      "quantityName": "Non-recoverable workshop residue",
+      "displayName": "Residue",
+      "value": 132.98852,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-mrf-rcy-materials",
+    "$sourceId": "fc2m-mrf",
+    "$targetId": "fc2m-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Dry recyclables sorting plant to Mainland recyclers and reprocessors (by barge) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_mrf_rcy": {
+      "quantityName": "Baled packaging materials",
+      "displayName": "Recyclable bales",
+      "value": 1103.4,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-mrf-therm-materials",
+    "$sourceId": "fc2m-mrf",
+    "$targetId": "fc2m-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Dry recyclables sorting plant to Residual waste gasifier (waste model) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2m_f_mrf_therm": {
+      "quantityName": "Sorting residue",
+      "displayName": "Residue",
+      "value": 122.60000000000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-esub-bio-energy",
+    "$sourceId": "fc2m-esub",
+    "$targetId": "fc2m-bio",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Mineral-accretion mesh arrays under hull and on breakwater (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2m_f_esub_bio_e": {
+      "quantityName": "Electricity to mineral-accretion arrays",
+      "displayName": "Electricity",
+      "value": 1225.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-esub-hub-energy",
+    "$sourceId": "fc2m-esub",
+    "$targetId": "fc2m-hub",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Repair and remanufacturing hub (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2m_f_esub_hub_e": {
+      "quantityName": "Electricity to repair and remanufacturing hub",
+      "displayName": "Electricity",
+      "value": 300.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-esub-bank-energy",
+    "$sourceId": "fc2m-esub",
+    "$targetId": "fc2m-bank",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Deconstruction yard and material bank (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2m_f_esub_bank_e": {
+      "quantityName": "Electricity to material bank",
+      "displayName": "Electricity",
+      "value": 100.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-flow-esub-mrf-energy",
+    "$sourceId": "fc2m-esub",
+    "$targetId": "fc2m-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Dry recyclables sorting plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2m_f_esub_mrf_e": {
+      "quantityName": "Electricity to sorting plant",
+      "displayName": "Electricity",
+      "value": 36.78,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2m-x-bio_sea",
+    "$sourceId": "fc2m-boundary",
+    "$targetId": "fc2m-bio",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "materials",
+    "quantityName": "Dissolved calcium, magnesium and carbonate deposited from seawater",
+    "displayName": "Minerals from seawater",
+    "value": 700.0,
+    "unit": "t/year"
+   }
+  ]
+ }
+}
