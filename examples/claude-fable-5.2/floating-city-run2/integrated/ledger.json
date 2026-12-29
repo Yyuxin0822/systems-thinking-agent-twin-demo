@@ -1,0 +1,5866 @@
+{
+ "design": "Floating city - integrated energy, water, waste, food and materials design",
+ "idPrefix": "fc2i",
+ "boundary": {
+  "id": "fc2i-boundary",
+  "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+  "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+  "requestedSystems": {
+   "energy": {
+    "flowUnit": "MWh/year",
+    "stockUnit": "MWh",
+    "flowToStockFactor": 1.0
+   },
+   "water": {
+    "flowUnit": "m3/year",
+    "stockUnit": "m3",
+    "flowToStockFactor": 1.0
+   },
+   "waste": {
+    "flowUnit": "t/year",
+    "stockUnit": "t",
+    "flowToStockFactor": 1.0
+   },
+   "food": {
+    "flowUnit": "t/year",
+    "stockUnit": "t",
+    "flowToStockFactor": 1.0
+   },
+   "materials": {
+    "flowUnit": "t/year",
+    "stockUnit": "t",
+    "flowToStockFactor": 1.0
+   }
+  }
+ },
+ "systemUnits": {
+  "protein": {
+   "flowUnit": "t protein/year",
+   "stockUnit": "t protein",
+   "flowToStockFactor": 1.0
+  },
+  "foodenergy": {
+   "flowUnit": "Gcal/year",
+   "stockUnit": "Gcal",
+   "flowToStockFactor": 1.0
+  },
+  "nitrogen": {
+   "flowUnit": "t N/year",
+   "stockUnit": "t N",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "closureGroups": [
+  {
+   "group": "energy",
+   "factorsToCommonUnit": {
+    "energy": 1.0
+   }
+  },
+  {
+   "group": "water + waste + food + materials",
+   "factorsToCommonUnit": {
+    "water": 1.0,
+    "waste": 1.0,
+    "food": 1.0,
+    "materials": 1.0
+   }
+  }
+ ],
+ "assets": {
+  "fc2i-platform": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "The site. Container only; no stocks or flows attached."
+  },
+  "fc2i-wind": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Two turbines 1.5 km away on the city sea lease."
+  },
+  "fc2i-fpv": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "About 10 ha of floating PV in the lee of the platform."
+  },
+  "fc2i-grid": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Takes surplus electricity and supplies during calm, cloudy spells."
+  },
+  "fc2i-main": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Receives surplus purified water."
+  },
+  "fc2i-imp": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Staples, pulses, oils, fruit, eggs/dairy and the balance of vegetables and fish."
+  },
+  "fc2i-lease": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "City-operated mussel and oyster longlines about 1 km away; unfed filter feeders; removes nitrogen from the bay."
+  },
+  "fc2i-swf": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Seaweed between shellfish lines."
+  },
+  "fc2i-mkt": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Buys exported shellfish meat and seaweed."
+  },
+  "fc2i-yard": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Recycled-content, refurbished, bio-based and virgin materials and goods by barge."
+  },
+  "fc2i-rcy": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Take bales, glass, e-waste, sorted deconstruction materials and slag."
+  },
+  "fc2i-lime": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Take crushed shell for lime, grit and aggregate."
+  },
+  "fc2i-farm": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Take surplus compost and recovered fertiliser."
+  },
+  "fc2i-haz": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Only disposal route: gas-cleaning residue and hazardous household waste."
+  },
+  "fc2i-skim": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Collect floating litter from the bay and land it at the platform."
+  },
+  "fc2i-pvroof": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "3.0 MWp on roofs not used by greenhouses."
+  },
+  "fc2i-pvcan": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "10,395 m2 over promenades and hard deck."
+  },
+  "fc2i-pvfac": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "20,000 m2 on upper facades."
+  },
+  "fc2i-hub": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Connects all generators, storage, loads and the mainland cable."
+  },
+  "fc2i-bess": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "LFP battery, 60 MWh / 15 MW."
+  },
+  "fc2i-dcp": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Heat-recovery chillers with seawater condensers; cools buildings and the vertical farm; its seawater return dilutes the brine outfall."
+  },
+  "fc2i-tes": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Shifts 20 % of building cooling."
+  },
+  "fc2i-dhw": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Lifts chiller condenser heat and takes biogas-engine heat for the hot-water loop."
+  },
+  "fc2i-chp": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Burns digester biogas for electricity and heat."
+  },
+  "fc2i-therm": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Treats non-recyclable residue from buildings, sorting, depot and material bank; slag to aggregate."
+  },
+  "fc2i-roofs": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "All roofs (PV, greenhouse and plain) drain to 6,000 m3 of cisterns."
+  },
+  "fc2i-decks": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Green infrastructure: filters runoff to the reclaimed tank, receives irrigation and compost, yields green waste."
+  },
+  "fc2i-swro": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Two trains with energy recovery."
+  },
+  "fc2i-pot": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Blends rain, purified recycled water and desalinated water; supplies buildings and all food uses."
+  },
+  "fc2i-rec": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Toilets, laundry, irrigation, washdown."
+  },
+  "fc2i-awp": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "UF + RO + UV-AOP; drinking-grade product for blend and export."
+  },
+  "fc2i-gw": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Treats greywater and food-hub wash water."
+  },
+  "fc2i-bw": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Treats blackwater, farm drains, fish-farm effluent, seafood-processing water and digestate liquor; recovers nitrogen as fertiliser."
+  },
+  "fc2i-dew": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Centrate back to the bioreactor; cake to the digesters."
+  },
+  "fc2i-wet": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Green infrastructure: polishes effluent before purification; habitat and amenity."
+  },
+  "fc2i-out": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Discharges brine and concentrate blended with cooling seawater."
+  },
+  "fc2i-res": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Homes: use electricity, cooling, hot water, water, food, goods; hold building-fabric and goods stocks; produce wastewater and sorted waste."
+  },
+  "fc2i-com": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Shops, restaurants, offices, schools; same exchanges as homes."
+  },
+  "fc2i-mob": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Charging for ferries, lease workboats, litter skimmers and vehicles."
+  },
+  "fc2i-realm": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Lighting, lifts, ballast pumps, mooring winches."
+  },
+  "fc2i-pneu": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Three inlets: organics, dry recyclables, residual."
+  },
+  "fc2i-depot": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "One shared asset for the waste depot and the materials repair/remanufacturing hub: takes glass, textiles, e-waste, bulky goods and bank components."
+  },
+  "fc2i-mrf": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Sorts paper, plastics, metals and marine litter; supplies cardboard to the mushroom farm."
+  },
+  "fc2i-ad": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Digest household food waste, sludge cake, soft green waste, fish offal and sludge."
+  },
+  "fc2i-compo": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Composts digestate cake, woody green waste, insect frass and spent mushroom substrate."
+  },
+  "fc2i-gh": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Fruiting vegetables under daylight; fed with recovered nutrients."
+  },
+  "fc2i-vf": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "LED-lit leafy greens and herbs; lighting heat removed by district cooling."
+  },
+  "fc2i-proc": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Depuration, steaming, shucking, freezing; shell goes to the shell works."
+  },
+  "fc2i-mush": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Grows mushrooms on cardboard and coffee grounds."
+  },
+  "fc2i-fhub": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Receives all food, holds chilled stock and a 30-day dry reserve."
+  },
+  "fc2i-ras": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Fish fed on insect larvae and shellfish trimmings."
+  },
+  "fc2i-bsf": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Converts hub losses, commercial kitchen waste and crop residues to larvae and frass."
+  },
+  "fc2i-dock": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Barge berth and store; issues materials, goods and packaging."
+  },
+  "fc2i-bank": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Stores removed components for reuse; routes the rest."
+  },
+  "fc2i-hull": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Floating pontoons, deck plates, moorings."
+  },
+  "fc2i-infra": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Pipes, cables, plant, paving."
+  },
+  "fc2i-bio": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Electrified mesh that grows mineral armour and reef on the hull."
+  },
+  "fc2i-shellw": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Washes and crushes shellfish shell into aggregate and lime feedstock."
+  },
+  "fc2i-reg": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Digital asset: component database for the whole stock. No physical flows."
+  }
+ },
+ "assumptions": [
+  {
+   "id": "G1",
+   "text": "Platform 6.3 ha and 12,000 residents (given)",
+   "value": null,
+   "unit": "",
+   "basis": "prompt"
+  },
+  {
+   "id": "G2",
+   "text": "Setting, built form, climate and all coefficients are carried over from the five single-system designs unless listed as revised below",
+   "value": null,
+   "unit": "",
+   "basis": "assumed; see single-system reports for each coefficient"
+  },
+  {
+   "id": "R1",
+   "text": "REVISED (food-water): all farm, processing and hub water is drawn from the potable network (drinking-grade), not the reclaimed network",
+   "value": 61071.02040816326,
+   "unit": "m3/yr",
+   "basis": "integration decision for food safety; raises potable demand"
+  },
+  {
+   "id": "R2",
+   "text": "REVISED (waste-food): organic municipal waste is the kitchen waste computed by the food model (736 t/yr), not the 1,402 t/yr assumed in the waste-only design",
+   "value": 2837.84,
+   "unit": "t/yr municipal waste",
+   "basis": "removes a double count of organics; municipal waste becomes 0.65 kg/person/day"
+  },
+  {
+   "id": "R3",
+   "text": "REVISED (materials-waste): goods and packaging entering buildings equal the non-organic waste leaving them in the waste model (goods 1,314, packaging 1,226 t/yr); the materials-only design assumed 1,440 t/yr of durables with 7.5 % residue",
+   "value": 2540.0,
+   "unit": "t/yr",
+   "basis": "one consistent goods balance for both systems"
+  },
+  {
+   "id": "R4",
+   "text": "REVISED (food-materials): shellfish shell replaces most mineral accretion as the source of new material; accretion arrays cut from 35,000 to 10,000 m2 (hull armour only), shell aggregate supplies 400 t/yr of maintenance material",
+   "value": 5550.0,
+   "unit": "t shell/yr",
+   "basis": "saves about 875 MWh/yr and removes reliance on the least-proven element"
+  },
+  {
+   "id": "R5",
+   "text": "REVISED (food-energy): vertical-farm lighting heat (90 % of its electricity) is removed by the district cooling plant",
+   "value": 3240.0,
+   "unit": "MWh_th/yr",
+   "basis": "integration decision; adds chiller electricity"
+  },
+  {
+   "id": "R6",
+   "text": "REVISED (energy): the 2,400 MWh/yr utilities placeholder of the energy-only design is replaced by the modelled plant loads below; mobility raised to 1,700 MWh/yr for lease workboats and litter skimmers",
+   "value": 8904.245084611408,
+   "unit": "MWh/yr",
+   "basis": "sum of modelled loads"
+  },
+  {
+   "id": "R7",
+   "text": "REVISED (waste-energy): biogas engine heat not needed by the digesters goes to the hot-water plant; engine and gasifier electricity feed the microgrid",
+   "value": 354.93666629765505,
+   "unit": "MWh_th/yr",
+   "basis": "integration decision"
+  },
+  {
+   "id": "R8",
+   "text": "REVISED (roof allocation): roofs split into 14,000 m2 PV, 8,000 m2 greenhouses, 6,350 m2 plant/access/skylights; the energy-only design had 18,428 m2 of rooftop PV",
+   "value": 14000.0,
+   "unit": "m2 PV",
+   "basis": "resolves the PV-greenhouse roof conflict; all roofs still drain to cisterns"
+  },
+  {
+   "id": "R9",
+   "text": "REVISED (supply): floating PV raised from 8 to 13 MWp (about 10 ha of water) and the mainland cable from 15 to 20 MW to cover the added food, water and materials loads; wind (2 x 4 MW) and battery (60 MWh) unchanged",
+   "value": 13.0,
+   "unit": "MWp",
+   "basis": "sized so that the net-positive ratio stays >= 1.10"
+  }
+ ],
+ "stocks": {
+  "fc2i_s_bess_energy": {
+   "asset": "fc2i-bess",
+   "system": "energy",
+   "quantityName": "Electrical energy stored in battery",
+   "opening": 30.0,
+   "closing": 30.0,
+   "unit": "MWh",
+   "capacity": "60 MWh",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Dispatch starts and ends at 50 %"
+  },
+  "fc2i_s_tes_heat": {
+   "asset": "fc2i-tes",
+   "system": "energy",
+   "quantityName": "Heat content of tank water above 5 C datum",
+   "opening": 46.5,
+   "closing": 46.5,
+   "unit": "MWh",
+   "capacity": "93 MWh_th",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Half charged at start and end"
+  },
+  "fc2i_s_cistern": {
+   "asset": "fc2i-roofs",
+   "system": "water",
+   "quantityName": "Rainwater held in cisterns",
+   "opening": 2400.0,
+   "closing": 3000.0,
+   "unit": "m3",
+   "capacity": "6,000 m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Assumed 40 % full at start, 50 % at end"
+  },
+  "fc2i_s_potres": {
+   "asset": "fc2i-pot",
+   "system": "water",
+   "quantityName": "Treated water in potable reservoir",
+   "opening": 3600.0,
+   "closing": 3600.0,
+   "unit": "m3",
+   "capacity": "4,800 m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Enlarged 20 % for food uses; 75 % full"
+  },
+  "fc2i_s_rectank": {
+   "asset": "fc2i-rec",
+   "system": "water",
+   "quantityName": "Reclaimed water in tank",
+   "opening": 1800.0,
+   "closing": 1800.0,
+   "unit": "m3",
+   "capacity": "3,000 m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "60 % full"
+  },
+  "fc2i_s_wetvol": {
+   "asset": "fc2i-wet",
+   "system": "water",
+   "quantityName": "Water standing in wetland basins",
+   "opening": 3600.0,
+   "closing": 3600.0,
+   "unit": "m3",
+   "capacity": "3,600 m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "0.6 m depth"
+  },
+  "fc2i_s_ad_contents": {
+   "asset": "fc2i-ad",
+   "system": "waste",
+   "quantityName": "Substrate held in digesters",
+   "opening": 220.0,
+   "closing": 220.0,
+   "unit": "t",
+   "capacity": "400 m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Steady state"
+  },
+  "fc2i_s_compost_batch": {
+   "asset": "fc2i-compo",
+   "system": "waste",
+   "quantityName": "Material in composter and maturation bays",
+   "opening": 150.0,
+   "closing": 150.0,
+   "unit": "t",
+   "capacity": "200 t",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "About 8 weeks of input"
+  },
+  "fc2i_s_depot_goods": {
+   "asset": "fc2i-depot",
+   "system": "waste",
+   "quantityName": "Goods held for repair and resale",
+   "opening": 40.0,
+   "closing": 50.0,
+   "unit": "t",
+   "capacity": "80 t",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Assumed build-up"
+  },
+  "fc2i_s_hub_store": {
+   "asset": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Food in cold store and dry reserve",
+   "opening": 317.59999999999997,
+   "closing": 317.59999999999997,
+   "unit": "t",
+   "capacity": "450 t",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "10 days chilled + 30-day dry reserve"
+  },
+  "fc2i_s_ras_fish": {
+   "asset": "fc2i-ras",
+   "system": "food",
+   "quantityName": "Live fish in tanks",
+   "opening": 20.0,
+   "closing": 20.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Steady state"
+  },
+  "fc2i_s_vf_crop": {
+   "asset": "fc2i-vf",
+   "system": "food",
+   "quantityName": "Standing crop in vertical farm",
+   "opening": 15.0,
+   "closing": 15.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Steady state"
+  },
+  "fc2i_s_lease_crop": {
+   "asset": "fc2i-lease",
+   "system": "food",
+   "quantityName": "Shellfish on the lines",
+   "opening": 6660.0,
+   "closing": 6660.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": false,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "0.6 x annual harvest; outside boundary"
+  },
+  "fc2i_s_res_fabric": {
+   "asset": "fc2i-res",
+   "system": "materials",
+   "quantityName": "Materials in residential building fabric",
+   "opening": 270000.0,
+   "closing": 270000.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Replacement equals removal"
+  },
+  "fc2i_s_res_goods": {
+   "asset": "fc2i-res",
+   "system": "materials",
+   "quantityName": "Durable goods in homes",
+   "opening": 13500.0,
+   "closing": 13500.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Constant"
+  },
+  "fc2i_s_com_fabric": {
+   "asset": "fc2i-com",
+   "system": "materials",
+   "quantityName": "Materials in commercial building fabric",
+   "opening": 86400.0,
+   "closing": 86400.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Replacement equals removal"
+  },
+  "fc2i_s_com_goods": {
+   "asset": "fc2i-com",
+   "system": "materials",
+   "quantityName": "Durable goods in commercial buildings",
+   "opening": 4500.0,
+   "closing": 4500.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Constant"
+  },
+  "fc2i_s_hull_mass": {
+   "asset": "fc2i-hull",
+   "system": "materials",
+   "quantityName": "Materials in hull and deck modules",
+   "opening": 163800.0,
+   "closing": 163800.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Replacement equals removal"
+  },
+  "fc2i_s_infra_mass": {
+   "asset": "fc2i-infra",
+   "system": "materials",
+   "quantityName": "Materials in plant, networks and fit-out",
+   "opening": 20000.0,
+   "closing": 20000.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Replacement equals removal"
+  },
+  "fc2i_s_bank_inv": {
+   "asset": "fc2i-bank",
+   "system": "materials",
+   "quantityName": "Recovered components in material bank",
+   "opening": 600.0,
+   "closing": 700.0,
+   "unit": "t",
+   "capacity": "1,200 t",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Assumed growth"
+  },
+  "fc2i_s_bio_mass": {
+   "asset": "fc2i-bio",
+   "system": "materials",
+   "quantityName": "Accreted mineral on hull mesh",
+   "opening": 300.0,
+   "closing": 500.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Grows by accretion; no harvest"
+  }
+ },
+ "flows": {
+  "fc2i_f_wind_hub": {
+   "source": "fc2i-wind",
+   "target": "fc2i-hub",
+   "system": "energy",
+   "quantityName": "Electricity from offshore wind",
+   "value": 24724.224,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "capacity x yield less cable loss"
+  },
+  "fc2i_f_fpv_hub": {
+   "source": "fc2i-fpv",
+   "target": "fc2i-hub",
+   "system": "energy",
+   "quantityName": "Electricity from floating PV",
+   "value": 16646.5,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "capacity x yield less cable loss"
+  },
+  "fc2i_f_pvroof_hub": {
+   "source": "fc2i-pvroof",
+   "target": "fc2i-hub",
+   "system": "energy",
+   "quantityName": "Electricity from rooftop PV",
+   "value": 4063.5,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "see calculations.md"
+  },
+  "fc2i_f_pvcan_hub": {
+   "source": "fc2i-pvcan",
+   "target": "fc2i-hub",
+   "system": "energy",
+   "quantityName": "Electricity from PV canopies",
+   "value": 2765.07,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "see calculations.md"
+  },
+  "fc2i_f_pvfac_hub": {
+   "source": "fc2i-pvfac",
+   "target": "fc2i-hub",
+   "system": "energy",
+   "quantityName": "Electricity from facade BIPV",
+   "value": 2100.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "see calculations.md"
+  },
+  "fc2i_f_chp_hub": {
+   "source": "fc2i-chp",
+   "target": "fc2i-hub",
+   "system": "energy",
+   "quantityName": "Electricity from biogas engine",
+   "value": 428.1775656924093,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "see calculations.md"
+  },
+  "fc2i_f_therm_hub": {
+   "source": "fc2i-therm",
+   "target": "fc2i-hub",
+   "system": "energy",
+   "quantityName": "Electricity from gasifier steam turbine",
+   "value": 508.59094500000003,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "see calculations.md"
+  },
+  "fc2i_f_grid_hub": {
+   "source": "fc2i-grid",
+   "target": "fc2i-hub",
+   "system": "energy",
+   "quantityName": "Electricity imported from mainland grid",
+   "value": 7980.384768610333,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "hourly dispatch"
+  },
+  "fc2i_f_hub_grid": {
+   "source": "fc2i-hub",
+   "target": "fc2i-grid",
+   "system": "energy",
+   "quantityName": "Electricity exported to mainland grid",
+   "value": 14427.041489887348,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "hourly dispatch"
+  },
+  "fc2i_f_hub_bess": {
+   "source": "fc2i-hub",
+   "target": "fc2i-bess",
+   "system": "energy",
+   "quantityName": "Electricity charging battery",
+   "value": 6847.209378045143,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "hourly dispatch"
+  },
+  "fc2i_f_bess_hub": {
+   "source": "fc2i-bess",
+   "target": "fc2i-hub",
+   "system": "energy",
+   "quantityName": "Electricity discharged from battery",
+   "value": 6025.544252679739,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "hourly dispatch"
+  },
+  "fc2i_f_hub_res": {
+   "source": "fc2i-hub",
+   "target": "fc2i-res",
+   "system": "energy",
+   "quantityName": "Electricity to residential buildings",
+   "value": 15120.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "42 kWh/m2"
+  },
+  "fc2i_f_hub_com": {
+   "source": "fc2i-hub",
+   "target": "fc2i-com",
+   "system": "energy",
+   "quantityName": "Electricity to commercial buildings",
+   "value": 7680.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "80 kWh/m2"
+  },
+  "fc2i_f_hub_dcp": {
+   "source": "fc2i-hub",
+   "target": "fc2i-dcp",
+   "system": "energy",
+   "quantityName": "Electricity to chillers and seawater pumps",
+   "value": 6837.5630769230775,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "heat removed / COP 6.5"
+  },
+  "fc2i_f_hub_dhw": {
+   "source": "fc2i-hub",
+   "target": "fc2i-dhw",
+   "system": "energy",
+   "quantityName": "Electricity to hot-water heat pumps",
+   "value": 1645.5213205328882,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "heat-pump output / COP 4.5"
+  },
+  "fc2i_f_hub_swro": {
+   "source": "fc2i-hub",
+   "target": "fc2i-swro",
+   "system": "energy",
+   "quantityName": "Electricity to seawater RO",
+   "value": 681.6829502512098,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_awp": {
+   "source": "fc2i-hub",
+   "target": "fc2i-awp",
+   "system": "energy",
+   "quantityName": "Electricity to advanced purification",
+   "value": 397.6012111532965,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_gw": {
+   "source": "fc2i-hub",
+   "target": "fc2i-gw",
+   "system": "energy",
+   "quantityName": "Electricity to greywater bioreactor",
+   "value": 182.45828571428572,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_bw": {
+   "source": "fc2i-hub",
+   "target": "fc2i-bw",
+   "system": "energy",
+   "quantityName": "Electricity to blackwater bioreactor",
+   "value": 136.08861658960393,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_pot": {
+   "source": "fc2i-hub",
+   "target": "fc2i-pot",
+   "system": "energy",
+   "quantityName": "Electricity to potable treatment and pumping",
+   "value": 127.25907847675151,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_rec": {
+   "source": "fc2i-hub",
+   "target": "fc2i-rec",
+   "system": "energy",
+   "quantityName": "Electricity to reclaimed-water pumping",
+   "value": 53.42783505154639,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_pneu": {
+   "source": "fc2i-hub",
+   "target": "fc2i-pneu",
+   "system": "energy",
+   "quantityName": "Electricity to vacuum collection",
+   "value": 136.84344000000002,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_mrf": {
+   "source": "fc2i-hub",
+   "target": "fc2i-mrf",
+   "system": "energy",
+   "quantityName": "Electricity to sorting plant",
+   "value": 28.067999999999998,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_depot": {
+   "source": "fc2i-hub",
+   "target": "fc2i-depot",
+   "system": "energy",
+   "quantityName": "Electricity to reuse and remanufacturing depot",
+   "value": 333.55,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_compo": {
+   "source": "fc2i-hub",
+   "target": "fc2i-compo",
+   "system": "energy",
+   "quantityName": "Electricity to composter",
+   "value": 17.050221009555276,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_vf": {
+   "source": "fc2i-hub",
+   "target": "fc2i-vf",
+   "system": "energy",
+   "quantityName": "Electricity to vertical farm lighting and climate",
+   "value": 3600.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_gh": {
+   "source": "fc2i-hub",
+   "target": "fc2i-gh",
+   "system": "energy",
+   "quantityName": "Electricity to greenhouses",
+   "value": 480.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_mush": {
+   "source": "fc2i-hub",
+   "target": "fc2i-mush",
+   "system": "energy",
+   "quantityName": "Electricity to mushroom farm",
+   "value": 134.0816326530612,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_ras": {
+   "source": "fc2i-hub",
+   "target": "fc2i-ras",
+   "system": "energy",
+   "quantityName": "Electricity to fish farm",
+   "value": 300.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_bsf": {
+   "source": "fc2i-hub",
+   "target": "fc2i-bsf",
+   "system": "energy",
+   "quantityName": "Electricity to insect farm",
+   "value": 73.10177142857137,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_proc": {
+   "source": "fc2i-hub",
+   "target": "fc2i-proc",
+   "system": "energy",
+   "quantityName": "Electricity to seafood processing",
+   "value": 888.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_fhub": {
+   "source": "fc2i-hub",
+   "target": "fc2i-fhub",
+   "system": "energy",
+   "quantityName": "Electricity to food hub cold chain",
+   "value": 625.7142857142857,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_bio": {
+   "source": "fc2i-hub",
+   "target": "fc2i-bio",
+   "system": "energy",
+   "quantityName": "Electricity to mineral-accretion mesh",
+   "value": 350.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_bank": {
+   "source": "fc2i-hub",
+   "target": "fc2i-bank",
+   "system": "energy",
+   "quantityName": "Electricity to material bank",
+   "value": 100.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_shellw": {
+   "source": "fc2i-hub",
+   "target": "fc2i-shellw",
+   "system": "energy",
+   "quantityName": "Electricity to shell works",
+   "value": 166.5,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_dock": {
+   "source": "fc2i-hub",
+   "target": "fc2i-dock",
+   "system": "energy",
+   "quantityName": "Electricity to materials dock",
+   "value": 50.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_ad": {
+   "source": "fc2i-hub",
+   "target": "fc2i-ad",
+   "system": "energy",
+   "quantityName": "Electricity to digesters",
+   "value": 42.817756569240935,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_mob": {
+   "source": "fc2i-hub",
+   "target": "fc2i-mob",
+   "system": "energy",
+   "quantityName": "Electricity to ferry, workboat and vehicle chargers",
+   "value": 1700.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_hub_realm": {
+   "source": "fc2i-hub",
+   "target": "fc2i-realm",
+   "system": "energy",
+   "quantityName": "Electricity to public realm and marine systems",
+   "value": 600.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "specific use x throughput (single-system coefficients)"
+  },
+  "fc2i_f_res_dcp": {
+   "source": "fc2i-res",
+   "target": "fc2i-dcp",
+   "system": "energy",
+   "quantityName": "Heat removed from residential buildings by chilled water",
+   "value": 23040.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "80 kWh_th/m2"
+  },
+  "fc2i_f_com_dcp": {
+   "source": "fc2i-com",
+   "target": "fc2i-dcp",
+   "system": "energy",
+   "quantityName": "Heat removed from commercial buildings",
+   "value": 9792.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "127.5 kWh_th/m2"
+  },
+  "fc2i_f_res_tes": {
+   "source": "fc2i-res",
+   "target": "fc2i-tes",
+   "system": "energy",
+   "quantityName": "Residential heat absorbed by chilled-water tank",
+   "value": 5760.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "20 % share"
+  },
+  "fc2i_f_com_tes": {
+   "source": "fc2i-com",
+   "target": "fc2i-tes",
+   "system": "energy",
+   "quantityName": "Commercial heat absorbed by chilled-water tank",
+   "value": 2448.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "20 % share"
+  },
+  "fc2i_f_tes_dcp": {
+   "source": "fc2i-tes",
+   "target": "fc2i-dcp",
+   "system": "energy",
+   "quantityName": "Heat extracted from tank on recharge",
+   "value": 8372.16,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "tank inflows + gain"
+  },
+  "fc2i_f_vf_dcp": {
+   "source": "fc2i-vf",
+   "target": "fc2i-dcp",
+   "system": "energy",
+   "quantityName": "Lighting heat removed from vertical farm",
+   "value": 3240.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "R5"
+  },
+  "fc2i_f_dcp_dhw": {
+   "source": "fc2i-dcp",
+   "target": "fc2i-dhw",
+   "system": "energy",
+   "quantityName": "Condenser heat recovered for hot water",
+   "value": 5759.324621865108,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "heat-pump output - electricity"
+  },
+  "fc2i_f_chp_dhw": {
+   "source": "fc2i-chp",
+   "target": "fc2i-dhw",
+   "system": "energy",
+   "quantityName": "Biogas-engine heat to hot-water plant",
+   "value": 354.93666629765505,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "R7"
+  },
+  "fc2i_f_chp_ad": {
+   "source": "fc2i-chp",
+   "target": "fc2i-ad",
+   "system": "energy",
+   "quantityName": "Biogas-engine heat to digesters",
+   "value": 152.11571412756646,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "30 % of engine heat"
+  },
+  "fc2i_f_ad_chp_e": {
+   "source": "fc2i-ad",
+   "target": "fc2i-chp",
+   "system": "energy",
+   "quantityName": "Chemical energy of biogas",
+   "value": 1126.7830676116034,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "6 kWh/m3"
+  },
+  "fc2i_f_dhw_res": {
+   "source": "fc2i-dhw",
+   "target": "fc2i-res",
+   "system": "energy",
+   "quantityName": "Hot-water heat to residential buildings",
+   "value": 6200.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "40 L/person/day"
+  },
+  "fc2i_f_dhw_com": {
+   "source": "fc2i-dhw",
+   "target": "fc2i-com",
+   "system": "energy",
+   "quantityName": "Hot-water heat to commercial buildings",
+   "value": 939.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "15 % of residential"
+  },
+  "fc2i_f_roofs_pot": {
+   "source": "fc2i-roofs",
+   "target": "fc2i-pot",
+   "system": "water",
+   "quantityName": "Harvested rainwater to potable treatment",
+   "value": 42775.5,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "roof rain x 0.85 - cistern rise"
+  },
+  "fc2i_f_swro_pot": {
+   "source": "fc2i-swro",
+   "target": "fc2i-pot",
+   "system": "water",
+   "quantityName": "Desalinated water",
+   "value": 213025.92195350304,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "closes potable blend"
+  },
+  "fc2i_f_awp_pot": {
+   "source": "fc2i-awp",
+   "target": "fc2i-pot",
+   "system": "water",
+   "quantityName": "Purified recycled water to potable blend",
+   "value": 170534.28130233538,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "40 % cap"
+  },
+  "fc2i_f_awp_main": {
+   "source": "fc2i-awp",
+   "target": "fc2i-main",
+   "system": "water",
+   "quantityName": "Purified water exported to mainland",
+   "value": 118630.23590006208,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "product - blend use"
+  },
+  "fc2i_f_pot_res": {
+   "source": "fc2i-pot",
+   "target": "fc2i-res",
+   "system": "water",
+   "quantityName": "Potable water to residential buildings",
+   "value": 306600.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "70 L/person/day"
+  },
+  "fc2i_f_pot_com": {
+   "source": "fc2i-pot",
+   "target": "fc2i-com",
+   "system": "water",
+   "quantityName": "Potable water to commercial buildings",
+   "value": 43800.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "10 L/person/day"
+  },
+  "fc2i_f_pot_vf": {
+   "source": "fc2i-pot",
+   "target": "fc2i-vf",
+   "system": "water",
+   "quantityName": "Potable-grade water to vertical farm",
+   "value": 8000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "R1; specific use x output"
+  },
+  "fc2i_f_pot_gh": {
+   "source": "fc2i-pot",
+   "target": "fc2i-gh",
+   "system": "water",
+   "quantityName": "Potable-grade water to greenhouses",
+   "value": 19200.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "R1; specific use x output"
+  },
+  "fc2i_f_pot_ras": {
+   "source": "fc2i-pot",
+   "target": "fc2i-ras",
+   "system": "water",
+   "quantityName": "Potable-grade water to fish farm",
+   "value": 20000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "R1; specific use x output"
+  },
+  "fc2i_f_pot_proc": {
+   "source": "fc2i-pot",
+   "target": "fc2i-proc",
+   "system": "water",
+   "quantityName": "Potable-grade water to seafood processing",
+   "value": 11100.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "R1; specific use x output"
+  },
+  "fc2i_f_pot_mush": {
+   "source": "fc2i-pot",
+   "target": "fc2i-mush",
+   "system": "water",
+   "quantityName": "Potable-grade water to mushroom farm",
+   "value": 893.8775510204082,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "R1; specific use x output"
+  },
+  "fc2i_f_pot_fhub": {
+   "source": "fc2i-pot",
+   "target": "fc2i-fhub",
+   "system": "water",
+   "quantityName": "Potable-grade water to food hub cold chain",
+   "value": 1877.1428571428569,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "R1; specific use x output"
+  },
+  "fc2i_f_pot_bw": {
+   "source": "fc2i-pot",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Rain-filter backwash",
+   "value": 2138.775,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "5 % of roof water"
+  },
+  "fc2i_f_rec_res": {
+   "source": "fc2i-rec",
+   "target": "fc2i-res",
+   "system": "water",
+   "quantityName": "Reclaimed water to residential toilets and laundry",
+   "value": 153300.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "35 L/person/day"
+  },
+  "fc2i_f_rec_com": {
+   "source": "fc2i-rec",
+   "target": "fc2i-com",
+   "system": "water",
+   "quantityName": "Reclaimed water to commercial buildings",
+   "value": 43800.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "10 L/person/day"
+  },
+  "fc2i_f_rec_decks": {
+   "source": "fc2i-rec",
+   "target": "fc2i-decks",
+   "system": "water",
+   "quantityName": "Reclaimed water for irrigation and washdown",
+   "value": 10200.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "assumed"
+  },
+  "fc2i_f_rec_awp": {
+   "source": "fc2i-rec",
+   "target": "fc2i-awp",
+   "system": "water",
+   "quantityName": "Surplus reclaimed water to purification",
+   "value": 97165.50265095729,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "tank inflow - supply"
+  },
+  "fc2i_f_decks_rec": {
+   "source": "fc2i-decks",
+   "target": "fc2i-rec",
+   "system": "water",
+   "quantityName": "Filtered deck runoff",
+   "value": 28066.5,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "planted deck x rain x 0.75"
+  },
+  "fc2i_f_res_gw": {
+   "source": "fc2i-res",
+   "target": "fc2i-gw",
+   "system": "water",
+   "quantityName": "Greywater",
+   "value": 253864.8,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "60 % of wastewater"
+  },
+  "fc2i_f_res_bw": {
+   "source": "fc2i-res",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Blackwater",
+   "value": 169243.2,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "40 % of wastewater"
+  },
+  "fc2i_f_com_gw": {
+   "source": "fc2i-com",
+   "target": "fc2i-gw",
+   "system": "water",
+   "quantityName": "Greywater",
+   "value": 48355.2,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "60 % of wastewater"
+  },
+  "fc2i_f_com_bw": {
+   "source": "fc2i-com",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Blackwater",
+   "value": 32236.800000000003,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "40 % of wastewater"
+  },
+  "fc2i_f_fhub_gw": {
+   "source": "fc2i-fhub",
+   "target": "fc2i-gw",
+   "system": "water",
+   "quantityName": "Food-hub wash water",
+   "value": 1877.1428571428569,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals supply"
+  },
+  "fc2i_f_gw_rec": {
+   "source": "fc2i-gw",
+   "target": "fc2i-rec",
+   "system": "water",
+   "quantityName": "Reclaimed greywater",
+   "value": 282810.34285714285,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "93 % recovery"
+  },
+  "fc2i_f_gw_bw": {
+   "source": "fc2i-gw",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Greywater waste sludge stream",
+   "value": 21286.79999999999,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "7 %"
+  },
+  "fc2i_f_vf_bw": {
+   "source": "fc2i-vf",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Vertical-farm nutrient drain",
+   "value": 1510.7200000000003,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "20 % of water not held in biomass"
+  },
+  "fc2i_f_gh_bw": {
+   "source": "fc2i-gh",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Greenhouse nutrient drain",
+   "value": 3768.5760000000005,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "20 % of water not held in biomass"
+  },
+  "fc2i_f_ras_bw": {
+   "source": "fc2i-ras",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Fish-farm effluent",
+   "value": 18000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "90 % of make-up water"
+  },
+  "fc2i_f_proc_bw": {
+   "source": "fc2i-proc",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Seafood cooking liquor and wash water",
+   "value": 13320.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "process water + liquor"
+  },
+  "fc2i_f_ad_bw": {
+   "source": "fc2i-ad",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Digestate liquor (as water)",
+   "value": 1418.3362511147825,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "70 % of digestate; 1 t = 1 m3"
+  },
+  "fc2i_f_bw_wet": {
+   "source": "fc2i-bw",
+   "target": "fc2i-wet",
+   "system": "water",
+   "quantityName": "Treated effluent to wetland",
+   "value": 261290.1438520395,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "96 %"
+  },
+  "fc2i_f_bw_dew": {
+   "source": "fc2i-bw",
+   "target": "fc2i-dew",
+   "system": "water",
+   "quantityName": "Thickened sludge",
+   "value": 10887.089327168314,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "4 %"
+  },
+  "fc2i_f_dew_bw": {
+   "source": "fc2i-dew",
+   "target": "fc2i-bw",
+   "system": "water",
+   "quantityName": "Centrate",
+   "value": 9254.025928093068,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "85 %"
+  },
+  "fc2i_f_wet_awp": {
+   "source": "fc2i-wet",
+   "target": "fc2i-awp",
+   "system": "water",
+   "quantityName": "Wetland outflow to purification",
+   "value": 264290.1438520395,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "effluent + rain - ET"
+  },
+  "fc2i_f_awp_out": {
+   "source": "fc2i-awp",
+   "target": "fc2i-out",
+   "system": "water",
+   "quantityName": "Purification concentrate",
+   "value": 72291.12930059934,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "20 %"
+  },
+  "fc2i_f_swro_out": {
+   "source": "fc2i-swro",
+   "target": "fc2i-out",
+   "system": "water",
+   "quantityName": "Desalination brine",
+   "value": 260365.01572094817,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "intake - product"
+  },
+  "fc2i_f_dcp_out": {
+   "source": "fc2i-dcp",
+   "target": "fc2i-out",
+   "system": "water",
+   "quantityName": "Cooling seawater return used to dilute brine",
+   "value": 7994177.2896687165,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "heat rejected / (4.0 kJ/kgK x 5 K x 1,025 kg/m3)"
+  },
+  "fc2i_f_imp_fhub_staples": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Cereals, tubers and other staples imported",
+   "value": 1474.8979591836733,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2i_f_imp_fhub_staples_p": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in cereals, tubers and other staples imported",
+   "value": 117.99183673469386,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_staples_k": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in cereals, tubers and other staples imported",
+   "value": 4572.183673469387,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_pulses": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Pulses, nuts and soy foods imported",
+   "value": 357.55102040816325,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2i_f_imp_fhub_pulses_p": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in pulses, nuts and soy foods imported",
+   "value": 78.66122448979591,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_pulses_k": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in pulses, nuts and soy foods imported",
+   "value": 1358.6938775510203,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_oils_sugar": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Oils and sugar imported",
+   "value": 268.16326530612247,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2i_f_imp_fhub_oils_sugar_k": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in oils and sugar imported",
+   "value": 2011.2244897959185,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_vegetables": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Vegetables imported",
+   "value": 844.2857142857142,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2i_f_imp_fhub_vegetables_p": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in vegetables imported",
+   "value": 12.664285714285713,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_vegetables_k": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in vegetables imported",
+   "value": 253.28571428571425,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_fruit": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Fruit imported",
+   "value": 893.8775510204082,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2i_f_imp_fhub_fruit_p": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in fruit imported",
+   "value": 6.257142857142857,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_fruit_k": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in fruit imported",
+   "value": 491.6326530612245,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_fish": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Fish imported",
+   "value": 153.77551020408163,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2i_f_imp_fhub_fish_p": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in fish imported",
+   "value": 29.21734693877551,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_fish_k": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in fish imported",
+   "value": 199.90816326530611,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_eggs_dairy": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Eggs and dairy imported",
+   "value": 670.4081632653061,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2i_f_imp_fhub_eggs_dairy_p": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in eggs and dairy imported",
+   "value": 60.33673469387755,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_eggs_dairy_k": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in eggs and dairy imported",
+   "value": 871.530612244898,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_other": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Other foods and condiments imported",
+   "value": 446.9387755102041,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2i_f_imp_fhub_other_p": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in other foods and condiments imported",
+   "value": 13.408163265306122,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_imp_fhub_other_k": {
+   "source": "fc2i-imp",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in other foods and condiments imported",
+   "value": 893.8775510204082,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_gh_fhub": {
+   "source": "fc2i-gh",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Greenhouse vegetables",
+   "value": 320.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "8,000 m2 x 40 kg/m2"
+  },
+  "fc2i_f_gh_fhub_p": {
+   "source": "fc2i-gh",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in greenhouse vegetables",
+   "value": 4.8,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_gh_fhub_k": {
+   "source": "fc2i-gh",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in greenhouse vegetables",
+   "value": 96.0,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_vf_fhub": {
+   "source": "fc2i-vf",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Vertical-farm greens and herbs",
+   "value": 400.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "5,000 m2 x 80 kg/m2"
+  },
+  "fc2i_f_vf_fhub_p": {
+   "source": "fc2i-vf",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in vertical-farm greens and herbs",
+   "value": 6.0,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_vf_fhub_k": {
+   "source": "fc2i-vf",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in vertical-farm greens and herbs",
+   "value": 120.0,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_mush_fhub": {
+   "source": "fc2i-mush",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Mushrooms",
+   "value": 89.38775510204081,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "city demand"
+  },
+  "fc2i_f_mush_fhub_p": {
+   "source": "fc2i-mush",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in mushrooms",
+   "value": 2.6816326530612242,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_mush_fhub_k": {
+   "source": "fc2i-mush",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in mushrooms",
+   "value": 22.346938775510203,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_ras_fhub": {
+   "source": "fc2i-ras",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Fish fillets and edible portions",
+   "value": 25.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "50 % of whole fish"
+  },
+  "fc2i_f_ras_fhub_p": {
+   "source": "fc2i-ras",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in fish fillets and edible portions",
+   "value": 4.75,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_ras_fhub_k": {
+   "source": "fc2i-ras",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in fish fillets and edible portions",
+   "value": 32.5,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_swf_fhub": {
+   "source": "fc2i-swf",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Seaweed for city consumption",
+   "value": 89.38775510204081,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "diet demand"
+  },
+  "fc2i_f_swf_fhub_p": {
+   "source": "fc2i-swf",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in seaweed for city consumption",
+   "value": 1.7877551020408162,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_swf_fhub_k": {
+   "source": "fc2i-swf",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in seaweed for city consumption",
+   "value": 35.755102040816325,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_swf_mkt": {
+   "source": "fc2i-swf",
+   "target": "fc2i-mkt",
+   "system": "food",
+   "quantityName": "Seaweed exported",
+   "value": 90.61224489795919,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": false,
+   "evidenceType": "calculated",
+   "basis": "yield - city demand"
+  },
+  "fc2i_f_swf_mkt_p": {
+   "source": "fc2i-swf",
+   "target": "fc2i-mkt",
+   "system": "protein",
+   "quantityName": "Protein in seaweed exported",
+   "value": 1.8122448979591839,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": false,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_swf_mkt_k": {
+   "source": "fc2i-swf",
+   "target": "fc2i-mkt",
+   "system": "foodenergy",
+   "quantityName": "Food energy in seaweed exported",
+   "value": 36.244897959183675,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": false,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_lease_proc": {
+   "source": "fc2i-lease",
+   "target": "fc2i-proc",
+   "system": "food",
+   "quantityName": "Whole live shellfish landed",
+   "value": 11100.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "185 ha x 60 t/ha"
+  },
+  "fc2i_f_lease_proc_p": {
+   "source": "fc2i-lease",
+   "target": "fc2i-proc",
+   "system": "protein",
+   "quantityName": "Protein in landed shellfish meat",
+   "value": 399.59999999999997,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "meat x 12 %"
+  },
+  "fc2i_f_lease_proc_n": {
+   "source": "fc2i-lease",
+   "target": "fc2i-proc",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen removed from the bay in harvested shellfish meat protein",
+   "value": 63.93599999999999,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "meat protein x 0.16; shell and seaweed nitrogen not counted"
+  },
+  "fc2i_f_proc_fhub": {
+   "source": "fc2i-proc",
+   "target": "fc2i-fhub",
+   "system": "food",
+   "quantityName": "Shellfish meat for city consumption",
+   "value": 223.46938775510205,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "diet demand"
+  },
+  "fc2i_f_proc_fhub_p": {
+   "source": "fc2i-proc",
+   "target": "fc2i-fhub",
+   "system": "protein",
+   "quantityName": "Protein in shellfish meat for city consumption",
+   "value": 26.816326530612244,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_proc_fhub_k": {
+   "source": "fc2i-proc",
+   "target": "fc2i-fhub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in shellfish meat for city consumption",
+   "value": 192.18367346938774,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_proc_mkt": {
+   "source": "fc2i-proc",
+   "target": "fc2i-mkt",
+   "system": "food",
+   "quantityName": "Shellfish meat exported",
+   "value": 2956.530612244898,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "meat - city demand - fish feed"
+  },
+  "fc2i_f_proc_mkt_p": {
+   "source": "fc2i-proc",
+   "target": "fc2i-mkt",
+   "system": "protein",
+   "quantityName": "Protein in shellfish meat exported",
+   "value": 354.78367346938774,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_proc_mkt_k": {
+   "source": "fc2i-proc",
+   "target": "fc2i-mkt",
+   "system": "foodenergy",
+   "quantityName": "Food energy in shellfish meat exported",
+   "value": 2542.6163265306122,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor"
+  },
+  "fc2i_f_proc_ras": {
+   "source": "fc2i-proc",
+   "target": "fc2i-ras",
+   "system": "food",
+   "quantityName": "Shellfish trimmings as fish feed",
+   "value": 150.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "design choice"
+  },
+  "fc2i_f_bsf_ras": {
+   "source": "fc2i-bsf",
+   "target": "fc2i-ras",
+   "system": "food",
+   "quantityName": "Live insect larvae as fish feed",
+   "value": 73.10177142857138,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "20 % of substrate"
+  },
+  "fc2i_f_fhub_res": {
+   "source": "fc2i-fhub",
+   "target": "fc2i-res",
+   "system": "food",
+   "quantityName": "Food delivered",
+   "value": 4599.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "diet x share"
+  },
+  "fc2i_f_fhub_res_p": {
+   "source": "fc2i-fhub",
+   "target": "fc2i-res",
+   "system": "protein",
+   "quantityName": "Protein in food delivered",
+   "value": 268.54875,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum over food groups"
+  },
+  "fc2i_f_fhub_res_k": {
+   "source": "fc2i-fhub",
+   "target": "fc2i-res",
+   "system": "foodenergy",
+   "quantityName": "Food energy in food delivered",
+   "value": 8196.075,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum over food groups"
+  },
+  "fc2i_f_fhub_com": {
+   "source": "fc2i-fhub",
+   "target": "fc2i-com",
+   "system": "food",
+   "quantityName": "Food delivered",
+   "value": 1533.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "diet x share"
+  },
+  "fc2i_f_fhub_com_p": {
+   "source": "fc2i-fhub",
+   "target": "fc2i-com",
+   "system": "protein",
+   "quantityName": "Protein in food delivered",
+   "value": 89.51625,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum over food groups"
+  },
+  "fc2i_f_fhub_com_k": {
+   "source": "fc2i-fhub",
+   "target": "fc2i-com",
+   "system": "foodenergy",
+   "quantityName": "Food energy in food delivered",
+   "value": 2732.025,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum over food groups"
+  },
+  "fc2i_f_res_pneu_org": {
+   "source": "fc2i-res",
+   "target": "fc2i-pneu",
+   "system": "waste",
+   "quantityName": "Household food waste (source separated)",
+   "value": 469.0979999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "85 % of kitchen waste"
+  },
+  "fc2i_f_pneu_ad": {
+   "source": "fc2i-pneu",
+   "target": "fc2i-ad",
+   "system": "waste",
+   "quantityName": "Organics to digesters",
+   "value": 469.0979999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals inlet"
+  },
+  "fc2i_f_com_bsf": {
+   "source": "fc2i-com",
+   "target": "fc2i-bsf",
+   "system": "waste",
+   "quantityName": "Commercial kitchen food waste to insect farm",
+   "value": 96.36599999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "85 % captured less coffee grounds"
+  },
+  "fc2i_f_com_mush": {
+   "source": "fc2i-com",
+   "target": "fc2i-mush",
+   "system": "waste",
+   "quantityName": "Coffee grounds to mushroom farm",
+   "value": 60.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "design choice"
+  },
+  "fc2i_f_res_pneu_dry": {
+   "source": "fc2i-res",
+   "target": "fc2i-pneu",
+   "system": "waste",
+   "quantityName": "Dry recyclables: paper, plastics, metals",
+   "value": 668.48,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "capture rates"
+  },
+  "fc2i_f_res_pneu_res": {
+   "source": "fc2i-res",
+   "target": "fc2i-pneu",
+   "system": "waste",
+   "quantityName": "Residual waste incl. sanitary and missorted items",
+   "value": 775.3020000000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "remainder"
+  },
+  "fc2i_f_res_depot_glass": {
+   "source": "fc2i-res",
+   "target": "fc2i-depot",
+   "system": "waste",
+   "quantityName": "Glass",
+   "value": 151.20000000000002,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "90 % capture"
+  },
+  "fc2i_f_res_depot_tex": {
+   "source": "fc2i-res",
+   "target": "fc2i-depot",
+   "system": "waste",
+   "quantityName": "Textiles",
+   "value": 89.60000000000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "80 % capture"
+  },
+  "fc2i_f_res_depot_weee": {
+   "source": "fc2i-res",
+   "target": "fc2i-depot",
+   "system": "waste",
+   "quantityName": "E-waste and hazardous items",
+   "value": 79.80000000000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "95 % capture"
+  },
+  "fc2i_f_res_depot_bulky": {
+   "source": "fc2i-res",
+   "target": "fc2i-depot",
+   "system": "waste",
+   "quantityName": "Bulky goods",
+   "value": 306.59999999999997,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "0.1 kg/person/day"
+  },
+  "fc2i_f_com_pneu_dry": {
+   "source": "fc2i-com",
+   "target": "fc2i-pneu",
+   "system": "waste",
+   "quantityName": "Dry recyclables: paper, plastics, metals",
+   "value": 167.12,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "capture rates"
+  },
+  "fc2i_f_com_pneu_res": {
+   "source": "fc2i-com",
+   "target": "fc2i-pneu",
+   "system": "waste",
+   "quantityName": "Residual waste incl. sanitary and missorted items",
+   "value": 200.72400000000005,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "remainder"
+  },
+  "fc2i_f_com_depot_glass": {
+   "source": "fc2i-com",
+   "target": "fc2i-depot",
+   "system": "waste",
+   "quantityName": "Glass",
+   "value": 37.800000000000004,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "90 % capture"
+  },
+  "fc2i_f_com_depot_tex": {
+   "source": "fc2i-com",
+   "target": "fc2i-depot",
+   "system": "waste",
+   "quantityName": "Textiles",
+   "value": 22.400000000000002,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "80 % capture"
+  },
+  "fc2i_f_com_depot_weee": {
+   "source": "fc2i-com",
+   "target": "fc2i-depot",
+   "system": "waste",
+   "quantityName": "E-waste and hazardous items",
+   "value": 19.950000000000003,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "95 % capture"
+  },
+  "fc2i_f_com_depot_bulky": {
+   "source": "fc2i-com",
+   "target": "fc2i-depot",
+   "system": "waste",
+   "quantityName": "Bulky goods",
+   "value": 131.4,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "0.1 kg/person/day"
+  },
+  "fc2i_f_pneu_mrf": {
+   "source": "fc2i-pneu",
+   "target": "fc2i-mrf",
+   "system": "waste",
+   "quantityName": "Dry recyclables to sorting",
+   "value": 835.5999999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum of inlets"
+  },
+  "fc2i_f_pneu_therm": {
+   "source": "fc2i-pneu",
+   "target": "fc2i-therm",
+   "system": "waste",
+   "quantityName": "Residual waste to gasifier",
+   "value": 976.0260000000002,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum of inlets"
+  },
+  "fc2i_f_skim_mrf": {
+   "source": "fc2i-skim",
+   "target": "fc2i-mrf",
+   "system": "waste",
+   "quantityName": "Marine litter landed for sorting",
+   "value": 100.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "assumed"
+  },
+  "fc2i_f_mrf_rcy": {
+   "source": "fc2i-mrf",
+   "target": "fc2i-rcy",
+   "system": "waste",
+   "quantityName": "Sorted bales",
+   "value": 655.328,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "88 % / 40 % recovery less cardboard to mushrooms"
+  },
+  "fc2i_f_mrf_mush": {
+   "source": "fc2i-mrf",
+   "target": "fc2i-mush",
+   "system": "waste",
+   "quantityName": "Clean cardboard as mushroom substrate",
+   "value": 120.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "design choice"
+  },
+  "fc2i_f_mrf_therm": {
+   "source": "fc2i-mrf",
+   "target": "fc2i-therm",
+   "system": "waste",
+   "quantityName": "Sorting rejects",
+   "value": 160.272,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "12 % / 60 %"
+  },
+  "fc2i_f_depot_rcy": {
+   "source": "fc2i-depot",
+   "target": "fc2i-rcy",
+   "system": "waste",
+   "quantityName": "Glass, textiles, e-waste and bulky materials for recycling",
+   "value": 544.525,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "routing shares"
+  },
+  "fc2i_f_depot_haz": {
+   "source": "fc2i-depot",
+   "target": "fc2i-haz",
+   "system": "waste",
+   "quantityName": "Hazardous household waste",
+   "value": 29.924999999999997,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "30 % of e-waste/hazardous"
+  },
+  "fc2i_f_depot_therm": {
+   "source": "fc2i-depot",
+   "target": "fc2i-therm",
+   "system": "waste",
+   "quantityName": "Non-recoverable depot and remanufacturing residue",
+   "value": 101.88852,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "routing shares + 5 % reman loss"
+  },
+  "fc2i_f_bank_therm": {
+   "source": "fc2i-bank",
+   "target": "fc2i-therm",
+   "system": "waste",
+   "quantityName": "Non-recoverable deconstruction residue",
+   "value": 118.05599999999998,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "3 %"
+  },
+  "fc2i_f_fhub_bsf": {
+   "source": "fc2i-fhub",
+   "target": "fc2i-bsf",
+   "system": "waste",
+   "quantityName": "Spoiled and trimmed food from hub",
+   "value": 125.14285714285688,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "2 % of throughput"
+  },
+  "fc2i_f_gh_bsf": {
+   "source": "fc2i-gh",
+   "target": "fc2i-bsf",
+   "system": "waste",
+   "quantityName": "Greenhouse crop residues",
+   "value": 64.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "20 % of yield"
+  },
+  "fc2i_f_vf_bsf": {
+   "source": "fc2i-vf",
+   "target": "fc2i-bsf",
+   "system": "waste",
+   "quantityName": "Vertical-farm crop residues",
+   "value": 80.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "20 % of yield"
+  },
+  "fc2i_f_bsf_compo": {
+   "source": "fc2i-bsf",
+   "target": "fc2i-compo",
+   "system": "waste",
+   "quantityName": "Insect frass to composter",
+   "value": 109.65265714285705,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "30 % of substrate"
+  },
+  "fc2i_f_mush_compo": {
+   "source": "fc2i-mush",
+   "target": "fc2i-compo",
+   "system": "waste",
+   "quantityName": "Spent mushroom substrate",
+   "value": 60.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "assumed"
+  },
+  "fc2i_f_ras_ad": {
+   "source": "fc2i-ras",
+   "target": "fc2i-ad",
+   "system": "waste",
+   "quantityName": "Fish offal and fish-farm sludge",
+   "value": 65.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "50 % of fish + sludge"
+  },
+  "fc2i_f_dew_ad": {
+   "source": "fc2i-dew",
+   "target": "fc2i-ad",
+   "system": "waste",
+   "quantityName": "Sewage sludge cake",
+   "value": 1633.0633990752467,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "15 % of sludge; 1 m3 = 1 t"
+  },
+  "fc2i_f_decks_ad": {
+   "source": "fc2i-decks",
+   "target": "fc2i-ad",
+   "system": "waste",
+   "quantityName": "Soft green waste",
+   "value": 75.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "half of green waste"
+  },
+  "fc2i_f_decks_compo": {
+   "source": "fc2i-decks",
+   "target": "fc2i-compo",
+   "system": "waste",
+   "quantityName": "Woody green waste",
+   "value": 75.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "half of green waste"
+  },
+  "fc2i_f_ad_chp": {
+   "source": "fc2i-ad",
+   "target": "fc2i-chp",
+   "system": "waste",
+   "quantityName": "Biogas (mass)",
+   "value": 215.96675462555731,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "1.15 kg/m3"
+  },
+  "fc2i_f_ad_compo": {
+   "source": "fc2i-ad",
+   "target": "fc2i-compo",
+   "system": "waste",
+   "quantityName": "Dewatered digestate cake",
+   "value": 607.8583933349067,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "30 % of digestate"
+  },
+  "fc2i_f_compo_decks": {
+   "source": "fc2i-compo",
+   "target": "fc2i-decks",
+   "system": "waste",
+   "quantityName": "Compost to platform planting",
+   "value": 150.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals green-waste offtake"
+  },
+  "fc2i_f_compo_farm": {
+   "source": "fc2i-compo",
+   "target": "fc2i-farm",
+   "system": "waste",
+   "quantityName": "Surplus compost",
+   "value": 318.88107776277013,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "compost - platform use"
+  },
+  "fc2i_f_therm_rcy": {
+   "source": "fc2i-therm",
+   "target": "fc2i-rcy",
+   "system": "waste",
+   "quantityName": "Vitrified slag for aggregate",
+   "value": 162.74910240000003,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "12 %"
+  },
+  "fc2i_f_therm_haz": {
+   "source": "fc2i-therm",
+   "target": "fc2i-haz",
+   "system": "waste",
+   "quantityName": "Fly ash and gas-cleaning residue",
+   "value": 40.68727560000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "3 %"
+  },
+  "fc2i_f_yard_dock_sec": {
+   "source": "fc2i-yard",
+   "target": "fc2i-dock",
+   "system": "materials",
+   "quantityName": "Recycled-content materials, goods and packaging",
+   "value": 1825.00692,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "remainder of demand"
+  },
+  "fc2i_f_yard_dock_ref": {
+   "source": "fc2i-yard",
+   "target": "fc2i-dock",
+   "system": "materials",
+   "quantityName": "Refurbished goods",
+   "value": 363.712,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "32 % of new goods"
+  },
+  "fc2i_f_yard_dock_bio": {
+   "source": "fc2i-yard",
+   "target": "fc2i-dock",
+   "system": "materials",
+   "quantityName": "Bio-based renewable materials and goods",
+   "value": 955.2520000000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "shares"
+  },
+  "fc2i_f_yard_dock_vir": {
+   "source": "fc2i-yard",
+   "target": "fc2i-dock",
+   "system": "materials",
+   "quantityName": "Virgin non-renewable materials and goods",
+   "value": 626.2632,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "shares"
+  },
+  "fc2i_f_bank_dock": {
+   "source": "fc2i-bank",
+   "target": "fc2i-dock",
+   "system": "materials",
+   "quantityName": "Components issued for direct reuse",
+   "value": 1652.7839999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "42 % of construction demand"
+  },
+  "fc2i_f_depot_dock": {
+   "source": "fc2i-depot",
+   "target": "fc2i-dock",
+   "system": "materials",
+   "quantityName": "Remanufactured components",
+   "value": 474.78188,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "95 % yield"
+  },
+  "fc2i_f_shellw_dock": {
+   "source": "fc2i-shellw",
+   "target": "fc2i-dock",
+   "system": "materials",
+   "quantityName": "Shell aggregate for maintenance concrete and paving",
+   "value": 400.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "R4"
+  },
+  "fc2i_f_shellw_lime": {
+   "source": "fc2i-shellw",
+   "target": "fc2i-lime",
+   "system": "materials",
+   "quantityName": "Crushed shell exported",
+   "value": 5150.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "shell - platform use"
+  },
+  "fc2i_f_proc_shellw": {
+   "source": "fc2i-proc",
+   "target": "fc2i-shellw",
+   "system": "materials",
+   "quantityName": "Clean shellfish shell",
+   "value": 5550.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "50 % of landed weight"
+  },
+  "fc2i_f_dock_res": {
+   "source": "fc2i-dock",
+   "target": "fc2i-res",
+   "system": "materials",
+   "quantityName": "Maintenance and refurbishment materials installed",
+   "value": 2430.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "stock x replacement rate"
+  },
+  "fc2i_f_res_bank": {
+   "source": "fc2i-res",
+   "target": "fc2i-bank",
+   "system": "materials",
+   "quantityName": "Components and materials removed",
+   "value": 2430.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals installation"
+  },
+  "fc2i_f_dock_com": {
+   "source": "fc2i-dock",
+   "target": "fc2i-com",
+   "system": "materials",
+   "quantityName": "Maintenance and refurbishment materials installed",
+   "value": 777.5999999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "stock x replacement rate"
+  },
+  "fc2i_f_com_bank": {
+   "source": "fc2i-com",
+   "target": "fc2i-bank",
+   "system": "materials",
+   "quantityName": "Components and materials removed",
+   "value": 777.5999999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals installation"
+  },
+  "fc2i_f_dock_hull": {
+   "source": "fc2i-dock",
+   "target": "fc2i-hull",
+   "system": "materials",
+   "quantityName": "Maintenance and refurbishment materials installed",
+   "value": 327.6,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "stock x replacement rate"
+  },
+  "fc2i_f_hull_bank": {
+   "source": "fc2i-hull",
+   "target": "fc2i-bank",
+   "system": "materials",
+   "quantityName": "Components and materials removed",
+   "value": 327.6,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals installation"
+  },
+  "fc2i_f_dock_infra": {
+   "source": "fc2i-dock",
+   "target": "fc2i-infra",
+   "system": "materials",
+   "quantityName": "Maintenance and refurbishment materials installed",
+   "value": 400.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "stock x replacement rate"
+  },
+  "fc2i_f_infra_bank": {
+   "source": "fc2i-infra",
+   "target": "fc2i-bank",
+   "system": "materials",
+   "quantityName": "Components and materials removed",
+   "value": 400.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals installation"
+  },
+  "fc2i_f_dock_res_goods": {
+   "source": "fc2i-dock",
+   "target": "fc2i-res",
+   "system": "materials",
+   "quantityName": "Goods and packaging to homes",
+   "value": 1810.8000000000002,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals non-organic waste leaving homes less reused goods"
+  },
+  "fc2i_f_dock_com_goods": {
+   "source": "fc2i-dock",
+   "target": "fc2i-com",
+   "system": "materials",
+   "quantityName": "Goods and packaging to commercial buildings",
+   "value": 551.8,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "equals non-organic waste leaving"
+  },
+  "fc2i_f_depot_res": {
+   "source": "fc2i-depot",
+   "target": "fc2i-res",
+   "system": "materials",
+   "quantityName": "Repaired and resold goods",
+   "value": 177.4,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "reuse shares less inventory build-up"
+  },
+  "fc2i_f_bank_depot": {
+   "source": "fc2i-bank",
+   "target": "fc2i-depot",
+   "system": "materials",
+   "quantityName": "Components for remanufacture",
+   "value": 499.7704,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "12.7 %"
+  },
+  "fc2i_f_bank_rcy": {
+   "source": "fc2i-bank",
+   "target": "fc2i-rcy",
+   "system": "materials",
+   "quantityName": "Sorted deconstruction materials for recycling",
+   "value": 1564.5896000000002,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "remainder"
+  },
+  "fc2i_f_res_bw_n": {
+   "source": "fc2i-res",
+   "target": "fc2i-bw",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in residential wastewater",
+   "value": 44.1504,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "12 g N/person/day"
+  },
+  "fc2i_f_com_bw_n": {
+   "source": "fc2i-com",
+   "target": "fc2i-bw",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in commercial wastewater",
+   "value": 8.409600000000005,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "12 g N/person/day"
+  },
+  "fc2i_f_bw_gh_n": {
+   "source": "fc2i-bw",
+   "target": "fc2i-gh",
+   "system": "nitrogen",
+   "quantityName": "Recovered nitrogen fertiliser to greenhouses",
+   "value": 1.1520000000000001,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "0.3 % N in crop biomass"
+  },
+  "fc2i_f_bw_vf_n": {
+   "source": "fc2i-bw",
+   "target": "fc2i-vf",
+   "system": "nitrogen",
+   "quantityName": "Recovered nitrogen fertiliser to vertical farm",
+   "value": 1.44,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "0.3 % N in crop biomass"
+  },
+  "fc2i_f_bw_farm_n": {
+   "source": "fc2i-bw",
+   "target": "fc2i-farm",
+   "system": "nitrogen",
+   "quantityName": "Recovered nitrogen fertiliser exported",
+   "value": 28.944000000000003,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "60 % recovery less crop use"
+  },
+  "fc2i_f_bw_wet_n": {
+   "source": "fc2i-bw",
+   "target": "fc2i-wet",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in effluent",
+   "value": 21.024,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "40 %"
+  },
+  "fc2i_f_wet_awp_n": {
+   "source": "fc2i-wet",
+   "target": "fc2i-awp",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in wetland outflow",
+   "value": 10.512,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "50 % removed"
+  },
+  "fc2i_f_awp_out_n": {
+   "source": "fc2i-awp",
+   "target": "fc2i-out",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen in purification concentrate",
+   "value": 10.512,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "RO rejection ~100 %"
+  }
+ },
+ "boundaryExchanges": {
+  "fc2i-x-pvroof_sun": {
+   "asset": "fc2i-pvroof",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar irradiation on rooftop PV modules",
+   "value": 23100.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "module area x irradiation"
+  },
+  "fc2i-x-pvroof_loss": {
+   "asset": "fc2i-pvroof",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Reflected light and heat from rooftop PV",
+   "value": 19036.5,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "irradiation - electricity"
+  },
+  "fc2i-x-pvcan_sun": {
+   "asset": "fc2i-pvcan",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar irradiation on PV canopies modules",
+   "value": 17151.75,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "module area x irradiation"
+  },
+  "fc2i-x-pvcan_loss": {
+   "asset": "fc2i-pvcan",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Reflected light and heat from PV canopies",
+   "value": 14386.68,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "irradiation - electricity"
+  },
+  "fc2i-x-pvfac_sun": {
+   "asset": "fc2i-pvfac",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar irradiation on facade PV modules",
+   "value": 18150.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "module area x irradiation"
+  },
+  "fc2i-x-pvfac_loss": {
+   "asset": "fc2i-pvfac",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Reflected light and heat from facade PV",
+   "value": 16050.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "irradiation - electricity"
+  },
+  "fc2i-x-hub_loss": {
+   "asset": "fc2i-hub",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Conversion and distribution losses",
+   "value": 1480.4111819825685,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "2.5 % of energy entering"
+  },
+  "fc2i-x-bess_loss": {
+   "asset": "fc2i-bess",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Battery round-trip losses",
+   "value": 821.6651253654045,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "charge - discharge"
+  },
+  "fc2i-x-tes_gain": {
+   "asset": "fc2i-tes",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Heat gain through tank walls",
+   "value": 164.16,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "2 % of throughput"
+  },
+  "fc2i-x-dcp_sea": {
+   "asset": "fc2i-dcp",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Heat rejected to seawater",
+   "value": 45522.39845505797,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "heat removed + electricity - recovered"
+  },
+  "fc2i-x-dhw_loss": {
+   "asset": "fc2i-dhw",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Hot-water loop heat loss",
+   "value": 620.782608695652,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "8 % of production"
+  },
+  "fc2i-x-res_gain": {
+   "asset": "fc2i-res",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar, envelope, ventilation and occupant heat gains",
+   "value": 15948.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "cooling load + losses - electricity - hot water"
+  },
+  "fc2i-x-res_heatloss": {
+   "asset": "fc2i-res",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Heat leaving in drain water and exhaust air",
+   "value": 8468.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "hot water + 15 % of electricity"
+  },
+  "fc2i-x-com_gain": {
+   "asset": "fc2i-com",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar, envelope, ventilation and occupant heat gains",
+   "value": 5712.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "cooling load + losses - electricity - hot water"
+  },
+  "fc2i-x-com_heatloss": {
+   "asset": "fc2i-com",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Heat leaving in drain water and exhaust air",
+   "value": 2091.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "hot water + 15 % of electricity"
+  },
+  "fc2i-x-therm_fuel": {
+   "asset": "fc2i-therm",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Chemical energy of residual waste",
+   "value": 3390.6063000000004,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "2.5 MWh/t"
+  },
+  "fc2i-x-dcp_intake": {
+   "asset": "fc2i-dcp",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Seawater pumped through chiller condensers",
+   "value": 7994177.2896687165,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals return"
+  },
+  "fc2i-x-roofs_rain": {
+   "asset": "fc2i-roofs",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Rain on roofs",
+   "value": 51030.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "roof area x 1.8 m"
+  },
+  "fc2i-x-roofs_loss": {
+   "asset": "fc2i-roofs",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "First flush, evaporation and overflow",
+   "value": 7654.5,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "15 %"
+  },
+  "fc2i-x-decks_rain": {
+   "asset": "fc2i-decks",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Rain on open decks",
+   "value": 51570.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "deck area x 1.8 m"
+  },
+  "fc2i-x-decks_et": {
+   "asset": "fc2i-decks",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Evapotranspiration from planting",
+   "value": 19555.5,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "closing term"
+  },
+  "fc2i-x-decks_unc": {
+   "asset": "fc2i-decks",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Uncaptured deck runoff to sea",
+   "value": 14148.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "unplumbed deck x rain"
+  },
+  "fc2i-x-swro_intake": {
+   "asset": "fc2i-swro",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Seawater drawn into RO plant",
+   "value": 473390.9376744512,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "product / 0.45"
+  },
+  "fc2i-x-pot_leak": {
+   "asset": "fc2i-pot",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Potable network leakage",
+   "value": 12725.907847675146,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "3 %"
+  },
+  "fc2i-x-rec_leak": {
+   "asset": "fc2i-rec",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Reclaimed network leakage",
+   "value": 6411.3402061855595,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "3 %"
+  },
+  "fc2i-x-res_cons": {
+   "asset": "fc2i-res",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Water evaporated or consumed in homes",
+   "value": 36792.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "8 %"
+  },
+  "fc2i-x-com_cons": {
+   "asset": "fc2i-com",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Water evaporated or consumed in commercial buildings",
+   "value": 7008.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "8 %"
+  },
+  "fc2i-x-wet_rain": {
+   "asset": "fc2i-wet",
+   "direction": "inflow",
+   "system": "water",
+   "quantityName": "Rain on wetland",
+   "value": 10800.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "6,000 m2 x 1.8 m"
+  },
+  "fc2i-x-wet_et": {
+   "asset": "fc2i-wet",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Wetland evapotranspiration",
+   "value": 7800.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "1.3 m/yr"
+  },
+  "fc2i-x-out_sea": {
+   "asset": "fc2i-out",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Blended brine, concentrate and cooling seawater to sea",
+   "value": 8326833.434690264,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "sum of inflows"
+  },
+  "fc2i-x-vf_vap": {
+   "asset": "fc2i-vf",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Water vapour vented from vertical farm",
+   "value": 6042.880000000001,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "80 % of water not held in biomass"
+  },
+  "fc2i-x-gh_vap": {
+   "asset": "fc2i-gh",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Water vapour vented from greenhouses",
+   "value": 15074.304000000002,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "80 % of water not held in biomass"
+  },
+  "fc2i-x-ras_evap": {
+   "asset": "fc2i-ras",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Evaporation from fish tanks",
+   "value": 2000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "10 %"
+  },
+  "fc2i-x-mush_evap": {
+   "asset": "fc2i-mush",
+   "direction": "outflow",
+   "system": "water",
+   "quantityName": "Humidification water evaporated",
+   "value": 893.8775510204082,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals supply"
+  },
+  "fc2i-x-res_eat": {
+   "asset": "fc2i-res",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "Food eaten (leaves as metabolism)",
+   "value": 4047.12,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "88 % of supply"
+  },
+  "fc2i-x-com_eat": {
+   "asset": "fc2i-com",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "Food eaten (leaves as metabolism)",
+   "value": 1349.04,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "88 % of supply"
+  },
+  "fc2i-x-gh_fix": {
+   "asset": "fc2i-gh",
+   "direction": "inflow",
+   "system": "food",
+   "quantityName": "CO2 and nutrients fixed as crop dry matter in greenhouses",
+   "value": 26.879999999999995,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "7 % of biomass"
+  },
+  "fc2i-x-vf_fix": {
+   "asset": "fc2i-vf",
+   "direction": "inflow",
+   "system": "food",
+   "quantityName": "CO2 and nutrients fixed as crop dry matter in vertical farm",
+   "value": 33.599999999999966,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "7 % of biomass"
+  },
+  "fc2i-x-bsf_loss": {
+   "asset": "fc2i-bsf",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "Insect respiration and evaporation",
+   "value": 182.75442857142843,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "50 % of substrate"
+  },
+  "fc2i-x-ras_loss": {
+   "asset": "fc2i-ras",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "Fish respiration and water lost from feed",
+   "value": 133.1017714285714,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "feed - fish - sludge"
+  },
+  "fc2i-x-compo_loss": {
+   "asset": "fc2i-compo",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "CO2 and water vapour from composting",
+   "value": 383.62997271499364,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "45 %"
+  },
+  "fc2i-x-chp_gas": {
+   "asset": "fc2i-chp",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "Biogas mass burned (excl. air)",
+   "value": 215.96675462555731,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals biogas mass"
+  },
+  "fc2i-x-therm_gas": {
+   "asset": "fc2i-therm",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "Waste mass converted to flue gas (excl. air)",
+   "value": 1152.8061420000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "input - slag - residue"
+  },
+  "fc2i-x-mush_loss": {
+   "asset": "fc2i-mush",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "Substrate respired and evaporated",
+   "value": 30.612244897959187,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "closing term"
+  },
+  "fc2i-x-bio_sea": {
+   "asset": "fc2i-bio",
+   "direction": "inflow",
+   "system": "materials",
+   "quantityName": "Minerals deposited from seawater",
+   "value": 200.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "10,000 m2 x 20 kg/m2/yr"
+  },
+  "fc2i-x-out_n": {
+   "asset": "fc2i-out",
+   "direction": "outflow",
+   "system": "nitrogen",
+   "quantityName": "Nitrogen discharged to sea",
+   "value": 10.512,
+   "unit": "t N/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "sum of inflows"
+  },
+  "fc2i-x-chp_diss": {
+   "asset": "fc2i-chp",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 191.55312149397264,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-therm_diss": {
+   "asset": "fc2i-therm",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 2882.0153550000005,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-swro_diss": {
+   "asset": "fc2i-swro",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 681.6829502512098,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-pot_diss": {
+   "asset": "fc2i-pot",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 127.25907847675151,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-rec_diss": {
+   "asset": "fc2i-rec",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 53.42783505154639,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-awp_diss": {
+   "asset": "fc2i-awp",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 397.6012111532965,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-gw_diss": {
+   "asset": "fc2i-gw",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 182.45828571428572,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-bw_diss": {
+   "asset": "fc2i-bw",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 136.08861658960393,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-mob_diss": {
+   "asset": "fc2i-mob",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 1700.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-realm_diss": {
+   "asset": "fc2i-realm",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 600.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-pneu_diss": {
+   "asset": "fc2i-pneu",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 136.84344000000002,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-depot_diss": {
+   "asset": "fc2i-depot",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 333.55,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-mrf_diss": {
+   "asset": "fc2i-mrf",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 28.067999999999998,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-ad_chem": {
+   "asset": "fc2i-ad",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Chemical energy of feedstock converted",
+   "value": 931.849596914796,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy out - energy in"
+  },
+  "fc2i-x-compo_diss": {
+   "asset": "fc2i-compo",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 17.050221009555276,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-gh_diss": {
+   "asset": "fc2i-gh",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 480.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-vf_diss": {
+   "asset": "fc2i-vf",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 360.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-proc_diss": {
+   "asset": "fc2i-proc",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 888.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-mush_diss": {
+   "asset": "fc2i-mush",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 134.0816326530612,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-fhub_diss": {
+   "asset": "fc2i-fhub",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 625.7142857142857,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-ras_diss": {
+   "asset": "fc2i-ras",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 300.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-bsf_diss": {
+   "asset": "fc2i-bsf",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 73.10177142857137,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-dock_diss": {
+   "asset": "fc2i-dock",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 50.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-bank_diss": {
+   "asset": "fc2i-bank",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 100.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-bio_diss": {
+   "asset": "fc2i-bio",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 350.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  },
+  "fc2i-x-shellw_diss": {
+   "asset": "fc2i-shellw",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity and heat dissipated to air, water or product",
+   "value": 166.5,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "energy in - energy out"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "U1",
+   "asset": "fc2i-wind",
+   "direction": "inflow",
+   "system": "energy",
+   "quantity": "Wind and solar resource at off-platform generators",
+   "unit": "MWh/year",
+   "reason": "Outside the boundary; no site data."
+  },
+  {
+   "id": "U2",
+   "asset": "fc2i-lease",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "Phytoplankton and nutrients filtered by shellfish",
+   "unit": "t/year",
+   "reason": "No ecological model; carrying capacity untested."
+  },
+  {
+   "id": "U3",
+   "asset": "fc2i-bw",
+   "direction": "outflow",
+   "system": "materials",
+   "quantity": "Mass of recovered fertiliser product (struvite, ammonium sulphate)",
+   "unit": "t/year",
+   "reason": "Only its nitrogen content is recorded; product mass is inside the effluent and sludge mass."
+  },
+  {
+   "id": "U4",
+   "asset": "fc2i-therm",
+   "direction": "inflow",
+   "system": "waste",
+   "quantity": "Combustion air",
+   "unit": "t/year",
+   "reason": "Not estimated; flue gas recorded as waste-derived mass."
+  },
+  {
+   "id": "U5",
+   "asset": "fc2i-ad",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "Digester dilution water",
+   "unit": "m3/year",
+   "reason": "Not estimated."
+  },
+  {
+   "id": "U6",
+   "asset": "fc2i-proc",
+   "direction": "outflow",
+   "system": "nitrogen",
+   "quantity": "Nitrogen in seafood-processing and fish-farm effluents",
+   "unit": "t N/year",
+   "reason": "Not estimated; would raise the load on the blackwater plant."
+  },
+  {
+   "id": "U7",
+   "asset": "fc2i-therm",
+   "direction": "outflow",
+   "system": "energy",
+   "quantity": "Usable heat from the gasifier",
+   "unit": "MWh/year",
+   "reason": "Recorded only as dissipated heat; no user assigned."
+  },
+  {
+   "id": "U8",
+   "asset": "fc2i-yard",
+   "direction": "inflow",
+   "system": "materials",
+   "quantity": "Upstream extraction and embodied carbon of imports",
+   "unit": "t/year",
+   "reason": "Outside the boundary; no life-cycle data."
+  }
+ ],
+ "schemaLimitations": [
+  "A twin has one `system` property, but shared assets (buildings, depot, digesters) belong to several systems; the primary system is stored on the twin and the system of each flow is stored on the flow.",
+  "Mass that changes system (food to waste, sludge to digester feed, shell to material) is recorded once, labelled with the receiving system; total-mass balance groups in ledger.json make the conservation check explicit.",
+  "Protein, food energy and nitrogen are extra system names with their own flowsTo links because a flow record holds one quantity.",
+  "Capacities, areas, yields, evidence types and hourly dispatch results are in ledger.json and calculations.md."
+ ],
+ "kpis": [
+  {
+   "id": "E1",
+   "name": "Energy: renewable generation / consumption incl. losses (city account)",
+   "value": 1.133,
+   "target": ">= 1.10",
+   "unit": "-",
+   "status": "PASS",
+   "note": "Wind, PV, floating PV and biogas; gasifier electricity is not counted as renewable"
+  },
+  {
+   "id": "E2",
+   "name": "Energy: net electricity export to mainland",
+   "value": 6447,
+   "target": "> 0",
+   "unit": "MWh/yr",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "E3",
+   "name": "Energy: load met without grid import (synthetic dispatch)",
+   "value": 81.7,
+   "target": ">= 80",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Indicative"
+  },
+  {
+   "id": "E4",
+   "name": "Energy: peak grid exchange vs 20 MW cable",
+   "value": 16.3,
+   "target": "<= 20",
+   "unit": "MW",
+   "status": "PASS",
+   "note": "Cable raised from 15 MW"
+  },
+  {
+   "id": "E5",
+   "name": "Energy: end-use electricity per person",
+   "value": 3.54,
+   "target": "report",
+   "unit": "MWh/person/yr",
+   "status": "REPORTED",
+   "note": "Was 2.95 in the energy-only design; food, water and materials plants add the difference"
+  },
+  {
+   "id": "W1",
+   "name": "Water: drinking-grade export - freshwater import",
+   "value": 118630,
+   "target": "> 0",
+   "unit": "m3/yr",
+   "status": "PASS",
+   "note": "No freshwater import"
+  },
+  {
+   "id": "W2",
+   "name": "Water: export as share of demand",
+   "value": 19.2,
+   "target": ">= 10",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Demand now includes food production"
+  },
+  {
+   "id": "W3",
+   "name": "Water: outfall salinity after blending with cooling seawater (ambient 35)",
+   "value": 35.62,
+   "target": "<= 38.5",
+   "unit": "g/L",
+   "status": "PASS",
+   "note": "Target = ambient + 10 % at end of pipe; was 49.6 without blending"
+  },
+  {
+   "id": "S1",
+   "name": "Waste: disposal share of all waste handled",
+   "value": 0.74,
+   "target": "<= 2",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Waste handled includes deconstruction arisings and farm residues"
+  },
+  {
+   "id": "S2",
+   "name": "Waste: marine litter recovered - waste disposed",
+   "value": 29.4,
+   "target": "> 0",
+   "unit": "t/yr",
+   "status": "PASS",
+   "note": "Rests on assumed 100 t/yr of litter"
+  },
+  {
+   "id": "S3",
+   "name": "Waste: thermal treatment share of all waste handled",
+   "value": 14.1,
+   "target": "<= 25",
+   "unit": "%",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "F1",
+   "name": "Food: protein exported / protein imported",
+   "value": 1.12,
+   "target": ">= 1.10",
+   "unit": "-",
+   "status": "PASS",
+   "note": "185 ha shellfish lease outside the boundary"
+  },
+  {
+   "id": "F2",
+   "name": "Food: city protein production / protein supplied",
+   "value": 1.13,
+   "target": ">= 1.0",
+   "unit": "-",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "F3",
+   "name": "Food: city food-energy production / food energy supplied",
+   "value": 0.28,
+   "target": ">= 1.0 for full net-positive",
+   "unit": "-",
+   "status": "NOT MET",
+   "note": "Reported, not claimed; staples are imported"
+  },
+  {
+   "id": "M1",
+   "name": "Materials: virgin non-renewable share of inputs",
+   "value": 9.7,
+   "target": "<= 10",
+   "unit": "%",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "M2",
+   "name": "Materials: new material created (shell + accreted mineral) / virgin non-renewable input",
+   "value": 9.2,
+   "target": ">= 1.0",
+   "unit": "-",
+   "status": "PASS",
+   "note": "Shell alone gives the margin; no longer depends on accretion rate"
+  },
+  {
+   "id": "M3",
+   "name": "Materials: goods, packaging and construction residue to gasifier, share of inputs",
+   "value": 19.2,
+   "target": "<= 6",
+   "unit": "%",
+   "status": "FAIL",
+   "note": "Fails once sanitary, mixed and missorted goods from the waste model are counted"
+  },
+  {
+   "id": "X1",
+   "name": "Cross-system: nitrogen removed from the bay in harvest - nitrogen discharged by the city",
+   "value": 53.4,
+   "target": "> 0",
+   "unit": "t N/yr",
+   "status": "PASS",
+   "note": "Shellfish meat harvest vs outfall"
+  },
+  {
+   "id": "X2",
+   "name": "Cross-system: sea area used outside the platform (lease, floating PV)",
+   "value": 201.0,
+   "target": "report",
+   "unit": "ha",
+   "status": "REPORTED",
+   "note": "32 x the platform; plus two turbine sites"
+  },
+  {
+   "id": "X3",
+   "name": "Cross-system: electricity recovered from waste (biogas engine + gasifier)",
+   "value": 937,
+   "target": "report",
+   "unit": "MWh/yr",
+   "status": "REPORTED",
+   "note": "2.2% of load"
+  }
+ ],
+ "assetBalances": [
+  {
+   "twin": "wind",
+   "group": "energy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "fpv",
+   "group": "energy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "grid",
+   "group": "energy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "main",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "imp",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "lease",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "swf",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "mkt",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "yard",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "rcy",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "lime",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "farm",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "haz",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "skim",
+   "group": "water + waste + food + materials",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "pvroof",
+   "group": "energy",
+   "inflow": 23100.0,
+   "outflow": 23100.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "pvcan",
+   "group": "energy",
+   "inflow": 17151.75,
+   "outflow": 17151.75,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "pvfac",
+   "group": "energy",
+   "inflow": 18150.0,
+   "outflow": 18150.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "hub",
+   "group": "energy",
+   "inflow": 65241.99153198248,
+   "outflow": 65241.991531982436,
+   "dstock": 0.0,
+   "residual": 4.3655745685100555e-11,
+   "status": "balanced"
+  },
+  {
+   "twin": "bess",
+   "group": "energy",
+   "inflow": 6847.209378045143,
+   "outflow": 6847.209378045143,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dcp",
+   "group": "energy",
+   "inflow": 51281.72307692308,
+   "outflow": 51281.72307692308,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dcp",
+   "group": "water + waste + food + materials",
+   "inflow": 7994177.2896687165,
+   "outflow": 7994177.2896687165,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "tes",
+   "group": "energy",
+   "inflow": 8372.16,
+   "outflow": 8372.16,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dhw",
+   "group": "energy",
+   "inflow": 7759.782608695652,
+   "outflow": 7759.782608695652,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "chp",
+   "group": "energy",
+   "inflow": 1126.7830676116034,
+   "outflow": 1126.7830676116034,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "chp",
+   "group": "water + waste + food + materials",
+   "inflow": 215.96675462555731,
+   "outflow": 215.96675462555731,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "therm",
+   "group": "energy",
+   "inflow": 3390.6063000000004,
+   "outflow": 3390.6063000000004,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "therm",
+   "group": "water + waste + food + materials",
+   "inflow": 1356.2425200000002,
+   "outflow": 1356.2425200000002,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "roofs",
+   "group": "water + waste + food + materials",
+   "inflow": 51030.0,
+   "outflow": 50430.0,
+   "dstock": 600.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "decks",
+   "group": "water + waste + food + materials",
+   "inflow": 61920.0,
+   "outflow": 61920.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "swro",
+   "group": "energy",
+   "inflow": 681.6829502512098,
+   "outflow": 681.6829502512098,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "swro",
+   "group": "water + waste + food + materials",
+   "inflow": 473390.9376744512,
+   "outflow": 473390.9376744512,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "pot",
+   "group": "energy",
+   "inflow": 127.25907847675151,
+   "outflow": 127.25907847675151,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "pot",
+   "group": "water + waste + food + materials",
+   "inflow": 426335.7032558384,
+   "outflow": 426335.7032558384,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "rec",
+   "group": "energy",
+   "inflow": 53.42783505154639,
+   "outflow": 53.42783505154639,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "rec",
+   "group": "water + waste + food + materials",
+   "inflow": 310876.84285714285,
+   "outflow": 310876.8428571429,
+   "dstock": 0.0,
+   "residual": -5.820766091346741e-11,
+   "status": "balanced"
+  },
+  {
+   "twin": "awp",
+   "group": "energy",
+   "inflow": 397.6012111532965,
+   "outflow": 397.6012111532965,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "awp",
+   "group": "water + waste + food + materials",
+   "inflow": 361455.6465029968,
+   "outflow": 361455.6465029968,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "gw",
+   "group": "energy",
+   "inflow": 182.45828571428572,
+   "outflow": 182.45828571428572,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "gw",
+   "group": "water + waste + food + materials",
+   "inflow": 304097.14285714284,
+   "outflow": 304097.14285714284,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bw",
+   "group": "energy",
+   "inflow": 136.08861658960393,
+   "outflow": 136.08861658960393,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bw",
+   "group": "water + waste + food + materials",
+   "inflow": 272177.23317920783,
+   "outflow": 272177.23317920783,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dew",
+   "group": "water + waste + food + materials",
+   "inflow": 10887.089327168314,
+   "outflow": 10887.089327168314,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "wet",
+   "group": "water + waste + food + materials",
+   "inflow": 272090.1438520395,
+   "outflow": 272090.1438520395,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "out",
+   "group": "water + waste + food + materials",
+   "inflow": 8326833.434690264,
+   "outflow": 8326833.434690264,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "res",
+   "group": "energy",
+   "inflow": 37268.0,
+   "outflow": 37268.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "res",
+   "group": "water + waste + food + materials",
+   "inflow": 468917.2,
+   "outflow": 468917.2,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "com",
+   "group": "energy",
+   "inflow": 14331.0,
+   "outflow": 14331.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "com",
+   "group": "water + waste + food + materials",
+   "inflow": 90462.4,
+   "outflow": 90462.4,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mob",
+   "group": "energy",
+   "inflow": 1700.0,
+   "outflow": 1700.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "realm",
+   "group": "energy",
+   "inflow": 600.0,
+   "outflow": 600.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "pneu",
+   "group": "energy",
+   "inflow": 136.84344000000002,
+   "outflow": 136.84344000000002,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "pneu",
+   "group": "water + waste + food + materials",
+   "inflow": 2280.724,
+   "outflow": 2280.724,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "depot",
+   "group": "energy",
+   "inflow": 333.55,
+   "outflow": 333.55,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "depot",
+   "group": "water + waste + food + materials",
+   "inflow": 1338.5203999999999,
+   "outflow": 1328.5203999999999,
+   "dstock": 10.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mrf",
+   "group": "energy",
+   "inflow": 28.067999999999998,
+   "outflow": 28.067999999999998,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mrf",
+   "group": "water + waste + food + materials",
+   "inflow": 935.5999999999999,
+   "outflow": 935.5999999999999,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "ad",
+   "group": "energy",
+   "inflow": 1126.7830676116034,
+   "outflow": 1126.7830676116034,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "ad",
+   "group": "water + waste + food + materials",
+   "inflow": 2242.1613990752467,
+   "outflow": 2242.1613990752467,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "compo",
+   "group": "energy",
+   "inflow": 17.050221009555276,
+   "outflow": 17.050221009555276,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "compo",
+   "group": "water + waste + food + materials",
+   "inflow": 852.5110504777638,
+   "outflow": 852.5110504777638,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "gh",
+   "group": "energy",
+   "inflow": 480.0,
+   "outflow": 480.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "gh",
+   "group": "water + waste + food + materials",
+   "inflow": 19226.88,
+   "outflow": 19226.88,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "vf",
+   "group": "energy",
+   "inflow": 3600.0,
+   "outflow": 3600.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "vf",
+   "group": "water + waste + food + materials",
+   "inflow": 8033.6,
+   "outflow": 8033.600000000001,
+   "dstock": 0.0,
+   "residual": -9.094947017729282e-13,
+   "status": "balanced"
+  },
+  {
+   "twin": "proc",
+   "group": "energy",
+   "inflow": 888.0,
+   "outflow": 888.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "proc",
+   "group": "water + waste + food + materials",
+   "inflow": 22200.0,
+   "outflow": 22200.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mush",
+   "group": "energy",
+   "inflow": 134.0816326530612,
+   "outflow": 134.0816326530612,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mush",
+   "group": "water + waste + food + materials",
+   "inflow": 1073.8775510204082,
+   "outflow": 1073.8775510204082,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "fhub",
+   "group": "energy",
+   "inflow": 625.7142857142857,
+   "outflow": 625.7142857142857,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "fhub",
+   "group": "water + waste + food + materials",
+   "inflow": 8134.285714285714,
+   "outflow": 8134.285714285714,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "ras",
+   "group": "energy",
+   "inflow": 300.0,
+   "outflow": 300.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "ras",
+   "group": "water + waste + food + materials",
+   "inflow": 20223.10177142857,
+   "outflow": 20223.10177142857,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bsf",
+   "group": "energy",
+   "inflow": 73.10177142857137,
+   "outflow": 73.10177142857137,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bsf",
+   "group": "water + waste + food + materials",
+   "inflow": 365.50885714285687,
+   "outflow": 365.50885714285687,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dock",
+   "group": "energy",
+   "inflow": 50.0,
+   "outflow": 50.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dock",
+   "group": "water + waste + food + materials",
+   "inflow": 6297.8,
+   "outflow": 6297.8,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bank",
+   "group": "energy",
+   "inflow": 100.0,
+   "outflow": 100.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bank",
+   "group": "water + waste + food + materials",
+   "inflow": 3935.2,
+   "outflow": 3835.2000000000003,
+   "dstock": 100.0,
+   "residual": -4.547473508864641e-13,
+   "status": "balanced"
+  },
+  {
+   "twin": "hull",
+   "group": "water + waste + food + materials",
+   "inflow": 327.6,
+   "outflow": 327.6,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "infra",
+   "group": "water + waste + food + materials",
+   "inflow": 400.0,
+   "outflow": 400.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bio",
+   "group": "energy",
+   "inflow": 350.0,
+   "outflow": 350.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bio",
+   "group": "water + waste + food + materials",
+   "inflow": 200.0,
+   "outflow": 0.0,
+   "dstock": 200.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "shellw",
+   "group": "energy",
+   "inflow": 166.5,
+   "outflow": 166.5,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "shellw",
+   "group": "water + waste + food + materials",
+   "inflow": 5550.0,
+   "outflow": 5550.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  }
+ ],
+ "boundaryBalances": [
+  {
+   "group": "energy",
+   "inflow": 133899.47466552517,
+   "outflow": 133899.47466552508,
+   "dstock": 0.0,
+   "residual": 8.731149137020111e-11,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Offshore wind 2x4 MW > Microgrid substation: Electricity generated",
+     "value": 24724.224,
+     "system": "energy"
+    },
+    {
+     "item": "Rooftop PV: Solar irradiation",
+     "value": 23100.0,
+     "system": "energy"
+    },
+    {
+     "item": "Facade BIPV: Solar irradiation",
+     "value": 18150.0,
+     "system": "energy"
+    },
+    {
+     "item": "PV deck canopies: Solar irradiation",
+     "value": 17151.75,
+     "system": "energy"
+    },
+    {
+     "item": "Floating PV field 13 MWp > Microgrid substation: Electricity generated",
+     "value": 16646.5,
+     "system": "energy"
+    },
+    {
+     "item": "Residential buildings: Ambient + occupant gains",
+     "value": 15948.0,
+     "system": "energy"
+    },
+    {
+     "item": "Mainland grid substation > Microgrid substation: Grid import",
+     "value": 7980.384768610333,
+     "system": "energy"
+    },
+    {
+     "item": "Commercial & civic bldgs: Ambient + occupant gains",
+     "value": 5712.0,
+     "system": "energy"
+    },
+    {
+     "item": "Residual waste gasifier: Waste fuel energy",
+     "value": 3390.6063000000004,
+     "system": "energy"
+    },
+    {
+     "item": "Anaerobic digesters: Feedstock chemical energy",
+     "value": 931.849596914796,
+     "system": "energy"
+    },
+    {
+     "item": "Chilled-water tank: Tank heat gain",
+     "value": 164.16,
+     "system": "energy"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Seawater cooling plant: Heat to seawater",
+     "value": 45522.39845505797,
+     "system": "energy"
+    },
+    {
+     "item": "Rooftop PV: PV heat and reflection",
+     "value": 19036.5,
+     "system": "energy"
+    },
+    {
+     "item": "Facade BIPV: PV heat and reflection",
+     "value": 16050.0,
+     "system": "energy"
+    },
+    {
+     "item": "Microgrid substation > Mainland grid substation: Grid export",
+     "value": 14427.041489887348,
+     "system": "energy"
+    },
+    {
+     "item": "PV deck canopies: PV heat and reflection",
+     "value": 14386.68,
+     "system": "energy"
+    },
+    {
+     "item": "Residential buildings: Drain and exhaust heat",
+     "value": 8468.0,
+     "system": "energy"
+    },
+    {
+     "item": "Residual waste gasifier: Heat dissipated",
+     "value": 2882.0153550000005,
+     "system": "energy"
+    },
+    {
+     "item": "Commercial & civic bldgs: Drain and exhaust heat",
+     "value": 2091.0,
+     "system": "energy"
+    },
+    {
+     "item": "Ferry & e-mobility chargers: Heat dissipated",
+     "value": 1700.0,
+     "system": "energy"
+    },
+    {
+     "item": "Microgrid substation: Substation losses",
+     "value": 1480.4111819825685,
+     "system": "energy"
+    },
+    {
+     "item": "Seafood processing hall: Heat dissipated",
+     "value": 888.0,
+     "system": "energy"
+    },
+    {
+     "item": "Battery 60 MWh: Battery losses",
+     "value": 821.6651253654045,
+     "system": "energy"
+    },
+    {
+     "item": "Seawater RO plant: Heat dissipated",
+     "value": 681.6829502512098,
+     "system": "energy"
+    },
+    {
+     "item": "Food hub & market: Heat dissipated",
+     "value": 625.7142857142857,
+     "system": "energy"
+    },
+    {
+     "item": "Hot-water heat pumps: Hot-water loop loss",
+     "value": 620.782608695652,
+     "system": "energy"
+    },
+    {
+     "item": "Public realm & marine: Heat dissipated",
+     "value": 600.0,
+     "system": "energy"
+    },
+    {
+     "item": "Rooftop greenhouses: Heat dissipated",
+     "value": 480.0,
+     "system": "energy"
+    },
+    {
+     "item": "Advanced purification plant: Heat dissipated",
+     "value": 397.6012111532965,
+     "system": "energy"
+    },
+    {
+     "item": "Vertical farm: Heat dissipated",
+     "value": 360.0,
+     "system": "energy"
+    },
+    {
+     "item": "Mineral-accretion mesh: Heat dissipated",
+     "value": 350.0,
+     "system": "energy"
+    },
+    {
+     "item": "Reuse & reman depot: Heat dissipated",
+     "value": 333.55,
+     "system": "energy"
+    },
+    {
+     "item": "Fish farm (recirculating): Heat dissipated",
+     "value": 300.0,
+     "system": "energy"
+    },
+    {
+     "item": "Biogas engine: Heat dissipated",
+     "value": 191.55312149397264,
+     "system": "energy"
+    },
+    {
+     "item": "Greywater bioreactor: Heat dissipated",
+     "value": 182.45828571428572,
+     "system": "energy"
+    },
+    {
+     "item": "Shell works: Heat dissipated",
+     "value": 166.5,
+     "system": "energy"
+    },
+    {
+     "item": "Vacuum collection terminal: Heat dissipated",
+     "value": 136.84344000000002,
+     "system": "energy"
+    },
+    {
+     "item": "Blackwater bioreactor: Heat dissipated",
+     "value": 136.08861658960393,
+     "system": "energy"
+    },
+    {
+     "item": "Mushroom farm: Heat dissipated",
+     "value": 134.0816326530612,
+     "system": "energy"
+    },
+    {
+     "item": "Potable reservoir & network: Heat dissipated",
+     "value": 127.25907847675151,
+     "system": "energy"
+    },
+    {
+     "item": "Material bank: Heat dissipated",
+     "value": 100.0,
+     "system": "energy"
+    },
+    {
+     "item": "Insect farm: Heat dissipated",
+     "value": 73.10177142857137,
+     "system": "energy"
+    },
+    {
+     "item": "Reclaimed tank & network: Heat dissipated",
+     "value": 53.42783505154639,
+     "system": "energy"
+    },
+    {
+     "item": "Materials dock: Heat dissipated",
+     "value": 50.0,
+     "system": "energy"
+    },
+    {
+     "item": "Sorting plant: Heat dissipated",
+     "value": 28.067999999999998,
+     "system": "energy"
+    },
+    {
+     "item": "In-vessel composter: Heat dissipated",
+     "value": 17.050221009555276,
+     "system": "energy"
+    }
+   ]
+  },
+  {
+   "group": "water + waste + food + materials",
+   "inflow": 8601398.227177454,
+   "outflow": 8600488.227177454,
+   "dstock": 910.0,
+   "residual": 0.0,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Seawater cooling plant: Cooling seawater intake",
+     "value": 7994177.2896687165,
+     "system": "water"
+    },
+    {
+     "item": "Seawater RO plant: Seawater intake",
+     "value": 473390.9376744512,
+     "system": "water"
+    },
+    {
+     "item": "Planted decks & bioretention: Rain on decks",
+     "value": 51570.0,
+     "system": "water"
+    },
+    {
+     "item": "Roofs & rain cisterns: Rain on roofs",
+     "value": 51030.0,
+     "system": "water"
+    },
+    {
+     "item": "Shellfish sea lease > Seafood processing hall: Landed shellfish",
+     "value": 11100.0,
+     "system": "food"
+    },
+    {
+     "item": "Polishing wetland: Rain on wetland",
+     "value": 10800.0,
+     "system": "water"
+    },
+    {
+     "item": "Mainland materials yard > Materials dock: Recycled-content inputs",
+     "value": 1825.00692,
+     "system": "materials"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Cereals import",
+     "value": 1474.8979591836733,
+     "system": "food"
+    },
+    {
+     "item": "Mainland materials yard > Materials dock: Bio-based inputs",
+     "value": 955.2520000000001,
+     "system": "materials"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Fruit import",
+     "value": 893.8775510204082,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Vegetables import",
+     "value": 844.2857142857142,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Eggs import",
+     "value": 670.4081632653061,
+     "system": "food"
+    },
+    {
+     "item": "Mainland materials yard > Materials dock: Virgin non-renewable inputs",
+     "value": 626.2632,
+     "system": "materials"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Other foods import",
+     "value": 446.9387755102041,
+     "system": "food"
+    },
+    {
+     "item": "Mainland materials yard > Materials dock: Refurbished goods",
+     "value": 363.712,
+     "system": "materials"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Pulses import",
+     "value": 357.55102040816325,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Oils import",
+     "value": 268.16326530612247,
+     "system": "food"
+    },
+    {
+     "item": "Mineral-accretion mesh: Minerals from seawater",
+     "value": 200.0,
+     "system": "materials"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Fish import",
+     "value": 153.77551020408163,
+     "system": "food"
+    },
+    {
+     "item": "Litter skimmer boats & boom > Sorting plant: Marine litter",
+     "value": 100.0,
+     "system": "waste"
+    },
+    {
+     "item": "Seaweed lines > Food hub & market: Seaweed",
+     "value": 89.38775510204081,
+     "system": "food"
+    },
+    {
+     "item": "Vertical farm: Crop dry matter fixed",
+     "value": 33.599999999999966,
+     "system": "food"
+    },
+    {
+     "item": "Rooftop greenhouses: Crop dry matter fixed",
+     "value": 26.879999999999995,
+     "system": "food"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Sea outfall diffuser: Discharge to sea",
+     "value": 8326833.434690264,
+     "system": "water"
+    },
+    {
+     "item": "Advanced purification plant > Mainland water utility: Purified water export",
+     "value": 118630.23590006208,
+     "system": "water"
+    },
+    {
+     "item": "Residential buildings: Consumptive use",
+     "value": 36792.0,
+     "system": "water"
+    },
+    {
+     "item": "Planted decks & bioretention: Deck evapotranspiration",
+     "value": 19555.5,
+     "system": "water"
+    },
+    {
+     "item": "Rooftop greenhouses: Transpired vapour",
+     "value": 15074.304000000002,
+     "system": "water"
+    },
+    {
+     "item": "Planted decks & bioretention: Uncaptured deck runoff",
+     "value": 14148.0,
+     "system": "water"
+    },
+    {
+     "item": "Potable reservoir & network: Potable leakage",
+     "value": 12725.907847675146,
+     "system": "water"
+    },
+    {
+     "item": "Polishing wetland: Wetland evapotranspiration",
+     "value": 7800.0,
+     "system": "water"
+    },
+    {
+     "item": "Roofs & rain cisterns: Roof losses & overflow",
+     "value": 7654.5,
+     "system": "water"
+    },
+    {
+     "item": "Commercial & civic bldgs: Consumptive use",
+     "value": 7008.0,
+     "system": "water"
+    },
+    {
+     "item": "Reclaimed tank & network: Reclaimed leakage",
+     "value": 6411.3402061855595,
+     "system": "water"
+    },
+    {
+     "item": "Vertical farm: Transpired vapour",
+     "value": 6042.880000000001,
+     "system": "water"
+    },
+    {
+     "item": "Shell works > Mainland lime & aggregate: Shell export",
+     "value": 5150.0,
+     "system": "materials"
+    },
+    {
+     "item": "Residential buildings: Food eaten",
+     "value": 4047.12,
+     "system": "food"
+    },
+    {
+     "item": "Seafood processing hall > Mainland seafood market: Shellfish meat export",
+     "value": 2956.530612244898,
+     "system": "food"
+    },
+    {
+     "item": "Fish farm (recirculating): Tank evaporation",
+     "value": 2000.0,
+     "system": "water"
+    },
+    {
+     "item": "Material bank > Mainland recyclers: Recycling export",
+     "value": 1564.5896000000002,
+     "system": "materials"
+    },
+    {
+     "item": "Commercial & civic bldgs: Food eaten",
+     "value": 1349.04,
+     "system": "food"
+    },
+    {
+     "item": "Residual waste gasifier: Flue gas (waste mass)",
+     "value": 1152.8061420000001,
+     "system": "waste"
+    },
+    {
+     "item": "Mushroom farm: Humidification vapour",
+     "value": 893.8775510204082,
+     "system": "water"
+    },
+    {
+     "item": "Sorting plant > Mainland recyclers: Recyclable bales",
+     "value": 655.328,
+     "system": "waste"
+    },
+    {
+     "item": "Reuse & reman depot > Mainland recyclers: Depot recyclables",
+     "value": 544.525,
+     "system": "waste"
+    },
+    {
+     "item": "In-vessel composter: Composting mass loss",
+     "value": 383.62997271499364,
+     "system": "waste"
+    },
+    {
+     "item": "In-vessel composter > Mainland farms: Compost export",
+     "value": 318.88107776277013,
+     "system": "waste"
+    },
+    {
+     "item": "Biogas engine: Engine exhaust (biogas mass)",
+     "value": 215.96675462555731,
+     "system": "waste"
+    },
+    {
+     "item": "Insect farm: Insect farm mass loss",
+     "value": 182.75442857142843,
+     "system": "food"
+    },
+    {
+     "item": "Residual waste gasifier > Mainland recyclers: Slag aggregate",
+     "value": 162.74910240000003,
+     "system": "waste"
+    },
+    {
+     "item": "Fish farm (recirculating): Fish farm mass loss",
+     "value": 133.1017714285714,
+     "system": "food"
+    },
+    {
+     "item": "Residual waste gasifier > Hazardous waste facility: Gas-cleaning residue",
+     "value": 40.68727560000001,
+     "system": "waste"
+    },
+    {
+     "item": "Mushroom farm: Mushroom farm mass loss",
+     "value": 30.612244897959187,
+     "system": "waste"
+    },
+    {
+     "item": "Reuse & reman depot > Hazardous waste facility: Hazardous waste",
+     "value": 29.924999999999997,
+     "system": "waste"
+    }
+   ]
+  }
+ ],
+ "spatialChecks": [
+  {
+   "item": "Roofs: PV 14,000 + greenhouses 8,000 + plant/access 6,350",
+   "required": "28,350",
+   "available": "28,350",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Fully allocated. Single-system designs asked for 18,428 (PV) + 8,000 (greenhouses) + plant = over-subscribed; PV was cut. All roofs remain rain catchment."
+  },
+  {
+   "item": "Open deck: wetland 6,000 + planted/bioretention 20,790 + other 7,860",
+   "required": "34,650",
+   "available": "34,650",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "PV canopies (10,395 m2) stand over the 7,860 m2 of hard deck and about 2,500 m2 of shade-tolerant planting."
+  },
+  {
+   "item": "Service floor below deck: energy 2,700, water 2,200, waste 3,300, food farms and processing 4,000, materials 4,200",
+   "required": "16,400",
+   "available": "25,200",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Available = one service level under 40 % of the deck (assumed). The depot is counted once (shared by waste and materials)."
+  },
+  {
+   "item": "Tanks in hull: chilled water 10,000, water 13,800, digesters 400",
+   "required": "24,200",
+   "available": "47,250",
+   "unit": "m3",
+   "status": "PASS",
+   "note": "Available = 25 % of a 3 m hull void (assumed); buoyancy and trim not checked."
+  },
+  {
+   "item": "Food hub and market in commercial floor area",
+   "required": "2,000",
+   "available": "7,680",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "8 % of commercial floor area assumed available."
+  },
+  {
+   "item": "Sea area outside the platform",
+   "required": "201",
+   "available": "sea lease",
+   "unit": "ha",
+   "status": "UNTESTED",
+   "note": "Shellfish and seaweed lease, floating PV; plus turbine sites and cable/pipeline corridors. Licensing, navigation and ecology not assessed."
+  }
+ ],
+ "socioEconomicEnvironmental": [
+  {
+   "aspect": "Economic",
+   "finding": "Indicative capital cost about 208 M$ (17,371 $/person): energy 107, water 24, waste 32, food 37, materials 8 M$, from the single-system order-of-magnitude figures adjusted for the revisions. Sharing the depot, the sorting plant and the outfall avoids duplicate assets. No operating-cost or revenue model.",
+   "status": "indicative"
+  },
+  {
+   "aspect": "Social",
+   "finding": "Residents are asked to accept recycled drinking water (40 % of the blend), a seafood-rich diet, three-stream waste sorting, refurbished goods and a gasifier on the platform. Each needs consent and governance that are not designed here. The systems create local work in mariculture, processing, repair and plant operation.",
+   "status": "needs engagement"
+  },
+  {
+   "aspect": "Environmental",
+   "finding": "Benefits: net electricity and water export, 53 t/yr net nitrogen removal from the bay, 100 t/yr of litter removed, brine diluted to 35.6 g/L. Burdens not assessed: thermal plume (45,522 MWh/yr of heat), shading and benthic effects of about 201 ha of sea use, gasifier emissions, embodied carbon.",
+   "status": "partly assessed"
+  },
+  {
+   "aspect": "Resilience",
+   "finding": "Couplings add failure paths: a shellfish closure stops the protein export and the shell supply for materials; a digester outage sends sludge cake and food waste to the gasifier; loss of the cooling plant stops the vertical farm and the brine dilution. Buffers: 60 MWh battery, 3-4 days of potable storage, 30-day dry-food reserve, material bank.",
+   "status": "qualitative"
+  }
+ ],
+ "findings": [
+  {
+   "check": "Energy conservation at every on-platform asset",
+   "result": "pass",
+   "note": "Table 4.1. End-use dissipation and feedstock chemical energy are derived closing terms and labelled as such."
+  },
+  {
+   "check": "Total mass conservation at every on-platform asset",
+   "result": "pass",
+   "note": "Water (1 t/m3) + waste + food + materials together, because mass changes system at many assets (table 4.1)."
+  },
+  {
+   "check": "Boundary balances (energy; total mass)",
+   "result": "pass",
+   "note": "Table 4.2."
+  },
+  {
+   "check": "No double counting across systems",
+   "result": "pass (by construction)",
+   "note": "Each transfer is one flow record with one ID; shared assets (depot, sorting plant, outfall, buildings) exist once; organics and goods balances were reconciled (R2, R3)."
+  },
+  {
+   "check": "Net-positive energy, water",
+   "result": "pass",
+   "note": "Energy ratio 1.13, net export 6,447 MWh; water export 118,630 m3 (19% of demand)."
+  },
+  {
+   "check": "Net-positive waste",
+   "result": "pass (assumption-dependent)",
+   "note": "Disposal 71 t vs 100 t litter recovered."
+  },
+  {
+   "check": "Net-positive food",
+   "result": "pass in protein; fail in food energy",
+   "note": "Protein export/import 1.12; food-energy self-supply 28%."
+  },
+  {
+   "check": "Net-positive materials",
+   "result": "pass on M1, M2; fail on M3",
+   "note": "Virgin 9.7%; created/virgin 9.2; residue 19.2% against a 6 % target."
+  },
+  {
+   "check": "Hourly energy adequacy",
+   "result": "indicative",
+   "note": "Synthetic 8,760 h dispatch; engine and gasifier treated as flat baseload."
+  },
+  {
+   "check": "Seasonal water storage, treatment performance, yields, carrying capacity, emissions",
+   "result": "untested",
+   "note": "As in the single-system designs: coefficients are assumed typical values."
+  },
+  {
+   "check": "Spatial fit",
+   "result": "pass on assumed availabilities",
+   "note": "Table 4.3; roofs are fully allocated; service floor 65% used."
+  },
+  {
+   "check": "Azure Digital Twins import",
+   "result": "not performed",
+   "note": "Structure checked locally only."
+  }
+ ],
+ "exportStructureChecks": [
+  {
+   "check": "JSON round-trip of graph.json",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "unique twin IDs",
+   "result": "pass",
+   "detail": "60 twins"
+  },
+  {
+   "check": "unique relationship IDs",
+   "result": "pass",
+   "detail": "300 relationships"
+  },
+  {
+   "check": "every twin references a bundled model ID",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "relationship endpoints exist",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "stock and flow IDs unique across graph",
+   "result": "pass",
+   "detail": "21 stocks, 217 flows"
+  },
+  {
+   "check": "map keys are valid DTDL map keys",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "finite numeric values and declared map-entry fields only",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "displayName <= 30 characters",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "exactly one boundary twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundary stockIds/flowIds reference existing IDs",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundarySystemDefinition entry per requested system",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundedBy link from the site twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "no containment cycles",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundaryExchange targets are on-site assets",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "graph values agree with ledger values",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "importStatus": "Checked locally only (structure, IDs, units, balances). Not validated with the official DTDL parser and not imported into an Azure Digital Twins instance."
+}

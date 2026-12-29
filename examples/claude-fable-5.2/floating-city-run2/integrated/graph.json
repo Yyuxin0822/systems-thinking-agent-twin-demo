@@ -1,0 +1,5585 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "fc2i-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+    "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2i_s_bess_energy": true,
+     "fc2i_s_tes_heat": true,
+     "fc2i_s_cistern": true,
+     "fc2i_s_potres": true,
+     "fc2i_s_rectank": true,
+     "fc2i_s_wetvol": true,
+     "fc2i_s_ad_contents": true,
+     "fc2i_s_compost_batch": true,
+     "fc2i_s_depot_goods": true,
+     "fc2i_s_hub_store": true,
+     "fc2i_s_ras_fish": true,
+     "fc2i_s_vf_crop": true,
+     "fc2i_s_res_fabric": true,
+     "fc2i_s_res_goods": true,
+     "fc2i_s_com_fabric": true,
+     "fc2i_s_com_goods": true,
+     "fc2i_s_hull_mass": true,
+     "fc2i_s_infra_mass": true,
+     "fc2i_s_bank_inv": true,
+     "fc2i_s_bio_mass": true
+    },
+    "flowIds": {
+     "fc2i_f_wind_hub": true,
+     "fc2i_f_fpv_hub": true,
+     "fc2i_f_pvroof_hub": true,
+     "fc2i_f_pvcan_hub": true,
+     "fc2i_f_pvfac_hub": true,
+     "fc2i_f_chp_hub": true,
+     "fc2i_f_therm_hub": true,
+     "fc2i_f_grid_hub": true,
+     "fc2i_f_hub_grid": true,
+     "fc2i_f_hub_bess": true,
+     "fc2i_f_bess_hub": true,
+     "fc2i_f_hub_res": true,
+     "fc2i_f_hub_com": true,
+     "fc2i_f_hub_dcp": true,
+     "fc2i_f_hub_dhw": true,
+     "fc2i_f_hub_swro": true,
+     "fc2i_f_hub_awp": true,
+     "fc2i_f_hub_gw": true,
+     "fc2i_f_hub_bw": true,
+     "fc2i_f_hub_pot": true,
+     "fc2i_f_hub_rec": true,
+     "fc2i_f_hub_pneu": true,
+     "fc2i_f_hub_mrf": true,
+     "fc2i_f_hub_depot": true,
+     "fc2i_f_hub_compo": true,
+     "fc2i_f_hub_vf": true,
+     "fc2i_f_hub_gh": true,
+     "fc2i_f_hub_mush": true,
+     "fc2i_f_hub_ras": true,
+     "fc2i_f_hub_bsf": true,
+     "fc2i_f_hub_proc": true,
+     "fc2i_f_hub_fhub": true,
+     "fc2i_f_hub_bio": true,
+     "fc2i_f_hub_bank": true,
+     "fc2i_f_hub_shellw": true,
+     "fc2i_f_hub_dock": true,
+     "fc2i_f_hub_ad": true,
+     "fc2i_f_hub_mob": true,
+     "fc2i_f_hub_realm": true,
+     "fc2i_f_res_dcp": true,
+     "fc2i_f_com_dcp": true,
+     "fc2i_f_res_tes": true,
+     "fc2i_f_com_tes": true,
+     "fc2i_f_tes_dcp": true,
+     "fc2i_f_vf_dcp": true,
+     "fc2i_f_dcp_dhw": true,
+     "fc2i_f_chp_dhw": true,
+     "fc2i_f_chp_ad": true,
+     "fc2i_f_ad_chp_e": true,
+     "fc2i_f_dhw_res": true,
+     "fc2i_f_dhw_com": true,
+     "fc2i_f_roofs_pot": true,
+     "fc2i_f_swro_pot": true,
+     "fc2i_f_awp_pot": true,
+     "fc2i_f_awp_main": true,
+     "fc2i_f_pot_res": true,
+     "fc2i_f_pot_com": true,
+     "fc2i_f_pot_vf": true,
+     "fc2i_f_pot_gh": true,
+     "fc2i_f_pot_ras": true,
+     "fc2i_f_pot_proc": true,
+     "fc2i_f_pot_mush": true,
+     "fc2i_f_pot_fhub": true,
+     "fc2i_f_pot_bw": true,
+     "fc2i_f_rec_res": true,
+     "fc2i_f_rec_com": true,
+     "fc2i_f_rec_decks": true,
+     "fc2i_f_rec_awp": true,
+     "fc2i_f_decks_rec": true,
+     "fc2i_f_res_gw": true,
+     "fc2i_f_res_bw": true,
+     "fc2i_f_com_gw": true,
+     "fc2i_f_com_bw": true,
+     "fc2i_f_fhub_gw": true,
+     "fc2i_f_gw_rec": true,
+     "fc2i_f_gw_bw": true,
+     "fc2i_f_vf_bw": true,
+     "fc2i_f_gh_bw": true,
+     "fc2i_f_ras_bw": true,
+     "fc2i_f_proc_bw": true,
+     "fc2i_f_ad_bw": true,
+     "fc2i_f_bw_wet": true,
+     "fc2i_f_bw_dew": true,
+     "fc2i_f_dew_bw": true,
+     "fc2i_f_wet_awp": true,
+     "fc2i_f_awp_out": true,
+     "fc2i_f_swro_out": true,
+     "fc2i_f_dcp_out": true,
+     "fc2i_f_imp_fhub_staples": true,
+     "fc2i_f_imp_fhub_staples_p": true,
+     "fc2i_f_imp_fhub_staples_k": true,
+     "fc2i_f_imp_fhub_pulses": true,
+     "fc2i_f_imp_fhub_pulses_p": true,
+     "fc2i_f_imp_fhub_pulses_k": true,
+     "fc2i_f_imp_fhub_oils_sugar": true,
+     "fc2i_f_imp_fhub_oils_sugar_k": true,
+     "fc2i_f_imp_fhub_vegetables": true,
+     "fc2i_f_imp_fhub_vegetables_p": true,
+     "fc2i_f_imp_fhub_vegetables_k": true,
+     "fc2i_f_imp_fhub_fruit": true,
+     "fc2i_f_imp_fhub_fruit_p": true,
+     "fc2i_f_imp_fhub_fruit_k": true,
+     "fc2i_f_imp_fhub_fish": true,
+     "fc2i_f_imp_fhub_fish_p": true,
+     "fc2i_f_imp_fhub_fish_k": true,
+     "fc2i_f_imp_fhub_eggs_dairy": true,
+     "fc2i_f_imp_fhub_eggs_dairy_p": true,
+     "fc2i_f_imp_fhub_eggs_dairy_k": true,
+     "fc2i_f_imp_fhub_other": true,
+     "fc2i_f_imp_fhub_other_p": true,
+     "fc2i_f_imp_fhub_other_k": true,
+     "fc2i_f_gh_fhub": true,
+     "fc2i_f_gh_fhub_p": true,
+     "fc2i_f_gh_fhub_k": true,
+     "fc2i_f_vf_fhub": true,
+     "fc2i_f_vf_fhub_p": true,
+     "fc2i_f_vf_fhub_k": true,
+     "fc2i_f_mush_fhub": true,
+     "fc2i_f_mush_fhub_p": true,
+     "fc2i_f_mush_fhub_k": true,
+     "fc2i_f_ras_fhub": true,
+     "fc2i_f_ras_fhub_p": true,
+     "fc2i_f_ras_fhub_k": true,
+     "fc2i_f_swf_fhub": true,
+     "fc2i_f_swf_fhub_p": true,
+     "fc2i_f_swf_fhub_k": true,
+     "fc2i_f_lease_proc": true,
+     "fc2i_f_lease_proc_p": true,
+     "fc2i_f_lease_proc_n": true,
+     "fc2i_f_proc_fhub": true,
+     "fc2i_f_proc_fhub_p": true,
+     "fc2i_f_proc_fhub_k": true,
+     "fc2i_f_proc_mkt": true,
+     "fc2i_f_proc_mkt_p": true,
+     "fc2i_f_proc_mkt_k": true,
+     "fc2i_f_proc_ras": true,
+     "fc2i_f_bsf_ras": true,
+     "fc2i_f_fhub_res": true,
+     "fc2i_f_fhub_res_p": true,
+     "fc2i_f_fhub_res_k": true,
+     "fc2i_f_fhub_com": true,
+     "fc2i_f_fhub_com_p": true,
+     "fc2i_f_fhub_com_k": true,
+     "fc2i_f_res_pneu_org": true,
+     "fc2i_f_pneu_ad": true,
+     "fc2i_f_com_bsf": true,
+     "fc2i_f_com_mush": true,
+     "fc2i_f_res_pneu_dry": true,
+     "fc2i_f_res_pneu_res": true,
+     "fc2i_f_res_depot_glass": true,
+     "fc2i_f_res_depot_tex": true,
+     "fc2i_f_res_depot_weee": true,
+     "fc2i_f_res_depot_bulky": true,
+     "fc2i_f_com_pneu_dry": true,
+     "fc2i_f_com_pneu_res": true,
+     "fc2i_f_com_depot_glass": true,
+     "fc2i_f_com_depot_tex": true,
+     "fc2i_f_com_depot_weee": true,
+     "fc2i_f_com_depot_bulky": true,
+     "fc2i_f_pneu_mrf": true,
+     "fc2i_f_pneu_therm": true,
+     "fc2i_f_skim_mrf": true,
+     "fc2i_f_mrf_rcy": true,
+     "fc2i_f_mrf_mush": true,
+     "fc2i_f_mrf_therm": true,
+     "fc2i_f_depot_rcy": true,
+     "fc2i_f_depot_haz": true,
+     "fc2i_f_depot_therm": true,
+     "fc2i_f_bank_therm": true,
+     "fc2i_f_fhub_bsf": true,
+     "fc2i_f_gh_bsf": true,
+     "fc2i_f_vf_bsf": true,
+     "fc2i_f_bsf_compo": true,
+     "fc2i_f_mush_compo": true,
+     "fc2i_f_ras_ad": true,
+     "fc2i_f_dew_ad": true,
+     "fc2i_f_decks_ad": true,
+     "fc2i_f_decks_compo": true,
+     "fc2i_f_ad_chp": true,
+     "fc2i_f_ad_compo": true,
+     "fc2i_f_compo_decks": true,
+     "fc2i_f_compo_farm": true,
+     "fc2i_f_therm_rcy": true,
+     "fc2i_f_therm_haz": true,
+     "fc2i_f_yard_dock_sec": true,
+     "fc2i_f_yard_dock_ref": true,
+     "fc2i_f_yard_dock_bio": true,
+     "fc2i_f_yard_dock_vir": true,
+     "fc2i_f_bank_dock": true,
+     "fc2i_f_depot_dock": true,
+     "fc2i_f_shellw_dock": true,
+     "fc2i_f_shellw_lime": true,
+     "fc2i_f_proc_shellw": true,
+     "fc2i_f_dock_res": true,
+     "fc2i_f_res_bank": true,
+     "fc2i_f_dock_com": true,
+     "fc2i_f_com_bank": true,
+     "fc2i_f_dock_hull": true,
+     "fc2i_f_hull_bank": true,
+     "fc2i_f_dock_infra": true,
+     "fc2i_f_infra_bank": true,
+     "fc2i_f_dock_res_goods": true,
+     "fc2i_f_dock_com_goods": true,
+     "fc2i_f_depot_res": true,
+     "fc2i_f_bank_depot": true,
+     "fc2i_f_bank_rcy": true,
+     "fc2i_f_res_bw_n": true,
+     "fc2i_f_com_bw_n": true,
+     "fc2i_f_bw_gh_n": true,
+     "fc2i_f_bw_vf_n": true,
+     "fc2i_f_bw_farm_n": true,
+     "fc2i_f_bw_wet_n": true,
+     "fc2i_f_wet_awp_n": true,
+     "fc2i_f_awp_out_n": true
+    },
+    "boundarySystemDefinition": {
+     "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+     },
+     "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+     },
+     "waste": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     },
+     "food": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     },
+     "materials": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-platform",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platform (6.3 ha)",
+    "displayName": "City platform",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-wind",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Offshore wind turbines (2 x 4 MW)",
+    "displayName": "Offshore wind 2x4 MW",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-fpv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Moored floating PV field (13 MWp)",
+    "displayName": "Floating PV field 13 MWp",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-grid",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland grid substation via 20 MW submarine cable",
+    "displayName": "Mainland grid substation",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-main",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland water utility reservoir (2 km pipeline)",
+    "displayName": "Mainland water utility",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2i-imp",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mainland food distributors",
+    "displayName": "Mainland food distributors",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2i-lease",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Shellfish longline sea lease (185 ha)",
+    "displayName": "Shellfish sea lease",
+    "system": "food",
+    "stock": {
+     "fc2i_s_lease_crop": {
+      "quantityName": "Shellfish on the lines",
+      "displayName": "Shellfish on lines",
+      "opening": 6660.0,
+      "closing": 6660.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-swf",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Seaweed lines within the sea lease (6 ha)",
+    "displayName": "Seaweed lines",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2i-mkt",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland seafood market",
+    "displayName": "Mainland seafood market",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2i-yard",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mainland materials consolidation yard",
+    "displayName": "Mainland materials yard",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2i-rcy",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland recyclers and reprocessors",
+    "displayName": "Mainland recyclers",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2i-lime",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland lime and aggregate users",
+    "displayName": "Mainland lime & aggregate",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2i-farm",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland farms and landscapers",
+    "displayName": "Mainland farms",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2i-haz",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland licensed hazardous-waste facility",
+    "displayName": "Hazardous waste facility",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2i-skim",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Marine litter skimmer boats and litter boom",
+    "displayName": "Litter skimmer boats & boom",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2i-pvroof",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop PV arrays (14,000 m2)",
+    "displayName": "Rooftop PV",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-pvcan",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "PV shade canopies over decks",
+    "displayName": "PV deck canopies",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-pvfac",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Facade building-integrated PV",
+    "displayName": "Facade BIPV",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-hub",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Platform main substation and microgrid",
+    "displayName": "Microgrid substation",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-bess",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Battery energy storage system (60 MWh)",
+    "displayName": "Battery 60 MWh",
+    "system": "energy",
+    "stock": {
+     "fc2i_s_bess_energy": {
+      "quantityName": "Electrical energy stored in battery",
+      "displayName": "Battery charge",
+      "opening": 30.0,
+      "closing": 30.0,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-dcp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Seawater district cooling plant",
+    "displayName": "Seawater cooling plant",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-tes",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Chilled-water storage tank (10,000 m3)",
+    "displayName": "Chilled-water tank",
+    "system": "energy",
+    "stock": {
+     "fc2i_s_tes_heat": {
+      "quantityName": "Heat content of tank water above 5 C datum",
+      "displayName": "Tank heat content",
+      "opening": 46.5,
+      "closing": 46.5,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-dhw",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Hot-water heat pump plant",
+    "displayName": "Hot-water heat pumps",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-chp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Biogas engine (combined heat and power)",
+    "displayName": "Biogas engine",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-therm",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Residual waste gasifier with energy recovery",
+    "displayName": "Residual waste gasifier",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2i-roofs",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Roof catchments and rainwater cisterns",
+    "displayName": "Roofs & rain cisterns",
+    "system": "water",
+    "stock": {
+     "fc2i_s_cistern": {
+      "quantityName": "Rainwater held in cisterns",
+      "displayName": "Cistern water",
+      "opening": 2400.0,
+      "closing": 3000.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-decks",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Planted decks, green roofs and bioretention planters",
+    "displayName": "Planted decks & bioretention",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2i-swro",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Seawater reverse-osmosis plant (2 x 700 m3/day)",
+    "displayName": "Seawater RO plant",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2i-pot",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Potable blend reservoir, treatment and network",
+    "displayName": "Potable reservoir & network",
+    "system": "water",
+    "stock": {
+     "fc2i_s_potres": {
+      "quantityName": "Treated water in potable reservoir",
+      "displayName": "Potable reservoir water",
+      "opening": 3600.0,
+      "closing": 3600.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-rec",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Reclaimed-water tank and non-potable network",
+    "displayName": "Reclaimed tank & network",
+    "system": "water",
+    "stock": {
+     "fc2i_s_rectank": {
+      "quantityName": "Reclaimed water in tank",
+      "displayName": "Reclaimed tank water",
+      "opening": 1800.0,
+      "closing": 1800.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-awp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Advanced water purification plant",
+    "displayName": "Advanced purification plant",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2i-gw",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Greywater membrane bioreactor",
+    "displayName": "Greywater bioreactor",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2i-bw",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery",
+    "displayName": "Blackwater bioreactor",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2i-dew",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Sludge dewatering press",
+    "displayName": "Sludge dewatering",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2i-wet",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Polishing wetland in lagoon basins (6,000 m2)",
+    "displayName": "Polishing wetland",
+    "system": "water",
+    "stock": {
+     "fc2i_s_wetvol": {
+      "quantityName": "Water standing in wetland basins",
+      "displayName": "Wetland water volume",
+      "opening": 3600.0,
+      "closing": 3600.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-out",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Sea outfall diffuser",
+    "displayName": "Sea outfall diffuser",
+    "system": "water"
+   },
+   {
+    "$dtId": "fc2i-res",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Residential buildings (360,000 m2, 12,000 residents)",
+    "displayName": "Residential buildings",
+    "system": "energy",
+    "stock": {
+     "fc2i_s_res_fabric": {
+      "quantityName": "Materials in residential building fabric",
+      "displayName": "Residential fabric stock",
+      "opening": 270000.0,
+      "closing": 270000.0,
+      "unit": "t"
+     },
+     "fc2i_s_res_goods": {
+      "quantityName": "Durable goods in homes",
+      "displayName": "Goods in homes",
+      "opening": 13500.0,
+      "closing": 13500.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-com",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Commercial and civic buildings (96,000 m2)",
+    "displayName": "Commercial & civic bldgs",
+    "system": "energy",
+    "stock": {
+     "fc2i_s_com_fabric": {
+      "quantityName": "Materials in commercial building fabric",
+      "displayName": "Commercial fabric stock",
+      "opening": 86400.0,
+      "closing": 86400.0,
+      "unit": "t"
+     },
+     "fc2i_s_com_goods": {
+      "quantityName": "Durable goods in commercial buildings",
+      "displayName": "Goods in businesses",
+      "opening": 4500.0,
+      "closing": 4500.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-mob",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Ferry terminal, workboat and e-mobility chargers",
+    "displayName": "Ferry & e-mobility chargers",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-realm",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Public realm and marine systems",
+    "displayName": "Public realm & marine",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2i-pneu",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Vacuum waste collection network and terminal",
+    "displayName": "Vacuum collection terminal",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2i-depot",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Reuse, repair and remanufacturing depot",
+    "displayName": "Reuse & reman depot",
+    "system": "waste",
+    "stock": {
+     "fc2i_s_depot_goods": {
+      "quantityName": "Goods held for repair and resale",
+      "displayName": "Depot goods inventory",
+      "opening": 40.0,
+      "closing": 50.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-mrf",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Dry recyclables sorting plant",
+    "displayName": "Sorting plant",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2i-ad",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Anaerobic digesters with digestate press",
+    "displayName": "Anaerobic digesters",
+    "system": "waste",
+    "stock": {
+     "fc2i_s_ad_contents": {
+      "quantityName": "Substrate held in digesters",
+      "displayName": "Digester contents",
+      "opening": 220.0,
+      "closing": 220.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-compo",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "In-vessel composter",
+    "displayName": "In-vessel composter",
+    "system": "waste",
+    "stock": {
+     "fc2i_s_compost_batch": {
+      "quantityName": "Material in composter and maturation bays",
+      "displayName": "Compost in process",
+      "opening": 150.0,
+      "closing": 150.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-gh",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop hydroponic greenhouses (8,000 m2)",
+    "displayName": "Rooftop greenhouses",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2i-vf",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Vertical farm in podium (5,000 m2 growing area)",
+    "displayName": "Vertical farm",
+    "system": "food",
+    "stock": {
+     "fc2i_s_vf_crop": {
+      "quantityName": "Standing crop in vertical farm",
+      "displayName": "Standing crop",
+      "opening": 15.0,
+      "closing": 15.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-proc",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Seafood landing and processing hall",
+    "displayName": "Seafood processing hall",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2i-mush",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Mushroom farm",
+    "displayName": "Mushroom farm",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2i-fhub",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Food hub: market hall, cold store and dry-food reserve",
+    "displayName": "Food hub & market",
+    "system": "food",
+    "stock": {
+     "fc2i_s_hub_store": {
+      "quantityName": "Food in cold store and dry reserve",
+      "displayName": "Food in store",
+      "opening": 317.59999999999997,
+      "closing": 317.59999999999997,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-ras",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Recirculating aquaculture fish farm",
+    "displayName": "Fish farm (recirculating)",
+    "system": "food",
+    "stock": {
+     "fc2i_s_ras_fish": {
+      "quantityName": "Live fish in tanks",
+      "displayName": "Live fish biomass",
+      "opening": 20.0,
+      "closing": 20.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-bsf",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Black-soldier-fly insect farm",
+    "displayName": "Insect farm",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2i-dock",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Materials logistics dock and consolidation centre",
+    "displayName": "Materials dock",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2i-bank",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Deconstruction yard and material bank",
+    "displayName": "Material bank",
+    "system": "materials",
+    "stock": {
+     "fc2i_s_bank_inv": {
+      "quantityName": "Recovered components in material bank",
+      "displayName": "Material bank inventory",
+      "opening": 600.0,
+      "closing": 700.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-hull",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Hull and deck modules",
+    "displayName": "Hull & deck modules",
+    "system": "materials",
+    "stock": {
+     "fc2i_s_hull_mass": {
+      "quantityName": "Materials in hull and deck modules",
+      "displayName": "Hull material stock",
+      "opening": 163800.0,
+      "closing": 163800.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-infra",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Utility plant, networks and public-realm fit-out",
+    "displayName": "Plant, networks & fit-out",
+    "system": "materials",
+    "stock": {
+     "fc2i_s_infra_mass": {
+      "quantityName": "Materials in plant, networks and fit-out",
+      "displayName": "Plant & fit-out stock",
+      "opening": 20000.0,
+      "closing": 20000.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-bio",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mineral-accretion mesh on hull (10,000 m2)",
+    "displayName": "Mineral-accretion mesh",
+    "system": "materials",
+    "stock": {
+     "fc2i_s_bio_mass": {
+      "quantityName": "Accreted mineral on hull mesh",
+      "displayName": "Accreted mineral",
+      "opening": 300.0,
+      "closing": 500.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2i-shellw",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Shell crushing and lime-aggregate works",
+    "displayName": "Shell works",
+    "system": "materials"
+   },
+   {
+    "$dtId": "fc2i-reg",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Material passport registry (digital platform)",
+    "displayName": "Material passport registry",
+    "system": "materials"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "fc2i-bounded-platform",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-pvroof",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-pvroof",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-pvcan",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-pvcan",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-pvfac",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-pvfac",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-hub",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-bess",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-bess",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-dcp",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-dcp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-tes",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-tes",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-dhw",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-dhw",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-chp",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-chp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-therm",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-therm",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-roofs",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-roofs",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-decks",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-decks",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-swro",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-swro",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-pot",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-pot",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-rec",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-rec",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-awp",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-awp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-gw",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-gw",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-bw",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-dew",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-dew",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-wet",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-wet",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-out",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-out",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-res",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-com",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-mob",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-mob",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-realm",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-realm",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-pneu",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-pneu",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-depot",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-depot",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-mrf",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-mrf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-ad",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-ad",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-compo",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-compo",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-gh",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-gh",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-vf",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-vf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-proc",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-proc",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-mush",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-mush",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-fhub",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-ras",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-ras",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-bsf",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-bsf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-dock",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-dock",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-bank",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-bank",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-hull",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-hull",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-infra",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-infra",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-bio",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-bio",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-shellw",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-shellw",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-contains-platform-reg",
+    "$sourceId": "fc2i-platform",
+    "$targetId": "fc2i-reg",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2i-flow-wind-hub-energy",
+    "$sourceId": "fc2i-wind",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Offshore wind turbines (2 x 4 MW) to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_wind_hub": {
+      "quantityName": "Electricity from offshore wind",
+      "displayName": "Electricity generated",
+      "value": 24724.224,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-fpv-hub-energy",
+    "$sourceId": "fc2i-fpv",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Moored floating PV field (13 MWp) to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_fpv_hub": {
+      "quantityName": "Electricity from floating PV",
+      "displayName": "Electricity generated",
+      "value": 16646.5,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pvroof-hub-energy",
+    "$sourceId": "fc2i-pvroof",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop PV arrays (14,000 m2) to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_pvroof_hub": {
+      "quantityName": "Electricity from rooftop PV",
+      "displayName": "Electricity generated",
+      "value": 4063.5,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pvcan-hub-energy",
+    "$sourceId": "fc2i-pvcan",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "flowsTo",
+    "name": "PV shade canopies over decks to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_pvcan_hub": {
+      "quantityName": "Electricity from PV canopies",
+      "displayName": "Electricity generated",
+      "value": 2765.07,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pvfac-hub-energy",
+    "$sourceId": "fc2i-pvfac",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Facade building-integrated PV to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_pvfac_hub": {
+      "quantityName": "Electricity from facade BIPV",
+      "displayName": "Electricity generated",
+      "value": 2100.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-chp-hub-energy",
+    "$sourceId": "fc2i-chp",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Biogas engine (combined heat and power) to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_chp_hub": {
+      "quantityName": "Electricity from biogas engine",
+      "displayName": "Electricity generated",
+      "value": 428.1775656924093,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-therm-hub-energy",
+    "$sourceId": "fc2i-therm",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Residual waste gasifier with energy recovery to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_therm_hub": {
+      "quantityName": "Electricity from gasifier steam turbine",
+      "displayName": "Electricity generated",
+      "value": 508.59094500000003,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-grid-hub-energy",
+    "$sourceId": "fc2i-grid",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland grid substation via 20 MW submarine cable to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_grid_hub": {
+      "quantityName": "Electricity imported from mainland grid",
+      "displayName": "Grid import",
+      "value": 7980.384768610333,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-grid-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-grid",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Mainland grid substation via 20 MW submarine cable (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_grid": {
+      "quantityName": "Electricity exported to mainland grid",
+      "displayName": "Grid export",
+      "value": 14427.041489887348,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-bess-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-bess",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Battery energy storage system (60 MWh) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_bess": {
+      "quantityName": "Electricity charging battery",
+      "displayName": "Battery charging",
+      "value": 6847.209378045143,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bess-hub-energy",
+    "$sourceId": "fc2i-bess",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Battery energy storage system (60 MWh) to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_bess_hub": {
+      "quantityName": "Electricity discharged from battery",
+      "displayName": "Battery discharge",
+      "value": 6025.544252679739,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-res-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Residential buildings (360,000 m2, 12,000 residents) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_res": {
+      "quantityName": "Electricity to residential buildings",
+      "displayName": "Residential electricity",
+      "value": 15120.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-com-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Commercial and civic buildings (96,000 m2) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_com": {
+      "quantityName": "Electricity to commercial buildings",
+      "displayName": "Commercial electricity",
+      "value": 7680.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-dcp-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-dcp",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Seawater district cooling plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_dcp": {
+      "quantityName": "Electricity to chillers and seawater pumps",
+      "displayName": "Chiller electricity",
+      "value": 6837.5630769230775,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-dhw-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-dhw",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Hot-water heat pump plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_dhw": {
+      "quantityName": "Electricity to hot-water heat pumps",
+      "displayName": "Heat-pump electricity",
+      "value": 1645.5213205328882,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-swro-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-swro",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Seawater reverse-osmosis plant (2 x 700 m3/day) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_swro": {
+      "quantityName": "Electricity to seawater RO",
+      "displayName": "Electricity",
+      "value": 681.6829502512098,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-awp-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-awp",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Advanced water purification plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_awp": {
+      "quantityName": "Electricity to advanced purification",
+      "displayName": "Electricity",
+      "value": 397.6012111532965,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-gw-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-gw",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Greywater membrane bioreactor (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_gw": {
+      "quantityName": "Electricity to greywater bioreactor",
+      "displayName": "Electricity",
+      "value": 182.45828571428572,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-bw-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Blackwater anaerobic membrane bioreactor with nutrient recovery (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_bw": {
+      "quantityName": "Electricity to blackwater bioreactor",
+      "displayName": "Electricity",
+      "value": 136.08861658960393,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-pot-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-pot",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Potable blend reservoir, treatment and network (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_pot": {
+      "quantityName": "Electricity to potable treatment and pumping",
+      "displayName": "Electricity",
+      "value": 127.25907847675151,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-rec-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-rec",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Reclaimed-water tank and non-potable network (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_rec": {
+      "quantityName": "Electricity to reclaimed-water pumping",
+      "displayName": "Electricity",
+      "value": 53.42783505154639,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-pneu-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-pneu",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Vacuum waste collection network and terminal (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_pneu": {
+      "quantityName": "Electricity to vacuum collection",
+      "displayName": "Electricity",
+      "value": 136.84344000000002,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-mrf-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Dry recyclables sorting plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_mrf": {
+      "quantityName": "Electricity to sorting plant",
+      "displayName": "Electricity",
+      "value": 28.067999999999998,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-depot-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-depot",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Reuse, repair and remanufacturing depot (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_depot": {
+      "quantityName": "Electricity to reuse and remanufacturing depot",
+      "displayName": "Electricity",
+      "value": 333.55,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-compo-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-compo",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to In-vessel composter (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_compo": {
+      "quantityName": "Electricity to composter",
+      "displayName": "Electricity",
+      "value": 17.050221009555276,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-vf-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-vf",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Vertical farm in podium (5,000 m2 growing area) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_vf": {
+      "quantityName": "Electricity to vertical farm lighting and climate",
+      "displayName": "Electricity",
+      "value": 3600.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-gh-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-gh",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Rooftop hydroponic greenhouses (8,000 m2) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_gh": {
+      "quantityName": "Electricity to greenhouses",
+      "displayName": "Electricity",
+      "value": 480.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-mush-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-mush",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Mushroom farm (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_mush": {
+      "quantityName": "Electricity to mushroom farm",
+      "displayName": "Electricity",
+      "value": 134.0816326530612,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-ras-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-ras",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Recirculating aquaculture fish farm (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_ras": {
+      "quantityName": "Electricity to fish farm",
+      "displayName": "Electricity",
+      "value": 300.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-bsf-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Black-soldier-fly insect farm (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_bsf": {
+      "quantityName": "Electricity to insect farm",
+      "displayName": "Electricity",
+      "value": 73.10177142857137,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-proc-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-proc",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Seafood landing and processing hall (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_proc": {
+      "quantityName": "Electricity to seafood processing",
+      "displayName": "Electricity",
+      "value": 888.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-fhub-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Food hub: market hall, cold store and dry-food reserve (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_fhub": {
+      "quantityName": "Electricity to food hub cold chain",
+      "displayName": "Electricity",
+      "value": 625.7142857142857,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-bio-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-bio",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Mineral-accretion mesh on hull (10,000 m2) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_bio": {
+      "quantityName": "Electricity to mineral-accretion mesh",
+      "displayName": "Electricity",
+      "value": 350.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-bank-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-bank",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Deconstruction yard and material bank (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_bank": {
+      "quantityName": "Electricity to material bank",
+      "displayName": "Electricity",
+      "value": 100.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-shellw-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-shellw",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Shell crushing and lime-aggregate works (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_shellw": {
+      "quantityName": "Electricity to shell works",
+      "displayName": "Electricity",
+      "value": 166.5,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-dock-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-dock",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Materials logistics dock and consolidation centre (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_dock": {
+      "quantityName": "Electricity to materials dock",
+      "displayName": "Electricity",
+      "value": 50.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-ad-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Anaerobic digesters with digestate press (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_ad": {
+      "quantityName": "Electricity to digesters",
+      "displayName": "Electricity",
+      "value": 42.817756569240935,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-mob-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-mob",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Ferry terminal, workboat and e-mobility chargers (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_mob": {
+      "quantityName": "Electricity to ferry, workboat and vehicle chargers",
+      "displayName": "Electricity",
+      "value": 1700.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hub-realm-energy",
+    "$sourceId": "fc2i-hub",
+    "$targetId": "fc2i-realm",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Public realm and marine systems (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_hub_realm": {
+      "quantityName": "Electricity to public realm and marine systems",
+      "displayName": "Electricity",
+      "value": 600.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-res-dcp-energy",
+    "$sourceId": "fc2i-res",
+    "$targetId": "fc2i-dcp",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2, 12,000 residents) to Seawater district cooling plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_res_dcp": {
+      "quantityName": "Heat removed from residential buildings by chilled water",
+      "displayName": "Residential cooling heat",
+      "value": 23040.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-dcp-energy",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-dcp",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Seawater district cooling plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_com_dcp": {
+      "quantityName": "Heat removed from commercial buildings",
+      "displayName": "Commercial cooling heat",
+      "value": 9792.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-res-tes-energy",
+    "$sourceId": "fc2i-res",
+    "$targetId": "fc2i-tes",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2, 12,000 residents) to Chilled-water storage tank (10,000 m3) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_res_tes": {
+      "quantityName": "Residential heat absorbed by chilled-water tank",
+      "displayName": "Res. heat to tank",
+      "value": 5760.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-tes-energy",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-tes",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Chilled-water storage tank (10,000 m3) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_com_tes": {
+      "quantityName": "Commercial heat absorbed by chilled-water tank",
+      "displayName": "Com. heat to tank",
+      "value": 2448.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-tes-dcp-energy",
+    "$sourceId": "fc2i-tes",
+    "$targetId": "fc2i-dcp",
+    "$relationshipName": "flowsTo",
+    "name": "Chilled-water storage tank (10,000 m3) to Seawater district cooling plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_tes_dcp": {
+      "quantityName": "Heat extracted from tank on recharge",
+      "displayName": "Tank recharge heat",
+      "value": 8372.16,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-vf-dcp-energy",
+    "$sourceId": "fc2i-vf",
+    "$targetId": "fc2i-dcp",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Seawater district cooling plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_vf_dcp": {
+      "quantityName": "Lighting heat removed from vertical farm",
+      "displayName": "Vertical-farm cooling heat",
+      "value": 3240.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dcp-dhw-energy",
+    "$sourceId": "fc2i-dcp",
+    "$targetId": "fc2i-dhw",
+    "$relationshipName": "flowsTo",
+    "name": "Seawater district cooling plant to Hot-water heat pump plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_dcp_dhw": {
+      "quantityName": "Condenser heat recovered for hot water",
+      "displayName": "Recovered condenser heat",
+      "value": 5759.324621865108,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-chp-dhw-energy",
+    "$sourceId": "fc2i-chp",
+    "$targetId": "fc2i-dhw",
+    "$relationshipName": "flowsTo",
+    "name": "Biogas engine (combined heat and power) to Hot-water heat pump plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_chp_dhw": {
+      "quantityName": "Biogas-engine heat to hot-water plant",
+      "displayName": "Engine heat to hot water",
+      "value": 354.93666629765505,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-chp-ad-energy",
+    "$sourceId": "fc2i-chp",
+    "$targetId": "fc2i-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Biogas engine (combined heat and power) to Anaerobic digesters with digestate press (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_chp_ad": {
+      "quantityName": "Biogas-engine heat to digesters",
+      "displayName": "Digester heating",
+      "value": 152.11571412756646,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-ad-chp-energy",
+    "$sourceId": "fc2i-ad",
+    "$targetId": "fc2i-chp",
+    "$relationshipName": "flowsTo",
+    "name": "Anaerobic digesters with digestate press to Biogas engine (combined heat and power) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_ad_chp_e": {
+      "quantityName": "Chemical energy of biogas",
+      "displayName": "Biogas energy",
+      "value": 1126.7830676116034,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dhw-res-energy",
+    "$sourceId": "fc2i-dhw",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "flowsTo",
+    "name": "Hot-water heat pump plant to Residential buildings (360,000 m2, 12,000 residents) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_dhw_res": {
+      "quantityName": "Hot-water heat to residential buildings",
+      "displayName": "Residential hot water",
+      "value": 6200.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dhw-com-energy",
+    "$sourceId": "fc2i-dhw",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "flowsTo",
+    "name": "Hot-water heat pump plant to Commercial and civic buildings (96,000 m2) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2i_f_dhw_com": {
+      "quantityName": "Hot-water heat to commercial buildings",
+      "displayName": "Commercial hot water",
+      "value": 939.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-roofs-pot-water",
+    "$sourceId": "fc2i-roofs",
+    "$targetId": "fc2i-pot",
+    "$relationshipName": "flowsTo",
+    "name": "Roof catchments and rainwater cisterns to Potable blend reservoir, treatment and network (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_roofs_pot": {
+      "quantityName": "Harvested rainwater to potable treatment",
+      "displayName": "Harvested rain",
+      "value": 42775.5,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-swro-pot-water",
+    "$sourceId": "fc2i-swro",
+    "$targetId": "fc2i-pot",
+    "$relationshipName": "flowsTo",
+    "name": "Seawater reverse-osmosis plant (2 x 700 m3/day) to Potable blend reservoir, treatment and network (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_swro_pot": {
+      "quantityName": "Desalinated water",
+      "displayName": "Desalinated water",
+      "value": 213025.92195350304,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-awp-pot-water",
+    "$sourceId": "fc2i-awp",
+    "$targetId": "fc2i-pot",
+    "$relationshipName": "flowsTo",
+    "name": "Advanced water purification plant to Potable blend reservoir, treatment and network (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_awp_pot": {
+      "quantityName": "Purified recycled water to potable blend",
+      "displayName": "Purified recycled water",
+      "value": 170534.28130233538,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-awp-main-water",
+    "$sourceId": "fc2i-awp",
+    "$targetId": "fc2i-main",
+    "$relationshipName": "flowsTo",
+    "name": "Advanced water purification plant to Mainland water utility reservoir (2 km pipeline) (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_awp_main": {
+      "quantityName": "Purified water exported to mainland",
+      "displayName": "Purified water export",
+      "value": 118630.23590006208,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pot-res-water",
+    "$sourceId": "fc2i-pot",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Residential buildings (360,000 m2, 12,000 residents) (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_pot_res": {
+      "quantityName": "Potable water to residential buildings",
+      "displayName": "Residential potable",
+      "value": 306600.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pot-com-water",
+    "$sourceId": "fc2i-pot",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Commercial and civic buildings (96,000 m2) (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_pot_com": {
+      "quantityName": "Potable water to commercial buildings",
+      "displayName": "Commercial potable",
+      "value": 43800.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pot-vf-water",
+    "$sourceId": "fc2i-pot",
+    "$targetId": "fc2i-vf",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Vertical farm in podium (5,000 m2 growing area) (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_pot_vf": {
+      "quantityName": "Potable-grade water to vertical farm",
+      "displayName": "Food-system water",
+      "value": 8000.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pot-gh-water",
+    "$sourceId": "fc2i-pot",
+    "$targetId": "fc2i-gh",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Rooftop hydroponic greenhouses (8,000 m2) (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_pot_gh": {
+      "quantityName": "Potable-grade water to greenhouses",
+      "displayName": "Food-system water",
+      "value": 19200.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pot-ras-water",
+    "$sourceId": "fc2i-pot",
+    "$targetId": "fc2i-ras",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Recirculating aquaculture fish farm (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_pot_ras": {
+      "quantityName": "Potable-grade water to fish farm",
+      "displayName": "Food-system water",
+      "value": 20000.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pot-proc-water",
+    "$sourceId": "fc2i-pot",
+    "$targetId": "fc2i-proc",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Seafood landing and processing hall (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_pot_proc": {
+      "quantityName": "Potable-grade water to seafood processing",
+      "displayName": "Food-system water",
+      "value": 11100.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pot-mush-water",
+    "$sourceId": "fc2i-pot",
+    "$targetId": "fc2i-mush",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Mushroom farm (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_pot_mush": {
+      "quantityName": "Potable-grade water to mushroom farm",
+      "displayName": "Food-system water",
+      "value": 893.8775510204082,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pot-fhub-water",
+    "$sourceId": "fc2i-pot",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Food hub: market hall, cold store and dry-food reserve (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_pot_fhub": {
+      "quantityName": "Potable-grade water to food hub cold chain",
+      "displayName": "Food-system water",
+      "value": 1877.1428571428569,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pot-bw-water",
+    "$sourceId": "fc2i-pot",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Potable blend reservoir, treatment and network to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_pot_bw": {
+      "quantityName": "Rain-filter backwash",
+      "displayName": "Filter backwash",
+      "value": 2138.775,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-rec-res-water",
+    "$sourceId": "fc2i-rec",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and non-potable network to Residential buildings (360,000 m2, 12,000 residents) (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_rec_res": {
+      "quantityName": "Reclaimed water to residential toilets and laundry",
+      "displayName": "Residential non-potable",
+      "value": 153300.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-rec-com-water",
+    "$sourceId": "fc2i-rec",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and non-potable network to Commercial and civic buildings (96,000 m2) (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_rec_com": {
+      "quantityName": "Reclaimed water to commercial buildings",
+      "displayName": "Commercial non-potable",
+      "value": 43800.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-rec-decks-water",
+    "$sourceId": "fc2i-rec",
+    "$targetId": "fc2i-decks",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and non-potable network to Planted decks, green roofs and bioretention planters (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_rec_decks": {
+      "quantityName": "Reclaimed water for irrigation and washdown",
+      "displayName": "Irrigation & washdown",
+      "value": 10200.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-rec-awp-water",
+    "$sourceId": "fc2i-rec",
+    "$targetId": "fc2i-awp",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and non-potable network to Advanced water purification plant (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_rec_awp": {
+      "quantityName": "Surplus reclaimed water to purification",
+      "displayName": "Surplus reclaimed water",
+      "value": 97165.50265095729,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-decks-rec-water",
+    "$sourceId": "fc2i-decks",
+    "$targetId": "fc2i-rec",
+    "$relationshipName": "flowsTo",
+    "name": "Planted decks, green roofs and bioretention planters to Reclaimed-water tank and non-potable network (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_decks_rec": {
+      "quantityName": "Filtered deck runoff",
+      "displayName": "Filtered deck runoff",
+      "value": 28066.5,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-res-gw-water",
+    "$sourceId": "fc2i-res",
+    "$targetId": "fc2i-gw",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2, 12,000 residents) to Greywater membrane bioreactor (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_res_gw": {
+      "quantityName": "Greywater",
+      "displayName": "Greywater",
+      "value": 253864.8,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-res-bw-water",
+    "$sourceId": "fc2i-res",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2, 12,000 residents) to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_res_bw": {
+      "quantityName": "Blackwater",
+      "displayName": "Blackwater",
+      "value": 169243.2,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-gw-water",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-gw",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Greywater membrane bioreactor (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_com_gw": {
+      "quantityName": "Greywater",
+      "displayName": "Greywater",
+      "value": 48355.2,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-bw-water",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_com_bw": {
+      "quantityName": "Blackwater",
+      "displayName": "Blackwater",
+      "value": 32236.800000000003,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-fhub-gw-water",
+    "$sourceId": "fc2i-fhub",
+    "$targetId": "fc2i-gw",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Greywater membrane bioreactor (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_fhub_gw": {
+      "quantityName": "Food-hub wash water",
+      "displayName": "Wash water",
+      "value": 1877.1428571428569,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-gw-rec-water",
+    "$sourceId": "fc2i-gw",
+    "$targetId": "fc2i-rec",
+    "$relationshipName": "flowsTo",
+    "name": "Greywater membrane bioreactor to Reclaimed-water tank and non-potable network (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_gw_rec": {
+      "quantityName": "Reclaimed greywater",
+      "displayName": "Reclaimed greywater",
+      "value": 282810.34285714285,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-gw-bw-water",
+    "$sourceId": "fc2i-gw",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Greywater membrane bioreactor to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_gw_bw": {
+      "quantityName": "Greywater waste sludge stream",
+      "displayName": "Greywater waste sludge",
+      "value": 21286.79999999999,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-vf-bw-water",
+    "$sourceId": "fc2i-vf",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_vf_bw": {
+      "quantityName": "Vertical-farm nutrient drain",
+      "displayName": "Farm drain",
+      "value": 1510.7200000000003,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-gh-bw-water",
+    "$sourceId": "fc2i-gh",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop hydroponic greenhouses (8,000 m2) to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_gh_bw": {
+      "quantityName": "Greenhouse nutrient drain",
+      "displayName": "Farm drain",
+      "value": 3768.5760000000005,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-ras-bw-water",
+    "$sourceId": "fc2i-ras",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating aquaculture fish farm to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_ras_bw": {
+      "quantityName": "Fish-farm effluent",
+      "displayName": "Fish-farm effluent",
+      "value": 18000.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-proc-bw-water",
+    "$sourceId": "fc2i-proc",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_proc_bw": {
+      "quantityName": "Seafood cooking liquor and wash water",
+      "displayName": "Processing wastewater",
+      "value": 13320.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-ad-bw-water",
+    "$sourceId": "fc2i-ad",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Anaerobic digesters with digestate press to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_ad_bw": {
+      "quantityName": "Digestate liquor (as water)",
+      "displayName": "Digestate liquor",
+      "value": 1418.3362511147825,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bw-wet-water",
+    "$sourceId": "fc2i-bw",
+    "$targetId": "fc2i-wet",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Polishing wetland in lagoon basins (6,000 m2) (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_bw_wet": {
+      "quantityName": "Treated effluent to wetland",
+      "displayName": "Treated effluent",
+      "value": 261290.1438520395,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bw-dew-water",
+    "$sourceId": "fc2i-bw",
+    "$targetId": "fc2i-dew",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Sludge dewatering press (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_bw_dew": {
+      "quantityName": "Thickened sludge",
+      "displayName": "Sludge",
+      "value": 10887.089327168314,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dew-bw-water",
+    "$sourceId": "fc2i-dew",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Sludge dewatering press to Blackwater anaerobic membrane bioreactor with nutrient recovery (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_dew_bw": {
+      "quantityName": "Centrate",
+      "displayName": "Centrate",
+      "value": 9254.025928093068,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-wet-awp-water",
+    "$sourceId": "fc2i-wet",
+    "$targetId": "fc2i-awp",
+    "$relationshipName": "flowsTo",
+    "name": "Polishing wetland in lagoon basins (6,000 m2) to Advanced water purification plant (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_wet_awp": {
+      "quantityName": "Wetland outflow to purification",
+      "displayName": "Polished effluent",
+      "value": 264290.1438520395,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-awp-out-water",
+    "$sourceId": "fc2i-awp",
+    "$targetId": "fc2i-out",
+    "$relationshipName": "flowsTo",
+    "name": "Advanced water purification plant to Sea outfall diffuser (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_awp_out": {
+      "quantityName": "Purification concentrate",
+      "displayName": "RO concentrate",
+      "value": 72291.12930059934,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-swro-out-water",
+    "$sourceId": "fc2i-swro",
+    "$targetId": "fc2i-out",
+    "$relationshipName": "flowsTo",
+    "name": "Seawater reverse-osmosis plant (2 x 700 m3/day) to Sea outfall diffuser (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_swro_out": {
+      "quantityName": "Desalination brine",
+      "displayName": "Desalination brine",
+      "value": 260365.01572094817,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dcp-out-water",
+    "$sourceId": "fc2i-dcp",
+    "$targetId": "fc2i-out",
+    "$relationshipName": "flowsTo",
+    "name": "Seawater district cooling plant to Sea outfall diffuser (water)",
+    "system": "water",
+    "flow": {
+     "fc2i_f_dcp_out": {
+      "quantityName": "Cooling seawater return used to dilute brine",
+      "displayName": "Cooling seawater return",
+      "value": 7994177.2896687165,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-imp-fhub-food",
+    "$sourceId": "fc2i-imp",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland food distributors to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_imp_fhub_staples": {
+      "quantityName": "Cereals, tubers and other staples imported",
+      "displayName": "Cereals import",
+      "value": 1474.8979591836733,
+      "unit": "t/year"
+     },
+     "fc2i_f_imp_fhub_pulses": {
+      "quantityName": "Pulses, nuts and soy foods imported",
+      "displayName": "Pulses import",
+      "value": 357.55102040816325,
+      "unit": "t/year"
+     },
+     "fc2i_f_imp_fhub_oils_sugar": {
+      "quantityName": "Oils and sugar imported",
+      "displayName": "Oils import",
+      "value": 268.16326530612247,
+      "unit": "t/year"
+     },
+     "fc2i_f_imp_fhub_vegetables": {
+      "quantityName": "Vegetables imported",
+      "displayName": "Vegetables import",
+      "value": 844.2857142857142,
+      "unit": "t/year"
+     },
+     "fc2i_f_imp_fhub_fruit": {
+      "quantityName": "Fruit imported",
+      "displayName": "Fruit import",
+      "value": 893.8775510204082,
+      "unit": "t/year"
+     },
+     "fc2i_f_imp_fhub_fish": {
+      "quantityName": "Fish imported",
+      "displayName": "Fish import",
+      "value": 153.77551020408163,
+      "unit": "t/year"
+     },
+     "fc2i_f_imp_fhub_eggs_dairy": {
+      "quantityName": "Eggs and dairy imported",
+      "displayName": "Eggs import",
+      "value": 670.4081632653061,
+      "unit": "t/year"
+     },
+     "fc2i_f_imp_fhub_other": {
+      "quantityName": "Other foods and condiments imported",
+      "displayName": "Other foods import",
+      "value": 446.9387755102041,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-imp-fhub-protein",
+    "$sourceId": "fc2i-imp",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland food distributors to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_imp_fhub_staples_p": {
+      "quantityName": "Protein in cereals, tubers and other staples imported",
+      "displayName": "Protein",
+      "value": 117.99183673469386,
+      "unit": "t protein/year"
+     },
+     "fc2i_f_imp_fhub_pulses_p": {
+      "quantityName": "Protein in pulses, nuts and soy foods imported",
+      "displayName": "Protein",
+      "value": 78.66122448979591,
+      "unit": "t protein/year"
+     },
+     "fc2i_f_imp_fhub_vegetables_p": {
+      "quantityName": "Protein in vegetables imported",
+      "displayName": "Protein",
+      "value": 12.664285714285713,
+      "unit": "t protein/year"
+     },
+     "fc2i_f_imp_fhub_fruit_p": {
+      "quantityName": "Protein in fruit imported",
+      "displayName": "Protein",
+      "value": 6.257142857142857,
+      "unit": "t protein/year"
+     },
+     "fc2i_f_imp_fhub_fish_p": {
+      "quantityName": "Protein in fish imported",
+      "displayName": "Protein",
+      "value": 29.21734693877551,
+      "unit": "t protein/year"
+     },
+     "fc2i_f_imp_fhub_eggs_dairy_p": {
+      "quantityName": "Protein in eggs and dairy imported",
+      "displayName": "Protein",
+      "value": 60.33673469387755,
+      "unit": "t protein/year"
+     },
+     "fc2i_f_imp_fhub_other_p": {
+      "quantityName": "Protein in other foods and condiments imported",
+      "displayName": "Protein",
+      "value": 13.408163265306122,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-imp-fhub-foodenergy",
+    "$sourceId": "fc2i-imp",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland food distributors to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_imp_fhub_staples_k": {
+      "quantityName": "Food energy in cereals, tubers and other staples imported",
+      "displayName": "Food energy",
+      "value": 4572.183673469387,
+      "unit": "Gcal/year"
+     },
+     "fc2i_f_imp_fhub_pulses_k": {
+      "quantityName": "Food energy in pulses, nuts and soy foods imported",
+      "displayName": "Food energy",
+      "value": 1358.6938775510203,
+      "unit": "Gcal/year"
+     },
+     "fc2i_f_imp_fhub_oils_sugar_k": {
+      "quantityName": "Food energy in oils and sugar imported",
+      "displayName": "Food energy",
+      "value": 2011.2244897959185,
+      "unit": "Gcal/year"
+     },
+     "fc2i_f_imp_fhub_vegetables_k": {
+      "quantityName": "Food energy in vegetables imported",
+      "displayName": "Food energy",
+      "value": 253.28571428571425,
+      "unit": "Gcal/year"
+     },
+     "fc2i_f_imp_fhub_fruit_k": {
+      "quantityName": "Food energy in fruit imported",
+      "displayName": "Food energy",
+      "value": 491.6326530612245,
+      "unit": "Gcal/year"
+     },
+     "fc2i_f_imp_fhub_fish_k": {
+      "quantityName": "Food energy in fish imported",
+      "displayName": "Food energy",
+      "value": 199.90816326530611,
+      "unit": "Gcal/year"
+     },
+     "fc2i_f_imp_fhub_eggs_dairy_k": {
+      "quantityName": "Food energy in eggs and dairy imported",
+      "displayName": "Food energy",
+      "value": 871.530612244898,
+      "unit": "Gcal/year"
+     },
+     "fc2i_f_imp_fhub_other_k": {
+      "quantityName": "Food energy in other foods and condiments imported",
+      "displayName": "Food energy",
+      "value": 893.8775510204082,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-gh-fhub-food",
+    "$sourceId": "fc2i-gh",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop hydroponic greenhouses (8,000 m2) to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_gh_fhub": {
+      "quantityName": "Greenhouse vegetables",
+      "displayName": "Greenhouse vegetables",
+      "value": 320.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-gh-fhub-protein",
+    "$sourceId": "fc2i-gh",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop hydroponic greenhouses (8,000 m2) to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_gh_fhub_p": {
+      "quantityName": "Protein in greenhouse vegetables",
+      "displayName": "Protein",
+      "value": 4.8,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-gh-fhub-foodenergy",
+    "$sourceId": "fc2i-gh",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop hydroponic greenhouses (8,000 m2) to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_gh_fhub_k": {
+      "quantityName": "Food energy in greenhouse vegetables",
+      "displayName": "Food energy",
+      "value": 96.0,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-vf-fhub-food",
+    "$sourceId": "fc2i-vf",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_vf_fhub": {
+      "quantityName": "Vertical-farm greens and herbs",
+      "displayName": "Leafy greens & herbs",
+      "value": 400.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-vf-fhub-protein",
+    "$sourceId": "fc2i-vf",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_vf_fhub_p": {
+      "quantityName": "Protein in vertical-farm greens and herbs",
+      "displayName": "Protein",
+      "value": 6.0,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-vf-fhub-foodenergy",
+    "$sourceId": "fc2i-vf",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_vf_fhub_k": {
+      "quantityName": "Food energy in vertical-farm greens and herbs",
+      "displayName": "Food energy",
+      "value": 120.0,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-mush-fhub-food",
+    "$sourceId": "fc2i-mush",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Mushroom farm to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_mush_fhub": {
+      "quantityName": "Mushrooms",
+      "displayName": "Mushrooms",
+      "value": 89.38775510204081,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-mush-fhub-protein",
+    "$sourceId": "fc2i-mush",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Mushroom farm to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_mush_fhub_p": {
+      "quantityName": "Protein in mushrooms",
+      "displayName": "Protein",
+      "value": 2.6816326530612242,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-mush-fhub-foodenergy",
+    "$sourceId": "fc2i-mush",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Mushroom farm to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_mush_fhub_k": {
+      "quantityName": "Food energy in mushrooms",
+      "displayName": "Food energy",
+      "value": 22.346938775510203,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-ras-fhub-food",
+    "$sourceId": "fc2i-ras",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating aquaculture fish farm to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_ras_fhub": {
+      "quantityName": "Fish fillets and edible portions",
+      "displayName": "City-farmed fish",
+      "value": 25.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-ras-fhub-protein",
+    "$sourceId": "fc2i-ras",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating aquaculture fish farm to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_ras_fhub_p": {
+      "quantityName": "Protein in fish fillets and edible portions",
+      "displayName": "Protein",
+      "value": 4.75,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-ras-fhub-foodenergy",
+    "$sourceId": "fc2i-ras",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating aquaculture fish farm to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_ras_fhub_k": {
+      "quantityName": "Food energy in fish fillets and edible portions",
+      "displayName": "Food energy",
+      "value": 32.5,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-swf-fhub-food",
+    "$sourceId": "fc2i-swf",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_swf_fhub": {
+      "quantityName": "Seaweed for city consumption",
+      "displayName": "Seaweed",
+      "value": 89.38775510204081,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-swf-fhub-protein",
+    "$sourceId": "fc2i-swf",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_swf_fhub_p": {
+      "quantityName": "Protein in seaweed for city consumption",
+      "displayName": "Protein",
+      "value": 1.7877551020408162,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-swf-fhub-foodenergy",
+    "$sourceId": "fc2i-swf",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_swf_fhub_k": {
+      "quantityName": "Food energy in seaweed for city consumption",
+      "displayName": "Food energy",
+      "value": 35.755102040816325,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-swf-mkt-food",
+    "$sourceId": "fc2i-swf",
+    "$targetId": "fc2i-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Mainland seafood market (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_swf_mkt": {
+      "quantityName": "Seaweed exported",
+      "displayName": "Seaweed export",
+      "value": 90.61224489795919,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-swf-mkt-protein",
+    "$sourceId": "fc2i-swf",
+    "$targetId": "fc2i-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Mainland seafood market (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_swf_mkt_p": {
+      "quantityName": "Protein in seaweed exported",
+      "displayName": "Protein",
+      "value": 1.8122448979591839,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-swf-mkt-foodenergy",
+    "$sourceId": "fc2i-swf",
+    "$targetId": "fc2i-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Mainland seafood market (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_swf_mkt_k": {
+      "quantityName": "Food energy in seaweed exported",
+      "displayName": "Food energy",
+      "value": 36.244897959183675,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-lease-proc-food",
+    "$sourceId": "fc2i-lease",
+    "$targetId": "fc2i-proc",
+    "$relationshipName": "flowsTo",
+    "name": "Shellfish longline sea lease (185 ha) to Seafood landing and processing hall (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_lease_proc": {
+      "quantityName": "Whole live shellfish landed",
+      "displayName": "Landed shellfish",
+      "value": 11100.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-lease-proc-protein",
+    "$sourceId": "fc2i-lease",
+    "$targetId": "fc2i-proc",
+    "$relationshipName": "flowsTo",
+    "name": "Shellfish longline sea lease (185 ha) to Seafood landing and processing hall (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_lease_proc_p": {
+      "quantityName": "Protein in landed shellfish meat",
+      "displayName": "Protein",
+      "value": 399.59999999999997,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-lease-proc-nitrogen",
+    "$sourceId": "fc2i-lease",
+    "$targetId": "fc2i-proc",
+    "$relationshipName": "flowsTo",
+    "name": "Shellfish longline sea lease (185 ha) to Seafood landing and processing hall (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2i_f_lease_proc_n": {
+      "quantityName": "Nitrogen removed from the bay in harvested shellfish meat protein",
+      "displayName": "Harvested nitrogen",
+      "value": 63.93599999999999,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-proc-fhub-food",
+    "$sourceId": "fc2i-proc",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_proc_fhub": {
+      "quantityName": "Shellfish meat for city consumption",
+      "displayName": "Shellfish meat",
+      "value": 223.46938775510205,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-proc-fhub-protein",
+    "$sourceId": "fc2i-proc",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_proc_fhub_p": {
+      "quantityName": "Protein in shellfish meat for city consumption",
+      "displayName": "Protein",
+      "value": 26.816326530612244,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-proc-fhub-foodenergy",
+    "$sourceId": "fc2i-proc",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_proc_fhub_k": {
+      "quantityName": "Food energy in shellfish meat for city consumption",
+      "displayName": "Food energy",
+      "value": 192.18367346938774,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-proc-mkt-food",
+    "$sourceId": "fc2i-proc",
+    "$targetId": "fc2i-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Mainland seafood market (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_proc_mkt": {
+      "quantityName": "Shellfish meat exported",
+      "displayName": "Shellfish meat export",
+      "value": 2956.530612244898,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-proc-mkt-protein",
+    "$sourceId": "fc2i-proc",
+    "$targetId": "fc2i-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Mainland seafood market (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_proc_mkt_p": {
+      "quantityName": "Protein in shellfish meat exported",
+      "displayName": "Protein",
+      "value": 354.78367346938774,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-proc-mkt-foodenergy",
+    "$sourceId": "fc2i-proc",
+    "$targetId": "fc2i-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Mainland seafood market (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_proc_mkt_k": {
+      "quantityName": "Food energy in shellfish meat exported",
+      "displayName": "Food energy",
+      "value": 2542.6163265306122,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-proc-ras-food",
+    "$sourceId": "fc2i-proc",
+    "$targetId": "fc2i-ras",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Recirculating aquaculture fish farm (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_proc_ras": {
+      "quantityName": "Shellfish trimmings as fish feed",
+      "displayName": "Shellfish trimmings",
+      "value": 150.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bsf-ras-food",
+    "$sourceId": "fc2i-bsf",
+    "$targetId": "fc2i-ras",
+    "$relationshipName": "flowsTo",
+    "name": "Black-soldier-fly insect farm to Recirculating aquaculture fish farm (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_bsf_ras": {
+      "quantityName": "Live insect larvae as fish feed",
+      "displayName": "Insect larvae",
+      "value": 73.10177142857138,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-fhub-res-food",
+    "$sourceId": "fc2i-fhub",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Residential buildings (360,000 m2, 12,000 residents) (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_fhub_res": {
+      "quantityName": "Food delivered",
+      "displayName": "Food supply",
+      "value": 4599.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-fhub-res-protein",
+    "$sourceId": "fc2i-fhub",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Residential buildings (360,000 m2, 12,000 residents) (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_fhub_res_p": {
+      "quantityName": "Protein in food delivered",
+      "displayName": "Protein",
+      "value": 268.54875,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-fhub-res-foodenergy",
+    "$sourceId": "fc2i-fhub",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Residential buildings (360,000 m2, 12,000 residents) (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_fhub_res_k": {
+      "quantityName": "Food energy in food delivered",
+      "displayName": "Food energy",
+      "value": 8196.075,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-fhub-com-food",
+    "$sourceId": "fc2i-fhub",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Commercial and civic buildings (96,000 m2) (food)",
+    "system": "food",
+    "flow": {
+     "fc2i_f_fhub_com": {
+      "quantityName": "Food delivered",
+      "displayName": "Food supply",
+      "value": 1533.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-fhub-com-protein",
+    "$sourceId": "fc2i-fhub",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Commercial and civic buildings (96,000 m2) (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2i_f_fhub_com_p": {
+      "quantityName": "Protein in food delivered",
+      "displayName": "Protein",
+      "value": 89.51625,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-fhub-com-foodenergy",
+    "$sourceId": "fc2i-fhub",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Commercial and civic buildings (96,000 m2) (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2i_f_fhub_com_k": {
+      "quantityName": "Food energy in food delivered",
+      "displayName": "Food energy",
+      "value": 2732.025,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-res-pneu-waste",
+    "$sourceId": "fc2i-res",
+    "$targetId": "fc2i-pneu",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2, 12,000 residents) to Vacuum waste collection network and terminal (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_res_pneu_org": {
+      "quantityName": "Household food waste (source separated)",
+      "displayName": "Organics",
+      "value": 469.0979999999999,
+      "unit": "t/year"
+     },
+     "fc2i_f_res_pneu_dry": {
+      "quantityName": "Dry recyclables: paper, plastics, metals",
+      "displayName": "Dry recyclables",
+      "value": 668.48,
+      "unit": "t/year"
+     },
+     "fc2i_f_res_pneu_res": {
+      "quantityName": "Residual waste incl. sanitary and missorted items",
+      "displayName": "Residual waste",
+      "value": 775.3020000000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pneu-ad-waste",
+    "$sourceId": "fc2i-pneu",
+    "$targetId": "fc2i-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Vacuum waste collection network and terminal to Anaerobic digesters with digestate press (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_pneu_ad": {
+      "quantityName": "Organics to digesters",
+      "displayName": "Organics",
+      "value": 469.0979999999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-bsf-waste",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Black-soldier-fly insect farm (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_com_bsf": {
+      "quantityName": "Commercial kitchen food waste to insect farm",
+      "displayName": "Kitchen food waste",
+      "value": 96.36599999999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-mush-waste",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-mush",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Mushroom farm (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_com_mush": {
+      "quantityName": "Coffee grounds to mushroom farm",
+      "displayName": "Coffee grounds",
+      "value": 60.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-res-depot-waste",
+    "$sourceId": "fc2i-res",
+    "$targetId": "fc2i-depot",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2, 12,000 residents) to Reuse, repair and remanufacturing depot (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_res_depot_glass": {
+      "quantityName": "Glass",
+      "displayName": "Glass",
+      "value": 151.20000000000002,
+      "unit": "t/year"
+     },
+     "fc2i_f_res_depot_tex": {
+      "quantityName": "Textiles",
+      "displayName": "Textiles",
+      "value": 89.60000000000001,
+      "unit": "t/year"
+     },
+     "fc2i_f_res_depot_weee": {
+      "quantityName": "E-waste and hazardous items",
+      "displayName": "E-waste & hazardous",
+      "value": 79.80000000000001,
+      "unit": "t/year"
+     },
+     "fc2i_f_res_depot_bulky": {
+      "quantityName": "Bulky goods",
+      "displayName": "Bulky goods",
+      "value": 306.59999999999997,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-pneu-waste",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-pneu",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Vacuum waste collection network and terminal (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_com_pneu_dry": {
+      "quantityName": "Dry recyclables: paper, plastics, metals",
+      "displayName": "Dry recyclables",
+      "value": 167.12,
+      "unit": "t/year"
+     },
+     "fc2i_f_com_pneu_res": {
+      "quantityName": "Residual waste incl. sanitary and missorted items",
+      "displayName": "Residual waste",
+      "value": 200.72400000000005,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-depot-waste",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-depot",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Reuse, repair and remanufacturing depot (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_com_depot_glass": {
+      "quantityName": "Glass",
+      "displayName": "Glass",
+      "value": 37.800000000000004,
+      "unit": "t/year"
+     },
+     "fc2i_f_com_depot_tex": {
+      "quantityName": "Textiles",
+      "displayName": "Textiles",
+      "value": 22.400000000000002,
+      "unit": "t/year"
+     },
+     "fc2i_f_com_depot_weee": {
+      "quantityName": "E-waste and hazardous items",
+      "displayName": "E-waste & hazardous",
+      "value": 19.950000000000003,
+      "unit": "t/year"
+     },
+     "fc2i_f_com_depot_bulky": {
+      "quantityName": "Bulky goods",
+      "displayName": "Bulky goods",
+      "value": 131.4,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pneu-mrf-waste",
+    "$sourceId": "fc2i-pneu",
+    "$targetId": "fc2i-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "Vacuum waste collection network and terminal to Dry recyclables sorting plant (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_pneu_mrf": {
+      "quantityName": "Dry recyclables to sorting",
+      "displayName": "Dry recyclables",
+      "value": 835.5999999999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-pneu-therm-waste",
+    "$sourceId": "fc2i-pneu",
+    "$targetId": "fc2i-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Vacuum waste collection network and terminal to Residual waste gasifier with energy recovery (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_pneu_therm": {
+      "quantityName": "Residual waste to gasifier",
+      "displayName": "Residual waste",
+      "value": 976.0260000000002,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-skim-mrf-waste",
+    "$sourceId": "fc2i-skim",
+    "$targetId": "fc2i-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "Marine litter skimmer boats and litter boom to Dry recyclables sorting plant (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_skim_mrf": {
+      "quantityName": "Marine litter landed for sorting",
+      "displayName": "Marine litter",
+      "value": 100.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-mrf-rcy-waste",
+    "$sourceId": "fc2i-mrf",
+    "$targetId": "fc2i-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Dry recyclables sorting plant to Mainland recyclers and reprocessors (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_mrf_rcy": {
+      "quantityName": "Sorted bales",
+      "displayName": "Recyclable bales",
+      "value": 655.328,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-mrf-mush-waste",
+    "$sourceId": "fc2i-mrf",
+    "$targetId": "fc2i-mush",
+    "$relationshipName": "flowsTo",
+    "name": "Dry recyclables sorting plant to Mushroom farm (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_mrf_mush": {
+      "quantityName": "Clean cardboard as mushroom substrate",
+      "displayName": "Cardboard substrate",
+      "value": 120.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-mrf-therm-waste",
+    "$sourceId": "fc2i-mrf",
+    "$targetId": "fc2i-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Dry recyclables sorting plant to Residual waste gasifier with energy recovery (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_mrf_therm": {
+      "quantityName": "Sorting rejects",
+      "displayName": "Sorting rejects",
+      "value": 160.272,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-depot-rcy-waste",
+    "$sourceId": "fc2i-depot",
+    "$targetId": "fc2i-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Reuse, repair and remanufacturing depot to Mainland recyclers and reprocessors (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_depot_rcy": {
+      "quantityName": "Glass, textiles, e-waste and bulky materials for recycling",
+      "displayName": "Depot recyclables",
+      "value": 544.525,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-depot-haz-waste",
+    "$sourceId": "fc2i-depot",
+    "$targetId": "fc2i-haz",
+    "$relationshipName": "flowsTo",
+    "name": "Reuse, repair and remanufacturing depot to Mainland licensed hazardous-waste facility (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_depot_haz": {
+      "quantityName": "Hazardous household waste",
+      "displayName": "Hazardous waste",
+      "value": 29.924999999999997,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-depot-therm-waste",
+    "$sourceId": "fc2i-depot",
+    "$targetId": "fc2i-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Reuse, repair and remanufacturing depot to Residual waste gasifier with energy recovery (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_depot_therm": {
+      "quantityName": "Non-recoverable depot and remanufacturing residue",
+      "displayName": "Depot residue",
+      "value": 101.88852,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bank-therm-waste",
+    "$sourceId": "fc2i-bank",
+    "$targetId": "fc2i-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Deconstruction yard and material bank to Residual waste gasifier with energy recovery (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_bank_therm": {
+      "quantityName": "Non-recoverable deconstruction residue",
+      "displayName": "Deconstruction residue",
+      "value": 118.05599999999998,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-fhub-bsf-waste",
+    "$sourceId": "fc2i-fhub",
+    "$targetId": "fc2i-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Black-soldier-fly insect farm (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_fhub_bsf": {
+      "quantityName": "Spoiled and trimmed food from hub",
+      "displayName": "Hub losses",
+      "value": 125.14285714285688,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-gh-bsf-waste",
+    "$sourceId": "fc2i-gh",
+    "$targetId": "fc2i-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop hydroponic greenhouses (8,000 m2) to Black-soldier-fly insect farm (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_gh_bsf": {
+      "quantityName": "Greenhouse crop residues",
+      "displayName": "Crop residues",
+      "value": 64.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-vf-bsf-waste",
+    "$sourceId": "fc2i-vf",
+    "$targetId": "fc2i-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Black-soldier-fly insect farm (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_vf_bsf": {
+      "quantityName": "Vertical-farm crop residues",
+      "displayName": "Crop residues",
+      "value": 80.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bsf-compo-waste",
+    "$sourceId": "fc2i-bsf",
+    "$targetId": "fc2i-compo",
+    "$relationshipName": "flowsTo",
+    "name": "Black-soldier-fly insect farm to In-vessel composter (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_bsf_compo": {
+      "quantityName": "Insect frass to composter",
+      "displayName": "Frass",
+      "value": 109.65265714285705,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-mush-compo-waste",
+    "$sourceId": "fc2i-mush",
+    "$targetId": "fc2i-compo",
+    "$relationshipName": "flowsTo",
+    "name": "Mushroom farm to In-vessel composter (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_mush_compo": {
+      "quantityName": "Spent mushroom substrate",
+      "displayName": "Spent substrate",
+      "value": 60.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-ras-ad-waste",
+    "$sourceId": "fc2i-ras",
+    "$targetId": "fc2i-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating aquaculture fish farm to Anaerobic digesters with digestate press (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_ras_ad": {
+      "quantityName": "Fish offal and fish-farm sludge",
+      "displayName": "Fish offal & sludge",
+      "value": 65.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dew-ad-waste",
+    "$sourceId": "fc2i-dew",
+    "$targetId": "fc2i-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Sludge dewatering press to Anaerobic digesters with digestate press (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_dew_ad": {
+      "quantityName": "Sewage sludge cake",
+      "displayName": "Sludge cake",
+      "value": 1633.0633990752467,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-decks-ad-waste",
+    "$sourceId": "fc2i-decks",
+    "$targetId": "fc2i-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Planted decks, green roofs and bioretention planters to Anaerobic digesters with digestate press (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_decks_ad": {
+      "quantityName": "Soft green waste",
+      "displayName": "Soft green waste",
+      "value": 75.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-decks-compo-waste",
+    "$sourceId": "fc2i-decks",
+    "$targetId": "fc2i-compo",
+    "$relationshipName": "flowsTo",
+    "name": "Planted decks, green roofs and bioretention planters to In-vessel composter (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_decks_compo": {
+      "quantityName": "Woody green waste",
+      "displayName": "Woody green waste",
+      "value": 75.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-ad-chp-waste",
+    "$sourceId": "fc2i-ad",
+    "$targetId": "fc2i-chp",
+    "$relationshipName": "flowsTo",
+    "name": "Anaerobic digesters with digestate press to Biogas engine (combined heat and power) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_ad_chp": {
+      "quantityName": "Biogas (mass)",
+      "displayName": "Biogas",
+      "value": 215.96675462555731,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-ad-compo-waste",
+    "$sourceId": "fc2i-ad",
+    "$targetId": "fc2i-compo",
+    "$relationshipName": "flowsTo",
+    "name": "Anaerobic digesters with digestate press to In-vessel composter (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_ad_compo": {
+      "quantityName": "Dewatered digestate cake",
+      "displayName": "Digestate cake",
+      "value": 607.8583933349067,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-compo-decks-waste",
+    "$sourceId": "fc2i-compo",
+    "$targetId": "fc2i-decks",
+    "$relationshipName": "flowsTo",
+    "name": "In-vessel composter to Planted decks, green roofs and bioretention planters (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_compo_decks": {
+      "quantityName": "Compost to platform planting",
+      "displayName": "Compost to planting",
+      "value": 150.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-compo-farm-waste",
+    "$sourceId": "fc2i-compo",
+    "$targetId": "fc2i-farm",
+    "$relationshipName": "flowsTo",
+    "name": "In-vessel composter to Mainland farms and landscapers (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_compo_farm": {
+      "quantityName": "Surplus compost",
+      "displayName": "Compost export",
+      "value": 318.88107776277013,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-therm-rcy-waste",
+    "$sourceId": "fc2i-therm",
+    "$targetId": "fc2i-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Residual waste gasifier with energy recovery to Mainland recyclers and reprocessors (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_therm_rcy": {
+      "quantityName": "Vitrified slag for aggregate",
+      "displayName": "Slag aggregate",
+      "value": 162.74910240000003,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-therm-haz-waste",
+    "$sourceId": "fc2i-therm",
+    "$targetId": "fc2i-haz",
+    "$relationshipName": "flowsTo",
+    "name": "Residual waste gasifier with energy recovery to Mainland licensed hazardous-waste facility (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2i_f_therm_haz": {
+      "quantityName": "Fly ash and gas-cleaning residue",
+      "displayName": "Gas-cleaning residue",
+      "value": 40.68727560000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-yard-dock-materials",
+    "$sourceId": "fc2i-yard",
+    "$targetId": "fc2i-dock",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland materials consolidation yard to Materials logistics dock and consolidation centre (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_yard_dock_sec": {
+      "quantityName": "Recycled-content materials, goods and packaging",
+      "displayName": "Recycled-content inputs",
+      "value": 1825.00692,
+      "unit": "t/year"
+     },
+     "fc2i_f_yard_dock_ref": {
+      "quantityName": "Refurbished goods",
+      "displayName": "Refurbished goods",
+      "value": 363.712,
+      "unit": "t/year"
+     },
+     "fc2i_f_yard_dock_bio": {
+      "quantityName": "Bio-based renewable materials and goods",
+      "displayName": "Bio-based inputs",
+      "value": 955.2520000000001,
+      "unit": "t/year"
+     },
+     "fc2i_f_yard_dock_vir": {
+      "quantityName": "Virgin non-renewable materials and goods",
+      "displayName": "Virgin non-renewable inputs",
+      "value": 626.2632,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bank-dock-materials",
+    "$sourceId": "fc2i-bank",
+    "$targetId": "fc2i-dock",
+    "$relationshipName": "flowsTo",
+    "name": "Deconstruction yard and material bank to Materials logistics dock and consolidation centre (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_bank_dock": {
+      "quantityName": "Components issued for direct reuse",
+      "displayName": "Reused components",
+      "value": 1652.7839999999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-depot-dock-materials",
+    "$sourceId": "fc2i-depot",
+    "$targetId": "fc2i-dock",
+    "$relationshipName": "flowsTo",
+    "name": "Reuse, repair and remanufacturing depot to Materials logistics dock and consolidation centre (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_depot_dock": {
+      "quantityName": "Remanufactured components",
+      "displayName": "Remanufactured components",
+      "value": 474.78188,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-shellw-dock-materials",
+    "$sourceId": "fc2i-shellw",
+    "$targetId": "fc2i-dock",
+    "$relationshipName": "flowsTo",
+    "name": "Shell crushing and lime-aggregate works to Materials logistics dock and consolidation centre (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_shellw_dock": {
+      "quantityName": "Shell aggregate for maintenance concrete and paving",
+      "displayName": "Shell aggregate",
+      "value": 400.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-shellw-lime-materials",
+    "$sourceId": "fc2i-shellw",
+    "$targetId": "fc2i-lime",
+    "$relationshipName": "flowsTo",
+    "name": "Shell crushing and lime-aggregate works to Mainland lime and aggregate users (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_shellw_lime": {
+      "quantityName": "Crushed shell exported",
+      "displayName": "Shell export",
+      "value": 5150.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-proc-shellw-materials",
+    "$sourceId": "fc2i-proc",
+    "$targetId": "fc2i-shellw",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Shell crushing and lime-aggregate works (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_proc_shellw": {
+      "quantityName": "Clean shellfish shell",
+      "displayName": "Shell",
+      "value": 5550.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dock-res-materials",
+    "$sourceId": "fc2i-dock",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "flowsTo",
+    "name": "Materials logistics dock and consolidation centre to Residential buildings (360,000 m2, 12,000 residents) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_dock_res": {
+      "quantityName": "Maintenance and refurbishment materials installed",
+      "displayName": "Materials installed",
+      "value": 2430.0,
+      "unit": "t/year"
+     },
+     "fc2i_f_dock_res_goods": {
+      "quantityName": "Goods and packaging to homes",
+      "displayName": "Goods & packaging",
+      "value": 1810.8000000000002,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-res-bank-materials",
+    "$sourceId": "fc2i-res",
+    "$targetId": "fc2i-bank",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2, 12,000 residents) to Deconstruction yard and material bank (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_res_bank": {
+      "quantityName": "Components and materials removed",
+      "displayName": "Materials removed",
+      "value": 2430.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dock-com-materials",
+    "$sourceId": "fc2i-dock",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "flowsTo",
+    "name": "Materials logistics dock and consolidation centre to Commercial and civic buildings (96,000 m2) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_dock_com": {
+      "quantityName": "Maintenance and refurbishment materials installed",
+      "displayName": "Materials installed",
+      "value": 777.5999999999999,
+      "unit": "t/year"
+     },
+     "fc2i_f_dock_com_goods": {
+      "quantityName": "Goods and packaging to commercial buildings",
+      "displayName": "Goods & packaging",
+      "value": 551.8,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-bank-materials",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-bank",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Deconstruction yard and material bank (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_com_bank": {
+      "quantityName": "Components and materials removed",
+      "displayName": "Materials removed",
+      "value": 777.5999999999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dock-hull-materials",
+    "$sourceId": "fc2i-dock",
+    "$targetId": "fc2i-hull",
+    "$relationshipName": "flowsTo",
+    "name": "Materials logistics dock and consolidation centre to Hull and deck modules (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_dock_hull": {
+      "quantityName": "Maintenance and refurbishment materials installed",
+      "displayName": "Materials installed",
+      "value": 327.6,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-hull-bank-materials",
+    "$sourceId": "fc2i-hull",
+    "$targetId": "fc2i-bank",
+    "$relationshipName": "flowsTo",
+    "name": "Hull and deck modules to Deconstruction yard and material bank (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_hull_bank": {
+      "quantityName": "Components and materials removed",
+      "displayName": "Materials removed",
+      "value": 327.6,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-dock-infra-materials",
+    "$sourceId": "fc2i-dock",
+    "$targetId": "fc2i-infra",
+    "$relationshipName": "flowsTo",
+    "name": "Materials logistics dock and consolidation centre to Utility plant, networks and public-realm fit-out (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_dock_infra": {
+      "quantityName": "Maintenance and refurbishment materials installed",
+      "displayName": "Materials installed",
+      "value": 400.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-infra-bank-materials",
+    "$sourceId": "fc2i-infra",
+    "$targetId": "fc2i-bank",
+    "$relationshipName": "flowsTo",
+    "name": "Utility plant, networks and public-realm fit-out to Deconstruction yard and material bank (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_infra_bank": {
+      "quantityName": "Components and materials removed",
+      "displayName": "Materials removed",
+      "value": 400.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-depot-res-materials",
+    "$sourceId": "fc2i-depot",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "flowsTo",
+    "name": "Reuse, repair and remanufacturing depot to Residential buildings (360,000 m2, 12,000 residents) (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_depot_res": {
+      "quantityName": "Repaired and resold goods",
+      "displayName": "Reused goods",
+      "value": 177.4,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bank-depot-materials",
+    "$sourceId": "fc2i-bank",
+    "$targetId": "fc2i-depot",
+    "$relationshipName": "flowsTo",
+    "name": "Deconstruction yard and material bank to Reuse, repair and remanufacturing depot (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_bank_depot": {
+      "quantityName": "Components for remanufacture",
+      "displayName": "Components to reman",
+      "value": 499.7704,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bank-rcy-materials",
+    "$sourceId": "fc2i-bank",
+    "$targetId": "fc2i-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Deconstruction yard and material bank to Mainland recyclers and reprocessors (materials)",
+    "system": "materials",
+    "flow": {
+     "fc2i_f_bank_rcy": {
+      "quantityName": "Sorted deconstruction materials for recycling",
+      "displayName": "Recycling export",
+      "value": 1564.5896000000002,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-res-bw-nitrogen",
+    "$sourceId": "fc2i-res",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2, 12,000 residents) to Blackwater anaerobic membrane bioreactor with nutrient recovery (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2i_f_res_bw_n": {
+      "quantityName": "Nitrogen in residential wastewater",
+      "displayName": "Wastewater N",
+      "value": 44.1504,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-com-bw-nitrogen",
+    "$sourceId": "fc2i-com",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Blackwater anaerobic membrane bioreactor with nutrient recovery (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2i_f_com_bw_n": {
+      "quantityName": "Nitrogen in commercial wastewater",
+      "displayName": "Wastewater N",
+      "value": 8.409600000000005,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bw-gh-nitrogen",
+    "$sourceId": "fc2i-bw",
+    "$targetId": "fc2i-gh",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Rooftop hydroponic greenhouses (8,000 m2) (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2i_f_bw_gh_n": {
+      "quantityName": "Recovered nitrogen fertiliser to greenhouses",
+      "displayName": "Recovered fertiliser N",
+      "value": 1.1520000000000001,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bw-vf-nitrogen",
+    "$sourceId": "fc2i-bw",
+    "$targetId": "fc2i-vf",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Vertical farm in podium (5,000 m2 growing area) (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2i_f_bw_vf_n": {
+      "quantityName": "Recovered nitrogen fertiliser to vertical farm",
+      "displayName": "Recovered fertiliser N",
+      "value": 1.44,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bw-farm-nitrogen",
+    "$sourceId": "fc2i-bw",
+    "$targetId": "fc2i-farm",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Mainland farms and landscapers (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2i_f_bw_farm_n": {
+      "quantityName": "Recovered nitrogen fertiliser exported",
+      "displayName": "Fertiliser N export",
+      "value": 28.944000000000003,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-bw-wet-nitrogen",
+    "$sourceId": "fc2i-bw",
+    "$targetId": "fc2i-wet",
+    "$relationshipName": "flowsTo",
+    "name": "Blackwater anaerobic membrane bioreactor with nutrient recovery to Polishing wetland in lagoon basins (6,000 m2) (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2i_f_bw_wet_n": {
+      "quantityName": "Nitrogen in effluent",
+      "displayName": "Effluent N",
+      "value": 21.024,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-wet-awp-nitrogen",
+    "$sourceId": "fc2i-wet",
+    "$targetId": "fc2i-awp",
+    "$relationshipName": "flowsTo",
+    "name": "Polishing wetland in lagoon basins (6,000 m2) to Advanced water purification plant (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2i_f_wet_awp_n": {
+      "quantityName": "Nitrogen in wetland outflow",
+      "displayName": "Wetland outflow N",
+      "value": 10.512,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-flow-awp-out-nitrogen",
+    "$sourceId": "fc2i-awp",
+    "$targetId": "fc2i-out",
+    "$relationshipName": "flowsTo",
+    "name": "Advanced water purification plant to Sea outfall diffuser (nitrogen)",
+    "system": "nitrogen",
+    "flow": {
+     "fc2i_f_awp_out_n": {
+      "quantityName": "Nitrogen in purification concentrate",
+      "displayName": "Concentrate N",
+      "value": 10.512,
+      "unit": "t N/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2i-x-pvroof_sun",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-pvroof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on rooftop PV modules",
+    "displayName": "Solar irradiation",
+    "value": 23100.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-pvroof_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-pvroof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Reflected light and heat from rooftop PV",
+    "displayName": "PV heat and reflection",
+    "value": 19036.5,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-pvcan_sun",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-pvcan",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on PV canopies modules",
+    "displayName": "Solar irradiation",
+    "value": 17151.75,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-pvcan_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-pvcan",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Reflected light and heat from PV canopies",
+    "displayName": "PV heat and reflection",
+    "value": 14386.68,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-pvfac_sun",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-pvfac",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on facade PV modules",
+    "displayName": "Solar irradiation",
+    "value": 18150.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-pvfac_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-pvfac",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Reflected light and heat from facade PV",
+    "displayName": "PV heat and reflection",
+    "value": 16050.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-hub_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-hub",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Conversion and distribution losses",
+    "displayName": "Substation losses",
+    "value": 1480.4111819825685,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-bess_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-bess",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Battery round-trip losses",
+    "displayName": "Battery losses",
+    "value": 821.6651253654045,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-tes_gain",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-tes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Heat gain through tank walls",
+    "displayName": "Tank heat gain",
+    "value": 164.16,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-dcp_sea",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-dcp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Heat rejected to seawater",
+    "displayName": "Heat to seawater",
+    "value": 45522.39845505797,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-dhw_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-dhw",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Hot-water loop heat loss",
+    "displayName": "Hot-water loop loss",
+    "value": 620.782608695652,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-res_gain",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar, envelope, ventilation and occupant heat gains",
+    "displayName": "Ambient + occupant gains",
+    "value": 15948.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-res_heatloss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Heat leaving in drain water and exhaust air",
+    "displayName": "Drain and exhaust heat",
+    "value": 8468.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-com_gain",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar, envelope, ventilation and occupant heat gains",
+    "displayName": "Ambient + occupant gains",
+    "value": 5712.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-com_heatloss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Heat leaving in drain water and exhaust air",
+    "displayName": "Drain and exhaust heat",
+    "value": 2091.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-therm_fuel",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-therm",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Chemical energy of residual waste",
+    "displayName": "Waste fuel energy",
+    "value": 3390.6063000000004,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-dcp_intake",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-dcp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Seawater pumped through chiller condensers",
+    "displayName": "Cooling seawater intake",
+    "value": 7994177.2896687165,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-roofs_rain",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rain on roofs",
+    "displayName": "Rain on roofs",
+    "value": 51030.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-roofs_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-roofs",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "First flush, evaporation and overflow",
+    "displayName": "Roof losses & overflow",
+    "value": 7654.5,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-decks_rain",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-decks",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rain on open decks",
+    "displayName": "Rain on decks",
+    "value": 51570.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-decks_et",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-decks",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evapotranspiration from planting",
+    "displayName": "Deck evapotranspiration",
+    "value": 19555.5,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-decks_unc",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-decks",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Uncaptured deck runoff to sea",
+    "displayName": "Uncaptured deck runoff",
+    "value": 14148.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-swro_intake",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-swro",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Seawater drawn into RO plant",
+    "displayName": "Seawater intake",
+    "value": 473390.9376744512,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-pot_leak",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-pot",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Potable network leakage",
+    "displayName": "Potable leakage",
+    "value": 12725.907847675146,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-rec_leak",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-rec",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Reclaimed network leakage",
+    "displayName": "Reclaimed leakage",
+    "value": 6411.3402061855595,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-res_cons",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Water evaporated or consumed in homes",
+    "displayName": "Consumptive use",
+    "value": 36792.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-com_cons",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Water evaporated or consumed in commercial buildings",
+    "displayName": "Consumptive use",
+    "value": 7008.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-wet_rain",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-wet",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "Rain on wetland",
+    "displayName": "Rain on wetland",
+    "value": 10800.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-wet_et",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-wet",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Wetland evapotranspiration",
+    "displayName": "Wetland evapotranspiration",
+    "value": 7800.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-out_sea",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-out",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Blended brine, concentrate and cooling seawater to sea",
+    "displayName": "Discharge to sea",
+    "value": 8326833.434690264,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-vf_vap",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-vf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Water vapour vented from vertical farm",
+    "displayName": "Transpired vapour",
+    "value": 6042.880000000001,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-gh_vap",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-gh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Water vapour vented from greenhouses",
+    "displayName": "Transpired vapour",
+    "value": 15074.304000000002,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-ras_evap",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-ras",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Evaporation from fish tanks",
+    "displayName": "Tank evaporation",
+    "value": 2000.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-mush_evap",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-mush",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "Humidification water evaporated",
+    "displayName": "Humidification vapour",
+    "value": 893.8775510204082,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-res_eat",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "Food eaten (leaves as metabolism)",
+    "displayName": "Food eaten",
+    "value": 4047.12,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-com_eat",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "Food eaten (leaves as metabolism)",
+    "displayName": "Food eaten",
+    "value": 1349.04,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-gh_fix",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-gh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "food",
+    "quantityName": "CO2 and nutrients fixed as crop dry matter in greenhouses",
+    "displayName": "Crop dry matter fixed",
+    "value": 26.879999999999995,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-vf_fix",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-vf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "food",
+    "quantityName": "CO2 and nutrients fixed as crop dry matter in vertical farm",
+    "displayName": "Crop dry matter fixed",
+    "value": 33.599999999999966,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-bsf_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-bsf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "Insect respiration and evaporation",
+    "displayName": "Insect farm mass loss",
+    "value": 182.75442857142843,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-ras_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-ras",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "Fish respiration and water lost from feed",
+    "displayName": "Fish farm mass loss",
+    "value": 133.1017714285714,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-compo_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-compo",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "waste",
+    "quantityName": "CO2 and water vapour from composting",
+    "displayName": "Composting mass loss",
+    "value": 383.62997271499364,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-chp_gas",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-chp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "waste",
+    "quantityName": "Biogas mass burned (excl. air)",
+    "displayName": "Engine exhaust (biogas mass)",
+    "value": 215.96675462555731,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-therm_gas",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-therm",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "waste",
+    "quantityName": "Waste mass converted to flue gas (excl. air)",
+    "displayName": "Flue gas (waste mass)",
+    "value": 1152.8061420000001,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-mush_loss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-mush",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "waste",
+    "quantityName": "Substrate respired and evaporated",
+    "displayName": "Mushroom farm mass loss",
+    "value": 30.612244897959187,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-bio_sea",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-bio",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "materials",
+    "quantityName": "Minerals deposited from seawater",
+    "displayName": "Minerals from seawater",
+    "value": 200.0,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-out_n",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-out",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "nitrogen",
+    "quantityName": "Nitrogen discharged to sea",
+    "displayName": "N discharged to sea",
+    "value": 10.512,
+    "unit": "t N/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-chp_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-chp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 191.55312149397264,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-therm_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-therm",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 2882.0153550000005,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-swro_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-swro",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 681.6829502512098,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-pot_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-pot",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 127.25907847675151,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-rec_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-rec",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 53.42783505154639,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-awp_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-awp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 397.6012111532965,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-gw_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-gw",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 182.45828571428572,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-bw_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-bw",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 136.08861658960393,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-mob_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-mob",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 1700.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-realm_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-realm",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 600.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-pneu_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-pneu",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 136.84344000000002,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-depot_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-depot",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 333.55,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-mrf_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-mrf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 28.067999999999998,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-ad_chem",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-ad",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Chemical energy of feedstock converted",
+    "displayName": "Feedstock chemical energy",
+    "value": 931.849596914796,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-compo_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-compo",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 17.050221009555276,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-gh_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-gh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 480.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-vf_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-vf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 360.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-proc_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-proc",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 888.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-mush_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-mush",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 134.0816326530612,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-fhub_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-fhub",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 625.7142857142857,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-ras_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-ras",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 300.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-bsf_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-bsf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 73.10177142857137,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-dock_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-dock",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 50.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-bank_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-bank",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 100.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-bio_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-bio",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 350.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2i-x-shellw_diss",
+    "$sourceId": "fc2i-boundary",
+    "$targetId": "fc2i-shellw",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity and heat dissipated to air, water or product",
+    "displayName": "Heat dissipated",
+    "value": 166.5,
+    "unit": "MWh/year"
+   }
+  ]
+ }
+}
