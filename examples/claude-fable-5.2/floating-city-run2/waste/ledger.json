@@ -1,0 +1,1393 @@
+{
+ "design": "Floating city - net-positive waste system",
+ "idPrefix": "fc2s",
+ "boundary": {
+  "id": "fc2s-boundary",
+  "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+  "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+  "requestedSystems": {
+   "waste": {
+    "flowUnit": "t/year",
+    "stockUnit": "t",
+    "flowToStockFactor": 1.0
+   }
+  }
+ },
+ "systemUnits": {
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "closureGroups": [
+  {
+   "group": "waste",
+   "factorsToCommonUnit": {
+    "waste": 1.0
+   }
+  }
+ ],
+ "assets": {
+  "fc2s-platform": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "The site. Container only."
+  },
+  "fc2s-res": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Homes of 12,000 people; waste inlets for organics, dry recyclables and residual on every floor."
+  },
+  "fc2s-com": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Shops, restaurants, offices, schools; same three inlets plus depot service."
+  },
+  "fc2s-decks": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Green infrastructure: 12,000 m2 of planting; source of green waste and user of compost."
+  },
+  "fc2s-dew": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: supplies sludge cake. Designed in the water model."
+  },
+  "fc2s-skim": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Two electric skimmer boats and a boom on the windward side collecting floating litter from the bay; they land it at the platform."
+  },
+  "fc2s-pneu": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Underdeck pipe network with three fractions and a collection terminal with cyclones and containers."
+  },
+  "fc2s-depot": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Staffed drop-off, repair cafe, swap shop and stores for glass, textiles, e-waste, hazardous items and bulky goods."
+  },
+  "fc2s-mrf": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Compact optical/magnetic sorting line and baler for paper, plastics, metals and recovered marine litter."
+  },
+  "fc2s-ad": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Wet digestion of food waste, sludge cake and soft green waste; screw press splits digestate into cake and liquor."
+  },
+  "fc2s-chp": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Gas engine that burns biogas for electricity and heat."
+  },
+  "fc2s-compo": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Enclosed rotating-drum composter and maturation bays with biofilter for digestate cake and woody green waste."
+  },
+  "fc2s-therm": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Small modular gasification unit with slag vitrification, gas cleaning and steam turbine for non-recyclable residue."
+  },
+  "fc2s-rcy": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Paper mills, plastics and metal reprocessors, glass works, e-waste dismantlers and aggregate users on the mainland."
+  },
+  "fc2s-farm": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Users of surplus compost."
+  },
+  "fc2s-haz": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Landfill cell and treatment for gas-cleaning residue and hazardous household waste. The only disposal route."
+  },
+  "fc2s-bwp": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: receives digestate liquor for treatment and nutrient recovery."
+  },
+  "fc2s-esub": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: takes electricity from the biogas engine and gasifier and supplies the waste plants."
+  }
+ },
+ "assumptions": [
+  {
+   "id": "A1",
+   "text": "Platform area (given)",
+   "value": 63000.0,
+   "unit": "m2",
+   "basis": "prompt"
+  },
+  {
+   "id": "A2",
+   "text": "Population (given)",
+   "value": 12000,
+   "unit": "people",
+   "basis": "prompt"
+  },
+  {
+   "id": "A3",
+   "text": "Setting: sheltered subtropical bay near a mainland port with recyclers reachable by barge",
+   "value": null,
+   "unit": "",
+   "basis": "assumed - no site given"
+  },
+  {
+   "id": "A4",
+   "text": "Municipal solid waste after prevention (reuse systems, bulk refill, deposit packaging)",
+   "value": 0.8,
+   "unit": "kg/person/day",
+   "basis": "design target; typical dense-city values are 1.0-1.5"
+  },
+  {
+   "id": "A5",
+   "text": "Composition: food/organics 40, paper 15, plastics 10, glass 6, metals 4, textiles 4, e-waste+hazardous 3, sanitary 6, other 12 %",
+   "value": null,
+   "unit": "% wet mass",
+   "basis": "assumed typical high-organic urban mix"
+  },
+  {
+   "id": "A6",
+   "text": "Source-separation capture: organics 85, paper 85, plastics 75, glass 90, metals 90, textiles 80, e-waste/hazardous 95 %",
+   "value": null,
+   "unit": "%",
+   "basis": "assumed; high because of inlet-per-fraction vacuum collection and pay-as-you-throw"
+  },
+  {
+   "id": "A7",
+   "text": "Residential share of municipal waste",
+   "value": 0.8,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A8",
+   "text": "Bulky items and renovation debris",
+   "value": 438.0,
+   "unit": "t/yr",
+   "basis": "assumed 0.1 kg/person/day"
+  },
+  {
+   "id": "A9",
+   "text": "Green waste from planted decks and green roofs",
+   "value": 150.0,
+   "unit": "t/yr",
+   "basis": "assumed about 12 kg/m2/yr on 12,000 m2 of planting"
+  },
+  {
+   "id": "A10",
+   "text": "Dewatered sewage sludge cake at 20 % dry solids",
+   "value": 1314.0,
+   "unit": "t/yr",
+   "basis": "assumed 60 g dry solids/person/day; from the wastewater plant"
+  },
+  {
+   "id": "A11",
+   "text": "Marine litter recovered by city skimmer boats and a litter boom",
+   "value": 100.0,
+   "unit": "t/yr",
+   "basis": "assumption with high uncertainty; no litter survey for the bay"
+  },
+  {
+   "id": "A12",
+   "text": "Sorting plant recovery of dry recyclables to bales",
+   "value": 0.88,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A13",
+   "text": "Recyclable share of marine litter",
+   "value": 0.4,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A14",
+   "text": "Depot routing: textiles 50 % reuse / 40 % recycle / 10 % residual; bulky 30 % reuse / 55 % recycle / 15 % residual; e-waste 70 % to recyclers, 30 % hazardous",
+   "value": null,
+   "unit": "",
+   "basis": "assumed"
+  },
+  {
+   "id": "A15",
+   "text": "Biogas yield: food waste 130, sludge cake 70, soft green waste 80 m3 per wet tonne; 1.15 kg/m3; 6.0 kWh/m3",
+   "value": null,
+   "unit": "",
+   "basis": "assumed typical"
+  },
+  {
+   "id": "A16",
+   "text": "Biogas engine: 38 % electricity, 45 % useful heat",
+   "value": null,
+   "unit": "",
+   "basis": "assumed"
+  },
+  {
+   "id": "A17",
+   "text": "Digestate dewatering: cake share by mass",
+   "value": 0.3,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A18",
+   "text": "Compost yield from composter input",
+   "value": 0.55,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A19",
+   "text": "Thermal treatment: vitrified slag/char share of input",
+   "value": 0.12,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A20",
+   "text": "Thermal treatment: fly ash and gas-cleaning residue share",
+   "value": 0.03,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A21",
+   "text": "Thermal treatment: fuel energy 2.5 MWh/t, 15 % net electricity",
+   "value": null,
+   "unit": "",
+   "basis": "assumed small modular gasifier"
+  },
+  {
+   "id": "A22",
+   "text": "Electricity use: vacuum collection 60, sorting 30, depot 40 kWh/t; digester parasitic 10 % of engine electricity",
+   "value": null,
+   "unit": "kWh/t",
+   "basis": "assumed"
+  },
+  {
+   "id": "A23",
+   "text": "Indicative capital cost (vacuum network 15, plants and depot 17)",
+   "value": 32.0,
+   "unit": "M$",
+   "basis": "order-of-magnitude assumption"
+  }
+ ],
+ "stocks": {
+  "fc2s_s_ad_contents": {
+   "asset": "fc2s-ad",
+   "system": "waste",
+   "quantityName": "Substrate held in digesters",
+   "opening": 250.0,
+   "closing": 250.0,
+   "unit": "t",
+   "capacity": "400 m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Steady state; 35 days retention of the wet feed (dilution water not included)"
+  },
+  "fc2s_s_compost_batch": {
+   "asset": "fc2s-compo",
+   "system": "waste",
+   "quantityName": "Material in composter and maturation bays",
+   "opening": 120.0,
+   "closing": 120.0,
+   "unit": "t",
+   "capacity": "160 t",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "About 8 weeks of input"
+  },
+  "fc2s_s_depot_goods": {
+   "asset": "fc2s-depot",
+   "system": "waste",
+   "quantityName": "Goods held for repair and resale",
+   "opening": 40.0,
+   "closing": 50.0,
+   "unit": "t",
+   "capacity": "80 t",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Assumed inventory build-up of 10 t in the year"
+  }
+ },
+ "flows": {
+  "fc2s_f_res_pneu_org": {
+   "source": "fc2s-res",
+   "target": "fc2s-pneu",
+   "system": "waste",
+   "quantityName": "Source-separated food and organic waste (residential)",
+   "value": 953.0880000000002,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A4, A5, A6, A7"
+  },
+  "fc2s_f_res_pneu_dry": {
+   "source": "fc2s-res",
+   "target": "fc2s-pneu",
+   "system": "waste",
+   "quantityName": "Dry recyclables: paper, plastics, metals (residential)",
+   "value": 668.5632,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A4, A5, A6, A7"
+  },
+  "fc2s_f_res_pneu_res": {
+   "source": "fc2s-res",
+   "target": "fc2s-pneu",
+   "system": "waste",
+   "quantityName": "Residual waste incl. sanitary and missorted items (residential)",
+   "value": 860.5824000000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "municipal waste - separated fractions"
+  },
+  "fc2s_f_res_depot_glass": {
+   "source": "fc2s-res",
+   "target": "fc2s-depot",
+   "system": "waste",
+   "quantityName": "Glass (residential)",
+   "value": 151.37279999999998,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5, A6"
+  },
+  "fc2s_f_res_depot_tex": {
+   "source": "fc2s-res",
+   "target": "fc2s-depot",
+   "system": "waste",
+   "quantityName": "Textiles (residential)",
+   "value": 89.70240000000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5, A6"
+  },
+  "fc2s_f_res_depot_weee": {
+   "source": "fc2s-res",
+   "target": "fc2s-depot",
+   "system": "waste",
+   "quantityName": "E-waste and hazardous household items (residential)",
+   "value": 79.8912,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5, A6"
+  },
+  "fc2s_f_res_depot_bulky": {
+   "source": "fc2s-res",
+   "target": "fc2s-depot",
+   "system": "waste",
+   "quantityName": "Bulky items and renovation debris (residential)",
+   "value": 306.59999999999997,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A8"
+  },
+  "fc2s_f_com_pneu_org": {
+   "source": "fc2s-com",
+   "target": "fc2s-pneu",
+   "system": "waste",
+   "quantityName": "Source-separated food and organic waste (commercial)",
+   "value": 238.27199999999996,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A4, A5, A6, A7"
+  },
+  "fc2s_f_com_pneu_dry": {
+   "source": "fc2s-com",
+   "target": "fc2s-pneu",
+   "system": "waste",
+   "quantityName": "Dry recyclables: paper, plastics, metals (commercial)",
+   "value": 167.14079999999996,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A4, A5, A6, A7"
+  },
+  "fc2s_f_com_pneu_res": {
+   "source": "fc2s-com",
+   "target": "fc2s-pneu",
+   "system": "waste",
+   "quantityName": "Residual waste incl. sanitary and missorted items (commercial)",
+   "value": 215.14559999999997,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "municipal waste - separated fractions"
+  },
+  "fc2s_f_com_depot_glass": {
+   "source": "fc2s-com",
+   "target": "fc2s-depot",
+   "system": "waste",
+   "quantityName": "Glass (commercial)",
+   "value": 37.84319999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5, A6"
+  },
+  "fc2s_f_com_depot_tex": {
+   "source": "fc2s-com",
+   "target": "fc2s-depot",
+   "system": "waste",
+   "quantityName": "Textiles (commercial)",
+   "value": 22.425599999999996,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5, A6"
+  },
+  "fc2s_f_com_depot_weee": {
+   "source": "fc2s-com",
+   "target": "fc2s-depot",
+   "system": "waste",
+   "quantityName": "E-waste and hazardous household items (commercial)",
+   "value": 19.972799999999992,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5, A6"
+  },
+  "fc2s_f_com_depot_bulky": {
+   "source": "fc2s-com",
+   "target": "fc2s-depot",
+   "system": "waste",
+   "quantityName": "Bulky items and renovation debris (commercial)",
+   "value": 131.4,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A8"
+  },
+  "fc2s_f_decks_ad": {
+   "source": "fc2s-decks",
+   "target": "fc2s-ad",
+   "system": "waste",
+   "quantityName": "Soft green waste to digesters",
+   "value": 75.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A9, half"
+  },
+  "fc2s_f_decks_compo": {
+   "source": "fc2s-decks",
+   "target": "fc2s-compo",
+   "system": "waste",
+   "quantityName": "Woody green waste to composter",
+   "value": 75.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A9, half"
+  },
+  "fc2s_f_dew_ad": {
+   "source": "fc2s-dew",
+   "target": "fc2s-ad",
+   "system": "waste",
+   "quantityName": "Sewage sludge cake to digesters",
+   "value": 1314.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A10"
+  },
+  "fc2s_f_skim_mrf": {
+   "source": "fc2s-skim",
+   "target": "fc2s-mrf",
+   "system": "waste",
+   "quantityName": "Marine litter landed for sorting",
+   "value": 100.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A11"
+  },
+  "fc2s_f_pneu_ad": {
+   "source": "fc2s-pneu",
+   "target": "fc2s-ad",
+   "system": "waste",
+   "quantityName": "Organics to digesters",
+   "value": 1191.3600000000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum of inlets"
+  },
+  "fc2s_f_pneu_mrf": {
+   "source": "fc2s-pneu",
+   "target": "fc2s-mrf",
+   "system": "waste",
+   "quantityName": "Dry recyclables to sorting",
+   "value": 835.704,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum of inlets"
+  },
+  "fc2s_f_pneu_therm": {
+   "source": "fc2s-pneu",
+   "target": "fc2s-therm",
+   "system": "waste",
+   "quantityName": "Residual waste to gasifier",
+   "value": 1075.728,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum of inlets"
+  },
+  "fc2s_f_mrf_rcy": {
+   "source": "fc2s-mrf",
+   "target": "fc2s-rcy",
+   "system": "waste",
+   "quantityName": "Sorted bales of paper, plastics and metals",
+   "value": 775.4195199999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A12, A13"
+  },
+  "fc2s_f_mrf_therm": {
+   "source": "fc2s-mrf",
+   "target": "fc2s-therm",
+   "system": "waste",
+   "quantityName": "Sorting rejects",
+   "value": 160.28447999999997,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "1 - A12, 1 - A13"
+  },
+  "fc2s_f_depot_res": {
+   "source": "fc2s-depot",
+   "target": "fc2s-res",
+   "system": "waste",
+   "quantityName": "Repaired and resold goods returned to households",
+   "value": 177.464,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A14 less inventory build-up"
+  },
+  "fc2s_f_depot_rcy": {
+   "source": "fc2s-depot",
+   "target": "fc2s-rcy",
+   "system": "waste",
+   "quantityName": "Glass, textiles, e-waste and bulky materials for recycling",
+   "value": 544.872,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A14"
+  },
+  "fc2s_f_depot_haz": {
+   "source": "fc2s-depot",
+   "target": "fc2s-haz",
+   "system": "waste",
+   "quantityName": "Hazardous household waste for licensed disposal",
+   "value": 29.959199999999996,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A14"
+  },
+  "fc2s_f_depot_therm": {
+   "source": "fc2s-depot",
+   "target": "fc2s-therm",
+   "system": "waste",
+   "quantityName": "Non-recyclable depot residue",
+   "value": 76.9128,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A14"
+  },
+  "fc2s_f_ad_chp": {
+   "source": "fc2s-ad",
+   "target": "fc2s-chp",
+   "system": "waste",
+   "quantityName": "Biogas (mass)",
+   "value": 290.78532,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A15"
+  },
+  "fc2s_f_ad_compo": {
+   "source": "fc2s-ad",
+   "target": "fc2s-compo",
+   "system": "waste",
+   "quantityName": "Dewatered digestate cake",
+   "value": 686.8724040000001,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A17"
+  },
+  "fc2s_f_ad_bwp": {
+   "source": "fc2s-ad",
+   "target": "fc2s-bwp",
+   "system": "waste",
+   "quantityName": "Digestate liquor to wastewater treatment",
+   "value": 1602.702276,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "1 - A17"
+  },
+  "fc2s_f_compo_decks": {
+   "source": "fc2s-compo",
+   "target": "fc2s-decks",
+   "system": "waste",
+   "quantityName": "Compost used on platform planting",
+   "value": 150.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "design choice: equals green-waste offtake"
+  },
+  "fc2s_f_compo_farm": {
+   "source": "fc2s-compo",
+   "target": "fc2s-farm",
+   "system": "waste",
+   "quantityName": "Surplus compost shipped to mainland",
+   "value": 269.02982220000007,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "compost - platform use"
+  },
+  "fc2s_f_therm_rcy": {
+   "source": "fc2s-therm",
+   "target": "fc2s-rcy",
+   "system": "waste",
+   "quantityName": "Vitrified slag for aggregate use",
+   "value": 157.5510336,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A19"
+  },
+  "fc2s_f_therm_haz": {
+   "source": "fc2s-therm",
+   "target": "fc2s-haz",
+   "system": "waste",
+   "quantityName": "Fly ash and gas-cleaning residue",
+   "value": 39.3877584,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A20"
+  },
+  "fc2s_f_chp_esub_e": {
+   "source": "fc2s-chp",
+   "target": "fc2s-esub",
+   "system": "energy",
+   "quantityName": "Electricity from biogas engine",
+   "value": 576.513504,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A16"
+  },
+  "fc2s_f_chp_ad_e": {
+   "source": "fc2s-chp",
+   "target": "fc2s-ad",
+   "system": "energy",
+   "quantityName": "Engine heat for digester heating",
+   "value": 204.81400800000003,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "30 % of useful heat"
+  },
+  "fc2s_f_therm_esub_e": {
+   "source": "fc2s-therm",
+   "target": "fc2s-esub",
+   "system": "energy",
+   "quantityName": "Electricity from gasifier steam turbine",
+   "value": 492.34698000000003,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A21"
+  },
+  "fc2s_f_esub_pneu_e": {
+   "source": "fc2s-esub",
+   "target": "fc2s-pneu",
+   "system": "energy",
+   "quantityName": "Electricity to vacuum collection",
+   "value": 186.16752000000002,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A22"
+  },
+  "fc2s_f_esub_mrf_e": {
+   "source": "fc2s-esub",
+   "target": "fc2s-mrf",
+   "system": "energy",
+   "quantityName": "Electricity to sorting plant",
+   "value": 28.071119999999997,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A22"
+  },
+  "fc2s_f_esub_depot_e": {
+   "source": "fc2s-esub",
+   "target": "fc2s-depot",
+   "system": "energy",
+   "quantityName": "Electricity to depot",
+   "value": 33.56832,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A22"
+  },
+  "fc2s_f_esub_ad_e": {
+   "source": "fc2s-esub",
+   "target": "fc2s-ad",
+   "system": "energy",
+   "quantityName": "Electricity to digesters",
+   "value": 57.651350400000005,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A22"
+  }
+ },
+ "boundaryExchanges": {
+  "fc2s-x-res_gen": {
+   "asset": "fc2s-res",
+   "direction": "inflow",
+   "system": "waste",
+   "quantityName": "Food, packaging and goods discarded as waste in homes",
+   "value": 2932.3360000000007,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "waste leaving homes - reused goods returned; goods and food enter through other systems"
+  },
+  "fc2s-x-com_gen": {
+   "asset": "fc2s-com",
+   "direction": "inflow",
+   "system": "waste",
+   "quantityName": "Food, packaging and goods discarded in commercial buildings",
+   "value": 832.1999999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "waste leaving commercial buildings"
+  },
+  "fc2s-x-compo_loss": {
+   "asset": "fc2s-compo",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "CO2 and water vapour released in composting",
+   "value": 342.8425818,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "1 - A18"
+  },
+  "fc2s-x-chp_gas": {
+   "asset": "fc2s-chp",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "Biogas mass burned to CO2 and water vapour (excl. combustion air)",
+   "value": 290.78532,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals biogas mass"
+  },
+  "fc2s-x-therm_gas": {
+   "asset": "fc2s-therm",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "Waste mass converted to cleaned flue gas (excl. air)",
+   "value": 1115.9864880000002,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "input - slag - residue"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "U1",
+   "asset": "fc2s-therm",
+   "direction": "inflow",
+   "system": "waste",
+   "quantity": "Combustion/gasification air drawn in",
+   "unit": "t/year",
+   "reason": "Not estimated; outflow is recorded as waste-derived mass only."
+  },
+  {
+   "id": "U2",
+   "asset": "fc2s-ad",
+   "direction": "inflow",
+   "system": "water",
+   "quantity": "Dilution water for wet digestion",
+   "unit": "m3/year",
+   "reason": "Depends on digester design; liquor flow is therefore understated."
+  },
+  {
+   "id": "U3",
+   "asset": "fc2s-rcy",
+   "direction": "outflow",
+   "system": "waste",
+   "quantity": "Reprocessing losses at mainland recyclers",
+   "unit": "t/year",
+   "reason": "Outside the boundary; no data."
+  },
+  {
+   "id": "U4",
+   "asset": "fc2s-therm",
+   "direction": "outflow",
+   "system": "energy",
+   "quantity": "Useful heat from gasifier",
+   "unit": "MWh/year",
+   "reason": "Not estimated; no heat user was assigned in this single-system model."
+  }
+ ],
+ "schemaLimitations": [
+  "Composition of a flow (for example plastics inside residual waste) cannot be attached to a flow record; fraction detail is in calculations.md and ledger.json.",
+  "Capacities, yields and evidence types are in ledger.json keyed by ID because the schema has no fields for them."
+ ],
+ "kpis": [
+  {
+   "id": "S1",
+   "name": "Waste sent to disposal (hazardous landfill) as share of all waste handled",
+   "value": 1.26,
+   "target": "<= 2",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Nothing goes to ordinary landfill or the sea"
+  },
+  {
+   "id": "S2",
+   "name": "Net waste removed from the environment: marine litter recovered - waste disposed",
+   "value": 30.7,
+   "target": "> 0",
+   "unit": "t/yr",
+   "status": "PASS",
+   "note": "Net-positive headline; rests on the assumed 100 t/yr of litter (break-even 69 t/yr)"
+  },
+  {
+   "id": "S3",
+   "name": "Material and biological recovery (reuse, recycling, digestion, composting)",
+   "value": 75.6,
+   "target": ">= 70",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Input-based rate"
+  },
+  {
+   "id": "S4",
+   "name": "Thermal treatment share of waste handled",
+   "value": 23.8,
+   "target": "<= 25",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Residual only; no separately collected recyclables are burned"
+  },
+  {
+   "id": "S5",
+   "name": "Municipal waste generated per person",
+   "value": 0.8,
+   "target": "<= 0.80",
+   "unit": "kg/person/day",
+   "status": "PASS",
+   "note": "Design input; achieving it depends on prevention programmes"
+  },
+  {
+   "id": "S6",
+   "name": "Net electricity from the waste system",
+   "value": 763.0,
+   "target": "> 0",
+   "unit": "MWh/yr",
+   "status": "PASS",
+   "note": "Delivered to the city microgrid"
+  },
+  {
+   "id": "S7",
+   "name": "Compost returned to platform planting vs green waste taken from it",
+   "value": 1.0,
+   "target": ">= 1.0",
+   "unit": "t/t",
+   "status": "PASS",
+   "note": "Organic matter loop for green infrastructure"
+  },
+  {
+   "id": "S8",
+   "name": "Fossil CO2 from thermal treatment",
+   "value": 435.0,
+   "target": "report",
+   "unit": "tCO2/yr",
+   "status": "REPORTED",
+   "note": "From plastics in residual waste"
+  }
+ ],
+ "assetBalances": [
+  {
+   "twin": "res",
+   "group": "waste",
+   "inflow": 3109.8000000000006,
+   "outflow": 3109.8,
+   "dstock": 0.0,
+   "residual": 4.547473508864641e-13,
+   "status": "balanced"
+  },
+  {
+   "twin": "com",
+   "group": "waste",
+   "inflow": 832.1999999999999,
+   "outflow": 832.1999999999998,
+   "dstock": 0.0,
+   "residual": 1.1368683772161603e-13,
+   "status": "balanced"
+  },
+  {
+   "twin": "decks",
+   "group": "waste",
+   "inflow": 150.0,
+   "outflow": 150.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dew",
+   "group": "waste",
+   "status": "dependency asset - internal process not modelled"
+  },
+  {
+   "twin": "skim",
+   "group": "waste",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "pneu",
+   "group": "waste",
+   "inflow": 3102.7920000000004,
+   "outflow": 3102.7920000000004,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "depot",
+   "group": "waste",
+   "inflow": 839.208,
+   "outflow": 829.208,
+   "dstock": 10.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mrf",
+   "group": "waste",
+   "inflow": 935.704,
+   "outflow": 935.704,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "ad",
+   "group": "waste",
+   "inflow": 2580.36,
+   "outflow": 2580.36,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "chp",
+   "group": "waste",
+   "inflow": 290.78532,
+   "outflow": 290.78532,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "compo",
+   "group": "waste",
+   "inflow": 761.8724040000001,
+   "outflow": 761.8724040000001,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "therm",
+   "group": "waste",
+   "inflow": 1312.92528,
+   "outflow": 1312.9252800000002,
+   "dstock": 0.0,
+   "residual": -2.2737367544323206e-13,
+   "status": "balanced"
+  },
+  {
+   "twin": "rcy",
+   "group": "waste",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "farm",
+   "group": "waste",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "haz",
+   "group": "waste",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "bwp",
+   "group": "waste",
+   "status": "dependency asset - internal process not modelled"
+  }
+ ],
+ "boundaryBalances": [
+  {
+   "group": "waste",
+   "inflow": 5178.536000000001,
+   "outflow": 5168.536000000001,
+   "dstock": 10.0,
+   "residual": 0.0,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Residential buildings: Discards becoming waste",
+     "value": 2932.3360000000007,
+     "system": "waste"
+    },
+    {
+     "item": "Sludge dewatering press > Anaerobic digesters: Sludge cake",
+     "value": 1314.0,
+     "system": "waste"
+    },
+    {
+     "item": "Commercial & civic bldgs: Discards becoming waste",
+     "value": 832.1999999999999,
+     "system": "waste"
+    },
+    {
+     "item": "Litter skimmer boats & boom > Sorting plant: Marine litter",
+     "value": 100.0,
+     "system": "waste"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Anaerobic digesters > Blackwater bioreactor: Digestate liquor",
+     "value": 1602.702276,
+     "system": "waste"
+    },
+    {
+     "item": "Residual waste gasifier: Flue gas (waste mass)",
+     "value": 1115.9864880000002,
+     "system": "waste"
+    },
+    {
+     "item": "Sorting plant > Mainland recyclers: Recyclable bales",
+     "value": 775.4195199999999,
+     "system": "waste"
+    },
+    {
+     "item": "Reuse & recycling depot > Mainland recyclers: Depot recyclables",
+     "value": 544.872,
+     "system": "waste"
+    },
+    {
+     "item": "In-vessel composter: Composting mass loss",
+     "value": 342.8425818,
+     "system": "waste"
+    },
+    {
+     "item": "Biogas engine: Engine exhaust (biogas mass)",
+     "value": 290.78532,
+     "system": "waste"
+    },
+    {
+     "item": "In-vessel composter > Mainland farms: Compost export",
+     "value": 269.02982220000007,
+     "system": "waste"
+    },
+    {
+     "item": "Residual waste gasifier > Mainland recyclers: Slag aggregate",
+     "value": 157.5510336,
+     "system": "waste"
+    },
+    {
+     "item": "Residual waste gasifier > Hazardous waste facility: Gas-cleaning residue",
+     "value": 39.3877584,
+     "system": "waste"
+    },
+    {
+     "item": "Reuse & recycling depot > Hazardous waste facility: Hazardous waste",
+     "value": 29.959199999999996,
+     "system": "waste"
+    }
+   ]
+  }
+ ],
+ "spatialChecks": [
+  {
+   "item": "Plant floor in podium/hull: terminal 600, sorting 800, digesters+engine 700, composter 500, gasifier 700",
+   "required": "3,300",
+   "available": "4,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "4,000 m2 of service floor assumed available; the energy and water models also place plant in the hull (integrated design must reconcile)."
+  },
+  {
+   "item": "Depot (public, at deck level)",
+   "required": "1,000",
+   "available": "1,500",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Assumed part of the commercial ground floor."
+  },
+  {
+   "item": "Barge berth and container apron",
+   "required": "600",
+   "available": "1,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "About 35 t/week outbound = one small barge per week."
+  }
+ ],
+ "socioEconomicEnvironmental": [
+  {
+   "aspect": "Economic",
+   "finding": "Indicative capital cost about 32 M$ (A23). The vacuum network is the largest item; it removes collection vehicles from a car-free deck. Revenue from bales, compost and 763 MWh/yr of electricity not valued. No cost model built.",
+   "status": "indicative"
+  },
+  {
+   "aspect": "Social",
+   "finding": "The 0.8 kg/person/day target and the capture rates depend on resident behaviour, pay-as-you-throw charging and the depot being convenient. The depot gives repair jobs and low-cost goods. A gasifier 100-200 m from homes needs community consent, continuous emission monitoring and odour control at the digesters and composter.",
+   "status": "needs engagement"
+  },
+  {
+   "aspect": "Environmental",
+   "finding": "Disposal falls to 69 t/yr and 100 t/yr of litter is taken out of the bay. Thermal treatment emits about 435 t fossil CO2/yr and needs gas cleaning; air-quality dispersion was not modelled. Compost and liquor return nutrients to soils and to the wastewater plant.",
+   "status": "partly assessed"
+  },
+  {
+   "aspect": "Dependence on mainland",
+   "finding": "1,478 t/yr of secondary materials rely on mainland reprocessors and their markets; recycling yield after the barge is not modelled.",
+   "status": "not assessed"
+  }
+ ],
+ "findings": [
+  {
+   "check": "Mass balance at every on-platform asset",
+   "result": "pass",
+   "note": "Inflow - outflow - stock change = 0 for 10 assets (table 4.1), wet tonnes, including the 10 t depot inventory rise."
+  },
+  {
+   "check": "Boundary mass balance",
+   "result": "pass",
+   "note": "Discards + litter + sludge cake = exports + gas losses + liquor + stock rise (table 4.2)."
+  },
+  {
+   "check": "Disposal share and recovery rates (S1, S3, S4)",
+   "result": "pass",
+   "note": "1.26% disposal; 76% material/biological recovery; 24% thermal."
+  },
+  {
+   "check": "Net-positive (S2)",
+   "result": "pass (assumption-dependent)",
+   "note": "Margin +31 t/yr; fails if litter recovery is below 69 t/yr."
+  },
+  {
+   "check": "Waste composition, capture rates, yields",
+   "result": "untested",
+   "note": "All are assumed typical values; no waste audit or plant mass-balance data."
+  },
+  {
+   "check": "Combustion air and dilution water",
+   "result": "not modelled",
+   "note": "Flue gas and exhaust are recorded as waste-derived mass only; digester dilution water is not in the mass balance."
+  },
+  {
+   "check": "Air emissions and odour",
+   "result": "untested",
+   "note": "No dispersion model."
+  },
+  {
+   "check": "Spatial fit on the platform",
+   "result": "pass",
+   "note": "Table 4.3, against assumed available floor."
+  },
+  {
+   "check": "Azure Digital Twins import",
+   "result": "not performed",
+   "note": "Structure checked locally only."
+  }
+ ],
+ "exportStructureChecks": [
+  {
+   "check": "JSON round-trip of graph.json",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "unique twin IDs",
+   "result": "pass",
+   "detail": "19 twins"
+  },
+  {
+   "check": "unique relationship IDs",
+   "result": "pass",
+   "detail": "50 relationships"
+  },
+  {
+   "check": "every twin references a bundled model ID",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "relationship endpoints exist",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "stock and flow IDs unique across graph",
+   "result": "pass",
+   "detail": "3 stocks, 41 flows"
+  },
+  {
+   "check": "map keys are valid DTDL map keys",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "finite numeric values and declared map-entry fields only",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "displayName <= 30 characters",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "exactly one boundary twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundary stockIds/flowIds reference existing IDs",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundarySystemDefinition entry per requested system",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundedBy link from the site twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "no containment cycles",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundaryExchange targets are on-site assets",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "graph values agree with ledger values",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "importStatus": "Checked locally only (structure, IDs, units, balances). Not validated with the official DTDL parser and not imported into an Azure Digital Twins instance."
+}

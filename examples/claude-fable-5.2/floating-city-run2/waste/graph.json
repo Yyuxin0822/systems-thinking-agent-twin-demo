@@ -1,0 +1,1282 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "fc2s-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+    "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2s_s_ad_contents": true,
+     "fc2s_s_compost_batch": true,
+     "fc2s_s_depot_goods": true
+    },
+    "flowIds": {
+     "fc2s_f_res_pneu_org": true,
+     "fc2s_f_res_pneu_dry": true,
+     "fc2s_f_res_pneu_res": true,
+     "fc2s_f_res_depot_glass": true,
+     "fc2s_f_res_depot_tex": true,
+     "fc2s_f_res_depot_weee": true,
+     "fc2s_f_res_depot_bulky": true,
+     "fc2s_f_com_pneu_org": true,
+     "fc2s_f_com_pneu_dry": true,
+     "fc2s_f_com_pneu_res": true,
+     "fc2s_f_com_depot_glass": true,
+     "fc2s_f_com_depot_tex": true,
+     "fc2s_f_com_depot_weee": true,
+     "fc2s_f_com_depot_bulky": true,
+     "fc2s_f_decks_ad": true,
+     "fc2s_f_decks_compo": true,
+     "fc2s_f_dew_ad": true,
+     "fc2s_f_skim_mrf": true,
+     "fc2s_f_pneu_ad": true,
+     "fc2s_f_pneu_mrf": true,
+     "fc2s_f_pneu_therm": true,
+     "fc2s_f_mrf_rcy": true,
+     "fc2s_f_mrf_therm": true,
+     "fc2s_f_depot_res": true,
+     "fc2s_f_depot_rcy": true,
+     "fc2s_f_depot_haz": true,
+     "fc2s_f_depot_therm": true,
+     "fc2s_f_ad_chp": true,
+     "fc2s_f_ad_compo": true,
+     "fc2s_f_ad_bwp": true,
+     "fc2s_f_compo_decks": true,
+     "fc2s_f_compo_farm": true,
+     "fc2s_f_therm_rcy": true,
+     "fc2s_f_therm_haz": true,
+     "fc2s_f_chp_esub_e": true,
+     "fc2s_f_chp_ad_e": true,
+     "fc2s_f_therm_esub_e": true,
+     "fc2s_f_esub_pneu_e": true,
+     "fc2s_f_esub_mrf_e": true,
+     "fc2s_f_esub_depot_e": true,
+     "fc2s_f_esub_ad_e": true
+    },
+    "boundarySystemDefinition": {
+     "waste": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "fc2s-platform",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platform (6.3 ha)",
+    "displayName": "City platform",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-res",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Residential buildings (households)",
+    "displayName": "Residential buildings",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-com",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Commercial and civic buildings",
+    "displayName": "Commercial & civic bldgs",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-decks",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Planted decks and green roofs",
+    "displayName": "Planted decks & green roofs",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-dew",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Wastewater plant sludge dewatering press (water model)",
+    "displayName": "Sludge dewatering press",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-skim",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Marine litter skimmer boats and litter boom",
+    "displayName": "Litter skimmer boats & boom",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-pneu",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Vacuum waste collection network and terminal",
+    "displayName": "Vacuum collection terminal",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-depot",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Reuse, repair and recycling depot",
+    "displayName": "Reuse & recycling depot",
+    "system": "waste",
+    "stock": {
+     "fc2s_s_depot_goods": {
+      "quantityName": "Goods held for repair and resale",
+      "displayName": "Depot goods inventory",
+      "opening": 40.0,
+      "closing": 50.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2s-mrf",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Dry recyclables sorting plant",
+    "displayName": "Sorting plant",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-ad",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Anaerobic digesters with digestate press (2 x 200 m3)",
+    "displayName": "Anaerobic digesters",
+    "system": "waste",
+    "stock": {
+     "fc2s_s_ad_contents": {
+      "quantityName": "Substrate held in digesters",
+      "displayName": "Digester contents",
+      "opening": 250.0,
+      "closing": 250.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2s-chp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Biogas engine (combined heat and power)",
+    "displayName": "Biogas engine",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-compo",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "In-vessel composter",
+    "displayName": "In-vessel composter",
+    "system": "waste",
+    "stock": {
+     "fc2s_s_compost_batch": {
+      "quantityName": "Material in composter and maturation bays",
+      "displayName": "Compost in process",
+      "opening": 120.0,
+      "closing": 120.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2s-therm",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Residual waste gasifier with energy recovery",
+    "displayName": "Residual waste gasifier",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-rcy",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland recyclers and reprocessors (by barge)",
+    "displayName": "Mainland recyclers",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-farm",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland farms and landscapers",
+    "displayName": "Mainland farms",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-haz",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland licensed hazardous-waste facility",
+    "displayName": "Hazardous waste facility",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-bwp",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Blackwater bioreactor (water model)",
+    "displayName": "Blackwater bioreactor",
+    "system": "waste"
+   },
+   {
+    "$dtId": "fc2s-esub",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "City microgrid substation (energy model)",
+    "displayName": "Microgrid substation",
+    "system": "energy"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "fc2s-bounded-platform",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-res",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-res",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-com",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-com",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-decks",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-decks",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-dew",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-dew",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-pneu",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-pneu",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-depot",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-depot",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-mrf",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-mrf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-ad",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-ad",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-chp",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-chp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-compo",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-compo",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-therm",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-therm",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-bwp",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-bwp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-contains-platform-esub",
+    "$sourceId": "fc2s-platform",
+    "$targetId": "fc2s-esub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2s-flow-res-pneu-waste",
+    "$sourceId": "fc2s-res",
+    "$targetId": "fc2s-pneu",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (households) to Vacuum waste collection network and terminal (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_res_pneu_org": {
+      "quantityName": "Source-separated food and organic waste (residential)",
+      "displayName": "Organics",
+      "value": 953.0880000000002,
+      "unit": "t/year"
+     },
+     "fc2s_f_res_pneu_dry": {
+      "quantityName": "Dry recyclables: paper, plastics, metals (residential)",
+      "displayName": "Dry recyclables",
+      "value": 668.5632,
+      "unit": "t/year"
+     },
+     "fc2s_f_res_pneu_res": {
+      "quantityName": "Residual waste incl. sanitary and missorted items (residential)",
+      "displayName": "Residual waste",
+      "value": 860.5824000000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-res-depot-waste",
+    "$sourceId": "fc2s-res",
+    "$targetId": "fc2s-depot",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (households) to Reuse, repair and recycling depot (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_res_depot_glass": {
+      "quantityName": "Glass (residential)",
+      "displayName": "Glass",
+      "value": 151.37279999999998,
+      "unit": "t/year"
+     },
+     "fc2s_f_res_depot_tex": {
+      "quantityName": "Textiles (residential)",
+      "displayName": "Textiles",
+      "value": 89.70240000000001,
+      "unit": "t/year"
+     },
+     "fc2s_f_res_depot_weee": {
+      "quantityName": "E-waste and hazardous household items (residential)",
+      "displayName": "E-waste & hazardous",
+      "value": 79.8912,
+      "unit": "t/year"
+     },
+     "fc2s_f_res_depot_bulky": {
+      "quantityName": "Bulky items and renovation debris (residential)",
+      "displayName": "Bulky & renovation",
+      "value": 306.59999999999997,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-com-pneu-waste",
+    "$sourceId": "fc2s-com",
+    "$targetId": "fc2s-pneu",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings to Vacuum waste collection network and terminal (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_com_pneu_org": {
+      "quantityName": "Source-separated food and organic waste (commercial)",
+      "displayName": "Organics",
+      "value": 238.27199999999996,
+      "unit": "t/year"
+     },
+     "fc2s_f_com_pneu_dry": {
+      "quantityName": "Dry recyclables: paper, plastics, metals (commercial)",
+      "displayName": "Dry recyclables",
+      "value": 167.14079999999996,
+      "unit": "t/year"
+     },
+     "fc2s_f_com_pneu_res": {
+      "quantityName": "Residual waste incl. sanitary and missorted items (commercial)",
+      "displayName": "Residual waste",
+      "value": 215.14559999999997,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-com-depot-waste",
+    "$sourceId": "fc2s-com",
+    "$targetId": "fc2s-depot",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings to Reuse, repair and recycling depot (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_com_depot_glass": {
+      "quantityName": "Glass (commercial)",
+      "displayName": "Glass",
+      "value": 37.84319999999999,
+      "unit": "t/year"
+     },
+     "fc2s_f_com_depot_tex": {
+      "quantityName": "Textiles (commercial)",
+      "displayName": "Textiles",
+      "value": 22.425599999999996,
+      "unit": "t/year"
+     },
+     "fc2s_f_com_depot_weee": {
+      "quantityName": "E-waste and hazardous household items (commercial)",
+      "displayName": "E-waste & hazardous",
+      "value": 19.972799999999992,
+      "unit": "t/year"
+     },
+     "fc2s_f_com_depot_bulky": {
+      "quantityName": "Bulky items and renovation debris (commercial)",
+      "displayName": "Bulky & renovation",
+      "value": 131.4,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-decks-ad-waste",
+    "$sourceId": "fc2s-decks",
+    "$targetId": "fc2s-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Planted decks and green roofs to Anaerobic digesters with digestate press (2 x 200 m3) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_decks_ad": {
+      "quantityName": "Soft green waste to digesters",
+      "displayName": "Soft green waste",
+      "value": 75.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-decks-compo-waste",
+    "$sourceId": "fc2s-decks",
+    "$targetId": "fc2s-compo",
+    "$relationshipName": "flowsTo",
+    "name": "Planted decks and green roofs to In-vessel composter (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_decks_compo": {
+      "quantityName": "Woody green waste to composter",
+      "displayName": "Woody green waste",
+      "value": 75.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-dew-ad-waste",
+    "$sourceId": "fc2s-dew",
+    "$targetId": "fc2s-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Wastewater plant sludge dewatering press (water model) to Anaerobic digesters with digestate press (2 x 200 m3) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_dew_ad": {
+      "quantityName": "Sewage sludge cake to digesters",
+      "displayName": "Sludge cake",
+      "value": 1314.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-skim-mrf-waste",
+    "$sourceId": "fc2s-skim",
+    "$targetId": "fc2s-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "Marine litter skimmer boats and litter boom to Dry recyclables sorting plant (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_skim_mrf": {
+      "quantityName": "Marine litter landed for sorting",
+      "displayName": "Marine litter",
+      "value": 100.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-pneu-ad-waste",
+    "$sourceId": "fc2s-pneu",
+    "$targetId": "fc2s-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Vacuum waste collection network and terminal to Anaerobic digesters with digestate press (2 x 200 m3) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_pneu_ad": {
+      "quantityName": "Organics to digesters",
+      "displayName": "Organics",
+      "value": 1191.3600000000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-pneu-mrf-waste",
+    "$sourceId": "fc2s-pneu",
+    "$targetId": "fc2s-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "Vacuum waste collection network and terminal to Dry recyclables sorting plant (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_pneu_mrf": {
+      "quantityName": "Dry recyclables to sorting",
+      "displayName": "Dry recyclables",
+      "value": 835.704,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-pneu-therm-waste",
+    "$sourceId": "fc2s-pneu",
+    "$targetId": "fc2s-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Vacuum waste collection network and terminal to Residual waste gasifier with energy recovery (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_pneu_therm": {
+      "quantityName": "Residual waste to gasifier",
+      "displayName": "Residual waste",
+      "value": 1075.728,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-mrf-rcy-waste",
+    "$sourceId": "fc2s-mrf",
+    "$targetId": "fc2s-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Dry recyclables sorting plant to Mainland recyclers and reprocessors (by barge) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_mrf_rcy": {
+      "quantityName": "Sorted bales of paper, plastics and metals",
+      "displayName": "Recyclable bales",
+      "value": 775.4195199999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-mrf-therm-waste",
+    "$sourceId": "fc2s-mrf",
+    "$targetId": "fc2s-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Dry recyclables sorting plant to Residual waste gasifier with energy recovery (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_mrf_therm": {
+      "quantityName": "Sorting rejects",
+      "displayName": "Sorting rejects",
+      "value": 160.28447999999997,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-depot-res-waste",
+    "$sourceId": "fc2s-depot",
+    "$targetId": "fc2s-res",
+    "$relationshipName": "flowsTo",
+    "name": "Reuse, repair and recycling depot to Residential buildings (households) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_depot_res": {
+      "quantityName": "Repaired and resold goods returned to households",
+      "displayName": "Reused goods",
+      "value": 177.464,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-depot-rcy-waste",
+    "$sourceId": "fc2s-depot",
+    "$targetId": "fc2s-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Reuse, repair and recycling depot to Mainland recyclers and reprocessors (by barge) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_depot_rcy": {
+      "quantityName": "Glass, textiles, e-waste and bulky materials for recycling",
+      "displayName": "Depot recyclables",
+      "value": 544.872,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-depot-haz-waste",
+    "$sourceId": "fc2s-depot",
+    "$targetId": "fc2s-haz",
+    "$relationshipName": "flowsTo",
+    "name": "Reuse, repair and recycling depot to Mainland licensed hazardous-waste facility (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_depot_haz": {
+      "quantityName": "Hazardous household waste for licensed disposal",
+      "displayName": "Hazardous waste",
+      "value": 29.959199999999996,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-depot-therm-waste",
+    "$sourceId": "fc2s-depot",
+    "$targetId": "fc2s-therm",
+    "$relationshipName": "flowsTo",
+    "name": "Reuse, repair and recycling depot to Residual waste gasifier with energy recovery (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_depot_therm": {
+      "quantityName": "Non-recyclable depot residue",
+      "displayName": "Depot residue",
+      "value": 76.9128,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-ad-chp-waste",
+    "$sourceId": "fc2s-ad",
+    "$targetId": "fc2s-chp",
+    "$relationshipName": "flowsTo",
+    "name": "Anaerobic digesters with digestate press (2 x 200 m3) to Biogas engine (combined heat and power) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_ad_chp": {
+      "quantityName": "Biogas (mass)",
+      "displayName": "Biogas",
+      "value": 290.78532,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-ad-compo-waste",
+    "$sourceId": "fc2s-ad",
+    "$targetId": "fc2s-compo",
+    "$relationshipName": "flowsTo",
+    "name": "Anaerobic digesters with digestate press (2 x 200 m3) to In-vessel composter (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_ad_compo": {
+      "quantityName": "Dewatered digestate cake",
+      "displayName": "Digestate cake",
+      "value": 686.8724040000001,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-ad-bwp-waste",
+    "$sourceId": "fc2s-ad",
+    "$targetId": "fc2s-bwp",
+    "$relationshipName": "flowsTo",
+    "name": "Anaerobic digesters with digestate press (2 x 200 m3) to Blackwater bioreactor (water model) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_ad_bwp": {
+      "quantityName": "Digestate liquor to wastewater treatment",
+      "displayName": "Digestate liquor",
+      "value": 1602.702276,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-compo-decks-waste",
+    "$sourceId": "fc2s-compo",
+    "$targetId": "fc2s-decks",
+    "$relationshipName": "flowsTo",
+    "name": "In-vessel composter to Planted decks and green roofs (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_compo_decks": {
+      "quantityName": "Compost used on platform planting",
+      "displayName": "Compost to planting",
+      "value": 150.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-compo-farm-waste",
+    "$sourceId": "fc2s-compo",
+    "$targetId": "fc2s-farm",
+    "$relationshipName": "flowsTo",
+    "name": "In-vessel composter to Mainland farms and landscapers (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_compo_farm": {
+      "quantityName": "Surplus compost shipped to mainland",
+      "displayName": "Compost export",
+      "value": 269.02982220000007,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-therm-rcy-waste",
+    "$sourceId": "fc2s-therm",
+    "$targetId": "fc2s-rcy",
+    "$relationshipName": "flowsTo",
+    "name": "Residual waste gasifier with energy recovery to Mainland recyclers and reprocessors (by barge) (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_therm_rcy": {
+      "quantityName": "Vitrified slag for aggregate use",
+      "displayName": "Slag aggregate",
+      "value": 157.5510336,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-therm-haz-waste",
+    "$sourceId": "fc2s-therm",
+    "$targetId": "fc2s-haz",
+    "$relationshipName": "flowsTo",
+    "name": "Residual waste gasifier with energy recovery to Mainland licensed hazardous-waste facility (waste)",
+    "system": "waste",
+    "flow": {
+     "fc2s_f_therm_haz": {
+      "quantityName": "Fly ash and gas-cleaning residue",
+      "displayName": "Gas-cleaning residue",
+      "value": 39.3877584,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-chp-esub-energy",
+    "$sourceId": "fc2s-chp",
+    "$targetId": "fc2s-esub",
+    "$relationshipName": "flowsTo",
+    "name": "Biogas engine (combined heat and power) to City microgrid substation (energy model) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2s_f_chp_esub_e": {
+      "quantityName": "Electricity from biogas engine",
+      "displayName": "Biogas electricity",
+      "value": 576.513504,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-chp-ad-energy",
+    "$sourceId": "fc2s-chp",
+    "$targetId": "fc2s-ad",
+    "$relationshipName": "flowsTo",
+    "name": "Biogas engine (combined heat and power) to Anaerobic digesters with digestate press (2 x 200 m3) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2s_f_chp_ad_e": {
+      "quantityName": "Engine heat for digester heating",
+      "displayName": "Digester heat",
+      "value": 204.81400800000003,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-therm-esub-energy",
+    "$sourceId": "fc2s-therm",
+    "$targetId": "fc2s-esub",
+    "$relationshipName": "flowsTo",
+    "name": "Residual waste gasifier with energy recovery to City microgrid substation (energy model) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2s_f_therm_esub_e": {
+      "quantityName": "Electricity from gasifier steam turbine",
+      "displayName": "Gasifier electricity",
+      "value": 492.34698000000003,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-esub-pneu-energy",
+    "$sourceId": "fc2s-esub",
+    "$targetId": "fc2s-pneu",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Vacuum waste collection network and terminal (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2s_f_esub_pneu_e": {
+      "quantityName": "Electricity to vacuum collection",
+      "displayName": "Electricity",
+      "value": 186.16752000000002,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-esub-mrf-energy",
+    "$sourceId": "fc2s-esub",
+    "$targetId": "fc2s-mrf",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Dry recyclables sorting plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2s_f_esub_mrf_e": {
+      "quantityName": "Electricity to sorting plant",
+      "displayName": "Electricity",
+      "value": 28.071119999999997,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-esub-depot-energy",
+    "$sourceId": "fc2s-esub",
+    "$targetId": "fc2s-depot",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Reuse, repair and recycling depot (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2s_f_esub_depot_e": {
+      "quantityName": "Electricity to depot",
+      "displayName": "Electricity",
+      "value": 33.56832,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-flow-esub-ad-energy",
+    "$sourceId": "fc2s-esub",
+    "$targetId": "fc2s-ad",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Anaerobic digesters with digestate press (2 x 200 m3) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2s_f_esub_ad_e": {
+      "quantityName": "Electricity to digesters",
+      "displayName": "Electricity",
+      "value": 57.651350400000005,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2s-x-res_gen",
+    "$sourceId": "fc2s-boundary",
+    "$targetId": "fc2s-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "waste",
+    "quantityName": "Food, packaging and goods discarded as waste in homes",
+    "displayName": "Discards becoming waste",
+    "value": 2932.3360000000007,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2s-x-com_gen",
+    "$sourceId": "fc2s-boundary",
+    "$targetId": "fc2s-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "waste",
+    "quantityName": "Food, packaging and goods discarded in commercial buildings",
+    "displayName": "Discards becoming waste",
+    "value": 832.1999999999999,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2s-x-compo_loss",
+    "$sourceId": "fc2s-boundary",
+    "$targetId": "fc2s-compo",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "waste",
+    "quantityName": "CO2 and water vapour released in composting",
+    "displayName": "Composting mass loss",
+    "value": 342.8425818,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2s-x-chp_gas",
+    "$sourceId": "fc2s-boundary",
+    "$targetId": "fc2s-chp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "waste",
+    "quantityName": "Biogas mass burned to CO2 and water vapour (excl. combustion air)",
+    "displayName": "Engine exhaust (biogas mass)",
+    "value": 290.78532,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2s-x-therm_gas",
+    "$sourceId": "fc2s-boundary",
+    "$targetId": "fc2s-therm",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "waste",
+    "quantityName": "Waste mass converted to cleaned flue gas (excl. air)",
+    "displayName": "Flue gas (waste mass)",
+    "value": 1115.9864880000002,
+    "unit": "t/year"
+   }
+  ]
+ }
+}
