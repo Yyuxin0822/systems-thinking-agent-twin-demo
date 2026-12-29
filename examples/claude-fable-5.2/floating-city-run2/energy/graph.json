@@ -1,0 +1,1230 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "fc2e-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+    "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2e_s_bess_energy": true,
+     "fc2e_s_tes_heat": true
+    },
+    "flowIds": {
+     "fc2e_f_wind_hub": true,
+     "fc2e_f_fpv_hub": true,
+     "fc2e_f_pvroof_hub": true,
+     "fc2e_f_pvcan_hub": true,
+     "fc2e_f_pvfac_hub": true,
+     "fc2e_f_grid_hub": true,
+     "fc2e_f_hub_grid": true,
+     "fc2e_f_hub_bess": true,
+     "fc2e_f_bess_hub": true,
+     "fc2e_f_hub_res": true,
+     "fc2e_f_hub_com": true,
+     "fc2e_f_hub_dcp": true,
+     "fc2e_f_hub_dhw": true,
+     "fc2e_f_hub_util": true,
+     "fc2e_f_hub_mob": true,
+     "fc2e_f_hub_realm": true,
+     "fc2e_f_res_dcp": true,
+     "fc2e_f_com_dcp": true,
+     "fc2e_f_res_tes": true,
+     "fc2e_f_com_tes": true,
+     "fc2e_f_tes_dcp": true,
+     "fc2e_f_dcp_dhw": true,
+     "fc2e_f_dhw_res": true,
+     "fc2e_f_dhw_com": true
+    },
+    "boundarySystemDefinition": {
+     "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "fc2e-platform",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platform (6.3 ha)",
+    "displayName": "City platform",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-wind",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Offshore wind turbines (2 x 4 MW)",
+    "displayName": "Offshore wind 2x4 MW",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-fpv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Moored floating PV field (8 MWp)",
+    "displayName": "Floating PV field 8 MWp",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-pvroof",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop PV arrays",
+    "displayName": "Rooftop PV",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-pvcan",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "PV shade canopies over decks",
+    "displayName": "PV deck canopies",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-pvfac",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Facade building-integrated PV",
+    "displayName": "Facade BIPV",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-hub",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Platform main substation and microgrid",
+    "displayName": "Microgrid substation",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-bess",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Battery energy storage system (60 MWh)",
+    "displayName": "Battery 60 MWh",
+    "system": "energy",
+    "stock": {
+     "fc2e_s_bess_energy": {
+      "quantityName": "Electrical energy stored in battery",
+      "displayName": "Battery charge",
+      "opening": 30.0,
+      "closing": 30.0,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2e-grid",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland grid substation via 15 MW submarine cable",
+    "displayName": "Mainland grid substation",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-dcp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Seawater district cooling plant",
+    "displayName": "Seawater cooling plant",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-tes",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Chilled-water storage tank (10,000 m3)",
+    "displayName": "Chilled-water tank",
+    "system": "energy",
+    "stock": {
+     "fc2e_s_tes_heat": {
+      "quantityName": "Heat content of tank water above 5 C datum",
+      "displayName": "Tank heat content",
+      "opening": 46.5,
+      "closing": 46.5,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2e-dhw",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Hot-water heat pump plant",
+    "displayName": "Hot-water heat pumps",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-res",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Residential buildings (360,000 m2)",
+    "displayName": "Residential buildings",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-com",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Commercial and civic buildings (96,000 m2)",
+    "displayName": "Commercial & civic bldgs",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-util",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Water and resource-recovery plants",
+    "displayName": "Water & resource plants",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-mob",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Ferry terminal and e-mobility chargers",
+    "displayName": "Ferry & e-mobility chargers",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2e-realm",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Public realm and marine systems",
+    "displayName": "Public realm & marine",
+    "system": "energy"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "fc2e-bounded-platform",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-pvroof",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-pvroof",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-pvcan",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-pvcan",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-pvfac",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-pvfac",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-hub",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-hub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-bess",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-bess",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-dcp",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-dcp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-tes",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-tes",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-dhw",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-dhw",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-res",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-res",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-com",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-com",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-util",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-util",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-mob",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-mob",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-contains-platform-realm",
+    "$sourceId": "fc2e-platform",
+    "$targetId": "fc2e-realm",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2e-flow-wind-hub-energy",
+    "$sourceId": "fc2e-wind",
+    "$targetId": "fc2e-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Offshore wind turbines (2 x 4 MW) to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_wind_hub": {
+      "quantityName": "Electricity from offshore wind",
+      "displayName": "Wind electricity",
+      "value": 24724.224,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-fpv-hub-energy",
+    "$sourceId": "fc2e-fpv",
+    "$targetId": "fc2e-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Moored floating PV field (8 MWp) to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_fpv_hub": {
+      "quantityName": "Electricity from floating PV",
+      "displayName": "Floating PV electricity",
+      "value": 10244.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-pvroof-hub-energy",
+    "$sourceId": "fc2e-pvroof",
+    "$targetId": "fc2e-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop PV arrays to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_pvroof_hub": {
+      "quantityName": "Electricity from rooftop PV",
+      "displayName": "Rooftop PV electricity",
+      "value": 5348.581875,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-pvcan-hub-energy",
+    "$sourceId": "fc2e-pvcan",
+    "$targetId": "fc2e-hub",
+    "$relationshipName": "flowsTo",
+    "name": "PV shade canopies over decks to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_pvcan_hub": {
+      "quantityName": "Electricity from PV canopies",
+      "displayName": "Canopy PV electricity",
+      "value": 2765.07,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-pvfac-hub-energy",
+    "$sourceId": "fc2e-pvfac",
+    "$targetId": "fc2e-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Facade building-integrated PV to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_pvfac_hub": {
+      "quantityName": "Electricity from facade BIPV",
+      "displayName": "Facade PV electricity",
+      "value": 2100.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-grid-hub-energy",
+    "$sourceId": "fc2e-grid",
+    "$targetId": "fc2e-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland grid substation via 15 MW submarine cable to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_grid_hub": {
+      "quantityName": "Electricity imported from mainland grid",
+      "displayName": "Grid import",
+      "value": 6815.523803664101,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-hub-grid-energy",
+    "$sourceId": "fc2e-hub",
+    "$targetId": "fc2e-grid",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Mainland grid substation via 15 MW submarine cable (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_hub_grid": {
+      "quantityName": "Electricity exported to mainland grid",
+      "displayName": "Grid export",
+      "value": 14691.214268734822,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-hub-bess-energy",
+    "$sourceId": "fc2e-hub",
+    "$targetId": "fc2e-bess",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Battery energy storage system (60 MWh) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_hub_bess": {
+      "quantityName": "Electricity charging battery",
+      "displayName": "Battery charging",
+      "value": 5356.272868628662,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-bess-hub-energy",
+    "$sourceId": "fc2e-bess",
+    "$targetId": "fc2e-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Battery energy storage system (60 MWh) to Platform main substation and microgrid (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_bess_hub": {
+      "quantityName": "Electricity discharged from battery",
+      "displayName": "Battery discharge",
+      "value": 4713.5201243932215,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-hub-res-energy",
+    "$sourceId": "fc2e-hub",
+    "$targetId": "fc2e-res",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Residential buildings (360,000 m2) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_hub_res": {
+      "quantityName": "Electricity to residential buildings",
+      "displayName": "Residential electricity",
+      "value": 15120.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-hub-com-energy",
+    "$sourceId": "fc2e-hub",
+    "$targetId": "fc2e-com",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Commercial and civic buildings (96,000 m2) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_hub_com": {
+      "quantityName": "Electricity to commercial and civic buildings",
+      "displayName": "Commercial electricity",
+      "value": 7680.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-hub-dcp-energy",
+    "$sourceId": "fc2e-hub",
+    "$targetId": "fc2e-dcp",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Seawater district cooling plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_hub_dcp": {
+      "quantityName": "Electricity to chillers and seawater pumps",
+      "displayName": "Chiller electricity",
+      "value": 6339.101538461539,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-hub-dhw-energy",
+    "$sourceId": "fc2e-hub",
+    "$targetId": "fc2e-dhw",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Hot-water heat pump plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_hub_dhw": {
+      "quantityName": "Electricity to hot-water heat pumps",
+      "displayName": "Heat-pump electricity",
+      "value": 1724.3961352657007,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-hub-util-energy",
+    "$sourceId": "fc2e-hub",
+    "$targetId": "fc2e-util",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Water and resource-recovery plants (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_hub_util": {
+      "quantityName": "Electricity to water and resource plants",
+      "displayName": "Utility plant electricity",
+      "value": 2400.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-hub-mob-energy",
+    "$sourceId": "fc2e-hub",
+    "$targetId": "fc2e-mob",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Ferry terminal and e-mobility chargers (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_hub_mob": {
+      "quantityName": "Electricity to ferry and vehicle chargers",
+      "displayName": "Charging electricity",
+      "value": 1500.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-hub-realm-energy",
+    "$sourceId": "fc2e-hub",
+    "$targetId": "fc2e-realm",
+    "$relationshipName": "flowsTo",
+    "name": "Platform main substation and microgrid to Public realm and marine systems (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_hub_realm": {
+      "quantityName": "Electricity to public realm and marine systems",
+      "displayName": "Public realm electricity",
+      "value": 600.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-res-dcp-energy",
+    "$sourceId": "fc2e-res",
+    "$targetId": "fc2e-dcp",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2) to Seawater district cooling plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_res_dcp": {
+      "quantityName": "Heat removed from residential buildings by chilled water",
+      "displayName": "Residential cooling heat",
+      "value": 23040.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-com-dcp-energy",
+    "$sourceId": "fc2e-com",
+    "$targetId": "fc2e-dcp",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Seawater district cooling plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_com_dcp": {
+      "quantityName": "Heat removed from commercial buildings by chilled water",
+      "displayName": "Commercial cooling heat",
+      "value": 9792.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-res-tes-energy",
+    "$sourceId": "fc2e-res",
+    "$targetId": "fc2e-tes",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (360,000 m2) to Chilled-water storage tank (10,000 m3) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_res_tes": {
+      "quantityName": "Residential heat absorbed by chilled-water tank",
+      "displayName": "Res. heat to tank",
+      "value": 5760.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-com-tes-energy",
+    "$sourceId": "fc2e-com",
+    "$targetId": "fc2e-tes",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (96,000 m2) to Chilled-water storage tank (10,000 m3) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_com_tes": {
+      "quantityName": "Commercial heat absorbed by chilled-water tank",
+      "displayName": "Com. heat to tank",
+      "value": 2448.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-tes-dcp-energy",
+    "$sourceId": "fc2e-tes",
+    "$targetId": "fc2e-dcp",
+    "$relationshipName": "flowsTo",
+    "name": "Chilled-water storage tank (10,000 m3) to Seawater district cooling plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_tes_dcp": {
+      "quantityName": "Heat extracted from tank when chillers recharge it",
+      "displayName": "Tank recharge heat",
+      "value": 8372.16,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-dcp-dhw-energy",
+    "$sourceId": "fc2e-dcp",
+    "$targetId": "fc2e-dhw",
+    "$relationshipName": "flowsTo",
+    "name": "Seawater district cooling plant to Hot-water heat pump plant (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_dcp_dhw": {
+      "quantityName": "Condenser heat recovered for hot water",
+      "displayName": "Recovered condenser heat",
+      "value": 6035.386473429952,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-dhw-res-energy",
+    "$sourceId": "fc2e-dhw",
+    "$targetId": "fc2e-res",
+    "$relationshipName": "flowsTo",
+    "name": "Hot-water heat pump plant to Residential buildings (360,000 m2) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_dhw_res": {
+      "quantityName": "Hot-water heat delivered to residential buildings",
+      "displayName": "Residential hot water",
+      "value": 6200.000000000001,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-flow-dhw-com-energy",
+    "$sourceId": "fc2e-dhw",
+    "$targetId": "fc2e-com",
+    "$relationshipName": "flowsTo",
+    "name": "Hot-water heat pump plant to Commercial and civic buildings (96,000 m2) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2e_f_dhw_com": {
+      "quantityName": "Hot-water heat delivered to commercial buildings",
+      "displayName": "Commercial hot water",
+      "value": 939.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2e-x-pvroof_sun",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-pvroof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on rooftop PV modules",
+    "displayName": "Solar irradiation",
+    "value": 30405.375,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-pvroof_loss",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-pvroof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Reflected light and heat from rooftop PV",
+    "displayName": "PV heat and reflection",
+    "value": 25056.793125,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-pvcan_sun",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-pvcan",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on PV canopies modules",
+    "displayName": "Solar irradiation",
+    "value": 17151.75,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-pvcan_loss",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-pvcan",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Reflected light and heat from PV canopies",
+    "displayName": "PV heat and reflection",
+    "value": 14386.68,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-pvfac_sun",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-pvfac",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on facade PV modules",
+    "displayName": "Solar irradiation",
+    "value": 18150.000000000004,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-pvfac_loss",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-pvfac",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Reflected light and heat from facade PV",
+    "displayName": "PV heat and reflection",
+    "value": 16050.000000000004,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-hub_loss",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-hub",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Conversion and distribution losses as heat",
+    "displayName": "Substation losses",
+    "value": 1299.9349919666026,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-bess_loss",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-bess",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Battery round-trip losses as heat",
+    "displayName": "Battery losses",
+    "value": 642.7527442354403,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-tes_gain",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-tes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Heat gain through tank walls",
+    "displayName": "Tank heat gain",
+    "value": 164.16,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-dcp_sea",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-dcp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Heat rejected to seawater by chiller condensers",
+    "displayName": "Heat to seawater",
+    "value": 41507.87506503159,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-dhw_loss",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-dhw",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Hot-water loop heat loss",
+    "displayName": "Hot-water loop loss",
+    "value": 620.782608695652,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-res_gain",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar, envelope, ventilation and occupant heat gains to residential buildings",
+    "displayName": "Ambient + occupant gains",
+    "value": 15948.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-res_loss",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Heat leaving residential buildings in drain water and exhaust air",
+    "displayName": "Drain and exhaust heat",
+    "value": 8468.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-com_gain",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar, envelope, ventilation and occupant heat gains to commercial buildings",
+    "displayName": "Ambient + occupant gains",
+    "value": 5712.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-com_loss",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Heat leaving commercial buildings in drain water and exhaust air",
+    "displayName": "Drain and exhaust heat",
+    "value": 2091.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-util_out",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-util",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity dissipated as heat and work at the end use",
+    "displayName": "End-use dissipation",
+    "value": 2400.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-mob_out",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-mob",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity dissipated as heat and work at the end use",
+    "displayName": "End-use dissipation",
+    "value": 1500.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "fc2e-x-realm_out",
+    "$sourceId": "fc2e-boundary",
+    "$targetId": "fc2e-realm",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Electricity dissipated as heat and work at the end use",
+    "displayName": "End-use dissipation",
+    "value": 600.0,
+    "unit": "MWh/year"
+   }
+  ]
+ }
+}

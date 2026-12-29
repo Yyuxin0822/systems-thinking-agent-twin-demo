@@ -1,0 +1,1495 @@
+{
+ "design": "Floating city - net-positive energy system",
+ "idPrefix": "fc2e",
+ "boundary": {
+  "id": "fc2e-boundary",
+  "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+  "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+  "requestedSystems": {
+   "energy": {
+    "flowUnit": "MWh/year",
+    "stockUnit": "MWh",
+    "flowToStockFactor": 1.0
+   }
+  }
+ },
+ "systemUnits": {},
+ "closureGroups": [
+  {
+   "group": "energy",
+   "factorsToCommonUnit": {
+    "energy": 1.0
+   }
+  }
+ ],
+ "assets": {
+  "fc2e-platform": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "The site: modular floating deck and hull. Container only; no stocks or flows attached."
+  },
+  "fc2e-wind": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Two fixed-bottom turbines 1.5 km from the platform on the city sea lease, cabled to the platform substation. Upstream wind resource not modelled."
+  },
+  "fc2e-fpv": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "About 6.2 ha of floating PV rafts moored in the lee of the platform, cabled to the substation."
+  },
+  "fc2e-pvroof": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "18,428 m2 of modules on 65 % of roofs (3.96 MWp)."
+  },
+  "fc2e-pvcan": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "10,395 m2 of PV canopies over promenades and courts (2.08 MWp)."
+  },
+  "fc2e-pvfac": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "20,000 m2 of facade and balustrade PV (3.0 MWp)."
+  },
+  "fc2e-hub": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Main switchgear, converters and energy-management system that connect all sources, storage, loads and the mainland cable."
+  },
+  "fc2e-bess": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "LFP battery rooms in the podium, 60 MWh / 15 MW."
+  },
+  "fc2e-grid": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Mainland utility substation; receives the city surplus and supplies it during low wind/sun."
+  },
+  "fc2e-dcp": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Heat-recovery chillers with seawater condensers and chilled-water network; removes heat from buildings and rejects it to the sea."
+  },
+  "fc2e-tes": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Stratified chilled-water tank inside the hull; shifts 20 % of cooling to hours of surplus generation."
+  },
+  "fc2e-dhw": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Heat pumps that lift chiller condenser heat to 60 C for the hot-water loop."
+  },
+  "fc2e-res": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Homes for 12,000 people: appliances, lighting, ventilation, induction cooking; cooled by chilled water; hot water from the loop."
+  },
+  "fc2e-com": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Shops, offices, schools, clinic, community buildings."
+  },
+  "fc2e-util": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Electric loads of the water, wastewater and waste plants (placeholder allowance; designed in their own models)."
+  },
+  "fc2e-mob": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Shore chargers for electric ferries and service craft, plus vehicle and micromobility charging."
+  },
+  "fc2e-realm": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Street lighting, lifts in public areas, ballast pumps, mooring winches, navigation lights."
+  }
+ },
+ "assumptions": [
+  {
+   "id": "A1",
+   "text": "Platform area (given)",
+   "value": 63000.0,
+   "unit": "m2",
+   "basis": "prompt"
+  },
+  {
+   "id": "A2",
+   "text": "Population (given)",
+   "value": 12000,
+   "unit": "people",
+   "basis": "prompt"
+  },
+  {
+   "id": "A3",
+   "text": "Setting: sheltered subtropical coastal bay, 2 km from mainland port, 25-30 m water depth",
+   "value": null,
+   "unit": "",
+   "basis": "assumed - no site given"
+  },
+  {
+   "id": "A4",
+   "text": "Global horizontal irradiation",
+   "value": 1650.0,
+   "unit": "kWh/m2/yr",
+   "basis": "assumed subtropical coastal value"
+  },
+  {
+   "id": "A5",
+   "text": "Residential floor area (30 m2/person)",
+   "value": 360000.0,
+   "unit": "m2",
+   "basis": "assumed compact dwellings"
+  },
+  {
+   "id": "A6",
+   "text": "Commercial + civic floor area (8 m2/person)",
+   "value": 96000.0,
+   "unit": "m2",
+   "basis": "assumed"
+  },
+  {
+   "id": "A7",
+   "text": "Roof area (45 % building coverage)",
+   "value": 28350.0,
+   "unit": "m2",
+   "basis": "assumed built form"
+  },
+  {
+   "id": "A8",
+   "text": "Residential electricity excl. cooling and hot water (efficient all-electric)",
+   "value": 42.0,
+   "unit": "kWh/m2/yr",
+   "basis": "assumed; efficient-appliance, LED, induction-cooking dwellings"
+  },
+  {
+   "id": "A9",
+   "text": "Commercial/civic electricity excl. cooling and hot water",
+   "value": 80.0,
+   "unit": "kWh/m2/yr",
+   "basis": "assumed; efficient mixed retail/office/school"
+  },
+  {
+   "id": "A10",
+   "text": "Residential cooling + dehumidification load (thermal)",
+   "value": 80.0,
+   "unit": "kWh_th/m2/yr",
+   "basis": "assumed subtropical, shaded high-performance envelope"
+  },
+  {
+   "id": "A11",
+   "text": "Commercial/civic cooling load (thermal)",
+   "value": 127.5,
+   "unit": "kWh_th/m2/yr",
+   "basis": "assumed"
+  },
+  {
+   "id": "A12",
+   "text": "Residential hot water heat at the tap",
+   "value": 516.6666666666667,
+   "unit": "kWh_th/person/yr",
+   "basis": "about 40 L/person/day heated by 30 K"
+  },
+  {
+   "id": "A13",
+   "text": "Commercial/civic hot water heat",
+   "value": 939.0,
+   "unit": "MWh_th/yr",
+   "basis": "assumed 15 % of residential"
+  },
+  {
+   "id": "A14",
+   "text": "Seawater-cooled chiller plant seasonal COP incl. pumps",
+   "value": 6.5,
+   "unit": "-",
+   "basis": "assumed; typical for seawater condensers at 18-29 C"
+  },
+  {
+   "id": "A15",
+   "text": "Hot-water heat pump COP (source: chiller condenser loop)",
+   "value": 4.5,
+   "unit": "-",
+   "basis": "assumed"
+  },
+  {
+   "id": "A16",
+   "text": "Hot-water distribution loss",
+   "value": 0.08,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A17",
+   "text": "Share of cooling heat routed through chilled-water tank (load shifting)",
+   "value": 0.2,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A18",
+   "text": "Water and resource-recovery plants (placeholder for separately designed systems)",
+   "value": 2400.0,
+   "unit": "MWh/yr",
+   "basis": "allowance about 200 kWh/person/yr; replaced by modelled loads in the integrated design"
+  },
+  {
+   "id": "A19",
+   "text": "E-mobility: electric ferries, service vehicles, micromobility charging",
+   "value": 1500.0,
+   "unit": "MWh/yr",
+   "basis": "assumed 125 kWh/person/yr"
+  },
+  {
+   "id": "A20",
+   "text": "Public realm and marine systems (lighting, lifts, ballast and mooring)",
+   "value": 600.0,
+   "unit": "MWh/yr",
+   "basis": "assumed 50 kWh/person/yr"
+  },
+  {
+   "id": "A21",
+   "text": "Share of building electricity that leaves as exhaust/outdoor heat rather than cooling load",
+   "value": 0.15,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A22",
+   "text": "Rooftop PV module area (65 % of roofs)",
+   "value": 18427.5,
+   "unit": "m2",
+   "basis": "assumed after plant, access and skylights"
+  },
+  {
+   "id": "A23",
+   "text": "PV canopy module area over decks and promenades (30 % of open deck)",
+   "value": 10395.0,
+   "unit": "m2",
+   "basis": "assumed; doubles as shade"
+  },
+  {
+   "id": "A24",
+   "text": "Facade BIPV area (upper south/east/west facades and balustrades)",
+   "value": 20000.0,
+   "unit": "m2",
+   "basis": "assumed about 10 % of facade area"
+  },
+  {
+   "id": "A25",
+   "text": "Rooftop module power density",
+   "value": 0.215,
+   "unit": "kWp/m2",
+   "basis": "assumed 21.5 % modules"
+  },
+  {
+   "id": "A26",
+   "text": "Rooftop PV specific yield (GHI x performance ratio 0.82)",
+   "value": 1350.0,
+   "unit": "kWh/kWp/yr",
+   "basis": "calculated from A4, marine soiling/temperature derate"
+  },
+  {
+   "id": "A27",
+   "text": "Canopy PV specific yield",
+   "value": 1330.0,
+   "unit": "kWh/kWp/yr",
+   "basis": "assumed, partial shading"
+  },
+  {
+   "id": "A28",
+   "text": "Facade BIPV specific yield",
+   "value": 700.0,
+   "unit": "kWh/kWp/yr",
+   "basis": "assumed, vertical orientation"
+  },
+  {
+   "id": "A29",
+   "text": "Mean irradiation on PV facades (55 % of GHI)",
+   "value": 907.5000000000001,
+   "unit": "kWh/m2/yr",
+   "basis": "assumed mixed orientations"
+  },
+  {
+   "id": "A30",
+   "text": "Floating PV field moored beside the platform (off-platform, city-operated)",
+   "value": 8.0,
+   "unit": "MWp",
+   "basis": "design choice; about 6.2 ha of water at 1.3 MWp/ha"
+  },
+  {
+   "id": "A31",
+   "text": "Floating PV specific yield",
+   "value": 1300.0,
+   "unit": "kWh/kWp/yr",
+   "basis": "assumed, wave-tilt and salt derate"
+  },
+  {
+   "id": "A32",
+   "text": "Offshore wind: 2 turbines x 4 MW, 1.5 km from platform (off-platform, city-operated)",
+   "value": 8.0,
+   "unit": "MW",
+   "basis": "design choice"
+  },
+  {
+   "id": "A33",
+   "text": "Wind capacity factor at 7.2 m/s mean hub-height wind, low-wind rotor",
+   "value": 0.36,
+   "unit": "fraction",
+   "basis": "assumed; not based on a site wind study"
+  },
+  {
+   "id": "A34",
+   "text": "Export cable losses: floating PV 1.5 %, wind 2 %",
+   "value": null,
+   "unit": "",
+   "basis": "assumed"
+  },
+  {
+   "id": "A35",
+   "text": "Microgrid conversion and distribution loss (of energy entering the main substation)",
+   "value": 0.025,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A36",
+   "text": "Battery energy storage (LFP), 60 MWh / 15 MW, round-trip efficiency 88 %",
+   "value": 60.0,
+   "unit": "MWh",
+   "basis": "design choice after revision (30 MWh gave 79 % import-free load); about 15 h of mean load"
+  },
+  {
+   "id": "A37",
+   "text": "Chilled-water tank 10,000 m3 in the hull, 8 K swing",
+   "value": 93.02222222222223,
+   "unit": "MWh_th",
+   "basis": "calculated"
+  },
+  {
+   "id": "A38",
+   "text": "Indicative capital costs: PV 1.1, floating PV 1.3, offshore wind 3.8 M$/MW; battery 0.30 M$/MWh; district cooling 25 M$; cable 5 M$",
+   "value": null,
+   "unit": "M$",
+   "basis": "order-of-magnitude assumptions, not quotes"
+  },
+  {
+   "id": "A39",
+   "text": "Mainland grid emission factor for avoided-emission estimate",
+   "value": 0.5,
+   "unit": "tCO2/MWh",
+   "basis": "assumed"
+  }
+ ],
+ "stocks": {
+  "fc2e_s_bess_energy": {
+   "asset": "fc2e-bess",
+   "system": "energy",
+   "quantityName": "Electrical energy stored in battery",
+   "opening": 30.0,
+   "closing": 30.0,
+   "unit": "MWh",
+   "capacity": "60 MWh",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Dispatch starts and ends at 50 % state of charge"
+  },
+  "fc2e_s_tes_heat": {
+   "asset": "fc2e-tes",
+   "system": "energy",
+   "quantityName": "Heat content of tank water above 5 C datum",
+   "opening": 46.5,
+   "closing": 46.5,
+   "unit": "MWh",
+   "capacity": "93 MWh_th",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Half-charged at start and end of year; heat from buildings raises it, chillers lower it"
+  }
+ },
+ "flows": {
+  "fc2e_f_wind_hub": {
+   "source": "fc2e-wind",
+   "target": "fc2e-hub",
+   "system": "energy",
+   "quantityName": "Electricity from offshore wind",
+   "value": 24724.224,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A32 x 8760 x A33 less cable loss"
+  },
+  "fc2e_f_fpv_hub": {
+   "source": "fc2e-fpv",
+   "target": "fc2e-hub",
+   "system": "energy",
+   "quantityName": "Electricity from floating PV",
+   "value": 10244.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A30 x A31 less cable loss"
+  },
+  "fc2e_f_pvroof_hub": {
+   "source": "fc2e-pvroof",
+   "target": "fc2e-hub",
+   "system": "energy",
+   "quantityName": "Electricity from rooftop PV",
+   "value": 5348.581875,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A22 x A25 x A26"
+  },
+  "fc2e_f_pvcan_hub": {
+   "source": "fc2e-pvcan",
+   "target": "fc2e-hub",
+   "system": "energy",
+   "quantityName": "Electricity from PV canopies",
+   "value": 2765.07,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A23 x 0.20 x A27"
+  },
+  "fc2e_f_pvfac_hub": {
+   "source": "fc2e-pvfac",
+   "target": "fc2e-hub",
+   "system": "energy",
+   "quantityName": "Electricity from facade BIPV",
+   "value": 2100.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A24 x 0.15 x A28"
+  },
+  "fc2e_f_grid_hub": {
+   "source": "fc2e-grid",
+   "target": "fc2e-hub",
+   "system": "energy",
+   "quantityName": "Electricity imported from mainland grid",
+   "value": 6815.523803664101,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "synthetic hourly dispatch"
+  },
+  "fc2e_f_hub_grid": {
+   "source": "fc2e-hub",
+   "target": "fc2e-grid",
+   "system": "energy",
+   "quantityName": "Electricity exported to mainland grid",
+   "value": 14691.214268734822,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "synthetic hourly dispatch"
+  },
+  "fc2e_f_hub_bess": {
+   "source": "fc2e-hub",
+   "target": "fc2e-bess",
+   "system": "energy",
+   "quantityName": "Electricity charging battery",
+   "value": 5356.272868628662,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "synthetic hourly dispatch"
+  },
+  "fc2e_f_bess_hub": {
+   "source": "fc2e-bess",
+   "target": "fc2e-hub",
+   "system": "energy",
+   "quantityName": "Electricity discharged from battery",
+   "value": 4713.5201243932215,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "synthetic hourly dispatch"
+  },
+  "fc2e_f_hub_res": {
+   "source": "fc2e-hub",
+   "target": "fc2e-res",
+   "system": "energy",
+   "quantityName": "Electricity to residential buildings",
+   "value": 15120.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5 x A8"
+  },
+  "fc2e_f_hub_com": {
+   "source": "fc2e-hub",
+   "target": "fc2e-com",
+   "system": "energy",
+   "quantityName": "Electricity to commercial and civic buildings",
+   "value": 7680.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A6 x A9"
+  },
+  "fc2e_f_hub_dcp": {
+   "source": "fc2e-hub",
+   "target": "fc2e-dcp",
+   "system": "energy",
+   "quantityName": "Electricity to chillers and seawater pumps",
+   "value": 6339.101538461539,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "heat removed / A14"
+  },
+  "fc2e_f_hub_dhw": {
+   "source": "fc2e-hub",
+   "target": "fc2e-dhw",
+   "system": "energy",
+   "quantityName": "Electricity to hot-water heat pumps",
+   "value": 1724.3961352657007,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hot water produced / A15"
+  },
+  "fc2e_f_hub_util": {
+   "source": "fc2e-hub",
+   "target": "fc2e-util",
+   "system": "energy",
+   "quantityName": "Electricity to water and resource plants",
+   "value": 2400.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A18"
+  },
+  "fc2e_f_hub_mob": {
+   "source": "fc2e-hub",
+   "target": "fc2e-mob",
+   "system": "energy",
+   "quantityName": "Electricity to ferry and vehicle chargers",
+   "value": 1500.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A19"
+  },
+  "fc2e_f_hub_realm": {
+   "source": "fc2e-hub",
+   "target": "fc2e-realm",
+   "system": "energy",
+   "quantityName": "Electricity to public realm and marine systems",
+   "value": 600.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A20"
+  },
+  "fc2e_f_res_dcp": {
+   "source": "fc2e-res",
+   "target": "fc2e-dcp",
+   "system": "energy",
+   "quantityName": "Heat removed from residential buildings by chilled water",
+   "value": 23040.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5 x A10 x (1 - A17)"
+  },
+  "fc2e_f_com_dcp": {
+   "source": "fc2e-com",
+   "target": "fc2e-dcp",
+   "system": "energy",
+   "quantityName": "Heat removed from commercial buildings by chilled water",
+   "value": 9792.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A6 x A11 x (1 - A17)"
+  },
+  "fc2e_f_res_tes": {
+   "source": "fc2e-res",
+   "target": "fc2e-tes",
+   "system": "energy",
+   "quantityName": "Residential heat absorbed by chilled-water tank",
+   "value": 5760.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A17 share"
+  },
+  "fc2e_f_com_tes": {
+   "source": "fc2e-com",
+   "target": "fc2e-tes",
+   "system": "energy",
+   "quantityName": "Commercial heat absorbed by chilled-water tank",
+   "value": 2448.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A17 share"
+  },
+  "fc2e_f_tes_dcp": {
+   "source": "fc2e-tes",
+   "target": "fc2e-dcp",
+   "system": "energy",
+   "quantityName": "Heat extracted from tank when chillers recharge it",
+   "value": 8372.16,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "tank inflows + heat gain"
+  },
+  "fc2e_f_dcp_dhw": {
+   "source": "fc2e-dcp",
+   "target": "fc2e-dhw",
+   "system": "energy",
+   "quantityName": "Condenser heat recovered for hot water",
+   "value": 6035.386473429952,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hot water produced - heat-pump electricity"
+  },
+  "fc2e_f_dhw_res": {
+   "source": "fc2e-dhw",
+   "target": "fc2e-res",
+   "system": "energy",
+   "quantityName": "Hot-water heat delivered to residential buildings",
+   "value": 6200.000000000001,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A12 x population"
+  },
+  "fc2e_f_dhw_com": {
+   "source": "fc2e-dhw",
+   "target": "fc2e-com",
+   "system": "energy",
+   "quantityName": "Hot-water heat delivered to commercial buildings",
+   "value": 939.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A13"
+  }
+ },
+ "boundaryExchanges": {
+  "fc2e-x-pvroof_sun": {
+   "asset": "fc2e-pvroof",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar irradiation on rooftop PV modules",
+   "value": 30405.375,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "module area x plane irradiation"
+  },
+  "fc2e-x-pvroof_loss": {
+   "asset": "fc2e-pvroof",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Reflected light and heat from rooftop PV",
+   "value": 25056.793125,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "irradiation - electricity"
+  },
+  "fc2e-x-pvcan_sun": {
+   "asset": "fc2e-pvcan",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar irradiation on PV canopies modules",
+   "value": 17151.75,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "module area x plane irradiation"
+  },
+  "fc2e-x-pvcan_loss": {
+   "asset": "fc2e-pvcan",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Reflected light and heat from PV canopies",
+   "value": 14386.68,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "irradiation - electricity"
+  },
+  "fc2e-x-pvfac_sun": {
+   "asset": "fc2e-pvfac",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar irradiation on facade PV modules",
+   "value": 18150.000000000004,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "module area x plane irradiation"
+  },
+  "fc2e-x-pvfac_loss": {
+   "asset": "fc2e-pvfac",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Reflected light and heat from facade PV",
+   "value": 16050.000000000004,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "irradiation - electricity"
+  },
+  "fc2e-x-hub_loss": {
+   "asset": "fc2e-hub",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Conversion and distribution losses as heat",
+   "value": 1299.9349919666026,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "A35 x (generation + import)"
+  },
+  "fc2e-x-bess_loss": {
+   "asset": "fc2e-bess",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Battery round-trip losses as heat",
+   "value": 642.7527442354403,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "simulated (synthetic profiles)",
+   "basis": "charge - discharge"
+  },
+  "fc2e-x-tes_gain": {
+   "asset": "fc2e-tes",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Heat gain through tank walls",
+   "value": 164.16,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "2 % of tank throughput"
+  },
+  "fc2e-x-dcp_sea": {
+   "asset": "fc2e-dcp",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Heat rejected to seawater by chiller condensers",
+   "value": 41507.87506503159,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "heat removed + chiller electricity - recovered heat"
+  },
+  "fc2e-x-dhw_loss": {
+   "asset": "fc2e-dhw",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Hot-water loop heat loss",
+   "value": 620.782608695652,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "A16"
+  },
+  "fc2e-x-res_gain": {
+   "asset": "fc2e-res",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar, envelope, ventilation and occupant heat gains to residential buildings",
+   "value": 15948.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "cooling load + losses - electricity - hot water; not independently simulated"
+  },
+  "fc2e-x-res_loss": {
+   "asset": "fc2e-res",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Heat leaving residential buildings in drain water and exhaust air",
+   "value": 8468.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "hot-water heat + A21 x electricity"
+  },
+  "fc2e-x-com_gain": {
+   "asset": "fc2e-com",
+   "direction": "inflow",
+   "system": "energy",
+   "quantityName": "Solar, envelope, ventilation and occupant heat gains to commercial buildings",
+   "value": 5712.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "cooling load + losses - electricity - hot water; not independently simulated"
+  },
+  "fc2e-x-com_loss": {
+   "asset": "fc2e-com",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Heat leaving commercial buildings in drain water and exhaust air",
+   "value": 2091.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "assumption",
+   "basis": "hot-water heat + A21 x electricity"
+  },
+  "fc2e-x-util_out": {
+   "asset": "fc2e-util",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity dissipated as heat and work at the end use",
+   "value": 2400.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals electricity supplied"
+  },
+  "fc2e-x-mob_out": {
+   "asset": "fc2e-mob",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity dissipated as heat and work at the end use",
+   "value": 1500.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals electricity supplied"
+  },
+  "fc2e-x-realm_out": {
+   "asset": "fc2e-realm",
+   "direction": "outflow",
+   "system": "energy",
+   "quantityName": "Electricity dissipated as heat and work at the end use",
+   "value": 600.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals electricity supplied"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "U1",
+   "asset": "fc2e-wind",
+   "direction": "inflow",
+   "system": "energy",
+   "quantity": "Kinetic wind energy intercepted by rotors",
+   "unit": "MWh/year",
+   "reason": "Asset is outside the boundary; upstream resource not quantified (no site wind data)."
+  },
+  {
+   "id": "U2",
+   "asset": "fc2e-fpv",
+   "direction": "inflow",
+   "system": "energy",
+   "quantity": "Solar irradiation on floating PV field",
+   "unit": "MWh/year",
+   "reason": "Asset is outside the boundary; boundary exchanges attach only to on-platform assets."
+  },
+  {
+   "id": "U3",
+   "asset": "fc2e-dcp",
+   "direction": "inflow",
+   "system": "energy",
+   "quantity": "Seawater pumping head and intake fouling energy penalty",
+   "unit": "MWh/year",
+   "reason": "Included in the assumed plant COP; not separately quantified."
+  }
+ ],
+ "schemaLimitations": [
+  "Capacities (MWp, MW, MWh), efficiencies and evidence types have no field in the Twin/flow schema; they are recorded in ledger.json keyed by stock, flow or exchange ID.",
+  "boundaryExchange can only target on-platform assets, so resource inflows to off-platform generators cannot be recorded in the graph (see unresolved U1, U2).",
+  "Hourly time series cannot be expressed in the annual flow map; the dispatch summary is in calculations.md and ledger.json."
+ ],
+ "kpis": [
+  {
+   "id": "E1",
+   "name": "Net-positive ratio: dedicated renewable energy delivered / total city consumption incl. losses (city account)",
+   "value": 1.211,
+   "target": ">= 1.10",
+   "unit": "-",
+   "status": "PASS",
+   "note": "City account = platform + city-operated floating PV and wind outside the boundary"
+  },
+  {
+   "id": "E2",
+   "name": "Net annual electricity export to mainland (export - import)",
+   "value": 7875.690465070721,
+   "target": "> 0",
+   "unit": "MWh/yr",
+   "status": "PASS",
+   "note": "Boundary-level result; both cable flows are in the graph"
+  },
+  {
+   "id": "E3",
+   "name": "Platform-only renewable share (on-platform PV / consumption)",
+   "value": 27.4,
+   "target": "report",
+   "unit": "%",
+   "status": "REPORTED",
+   "note": "Net-positive is not achievable inside 6.3 ha: full solar resource on the deck is 104 GWh/yr before conversion"
+  },
+  {
+   "id": "E4",
+   "name": "Final electricity per person",
+   "value": 2.95,
+   "target": "<= 3.2",
+   "unit": "MWh/person/yr",
+   "status": "PASS",
+   "note": "All-electric, no on-platform combustion"
+  },
+  {
+   "id": "E5",
+   "name": "Share of load met without grid import (synthetic hourly dispatch)",
+   "value": 81.2,
+   "target": ">= 80",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Target = cable supplies no more than 20 % of load. Indicative only: synthetic weather"
+  },
+  {
+   "id": "E6",
+   "name": "Battery autonomy for critical loads (25 % of mean load)",
+   "value": 53.5,
+   "target": ">= 24",
+   "unit": "h",
+   "status": "PASS",
+   "note": "Islanded operation if the cable fails with no wind or sun"
+  },
+  {
+   "id": "E7",
+   "name": "Peak grid exchange vs 15 MW cable rating",
+   "value": 14.5,
+   "target": "<= 15",
+   "unit": "MW",
+   "status": "PASS",
+   "note": "From synthetic dispatch"
+  }
+ ],
+ "assetBalances": [
+  {
+   "twin": "wind",
+   "group": "energy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "fpv",
+   "group": "energy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "pvroof",
+   "group": "energy",
+   "inflow": 30405.375,
+   "outflow": 30405.375,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "pvcan",
+   "group": "energy",
+   "inflow": 17151.75,
+   "outflow": 17151.75,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "pvfac",
+   "group": "energy",
+   "inflow": 18150.000000000004,
+   "outflow": 18150.000000000004,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "hub",
+   "group": "energy",
+   "inflow": 56710.919803057324,
+   "outflow": 56710.91980305733,
+   "dstock": 0.0,
+   "residual": -7.275957614183426e-12,
+   "status": "balanced"
+  },
+  {
+   "twin": "bess",
+   "group": "energy",
+   "inflow": 5356.272868628662,
+   "outflow": 5356.272868628662,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "grid",
+   "group": "energy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "dcp",
+   "group": "energy",
+   "inflow": 47543.26153846154,
+   "outflow": 47543.26153846154,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "tes",
+   "group": "energy",
+   "inflow": 8372.16,
+   "outflow": 8372.16,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "dhw",
+   "group": "energy",
+   "inflow": 7759.782608695653,
+   "outflow": 7759.782608695653,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "res",
+   "group": "energy",
+   "inflow": 37268.0,
+   "outflow": 37268.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "com",
+   "group": "energy",
+   "inflow": 14331.0,
+   "outflow": 14331.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "util",
+   "group": "energy",
+   "inflow": 2400.0,
+   "outflow": 2400.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mob",
+   "group": "energy",
+   "inflow": 1500.0,
+   "outflow": 1500.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "realm",
+   "group": "energy",
+   "inflow": 600.0,
+   "outflow": 600.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  }
+ ],
+ "boundaryBalances": [
+  {
+   "group": "energy",
+   "inflow": 129315.0328036641,
+   "outflow": 129315.03280366411,
+   "dstock": 0.0,
+   "residual": -1.4551915228366852e-11,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Rooftop PV: Solar irradiation",
+     "value": 30405.375,
+     "system": "energy"
+    },
+    {
+     "item": "Offshore wind 2x4 MW > Microgrid substation: Wind electricity",
+     "value": 24724.224,
+     "system": "energy"
+    },
+    {
+     "item": "Facade BIPV: Solar irradiation",
+     "value": 18150.000000000004,
+     "system": "energy"
+    },
+    {
+     "item": "PV deck canopies: Solar irradiation",
+     "value": 17151.75,
+     "system": "energy"
+    },
+    {
+     "item": "Residential buildings: Ambient + occupant gains",
+     "value": 15948.0,
+     "system": "energy"
+    },
+    {
+     "item": "Floating PV field 8 MWp > Microgrid substation: Floating PV electricity",
+     "value": 10244.0,
+     "system": "energy"
+    },
+    {
+     "item": "Mainland grid substation > Microgrid substation: Grid import",
+     "value": 6815.523803664101,
+     "system": "energy"
+    },
+    {
+     "item": "Commercial & civic bldgs: Ambient + occupant gains",
+     "value": 5712.0,
+     "system": "energy"
+    },
+    {
+     "item": "Chilled-water tank: Tank heat gain",
+     "value": 164.16,
+     "system": "energy"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Seawater cooling plant: Heat to seawater",
+     "value": 41507.87506503159,
+     "system": "energy"
+    },
+    {
+     "item": "Rooftop PV: PV heat and reflection",
+     "value": 25056.793125,
+     "system": "energy"
+    },
+    {
+     "item": "Facade BIPV: PV heat and reflection",
+     "value": 16050.000000000004,
+     "system": "energy"
+    },
+    {
+     "item": "Microgrid substation > Mainland grid substation: Grid export",
+     "value": 14691.214268734822,
+     "system": "energy"
+    },
+    {
+     "item": "PV deck canopies: PV heat and reflection",
+     "value": 14386.68,
+     "system": "energy"
+    },
+    {
+     "item": "Residential buildings: Drain and exhaust heat",
+     "value": 8468.0,
+     "system": "energy"
+    },
+    {
+     "item": "Water & resource plants: End-use dissipation",
+     "value": 2400.0,
+     "system": "energy"
+    },
+    {
+     "item": "Commercial & civic bldgs: Drain and exhaust heat",
+     "value": 2091.0,
+     "system": "energy"
+    },
+    {
+     "item": "Ferry & e-mobility chargers: End-use dissipation",
+     "value": 1500.0,
+     "system": "energy"
+    },
+    {
+     "item": "Microgrid substation: Substation losses",
+     "value": 1299.9349919666026,
+     "system": "energy"
+    },
+    {
+     "item": "Battery 60 MWh: Battery losses",
+     "value": 642.7527442354403,
+     "system": "energy"
+    },
+    {
+     "item": "Hot-water heat pumps: Hot-water loop loss",
+     "value": 620.782608695652,
+     "system": "energy"
+    },
+    {
+     "item": "Public realm & marine: End-use dissipation",
+     "value": 600.0,
+     "system": "energy"
+    }
+   ]
+  }
+ ],
+ "spatialChecks": [
+  {
+   "item": "Rooftop PV modules",
+   "required": "18,428",
+   "available": "28,350",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "65 % of roof area; the rest is left for plant, access, skylights. Other systems (rain capture, planting, greenhouses) will compete for roofs - see integrated design."
+  },
+  {
+   "item": "PV canopies on open deck",
+   "required": "10,395",
+   "available": "34,650",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "30 % of open deck; canopy doubles as shade for public space."
+  },
+  {
+   "item": "Facade BIPV",
+   "required": "20,000",
+   "available": "200,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Available value is an estimated total facade area (about 16 storeys); upper, unshaded bands only."
+  },
+  {
+   "item": "Battery rooms (podium floor)",
+   "required": "1,200",
+   "available": "2,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "About 50 kWh per m2 of room incl. clearances; 2,000 m2 of podium plant floor assumed available."
+  },
+  {
+   "item": "Cooling plant + heat pumps (hull plant floor)",
+   "required": "1,500",
+   "available": "3,000",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Peak cooling about 13 MW_th at 3,200 equivalent full-load hours."
+  },
+  {
+   "item": "Chilled-water tank (hull volume)",
+   "required": "10,000",
+   "available": "28,350",
+   "unit": "m3",
+   "status": "PASS",
+   "note": "Available = 15 % of a 3 m deep hull void (assumed)."
+  },
+  {
+   "item": "Floating PV field (off-platform)",
+   "required": "6.15",
+   "available": "sea lease",
+   "unit": "ha",
+   "status": "UNTESTED",
+   "note": "Needs a sea-area lease about equal to the platform itself; mooring, navigation and seabed shading not assessed."
+  },
+  {
+   "item": "Wind turbines (off-platform)",
+   "required": "2 sites",
+   "available": "sea lease",
+   "unit": "-",
+   "status": "UNTESTED",
+   "note": "1.5 km setback for noise, shadow flicker and safety; consenting, bird and navigation studies not done."
+  }
+ ],
+ "socioEconomicEnvironmental": [
+  {
+   "aspect": "Economic",
+   "finding": "Indicative capital cost about 99 M$ (8,229 $/person): on-platform PV, floating PV, wind, battery, district cooling, cable. Unit costs are order-of-magnitude assumptions (A38); no tariff, financing or life-cycle cost model was built.",
+   "status": "indicative"
+  },
+  {
+   "aspect": "Environmental",
+   "finding": "No combustion on the platform. Net export of 7,876 MWh/yr would avoid about 3,938 tCO2/yr at an assumed 0.5 tCO2/MWh grid factor. Chillers reject 41,508 MWh/yr of heat to the bay (mean 4.7 MW); with a 5 K rise this needs about 7.3 million m3/yr of seawater through the condensers. Thermal plume, intake entrainment, turbine bird/bat impact and floating-PV shading of the seabed are untested.",
+   "status": "partly assessed"
+  },
+  {
+   "aspect": "Social",
+   "finding": "Canopies add shade to public space; turbines are set back 1.5 km. All-electric homes avoid indoor combustion. Reliability depends on one submarine cable for about 19 % of annual energy; the battery covers critical loads for about 54 h. Community ownership and tariffs are not designed.",
+   "status": "qualitative"
+  },
+  {
+   "aspect": "Embodied carbon",
+   "finding": "Not modelled. Embodied emissions of PV, turbines, battery and cable are outside this operational energy balance.",
+   "status": "not assessed"
+  }
+ ],
+ "findings": [
+  {
+   "check": "Energy conservation at every on-platform asset",
+   "result": "pass",
+   "note": "Inflow - outflow - stock change = 0 for 15 assets (table 4.1), electricity and heat both in MWh."
+  },
+  {
+   "check": "Boundary energy balance",
+   "result": "pass",
+   "note": "Solar, heat gains and imports = exports, rejected heat, losses; stock change 0 (table 4.2)."
+  },
+  {
+   "check": "Annual net-positive (E1, E2)",
+   "result": "pass",
+   "note": "Ratio 1.21; net export 7,876 MWh/yr. Depends on off-platform wind and floating PV."
+  },
+  {
+   "check": "Platform-only net-positive",
+   "result": "fail (by physics)",
+   "note": "On-platform PV supplies 27 % of consumption; reported, not claimed."
+  },
+  {
+   "check": "Hourly adequacy",
+   "result": "indicative",
+   "note": "Synthetic 8,760 h dispatch only. A site weather year, turbine power curve and load measurements are needed."
+  },
+  {
+   "check": "Yield and capacity-factor evidence",
+   "result": "untested",
+   "note": "PV yields and wind capacity factor are assumed typical values; no resource assessment or simulation model (e.g. PVsyst, WAsP) was run."
+  },
+  {
+   "check": "Building loads",
+   "result": "untested",
+   "note": "Cooling and electricity intensities are assumptions; no building energy simulation. Ambient heat gains are a derived closing term."
+  },
+  {
+   "check": "Spatial fit on the platform",
+   "result": "pass",
+   "note": "Roof, deck, facade, plant-room and hull-volume demands fit (table 4.3). Off-platform sea areas untested."
+  },
+  {
+   "check": "Azure Digital Twins import",
+   "result": "not performed",
+   "note": "Structure checked locally only."
+  }
+ ],
+ "exportStructureChecks": [
+  {
+   "check": "JSON round-trip of graph.json",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "unique twin IDs",
+   "result": "pass",
+   "detail": "18 twins"
+  },
+  {
+   "check": "unique relationship IDs",
+   "result": "pass",
+   "detail": "56 relationships"
+  },
+  {
+   "check": "every twin references a bundled model ID",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "relationship endpoints exist",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "stock and flow IDs unique across graph",
+   "result": "pass",
+   "detail": "2 stocks, 24 flows"
+  },
+  {
+   "check": "map keys are valid DTDL map keys",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "finite numeric values and declared map-entry fields only",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "displayName <= 30 characters",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "exactly one boundary twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundary stockIds/flowIds reference existing IDs",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundarySystemDefinition entry per requested system",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundedBy link from the site twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "no containment cycles",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundaryExchange targets are on-site assets",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "graph values agree with ledger values",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "importStatus": "Checked locally only (structure, IDs, units, balances). Not validated with the official DTDL parser and not imported into an Azure Digital Twins instance."
+}
