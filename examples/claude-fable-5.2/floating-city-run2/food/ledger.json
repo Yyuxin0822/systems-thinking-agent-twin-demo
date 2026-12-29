@@ -1,0 +1,2652 @@
+{
+ "design": "Floating city - net-positive food system",
+ "idPrefix": "fc2f",
+ "boundary": {
+  "id": "fc2f-boundary",
+  "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+  "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+  "requestedSystems": {
+   "food": {
+    "flowUnit": "t/year",
+    "stockUnit": "t",
+    "flowToStockFactor": 1.0
+   }
+  }
+ },
+ "systemUnits": {
+  "protein": {
+   "flowUnit": "t protein/year",
+   "stockUnit": "t protein",
+   "flowToStockFactor": 1.0
+  },
+  "foodenergy": {
+   "flowUnit": "Gcal/year",
+   "stockUnit": "Gcal",
+   "flowToStockFactor": 1.0
+  },
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0
+  },
+  "water": {
+   "flowUnit": "m3/year",
+   "stockUnit": "m3",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "closureGroups": [
+  {
+   "group": "food",
+   "factorsToCommonUnit": {
+    "food": 1.0
+   }
+  },
+  {
+   "group": "protein",
+   "factorsToCommonUnit": {
+    "protein": 1.0
+   }
+  },
+  {
+   "group": "foodenergy",
+   "factorsToCommonUnit": {
+    "foodenergy": 1.0
+   }
+  }
+ ],
+ "assets": {
+  "fc2f-platform": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "The site. Container only."
+  },
+  "fc2f-imp": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Wholesale suppliers of staples, pulses, oils, fruit, eggs/dairy and the balance of vegetables and fish."
+  },
+  "fc2f-lease": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "City-operated mussel and oyster longlines on a 185 ha lease about 1 km from the platform; unfed, filter-feeding. Green infrastructure outside the boundary."
+  },
+  "fc2f-swf": {
+   "role": "input",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Seaweed grown between shellfish lines; takes up dissolved nutrients."
+  },
+  "fc2f-srt": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: supplies clean cardboard and coffee grounds as mushroom substrate."
+  },
+  "fc2f-gh": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Naturally lit, closed-loop hydroponic greenhouses on residential roofs."
+  },
+  "fc2f-vf": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Six-tier LED hydroponic farm for leafy greens and herbs on about 1,200 m2 of windowless podium floor."
+  },
+  "fc2f-proc": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Quay, depuration tanks, steaming/shucking line, blast freezer and packing."
+  },
+  "fc2f-mush": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Oyster-mushroom grow rooms in the hull using cardboard and coffee grounds."
+  },
+  "fc2f-hub": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Receives all food, holds chilled stock and a 30-day dry reserve, supplies shops, canteens and homes."
+  },
+  "fc2f-ras": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Indoor tanks (about 500 m3) growing barramundi-type fish on insect larvae and shellfish trimmings."
+  },
+  "fc2f-bsf": {
+   "role": "process",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Converts hub losses, commercial kitchen waste and crop residues into larvae (fish feed) and frass."
+  },
+  "fc2f-res": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Home kitchens of 12,000 people."
+  },
+  "fc2f-com": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": false,
+   "description": "Restaurants, school and workplace canteens."
+  },
+  "fc2f-mkt": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Buyers of exported shellfish meat and seaweed."
+  },
+  "fc2f-lime": {
+   "role": "output",
+   "location": "outside boundary (off-platform)",
+   "dependencyOnly": false,
+   "description": "Takes clean shell for lime, poultry grit and aggregate."
+  },
+  "fc2f-org": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: receives household food waste, frass, spent substrate, fish offal and sludge."
+  },
+  "fc2f-bwp": {
+   "role": "output",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: receives shellfish cooking liquor and wash water."
+  },
+  "fc2f-esub": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: electricity supply."
+  },
+  "fc2f-wsup": {
+   "role": "input",
+   "location": "inside boundary (on platform)",
+   "dependencyOnly": true,
+   "description": "Dependency: water supply for farms, processing and washdown."
+  }
+ },
+ "assumptions": [
+  {
+   "id": "A1",
+   "text": "Platform area (given)",
+   "value": 63000.0,
+   "unit": "m2",
+   "basis": "prompt"
+  },
+  {
+   "id": "A2",
+   "text": "Population (given)",
+   "value": 12000,
+   "unit": "people",
+   "basis": "prompt"
+  },
+  {
+   "id": "A3",
+   "text": "Setting: sheltered subtropical bay with productive (phytoplankton-rich) water suitable for shellfish; mainland port 2 km away",
+   "value": null,
+   "unit": "",
+   "basis": "assumed - no site or water-quality data given"
+  },
+  {
+   "id": "A4",
+   "text": "Diet supplied per person per day (g): staples 330, pulses/nuts 80, oils+sugar 60, vegetables 350, fruit 200, shellfish meat 50, fish 40, seaweed 20, eggs/dairy 150, mushrooms 20, other 100",
+   "value": 1400,
+   "unit": "g/person/day",
+   "basis": "assumed plant- and seafood-rich diet; protein and energy contents are typical food-composition values"
+  },
+  {
+   "id": "A5",
+   "text": "Food wasted in homes and kitchens (peelings, plate waste)",
+   "value": 0.12,
+   "unit": "fraction of supply",
+   "basis": "assumed after prevention"
+  },
+  {
+   "id": "A6",
+   "text": "Loss at the food hub (spoilage, trimming)",
+   "value": 0.02,
+   "unit": "fraction of throughput",
+   "basis": "assumed"
+  },
+  {
+   "id": "A7",
+   "text": "Share of food eaten at home",
+   "value": 0.75,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A8",
+   "text": "Vertical farm marketable yield (leafy greens, herbs): 5,000 m2 of growing area x 80 kg/m2/yr",
+   "value": 400.0,
+   "unit": "t/yr",
+   "basis": "assumed typical for stacked LED hydroponics"
+  },
+  {
+   "id": "A9",
+   "text": "Rooftop hydroponic greenhouses",
+   "value": 8000.0,
+   "unit": "m2",
+   "basis": "design choice; 28 % of roof area"
+  },
+  {
+   "id": "A10",
+   "text": "Greenhouse yield (tomato, cucumber, pepper, beans)",
+   "value": 40.0,
+   "unit": "kg/m2/yr",
+   "basis": "assumed"
+  },
+  {
+   "id": "A11",
+   "text": "Crop residue as share of marketable yield",
+   "value": 0.2,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A12",
+   "text": "Mushroom farm yield on 180 t/yr of cardboard and coffee-ground substrate",
+   "value": 90.0,
+   "unit": "t/yr",
+   "basis": "assumed 50 % of wet substrate"
+  },
+  {
+   "id": "A13",
+   "text": "Shellfish (green mussel, oyster) longline yield, whole live weight",
+   "value": 60.0,
+   "unit": "t/ha/yr",
+   "basis": "assumed; reported yields range roughly 30-100+; site carrying capacity not assessed"
+  },
+  {
+   "id": "A14",
+   "text": "Meat share of whole shellfish",
+   "value": 0.3,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A15",
+   "text": "Shell share of whole shellfish",
+   "value": 0.5,
+   "unit": "fraction",
+   "basis": "assumed"
+  },
+  {
+   "id": "A16",
+   "text": "Seaweed lines interleaved with shellfish",
+   "value": 6.0,
+   "unit": "ha",
+   "basis": "design choice"
+  },
+  {
+   "id": "A17",
+   "text": "Seaweed yield, fresh",
+   "value": 30.0,
+   "unit": "t/ha/yr",
+   "basis": "assumed"
+  },
+  {
+   "id": "A18",
+   "text": "Recirculating fish farm output (whole fish), fed only on insect larvae and shellfish trimmings",
+   "value": 50.0,
+   "unit": "t/yr",
+   "basis": "design choice limited by on-platform feed"
+  },
+  {
+   "id": "A19",
+   "text": "Shellfish trimmings and undersize meat used as fish feed",
+   "value": 150.0,
+   "unit": "t/yr",
+   "basis": "design choice"
+  },
+  {
+   "id": "A20",
+   "text": "Black-soldier-fly larvae yield on food residues (fresh)",
+   "value": 0.2,
+   "unit": "t/t substrate",
+   "basis": "assumed"
+  },
+  {
+   "id": "A21",
+   "text": "Insect frass yield",
+   "value": 0.3,
+   "unit": "t/t substrate",
+   "basis": "assumed"
+  },
+  {
+   "id": "A22",
+   "text": "Net-positive margin on protein trade",
+   "value": 1.1,
+   "unit": "export/import",
+   "basis": "design choice"
+  },
+  {
+   "id": "A23",
+   "text": "Electricity: vertical farm 9 kWh/kg; greenhouse 60 kWh/m2; mushrooms 1.5 kWh/kg; fish farm 6 kWh/kg; insects 0.2 MWh/t substrate; processing 80 kWh/t landed; hub cold chain 100 kWh/t",
+   "value": null,
+   "unit": "",
+   "basis": "assumed typical"
+  },
+  {
+   "id": "A24",
+   "text": "Water: vertical farm 20 L/kg; greenhouse 60 L/kg; fish farm 400 L/kg; processing 1 m3/t; mushrooms 10 L/kg; hub 0.3 m3/t",
+   "value": null,
+   "unit": "",
+   "basis": "assumed typical"
+  },
+  {
+   "id": "A25",
+   "text": "Indicative capital cost (vertical farm 10, greenhouses 5, sea lease gear and boats 9, processing 6, fish/insect/mushroom 4, hub 3)",
+   "value": 37.0,
+   "unit": "M$",
+   "basis": "order-of-magnitude assumption"
+  },
+  {
+   "id": "A26",
+   "text": "Strategic dry-food reserve held at the hub",
+   "value": 30.0,
+   "unit": "days of staples and pulses",
+   "basis": "design choice for supply interruption"
+  }
+ ],
+ "stocks": {
+  "fc2f_s_hub_store": {
+   "asset": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Food held in cold store and dry reserve",
+   "opening": 317.59999999999997,
+   "closing": 317.59999999999997,
+   "unit": "t",
+   "capacity": "450 t",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "10 days of chilled turnover + 30-day dry reserve (148 t); steady state"
+  },
+  "fc2f_s_ras_fish": {
+   "asset": "fc2f-ras",
+   "system": "food",
+   "quantityName": "Live fish in tanks",
+   "opening": 20.0,
+   "closing": 20.0,
+   "unit": "t",
+   "capacity": "20 t at 40 kg/m3",
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Steady state"
+  },
+  "fc2f_s_vf_crop": {
+   "asset": "fc2f-vf",
+   "system": "food",
+   "quantityName": "Standing crop in vertical farm",
+   "opening": 15.0,
+   "closing": 15.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": true,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "About two weeks of yield; steady state"
+  },
+  "fc2f_s_lease_crop": {
+   "asset": "fc2f-lease",
+   "system": "food",
+   "quantityName": "Shellfish on the lines",
+   "opening": 6660.0,
+   "closing": 6660.0,
+   "unit": "t",
+   "capacity": null,
+   "inBoundary": false,
+   "timing": "opening = start of period, closing = end of period",
+   "basis": "Assumed 0.6 x annual harvest; outside the boundary"
+  }
+ },
+ "flows": {
+  "fc2f_f_imp_hub_staples": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Cereals, tubers and other staples imported",
+   "value": 1474.8979591836733,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2f_f_imp_hub_staples_p": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in cereals, tubers and other staples imported",
+   "value": 117.99183673469386,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_staples_k": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in cereals, tubers and other staples imported",
+   "value": 4572.183673469387,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_pulses": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Pulses, nuts and soy foods imported",
+   "value": 357.55102040816325,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2f_f_imp_hub_pulses_p": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in pulses, nuts and soy foods imported",
+   "value": 78.66122448979591,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_pulses_k": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in pulses, nuts and soy foods imported",
+   "value": 1358.6938775510203,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_oils_sugar": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Oils and sugar imported",
+   "value": 268.16326530612247,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2f_f_imp_hub_oils_sugar_k": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in oils and sugar imported",
+   "value": 2011.2244897959185,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_vegetables": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Vegetables imported",
+   "value": 844.2857142857142,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2f_f_imp_hub_vegetables_p": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in vegetables imported",
+   "value": 12.664285714285713,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_vegetables_k": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in vegetables imported",
+   "value": 253.28571428571425,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_fruit": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Fruit imported",
+   "value": 893.8775510204082,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2f_f_imp_hub_fruit_p": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in fruit imported",
+   "value": 6.257142857142857,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_fruit_k": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in fruit imported",
+   "value": 491.6326530612245,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_fish": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Fish imported",
+   "value": 153.77551020408163,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2f_f_imp_hub_fish_p": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in fish imported",
+   "value": 29.21734693877551,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_fish_k": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in fish imported",
+   "value": 199.90816326530611,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_eggs_dairy": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Eggs and dairy imported",
+   "value": 670.4081632653061,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2f_f_imp_hub_eggs_dairy_p": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in eggs and dairy imported",
+   "value": 60.33673469387755,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_eggs_dairy_k": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in eggs and dairy imported",
+   "value": 871.530612244898,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_other": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Other foods and condiments imported",
+   "value": 446.9387755102041,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "hub demand - city production"
+  },
+  "fc2f_f_imp_hub_other_p": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in other foods and condiments imported",
+   "value": 13.408163265306122,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_imp_hub_other_k": {
+   "source": "fc2f-imp",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in other foods and condiments imported",
+   "value": 893.8775510204082,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_gh_hub": {
+   "source": "fc2f-gh",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Greenhouse vegetables",
+   "value": 320.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A9 x A10"
+  },
+  "fc2f_f_gh_hub_p": {
+   "source": "fc2f-gh",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in greenhouse vegetables",
+   "value": 4.8,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_gh_hub_k": {
+   "source": "fc2f-gh",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in greenhouse vegetables",
+   "value": 96.0,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_vf_hub": {
+   "source": "fc2f-vf",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Vertical-farm greens and herbs",
+   "value": 400.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A8"
+  },
+  "fc2f_f_vf_hub_p": {
+   "source": "fc2f-vf",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in vertical-farm greens and herbs",
+   "value": 6.0,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_vf_hub_k": {
+   "source": "fc2f-vf",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in vertical-farm greens and herbs",
+   "value": 120.0,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_mush_hub": {
+   "source": "fc2f-mush",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Mushrooms",
+   "value": 89.38775510204081,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A12"
+  },
+  "fc2f_f_mush_hub_p": {
+   "source": "fc2f-mush",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in mushrooms",
+   "value": 2.6816326530612242,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_mush_hub_k": {
+   "source": "fc2f-mush",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in mushrooms",
+   "value": 22.346938775510203,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_ras_hub": {
+   "source": "fc2f-ras",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Fish fillets and edible portions",
+   "value": 25.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A18 x 50 % edible"
+  },
+  "fc2f_f_ras_hub_p": {
+   "source": "fc2f-ras",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in fish fillets and edible portions",
+   "value": 4.75,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_ras_hub_k": {
+   "source": "fc2f-ras",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in fish fillets and edible portions",
+   "value": 32.5,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_swf_hub": {
+   "source": "fc2f-swf",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Seaweed for city consumption",
+   "value": 89.38775510204081,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "diet demand"
+  },
+  "fc2f_f_swf_hub_p": {
+   "source": "fc2f-swf",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in seaweed for city consumption",
+   "value": 1.7877551020408162,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_swf_hub_k": {
+   "source": "fc2f-swf",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in seaweed for city consumption",
+   "value": 35.755102040816325,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_swf_mkt": {
+   "source": "fc2f-swf",
+   "target": "fc2f-mkt",
+   "system": "food",
+   "quantityName": "Seaweed exported",
+   "value": 90.61224489795919,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": false,
+   "evidenceType": "calculated",
+   "basis": "yield - city demand"
+  },
+  "fc2f_f_swf_mkt_p": {
+   "source": "fc2f-swf",
+   "target": "fc2f-mkt",
+   "system": "protein",
+   "quantityName": "Protein in seaweed exported",
+   "value": 1.8122448979591839,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": false,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_swf_mkt_k": {
+   "source": "fc2f-swf",
+   "target": "fc2f-mkt",
+   "system": "foodenergy",
+   "quantityName": "Food energy in seaweed exported",
+   "value": 36.244897959183675,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": false,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_lease_proc": {
+   "source": "fc2f-lease",
+   "target": "fc2f-proc",
+   "system": "food",
+   "quantityName": "Whole live shellfish landed",
+   "value": 11100.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "lease area x A13"
+  },
+  "fc2f_f_lease_proc_p": {
+   "source": "fc2f-lease",
+   "target": "fc2f-proc",
+   "system": "protein",
+   "quantityName": "Protein in landed shellfish meat",
+   "value": 399.59999999999997,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "meat x 12 %"
+  },
+  "fc2f_f_lease_proc_k": {
+   "source": "fc2f-lease",
+   "target": "fc2f-proc",
+   "system": "foodenergy",
+   "quantityName": "Food energy in landed shellfish meat",
+   "value": 2863.8,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "meat x 860 kcal/kg"
+  },
+  "fc2f_f_proc_hub": {
+   "source": "fc2f-proc",
+   "target": "fc2f-hub",
+   "system": "food",
+   "quantityName": "Shellfish meat for city consumption",
+   "value": 223.46938775510205,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "diet demand"
+  },
+  "fc2f_f_proc_hub_p": {
+   "source": "fc2f-proc",
+   "target": "fc2f-hub",
+   "system": "protein",
+   "quantityName": "Protein in shellfish meat for city consumption",
+   "value": 26.816326530612244,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_proc_hub_k": {
+   "source": "fc2f-proc",
+   "target": "fc2f-hub",
+   "system": "foodenergy",
+   "quantityName": "Food energy in shellfish meat for city consumption",
+   "value": 192.18367346938774,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_proc_mkt": {
+   "source": "fc2f-proc",
+   "target": "fc2f-mkt",
+   "system": "food",
+   "quantityName": "Shellfish meat exported",
+   "value": 2956.530612244898,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "meat - city demand - fish feed"
+  },
+  "fc2f_f_proc_mkt_p": {
+   "source": "fc2f-proc",
+   "target": "fc2f-mkt",
+   "system": "protein",
+   "quantityName": "Protein in shellfish meat exported",
+   "value": 354.78367346938774,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_proc_mkt_k": {
+   "source": "fc2f-proc",
+   "target": "fc2f-mkt",
+   "system": "foodenergy",
+   "quantityName": "Food energy in shellfish meat exported",
+   "value": 2542.6163265306122,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "food-composition factor (A4)"
+  },
+  "fc2f_f_proc_ras": {
+   "source": "fc2f-proc",
+   "target": "fc2f-ras",
+   "system": "food",
+   "quantityName": "Shellfish trimmings and undersize meat as fish feed",
+   "value": 150.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A19"
+  },
+  "fc2f_f_proc_lime": {
+   "source": "fc2f-proc",
+   "target": "fc2f-lime",
+   "system": "food",
+   "quantityName": "Clean shell",
+   "value": 5550.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A15"
+  },
+  "fc2f_f_proc_bwp": {
+   "source": "fc2f-proc",
+   "target": "fc2f-bwp",
+   "system": "food",
+   "quantityName": "Cooking liquor, byssus and wash water",
+   "value": 2220.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "landed - meat - shell"
+  },
+  "fc2f_f_hub_res": {
+   "source": "fc2f-hub",
+   "target": "fc2f-res",
+   "system": "food",
+   "quantityName": "Food delivered to homes",
+   "value": 4599.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A4 x A7"
+  },
+  "fc2f_f_hub_res_p": {
+   "source": "fc2f-hub",
+   "target": "fc2f-res",
+   "system": "protein",
+   "quantityName": "Protein in food delivered",
+   "value": 268.54875,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum over food groups"
+  },
+  "fc2f_f_hub_res_k": {
+   "source": "fc2f-hub",
+   "target": "fc2f-res",
+   "system": "foodenergy",
+   "quantityName": "Food energy in food delivered",
+   "value": 8196.075,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum over food groups"
+  },
+  "fc2f_f_hub_com": {
+   "source": "fc2f-hub",
+   "target": "fc2f-com",
+   "system": "food",
+   "quantityName": "Food delivered to restaurants and canteens",
+   "value": 1533.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A4 x A7"
+  },
+  "fc2f_f_hub_com_p": {
+   "source": "fc2f-hub",
+   "target": "fc2f-com",
+   "system": "protein",
+   "quantityName": "Protein in food delivered",
+   "value": 89.51625,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum over food groups"
+  },
+  "fc2f_f_hub_com_k": {
+   "source": "fc2f-hub",
+   "target": "fc2f-com",
+   "system": "foodenergy",
+   "quantityName": "Food energy in food delivered",
+   "value": 2732.025,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "sum over food groups"
+  },
+  "fc2f_f_hub_bsf": {
+   "source": "fc2f-hub",
+   "target": "fc2f-bsf",
+   "system": "food",
+   "quantityName": "Spoiled and trimmed food from hub",
+   "value": 125.14285714285688,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A6"
+  },
+  "fc2f_f_com_bsf": {
+   "source": "fc2f-com",
+   "target": "fc2f-bsf",
+   "system": "food",
+   "quantityName": "Commercial kitchen food waste",
+   "value": 183.95999999999998,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5"
+  },
+  "fc2f_f_res_org": {
+   "source": "fc2f-res",
+   "target": "fc2f-org",
+   "system": "food",
+   "quantityName": "Household food waste",
+   "value": 551.8799999999999,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A5"
+  },
+  "fc2f_f_gh_bsf": {
+   "source": "fc2f-gh",
+   "target": "fc2f-bsf",
+   "system": "food",
+   "quantityName": "Greenhouse crop residues",
+   "value": 64.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A11"
+  },
+  "fc2f_f_vf_bsf": {
+   "source": "fc2f-vf",
+   "target": "fc2f-bsf",
+   "system": "food",
+   "quantityName": "Vertical-farm crop residues",
+   "value": 80.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A11"
+  },
+  "fc2f_f_bsf_ras": {
+   "source": "fc2f-bsf",
+   "target": "fc2f-ras",
+   "system": "food",
+   "quantityName": "Live insect larvae as fish feed",
+   "value": 90.62057142857138,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A20"
+  },
+  "fc2f_f_bsf_org": {
+   "source": "fc2f-bsf",
+   "target": "fc2f-org",
+   "system": "food",
+   "quantityName": "Insect frass",
+   "value": 135.93085714285706,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "A21"
+  },
+  "fc2f_f_ras_org_offal": {
+   "source": "fc2f-ras",
+   "target": "fc2f-org",
+   "system": "food",
+   "quantityName": "Fish offal and frames",
+   "value": 25.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "calculated",
+   "basis": "50 % of whole fish"
+  },
+  "fc2f_f_ras_org_sludge": {
+   "source": "fc2f-ras",
+   "target": "fc2f-org",
+   "system": "food",
+   "quantityName": "Fish-farm sludge",
+   "value": 40.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "assumed"
+  },
+  "fc2f_f_srt_mush": {
+   "source": "fc2f-srt",
+   "target": "fc2f-mush",
+   "system": "food",
+   "quantityName": "Cardboard and coffee grounds as mushroom substrate",
+   "value": 180.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A12"
+  },
+  "fc2f_f_mush_org": {
+   "source": "fc2f-mush",
+   "target": "fc2f-org",
+   "system": "food",
+   "quantityName": "Spent mushroom substrate",
+   "value": 60.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "assumed"
+  },
+  "fc2f_f_esub_vf_e": {
+   "source": "fc2f-esub",
+   "target": "fc2f-vf",
+   "system": "energy",
+   "quantityName": "Electricity to vertical farm",
+   "value": 3600.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A23"
+  },
+  "fc2f_f_wsup_vf_w": {
+   "source": "fc2f-wsup",
+   "target": "fc2f-vf",
+   "system": "water",
+   "quantityName": "Water to vertical farm",
+   "value": 8000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A24"
+  },
+  "fc2f_f_esub_gh_e": {
+   "source": "fc2f-esub",
+   "target": "fc2f-gh",
+   "system": "energy",
+   "quantityName": "Electricity to greenhouses",
+   "value": 480.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A23"
+  },
+  "fc2f_f_wsup_gh_w": {
+   "source": "fc2f-wsup",
+   "target": "fc2f-gh",
+   "system": "water",
+   "quantityName": "Water to greenhouses",
+   "value": 19200.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A24"
+  },
+  "fc2f_f_esub_mush_e": {
+   "source": "fc2f-esub",
+   "target": "fc2f-mush",
+   "system": "energy",
+   "quantityName": "Electricity to mushroom farm",
+   "value": 134.0816326530612,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A23"
+  },
+  "fc2f_f_wsup_mush_w": {
+   "source": "fc2f-wsup",
+   "target": "fc2f-mush",
+   "system": "water",
+   "quantityName": "Water to mushroom farm",
+   "value": 893.8775510204082,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A24"
+  },
+  "fc2f_f_esub_ras_e": {
+   "source": "fc2f-esub",
+   "target": "fc2f-ras",
+   "system": "energy",
+   "quantityName": "Electricity to fish farm",
+   "value": 300.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A23"
+  },
+  "fc2f_f_wsup_ras_w": {
+   "source": "fc2f-wsup",
+   "target": "fc2f-ras",
+   "system": "water",
+   "quantityName": "Water to fish farm",
+   "value": 20000.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A24"
+  },
+  "fc2f_f_esub_bsf_e": {
+   "source": "fc2f-esub",
+   "target": "fc2f-bsf",
+   "system": "energy",
+   "quantityName": "Electricity to insect farm",
+   "value": 90.62057142857138,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A23"
+  },
+  "fc2f_f_esub_proc_e": {
+   "source": "fc2f-esub",
+   "target": "fc2f-proc",
+   "system": "energy",
+   "quantityName": "Electricity to seafood processing",
+   "value": 888.0,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A23"
+  },
+  "fc2f_f_wsup_proc_w": {
+   "source": "fc2f-wsup",
+   "target": "fc2f-proc",
+   "system": "water",
+   "quantityName": "Water to seafood processing",
+   "value": 11100.0,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A24"
+  },
+  "fc2f_f_esub_hub_e": {
+   "source": "fc2f-esub",
+   "target": "fc2f-hub",
+   "system": "energy",
+   "quantityName": "Electricity to food hub cold chain",
+   "value": 625.7142857142858,
+   "unit": "MWh/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A23"
+  },
+  "fc2f_f_wsup_hub_w": {
+   "source": "fc2f-wsup",
+   "target": "fc2f-hub",
+   "system": "water",
+   "quantityName": "Water to food hub cold chain",
+   "value": 1877.1428571428569,
+   "unit": "m3/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "inBoundary": true,
+   "evidenceType": "assumption",
+   "basis": "A24"
+  }
+ },
+ "boundaryExchanges": {
+  "fc2f-x-gh_grow": {
+   "asset": "fc2f-gh",
+   "direction": "inflow",
+   "system": "food",
+   "quantityName": "Biomass grown in greenhouses from CO2, water and nutrients",
+   "value": 384.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "yield + residues"
+  },
+  "fc2f-x-vf_grow": {
+   "asset": "fc2f-vf",
+   "direction": "inflow",
+   "system": "food",
+   "quantityName": "Biomass grown in vertical farm from CO2, water and nutrients",
+   "value": 480.0,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "yield + residues"
+  },
+  "fc2f-x-res_eat": {
+   "asset": "fc2f-res",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "Food eaten at home (leaves the food system as metabolism)",
+   "value": 4047.12,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "1 - A5"
+  },
+  "fc2f-x-com_eat": {
+   "asset": "fc2f-com",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "Food eaten in restaurants and canteens",
+   "value": 1349.04,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "1 - A5"
+  },
+  "fc2f-x-bsf_loss": {
+   "asset": "fc2f-bsf",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "Insect respiration and evaporation",
+   "value": 226.5514285714284,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "1 - A20 - A21"
+  },
+  "fc2f-x-ras_loss": {
+   "asset": "fc2f-ras",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "Fish respiration and water lost from feed",
+   "value": 150.6205714285714,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "feed - fish - sludge"
+  },
+  "fc2f-x-mush_loss": {
+   "asset": "fc2f-mush",
+   "direction": "outflow",
+   "system": "food",
+   "quantityName": "Substrate respired and evaporated",
+   "value": 30.612244897959187,
+   "unit": "t/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "derived closing term",
+   "basis": "substrate - mushrooms - spent substrate"
+  },
+  "fc2f-x-gh_syn_p": {
+   "asset": "fc2f-gh",
+   "direction": "inflow",
+   "system": "protein",
+   "quantityName": "Protein formed in greenhouse crops",
+   "value": 4.8,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals content of yield"
+  },
+  "fc2f-x-vf_syn_p": {
+   "asset": "fc2f-vf",
+   "direction": "inflow",
+   "system": "protein",
+   "quantityName": "Protein formed in vertical-farm crops",
+   "value": 6.0,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals content of yield"
+  },
+  "fc2f-x-mush_syn_p": {
+   "asset": "fc2f-mush",
+   "direction": "inflow",
+   "system": "protein",
+   "quantityName": "Protein formed in mushrooms",
+   "value": 2.6816326530612242,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals content of yield"
+  },
+  "fc2f-x-ras_syn_p": {
+   "asset": "fc2f-ras",
+   "direction": "inflow",
+   "system": "protein",
+   "quantityName": "Protein in edible fish (from feed outside the edible chain)",
+   "value": 4.75,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals content of edible fish"
+  },
+  "fc2f-x-proc_byp_p": {
+   "asset": "fc2f-proc",
+   "direction": "outflow",
+   "system": "protein",
+   "quantityName": "Protein in shellfish trimmings sent to fish feed",
+   "value": 18.0,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "leaves the edible chain"
+  },
+  "fc2f-x-hub_loss_p": {
+   "asset": "fc2f-hub",
+   "direction": "outflow",
+   "system": "protein",
+   "quantityName": "Protein in hub losses (to insect farm)",
+   "value": 7.307448979591811,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "hub inflow - deliveries"
+  },
+  "fc2f-x-res_use_p": {
+   "asset": "fc2f-res",
+   "direction": "outflow",
+   "system": "protein",
+   "quantityName": "Protein eaten or discarded",
+   "value": 268.54875,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals delivery"
+  },
+  "fc2f-x-com_use_p": {
+   "asset": "fc2f-com",
+   "direction": "outflow",
+   "system": "protein",
+   "quantityName": "Protein eaten or discarded",
+   "value": 89.51625,
+   "unit": "t protein/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals delivery"
+  },
+  "fc2f-x-gh_syn_k": {
+   "asset": "fc2f-gh",
+   "direction": "inflow",
+   "system": "foodenergy",
+   "quantityName": "Food energy formed in greenhouse crops",
+   "value": 96.0,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals content of yield"
+  },
+  "fc2f-x-vf_syn_k": {
+   "asset": "fc2f-vf",
+   "direction": "inflow",
+   "system": "foodenergy",
+   "quantityName": "Food energy formed in vertical-farm crops",
+   "value": 120.0,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals content of yield"
+  },
+  "fc2f-x-mush_syn_k": {
+   "asset": "fc2f-mush",
+   "direction": "inflow",
+   "system": "foodenergy",
+   "quantityName": "Food energy formed in mushrooms",
+   "value": 22.346938775510203,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals content of yield"
+  },
+  "fc2f-x-ras_syn_k": {
+   "asset": "fc2f-ras",
+   "direction": "inflow",
+   "system": "foodenergy",
+   "quantityName": "Food energy in edible fish (from feed outside the edible chain)",
+   "value": 32.5,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals content of edible fish"
+  },
+  "fc2f-x-proc_byp_k": {
+   "asset": "fc2f-proc",
+   "direction": "outflow",
+   "system": "foodenergy",
+   "quantityName": "Food energy in shellfish trimmings sent to fish feed",
+   "value": 129.0,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "leaves the edible chain"
+  },
+  "fc2f-x-hub_loss_k": {
+   "asset": "fc2f-hub",
+   "direction": "outflow",
+   "system": "foodenergy",
+   "quantityName": "Food energy in hub losses (to insect farm)",
+   "value": 223.022448979591,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "hub inflow - deliveries"
+  },
+  "fc2f-x-res_use_k": {
+   "asset": "fc2f-res",
+   "direction": "outflow",
+   "system": "foodenergy",
+   "quantityName": "Food energy eaten or discarded",
+   "value": 8196.075,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals delivery"
+  },
+  "fc2f-x-com_use_k": {
+   "asset": "fc2f-com",
+   "direction": "outflow",
+   "system": "foodenergy",
+   "quantityName": "Food energy eaten or discarded",
+   "value": 2732.025,
+   "unit": "Gcal/year",
+   "timeBasis": "total over the boundary period (one year)",
+   "evidenceType": "calculated",
+   "basis": "equals delivery"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "U1",
+   "asset": "fc2f-lease",
+   "direction": "inflow",
+   "system": "food",
+   "quantity": "Phytoplankton and nutrients filtered from the bay by shellfish",
+   "unit": "t/year",
+   "reason": "Asset is outside the boundary; no ecological model."
+  },
+  {
+   "id": "U2",
+   "asset": "fc2f-gh",
+   "direction": "inflow",
+   "system": "nutrients",
+   "quantity": "Fertiliser nutrients (N, P, K) for hydroponics",
+   "unit": "t/year",
+   "reason": "Not separated from the crop-growth inflow; intended source is nutrients recovered from wastewater."
+  },
+  {
+   "id": "U3",
+   "asset": "fc2f-imp",
+   "direction": "inflow",
+   "system": "land",
+   "quantity": "Farmland behind imported food",
+   "unit": "ha",
+   "reason": "Outside the boundary; not estimated."
+  },
+  {
+   "id": "U4",
+   "asset": "fc2f-lease",
+   "direction": "outflow",
+   "system": "energy",
+   "quantity": "Workboat energy for the lease",
+   "unit": "MWh/year",
+   "reason": "Not estimated."
+  }
+ ],
+ "schemaLimitations": [
+  "A flow record holds one quantity, so protein and food energy are carried as two extra systems with their own flowsTo links instead of attributes of the food-mass flow.",
+  "Yields per hectare, areas and evidence types are in ledger.json because the schema has no fields for them."
+ ],
+ "kpis": [
+  {
+   "id": "F1",
+   "name": "Protein trade balance: protein exported / protein imported (city account incl. sea lease)",
+   "value": 1.12,
+   "target": ">= 1.10",
+   "unit": "-",
+   "status": "PASS",
+   "note": "Net-positive headline; both trade flows are in the graph"
+  },
+  {
+   "id": "F2",
+   "name": "City protein production / protein supplied to residents",
+   "value": 1.13,
+   "target": ">= 1.0",
+   "unit": "-",
+   "status": "PASS",
+   "note": "403 t produced vs 358 t supplied"
+  },
+  {
+   "id": "F3",
+   "name": "City food-energy production / food energy supplied to residents",
+   "value": 0.28,
+   "target": ">= 1.0 for full net-positive",
+   "unit": "-",
+   "status": "NOT MET",
+   "note": "Reported, not claimed. Parity would need about 522 ha more shellfish lease"
+  },
+  {
+   "id": "F4",
+   "name": "Platform-only protein production / protein supplied",
+   "value": 0.051,
+   "target": "report",
+   "unit": "-",
+   "status": "REPORTED",
+   "note": "Farms on the 6.3 ha alone cannot feed 12,000 people"
+  },
+  {
+   "id": "F5",
+   "name": "City-grown share of perishables (vegetables, mushrooms, seafood, seaweed) by mass",
+   "value": 53.5,
+   "target": ">= 50",
+   "unit": "%",
+   "status": "PASS",
+   "note": "Freshness and supply resilience"
+  },
+  {
+   "id": "F6",
+   "name": "Food lost or wasted, as share of food entering the hub",
+   "value": 13.8,
+   "target": "<= 15",
+   "unit": "%",
+   "status": "PASS",
+   "note": "All of it goes to insects or organics recovery; none to disposal"
+  },
+  {
+   "id": "F7",
+   "name": "Imported animal feed",
+   "value": 0.0,
+   "target": "= 0",
+   "unit": "t/yr",
+   "status": "PASS",
+   "note": "Fish are fed only on larvae and shellfish trimmings; shellfish and seaweed are unfed"
+  },
+  {
+   "id": "F8",
+   "name": "Dry-food reserve at the hub",
+   "value": 30.0,
+   "target": ">= 30",
+   "unit": "days",
+   "status": "PASS",
+   "note": "148 t of staples and pulses in the hub stock"
+  },
+  {
+   "id": "F9",
+   "name": "Sea lease required (shellfish + seaweed)",
+   "value": 191.0,
+   "target": "report",
+   "unit": "ha",
+   "status": "REPORTED",
+   "note": "30 x the platform area, outside the boundary"
+  },
+  {
+   "id": "F10",
+   "name": "Electricity and water dependency",
+   "value": "6,118 MWh; 61,071 m3",
+   "target": "report",
+   "unit": "per year",
+   "status": "REPORTED",
+   "note": "Vertical farm alone 3,600 MWh"
+  }
+ ],
+ "assetBalances": [
+  {
+   "twin": "imp",
+   "group": "food",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "imp",
+   "group": "protein",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "imp",
+   "group": "foodenergy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "lease",
+   "group": "food",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "lease",
+   "group": "protein",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "lease",
+   "group": "foodenergy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "swf",
+   "group": "food",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "swf",
+   "group": "protein",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "swf",
+   "group": "foodenergy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "srt",
+   "group": "food",
+   "status": "dependency asset - internal process not modelled"
+  },
+  {
+   "twin": "gh",
+   "group": "food",
+   "inflow": 384.0,
+   "outflow": 384.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "gh",
+   "group": "protein",
+   "inflow": 4.8,
+   "outflow": 4.8,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "gh",
+   "group": "foodenergy",
+   "inflow": 96.0,
+   "outflow": 96.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "vf",
+   "group": "food",
+   "inflow": 480.0,
+   "outflow": 480.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "vf",
+   "group": "protein",
+   "inflow": 6.0,
+   "outflow": 6.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "vf",
+   "group": "foodenergy",
+   "inflow": 120.0,
+   "outflow": 120.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "proc",
+   "group": "food",
+   "inflow": 11100.0,
+   "outflow": 11100.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "proc",
+   "group": "protein",
+   "inflow": 399.59999999999997,
+   "outflow": 399.59999999999997,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "proc",
+   "group": "foodenergy",
+   "inflow": 2863.8,
+   "outflow": 2863.8,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mush",
+   "group": "food",
+   "inflow": 180.0,
+   "outflow": 180.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mush",
+   "group": "protein",
+   "inflow": 2.6816326530612242,
+   "outflow": 2.6816326530612242,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mush",
+   "group": "foodenergy",
+   "inflow": 22.346938775510203,
+   "outflow": 22.346938775510203,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "hub",
+   "group": "food",
+   "inflow": 6257.142857142857,
+   "outflow": 6257.142857142857,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "hub",
+   "group": "protein",
+   "inflow": 365.3724489795918,
+   "outflow": 365.3724489795918,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "hub",
+   "group": "foodenergy",
+   "inflow": 11151.122448979591,
+   "outflow": 11151.122448979591,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "ras",
+   "group": "food",
+   "inflow": 240.6205714285714,
+   "outflow": 240.6205714285714,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "ras",
+   "group": "protein",
+   "inflow": 4.75,
+   "outflow": 4.75,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "ras",
+   "group": "foodenergy",
+   "inflow": 32.5,
+   "outflow": 32.5,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "bsf",
+   "group": "food",
+   "inflow": 453.10285714285686,
+   "outflow": 453.10285714285686,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "res",
+   "group": "food",
+   "inflow": 4599.0,
+   "outflow": 4599.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "res",
+   "group": "protein",
+   "inflow": 268.54875,
+   "outflow": 268.54875,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "res",
+   "group": "foodenergy",
+   "inflow": 8196.075,
+   "outflow": 8196.075,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "com",
+   "group": "food",
+   "inflow": 1533.0,
+   "outflow": 1533.0,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "com",
+   "group": "protein",
+   "inflow": 89.51625,
+   "outflow": 89.51625,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "com",
+   "group": "foodenergy",
+   "inflow": 2732.025,
+   "outflow": 2732.025,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced"
+  },
+  {
+   "twin": "mkt",
+   "group": "food",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "mkt",
+   "group": "protein",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "mkt",
+   "group": "foodenergy",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "lime",
+   "group": "food",
+   "status": "outside boundary - not balanced"
+  },
+  {
+   "twin": "org",
+   "group": "food",
+   "status": "dependency asset - internal process not modelled"
+  },
+  {
+   "twin": "bwp",
+   "group": "food",
+   "status": "dependency asset - internal process not modelled"
+  }
+ ],
+ "boundaryBalances": [
+  {
+   "group": "food",
+   "inflow": 17343.285714285714,
+   "outflow": 17343.285714285714,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Shellfish sea lease > Seafood processing hall: Landed shellfish",
+     "value": 11100.0,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Cereals import",
+     "value": 1474.8979591836733,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Fruit import",
+     "value": 893.8775510204082,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Vegetables import",
+     "value": 844.2857142857142,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Eggs import",
+     "value": 670.4081632653061,
+     "system": "food"
+    },
+    {
+     "item": "Vertical farm: Crop growth",
+     "value": 480.0,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Other foods import",
+     "value": 446.9387755102041,
+     "system": "food"
+    },
+    {
+     "item": "Rooftop greenhouses: Crop growth",
+     "value": 384.0,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Pulses import",
+     "value": 357.55102040816325,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Oils import",
+     "value": 268.16326530612247,
+     "system": "food"
+    },
+    {
+     "item": "Sorting plant > Mushroom farm: Mushroom substrate",
+     "value": 180.0,
+     "system": "food"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Fish import",
+     "value": 153.77551020408163,
+     "system": "food"
+    },
+    {
+     "item": "Seaweed lines > Food hub & market: Seaweed",
+     "value": 89.38775510204081,
+     "system": "food"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Seafood processing hall > Mainland lime works: Shell",
+     "value": 5550.0,
+     "system": "food"
+    },
+    {
+     "item": "Residential buildings: Food eaten",
+     "value": 4047.12,
+     "system": "food"
+    },
+    {
+     "item": "Seafood processing hall > Mainland seafood market: Shellfish meat export",
+     "value": 2956.530612244898,
+     "system": "food"
+    },
+    {
+     "item": "Seafood processing hall > Blackwater bioreactor: Processing liquor",
+     "value": 2220.0,
+     "system": "food"
+    },
+    {
+     "item": "Commercial & civic bldgs: Food eaten",
+     "value": 1349.04,
+     "system": "food"
+    },
+    {
+     "item": "Residential buildings > Digesters & composter: Household food waste",
+     "value": 551.8799999999999,
+     "system": "food"
+    },
+    {
+     "item": "Insect farm: Insect farm mass loss",
+     "value": 226.5514285714284,
+     "system": "food"
+    },
+    {
+     "item": "Fish farm (recirculating): Fish farm mass loss",
+     "value": 150.6205714285714,
+     "system": "food"
+    },
+    {
+     "item": "Insect farm > Digesters & composter: Frass",
+     "value": 135.93085714285706,
+     "system": "food"
+    },
+    {
+     "item": "Mushroom farm > Digesters & composter: Spent substrate",
+     "value": 60.0,
+     "system": "food"
+    },
+    {
+     "item": "Fish farm (recirculating) > Digesters & composter: Fish sludge",
+     "value": 40.0,
+     "system": "food"
+    },
+    {
+     "item": "Mushroom farm: Mushroom farm mass loss",
+     "value": 30.612244897959187,
+     "system": "food"
+    },
+    {
+     "item": "Fish farm (recirculating) > Digesters & composter: Fish offal",
+     "value": 25.0,
+     "system": "food"
+    }
+   ]
+  },
+  {
+   "group": "protein",
+   "inflow": 738.1561224489795,
+   "outflow": 738.1561224489795,
+   "dstock": 0.0,
+   "residual": 0.0,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Shellfish sea lease > Seafood processing hall: Protein",
+     "value": 399.59999999999997,
+     "system": "protein"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Protein",
+     "value": 117.99183673469386,
+     "system": "protein"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Protein",
+     "value": 78.66122448979591,
+     "system": "protein"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Protein",
+     "value": 60.33673469387755,
+     "system": "protein"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Protein",
+     "value": 29.21734693877551,
+     "system": "protein"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Protein",
+     "value": 13.408163265306122,
+     "system": "protein"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Protein",
+     "value": 12.664285714285713,
+     "system": "protein"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Protein",
+     "value": 6.257142857142857,
+     "system": "protein"
+    },
+    {
+     "item": "Vertical farm: Protein formed",
+     "value": 6.0,
+     "system": "protein"
+    },
+    {
+     "item": "Rooftop greenhouses: Protein formed",
+     "value": 4.8,
+     "system": "protein"
+    },
+    {
+     "item": "Fish farm (recirculating): Protein formed",
+     "value": 4.75,
+     "system": "protein"
+    },
+    {
+     "item": "Mushroom farm: Protein formed",
+     "value": 2.6816326530612242,
+     "system": "protein"
+    },
+    {
+     "item": "Seaweed lines > Food hub & market: Protein",
+     "value": 1.7877551020408162,
+     "system": "protein"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Seafood processing hall > Mainland seafood market: Protein",
+     "value": 354.78367346938774,
+     "system": "protein"
+    },
+    {
+     "item": "Residential buildings: Protein eaten or wasted",
+     "value": 268.54875,
+     "system": "protein"
+    },
+    {
+     "item": "Commercial & civic bldgs: Protein eaten or wasted",
+     "value": 89.51625,
+     "system": "protein"
+    },
+    {
+     "item": "Seafood processing hall: Protein to feed",
+     "value": 18.0,
+     "system": "protein"
+    },
+    {
+     "item": "Food hub & market: Protein in losses",
+     "value": 7.307448979591811,
+     "system": "protein"
+    }
+   ]
+  },
+  {
+   "group": "foodenergy",
+   "inflow": 13822.738775510203,
+   "outflow": 13822.738775510205,
+   "dstock": 0.0,
+   "residual": -1.8189894035458565e-12,
+   "status": "balanced",
+   "items_in": [
+    {
+     "item": "Mainland food distributors > Food hub & market: Food energy",
+     "value": 4572.183673469387,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Shellfish sea lease > Seafood processing hall: Food energy",
+     "value": 2863.8,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Food energy",
+     "value": 2011.2244897959185,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Food energy",
+     "value": 1358.6938775510203,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Food energy",
+     "value": 893.8775510204082,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Food energy",
+     "value": 871.530612244898,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Food energy",
+     "value": 491.6326530612245,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Food energy",
+     "value": 253.28571428571425,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Mainland food distributors > Food hub & market: Food energy",
+     "value": 199.90816326530611,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Vertical farm: Food energy formed",
+     "value": 120.0,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Rooftop greenhouses: Food energy formed",
+     "value": 96.0,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Seaweed lines > Food hub & market: Food energy",
+     "value": 35.755102040816325,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Fish farm (recirculating): Food energy formed",
+     "value": 32.5,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Mushroom farm: Food energy formed",
+     "value": 22.346938775510203,
+     "system": "foodenergy"
+    }
+   ],
+   "items_out": [
+    {
+     "item": "Residential buildings: Food energy eaten or wasted",
+     "value": 8196.075,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Commercial & civic bldgs: Food energy eaten or wasted",
+     "value": 2732.025,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Seafood processing hall > Mainland seafood market: Food energy",
+     "value": 2542.6163265306122,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Food hub & market: Food energy in losses",
+     "value": 223.022448979591,
+     "system": "foodenergy"
+    },
+    {
+     "item": "Seafood processing hall: Food energy to feed",
+     "value": 129.0,
+     "system": "foodenergy"
+    }
+   ]
+  }
+ ],
+ "spatialChecks": [
+  {
+   "item": "Rooftop greenhouses",
+   "required": "8,000",
+   "available": "28,350",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "28 % of roofs. The energy model uses 65 % of roofs for PV: together 93 %, leaving little for plant and access - a conflict for the integrated design."
+  },
+  {
+   "item": "Indoor floor: vertical farm 1,200, mushrooms 300, fish 600, insects 400, processing 1,500, hub 2,000",
+   "required": "6,000",
+   "available": "11,680",
+   "unit": "m2",
+   "status": "PASS",
+   "note": "Available = 8 % of commercial floor area + 4,000 m2 of hull service floor (assumed)."
+  },
+  {
+   "item": "Quay for workboats and landing",
+   "required": "80.0",
+   "available": "250",
+   "unit": "m",
+   "status": "PASS",
+   "note": "44 t landed per working day; 250 m of working quay assumed on the leeward edge."
+  },
+  {
+   "item": "Sea lease (off-platform)",
+   "required": "191.0",
+   "available": "sea lease",
+   "unit": "ha",
+   "status": "UNTESTED",
+   "note": "Needs a marine farming licence, navigation corridors and a carrying-capacity study."
+  }
+ ],
+ "socioEconomicEnvironmental": [
+  {
+   "aspect": "Economic",
+   "finding": "Indicative capital cost about 37 M$ (A25). The shellfish lease is the productive core: 2,957 t/yr of export meat. Vertical-farm vegetables cost 3,600 MWh/yr of electricity; no price or cost model was built.",
+   "status": "indicative"
+  },
+  {
+   "aspect": "Social",
+   "finding": "Diet assumes 50 g/day of shellfish meat and 20 g/day of seaweed per person, which suits some food cultures and not others; allergy and preference need alternatives. Roughly 100-150 jobs in mariculture, processing and farming (not modelled). Visible food production supports food literacy.",
+   "status": "qualitative"
+  },
+  {
+   "aspect": "Environmental",
+   "finding": "Shellfish and seaweed are unfed and remove about 65 t of nitrogen per year in harvested protein, against about 57 t N/yr in the food the city eats. Risks not assessed: phytoplankton depletion (carrying capacity), biodeposits under the lines, harmful algal blooms and shellfish-toxin closures, heavy metals near a port, biosecurity.",
+   "status": "partly assessed"
+  },
+  {
+   "aspect": "Resilience",
+   "finding": "A bloom or pollution event would stop both the main protein source and the export; the 30-day dry reserve, mainland imports and frozen stock cover short closures only.",
+   "status": "partly assessed"
+  }
+ ],
+ "findings": [
+  {
+   "check": "Fresh-mass balance at every on-platform asset",
+   "result": "pass",
+   "note": "Table 4.1; crop growth is an explicit inflow, eating and respiration explicit outflows."
+  },
+  {
+   "check": "Protein and food-energy balance along the edible chain",
+   "result": "pass",
+   "note": "Hub, processing hall, farms and buildings close in t protein and Gcal (table 4.1)."
+  },
+  {
+   "check": "Boundary balances",
+   "result": "pass",
+   "note": "Table 4.2 for food mass, protein and food energy."
+  },
+  {
+   "check": "Net-positive in protein (F1, F2)",
+   "result": "pass",
+   "note": "Export/import 1.12; production/supply 1.13. Depends on a 185 ha lease outside the boundary."
+  },
+  {
+   "check": "Net-positive in food energy (F3)",
+   "result": "fail",
+   "note": "City production covers 28% of food energy. Staples, oils and pulses are imported. Not claimed."
+  },
+  {
+   "check": "Platform-only self-sufficiency",
+   "result": "fail (by physics)",
+   "note": "Reported in F4."
+  },
+  {
+   "check": "Yields and carrying capacity",
+   "result": "untested",
+   "note": "Shellfish, seaweed, greenhouse and vertical-farm yields are assumed typical values; no site water-quality, growth or carrying-capacity model."
+  },
+  {
+   "check": "Nutritional adequacy",
+   "result": "partly tested",
+   "note": "2,495 kcal and 82 g protein per person per day supplied; micronutrients not assessed."
+  },
+  {
+   "check": "Spatial fit on the platform",
+   "result": "pass",
+   "note": "Table 4.3; roof conflict with PV noted."
+  },
+  {
+   "check": "Azure Digital Twins import",
+   "result": "not performed",
+   "note": "Structure checked locally only."
+  }
+ ],
+ "exportStructureChecks": [
+  {
+   "check": "JSON round-trip of graph.json",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "unique twin IDs",
+   "result": "pass",
+   "detail": "21 twins"
+  },
+  {
+   "check": "unique relationship IDs",
+   "result": "pass",
+   "detail": "100 relationships"
+  },
+  {
+   "check": "every twin references a bundled model ID",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "relationship endpoints exist",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "stock and flow IDs unique across graph",
+   "result": "pass",
+   "detail": "4 stocks, 83 flows"
+  },
+  {
+   "check": "map keys are valid DTDL map keys",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "finite numeric values and declared map-entry fields only",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "displayName <= 30 characters",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "exactly one boundary twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundary stockIds/flowIds reference existing IDs",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundarySystemDefinition entry per requested system",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundedBy link from the site twin",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "no containment cycles",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundaryExchange targets are on-site assets",
+   "result": "pass",
+   "detail": ""
+  },
+  {
+   "check": "graph values agree with ledger values",
+   "result": "pass",
+   "detail": ""
+  }
+ ],
+ "importStatus": "Checked locally only (structure, IDs, units, balances). Not validated with the official DTDL parser and not imported into an Azure Digital Twins instance."
+}

@@ -1,0 +1,2132 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "fc2f-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "Floating city platform, 6.3 ha (63,000 m2) deck footprint plus hull volume below it, moored in a sheltered subtropical coastal bay about 2 km from a mainland port (assumed setting)",
+    "period": "2040-01-01/2040-12-31 (design operating year, 365 days, steady-state occupancy of 12,000 residents)",
+    "isEnvironment": true,
+    "stockIds": {
+     "fc2f_s_hub_store": true,
+     "fc2f_s_ras_fish": true,
+     "fc2f_s_vf_crop": true
+    },
+    "flowIds": {
+     "fc2f_f_imp_hub_staples": true,
+     "fc2f_f_imp_hub_staples_p": true,
+     "fc2f_f_imp_hub_staples_k": true,
+     "fc2f_f_imp_hub_pulses": true,
+     "fc2f_f_imp_hub_pulses_p": true,
+     "fc2f_f_imp_hub_pulses_k": true,
+     "fc2f_f_imp_hub_oils_sugar": true,
+     "fc2f_f_imp_hub_oils_sugar_k": true,
+     "fc2f_f_imp_hub_vegetables": true,
+     "fc2f_f_imp_hub_vegetables_p": true,
+     "fc2f_f_imp_hub_vegetables_k": true,
+     "fc2f_f_imp_hub_fruit": true,
+     "fc2f_f_imp_hub_fruit_p": true,
+     "fc2f_f_imp_hub_fruit_k": true,
+     "fc2f_f_imp_hub_fish": true,
+     "fc2f_f_imp_hub_fish_p": true,
+     "fc2f_f_imp_hub_fish_k": true,
+     "fc2f_f_imp_hub_eggs_dairy": true,
+     "fc2f_f_imp_hub_eggs_dairy_p": true,
+     "fc2f_f_imp_hub_eggs_dairy_k": true,
+     "fc2f_f_imp_hub_other": true,
+     "fc2f_f_imp_hub_other_p": true,
+     "fc2f_f_imp_hub_other_k": true,
+     "fc2f_f_gh_hub": true,
+     "fc2f_f_gh_hub_p": true,
+     "fc2f_f_gh_hub_k": true,
+     "fc2f_f_vf_hub": true,
+     "fc2f_f_vf_hub_p": true,
+     "fc2f_f_vf_hub_k": true,
+     "fc2f_f_mush_hub": true,
+     "fc2f_f_mush_hub_p": true,
+     "fc2f_f_mush_hub_k": true,
+     "fc2f_f_ras_hub": true,
+     "fc2f_f_ras_hub_p": true,
+     "fc2f_f_ras_hub_k": true,
+     "fc2f_f_swf_hub": true,
+     "fc2f_f_swf_hub_p": true,
+     "fc2f_f_swf_hub_k": true,
+     "fc2f_f_lease_proc": true,
+     "fc2f_f_lease_proc_p": true,
+     "fc2f_f_lease_proc_k": true,
+     "fc2f_f_proc_hub": true,
+     "fc2f_f_proc_hub_p": true,
+     "fc2f_f_proc_hub_k": true,
+     "fc2f_f_proc_mkt": true,
+     "fc2f_f_proc_mkt_p": true,
+     "fc2f_f_proc_mkt_k": true,
+     "fc2f_f_proc_ras": true,
+     "fc2f_f_proc_lime": true,
+     "fc2f_f_proc_bwp": true,
+     "fc2f_f_hub_res": true,
+     "fc2f_f_hub_res_p": true,
+     "fc2f_f_hub_res_k": true,
+     "fc2f_f_hub_com": true,
+     "fc2f_f_hub_com_p": true,
+     "fc2f_f_hub_com_k": true,
+     "fc2f_f_hub_bsf": true,
+     "fc2f_f_com_bsf": true,
+     "fc2f_f_res_org": true,
+     "fc2f_f_gh_bsf": true,
+     "fc2f_f_vf_bsf": true,
+     "fc2f_f_bsf_ras": true,
+     "fc2f_f_bsf_org": true,
+     "fc2f_f_ras_org_offal": true,
+     "fc2f_f_ras_org_sludge": true,
+     "fc2f_f_srt_mush": true,
+     "fc2f_f_mush_org": true,
+     "fc2f_f_esub_vf_e": true,
+     "fc2f_f_wsup_vf_w": true,
+     "fc2f_f_esub_gh_e": true,
+     "fc2f_f_wsup_gh_w": true,
+     "fc2f_f_esub_mush_e": true,
+     "fc2f_f_wsup_mush_w": true,
+     "fc2f_f_esub_ras_e": true,
+     "fc2f_f_wsup_ras_w": true,
+     "fc2f_f_esub_bsf_e": true,
+     "fc2f_f_esub_proc_e": true,
+     "fc2f_f_wsup_proc_w": true,
+     "fc2f_f_esub_hub_e": true,
+     "fc2f_f_wsup_hub_w": true
+    },
+    "boundarySystemDefinition": {
+     "food": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "fc2f-platform",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Floating city platform (6.3 ha)",
+    "displayName": "City platform",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-imp",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mainland food distributors (via port, by electric barge)",
+    "displayName": "Mainland food distributors",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-lease",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Shellfish longline sea lease (185 ha)",
+    "displayName": "Shellfish sea lease",
+    "system": "food",
+    "stock": {
+     "fc2f_s_lease_crop": {
+      "quantityName": "Shellfish on the lines",
+      "displayName": "Shellfish on lines",
+      "opening": 6660.0,
+      "closing": 6660.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2f-swf",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Seaweed lines within the sea lease (6 ha)",
+    "displayName": "Seaweed lines",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-srt",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Dry recyclables sorting plant (waste model)",
+    "displayName": "Sorting plant",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-gh",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop hydroponic greenhouses (8,000 m2)",
+    "displayName": "Rooftop greenhouses",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-vf",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Vertical farm in podium (5,000 m2 growing area)",
+    "displayName": "Vertical farm",
+    "system": "food",
+    "stock": {
+     "fc2f_s_vf_crop": {
+      "quantityName": "Standing crop in vertical farm",
+      "displayName": "Standing crop",
+      "opening": 15.0,
+      "closing": 15.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2f-proc",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Seafood landing and processing hall",
+    "displayName": "Seafood processing hall",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-mush",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Mushroom farm",
+    "displayName": "Mushroom farm",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-hub",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Food hub: market hall, cold store and dry-food reserve",
+    "displayName": "Food hub & market",
+    "system": "food",
+    "stock": {
+     "fc2f_s_hub_store": {
+      "quantityName": "Food held in cold store and dry reserve",
+      "displayName": "Food in store",
+      "opening": 317.59999999999997,
+      "closing": 317.59999999999997,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2f-ras",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Recirculating aquaculture fish farm",
+    "displayName": "Fish farm (recirculating)",
+    "system": "food",
+    "stock": {
+     "fc2f_s_ras_fish": {
+      "quantityName": "Live fish in tanks",
+      "displayName": "Live fish biomass",
+      "opening": 20.0,
+      "closing": 20.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "fc2f-bsf",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Black-soldier-fly insect farm",
+    "displayName": "Insect farm",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-res",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Residential buildings (household kitchens)",
+    "displayName": "Residential buildings",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-com",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Commercial and civic buildings (restaurants, canteens)",
+    "displayName": "Commercial & civic bldgs",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-mkt",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland seafood market",
+    "displayName": "Mainland seafood market",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-lime",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mainland lime and aggregate works",
+    "displayName": "Mainland lime works",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-org",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Organics recovery: digesters and composter (waste model)",
+    "displayName": "Digesters & composter",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-bwp",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Blackwater bioreactor (water model)",
+    "displayName": "Blackwater bioreactor",
+    "system": "food"
+   },
+   {
+    "$dtId": "fc2f-esub",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "City microgrid substation (energy model)",
+    "displayName": "Microgrid substation",
+    "system": "energy"
+   },
+   {
+    "$dtId": "fc2f-wsup",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Reclaimed-water tank and network (water model)",
+    "displayName": "Reclaimed-water network",
+    "system": "water"
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "fc2f-bounded-platform",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-srt",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-srt",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-gh",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-gh",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-vf",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-vf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-proc",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-proc",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-mush",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-mush",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-hub",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-ras",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-ras",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-bsf",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-bsf",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-res",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-res",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-com",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-com",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-org",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-org",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-bwp",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-bwp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-esub",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-esub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-contains-platform-wsup",
+    "$sourceId": "fc2f-platform",
+    "$targetId": "fc2f-wsup",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "fc2f-flow-imp-hub-food",
+    "$sourceId": "fc2f-imp",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland food distributors (via port, by electric barge) to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_imp_hub_staples": {
+      "quantityName": "Cereals, tubers and other staples imported",
+      "displayName": "Cereals import",
+      "value": 1474.8979591836733,
+      "unit": "t/year"
+     },
+     "fc2f_f_imp_hub_pulses": {
+      "quantityName": "Pulses, nuts and soy foods imported",
+      "displayName": "Pulses import",
+      "value": 357.55102040816325,
+      "unit": "t/year"
+     },
+     "fc2f_f_imp_hub_oils_sugar": {
+      "quantityName": "Oils and sugar imported",
+      "displayName": "Oils import",
+      "value": 268.16326530612247,
+      "unit": "t/year"
+     },
+     "fc2f_f_imp_hub_vegetables": {
+      "quantityName": "Vegetables imported",
+      "displayName": "Vegetables import",
+      "value": 844.2857142857142,
+      "unit": "t/year"
+     },
+     "fc2f_f_imp_hub_fruit": {
+      "quantityName": "Fruit imported",
+      "displayName": "Fruit import",
+      "value": 893.8775510204082,
+      "unit": "t/year"
+     },
+     "fc2f_f_imp_hub_fish": {
+      "quantityName": "Fish imported",
+      "displayName": "Fish import",
+      "value": 153.77551020408163,
+      "unit": "t/year"
+     },
+     "fc2f_f_imp_hub_eggs_dairy": {
+      "quantityName": "Eggs and dairy imported",
+      "displayName": "Eggs import",
+      "value": 670.4081632653061,
+      "unit": "t/year"
+     },
+     "fc2f_f_imp_hub_other": {
+      "quantityName": "Other foods and condiments imported",
+      "displayName": "Other foods import",
+      "value": 446.9387755102041,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-imp-hub-protein",
+    "$sourceId": "fc2f-imp",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland food distributors (via port, by electric barge) to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_imp_hub_staples_p": {
+      "quantityName": "Protein in cereals, tubers and other staples imported",
+      "displayName": "Protein",
+      "value": 117.99183673469386,
+      "unit": "t protein/year"
+     },
+     "fc2f_f_imp_hub_pulses_p": {
+      "quantityName": "Protein in pulses, nuts and soy foods imported",
+      "displayName": "Protein",
+      "value": 78.66122448979591,
+      "unit": "t protein/year"
+     },
+     "fc2f_f_imp_hub_vegetables_p": {
+      "quantityName": "Protein in vegetables imported",
+      "displayName": "Protein",
+      "value": 12.664285714285713,
+      "unit": "t protein/year"
+     },
+     "fc2f_f_imp_hub_fruit_p": {
+      "quantityName": "Protein in fruit imported",
+      "displayName": "Protein",
+      "value": 6.257142857142857,
+      "unit": "t protein/year"
+     },
+     "fc2f_f_imp_hub_fish_p": {
+      "quantityName": "Protein in fish imported",
+      "displayName": "Protein",
+      "value": 29.21734693877551,
+      "unit": "t protein/year"
+     },
+     "fc2f_f_imp_hub_eggs_dairy_p": {
+      "quantityName": "Protein in eggs and dairy imported",
+      "displayName": "Protein",
+      "value": 60.33673469387755,
+      "unit": "t protein/year"
+     },
+     "fc2f_f_imp_hub_other_p": {
+      "quantityName": "Protein in other foods and condiments imported",
+      "displayName": "Protein",
+      "value": 13.408163265306122,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-imp-hub-foodenergy",
+    "$sourceId": "fc2f-imp",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Mainland food distributors (via port, by electric barge) to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_imp_hub_staples_k": {
+      "quantityName": "Food energy in cereals, tubers and other staples imported",
+      "displayName": "Food energy",
+      "value": 4572.183673469387,
+      "unit": "Gcal/year"
+     },
+     "fc2f_f_imp_hub_pulses_k": {
+      "quantityName": "Food energy in pulses, nuts and soy foods imported",
+      "displayName": "Food energy",
+      "value": 1358.6938775510203,
+      "unit": "Gcal/year"
+     },
+     "fc2f_f_imp_hub_oils_sugar_k": {
+      "quantityName": "Food energy in oils and sugar imported",
+      "displayName": "Food energy",
+      "value": 2011.2244897959185,
+      "unit": "Gcal/year"
+     },
+     "fc2f_f_imp_hub_vegetables_k": {
+      "quantityName": "Food energy in vegetables imported",
+      "displayName": "Food energy",
+      "value": 253.28571428571425,
+      "unit": "Gcal/year"
+     },
+     "fc2f_f_imp_hub_fruit_k": {
+      "quantityName": "Food energy in fruit imported",
+      "displayName": "Food energy",
+      "value": 491.6326530612245,
+      "unit": "Gcal/year"
+     },
+     "fc2f_f_imp_hub_fish_k": {
+      "quantityName": "Food energy in fish imported",
+      "displayName": "Food energy",
+      "value": 199.90816326530611,
+      "unit": "Gcal/year"
+     },
+     "fc2f_f_imp_hub_eggs_dairy_k": {
+      "quantityName": "Food energy in eggs and dairy imported",
+      "displayName": "Food energy",
+      "value": 871.530612244898,
+      "unit": "Gcal/year"
+     },
+     "fc2f_f_imp_hub_other_k": {
+      "quantityName": "Food energy in other foods and condiments imported",
+      "displayName": "Food energy",
+      "value": 893.8775510204082,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-gh-hub-food",
+    "$sourceId": "fc2f-gh",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop hydroponic greenhouses (8,000 m2) to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_gh_hub": {
+      "quantityName": "Greenhouse vegetables",
+      "displayName": "Greenhouse vegetables",
+      "value": 320.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-gh-hub-protein",
+    "$sourceId": "fc2f-gh",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop hydroponic greenhouses (8,000 m2) to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_gh_hub_p": {
+      "quantityName": "Protein in greenhouse vegetables",
+      "displayName": "Protein",
+      "value": 4.8,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-gh-hub-foodenergy",
+    "$sourceId": "fc2f-gh",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop hydroponic greenhouses (8,000 m2) to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_gh_hub_k": {
+      "quantityName": "Food energy in greenhouse vegetables",
+      "displayName": "Food energy",
+      "value": 96.0,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-vf-hub-food",
+    "$sourceId": "fc2f-vf",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_vf_hub": {
+      "quantityName": "Vertical-farm greens and herbs",
+      "displayName": "Leafy greens & herbs",
+      "value": 400.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-vf-hub-protein",
+    "$sourceId": "fc2f-vf",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_vf_hub_p": {
+      "quantityName": "Protein in vertical-farm greens and herbs",
+      "displayName": "Protein",
+      "value": 6.0,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-vf-hub-foodenergy",
+    "$sourceId": "fc2f-vf",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_vf_hub_k": {
+      "quantityName": "Food energy in vertical-farm greens and herbs",
+      "displayName": "Food energy",
+      "value": 120.0,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-mush-hub-food",
+    "$sourceId": "fc2f-mush",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Mushroom farm to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_mush_hub": {
+      "quantityName": "Mushrooms",
+      "displayName": "Mushrooms",
+      "value": 89.38775510204081,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-mush-hub-protein",
+    "$sourceId": "fc2f-mush",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Mushroom farm to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_mush_hub_p": {
+      "quantityName": "Protein in mushrooms",
+      "displayName": "Protein",
+      "value": 2.6816326530612242,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-mush-hub-foodenergy",
+    "$sourceId": "fc2f-mush",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Mushroom farm to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_mush_hub_k": {
+      "quantityName": "Food energy in mushrooms",
+      "displayName": "Food energy",
+      "value": 22.346938775510203,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-ras-hub-food",
+    "$sourceId": "fc2f-ras",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating aquaculture fish farm to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_ras_hub": {
+      "quantityName": "Fish fillets and edible portions",
+      "displayName": "City-farmed fish",
+      "value": 25.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-ras-hub-protein",
+    "$sourceId": "fc2f-ras",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating aquaculture fish farm to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_ras_hub_p": {
+      "quantityName": "Protein in fish fillets and edible portions",
+      "displayName": "Protein",
+      "value": 4.75,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-ras-hub-foodenergy",
+    "$sourceId": "fc2f-ras",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating aquaculture fish farm to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_ras_hub_k": {
+      "quantityName": "Food energy in fish fillets and edible portions",
+      "displayName": "Food energy",
+      "value": 32.5,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-swf-hub-food",
+    "$sourceId": "fc2f-swf",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_swf_hub": {
+      "quantityName": "Seaweed for city consumption",
+      "displayName": "Seaweed",
+      "value": 89.38775510204081,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-swf-hub-protein",
+    "$sourceId": "fc2f-swf",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_swf_hub_p": {
+      "quantityName": "Protein in seaweed for city consumption",
+      "displayName": "Protein",
+      "value": 1.7877551020408162,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-swf-hub-foodenergy",
+    "$sourceId": "fc2f-swf",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_swf_hub_k": {
+      "quantityName": "Food energy in seaweed for city consumption",
+      "displayName": "Food energy",
+      "value": 35.755102040816325,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-swf-mkt-food",
+    "$sourceId": "fc2f-swf",
+    "$targetId": "fc2f-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Mainland seafood market (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_swf_mkt": {
+      "quantityName": "Seaweed exported",
+      "displayName": "Seaweed export",
+      "value": 90.61224489795919,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-swf-mkt-protein",
+    "$sourceId": "fc2f-swf",
+    "$targetId": "fc2f-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Mainland seafood market (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_swf_mkt_p": {
+      "quantityName": "Protein in seaweed exported",
+      "displayName": "Protein",
+      "value": 1.8122448979591839,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-swf-mkt-foodenergy",
+    "$sourceId": "fc2f-swf",
+    "$targetId": "fc2f-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seaweed lines within the sea lease (6 ha) to Mainland seafood market (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_swf_mkt_k": {
+      "quantityName": "Food energy in seaweed exported",
+      "displayName": "Food energy",
+      "value": 36.244897959183675,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-lease-proc-food",
+    "$sourceId": "fc2f-lease",
+    "$targetId": "fc2f-proc",
+    "$relationshipName": "flowsTo",
+    "name": "Shellfish longline sea lease (185 ha) to Seafood landing and processing hall (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_lease_proc": {
+      "quantityName": "Whole live shellfish landed",
+      "displayName": "Landed shellfish",
+      "value": 11100.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-lease-proc-protein",
+    "$sourceId": "fc2f-lease",
+    "$targetId": "fc2f-proc",
+    "$relationshipName": "flowsTo",
+    "name": "Shellfish longline sea lease (185 ha) to Seafood landing and processing hall (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_lease_proc_p": {
+      "quantityName": "Protein in landed shellfish meat",
+      "displayName": "Protein",
+      "value": 399.59999999999997,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-lease-proc-foodenergy",
+    "$sourceId": "fc2f-lease",
+    "$targetId": "fc2f-proc",
+    "$relationshipName": "flowsTo",
+    "name": "Shellfish longline sea lease (185 ha) to Seafood landing and processing hall (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_lease_proc_k": {
+      "quantityName": "Food energy in landed shellfish meat",
+      "displayName": "Food energy",
+      "value": 2863.8,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-proc-hub-food",
+    "$sourceId": "fc2f-proc",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Food hub: market hall, cold store and dry-food reserve (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_proc_hub": {
+      "quantityName": "Shellfish meat for city consumption",
+      "displayName": "Shellfish meat",
+      "value": 223.46938775510205,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-proc-hub-protein",
+    "$sourceId": "fc2f-proc",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Food hub: market hall, cold store and dry-food reserve (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_proc_hub_p": {
+      "quantityName": "Protein in shellfish meat for city consumption",
+      "displayName": "Protein",
+      "value": 26.816326530612244,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-proc-hub-foodenergy",
+    "$sourceId": "fc2f-proc",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Food hub: market hall, cold store and dry-food reserve (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_proc_hub_k": {
+      "quantityName": "Food energy in shellfish meat for city consumption",
+      "displayName": "Food energy",
+      "value": 192.18367346938774,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-proc-mkt-food",
+    "$sourceId": "fc2f-proc",
+    "$targetId": "fc2f-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Mainland seafood market (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_proc_mkt": {
+      "quantityName": "Shellfish meat exported",
+      "displayName": "Shellfish meat export",
+      "value": 2956.530612244898,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-proc-mkt-protein",
+    "$sourceId": "fc2f-proc",
+    "$targetId": "fc2f-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Mainland seafood market (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_proc_mkt_p": {
+      "quantityName": "Protein in shellfish meat exported",
+      "displayName": "Protein",
+      "value": 354.78367346938774,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-proc-mkt-foodenergy",
+    "$sourceId": "fc2f-proc",
+    "$targetId": "fc2f-mkt",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Mainland seafood market (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_proc_mkt_k": {
+      "quantityName": "Food energy in shellfish meat exported",
+      "displayName": "Food energy",
+      "value": 2542.6163265306122,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-proc-ras-food",
+    "$sourceId": "fc2f-proc",
+    "$targetId": "fc2f-ras",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Recirculating aquaculture fish farm (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_proc_ras": {
+      "quantityName": "Shellfish trimmings and undersize meat as fish feed",
+      "displayName": "Shellfish trimmings",
+      "value": 150.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-proc-lime-food",
+    "$sourceId": "fc2f-proc",
+    "$targetId": "fc2f-lime",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Mainland lime and aggregate works (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_proc_lime": {
+      "quantityName": "Clean shell",
+      "displayName": "Shell",
+      "value": 5550.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-proc-bwp-food",
+    "$sourceId": "fc2f-proc",
+    "$targetId": "fc2f-bwp",
+    "$relationshipName": "flowsTo",
+    "name": "Seafood landing and processing hall to Blackwater bioreactor (water model) (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_proc_bwp": {
+      "quantityName": "Cooking liquor, byssus and wash water",
+      "displayName": "Processing liquor",
+      "value": 2220.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-hub-res-food",
+    "$sourceId": "fc2f-hub",
+    "$targetId": "fc2f-res",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Residential buildings (household kitchens) (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_hub_res": {
+      "quantityName": "Food delivered to homes",
+      "displayName": "Food supply",
+      "value": 4599.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-hub-res-protein",
+    "$sourceId": "fc2f-hub",
+    "$targetId": "fc2f-res",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Residential buildings (household kitchens) (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_hub_res_p": {
+      "quantityName": "Protein in food delivered",
+      "displayName": "Protein",
+      "value": 268.54875,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-hub-res-foodenergy",
+    "$sourceId": "fc2f-hub",
+    "$targetId": "fc2f-res",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Residential buildings (household kitchens) (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_hub_res_k": {
+      "quantityName": "Food energy in food delivered",
+      "displayName": "Food energy",
+      "value": 8196.075,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-hub-com-food",
+    "$sourceId": "fc2f-hub",
+    "$targetId": "fc2f-com",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Commercial and civic buildings (restaurants, canteens) (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_hub_com": {
+      "quantityName": "Food delivered to restaurants and canteens",
+      "displayName": "Food supply",
+      "value": 1533.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-hub-com-protein",
+    "$sourceId": "fc2f-hub",
+    "$targetId": "fc2f-com",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Commercial and civic buildings (restaurants, canteens) (protein)",
+    "system": "protein",
+    "flow": {
+     "fc2f_f_hub_com_p": {
+      "quantityName": "Protein in food delivered",
+      "displayName": "Protein",
+      "value": 89.51625,
+      "unit": "t protein/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-hub-com-foodenergy",
+    "$sourceId": "fc2f-hub",
+    "$targetId": "fc2f-com",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Commercial and civic buildings (restaurants, canteens) (foodenergy)",
+    "system": "foodenergy",
+    "flow": {
+     "fc2f_f_hub_com_k": {
+      "quantityName": "Food energy in food delivered",
+      "displayName": "Food energy",
+      "value": 2732.025,
+      "unit": "Gcal/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-hub-bsf-food",
+    "$sourceId": "fc2f-hub",
+    "$targetId": "fc2f-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "Food hub: market hall, cold store and dry-food reserve to Black-soldier-fly insect farm (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_hub_bsf": {
+      "quantityName": "Spoiled and trimmed food from hub",
+      "displayName": "Hub losses",
+      "value": 125.14285714285688,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-com-bsf-food",
+    "$sourceId": "fc2f-com",
+    "$targetId": "fc2f-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "Commercial and civic buildings (restaurants, canteens) to Black-soldier-fly insect farm (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_com_bsf": {
+      "quantityName": "Commercial kitchen food waste",
+      "displayName": "Kitchen food waste",
+      "value": 183.95999999999998,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-res-org-food",
+    "$sourceId": "fc2f-res",
+    "$targetId": "fc2f-org",
+    "$relationshipName": "flowsTo",
+    "name": "Residential buildings (household kitchens) to Organics recovery: digesters and composter (waste model) (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_res_org": {
+      "quantityName": "Household food waste",
+      "displayName": "Household food waste",
+      "value": 551.8799999999999,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-gh-bsf-food",
+    "$sourceId": "fc2f-gh",
+    "$targetId": "fc2f-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "Rooftop hydroponic greenhouses (8,000 m2) to Black-soldier-fly insect farm (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_gh_bsf": {
+      "quantityName": "Greenhouse crop residues",
+      "displayName": "Crop residues",
+      "value": 64.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-vf-bsf-food",
+    "$sourceId": "fc2f-vf",
+    "$targetId": "fc2f-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "Vertical farm in podium (5,000 m2 growing area) to Black-soldier-fly insect farm (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_vf_bsf": {
+      "quantityName": "Vertical-farm crop residues",
+      "displayName": "Crop residues",
+      "value": 80.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-bsf-ras-food",
+    "$sourceId": "fc2f-bsf",
+    "$targetId": "fc2f-ras",
+    "$relationshipName": "flowsTo",
+    "name": "Black-soldier-fly insect farm to Recirculating aquaculture fish farm (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_bsf_ras": {
+      "quantityName": "Live insect larvae as fish feed",
+      "displayName": "Insect larvae",
+      "value": 90.62057142857138,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-bsf-org-food",
+    "$sourceId": "fc2f-bsf",
+    "$targetId": "fc2f-org",
+    "$relationshipName": "flowsTo",
+    "name": "Black-soldier-fly insect farm to Organics recovery: digesters and composter (waste model) (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_bsf_org": {
+      "quantityName": "Insect frass",
+      "displayName": "Frass",
+      "value": 135.93085714285706,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-ras-org-food",
+    "$sourceId": "fc2f-ras",
+    "$targetId": "fc2f-org",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating aquaculture fish farm to Organics recovery: digesters and composter (waste model) (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_ras_org_offal": {
+      "quantityName": "Fish offal and frames",
+      "displayName": "Fish offal",
+      "value": 25.0,
+      "unit": "t/year"
+     },
+     "fc2f_f_ras_org_sludge": {
+      "quantityName": "Fish-farm sludge",
+      "displayName": "Fish sludge",
+      "value": 40.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-srt-mush-food",
+    "$sourceId": "fc2f-srt",
+    "$targetId": "fc2f-mush",
+    "$relationshipName": "flowsTo",
+    "name": "Dry recyclables sorting plant (waste model) to Mushroom farm (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_srt_mush": {
+      "quantityName": "Cardboard and coffee grounds as mushroom substrate",
+      "displayName": "Mushroom substrate",
+      "value": 180.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-mush-org-food",
+    "$sourceId": "fc2f-mush",
+    "$targetId": "fc2f-org",
+    "$relationshipName": "flowsTo",
+    "name": "Mushroom farm to Organics recovery: digesters and composter (waste model) (food)",
+    "system": "food",
+    "flow": {
+     "fc2f_f_mush_org": {
+      "quantityName": "Spent mushroom substrate",
+      "displayName": "Spent substrate",
+      "value": 60.0,
+      "unit": "t/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-esub-vf-energy",
+    "$sourceId": "fc2f-esub",
+    "$targetId": "fc2f-vf",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Vertical farm in podium (5,000 m2 growing area) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2f_f_esub_vf_e": {
+      "quantityName": "Electricity to vertical farm",
+      "displayName": "Electricity",
+      "value": 3600.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-wsup-vf-water",
+    "$sourceId": "fc2f-wsup",
+    "$targetId": "fc2f-vf",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and network (water model) to Vertical farm in podium (5,000 m2 growing area) (water)",
+    "system": "water",
+    "flow": {
+     "fc2f_f_wsup_vf_w": {
+      "quantityName": "Water to vertical farm",
+      "displayName": "Water",
+      "value": 8000.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-esub-gh-energy",
+    "$sourceId": "fc2f-esub",
+    "$targetId": "fc2f-gh",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Rooftop hydroponic greenhouses (8,000 m2) (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2f_f_esub_gh_e": {
+      "quantityName": "Electricity to greenhouses",
+      "displayName": "Electricity",
+      "value": 480.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-wsup-gh-water",
+    "$sourceId": "fc2f-wsup",
+    "$targetId": "fc2f-gh",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and network (water model) to Rooftop hydroponic greenhouses (8,000 m2) (water)",
+    "system": "water",
+    "flow": {
+     "fc2f_f_wsup_gh_w": {
+      "quantityName": "Water to greenhouses",
+      "displayName": "Water",
+      "value": 19200.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-esub-mush-energy",
+    "$sourceId": "fc2f-esub",
+    "$targetId": "fc2f-mush",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Mushroom farm (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2f_f_esub_mush_e": {
+      "quantityName": "Electricity to mushroom farm",
+      "displayName": "Electricity",
+      "value": 134.0816326530612,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-wsup-mush-water",
+    "$sourceId": "fc2f-wsup",
+    "$targetId": "fc2f-mush",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and network (water model) to Mushroom farm (water)",
+    "system": "water",
+    "flow": {
+     "fc2f_f_wsup_mush_w": {
+      "quantityName": "Water to mushroom farm",
+      "displayName": "Water",
+      "value": 893.8775510204082,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-esub-ras-energy",
+    "$sourceId": "fc2f-esub",
+    "$targetId": "fc2f-ras",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Recirculating aquaculture fish farm (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2f_f_esub_ras_e": {
+      "quantityName": "Electricity to fish farm",
+      "displayName": "Electricity",
+      "value": 300.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-wsup-ras-water",
+    "$sourceId": "fc2f-wsup",
+    "$targetId": "fc2f-ras",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and network (water model) to Recirculating aquaculture fish farm (water)",
+    "system": "water",
+    "flow": {
+     "fc2f_f_wsup_ras_w": {
+      "quantityName": "Water to fish farm",
+      "displayName": "Water",
+      "value": 20000.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-esub-bsf-energy",
+    "$sourceId": "fc2f-esub",
+    "$targetId": "fc2f-bsf",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Black-soldier-fly insect farm (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2f_f_esub_bsf_e": {
+      "quantityName": "Electricity to insect farm",
+      "displayName": "Electricity",
+      "value": 90.62057142857138,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-esub-proc-energy",
+    "$sourceId": "fc2f-esub",
+    "$targetId": "fc2f-proc",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Seafood landing and processing hall (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2f_f_esub_proc_e": {
+      "quantityName": "Electricity to seafood processing",
+      "displayName": "Electricity",
+      "value": 888.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-wsup-proc-water",
+    "$sourceId": "fc2f-wsup",
+    "$targetId": "fc2f-proc",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and network (water model) to Seafood landing and processing hall (water)",
+    "system": "water",
+    "flow": {
+     "fc2f_f_wsup_proc_w": {
+      "quantityName": "Water to seafood processing",
+      "displayName": "Water",
+      "value": 11100.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-esub-hub-energy",
+    "$sourceId": "fc2f-esub",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "City microgrid substation (energy model) to Food hub: market hall, cold store and dry-food reserve (energy)",
+    "system": "energy",
+    "flow": {
+     "fc2f_f_esub_hub_e": {
+      "quantityName": "Electricity to food hub cold chain",
+      "displayName": "Electricity",
+      "value": 625.7142857142858,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-flow-wsup-hub-water",
+    "$sourceId": "fc2f-wsup",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed-water tank and network (water model) to Food hub: market hall, cold store and dry-food reserve (water)",
+    "system": "water",
+    "flow": {
+     "fc2f_f_wsup_hub_w": {
+      "quantityName": "Water to food hub cold chain",
+      "displayName": "Water",
+      "value": 1877.1428571428569,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "fc2f-x-gh_grow",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-gh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "food",
+    "quantityName": "Biomass grown in greenhouses from CO2, water and nutrients",
+    "displayName": "Crop growth",
+    "value": 384.0,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-vf_grow",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-vf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "food",
+    "quantityName": "Biomass grown in vertical farm from CO2, water and nutrients",
+    "displayName": "Crop growth",
+    "value": 480.0,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-res_eat",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "Food eaten at home (leaves the food system as metabolism)",
+    "displayName": "Food eaten",
+    "value": 4047.12,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-com_eat",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "Food eaten in restaurants and canteens",
+    "displayName": "Food eaten",
+    "value": 1349.04,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-bsf_loss",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-bsf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "Insect respiration and evaporation",
+    "displayName": "Insect farm mass loss",
+    "value": 226.5514285714284,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-ras_loss",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-ras",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "Fish respiration and water lost from feed",
+    "displayName": "Fish farm mass loss",
+    "value": 150.6205714285714,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-mush_loss",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-mush",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "food",
+    "quantityName": "Substrate respired and evaporated",
+    "displayName": "Mushroom farm mass loss",
+    "value": 30.612244897959187,
+    "unit": "t/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-gh_syn_p",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-gh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "protein",
+    "quantityName": "Protein formed in greenhouse crops",
+    "displayName": "Protein formed",
+    "value": 4.8,
+    "unit": "t protein/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-vf_syn_p",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-vf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "protein",
+    "quantityName": "Protein formed in vertical-farm crops",
+    "displayName": "Protein formed",
+    "value": 6.0,
+    "unit": "t protein/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-mush_syn_p",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-mush",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "protein",
+    "quantityName": "Protein formed in mushrooms",
+    "displayName": "Protein formed",
+    "value": 2.6816326530612242,
+    "unit": "t protein/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-ras_syn_p",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-ras",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "protein",
+    "quantityName": "Protein in edible fish (from feed outside the edible chain)",
+    "displayName": "Protein formed",
+    "value": 4.75,
+    "unit": "t protein/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-proc_byp_p",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-proc",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "protein",
+    "quantityName": "Protein in shellfish trimmings sent to fish feed",
+    "displayName": "Protein to feed",
+    "value": 18.0,
+    "unit": "t protein/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-hub_loss_p",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "protein",
+    "quantityName": "Protein in hub losses (to insect farm)",
+    "displayName": "Protein in losses",
+    "value": 7.307448979591811,
+    "unit": "t protein/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-res_use_p",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "protein",
+    "quantityName": "Protein eaten or discarded",
+    "displayName": "Protein eaten or wasted",
+    "value": 268.54875,
+    "unit": "t protein/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-com_use_p",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "protein",
+    "quantityName": "Protein eaten or discarded",
+    "displayName": "Protein eaten or wasted",
+    "value": 89.51625,
+    "unit": "t protein/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-gh_syn_k",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-gh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "foodenergy",
+    "quantityName": "Food energy formed in greenhouse crops",
+    "displayName": "Food energy formed",
+    "value": 96.0,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-vf_syn_k",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-vf",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "foodenergy",
+    "quantityName": "Food energy formed in vertical-farm crops",
+    "displayName": "Food energy formed",
+    "value": 120.0,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-mush_syn_k",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-mush",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "foodenergy",
+    "quantityName": "Food energy formed in mushrooms",
+    "displayName": "Food energy formed",
+    "value": 22.346938775510203,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-ras_syn_k",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-ras",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "foodenergy",
+    "quantityName": "Food energy in edible fish (from feed outside the edible chain)",
+    "displayName": "Food energy formed",
+    "value": 32.5,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-proc_byp_k",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-proc",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "foodenergy",
+    "quantityName": "Food energy in shellfish trimmings sent to fish feed",
+    "displayName": "Food energy to feed",
+    "value": 129.0,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-hub_loss_k",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-hub",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "foodenergy",
+    "quantityName": "Food energy in hub losses (to insect farm)",
+    "displayName": "Food energy in losses",
+    "value": 223.022448979591,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-res_use_k",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-res",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "foodenergy",
+    "quantityName": "Food energy eaten or discarded",
+    "displayName": "Food energy eaten or wasted",
+    "value": 8196.075,
+    "unit": "Gcal/year"
+   },
+   {
+    "$relationshipId": "fc2f-x-com_use_k",
+    "$sourceId": "fc2f-boundary",
+    "$targetId": "fc2f-com",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "foodenergy",
+    "quantityName": "Food energy eaten or discarded",
+    "displayName": "Food energy eaten or wasted",
+    "value": 2732.025,
+    "unit": "Gcal/year"
+   }
+  ]
+ }
+}
