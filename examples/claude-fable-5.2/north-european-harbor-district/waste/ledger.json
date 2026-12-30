@@ -1,0 +1,1429 @@
+{
+ "design": "North European harbor district: waste system",
+ "boundary": {
+  "id": "nehd-ws-boundary",
+  "spaceExtent": "Former industrial harbor, North European harbor city: 200 ha district (150 ha land, 50 ha water)",
+  "period": "2035-01-01/2035-12-31",
+  "periodStart": "2035-01-01T00:00:00Z",
+  "periodEnd": "2035-12-31T24:00:00Z"
+ },
+ "requestedSystems": {
+  "waste": {
+   "flowUnit": "t/year",
+   "stockUnit": "t",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "systemUnits": {
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0
+  }
+ },
+ "twins": [
+  {
+   "id": "nehd-ws-site",
+   "role": "site",
+   "name": "North European harbor district: waste system site",
+   "primarySystem": "site",
+   "location": "on-site",
+   "systems": [],
+   "note": "Container for on-site assets; carries no stocks or flows."
+  },
+  {
+   "id": "nehd-ws-bld",
+   "role": "process",
+   "name": "Building stock: 11,000 apartments and 110,000 m2 of schools, shops and services",
+   "primarySystem": "waste",
+   "location": "on-site",
+   "systems": [
+    "waste"
+   ],
+   "note": "Sorting at source into food, paper, packaging and residual waste."
+  },
+  {
+   "id": "nehd-ws-parks",
+   "role": "process",
+   "name": "Parks, green corridors and shoreline planting on clean fill (65 ha)",
+   "primarySystem": "waste",
+   "location": "on-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-vac",
+   "role": "process",
+   "name": "Underground vacuum collection system with inlets for residual, food and paper, and two terminals",
+   "primarySystem": "waste",
+   "location": "on-site",
+   "systems": [
+    "energy",
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-rooms",
+   "role": "process",
+   "name": "Block recycling rooms for glass, metal and plastic packaging",
+   "primarySystem": "waste",
+   "location": "on-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-rc",
+   "role": "process",
+   "name": "District reuse and recycling centre (bulky, electrical, hazardous, textiles)",
+   "primarySystem": "waste",
+   "location": "on-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-compost",
+   "role": "process",
+   "name": "Park composting yard",
+   "primarySystem": "waste",
+   "location": "on-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-mrf",
+   "role": "process",
+   "name": "Sorting plant for paper and packaging",
+   "primarySystem": "waste",
+   "location": "off-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-recyc",
+   "role": "output",
+   "name": "Material recycling industries (paper, glass, metal, plastics, electronics)",
+   "primarySystem": "waste",
+   "location": "off-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-dig",
+   "role": "process",
+   "name": "Co-digestion plant at the wastewater works (sludge and food waste)",
+   "primarySystem": "waste",
+   "location": "off-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-farm",
+   "role": "output",
+   "name": "Arable land receiving certified digestate",
+   "primarySystem": "waste",
+   "location": "off-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-chp-w",
+   "role": "process",
+   "name": "Waste-fired combined heat and power line with flue-gas condensation",
+   "primarySystem": "waste",
+   "location": "off-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-ash",
+   "role": "process",
+   "name": "Bottom-ash treatment plant (metal recovery and grading)",
+   "primarySystem": "waste",
+   "location": "off-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-agg",
+   "role": "output",
+   "name": "Road-base and construction works using graded ash aggregate",
+   "primarySystem": "waste",
+   "location": "off-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-haz",
+   "role": "process",
+   "name": "Hazardous waste treatment facility",
+   "primarySystem": "waste",
+   "location": "off-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-landfill",
+   "role": "output",
+   "name": "Regional landfill (inert and hazardous-residue cells)",
+   "primarySystem": "waste",
+   "location": "off-site",
+   "systems": [
+    "waste"
+   ],
+   "note": ""
+  },
+  {
+   "id": "nehd-ws-sub",
+   "role": "input",
+   "name": "District substation and low-voltage grid",
+   "primarySystem": "energy",
+   "location": "on-site",
+   "systems": [
+    "energy"
+   ],
+   "note": ""
+  }
+ ],
+ "stocks": [
+  {
+   "stockId": "nehd_ws_s_ws_vac",
+   "twin": "nehd-ws-vac",
+   "system": "waste",
+   "quantityName": "waste held in terminal containers",
+   "opening": 20.0,
+   "closing": 20.0,
+   "unit": "t",
+   "openingAt": "2035-01-01T00:00:00Z",
+   "closingAt": "2035-12-31T24:00:00Z",
+   "capacity": 60.0,
+   "insideBoundary": true,
+   "basis": "assumption: about one day of collection at both period ends"
+  },
+  {
+   "stockId": "nehd_ws_s_ws_landfill",
+   "twin": "nehd-ws-landfill",
+   "system": "waste",
+   "quantityName": "district waste and residues deposited since 1 January",
+   "opening": 0.0,
+   "closing": 637.4496,
+   "unit": "t",
+   "openingAt": "2035-01-01T00:00:00Z",
+   "closingAt": "2035-12-31T24:00:00Z",
+   "capacity": null,
+   "insideBoundary": false,
+   "basis": "counted from zero at the start of the period"
+  }
+ ],
+ "flows": [
+  {
+   "flowId": "nehd_ws_f_ws_food",
+   "relationshipId": "nehd-ws-rel-bld-to-vac-waste",
+   "source": "nehd-ws-bld",
+   "target": "nehd-ws-vac",
+   "system": "waste",
+   "quantityName": "separated food waste",
+   "value": 2029.9999999999998,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "internal",
+   "referenceOnly": false,
+   "basis": "70 % of food waste"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_paper",
+   "relationshipId": "nehd-ws-rel-bld-to-vac-waste",
+   "source": "nehd-ws-bld",
+   "target": "nehd-ws-vac",
+   "system": "waste",
+   "quantityName": "separated paper and cardboard",
+   "value": 1800.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "internal",
+   "referenceOnly": false,
+   "basis": "75 % of paper"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_resid",
+   "relationshipId": "nehd-ws-rel-bld-to-vac-waste",
+   "source": "nehd-ws-bld",
+   "target": "nehd-ws-vac",
+   "system": "waste",
+   "quantityName": "residual waste",
+   "value": 4910.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "internal",
+   "referenceOnly": false,
+   "basis": "everything not sorted out, less inert items taken to the centre"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_pack",
+   "relationshipId": "nehd-ws-rel-bld-to-rooms-waste",
+   "source": "nehd-ws-bld",
+   "target": "nehd-ws-rooms",
+   "system": "waste",
+   "quantityName": "glass, metal and plastic packaging",
+   "value": 1500.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "internal",
+   "referenceOnly": false,
+   "basis": "glass 90 %, metal 80 %, plastics 45 % captured"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_rc",
+   "relationshipId": "nehd-ws-rel-bld-to-rc-waste",
+   "source": "nehd-ws-bld",
+   "target": "nehd-ws-rc",
+   "system": "waste",
+   "quantityName": "bulky, electrical, hazardous, textile and inert items",
+   "value": 1360.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "internal",
+   "referenceOnly": false,
+   "basis": "all bulky; 90 % of electrical and hazardous; 40 % of textiles; 70 t inert"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_garden",
+   "relationshipId": "nehd-ws-rel-parks-to-compost-waste",
+   "source": "nehd-ws-parks",
+   "target": "nehd-ws-compost",
+   "system": "waste",
+   "quantityName": "park and garden waste",
+   "value": 380.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "internal",
+   "referenceOnly": false,
+   "basis": "95 % of park waste"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_garden_res",
+   "relationshipId": "nehd-ws-rel-parks-to-vac-waste",
+   "source": "nehd-ws-parks",
+   "target": "nehd-ws-vac",
+   "system": "waste",
+   "quantityName": "park litter in residual waste",
+   "value": 20.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "internal",
+   "referenceOnly": false,
+   "basis": "5 %"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_compost",
+   "relationshipId": "nehd-ws-rel-compost-to-parks-waste",
+   "source": "nehd-ws-compost",
+   "target": "nehd-ws-parks",
+   "system": "waste",
+   "quantityName": "compost returned to parks",
+   "value": 150.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "internal",
+   "referenceOnly": false,
+   "basis": "about 40 % of input mass"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_food_dig",
+   "relationshipId": "nehd-ws-rel-vac-to-dig-waste",
+   "source": "nehd-ws-vac",
+   "target": "nehd-ws-dig",
+   "system": "waste",
+   "quantityName": "food waste to digestion",
+   "value": 2029.9999999999998,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "export",
+   "referenceOnly": false,
+   "basis": "all separated food waste"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_paper_mrf",
+   "relationshipId": "nehd-ws-rel-vac-to-mrf-waste",
+   "source": "nehd-ws-vac",
+   "target": "nehd-ws-mrf",
+   "system": "waste",
+   "quantityName": "paper to sorting",
+   "value": 1800.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "export",
+   "referenceOnly": false,
+   "basis": "all separated paper"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_resid_chp",
+   "relationshipId": "nehd-ws-rel-vac-to-chp-w-waste",
+   "source": "nehd-ws-vac",
+   "target": "nehd-ws-chp-w",
+   "system": "waste",
+   "quantityName": "residual waste to energy recovery",
+   "value": 4930.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "export",
+   "referenceOnly": false,
+   "basis": "all residual waste"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_pack_mrf",
+   "relationshipId": "nehd-ws-rel-rooms-to-mrf-waste",
+   "source": "nehd-ws-rooms",
+   "target": "nehd-ws-mrf",
+   "system": "waste",
+   "quantityName": "packaging to sorting",
+   "value": 1500.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "export",
+   "referenceOnly": false,
+   "basis": "all collected packaging"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_mrf_out",
+   "relationshipId": "nehd-ws-rel-mrf-to-recyc-waste",
+   "source": "nehd-ws-mrf",
+   "target": "nehd-ws-recyc",
+   "system": "waste",
+   "quantityName": "sorted paper and packaging to recyclers",
+   "value": 3066.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "input - rejects"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_mrf_rej",
+   "relationshipId": "nehd-ws-rel-mrf-to-chp-w-waste",
+   "source": "nehd-ws-mrf",
+   "target": "nehd-ws-chp-w",
+   "system": "waste",
+   "quantityName": "sorting rejects",
+   "value": 234.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "10 % of paper and plastics"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_rc_recyc",
+   "relationshipId": "nehd-ws-rel-rc-to-recyc-waste",
+   "source": "nehd-ws-rc",
+   "target": "nehd-ws-recyc",
+   "system": "waste",
+   "quantityName": "wood, textiles and electrical items to recyclers",
+   "value": 405.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "export",
+   "referenceOnly": false,
+   "basis": "120 t bulky + half of textiles + electrical"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_rc_fuel",
+   "relationshipId": "nehd-ws-rel-rc-to-chp-w-waste",
+   "source": "nehd-ws-rc",
+   "target": "nehd-ws-chp-w",
+   "system": "waste",
+   "quantityName": "combustible bulky waste",
+   "value": 600.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "export",
+   "referenceOnly": false,
+   "basis": "bulky - reused - recycled - inert"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_rc_lf",
+   "relationshipId": "nehd-ws-rel-rc-to-landfill-waste",
+   "source": "nehd-ws-rc",
+   "target": "nehd-ws-landfill",
+   "system": "waste",
+   "quantityName": "inert waste to landfill",
+   "value": 100.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "export",
+   "referenceOnly": false,
+   "basis": "30 t + 70 t"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_rc_haz",
+   "relationshipId": "nehd-ws-rel-rc-to-haz-waste",
+   "source": "nehd-ws-rc",
+   "target": "nehd-ws-haz",
+   "system": "waste",
+   "quantityName": "hazardous waste",
+   "value": 45.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "export",
+   "referenceOnly": false,
+   "basis": "90 % captured"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_dig_rej",
+   "relationshipId": "nehd-ws-rel-dig-to-chp-w-waste",
+   "source": "nehd-ws-dig",
+   "target": "nehd-ws-chp-w",
+   "system": "waste",
+   "quantityName": "digestion pre-treatment rejects",
+   "value": 162.39999999999998,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "8 % of food waste (bags, packaging)"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_digestate",
+   "relationshipId": "nehd-ws-rel-dig-to-farm-waste",
+   "source": "nehd-ws-dig",
+   "target": "nehd-ws-farm",
+   "system": "waste",
+   "quantityName": "digestate",
+   "value": 1603.6999999999998,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "input - rejects - biogas mass"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_bottom",
+   "relationshipId": "nehd-ws-rel-chp-w-to-ash-waste",
+   "source": "nehd-ws-chp-w",
+   "target": "nehd-ws-ash",
+   "system": "waste",
+   "quantityName": "bottom ash",
+   "value": 1066.752,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "18 % of waste burned"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_fly",
+   "relationshipId": "nehd-ws-rel-chp-w-to-landfill-waste",
+   "source": "nehd-ws-chp-w",
+   "target": "nehd-ws-landfill",
+   "system": "waste",
+   "quantityName": "fly ash and flue-gas cleaning residue",
+   "value": 207.424,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "3.5 % of waste burned; reagent mass neglected"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_ash_metal",
+   "relationshipId": "nehd-ws-rel-ash-to-recyc-waste",
+   "source": "nehd-ws-ash",
+   "target": "nehd-ws-recyc",
+   "system": "waste",
+   "quantityName": "metals recovered from bottom ash",
+   "value": 85.34016,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "8 %"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_ash_agg",
+   "relationshipId": "nehd-ws-rel-ash-to-agg-waste",
+   "source": "nehd-ws-ash",
+   "target": "nehd-ws-agg",
+   "system": "waste",
+   "quantityName": "graded ash used as construction aggregate",
+   "value": 661.3862399999999,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "62 % (assumption; depends on permits)"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_ash_lf",
+   "relationshipId": "nehd-ws-rel-ash-to-landfill-waste",
+   "source": "nehd-ws-ash",
+   "target": "nehd-ws-landfill",
+   "system": "waste",
+   "quantityName": "bottom ash fraction to landfill",
+   "value": 320.02560000000005,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "30 %"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_haz_lf",
+   "relationshipId": "nehd-ws-rel-haz-to-landfill-waste",
+   "source": "nehd-ws-haz",
+   "target": "nehd-ws-landfill",
+   "system": "waste",
+   "quantityName": "stabilised hazardous residues",
+   "value": 10.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "off-site",
+   "referenceOnly": false,
+   "basis": "10 t per 45 t treated"
+  },
+  {
+   "flowId": "nehd_ws_f_ws_ref_vac_el",
+   "relationshipId": "nehd-ws-rel-sub-to-vac-energy",
+   "source": "nehd-ws-sub",
+   "target": "nehd-ws-vac",
+   "system": "energy",
+   "quantityName": "electricity for vacuum fans",
+   "value": 788.4,
+   "unit": "MWh/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "boundaryStatus": "internal",
+   "referenceOnly": true,
+   "basis": "90 kWh per tonne collected (assumption)"
+  }
+ ],
+ "boundaryExchanges": [
+  {
+   "exchangeId": "nehd-ws-x-ws-goods",
+   "asset": "nehd-ws-bld",
+   "direction": "inflow",
+   "system": "waste",
+   "quantityName": "goods, food and packaging that become waste in the year",
+   "value": 11600.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "basis": "generation excluding park waste"
+  },
+  {
+   "exchangeId": "nehd-ws-x-ws-growth",
+   "asset": "nehd-ws-parks",
+   "direction": "inflow",
+   "system": "waste",
+   "quantityName": "net plant growth removed as park waste",
+   "value": 250.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "basis": "park waste minus compost returned"
+  },
+  {
+   "exchangeId": "nehd-ws-x-ws-compost-loss",
+   "asset": "nehd-ws-compost",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "water and carbon dioxide lost in composting",
+   "value": 230.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "basis": "input - compost"
+  },
+  {
+   "exchangeId": "nehd-ws-x-ws-reuse",
+   "asset": "nehd-ws-rc",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "furniture, textiles and goods returned to use",
+   "value": 210.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "basis": "150 t bulky + half of collected textiles"
+  }
+ ],
+ "offsiteExchanges": [
+  {
+   "exchangeId": "nehd_ws_x_ws_gas",
+   "asset": "nehd-ws-dig",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "mass leaving as biogas",
+   "value": 263.9,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "basis": "13 % of input mass"
+  },
+  {
+   "exchangeId": "nehd_ws_x_ws_flue",
+   "asset": "nehd-ws-chp-w",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "mass leaving as flue gas (carbon dioxide and water)",
+   "value": 4652.223999999999,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "basis": "input - ashes; combustion air excluded on both sides"
+  },
+  {
+   "exchangeId": "nehd_ws_x_ws_haz_destroyed",
+   "asset": "nehd-ws-haz",
+   "direction": "outflow",
+   "system": "waste",
+   "quantityName": "hazardous waste destroyed or recovered",
+   "value": 35.0,
+   "unit": "t/year",
+   "timeBasis": "2035-01-01/2035-12-31",
+   "basis": "input - residues"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "nehd_ws_u_construction",
+   "asset": "nehd-ws-bld",
+   "direction": "outflow",
+   "system": "waste",
+   "quantity": "construction waste and excavated contaminated soil from building the district",
+   "unit": "t",
+   "reason": "Occurs before the accounting year; likely far larger than one year of household waste and partly landfilled.",
+   "affectedCheck": "scope of KPI-1 (operating year only)"
+  },
+  {
+   "id": "nehd_ws_u_sludge",
+   "asset": "nehd-ws-dig",
+   "direction": "inflow",
+   "system": "waste",
+   "quantity": "sewage sludge fed to the co-digestion plant",
+   "unit": "t/year",
+   "reason": "Belongs to the water system and is not counted as district waste here.",
+   "affectedCheck": "digester mass balance covers food waste only"
+  },
+  {
+   "id": "nehd_ws_u_reagents",
+   "asset": "nehd-ws-chp-w",
+   "direction": "inflow",
+   "system": "waste",
+   "quantity": "flue-gas cleaning reagents ending in fly-ash residue",
+   "unit": "t/year",
+   "reason": "Not estimated; would raise the landfilled residue slightly.",
+   "affectedCheck": "KPI-1 (small)"
+  },
+  {
+   "id": "nehd_ws_u_litter",
+   "asset": "nehd-ws-bld",
+   "direction": "outflow",
+   "system": "waste",
+   "quantity": "litter and waste leaving outside the collection system",
+   "unit": "t/year",
+   "reason": "No basis for an estimate.",
+   "affectedCheck": "completeness of the generation figure"
+  }
+ ],
+ "capacities": [
+  {
+   "asset": "nehd-ws-vac",
+   "name": "throughput",
+   "value": 8760.0,
+   "unit": "t/yr",
+   "basis": "three inlet types; 60 t container capacity at terminals"
+  }
+ ],
+ "assetBalances": [
+  {
+   "inFlows": 0,
+   "inExchanges": 11600.0,
+   "outFlows": 11600.0,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-bld",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 150.0,
+   "inExchanges": 250.0,
+   "outFlows": 400.0,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-parks",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 788.4,
+   "inExchanges": 0,
+   "outFlows": 0,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": 788.4,
+   "relResidual": 1.0,
+   "twin": "nehd-ws-vac",
+   "system": "energy",
+   "unit": "MWh",
+   "status": "not evaluated",
+   "reason": "reference-only supporting flows"
+  },
+  {
+   "inFlows": 8760.0,
+   "inExchanges": 0,
+   "outFlows": 8760.0,
+   "outExchanges": 0,
+   "stockChange": 0.0,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-vac",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 1500.0,
+   "inExchanges": 0,
+   "outFlows": 1500.0,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-rooms",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 1360.0,
+   "inExchanges": 0,
+   "outFlows": 1150.0,
+   "outExchanges": 210.0,
+   "stockChange": 0,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-rc",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 380.0,
+   "inExchanges": 0,
+   "outFlows": 150.0,
+   "outExchanges": 230.0,
+   "stockChange": 0,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-compost",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 3300.0,
+   "inExchanges": 0,
+   "outFlows": 3300.0,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-mrf",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 3556.34016,
+   "inExchanges": 0,
+   "outFlows": 0,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": 3556.34016,
+   "relResidual": 1.0,
+   "twin": "nehd-ws-recyc",
+   "system": "waste",
+   "unit": "t",
+   "status": "not evaluated",
+   "reason": "off-site source/sink: far side outside the model"
+  },
+  {
+   "inFlows": 2029.9999999999998,
+   "inExchanges": 0,
+   "outFlows": 1766.1,
+   "outExchanges": 263.9,
+   "stockChange": 0,
+   "residual": -1.1368683772161603e-13,
+   "relResidual": -5.600336833577144e-17,
+   "twin": "nehd-ws-dig",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 1603.6999999999998,
+   "inExchanges": 0,
+   "outFlows": 0,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": 1603.6999999999998,
+   "relResidual": 1.0,
+   "twin": "nehd-ws-farm",
+   "system": "waste",
+   "unit": "t",
+   "status": "not evaluated",
+   "reason": "off-site source/sink: far side outside the model"
+  },
+  {
+   "inFlows": 5926.4,
+   "inExchanges": 0,
+   "outFlows": 1274.176,
+   "outExchanges": 4652.223999999999,
+   "stockChange": 0,
+   "residual": 9.094947017729282e-13,
+   "relResidual": 1.5346495372788343e-16,
+   "twin": "nehd-ws-chp-w",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 1066.752,
+   "inExchanges": 0,
+   "outFlows": 1066.752,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-ash",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 661.3862399999999,
+   "inExchanges": 0,
+   "outFlows": 0,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": 661.3862399999999,
+   "relResidual": 1.0,
+   "twin": "nehd-ws-agg",
+   "system": "waste",
+   "unit": "t",
+   "status": "not evaluated",
+   "reason": "off-site source/sink: far side outside the model"
+  },
+  {
+   "inFlows": 45.0,
+   "inExchanges": 0,
+   "outFlows": 10.0,
+   "outExchanges": 35.0,
+   "stockChange": 0,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-haz",
+   "system": "waste",
+   "unit": "t",
+   "status": "pass"
+  },
+  {
+   "inFlows": 637.4496,
+   "inExchanges": 0,
+   "outFlows": 0,
+   "outExchanges": 0,
+   "stockChange": 637.4496,
+   "residual": 0.0,
+   "relResidual": 0.0,
+   "twin": "nehd-ws-landfill",
+   "system": "waste",
+   "unit": "t",
+   "status": "not evaluated",
+   "reason": "off-site source/sink: far side outside the model"
+  },
+  {
+   "inFlows": 0,
+   "inExchanges": 0,
+   "outFlows": 788.4,
+   "outExchanges": 0,
+   "stockChange": 0,
+   "residual": -788.4,
+   "relResidual": -1.0,
+   "twin": "nehd-ws-sub",
+   "system": "energy",
+   "unit": "MWh",
+   "status": "not evaluated",
+   "reason": "reference-only supporting flows"
+  }
+ ],
+ "boundaryBalances": [
+  {
+   "system": "waste",
+   "flowUnit": "t/year",
+   "importsFromOffsiteAssets": 0,
+   "exportsToOffsiteAssets": 11410.0,
+   "exchangeInflows": 11850.0,
+   "exchangeOutflows": 440.0,
+   "onsiteStockChange": 0.0,
+   "residual": 0.0,
+   "status": "pass"
+  }
+ ],
+ "checks": [
+  {
+   "id": "PHY-1",
+   "perspective": "physical balance",
+   "description": "Asset balances failing (in - out - stock change = 0; waste mass in tonnes as collected)",
+   "value": 0,
+   "operator": "==",
+   "limit": 0,
+   "unit": "balances",
+   "status": "pass",
+   "note": "11 asset-system balances evaluated"
+  },
+  {
+   "id": "PHY-2",
+   "perspective": "physical balance",
+   "description": "District boundary balances failing",
+   "value": 0,
+   "operator": "==",
+   "limit": 0,
+   "unit": "systems",
+   "status": "pass",
+   "note": "imports + exchange inflows - exports - exchange outflows - on-site stock change, for: waste"
+  },
+  {
+   "id": "KPI-1",
+   "perspective": "performance target",
+   "description": "Reduction in waste sent to landfill against city norm, by weight",
+   "value": 87.64632558139535,
+   "operator": ">=",
+   "limit": 60.0,
+   "unit": "%",
+   "status": "pass",
+   "note": "637.4 t/yr against 5,160 t/yr at city norm; ash and treatment residues are counted as landfill"
+  },
+  {
+   "id": "KPI-1a",
+   "perspective": "performance target",
+   "description": "Waste and residues landfilled",
+   "value": 637.4496,
+   "operator": "<=",
+   "limit": 2064.0,
+   "unit": "t/yr",
+   "status": "pass",
+   "note": "limit = 40 % of the city-norm tonnage"
+  },
+  {
+   "id": "KPI-2",
+   "perspective": "performance target",
+   "description": "Untreated waste landfilled directly, share of generation (own target)",
+   "value": 0.8333333333333334,
+   "operator": "<=",
+   "limit": 1.0,
+   "unit": "%",
+   "status": "pass",
+   "note": "only inert items that can be neither recycled nor burned"
+  },
+  {
+   "id": "SENS-1",
+   "perspective": "performance target",
+   "description": "Landfill reduction if no bottom ash can be used as aggregate",
+   "value": 74.82876279069768,
+   "operator": ">=",
+   "limit": 60.0,
+   "unit": "%",
+   "status": "pass",
+   "note": "1,299 t/yr landfilled"
+  },
+  {
+   "id": "SENS-2",
+   "perspective": "performance target",
+   "description": "Landfill reduction if residents sort 25 % less than assumed",
+   "value": 85.23537403100775,
+   "operator": ">=",
+   "limit": 60.0,
+   "unit": "%",
+   "status": "pass",
+   "note": "761.9 t/yr landfilled; 7,352 t/yr burned"
+  },
+  {
+   "id": "SENS-3",
+   "perspective": "performance target",
+   "description": "Landfill reduction with both setbacks together",
+   "value": 69.33388798449613,
+   "operator": ">=",
+   "limit": 60.0,
+   "unit": "%",
+   "status": "pass",
+   "note": "1,582 t/yr landfilled"
+  },
+  {
+   "id": "EVD-1",
+   "perspective": "performance evidence",
+   "description": "Waste generation per resident against North European municipal waste",
+   "value": 480.0,
+   "operator": "within",
+   "limit": [
+    400,
+    560
+   ],
+   "unit": "kg/person/yr",
+   "status": "plausible",
+   "note": "Range recalled from general engineering practice; no dataset or simulation was consulted in this run."
+  },
+  {
+   "id": "EVD-2",
+   "perspective": "performance evidence",
+   "description": "Bottom ash share of waste burned",
+   "value": 0.18,
+   "operator": "within",
+   "limit": [
+    0.15,
+    0.25
+   ],
+   "unit": "-",
+   "status": "plausible",
+   "note": "Range recalled from general engineering practice; no dataset or simulation was consulted in this run."
+  },
+  {
+   "id": "EVD-3",
+   "perspective": "performance evidence",
+   "description": "Fly ash and flue-gas residue share of waste burned",
+   "value": 0.035,
+   "operator": "within",
+   "limit": [
+    0.02,
+    0.05
+   ],
+   "unit": "-",
+   "status": "plausible",
+   "note": "Range recalled from general engineering practice; no dataset or simulation was consulted in this run."
+  },
+  {
+   "id": "EVD-4",
+   "perspective": "performance evidence",
+   "description": "Food-waste capture against separate collection schemes in apartment blocks",
+   "value": 0.7,
+   "operator": "within",
+   "limit": [
+    0.4,
+    0.8
+   ],
+   "unit": "-",
+   "status": "plausible",
+   "note": "Range recalled from general engineering practice; no dataset or simulation was consulted in this run."
+  },
+  {
+   "id": "EVD-5",
+   "perspective": "performance evidence",
+   "description": "Electricity use of vacuum collection",
+   "value": 90.0,
+   "operator": "within",
+   "limit": [
+    50,
+    150
+   ],
+   "unit": "kWh/t",
+   "status": "plausible",
+   "note": "Range recalled from general engineering practice; no dataset or simulation was consulted in this run."
+  },
+  {
+   "id": "SPA-1",
+   "perspective": "spatial constraint",
+   "description": "Land and floor area for waste handling inside the district",
+   "value": 0.685,
+   "operator": "<=",
+   "limit": 1.0,
+   "unit": "ha",
+   "status": "pass",
+   "note": "150 recycling rooms x 15 m2, two terminals x 800 m2 at the district edge, one 3,000 m2 centre"
+  },
+  {
+   "id": "SPA-2",
+   "perspective": "spatial constraint",
+   "description": "Vacuum transport distance",
+   "value": null,
+   "operator": null,
+   "limit": null,
+   "unit": null,
+   "status": "screened",
+   "note": "Two terminals keep pipe runs below about 1.8 km, the usual limit for vacuum transport. No pipe network was laid out."
+  },
+  {
+   "id": "SEE-1",
+   "perspective": "socio-economic-environmental",
+   "description": "Cost",
+   "value": null,
+   "operator": null,
+   "limit": null,
+   "unit": null,
+   "status": "not tested",
+   "note": "No cost model. Vacuum collection has high capital cost and low running cost; it removes most heavy collection traffic from residential streets."
+  },
+  {
+   "id": "SEE-2",
+   "perspective": "socio-economic-environmental",
+   "description": "Residents",
+   "value": null,
+   "operator": null,
+   "limit": null,
+   "unit": null,
+   "status": "flagged",
+   "note": "The design depends on sorting at source. Capture rates are assumptions; SENS-2 shows the landfill target survives 25 % weaker sorting, but recycling falls and more waste is burned."
+  },
+  {
+   "id": "SEE-3",
+   "perspective": "socio-economic-environmental",
+   "description": "Environmental side effects",
+   "value": null,
+   "operator": null,
+   "limit": null,
+   "unit": null,
+   "status": "flagged",
+   "note": "Using bottom ash as aggregate needs leaching permits. Burning plastics emits fossil carbon. Digestate goes to farmland only if certified."
+  }
+ ],
+ "assumptions": [
+  "Accounting period: the first full operating year after build-out, 1 January to 31 December 2035.",
+  "Scope: household waste and similar waste from shops, schools and parks. Construction waste, excavated soil and sewage sludge are outside the scope.",
+  "Generation is 12,000 t/yr (480 kg per resident) in both the city norm and the design; no credit is taken for waste prevention.",
+  "City norm (reference): 20 % recycled, 50 % incinerated with all ash landfilled (26 % of input), 30 % landfilled directly. Landfill at city norm is therefore 43 % of generation.",
+  "'Sent to landfill' includes everything that ends in a landfill: inert waste, fly ash, unusable bottom ash and hazardous residues. Counting only direct landfill would overstate the result.",
+  "Capture rates, sorting rejects, ash shares and the usable share of bottom ash are assumptions.",
+  "Mass is tracked as collected (wet). Mass leaving as flue gas, biogas and composting loss is recorded so that every plant balances.",
+  "Off-site plants are shared city assets; only the district's share is modeled."
+ ],
+ "schemaLimitations": [
+  "boundaryExchange can only target on-site assets. Mass leaving off-site plants as flue gas or biogas and hazardous waste destroyed are recorded under offsiteExchanges in ledger.json. Proposed extension: an 'environmentExchange' relationship from any twin.",
+  "The reference scenario (city norm) and the sensitivity cases are not assets and have no place in the graph; they are recorded under referenceScenario and sensitivities in ledger.json.",
+  "A flow carries one quantity; the material composition of mixed streams is recorded under composition in ledger.json.",
+  "Electricity for the vacuum fans is a supporting reference flow in MWh with its own system name; its unit is under systemUnits in ledger.json and it is not balanced in this design."
+ ],
+ "kpi": {
+  "landfill_cut": 0.8764632558139535,
+  "landfill_share": 0.0531208,
+  "material_rate": 0.31386168000000003,
+  "bio_rate": 0.1873,
+  "energy_rate": 0.4938666666666666,
+  "recycled": 3556.34016,
+  "bio": 2247.6
+ },
+ "referenceScenario": {
+  "name": "city norm",
+  "generated_t": 12000.0,
+  "recycled_t": 2400.0,
+  "incinerated_t": 6000.0,
+  "landfilledDirect_t": 3600.0,
+  "ashLandfilled_t": 1560.0,
+  "landfilledTotal_t": 5160.0
+ },
+ "sensitivities": {
+  "noAshAggregate": {
+   "landfill_t": 1298.83584,
+   "reduction": 0.7482876279069768,
+   "burned_t": 5926.4
+  },
+  "sorting25PercentLower": {
+   "landfill_t": 761.8547000000001,
+   "reduction": 0.8523537403100775,
+   "burned_t": 7352.3
+  },
+  "both": {
+   "landfill_t": 1582.37138,
+   "reduction": 0.6933388798449612,
+   "burned_t": 7352.3
+  }
+ },
+ "composition": {
+  "generated_t": {
+   "food": 2900.0,
+   "paper": 2400.0,
+   "plastic": 1200.0,
+   "glass": 800.0,
+   "metal": 300.0,
+   "garden": 400.0,
+   "textiles": 300.0,
+   "bulky": 900.0,
+   "weee": 250.0,
+   "haz": 50.0,
+   "other": 2500.0
+  },
+  "captureRates": {
+   "food": 0.7,
+   "paper": 0.75,
+   "plastic": 0.45,
+   "glass": 0.9,
+   "metal": 0.8,
+   "garden": 0.95,
+   "textiles": 0.4,
+   "weee": 0.9,
+   "haz": 0.9
+  }
+ },
+ "parameters": {
+  "residents": 25000,
+  "landfill_cut_target": 0.6,
+  "gen": {
+   "food": 2900.0,
+   "paper": 2400.0,
+   "plastic": 1200.0,
+   "glass": 800.0,
+   "metal": 300.0,
+   "garden": 400.0,
+   "textiles": 300.0,
+   "bulky": 900.0,
+   "weee": 250.0,
+   "haz": 50.0,
+   "other": 2500.0
+  },
+  "capture": {
+   "food": 0.7,
+   "paper": 0.75,
+   "plastic": 0.45,
+   "glass": 0.9,
+   "metal": 0.8,
+   "garden": 0.95,
+   "textiles": 0.4,
+   "weee": 0.9,
+   "haz": 0.9
+  },
+  "bulky_reuse": 150.0,
+  "bulky_recycle": 120.0,
+  "bulky_inert": 30.0,
+  "textiles_reuse_share": 0.5,
+  "other_inert": 70.0,
+  "sort_reject": 0.1,
+  "dig_reject": 0.08,
+  "dig_gas": 0.13,
+  "compost_yield": 0.39473684210526316,
+  "bottom_ash": 0.18,
+  "fly_ash": 0.035,
+  "ash_metal": 0.08,
+  "ash_aggregate": 0.62,
+  "haz_residue": 0.2222222222222222,
+  "vac_kwh_t": 90.0,
+  "vac_stock": 20.0,
+  "base_recycle": 0.2,
+  "base_incinerate": 0.5,
+  "base_landfill": 0.3,
+  "base_ash": 0.26
+ },
+ "exportChecks": [
+  {
+   "check": "JSON round-trip",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "unique twin IDs",
+   "status": "pass",
+   "detail": "18 twins"
+  },
+  {
+   "check": "exact model references",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "unique relationship IDs",
+   "status": "pass",
+   "detail": "37 relationships"
+  },
+  {
+   "check": "relationship endpoints exist",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "relationship names declared",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "exactly one boundary",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "one boundarySystemDefinition entry per requested system",
+   "status": "pass",
+   "detail": "waste"
+  },
+  {
+   "check": "only declared properties; map entry structure",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "display labels <= 30 characters",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "finite, non-negative numeric values",
+   "status": "pass",
+   "detail": "35 values"
+  },
+  {
+   "check": "stock and flow IDs unique across graph",
+   "status": "pass",
+   "detail": "2 stocks, 27 flows"
+  },
+  {
+   "check": "map keys are simple identifiers",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundary stockIds/flowIds reference existing entries",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundary flowIds = flows with an end inside; stockIds = on-site stocks",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "boundary exchanges target on-site assets only",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "site twin carries no stocks or flows",
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "check": "no containment cycles",
+   "status": "pass",
+   "detail": ""
+  }
+ ],
+ "ledgerAgreesWithGraph": true
+}
