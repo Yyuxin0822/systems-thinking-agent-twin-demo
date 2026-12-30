@@ -1,0 +1,1535 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "cbsr2f_site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Food-growing, preparation and collection asset assembly on the 5000 m2 campus site",
+        "displayName": "Campus food assets",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_garden",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "900 m2 reserved food garden assembly within existing landscape; contains crop beds, permeable paths and tool/bin area",
+        "displayName": "Teaching food garden",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_crop_beds",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "600 m2 cultivated soil beds and living seasonal crop stands; no PV or roof displacement",
+        "displayName": "Food beds and soil",
+        "system": "food",
+        "stock": {
+          "cbsr2f_s_standing_biomass": {
+            "quantityName": "Standing crop biomass held in the identified asset",
+            "displayName": "Standing crop biomass",
+            "opening": 40.0,
+            "closing": 40.0,
+            "unit": "kg"
+          },
+          "cbsr2f_s_bed_water": {
+            "quantityName": "Soil and crop water held in the identified asset",
+            "displayName": "Soil and crop water",
+            "opening": 54.036,
+            "closing": 54.036,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2f_drip_manifold",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Separate subsurface edible-crop drip branch before greywater mixing, with meter, isolation and moisture control",
+        "displayName": "Rain-only drip manifold",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_grading_bench",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered washable garden bench; separates field culls from food-grade harvest",
+        "displayName": "Harvest grading bench",
+        "system": "food",
+        "stock": {
+          "cbsr2f_s_grading_bench": {
+            "quantityName": "Held grading bench held in the identified asset",
+            "displayName": "Held grading bench",
+            "opening": 2.0,
+            "closing": 2.0,
+            "unit": "kg"
+          },
+          "cbsr2f_s_grading_bench_moisture": {
+            "quantityName": "Food water grading bench held in the identified asset",
+            "displayName": "Food water grading bench",
+            "opening": 0.0018,
+            "closing": 0.0018,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2f_cold_store",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "150 kg produce cold cabinet in the indoor food room; hold local harvest and release in small batches",
+        "displayName": "Produce refrigerator",
+        "system": "food",
+        "stock": {
+          "cbsr2f_s_cold_store": {
+            "quantityName": "Held cold store held in the identified asset",
+            "displayName": "Held cold store",
+            "opening": 40.0,
+            "closing": 40.0,
+            "unit": "kg"
+          },
+          "cbsr2f_s_cold_store_moisture": {
+            "quantityName": "Food water cold store held in the identified asset",
+            "displayName": "Food water cold store",
+            "opening": 0.036,
+            "closing": 0.036,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2f_prep_room",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Indoor wash and portioning bench; separate potable wash supply, sanitary drain and ready-to-serve purchased produce receiving",
+        "displayName": "Produce preparation room",
+        "system": "food",
+        "stock": {
+          "cbsr2f_s_prep_room": {
+            "quantityName": "Held prep room held in the identified asset",
+            "displayName": "Held prep room",
+            "opening": 15.0,
+            "closing": 15.0,
+            "unit": "kg"
+          },
+          "cbsr2f_s_prep_room_moisture": {
+            "quantityName": "Food water prep room held in the identified asset",
+            "displayName": "Food water prep room",
+            "opening": 0.0135,
+            "closing": 0.0135,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2f_serving_counter",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Covered collection and eating area serving one 80 g produce supplement per occupant per occupied day",
+        "displayName": "Campus produce counter",
+        "system": "food",
+        "stock": {
+          "cbsr2f_s_serving_counter": {
+            "quantityName": "Held serving counter held in the identified asset",
+            "displayName": "Held serving counter",
+            "opening": 3.0,
+            "closing": 3.0,
+            "unit": "kg"
+          },
+          "cbsr2f_s_serving_counter_moisture": {
+            "quantityName": "Food water serving counter held in the identified asset",
+            "displayName": "Food water serving counter",
+            "opening": 0.0027,
+            "closing": 0.0027,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2f_organics_bins",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "100 kg combined lidded washable bins for food and crop residues; contracted collection every two occupied days",
+        "displayName": "Sealed organics bins",
+        "system": "food",
+        "stock": {
+          "cbsr2f_s_organics_bins": {
+            "quantityName": "Held organics bins held in the identified asset",
+            "displayName": "Held organics bins",
+            "opening": 10.0,
+            "closing": 10.0,
+            "unit": "kg"
+          },
+          "cbsr2f_s_organics_bins_moisture": {
+            "quantityName": "Food water organics bins held in the identified asset",
+            "displayName": "Food water organics bins",
+            "opening": 0.009,
+            "closing": 0.009,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2f_tool_shed",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Small unheated garden tool, control and work-light assembly within 50 m2 service reservation",
+        "displayName": "Garden tool shed",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_produce_supplier",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Off-site supplier of ready-to-serve produce covering supplemental-program shortfall",
+        "displayName": "External produce depot",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_organics_processor",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Off-site contracted composting or other accepted organics-processing facility; processing outputs and capacity not yet verified",
+        "displayName": "Off-site organics plant",
+        "system": "food",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_rain_branch",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Saved water-design filtered and disinfected rain make-up train, with proposed food irrigation branch before reuse-tank blending",
+        "displayName": "Existing rainwater plant",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_potable_branch",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Existing dedicated potable-rainwater network; 15 m3 of the saved 1125 m3 pantry-inclusive budget allocated to food use",
+        "displayName": "Existing potable plant",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_sewer",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Receiving sanitary sewer; food wastewater is excluded from greywater collection",
+        "displayName": "Sanitary sewer",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_switchboard",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Existing energy-design switchboard; food electricity modeled once without copying upstream generation",
+        "displayName": "Existing site switchboard",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_reuse_tank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Saved 10 m3 blended reuse tank; proposed rain inflow reduced to 175 m3 while greywater remains 855 m3",
+        "displayName": "Existing reuse tank",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_grey_plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Saved greywater treatment plant, unchanged 855 m3/year product to reuse",
+        "displayName": "Existing greywater plant",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_other_nonpot_fixtures",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Saved toilet and controlled-access cleaning fixture assemblies supplied from blended reuse",
+        "displayName": "Existing WC and cleaning",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_other_landscape",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Remaining nonfood planting within the saved landscape reservation, using 30 m3/year supplementary irrigation",
+        "displayName": "Other landscape planting",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_other_potable_fixtures",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Saved nonfood potable fixture assembly using the remaining 1110 m3/year allocation",
+        "displayName": "Other potable fixtures",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2f_boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "Food-growing, handling and collection assets on the 5000 m2 campus site. Existing upstream water and electrical assets are on-site support outside this functional boundary. External food and organics depots and sewer are off-site. Soil hydrology covers cultivated 600 m2 only.",
+        "period": "One synthetic 365-day representative operating year, Y1 start inclusive to Y2 start exclusive, repeated matched-state annual cycle. Not a named calendar year.",
+        "isEnvironment": true,
+        "stockIds": {
+          "cbsr2f_s_standing_biomass": true,
+          "cbsr2f_s_bed_water": true,
+          "cbsr2f_s_grading_bench": true,
+          "cbsr2f_s_grading_bench_moisture": true,
+          "cbsr2f_s_cold_store": true,
+          "cbsr2f_s_cold_store_moisture": true,
+          "cbsr2f_s_prep_room": true,
+          "cbsr2f_s_prep_room_moisture": true,
+          "cbsr2f_s_serving_counter": true,
+          "cbsr2f_s_serving_counter_moisture": true,
+          "cbsr2f_s_organics_bins": true,
+          "cbsr2f_s_organics_bins_moisture": true
+        },
+        "flowIds": {
+          "cbsr2f_f_harvest": true,
+          "cbsr2f_f_harvest_moisture": true,
+          "cbsr2f_f_field_residue": true,
+          "cbsr2f_f_field_residue_moisture": true,
+          "cbsr2f_f_graded": true,
+          "cbsr2f_f_graded_moisture": true,
+          "cbsr2f_f_culls": true,
+          "cbsr2f_f_culls_moisture": true,
+          "cbsr2f_f_cold_out": true,
+          "cbsr2f_f_cold_out_moisture": true,
+          "cbsr2f_f_spoilage": true,
+          "cbsr2f_f_spoilage_moisture": true,
+          "cbsr2f_f_local_served": true,
+          "cbsr2f_f_local_served_moisture": true,
+          "cbsr2f_f_imports": true,
+          "cbsr2f_f_imports_moisture": true,
+          "cbsr2f_f_import_served": true,
+          "cbsr2f_f_import_served_moisture": true,
+          "cbsr2f_f_trim": true,
+          "cbsr2f_f_trim_moisture": true,
+          "cbsr2f_f_plate_waste": true,
+          "cbsr2f_f_plate_waste_moisture": true,
+          "cbsr2f_f_organics_export": true,
+          "cbsr2f_f_organics_export_moisture": true,
+          "cbsr2f_f_rain_to_reuse": true,
+          "cbsr2f_f_grey_to_reuse": true,
+          "cbsr2f_f_reuse_to_WC": true,
+          "cbsr2f_f_reuse_to_cleaning": true,
+          "cbsr2f_f_reuse_to_landscape": true,
+          "cbsr2f_f_other_potable": true,
+          "cbsr2f_f_irrigation_supply": true,
+          "cbsr2f_f_irrigation_beds": true,
+          "cbsr2f_f_washwater": true,
+          "cbsr2f_f_wash_sewer": true,
+          "cbsr2f_f_power_cold_store": true,
+          "cbsr2f_f_power_prep_room": true,
+          "cbsr2f_f_power_drip_manifold": true,
+          "cbsr2f_f_power_tool_shed": true
+        },
+        "boundarySystemDefinition": {
+          "food": {
+            "flowUnit": "kg/year",
+            "stockUnit": "kg",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "cbsr2f_r_site_boundary",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_garden",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_garden",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_cold_store",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_cold_store",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_prep_room",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_prep_room",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_serving_counter",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_serving_counter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_rain_branch",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_rain_branch",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_potable_branch",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_potable_branch",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_switchboard",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_switchboard",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_reuse_tank",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_reuse_tank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_grey_plant",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_grey_plant",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_other_nonpot_fixtures",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_other_nonpot_fixtures",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_other_landscape",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_other_landscape",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_other_potable_fixtures",
+        "$sourceId": "cbsr2f_site",
+        "$targetId": "cbsr2f_other_potable_fixtures",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_crop_beds",
+        "$sourceId": "cbsr2f_garden",
+        "$targetId": "cbsr2f_crop_beds",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_drip_manifold",
+        "$sourceId": "cbsr2f_garden",
+        "$targetId": "cbsr2f_drip_manifold",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_grading_bench",
+        "$sourceId": "cbsr2f_garden",
+        "$targetId": "cbsr2f_grading_bench",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_organics_bins",
+        "$sourceId": "cbsr2f_garden",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_contains_tool_shed",
+        "$sourceId": "cbsr2f_garden",
+        "$targetId": "cbsr2f_tool_shed",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_harvest",
+        "$sourceId": "cbsr2f_crop_beds",
+        "$targetId": "cbsr2f_grading_bench",
+        "$relationshipName": "flowsTo",
+        "name": "Gross edible harvest",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_harvest": {
+            "quantityName": "Gross edible harvest transferred between the identified assets",
+            "displayName": "Gross edible harvest",
+            "value": 1800.0,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_harvest_moisture",
+        "$sourceId": "cbsr2f_crop_beds",
+        "$targetId": "cbsr2f_grading_bench",
+        "$relationshipName": "flowsTo",
+        "name": "Water: gross edible harvest",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_harvest_moisture": {
+            "quantityName": "Water: gross edible harvest transferred between the identified assets",
+            "displayName": "Water: gross edible harvest",
+            "value": 1.6199999999999999,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_field_residue",
+        "$sourceId": "cbsr2f_crop_beds",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Crop residues",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_field_residue": {
+            "quantityName": "Crop residues transferred between the identified assets",
+            "displayName": "Crop residues",
+            "value": 600.0,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_field_residue_moisture",
+        "$sourceId": "cbsr2f_crop_beds",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Water: crop residues",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_field_residue_moisture": {
+            "quantityName": "Water: crop residues transferred between the identified assets",
+            "displayName": "Water: crop residues",
+            "value": 0.54,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_graded",
+        "$sourceId": "cbsr2f_grading_bench",
+        "$targetId": "cbsr2f_cold_store",
+        "$relationshipName": "flowsTo",
+        "name": "Graded harvest",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_graded": {
+            "quantityName": "Graded harvest transferred between the identified assets",
+            "displayName": "Graded harvest",
+            "value": 1620.0,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_graded_moisture",
+        "$sourceId": "cbsr2f_grading_bench",
+        "$targetId": "cbsr2f_cold_store",
+        "$relationshipName": "flowsTo",
+        "name": "Water: graded harvest",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_graded_moisture": {
+            "quantityName": "Water: graded harvest transferred between the identified assets",
+            "displayName": "Water: graded harvest",
+            "value": 1.458,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_culls",
+        "$sourceId": "cbsr2f_grading_bench",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Grading culls",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_culls": {
+            "quantityName": "Grading culls transferred between the identified assets",
+            "displayName": "Grading culls",
+            "value": 180.0,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_culls_moisture",
+        "$sourceId": "cbsr2f_grading_bench",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Water: grading culls",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_culls_moisture": {
+            "quantityName": "Water: grading culls transferred between the identified assets",
+            "displayName": "Water: grading culls",
+            "value": 0.162,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_cold_out",
+        "$sourceId": "cbsr2f_cold_store",
+        "$targetId": "cbsr2f_prep_room",
+        "$relationshipName": "flowsTo",
+        "name": "Harvest to preparation",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_cold_out": {
+            "quantityName": "Harvest to preparation transferred between the identified assets",
+            "displayName": "Harvest to preparation",
+            "value": 1539.0,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_cold_out_moisture",
+        "$sourceId": "cbsr2f_cold_store",
+        "$targetId": "cbsr2f_prep_room",
+        "$relationshipName": "flowsTo",
+        "name": "Water: harvest to preparation",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_cold_out_moisture": {
+            "quantityName": "Water: harvest to preparation transferred between the identified assets",
+            "displayName": "Water: harvest to preparation",
+            "value": 1.3851,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_spoilage",
+        "$sourceId": "cbsr2f_cold_store",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Storage spoilage",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_spoilage": {
+            "quantityName": "Storage spoilage transferred between the identified assets",
+            "displayName": "Storage spoilage",
+            "value": 81.0,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_spoilage_moisture",
+        "$sourceId": "cbsr2f_cold_store",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Water: storage spoilage",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_spoilage_moisture": {
+            "quantityName": "Water: storage spoilage transferred between the identified assets",
+            "displayName": "Water: storage spoilage",
+            "value": 0.07289999999999999,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_local_served",
+        "$sourceId": "cbsr2f_prep_room",
+        "$targetId": "cbsr2f_serving_counter",
+        "$relationshipName": "flowsTo",
+        "name": "Local prepared produce",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_local_served": {
+            "quantityName": "Local prepared produce transferred between the identified assets",
+            "displayName": "Local prepared produce",
+            "value": 1385.1000000000001,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_local_served_moisture",
+        "$sourceId": "cbsr2f_prep_room",
+        "$targetId": "cbsr2f_serving_counter",
+        "$relationshipName": "flowsTo",
+        "name": "Water: local prepared produce",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_local_served_moisture": {
+            "quantityName": "Water: local prepared produce transferred between the identified assets",
+            "displayName": "Water: local prepared produce",
+            "value": 1.24659,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_imports",
+        "$sourceId": "cbsr2f_produce_supplier",
+        "$targetId": "cbsr2f_prep_room",
+        "$relationshipName": "flowsTo",
+        "name": "Purchased ready produce",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_imports": {
+            "quantityName": "Purchased ready produce transferred between the identified assets",
+            "displayName": "Purchased ready produce",
+            "value": 4614.9,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_imports_moisture",
+        "$sourceId": "cbsr2f_produce_supplier",
+        "$targetId": "cbsr2f_prep_room",
+        "$relationshipName": "flowsTo",
+        "name": "Water: purchased ready produce",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_imports_moisture": {
+            "quantityName": "Water: purchased ready produce transferred between the identified assets",
+            "displayName": "Water: purchased ready produce",
+            "value": 4.153409999999999,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_import_served",
+        "$sourceId": "cbsr2f_prep_room",
+        "$targetId": "cbsr2f_serving_counter",
+        "$relationshipName": "flowsTo",
+        "name": "Purchased portions",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_import_served": {
+            "quantityName": "Purchased portions transferred between the identified assets",
+            "displayName": "Purchased portions",
+            "value": 4614.9,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_import_served_moisture",
+        "$sourceId": "cbsr2f_prep_room",
+        "$targetId": "cbsr2f_serving_counter",
+        "$relationshipName": "flowsTo",
+        "name": "Water: purchased portions",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_import_served_moisture": {
+            "quantityName": "Water: purchased portions transferred between the identified assets",
+            "displayName": "Water: purchased portions",
+            "value": 4.153409999999999,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_trim",
+        "$sourceId": "cbsr2f_prep_room",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Preparation trimmings",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_trim": {
+            "quantityName": "Preparation trimmings transferred between the identified assets",
+            "displayName": "Preparation trimmings",
+            "value": 153.89999999999986,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_trim_moisture",
+        "$sourceId": "cbsr2f_prep_room",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Water: preparation trimmings",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_trim_moisture": {
+            "quantityName": "Water: preparation trimmings transferred between the identified assets",
+            "displayName": "Water: preparation trimmings",
+            "value": 0.13850999999999988,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_plate_waste",
+        "$sourceId": "cbsr2f_serving_counter",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Uneaten produce",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_plate_waste": {
+            "quantityName": "Uneaten produce transferred between the identified assets",
+            "displayName": "Uneaten produce",
+            "value": 300.0,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_plate_waste_moisture",
+        "$sourceId": "cbsr2f_serving_counter",
+        "$targetId": "cbsr2f_organics_bins",
+        "$relationshipName": "flowsTo",
+        "name": "Water: uneaten produce",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_plate_waste_moisture": {
+            "quantityName": "Water: uneaten produce transferred between the identified assets",
+            "displayName": "Water: uneaten produce",
+            "value": 0.27,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_organics_export",
+        "$sourceId": "cbsr2f_organics_bins",
+        "$targetId": "cbsr2f_organics_processor",
+        "$relationshipName": "flowsTo",
+        "name": "Organics collected",
+        "system": "food",
+        "flow": {
+          "cbsr2f_f_organics_export": {
+            "quantityName": "Organics collected transferred between the identified assets",
+            "displayName": "Organics collected",
+            "value": 1314.8999999999996,
+            "unit": "kg/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_organics_export_moisture",
+        "$sourceId": "cbsr2f_organics_bins",
+        "$targetId": "cbsr2f_organics_processor",
+        "$relationshipName": "flowsTo",
+        "name": "Water: organics collected",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_organics_export_moisture": {
+            "quantityName": "Water: organics collected transferred between the identified assets",
+            "displayName": "Water: organics collected",
+            "value": 1.1834099999999996,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_ingested",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_serving_counter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "food",
+        "quantityName": "Produce ingested",
+        "displayName": "Produce ingested",
+        "value": 5700.0,
+        "unit": "kg/year"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_ingested_moisture",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_serving_counter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Ingested food water",
+        "displayName": "Ingested food water",
+        "value": 5.13,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_rain_to_reuse",
+        "$sourceId": "cbsr2f_rain_branch",
+        "$targetId": "cbsr2f_reuse_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Rain remaining for reuse",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_rain_to_reuse": {
+            "quantityName": "Rain remaining for reuse transferred between the identified assets",
+            "displayName": "Rain remaining for reuse",
+            "value": 175.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_grey_to_reuse",
+        "$sourceId": "cbsr2f_grey_plant",
+        "$targetId": "cbsr2f_reuse_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Recycled greywater",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_grey_to_reuse": {
+            "quantityName": "Recycled greywater transferred between the identified assets",
+            "displayName": "Recycled greywater",
+            "value": 855.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_reuse_to_WC",
+        "$sourceId": "cbsr2f_reuse_tank",
+        "$targetId": "cbsr2f_other_nonpot_fixtures",
+        "$relationshipName": "flowsTo",
+        "name": "Water to toilets",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_reuse_to_WC": {
+            "quantityName": "Water to toilets transferred between the identified assets",
+            "displayName": "Water to toilets",
+            "value": 900.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_reuse_to_cleaning",
+        "$sourceId": "cbsr2f_reuse_tank",
+        "$targetId": "cbsr2f_other_nonpot_fixtures",
+        "$relationshipName": "flowsTo",
+        "name": "Water to cleaning",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_reuse_to_cleaning": {
+            "quantityName": "Water to cleaning transferred between the identified assets",
+            "displayName": "Water to cleaning",
+            "value": 100.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_reuse_to_landscape",
+        "$sourceId": "cbsr2f_reuse_tank",
+        "$targetId": "cbsr2f_other_landscape",
+        "$relationshipName": "flowsTo",
+        "name": "Other landscape irrigation",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_reuse_to_landscape": {
+            "quantityName": "Other landscape irrigation transferred between the identified assets",
+            "displayName": "Other landscape irrigation",
+            "value": 30.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_other_potable",
+        "$sourceId": "cbsr2f_potable_branch",
+        "$targetId": "cbsr2f_other_potable_fixtures",
+        "$relationshipName": "flowsTo",
+        "name": "Other potable allocation",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_other_potable": {
+            "quantityName": "Other potable allocation transferred between the identified assets",
+            "displayName": "Other potable allocation",
+            "value": 1110.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_irrigation_supply",
+        "$sourceId": "cbsr2f_rain_branch",
+        "$targetId": "cbsr2f_drip_manifold",
+        "$relationshipName": "flowsTo",
+        "name": "Rain irrigation supplied",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_irrigation_supply": {
+            "quantityName": "Rain irrigation supplied transferred between the identified assets",
+            "displayName": "Rain irrigation supplied",
+            "value": 120.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_irrigation_beds",
+        "$sourceId": "cbsr2f_drip_manifold",
+        "$targetId": "cbsr2f_crop_beds",
+        "$relationshipName": "flowsTo",
+        "name": "Rainwater drip applied",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_irrigation_beds": {
+            "quantityName": "Rainwater drip applied transferred between the identified assets",
+            "displayName": "Rainwater drip applied",
+            "value": 120.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_washwater",
+        "$sourceId": "cbsr2f_potable_branch",
+        "$targetId": "cbsr2f_prep_room",
+        "$relationshipName": "flowsTo",
+        "name": "Potable food washwater",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_washwater": {
+            "quantityName": "Potable food washwater transferred between the identified assets",
+            "displayName": "Potable food washwater",
+            "value": 15.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_wash_sewer",
+        "$sourceId": "cbsr2f_prep_room",
+        "$targetId": "cbsr2f_sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Food washwater to sewer",
+        "system": "water",
+        "flow": {
+          "cbsr2f_f_wash_sewer": {
+            "quantityName": "Food washwater to sewer transferred between the identified assets",
+            "displayName": "Food washwater to sewer",
+            "value": 14.25,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_wash_evap",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_prep_room",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Washwater evaporation",
+        "displayName": "Washwater evaporation",
+        "value": 0.7500000000000007,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_rain",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_crop_beds",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on cultivated beds",
+        "displayName": "Rain on cultivated beds",
+        "value": 900.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_crop_et",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_crop_beds",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Crop evapotranspiration",
+        "displayName": "Crop evapotranspiration",
+        "value": 459.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_drainage",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_crop_beds",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Bed drainage and runoff",
+        "displayName": "Bed drainage and runoff",
+        "value": 558.84,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_power_cold_store",
+        "$sourceId": "cbsr2f_switchboard",
+        "$targetId": "cbsr2f_cold_store",
+        "$relationshipName": "flowsTo",
+        "name": "Power to cold store",
+        "system": "energy",
+        "flow": {
+          "cbsr2f_f_power_cold_store": {
+            "quantityName": "Power to cold store transferred between the identified assets",
+            "displayName": "Power to cold store",
+            "value": 2.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_power_heat_cold_store",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_cold_store",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electrical heat cold store",
+        "displayName": "Electrical heat cold store",
+        "value": 2.5,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_power_prep_room",
+        "$sourceId": "cbsr2f_switchboard",
+        "$targetId": "cbsr2f_prep_room",
+        "$relationshipName": "flowsTo",
+        "name": "Power to prep room",
+        "system": "energy",
+        "flow": {
+          "cbsr2f_f_power_prep_room": {
+            "quantityName": "Power to prep room transferred between the identified assets",
+            "displayName": "Power to prep room",
+            "value": 0.8,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_power_heat_prep_room",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_prep_room",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electrical heat prep room",
+        "displayName": "Electrical heat prep room",
+        "value": 0.8,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_power_drip_manifold",
+        "$sourceId": "cbsr2f_switchboard",
+        "$targetId": "cbsr2f_drip_manifold",
+        "$relationshipName": "flowsTo",
+        "name": "Power to drip manifold",
+        "system": "energy",
+        "flow": {
+          "cbsr2f_f_power_drip_manifold": {
+            "quantityName": "Power to drip manifold transferred between the identified assets",
+            "displayName": "Power to drip manifold",
+            "value": 0.2,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_power_heat_drip_manifold",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_drip_manifold",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electrical heat drip manifold",
+        "displayName": "Electrical heat drip manifold",
+        "value": 0.2,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2f_r_power_tool_shed",
+        "$sourceId": "cbsr2f_switchboard",
+        "$targetId": "cbsr2f_tool_shed",
+        "$relationshipName": "flowsTo",
+        "name": "Power to tool shed",
+        "system": "energy",
+        "flow": {
+          "cbsr2f_f_power_tool_shed": {
+            "quantityName": "Power to tool shed transferred between the identified assets",
+            "displayName": "Power to tool shed",
+            "value": 0.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2f_r_power_heat_tool_shed",
+        "$sourceId": "cbsr2f_boundary",
+        "$targetId": "cbsr2f_tool_shed",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electrical heat tool shed",
+        "displayName": "Electrical heat tool shed",
+        "value": 0.5,
+        "unit": "MWh/year"
+      }
+    ]
+  }
+}
