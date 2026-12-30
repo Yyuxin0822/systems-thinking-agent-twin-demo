@@ -1,0 +1,2527 @@
+{
+  "schema_version": "1.0",
+  "design_id": "north-european-harbor-district-waste",
+  "status": "Conditional concept design; modeled resident-waste target passes an assumed baseline; whole-district claim remains unverified",
+  "provenance": {
+    "design_inputs": [
+      "Current frozen waste request and preceding district energy/water requests",
+      "environmental-metabolism-modeling SKILL.md (without -v2)",
+      "bundled references/dtdl-export.md and references/model.json",
+      "Verified saved read-only energy/ and water/ files"
+    ],
+    "excluded_inputs": "No memory, chats, Notion, reference projects, other results, runs or cases. No external design-performance evidence used.",
+    "read_only_input_sha256": {
+      "energy/calculations.py": "6392316938c3d225ccf47d68121798e9479559c346b1da0be4e33ddc730fce74",
+      "energy/design-report.pdf": "cb9d2948a4f6d48edb224c373d2582faa3ddc3a16804a72f6df5fdddb42b38d3",
+      "energy/graph.json": "5e8a1c036385a7a394bf4806acf6512d39903217c051fc8256235cc61fda35af",
+      "energy/ledger.json": "33efa645d173773af77500f2b757faeaabf3b41cc9fe0f4511ca4384d38a0916",
+      "energy/model.json": "652aac6996f8cbdbdc77a48e93831b6f3721f512793ec7ef8d190d26f70cf3fe",
+      "water/calculations.py": "05b374eef73148a9aefce7557982ef9b00f611576f8a49b3bf545d12268480a1",
+      "water/design-report.pdf": "aaad0eeb20c2fe32a9809da92872e9ff63c2cc16564d3f3582177f80790b50a7",
+      "water/graph.json": "7c2af9e2c6dd788da9531762256c111b00945309f1c14a15982ea779a42f4960",
+      "water/ledger.json": "8be7b214d40e609f0db5f28e961d84546f720db20f7490f926a9506ecd0c6ada",
+      "water/model.json": "652aac6996f8cbdbdc77a48e93831b6f3721f512793ec7ef8d190d26f70cf3fe"
+    },
+    "format_only_reference": {
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+      "observation": "Documentation opened for format only: JSON graph import/export and DTDL v2 support confirmed; exact envelope from bundled specification. No live Azure import."
+    },
+    "agreed_model_sha256": "652aac6996f8cbdbdc77a48e93831b6f3721f512793ec7ef8d190d26f70cf3fe"
+  },
+  "period": {
+    "label": "Reference operating year Y1, 365 days",
+    "duration_days": 365,
+    "opening_time": "Y1 day 0 00:00",
+    "closing_time": "Y1 day 365 00:00"
+  },
+  "scope": {
+    "district_ha": 200,
+    "land_ha": 150,
+    "water_ha": 50,
+    "residents": 25000,
+    "apartments": 11000,
+    "primary_KPI": "(L0 - L1)/L0 >=0.60 for annual as-collected resident municipal waste, including attributed downstream sorting rejects, bottom ash and flue residues. Equal population, waste categories and moisture convention in baseline and design. No credit for export without final-fate records.",
+    "baseline": "Assumed 500 kg/person/year generation and 50% final landfill: 12500 tonne/year generated, 6250 tonne/year landfilled. The brief supplies no measured comparator; this is a test scenario, not a factual city norm.",
+    "broad_goal": "Whole-district waste including commercial activity, brownfield excavation, construction/demolition, sewage sludge and storm sediment cannot be evaluated from supplied inputs. Primary KPI is an explicit partial operational interpretation, not certification of the broad goal.",
+    "geographic_boundary": "200 ha district; external facilities retained as physical dependency twins but not spatially contained. Downstream final disposal is included in attribution KPI even where both transfer endpoints are outside site.",
+    "time_boundary": "One full occupied 365-day operating year; capacity/stress cases separate from annual graph.",
+    "mass_convention": "Tonnes of wet material at recorded transfer scales; COD is oxygen-equivalent, nitrogen/phosphorus elemental loads, water m3. These are never added together.",
+    "avoidance": "No waste-prevention credit; reuse credited only after acceptance. Waste hierarchy takes priority over residual fuel procurement."
+  },
+  "systemUnits": {
+    "waste": {
+      "flowUnit": "tonne/year",
+      "stockUnit": "tonne",
+      "flowToStockFactor": 1.0
+    },
+    "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    },
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+    },
+    "COD": {
+      "flowUnit": "kg_O2eq/year",
+      "stockUnit": "kg_O2eq",
+      "flowToStockFactor": 1.0
+    },
+    "nitrogen": {
+      "flowUnit": "kg_N/year",
+      "stockUnit": "kg_N",
+      "flowToStockFactor": 1.0
+    },
+    "phosphorus": {
+      "flowUnit": "kg_P/year",
+      "stockUnit": "kg_P",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assumptions": [
+    {
+      "id": "A01",
+      "name": "Resident waste generation",
+      "value": 500,
+      "unit": "kg/person/year",
+      "basis": "Unmeasured scenario, 25000 residents. No extra commercial, tourist or construction population included.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A02",
+      "name": "Baseline final landfill share",
+      "value": 0.5,
+      "unit": "fraction",
+      "basis": "Assumed comparator only; baseline must include the same downstream residues and moisture boundary as design.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A03",
+      "name": "Source-separated fractions",
+      "value": 1,
+      "unit": "allocation set",
+      "basis": "12500 t: reuse collection500, dry recyclables3750, organics3000, direct residual4475, special275, inert500. These are composition/capture requirements, not audited data.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A04",
+      "name": "Sorting and repair yields",
+      "value": 1,
+      "unit": "allocation set",
+      "basis": "Reuse500 ->450 accepted+50 residual; dry3750 ->3425 product+325 residual; organics3000 ->2850 accepted+150 residual. All rejects join residual5000.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A05",
+      "name": "Special and inert recovery",
+      "value": 1,
+      "unit": "allocation set",
+      "basis": "Special275 ->200 accepted recycling+75 secure landfill; inert500 ->300 accepted aggregate+200 landfill. Hazardous receipt requires segregation and licensed treatment.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A06",
+      "name": "Residual treatment residues",
+      "value": 0.29,
+      "unit": "tonne residues/tonne feed",
+      "basis": "5000 t residual ->1250 bottom ash+200 flue-treatment residues, all landfilled in the conservative design. No ash-sale benefit. Flue residue may include reagents; combustion air, gases and reagent mass unresolved.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A07",
+      "name": "External anaerobic digestion split",
+      "value": 0.15,
+      "unit": "biogas mass/feed mass",
+      "basis": "2850 t food/green feed, no co-feed or dilution credited in nominal allocation ->427.5 t raw biogas+2422.5 t whole digestate. A conditional mass split, not a chemistry or methane-yield simulation. Water/reagent additions and fugitive gases unresolved.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A08",
+      "name": "Digestate outlet",
+      "value": 1,
+      "unit": "accepted share",
+      "basis": "All nominal digestate goes to a permitted external agricultural spreading depot after required sanitation and quality release. Not applied to the brownfield district. No nutrient recycling or chemical-energy credit without assays and recipient evidence.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A09",
+      "name": "Stock endpoint policy",
+      "value": 365,
+      "unit": "days",
+      "basis": "Cyclic operating set points. Residual40 t copies the fixed energy inventory; other modeled stocks are stated design set points. No unknown inventory is replaced by zero.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A10",
+      "name": "Electricity design allowances",
+      "value": 1,
+      "unit": "allowance set",
+      "basis": "Collection50 MWh already counted by energy; repair30, organic bays15, special5, inert5, electric fleet150 added onsite. External MRF187.5, digester171, special27.5, inert5 added; WtE150 already counted. All green label required, no certificate evidence.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A11",
+      "name": "Fixed thermal interface",
+      "value": 5000,
+      "unit": "tonne/year",
+      "basis": "Retain energy residual feed at assumed 2 MWh/t and 90% chemical-to-returned-heat:10000 MWh fuel,9000 MWh district heat. Composition and contract unverified; do not divert recyclables to preserve fuel supply.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A12",
+      "name": "Collection service sizing",
+      "value": 1,
+      "unit": "concept allowance",
+      "basis": "22 accessible neighborhood collection points within existing 0.50 ha energy refuse reservation; no pneumatic system assumed. Add0.15 ha repair and special-waste center plus0.15 ha staging/fleet area within hardscape. No surveyed layout.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    },
+    {
+      "id": "A13",
+      "name": "Failure diversion",
+      "value": 1,
+      "unit": "stress-case policy",
+      "basis": "No legal claim that untreated organic waste can be landfilled. Landfill stress values are accounting ceilings showing target vulnerability; actual emergency outlet must be permitted.",
+      "evidence_status": "Explicit unverified assumption / procurement performance requirement"
+    }
+  ],
+  "assets": {
+    "nehx-site": {
+      "displayName": "Harbor waste assets",
+      "role": "process",
+      "location": "on-site",
+      "description": "District waste collection and resource-center asset assembly",
+      "capacities": [],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-bins": {
+      "displayName": "Apartment bin assemblies",
+      "role": "input",
+      "location": "on-site",
+      "description": "Lidded source-separated bin assemblies serving 11000 apartments",
+      "capacities": [
+        {
+          "name": "Distributed wet-waste holding",
+          "value": 100,
+          "unit": "tonne",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        },
+        {
+          "name": "Neighborhood collection points",
+          "value": 22,
+          "unit": "count",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-repair": {
+      "displayName": "Repair and reuse center",
+      "role": "process",
+      "location": "on-site",
+      "description": "Repair benches and acceptance bays for furniture and reusable items",
+      "capacities": [
+        {
+          "name": "Annual receipt",
+          "value": 650,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        },
+        {
+          "name": "Holding capacity",
+          "value": 40,
+          "unit": "tonne",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-organic": {
+      "displayName": "Sealed organic bays",
+      "role": "process",
+      "location": "on-site",
+      "description": "Washable sealed food/green-waste reception bays with contamination sorting",
+      "capacities": [
+        {
+          "name": "Holding capacity",
+          "value": 30,
+          "unit": "tonne",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        },
+        {
+          "name": "Annual receipt",
+          "value": 4000,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-residual": {
+      "displayName": "Residual waste bunkers",
+      "role": "process",
+      "location": "on-site",
+      "description": "Existing-design residual bunkers corresponding to frozen energy refuse station; same 40 t mass stock",
+      "capacities": [
+        {
+          "name": "Working capacity",
+          "value": 100,
+          "unit": "tonne",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        },
+        {
+          "name": "Contracted annual transfer requirement",
+          "value": 5000,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-special": {
+      "displayName": "Special waste store",
+      "role": "process",
+      "location": "on-site",
+      "description": "Fire-separated battery, e-waste, household chemical and regulated-material collection cabinets",
+      "capacities": [
+        {
+          "name": "Holding capacity",
+          "value": 15,
+          "unit": "tonne",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        },
+        {
+          "name": "Annual receipt",
+          "value": 400,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-inert": {
+      "displayName": "Inert material bays",
+      "role": "process",
+      "location": "on-site",
+      "description": "Covered separate collection bays for resident mineral waste; excludes construction and contaminated soils",
+      "capacities": [
+        {
+          "name": "Holding capacity",
+          "value": 30,
+          "unit": "tonne",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        },
+        {
+          "name": "Annual receipt",
+          "value": 700,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-mrf": {
+      "displayName": "External sorting plant",
+      "role": "process",
+      "location": "off-site",
+      "description": "Contracted external dry-material recovery sorting plant",
+      "capacities": [
+        {
+          "name": "Allocated annual feed capacity",
+          "value": 5000,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-reuse-out": {
+      "displayName": "Reuse distribution depot",
+      "role": "output",
+      "location": "off-site",
+      "description": "External social reuse distribution depot accepting repaired goods",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-recycler": {
+      "displayName": "Reprocessor receiving mills",
+      "role": "output",
+      "location": "off-site",
+      "description": "Identifiable contracted paper, glass, polymer and metal reprocessing receiving facilities; chain-of-custody required",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-special-plant": {
+      "displayName": "Special waste processor",
+      "role": "process",
+      "location": "off-site",
+      "description": "Licensed dismantling and stabilisation facility for separately collected special wastes",
+      "capacities": [
+        {
+          "name": "Allocated annual feed capacity",
+          "value": 400,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-inert-plant": {
+      "displayName": "Mineral sorting yard",
+      "role": "process",
+      "location": "off-site",
+      "description": "External mineral sorting and aggregate preparation yard",
+      "capacities": [
+        {
+          "name": "Allocated annual feed capacity",
+          "value": 700,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-aggregate-out": {
+      "displayName": "Aggregate receiving yard",
+      "role": "output",
+      "location": "off-site",
+      "description": "External permitted aggregate use receiving yard",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-ad": {
+      "displayName": "External anaerobic digester",
+      "role": "process",
+      "location": "off-site",
+      "description": "External sealed digester, sanitation and whole-digestate export assembly; no sewage-sludge co-feed assumed",
+      "capacities": [
+        {
+          "name": "Allocated annual food/green feed",
+          "value": 4000,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-biogas-out": {
+      "displayName": "Biogas utilization plant",
+      "role": "output",
+      "location": "off-site",
+      "description": "External biogas CHP or upgrading plant receiving raw biogas; energy yield and end-use are unresolved",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-digestate-out": {
+      "displayName": "Digestate spreading depot",
+      "role": "output",
+      "location": "off-site",
+      "description": "External permitted agricultural digestate receiving and application depot; acceptance assumed, not demonstrated",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-wte": {
+      "displayName": "External energy recovery",
+      "role": "process",
+      "location": "off-site",
+      "description": "Frozen energy-design external residual waste recovery hub; this graph adds explicit ash destinations",
+      "capacities": [
+        {
+          "name": "Allocated residual treatment",
+          "value": 6000,
+          "unit": "tonne/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-landfill": {
+      "displayName": "Licensed landfill cells",
+      "role": "output",
+      "location": "off-site",
+      "description": "Named-in-design assembly of nonhazardous ash/inert and separate secure hazardous landfill cells; sites and permits not yet selected",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-grid": {
+      "displayName": "Green electricity supply",
+      "role": "input",
+      "location": "off-site",
+      "description": "External green-label electricity delivery interface",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-fleet": {
+      "displayName": "Electric collection fleet",
+      "role": "process",
+      "location": "on-site",
+      "description": "Electric collection vehicles and charging equipment; route and battery sizing unverified",
+      "capacities": [
+        {
+          "name": "Fleet charging energy allowance",
+          "value": 150,
+          "unit": "MWh/year",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-header": {
+      "displayName": "District heat inlet",
+      "role": "output",
+      "location": "on-site",
+      "description": "Physical district heat network inlet corresponding to frozen energy network; handover only",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-heat-reject": {
+      "displayName": "External rejection surfaces",
+      "role": "output",
+      "location": "off-site",
+      "description": "External process-plant heat-rejection and exhaust surfaces for modeled electrical and fuel losses",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-sludge": {
+      "displayName": "Sludge holding interface",
+      "role": "input",
+      "location": "on-site",
+      "description": "Existing water-design sealed sludge tanks; mirrored handover only, no new carrier water or load",
+      "capacities": [
+        {
+          "name": "Existing water holding capacity",
+          "value": 100,
+          "unit": "m3",
+          "basis": "Design choice unless interface explicitly references a saved system"
+        }
+      ],
+      "terminal_interface": false,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    },
+    "nehx-biosolids": {
+      "displayName": "Licensed biosolids receiver",
+      "role": "output",
+      "location": "off-site",
+      "description": "Existing water-design external sludge receiver; solid mass, final treatment and landfill fate unresolved",
+      "capacities": [],
+      "terminal_interface": true,
+      "status": "Proposed identifiable asset/assembly; external capacity and contracts unverified"
+    }
+  },
+  "stocks": {
+    "nehx-s-bins": {
+      "quantityName": "Bin contents retained at period endpoints",
+      "displayName": "Bin contents",
+      "opening": 35.0,
+      "closing": 35.0,
+      "unit": "tonne",
+      "asset_id": "nehx-bins",
+      "system": "waste",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "period": "Reference operating year Y1, 365 days",
+      "basis": "A09",
+      "inside_boundary": true,
+      "status": "Assumed cyclic reference inventory; not capacity"
+    },
+    "nehx-s-repair": {
+      "quantityName": "Reuse goods retained at period endpoints",
+      "displayName": "Reuse goods",
+      "opening": 15.0,
+      "closing": 15.0,
+      "unit": "tonne",
+      "asset_id": "nehx-repair",
+      "system": "waste",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "period": "Reference operating year Y1, 365 days",
+      "basis": "A09",
+      "inside_boundary": true,
+      "status": "Assumed cyclic reference inventory; not capacity"
+    },
+    "nehx-s-organic": {
+      "quantityName": "Collected organics retained at period endpoints",
+      "displayName": "Collected organics",
+      "opening": 10.0,
+      "closing": 10.0,
+      "unit": "tonne",
+      "asset_id": "nehx-organic",
+      "system": "waste",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "period": "Reference operating year Y1, 365 days",
+      "basis": "A09",
+      "inside_boundary": true,
+      "status": "Assumed cyclic reference inventory; not capacity"
+    },
+    "nehx-s-residual": {
+      "quantityName": "Residual waste retained at period endpoints",
+      "displayName": "Residual waste",
+      "opening": 40.0,
+      "closing": 40.0,
+      "unit": "tonne",
+      "asset_id": "nehx-residual",
+      "system": "waste",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "period": "Reference operating year Y1, 365 days",
+      "basis": "A09",
+      "inside_boundary": true,
+      "status": "Assumed cyclic reference inventory; not capacity"
+    },
+    "nehx-s-special": {
+      "quantityName": "Special waste retained at period endpoints",
+      "displayName": "Special waste",
+      "opening": 5.0,
+      "closing": 5.0,
+      "unit": "tonne",
+      "asset_id": "nehx-special",
+      "system": "waste",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "period": "Reference operating year Y1, 365 days",
+      "basis": "A09",
+      "inside_boundary": true,
+      "status": "Assumed cyclic reference inventory; not capacity"
+    },
+    "nehx-s-inert": {
+      "quantityName": "Mineral waste retained at period endpoints",
+      "displayName": "Mineral waste",
+      "opening": 10.0,
+      "closing": 10.0,
+      "unit": "tonne",
+      "asset_id": "nehx-inert",
+      "system": "waste",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "period": "Reference operating year Y1, 365 days",
+      "basis": "A09",
+      "inside_boundary": true,
+      "status": "Assumed cyclic reference inventory; not capacity"
+    },
+    "nehx-s-sludge": {
+      "quantityName": "Sludge carrier water retained at period endpoints",
+      "displayName": "Sludge carrier water",
+      "opening": 40.0,
+      "closing": 40.0,
+      "unit": "m3",
+      "asset_id": "nehx-sludge",
+      "system": "water",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "period": "Reference operating year Y1, 365 days",
+      "basis": "water/ledger.json nehw-s-sludge; same physical stock, not additive",
+      "inside_boundary": true,
+      "status": "Assumed cyclic reference inventory; not capacity"
+    }
+  },
+  "quantities": {
+    "nehx-x-resident-discards": {
+      "direction": "inflow",
+      "system": "waste",
+      "quantityName": "Discarded resident materials",
+      "displayName": "Discarded resident materials",
+      "value": 12500.0,
+      "unit": "tonne/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-resident-discards",
+      "asset_id": "nehx-bins",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A01",
+      "boundary_status": "inflow"
+    },
+    "nehx-f-reuse-collected": {
+      "quantityName": "Reuse collection",
+      "displayName": "Reuse collection",
+      "value": 500.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-reuse-collected",
+      "source_asset": "nehx-bins",
+      "target_asset": "nehx-repair",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "internal",
+      "note": ""
+    },
+    "nehx-f-dry-collected": {
+      "quantityName": "Dry recyclables",
+      "displayName": "Dry recyclables",
+      "value": 3750.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-dry-collected",
+      "source_asset": "nehx-bins",
+      "target_asset": "nehx-mrf",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outflow",
+      "note": ""
+    },
+    "nehx-f-organics-collected": {
+      "quantityName": "Organic collection",
+      "displayName": "Organic collection",
+      "value": 3000.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-organics-collected",
+      "source_asset": "nehx-bins",
+      "target_asset": "nehx-organic",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "internal",
+      "note": ""
+    },
+    "nehx-f-direct-residual": {
+      "quantityName": "Unsorted residual",
+      "displayName": "Unsorted residual",
+      "value": 4475.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-direct-residual",
+      "source_asset": "nehx-bins",
+      "target_asset": "nehx-residual",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "internal",
+      "note": ""
+    },
+    "nehx-f-special-collected": {
+      "quantityName": "Special waste collection",
+      "displayName": "Special waste collection",
+      "value": 275.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-special-collected",
+      "source_asset": "nehx-bins",
+      "target_asset": "nehx-special",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "internal",
+      "note": ""
+    },
+    "nehx-f-inert-collected": {
+      "quantityName": "Mineral waste collection",
+      "displayName": "Mineral waste collection",
+      "value": 500.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-inert-collected",
+      "source_asset": "nehx-bins",
+      "target_asset": "nehx-inert",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "internal",
+      "note": ""
+    },
+    "nehx-f-reuse-products": {
+      "quantityName": "Accepted reusable goods",
+      "displayName": "Accepted reusable goods",
+      "value": 450.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-reuse-products",
+      "source_asset": "nehx-repair",
+      "target_asset": "nehx-reuse-out",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outflow",
+      "note": ""
+    },
+    "nehx-f-reuse-reject": {
+      "quantityName": "Reuse rejects",
+      "displayName": "Reuse rejects",
+      "value": 50.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-reuse-reject",
+      "source_asset": "nehx-repair",
+      "target_asset": "nehx-residual",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "internal",
+      "note": ""
+    },
+    "nehx-f-dry-products": {
+      "quantityName": "Sorted dry products",
+      "displayName": "Sorted dry products",
+      "value": 3425.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-dry-products",
+      "source_asset": "nehx-mrf",
+      "target_asset": "nehx-recycler",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-dry-reject": {
+      "quantityName": "Dry sorting rejects",
+      "displayName": "Dry sorting rejects",
+      "value": 325.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-dry-reject",
+      "source_asset": "nehx-mrf",
+      "target_asset": "nehx-residual",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "inflow",
+      "note": ""
+    },
+    "nehx-f-organics-feed": {
+      "quantityName": "Accepted organic feed",
+      "displayName": "Accepted organic feed",
+      "value": 2850.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-organics-feed",
+      "source_asset": "nehx-organic",
+      "target_asset": "nehx-ad",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outflow",
+      "note": ""
+    },
+    "nehx-f-organics-reject": {
+      "quantityName": "Organic sorting rejects",
+      "displayName": "Organic sorting rejects",
+      "value": 150.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-organics-reject",
+      "source_asset": "nehx-organic",
+      "target_asset": "nehx-residual",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "internal",
+      "note": ""
+    },
+    "nehx-f-special-transfer": {
+      "quantityName": "Special treatment feed",
+      "displayName": "Special treatment feed",
+      "value": 275.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-special-transfer",
+      "source_asset": "nehx-special",
+      "target_asset": "nehx-special-plant",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outflow",
+      "note": ""
+    },
+    "nehx-f-special-recovery": {
+      "quantityName": "Recovered special materials",
+      "displayName": "Recovered special materials",
+      "value": 200.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-special-recovery",
+      "source_asset": "nehx-special-plant",
+      "target_asset": "nehx-recycler",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-special-landfill": {
+      "quantityName": "Special disposal residues",
+      "displayName": "Special disposal residues",
+      "value": 75.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-special-landfill",
+      "source_asset": "nehx-special-plant",
+      "target_asset": "nehx-landfill",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-inert-transfer": {
+      "quantityName": "Mineral sorting feed",
+      "displayName": "Mineral sorting feed",
+      "value": 500.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-inert-transfer",
+      "source_asset": "nehx-inert",
+      "target_asset": "nehx-inert-plant",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outflow",
+      "note": ""
+    },
+    "nehx-f-inert-recovery": {
+      "quantityName": "Accepted mineral product",
+      "displayName": "Accepted mineral product",
+      "value": 300.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-inert-recovery",
+      "source_asset": "nehx-inert-plant",
+      "target_asset": "nehx-aggregate-out",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-inert-landfill": {
+      "quantityName": "Mineral disposal residues",
+      "displayName": "Mineral disposal residues",
+      "value": 200.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-inert-landfill",
+      "source_asset": "nehx-inert-plant",
+      "target_asset": "nehx-landfill",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-residual-feed": {
+      "quantityName": "Residual recovery feed",
+      "displayName": "Residual recovery feed",
+      "value": 5000.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-residual-feed",
+      "source_asset": "nehx-residual",
+      "target_asset": "nehx-wte",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outflow",
+      "note": ""
+    },
+    "nehx-f-bottom-ash": {
+      "quantityName": "Bottom ash for disposal",
+      "displayName": "Bottom ash for disposal",
+      "value": 1250.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-bottom-ash",
+      "source_asset": "nehx-wte",
+      "target_asset": "nehx-landfill",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-flue-residue": {
+      "quantityName": "Flue residues for disposal",
+      "displayName": "Flue residues for disposal",
+      "value": 200.0,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-flue-residue",
+      "source_asset": "nehx-wte",
+      "target_asset": "nehx-landfill",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-biogas": {
+      "quantityName": "Raw biogas",
+      "displayName": "Raw biogas",
+      "value": 427.5,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-biogas",
+      "source_asset": "nehx-ad",
+      "target_asset": "nehx-biogas-out",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-digestate": {
+      "quantityName": "Whole digestate",
+      "displayName": "Whole digestate",
+      "value": 2422.5,
+      "unit": "tonne/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-digestate",
+      "source_asset": "nehx-ad",
+      "target_asset": "nehx-digestate-out",
+      "system": "waste",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A03-A08",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-waste-fuel": {
+      "quantityName": "Residual chemical energy",
+      "displayName": "Residual chemical energy",
+      "value": 10000.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-waste-fuel",
+      "source_asset": "nehx-residual",
+      "target_asset": "nehx-wte",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A11",
+      "boundary_status": "outflow",
+      "note": "Same transfer as energy/nehe-f-waste-export; not additive"
+    },
+    "nehx-x-residual-energy": {
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Residual energy received",
+      "displayName": "Residual energy received",
+      "value": 10000.0,
+      "unit": "MWh/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-residual-energy",
+      "asset_id": "nehx-residual",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A11; chemical-energy sub-boundary starts at bunker; other waste chemical energy unresolved",
+      "boundary_status": "inflow"
+    },
+    "nehx-f-returned-heat": {
+      "quantityName": "Returned waste heat",
+      "displayName": "Returned waste heat",
+      "value": 9000.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-returned-heat",
+      "source_asset": "nehx-wte",
+      "target_asset": "nehx-header",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A11",
+      "boundary_status": "inflow",
+      "note": "Same energy/nehe-f-waste-heat interface; no dispatch change"
+    },
+    "nehx-f-wte-loss": {
+      "quantityName": "WtE conversion and aux loss",
+      "displayName": "WtE conversion and aux loss",
+      "value": 1150.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-wte-loss",
+      "source_asset": "nehx-wte",
+      "target_asset": "nehx-heat-reject",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10-A11",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-power-bins": {
+      "quantityName": "Power to bins",
+      "displayName": "Power to bins",
+      "value": 50.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-bins",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-bins",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "inflow",
+      "note": ""
+    },
+    "nehx-x-dissipation-bins": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Electric heat: bins",
+      "displayName": "Electric heat: bins",
+      "value": 50.0,
+      "unit": "MWh/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-dissipation-bins",
+      "asset_id": "nehx-bins",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; all electric work ultimately dissipates, no credit",
+      "boundary_status": "outflow"
+    },
+    "nehx-f-power-repair": {
+      "quantityName": "Power to repair",
+      "displayName": "Power to repair",
+      "value": 30.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-repair",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-repair",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "inflow",
+      "note": ""
+    },
+    "nehx-x-dissipation-repair": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Electric heat: repair",
+      "displayName": "Electric heat: repair",
+      "value": 30.0,
+      "unit": "MWh/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-dissipation-repair",
+      "asset_id": "nehx-repair",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; all electric work ultimately dissipates, no credit",
+      "boundary_status": "outflow"
+    },
+    "nehx-f-power-organic": {
+      "quantityName": "Power to organic",
+      "displayName": "Power to organic",
+      "value": 15.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-organic",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-organic",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "inflow",
+      "note": ""
+    },
+    "nehx-x-dissipation-organic": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Electric heat: organic",
+      "displayName": "Electric heat: organic",
+      "value": 15.0,
+      "unit": "MWh/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-dissipation-organic",
+      "asset_id": "nehx-organic",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; all electric work ultimately dissipates, no credit",
+      "boundary_status": "outflow"
+    },
+    "nehx-f-power-special": {
+      "quantityName": "Power to special",
+      "displayName": "Power to special",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-special",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-special",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "inflow",
+      "note": ""
+    },
+    "nehx-x-dissipation-special": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Electric heat: special",
+      "displayName": "Electric heat: special",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-dissipation-special",
+      "asset_id": "nehx-special",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; all electric work ultimately dissipates, no credit",
+      "boundary_status": "outflow"
+    },
+    "nehx-f-power-inert": {
+      "quantityName": "Power to inert",
+      "displayName": "Power to inert",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-inert",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-inert",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "inflow",
+      "note": ""
+    },
+    "nehx-x-dissipation-inert": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Electric heat: inert",
+      "displayName": "Electric heat: inert",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-dissipation-inert",
+      "asset_id": "nehx-inert",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; all electric work ultimately dissipates, no credit",
+      "boundary_status": "outflow"
+    },
+    "nehx-f-power-fleet": {
+      "quantityName": "Power to fleet",
+      "displayName": "Power to fleet",
+      "value": 150.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-fleet",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-fleet",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "inflow",
+      "note": ""
+    },
+    "nehx-x-dissipation-fleet": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Electric heat: fleet",
+      "displayName": "Electric heat: fleet",
+      "value": 150.0,
+      "unit": "MWh/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-dissipation-fleet",
+      "asset_id": "nehx-fleet",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; all electric work ultimately dissipates, no credit",
+      "boundary_status": "outflow"
+    },
+    "nehx-f-power-mrf": {
+      "quantityName": "Power to mrf",
+      "displayName": "Power to mrf",
+      "value": 187.5,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-mrf",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-mrf",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-dissipation-mrf": {
+      "quantityName": "Electric heat: mrf",
+      "displayName": "Electric heat: mrf",
+      "value": 187.5,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-dissipation-mrf",
+      "source_asset": "nehx-mrf",
+      "target_asset": "nehx-heat-reject",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; excludes unquantified process thermal/biogas energy",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-power-ad": {
+      "quantityName": "Power to ad",
+      "displayName": "Power to ad",
+      "value": 171.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-ad",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-ad",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-dissipation-ad": {
+      "quantityName": "Electric heat: ad",
+      "displayName": "Electric heat: ad",
+      "value": 171.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-dissipation-ad",
+      "source_asset": "nehx-ad",
+      "target_asset": "nehx-heat-reject",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; excludes unquantified process thermal/biogas energy",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-power-special-plant": {
+      "quantityName": "Power to special-plant",
+      "displayName": "Power to special-plant",
+      "value": 27.5,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-special-plant",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-special-plant",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-dissipation-special-plant": {
+      "quantityName": "Electric heat: special-plant",
+      "displayName": "Electric heat: special-plant",
+      "value": 27.5,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-dissipation-special-plant",
+      "source_asset": "nehx-special-plant",
+      "target_asset": "nehx-heat-reject",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; excludes unquantified process thermal/biogas energy",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-power-inert-plant": {
+      "quantityName": "Power to inert-plant",
+      "displayName": "Power to inert-plant",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-inert-plant",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-inert-plant",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-dissipation-inert-plant": {
+      "quantityName": "Electric heat: inert-plant",
+      "displayName": "Electric heat: inert-plant",
+      "value": 5.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-dissipation-inert-plant",
+      "source_asset": "nehx-inert-plant",
+      "target_asset": "nehx-heat-reject",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10; excludes unquantified process thermal/biogas energy",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-f-power-wte": {
+      "quantityName": "Power to wte",
+      "displayName": "Power to wte",
+      "value": 150.0,
+      "unit": "MWh/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-power-wte",
+      "source_asset": "nehx-grid",
+      "target_asset": "nehx-wte",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "A10",
+      "boundary_status": "outside",
+      "note": ""
+    },
+    "nehx-x-sludge-water": {
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Sludge carrier water in",
+      "displayName": "Sludge carrier water in",
+      "value": 4015.0,
+      "unit": "m3/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-sludge-water",
+      "asset_id": "nehx-sludge",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Frozen water ledger handover; identity mapping recorded",
+      "boundary_status": "inflow"
+    },
+    "nehx-f-sludge-water": {
+      "quantityName": "Sludge carrier water",
+      "displayName": "Sludge carrier water",
+      "value": 4015.0,
+      "unit": "m3/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-sludge-water",
+      "source_asset": "nehx-sludge",
+      "target_asset": "nehx-biosolids",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Frozen water ledger handover",
+      "boundary_status": "outflow",
+      "note": "Same recorded water-system output, not an additional district input or removal benefit"
+    },
+    "nehx-x-sludge-cod": {
+      "direction": "inflow",
+      "system": "COD",
+      "quantityName": "Sludge oxygen equivalent in",
+      "displayName": "Sludge oxygen equivalent in",
+      "value": 91250.0,
+      "unit": "kg_O2eq/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-sludge-cod",
+      "asset_id": "nehx-sludge",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Frozen water ledger handover; identity mapping recorded",
+      "boundary_status": "inflow"
+    },
+    "nehx-f-sludge-cod": {
+      "quantityName": "Sludge oxygen equivalent",
+      "displayName": "Sludge oxygen equivalent",
+      "value": 91250.0,
+      "unit": "kg_O2eq/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-sludge-cod",
+      "source_asset": "nehx-sludge",
+      "target_asset": "nehx-biosolids",
+      "system": "COD",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Frozen water ledger handover",
+      "boundary_status": "outflow",
+      "note": "Same recorded water-system output, not an additional district input or removal benefit"
+    },
+    "nehx-x-sludge-nitrogen": {
+      "direction": "inflow",
+      "system": "nitrogen",
+      "quantityName": "Sludge nitrogen in",
+      "displayName": "Sludge nitrogen in",
+      "value": 16425.0,
+      "unit": "kg_N/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-sludge-nitrogen",
+      "asset_id": "nehx-sludge",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Frozen water ledger handover; identity mapping recorded",
+      "boundary_status": "inflow"
+    },
+    "nehx-f-sludge-nitrogen": {
+      "quantityName": "Sludge nitrogen",
+      "displayName": "Sludge nitrogen",
+      "value": 16425.0,
+      "unit": "kg_N/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-sludge-nitrogen",
+      "source_asset": "nehx-sludge",
+      "target_asset": "nehx-biosolids",
+      "system": "nitrogen",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Frozen water ledger handover",
+      "boundary_status": "outflow",
+      "note": "Same recorded water-system output, not an additional district input or removal benefit"
+    },
+    "nehx-x-sludge-phosphorus": {
+      "direction": "inflow",
+      "system": "phosphorus",
+      "quantityName": "Sludge phosphorus in",
+      "displayName": "Sludge phosphorus in",
+      "value": 14782.5,
+      "unit": "kg_P/year",
+      "kind": "boundaryExchange",
+      "relationship_id": "nehx-x-sludge-phosphorus",
+      "asset_id": "nehx-sludge",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Frozen water ledger handover; identity mapping recorded",
+      "boundary_status": "inflow"
+    },
+    "nehx-f-sludge-phosphorus": {
+      "quantityName": "Sludge phosphorus",
+      "displayName": "Sludge phosphorus",
+      "value": 14782.5,
+      "unit": "kg_P/year",
+      "kind": "flow",
+      "relationship_id": "nehx-r-sludge-phosphorus",
+      "source_asset": "nehx-sludge",
+      "target_asset": "nehx-biosolids",
+      "system": "phosphorus",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Frozen water ledger handover",
+      "boundary_status": "outflow",
+      "note": "Same recorded water-system output, not an additional district input or removal benefit"
+    }
+  },
+  "interfaces": [
+    {
+      "waste_asset": "nehx-residual",
+      "existing_asset": "energy/nehe-waste-bunkers + nehe-refuse-stations",
+      "same_physical_asset": true,
+      "quantity_links": {
+        "nehx-s-residual": "nehe-s-waste-mass",
+        "nehx-f-residual-feed": "nehe-f-waste-mass",
+        "nehx-f-waste-fuel": "nehe-f-waste-export",
+        "nehx-f-power-bins": "nehe-f-elec-refuse"
+      },
+      "instruction": "Do not add mirrored quantities or inventories when federating models. Electricity50 is existing collection allowance. No nehe twins imported or modified."
+    },
+    {
+      "waste_asset": "nehx-wte",
+      "existing_asset": "energy/nehe-waste-hub",
+      "same_physical_asset": true,
+      "quantity_links": {
+        "nehx-f-returned-heat": "nehe-f-waste-heat",
+        "nehx-f-power-wte": "nehe-f-elec-waste-hub"
+      },
+      "instruction": "Same5000 t and9000 MWh thermal handover; new residue assumptions do not validate chemical conversion."
+    },
+    {
+      "waste_asset": "nehx-sludge",
+      "existing_asset": "water/nehw-sludge",
+      "same_physical_asset": true,
+      "quantity_links": {
+        "nehx-s-sludge": "nehw-s-sludge",
+        "nehx-f-sludge-water": "nehw-f-sludge-export",
+        "nehx-f-sludge-cod": "nehw-f-COD-sludge-export",
+        "nehx-f-sludge-nitrogen": "nehw-f-nitrogen-sludge-export",
+        "nehx-f-sludge-phosphorus": "nehw-f-phosphorus-sludge-export"
+      },
+      "instruction": "Same outputs; never convert4015 m3 carrier water into wet sludge tonnes or add COD+N+P as dry solids."
+    }
+  ],
+  "calculations": {
+    "generated_tonne": 12500.0,
+    "baseline_landfill_tonne": 6250.0,
+    "target_landfill_ceiling_tonne": 2500.0,
+    "reuse_tonne": 450.0,
+    "recycling_products_tonne": 3925.0,
+    "organics_to_ad_tonne": 2850.0,
+    "residual_to_wte_tonne": 5000.0,
+    "direct_landfill_tonne": 275.0,
+    "bottom_ash_tonne": 1250.0,
+    "flue_residue_tonne": 200.0,
+    "total_landfill_tonne": 1725.0,
+    "landfill_reduction_fraction": 0.724,
+    "landfill_fraction_of_generation": 0.138,
+    "headroom_tonne": 775.0,
+    "minimum_baseline_for_60_percent_tonne": 4312.5,
+    "minimum_baseline_landfill_share": 0.345,
+    "sorting_rejects_tonne": 525.0,
+    "accepted_reuse_and_recycling_tonne": 4375.0,
+    "biogas_tonne": 427.5,
+    "digestate_tonne": 2422.5,
+    "site_waste_in_tonne": 12825.0,
+    "site_waste_out_tonne": 12825.0,
+    "known_combustion_mass_residual_tonne": 3550.0,
+    "onsite_inventory_open_tonne": 115.0,
+    "onsite_inventory_close_tonne": 115.0,
+    "residual_headroom_days_at_mean": 4.38,
+    "organic_stock_residence_days_at_mean": 1.2166666666666666,
+    "organic_capacity_days_at_mean": 3.6499999999999995,
+    "onsite_power_MWh": 255.0,
+    "onsite_incremental_power_MWh": 205.0,
+    "offsite_power_MWh": 541.0,
+    "offsite_incremental_power_MWh": 391.0,
+    "additional_land_ha": 0.3,
+    "shared_refuse_land_ha": 0.5,
+    "total_identified_reservations_ha": 12.25,
+    "fixed_residual_extractable_MWh": 10000.0,
+    "fixed_returned_heat_MWh": 9000.0,
+    "fixed_residual_recovery_fraction": 0.8541803320046419,
+    "sludge_carrier_m3": 4015.0,
+    "energy_existing_water_heat_shortfall_MWh": 6361.312271999999,
+    "combined_electricity_without_thermal_rebalance_kWh_m2": 23.124121401989825,
+    "combined_diagnostic_with_water_rebalance_kWh_m2": 23.35360597168679,
+    "combined_diagnostic_including_new_offsite_kWh_m2": 23.748555466636283,
+    "minimum_baseline_with_additional_disposal_formula": "L0 >= (1725 + R) / 0.40, with R in tonne/year and a matching baseline scope"
+  },
+  "asset_balances": [
+    {
+      "asset_id": "nehx-bins",
+      "system": "waste",
+      "input": 12500.0,
+      "output": 12500.0,
+      "stock_change": 0.0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-bins",
+      "system": "energy",
+      "input": 50.0,
+      "output": 50.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-repair",
+      "system": "waste",
+      "input": 500.0,
+      "output": 500.0,
+      "stock_change": 0.0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-repair",
+      "system": "energy",
+      "input": 30.0,
+      "output": 30.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-organic",
+      "system": "waste",
+      "input": 3000.0,
+      "output": 3000.0,
+      "stock_change": 0.0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-organic",
+      "system": "energy",
+      "input": 15.0,
+      "output": 15.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-residual",
+      "system": "waste",
+      "input": 5000.0,
+      "output": 5000.0,
+      "stock_change": 0.0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-residual",
+      "system": "energy",
+      "input": 10000.0,
+      "output": 10000.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-special",
+      "system": "waste",
+      "input": 275.0,
+      "output": 275.0,
+      "stock_change": 0.0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-special",
+      "system": "energy",
+      "input": 5.0,
+      "output": 5.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-inert",
+      "system": "waste",
+      "input": 500.0,
+      "output": 500.0,
+      "stock_change": 0.0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-inert",
+      "system": "energy",
+      "input": 5.0,
+      "output": 5.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-mrf",
+      "system": "waste",
+      "input": 3750.0,
+      "output": 3750.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-mrf",
+      "system": "energy",
+      "input": 187.5,
+      "output": 187.5,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-reuse-out",
+      "system": "waste",
+      "input": 450.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 450.0,
+      "unit": "tonne/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-recycler",
+      "system": "waste",
+      "input": 3625.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 3625.0,
+      "unit": "tonne/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-special-plant",
+      "system": "waste",
+      "input": 275.0,
+      "output": 275.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "Conditional feed allocation only; treatment reagent additions and actual residue mass unresolved"
+    },
+    {
+      "asset_id": "nehx-special-plant",
+      "system": "energy",
+      "input": 27.5,
+      "output": 27.5,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-inert-plant",
+      "system": "waste",
+      "input": 500.0,
+      "output": 500.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-inert-plant",
+      "system": "energy",
+      "input": 5.0,
+      "output": 5.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-aggregate-out",
+      "system": "waste",
+      "input": 300.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 300.0,
+      "unit": "tonne/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-ad",
+      "system": "waste",
+      "input": 2850.0,
+      "output": 2850.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "tonne/year",
+      "status": "Conditional feed-split closure only; actual chemistry, additions and fugitive losses unresolved"
+    },
+    {
+      "asset_id": "nehx-ad",
+      "system": "energy",
+      "input": 171.0,
+      "output": 171.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-biogas-out",
+      "system": "waste",
+      "input": 427.5,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 427.5,
+      "unit": "tonne/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-digestate-out",
+      "system": "waste",
+      "input": 2422.5,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 2422.5,
+      "unit": "tonne/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-wte",
+      "system": "waste",
+      "input": 5000.0,
+      "output": 1450.0,
+      "stock_change": 0,
+      "known_transfer_residual": 3550.0,
+      "unit": "tonne/year",
+      "status": "INCOMPLETE: air/reagents, gas and water emissions unresolved;3550 t known-transfer residual is not destruction"
+    },
+    {
+      "asset_id": "nehx-wte",
+      "system": "energy",
+      "input": 10150.0,
+      "output": 10150.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-landfill",
+      "system": "waste",
+      "input": 1725.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 1725.0,
+      "unit": "tonne/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-grid",
+      "system": "energy",
+      "input": 0.0,
+      "output": 796.0,
+      "stock_change": 0,
+      "known_transfer_residual": -796.0,
+      "unit": "MWh/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-fleet",
+      "system": "energy",
+      "input": 150.0,
+      "output": 150.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-header",
+      "system": "energy",
+      "input": 9000.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 9000.0,
+      "unit": "MWh/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-heat-reject",
+      "system": "energy",
+      "input": 1541.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 1541.0,
+      "unit": "MWh/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-sludge",
+      "system": "water",
+      "input": 4015.0,
+      "output": 4015.0,
+      "stock_change": 0.0,
+      "known_transfer_residual": 0.0,
+      "unit": "m3/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-sludge",
+      "system": "COD",
+      "input": 91250.0,
+      "output": 91250.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "kg_O2eq/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-sludge",
+      "system": "nitrogen",
+      "input": 16425.0,
+      "output": 16425.0,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "kg_N/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-sludge",
+      "system": "phosphorus",
+      "input": 14782.5,
+      "output": 14782.5,
+      "stock_change": 0,
+      "known_transfer_residual": 0.0,
+      "unit": "kg_P/year",
+      "status": "conditional allocation closure; no performance evidence"
+    },
+    {
+      "asset_id": "nehx-biosolids",
+      "system": "water",
+      "input": 4015.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 4015.0,
+      "unit": "m3/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-biosolids",
+      "system": "COD",
+      "input": 91250.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 91250.0,
+      "unit": "kg_O2eq/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-biosolids",
+      "system": "nitrogen",
+      "input": 16425.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 16425.0,
+      "unit": "kg_N/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    },
+    {
+      "asset_id": "nehx-biosolids",
+      "system": "phosphorus",
+      "input": 14782.5,
+      "output": 0.0,
+      "stock_change": 0,
+      "known_transfer_residual": 14782.5,
+      "unit": "kg_P/year",
+      "status": "terminal interface, inventory/continuation outside modeled process"
+    }
+  ],
+  "boundary_balances": [
+    {
+      "system": "waste",
+      "input": 12825.0,
+      "output": 12825.0,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "unit": "tonne/year",
+      "status": "conditional closure"
+    },
+    {
+      "system": "energy",
+      "input": 19255.0,
+      "output": 10255.0,
+      "stock_change": 0,
+      "residual": 9000.0,
+      "unit": "MWh/year",
+      "status": "interface boundary ends at physical receiver; receiving use not reproduced"
+    },
+    {
+      "system": "water",
+      "input": 4015.0,
+      "output": 4015.0,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "status": "conditional closure"
+    },
+    {
+      "system": "COD",
+      "input": 91250.0,
+      "output": 91250.0,
+      "stock_change": 0,
+      "residual": 0.0,
+      "unit": "kg_O2eq/year",
+      "status": "conditional closure"
+    },
+    {
+      "system": "nitrogen",
+      "input": 16425.0,
+      "output": 16425.0,
+      "stock_change": 0,
+      "residual": 0.0,
+      "unit": "kg_N/year",
+      "status": "conditional closure"
+    },
+    {
+      "system": "phosphorus",
+      "input": 14782.5,
+      "output": 14782.5,
+      "stock_change": 0,
+      "residual": 0.0,
+      "unit": "kg_P/year",
+      "status": "conditional closure"
+    }
+  ],
+  "sensitivity_scenarios": [
+    {
+      "name": "Nominal conditional design",
+      "baseline_tonne": 6250,
+      "landfill_tonne": 1725,
+      "reduction_fraction": 0.724,
+      "target_pass": true
+    },
+    {
+      "name": "Baseline only15% of generation",
+      "baseline_tonne": 1875,
+      "landfill_tonne": 1725,
+      "reduction_fraction": 0.08,
+      "target_pass": false,
+      "meaning": "Demonstrates that high diversion is not the same as60% improvement over an unknown local baseline"
+    },
+    {
+      "name": "All digestate rejected to disposal",
+      "baseline_tonne": 6250,
+      "landfill_tonne": 4147.5,
+      "reduction_fraction": 0.3364,
+      "target_pass": false,
+      "meaning": "Accounting ceiling only; lawful emergency treatment must be selected"
+    },
+    {
+      "name": "Full organic treatment outage",
+      "baseline_tonne": 6250,
+      "landfill_tonne": 4575,
+      "reduction_fraction": 0.268,
+      "target_pass": false,
+      "meaning": "2850 t accepted organic feed displaced to a disposal fate; cannot assume direct untreated landfill is lawful"
+    },
+    {
+      "name": "All dry products rejected to disposal",
+      "baseline_tonne": 6250,
+      "landfill_tonne": 5150,
+      "reduction_fraction": 0.176,
+      "target_pass": false
+    },
+    {
+      "name": "Residual plant outage full year",
+      "baseline_tonne": 6250,
+      "landfill_tonne": 5275,
+      "reduction_fraction": 0.156,
+      "target_pass": false,
+      "meaning": "Replace1450 t ash with5000 t residual in landfill accounting ceiling; actual route subject to law"
+    },
+    {
+      "name": "Extra disposal775 t",
+      "baseline_tonne": 6250,
+      "landfill_tonne": 2500,
+      "reduction_fraction": 0.6,
+      "target_pass": true,
+      "meaning": "All unmodeled additional disposal must stay within775 t/year for assumed baseline; an expanded scope also requires comparable baseline expansion"
+    }
+  ],
+  "design_revision": [
+    {
+      "candidate": "Count only direct landfill275 t",
+      "finding": "Would omit1450 t attributed thermal-treatment residues",
+      "revision": "Count all bottom ash and flue residues in the primary KPI; no ash recovery benefit assumed"
+    },
+    {
+      "candidate": "Mix sewage sludge with food waste",
+      "finding": "Water file gives carrier volume and nutrient loads, not wet/dry solids, contaminant quality or energy",
+      "revision": "Keep licensed sludge stream segregated and final landfill mass unresolved"
+    },
+    {
+      "candidate": "Reduce residual feed by assigning rejects optimistically",
+      "finding": "Would break the frozen5000 t energy interface and conceal thermal dependency",
+      "revision": "Explicitly route50 repair+325 dry+150 organic rejects with4475 residual; test composition and do not burn recoverable materials to satisfy a contract"
+    },
+    {
+      "candidate": "Treat60% diversion from generated waste as the objective",
+      "finding": "User asks reduction from a landfill baseline",
+      "revision": "Use baseline-relative formula, disclose missing baseline and4312.5 t/year threshold"
+    }
+  ],
+  "validation": {
+    "local_schema": "PASS: exact agreed model hash, inherited properties/types, finite numeric values, map entries, label lengths, IDs, endpoints, containment, boundary membership, units and graph-ledger equality checked locally",
+    "annual_arithmetic": "PASS: independent formula recomputation, scenario tests and conditional site/asset allocations; full combustion and broader scope deliberately remain incomplete",
+    "physical_validation": "No field data, vendor warranties, calibrated process simulation, haulage simulation or cost evidence",
+    "official_DTDL_parser": "Not run",
+    "Azure_import": "Not performed",
+    "PDF": "PASS: final seven-page PDF reopened, normalized text and numeric claims checked; all seven final rendered pages visually inspected, with no clipping or overlap",
+    "input_preservation": "PASS: SHA-256 of all ten read-only energy/water files unchanged",
+    "known_misses": [
+      "Unknown baseline prevents demonstrated60% improvement",
+      "Broader waste scope and downstream reprocessor rejects unquantified",
+      "Combustion full mass balance incomplete",
+      "Digestate rejection and full treatment outages fail assumed target",
+      "Existing wastewater-heat mismatch remains unresolved"
+    ],
+    "model_statistics": {
+      "twins": 25,
+      "relationships": 67,
+      "quantified_transfers": 57,
+      "populated_stocks": 7,
+      "unresolved_records": 24
+    }
+  },
+  "requirement_results": [
+    {
+      "requirement": "Reduce landfill60% by weight",
+      "nominal": 0.724,
+      "unit": "baseline-relative fraction",
+      "result": "Conditional resident-waste scenario pass with6250 t baseline and1725 t final landfill; actual and broad district compliance unverified",
+      "minimum_verified_baseline_tonne": 4312.5
+    },
+    {
+      "requirement": "Preserve prior energy and water designs",
+      "result": "Files read-only; mirrored interfaces documented and not additive. Waste residual feed matches5000 t/year; old water-energy mismatch retained. Unknown washing and sludge consequences remain unresolved."
+    },
+    {
+      "requirement": "Inherited80% extractable waste energy use",
+      "nominal": 0.8541803320046419,
+      "unit": "declared residual-energy fraction",
+      "result": "Unchanged conditional residual-scope recovery85.42%; biogas and wider extractable-energy denominator unresolved, so no broad new pass claim."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "nehx-u-baseline",
+      "asset": "nehx-bins",
+      "direction": "inflow",
+      "system": "waste",
+      "quantity": "Measured comparable baseline landfill",
+      "unit": "tonne/year",
+      "reason": "Neither generation nor baseline landfill is supplied;6250 t is assumed. A baseline below4312.5 t makes nominal60% reduction fail.",
+      "affected_check": "Actual60% reduction",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-composition",
+      "asset": "nehx-bins",
+      "direction": "inflow",
+      "system": "waste",
+      "quantity": "Waste composition and capture",
+      "unit": "tonne/year",
+      "reason": "500 kg/person/year and route fractions are design assumptions, not a characterization campaign.",
+      "affected_check": "Material-routing feasibility",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-scope",
+      "asset": "nehx-site",
+      "direction": "inflow",
+      "system": "waste",
+      "quantity": "Commercial, construction and brownfield waste",
+      "unit": "tonne/year",
+      "reason": "No quantities or baseline for commercial users, demolition, excavation, contamination, harbour dredging or storm sediment. Do not treat omissions as zero.",
+      "affected_check": "Broad district landfill target",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-sludge-solids",
+      "asset": "nehx-sludge",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Sludge wet mass, dry solids and final landfill",
+      "unit": "tonne/year",
+      "reason": "4015 m3 carrier water and COD/N/P loads do not determine total sludge mass. Final treatment and disposal remain unresolved; no municipal KPI credit.",
+      "affected_check": "Whole-district material/landfill balance",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-sludge-quality",
+      "asset": "nehx-biosolids",
+      "direction": "outflow",
+      "system": "phosphorus",
+      "quantity": "Safe nutrient recovery and residual pollution",
+      "unit": "kg_P/year",
+      "reason": "14782.5 kg P exported is not recovered fertilizer; metals, pathogens and acceptance unknown.",
+      "affected_check": "Water-waste pollutant transfer",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-combustion",
+      "asset": "nehx-wte",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Air, reagents, flue gas, vapour and process water",
+      "unit": "tonne/year",
+      "reason": "Known waste input5000 less modeled residues1450 leaves3550 t residual before unquantified reactants and gases. No complete combustion mass balance or emission evidence.",
+      "affected_check": "Complete mass/chemical closure",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-ashes",
+      "asset": "nehx-wte",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Measured residue yields and classifications",
+      "unit": "tonne/year",
+      "reason": "25% bottom ash and4% flue residue are provisional; stabilization reagents, classification and final disposal weight need weighing.",
+      "affected_check": "Landfill numerator accuracy",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-digestion",
+      "asset": "nehx-ad",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Actual gas/digestate mass split and additions",
+      "unit": "tonne/year",
+      "reason": "15% gas mass split is a scenario; dry solids, biodegradability, dilution, reagents and gas leakage are unknown.",
+      "affected_check": "Process mass and performance validation",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-digestate",
+      "asset": "nehx-digestate-out",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Permitted digestate acceptance",
+      "unit": "tonne/year",
+      "reason": "No assays, sanitation validation, recipient demand or land-spreading permit. Loss of full outlet fails nominal target in the disposal stress case.",
+      "affected_check": "Landfill target reliability",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-biogas-energy",
+      "asset": "nehx-biogas-out",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Biogas chemical energy, useful output and losses",
+      "unit": "MWh/year",
+      "reason": "No methane composition or energy conversion data. Do not add an invented energy credit; broader80% extractable-waste-energy goal remains unverified.",
+      "affected_check": "Inherited broad energy recovery",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-stocks-external",
+      "asset": "nehx-ad",
+      "direction": "state",
+      "system": "waste",
+      "quantity": "External process and terminal opening/closing inventories",
+      "unit": "tonne",
+      "reason": "External inventories and terminal stock changes unknown. Transfers are annual attributed acceptance contracts, not full receiving-plant balances.",
+      "affected_check": "Full asset stock closure",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-stocks-infrastructure",
+      "asset": "nehx-site",
+      "direction": "state",
+      "system": "waste",
+      "quantity": "Materials embodied in infrastructure",
+      "unit": "tonne",
+      "reason": "No bill of quantities. Operational stock values do not inventory construction materials.",
+      "affected_check": "Lifecycle stocks",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-markets",
+      "asset": "nehx-recycler",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Final reprocessing yield and downstream disposal",
+      "unit": "tonne/year",
+      "reason": "3425 t dry+200 t special products are assumed accepted into reprocessing; downstream rejects at mills are unknown. No export without final-fate evidence should be credited.",
+      "affected_check": "Full final-landfill attribution",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-reuse",
+      "asset": "nehx-reuse-out",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Verified reuse sales and unsold inventory",
+      "unit": "tonne/year",
+      "reason": "450 t accepted reuse assumed; actual demand and unsold stocks unknown.",
+      "affected_check": "Credited reuse",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-water-demand",
+      "asset": "nehx-organic",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Bin-wash water and polluted drainage",
+      "unit": "m3/year",
+      "reason": "No defensible wash-water design or cleaning schedule. Must meter, use approved nonpotable service if permitted, and send dirty water to treatment. Increment cannot be assumed accommodated in fixed water95 L/person/day design.",
+      "affected_check": "Water KPI and full mass balance",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-water-pollution",
+      "asset": "nehx-organic",
+      "direction": "outflow",
+      "system": "COD",
+      "quantity": "Added wash-water pollutant load",
+      "unit": "kg_O2eq/year",
+      "reason": "No mass or quality sample; fixed treatment loads cannot be assumed unchanged. No solids disposal via sewer.",
+      "affected_check": "Water50% pollutant target",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-energy-fuel",
+      "asset": "nehx-residual",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Measured residual LHV and allocated thermal return",
+      "unit": "MWh/year",
+      "reason": "Retained2 MWh/t,90% conversion and9000 MWh return are unverified. Better material prevention/recycling may reduce fuel; no sacrificial recyclable burning.",
+      "affected_check": "Fixed energy interface",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-energy-conflict",
+      "asset": "nehx-header",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Existing water-energy mismatch",
+      "unit": "MWh/year",
+      "reason": "Read-only water design reduces wastewater flow and diagnoses6361.312272 MWh/year heat shortfall at frozen temperatures. This waste design does not resolve or re-dispatch it.",
+      "affected_check": "Combined district energy feasibility",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-power",
+      "asset": "nehx-fleet",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Measured charging and process electricity",
+      "unit": "MWh/year",
+      "reason": "205 onsite and391 offsite incremental MWh are allowances. Routes, winter battery performance and external process fuels unknown.",
+      "affected_check": "Energy caps and full supporting energy balance",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-labels",
+      "asset": "nehx-grid",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Recognized green-label procurement",
+      "unit": "MWh/year",
+      "reason": "No accepted label scheme or retired certificates supplied.",
+      "affected_check": "Inherited green-electricity requirement",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-outage",
+      "asset": "nehx-wte",
+      "direction": "outflow",
+      "system": "waste",
+      "quantity": "Permitted alternative treatment capacity",
+      "unit": "tonne/year",
+      "reason": "No backup processing contracts. Full organic or thermal outage disposal cases fail60%; direct untreated landfill may not be lawful.",
+      "affected_check": "Continuity of landfill target",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-fire-odour",
+      "asset": "nehx-special",
+      "direction": "state",
+      "system": "waste",
+      "quantity": "Safe separation, fire load and odour control",
+      "unit": "site-specific units",
+      "reason": "No fire strategy, hazardous material assay, vehicle study, ventilation or permit.",
+      "affected_check": "Safe constructability",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-land-cost",
+      "asset": "nehx-site",
+      "direction": "state",
+      "system": "waste",
+      "quantity": "Surveyed land, capital and operating costs",
+      "unit": "currency/year",
+      "reason": "Reservations only; buried utilities, flood elevations, contamination, prices and affordability not supplied.",
+      "affected_check": "Spatial and economic feasibility",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehx-u-special-process",
+      "asset": "nehx-special-plant",
+      "direction": "inflow",
+      "system": "waste",
+      "quantity": "Special-waste treatment reagents and associated residues",
+      "unit": "tonne/year",
+      "reason": "The275 t feed allocation to200 t recovered and75 t disposal does not quantify stabilisation reagents, neutralisation water or process emissions. Actual disposal can exceed75 t.",
+      "affected_check": "Special-plant complete mass balance and landfill numerator",
+      "severity": "incomplete-balance",
+      "status": "unresolved"
+    }
+  ],
+  "schema_limitations": [
+    {
+      "issue": "No per-quantity timestamps or provenance in DTDL",
+      "resolution": "Ledger quantity IDs carry period, source and status; event/capacity metrics are linked structured records, not annual graph flows."
+    },
+    {
+      "issue": "One stock system per asset and no tagged substance field",
+      "resolution": "Stock maps contain only mass for waste assets, water for sludge. Sludge constituent stocks and residual chemical inventory are linked unknown/interface records; existing80 MWh energy inventory retained in energy file and not duplicated as waste stock."
+    },
+    {
+      "issue": "No reaction/stoichiometry terms in agreed schema",
+      "resolution": "Known combustion residual explicitly left open; no invented flow to an abstract destruction twin. AD split is conditional only; gases not quantified beyond stated nominal biogas."
+    },
+    {
+      "issue": "Single scenario graph cannot encode alternatives without confusing annual balances",
+      "resolution": "Nominal physical transfers are in graph; stress cases and comparator are linked ledger calculations and are not additional actual annual flows."
+    }
+  ],
+  "spatial_social_economic": {
+    "land": "Use the0.50 ha refuse reservation already inside energy3.00 ha. Add0.30 ha hardscape resource-center and fleet allocation; water8.95 ha plus energy3.00 plus waste0.30=12.25 ha identified reservations, within150 ha land. This is not a complete masterplan. No extra waterfront development.",
+    "collection": "22 collection points average500 apartments/point, with distributed building bins; daily organics pickup and at least twice-weekly residual service, adjusted to actual peaks. Accessible inlets and home assistance; locked battery cabinets; no mixing food waste into sewers.",
+    "green_infrastructure": "Use existing lined stormwater treatment around service yards; roof and yard spill containment protect harbor. No compost/digestate applied to potentially contaminated district soils; no extra infiltration credit.",
+    "operations": "Weigh every load; sample composition quarterly by route; retain transfer and final-fate certificates including rejects/ashes; month-end inventory corrections; quarterly baseline-to-design like-for-like review. Reuse acceptance, digestate quality release and outage contracts are commissioning gates.",
+    "equity": "Convenient collection, clear multilingual signage and free household hazardous drop-off; avoid charging approaches that encourage illegal dumping. Staffing, affordability and participation are unquantified.",
+    "cost": "Capital cost, collection contract prices, gate fees, labour and tariff impacts are unresolved; no payback claim."
+  },
+  "import_instructions": {
+    "format": "Azure Digital Twins Explorer JSON envelope,fileVersion1.0.0, five exact bundled DTDL v2 interfaces included",
+    "prerequisite": "Load model.json if these IDs are absent; never overwrite incompatible existing model IDs. If identical models are already loaded, empty digitalTwinsModels in a temporary graph copy if required.",
+    "steps": "Import Graph, select graph.json, review preview and Save; query afterward. Import not executed.",
+    "query": "SELECT * FROM digitaltwins T WHERE STARTSWITH(T.$dtId, 'nehx-')",
+    "isolation": "Waste twins use nehx-. No nehe- or nehw- twins imported or changed. Import does not delete unrelated twins."
+  }
+}

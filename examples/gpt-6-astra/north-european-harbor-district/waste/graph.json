@@ -1,0 +1,1602 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "nehx-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "North European former industrial harbor district:200 ha,150 ha land,50 ha water; resident-waste service and named external interfaces",
+        "period": "Reference operating year Y1, 365 days",
+        "isEnvironment": true,
+        "stockIds": {
+          "nehx-s-bins": true,
+          "nehx-s-repair": true,
+          "nehx-s-organic": true,
+          "nehx-s-residual": true,
+          "nehx-s-special": true,
+          "nehx-s-inert": true,
+          "nehx-s-sludge": true
+        },
+        "flowIds": {
+          "nehx-f-reuse-collected": true,
+          "nehx-f-dry-collected": true,
+          "nehx-f-organics-collected": true,
+          "nehx-f-direct-residual": true,
+          "nehx-f-special-collected": true,
+          "nehx-f-inert-collected": true,
+          "nehx-f-reuse-products": true,
+          "nehx-f-reuse-reject": true,
+          "nehx-f-dry-reject": true,
+          "nehx-f-organics-feed": true,
+          "nehx-f-organics-reject": true,
+          "nehx-f-special-transfer": true,
+          "nehx-f-inert-transfer": true,
+          "nehx-f-residual-feed": true,
+          "nehx-f-waste-fuel": true,
+          "nehx-f-returned-heat": true,
+          "nehx-f-power-bins": true,
+          "nehx-f-power-repair": true,
+          "nehx-f-power-organic": true,
+          "nehx-f-power-special": true,
+          "nehx-f-power-inert": true,
+          "nehx-f-power-fleet": true,
+          "nehx-f-sludge-water": true,
+          "nehx-f-sludge-cod": true,
+          "nehx-f-sludge-nitrogen": true,
+          "nehx-f-sludge-phosphorus": true
+        },
+        "boundarySystemDefinition": {
+          "waste": {
+            "flowUnit": "tonne/year",
+            "stockUnit": "tonne",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "nehx-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "District waste collection and resource-center asset assembly",
+        "displayName": "Harbor waste assets",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-bins",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Lidded source-separated bin assemblies serving 11000 apartments",
+        "displayName": "Apartment bin assemblies",
+        "system": "waste",
+        "stock": {
+          "nehx-s-bins": {
+            "quantityName": "Bin contents retained at period endpoints",
+            "displayName": "Bin contents",
+            "opening": 35.0,
+            "closing": 35.0,
+            "unit": "tonne"
+          }
+        }
+      },
+      {
+        "$dtId": "nehx-repair",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Repair benches and acceptance bays for furniture and reusable items",
+        "displayName": "Repair and reuse center",
+        "system": "waste",
+        "stock": {
+          "nehx-s-repair": {
+            "quantityName": "Reuse goods retained at period endpoints",
+            "displayName": "Reuse goods",
+            "opening": 15.0,
+            "closing": 15.0,
+            "unit": "tonne"
+          }
+        }
+      },
+      {
+        "$dtId": "nehx-organic",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Washable sealed food/green-waste reception bays with contamination sorting",
+        "displayName": "Sealed organic bays",
+        "system": "waste",
+        "stock": {
+          "nehx-s-organic": {
+            "quantityName": "Collected organics retained at period endpoints",
+            "displayName": "Collected organics",
+            "opening": 10.0,
+            "closing": 10.0,
+            "unit": "tonne"
+          }
+        }
+      },
+      {
+        "$dtId": "nehx-residual",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Existing-design residual bunkers corresponding to frozen energy refuse station; same 40 t mass stock",
+        "displayName": "Residual waste bunkers",
+        "system": "waste",
+        "stock": {
+          "nehx-s-residual": {
+            "quantityName": "Residual waste retained at period endpoints",
+            "displayName": "Residual waste",
+            "opening": 40.0,
+            "closing": 40.0,
+            "unit": "tonne"
+          }
+        }
+      },
+      {
+        "$dtId": "nehx-special",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Fire-separated battery, e-waste, household chemical and regulated-material collection cabinets",
+        "displayName": "Special waste store",
+        "system": "waste",
+        "stock": {
+          "nehx-s-special": {
+            "quantityName": "Special waste retained at period endpoints",
+            "displayName": "Special waste",
+            "opening": 5.0,
+            "closing": 5.0,
+            "unit": "tonne"
+          }
+        }
+      },
+      {
+        "$dtId": "nehx-inert",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered separate collection bays for resident mineral waste; excludes construction and contaminated soils",
+        "displayName": "Inert material bays",
+        "system": "waste",
+        "stock": {
+          "nehx-s-inert": {
+            "quantityName": "Mineral waste retained at period endpoints",
+            "displayName": "Mineral waste",
+            "opening": 10.0,
+            "closing": 10.0,
+            "unit": "tonne"
+          }
+        }
+      },
+      {
+        "$dtId": "nehx-mrf",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Contracted external dry-material recovery sorting plant",
+        "displayName": "External sorting plant",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-reuse-out",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "External social reuse distribution depot accepting repaired goods",
+        "displayName": "Reuse distribution depot",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-recycler",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Identifiable contracted paper, glass, polymer and metal reprocessing receiving facilities; chain-of-custody required",
+        "displayName": "Reprocessor receiving mills",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-special-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Licensed dismantling and stabilisation facility for separately collected special wastes",
+        "displayName": "Special waste processor",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-inert-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "External mineral sorting and aggregate preparation yard",
+        "displayName": "Mineral sorting yard",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-aggregate-out",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "External permitted aggregate use receiving yard",
+        "displayName": "Aggregate receiving yard",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-ad",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "External sealed digester, sanitation and whole-digestate export assembly; no sewage-sludge co-feed assumed",
+        "displayName": "External anaerobic digester",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-biogas-out",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "External biogas CHP or upgrading plant receiving raw biogas; energy yield and end-use are unresolved",
+        "displayName": "Biogas utilization plant",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-digestate-out",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "External permitted agricultural digestate receiving and application depot; acceptance assumed, not demonstrated",
+        "displayName": "Digestate spreading depot",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-wte",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Frozen energy-design external residual waste recovery hub; this graph adds explicit ash destinations",
+        "displayName": "External energy recovery",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-landfill",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Named-in-design assembly of nonhazardous ash/inert and separate secure hazardous landfill cells; sites and permits not yet selected",
+        "displayName": "Licensed landfill cells",
+        "system": "waste",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "External green-label electricity delivery interface",
+        "displayName": "Green electricity supply",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-fleet",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Electric collection vehicles and charging equipment; route and battery sizing unverified",
+        "displayName": "Electric collection fleet",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-header",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Physical district heat network inlet corresponding to frozen energy network; handover only",
+        "displayName": "District heat inlet",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-heat-reject",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "External process-plant heat-rejection and exhaust surfaces for modeled electrical and fuel losses",
+        "displayName": "External rejection surfaces",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehx-sludge",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Existing water-design sealed sludge tanks; mirrored handover only, no new carrier water or load",
+        "displayName": "Sludge holding interface",
+        "system": "water",
+        "stock": {
+          "nehx-s-sludge": {
+            "quantityName": "Sludge carrier water retained at period endpoints",
+            "displayName": "Sludge carrier water",
+            "opening": 40.0,
+            "closing": 40.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehx-biosolids",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Existing water-design external sludge receiver; solid mass, final treatment and landfill fate unresolved",
+        "displayName": "Licensed biosolids receiver",
+        "system": "water",
+        "stock": {}
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "nehx-r-site-boundary",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "nehx-r-contains-bins",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-bins",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehx-r-contains-repair",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-repair",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehx-r-contains-organic",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-organic",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehx-r-contains-residual",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-residual",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehx-r-contains-special",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-special",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehx-r-contains-inert",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-inert",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehx-r-contains-fleet",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-fleet",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehx-r-contains-header",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-header",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehx-r-contains-sludge",
+        "$sourceId": "nehx-site",
+        "$targetId": "nehx-sludge",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehx-x-resident-discards",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-bins",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "waste",
+        "quantityName": "Discarded resident materials",
+        "displayName": "Discarded resident materials",
+        "value": 12500.0,
+        "unit": "tonne/year"
+      },
+      {
+        "$relationshipId": "nehx-r-reuse-collected",
+        "$sourceId": "nehx-bins",
+        "$targetId": "nehx-repair",
+        "$relationshipName": "flowsTo",
+        "name": "Reuse collection",
+        "system": "waste",
+        "flow": {
+          "nehx-f-reuse-collected": {
+            "quantityName": "Reuse collection",
+            "displayName": "Reuse collection",
+            "value": 500.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-dry-collected",
+        "$sourceId": "nehx-bins",
+        "$targetId": "nehx-mrf",
+        "$relationshipName": "flowsTo",
+        "name": "Dry recyclables",
+        "system": "waste",
+        "flow": {
+          "nehx-f-dry-collected": {
+            "quantityName": "Dry recyclables",
+            "displayName": "Dry recyclables",
+            "value": 3750.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-organics-collected",
+        "$sourceId": "nehx-bins",
+        "$targetId": "nehx-organic",
+        "$relationshipName": "flowsTo",
+        "name": "Organic collection",
+        "system": "waste",
+        "flow": {
+          "nehx-f-organics-collected": {
+            "quantityName": "Organic collection",
+            "displayName": "Organic collection",
+            "value": 3000.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-direct-residual",
+        "$sourceId": "nehx-bins",
+        "$targetId": "nehx-residual",
+        "$relationshipName": "flowsTo",
+        "name": "Unsorted residual",
+        "system": "waste",
+        "flow": {
+          "nehx-f-direct-residual": {
+            "quantityName": "Unsorted residual",
+            "displayName": "Unsorted residual",
+            "value": 4475.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-special-collected",
+        "$sourceId": "nehx-bins",
+        "$targetId": "nehx-special",
+        "$relationshipName": "flowsTo",
+        "name": "Special waste collection",
+        "system": "waste",
+        "flow": {
+          "nehx-f-special-collected": {
+            "quantityName": "Special waste collection",
+            "displayName": "Special waste collection",
+            "value": 275.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-inert-collected",
+        "$sourceId": "nehx-bins",
+        "$targetId": "nehx-inert",
+        "$relationshipName": "flowsTo",
+        "name": "Mineral waste collection",
+        "system": "waste",
+        "flow": {
+          "nehx-f-inert-collected": {
+            "quantityName": "Mineral waste collection",
+            "displayName": "Mineral waste collection",
+            "value": 500.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-reuse-products",
+        "$sourceId": "nehx-repair",
+        "$targetId": "nehx-reuse-out",
+        "$relationshipName": "flowsTo",
+        "name": "Accepted reusable goods",
+        "system": "waste",
+        "flow": {
+          "nehx-f-reuse-products": {
+            "quantityName": "Accepted reusable goods",
+            "displayName": "Accepted reusable goods",
+            "value": 450.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-reuse-reject",
+        "$sourceId": "nehx-repair",
+        "$targetId": "nehx-residual",
+        "$relationshipName": "flowsTo",
+        "name": "Reuse rejects",
+        "system": "waste",
+        "flow": {
+          "nehx-f-reuse-reject": {
+            "quantityName": "Reuse rejects",
+            "displayName": "Reuse rejects",
+            "value": 50.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-dry-products",
+        "$sourceId": "nehx-mrf",
+        "$targetId": "nehx-recycler",
+        "$relationshipName": "flowsTo",
+        "name": "Sorted dry products",
+        "system": "waste",
+        "flow": {
+          "nehx-f-dry-products": {
+            "quantityName": "Sorted dry products",
+            "displayName": "Sorted dry products",
+            "value": 3425.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-dry-reject",
+        "$sourceId": "nehx-mrf",
+        "$targetId": "nehx-residual",
+        "$relationshipName": "flowsTo",
+        "name": "Dry sorting rejects",
+        "system": "waste",
+        "flow": {
+          "nehx-f-dry-reject": {
+            "quantityName": "Dry sorting rejects",
+            "displayName": "Dry sorting rejects",
+            "value": 325.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-organics-feed",
+        "$sourceId": "nehx-organic",
+        "$targetId": "nehx-ad",
+        "$relationshipName": "flowsTo",
+        "name": "Accepted organic feed",
+        "system": "waste",
+        "flow": {
+          "nehx-f-organics-feed": {
+            "quantityName": "Accepted organic feed",
+            "displayName": "Accepted organic feed",
+            "value": 2850.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-organics-reject",
+        "$sourceId": "nehx-organic",
+        "$targetId": "nehx-residual",
+        "$relationshipName": "flowsTo",
+        "name": "Organic sorting rejects",
+        "system": "waste",
+        "flow": {
+          "nehx-f-organics-reject": {
+            "quantityName": "Organic sorting rejects",
+            "displayName": "Organic sorting rejects",
+            "value": 150.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-special-transfer",
+        "$sourceId": "nehx-special",
+        "$targetId": "nehx-special-plant",
+        "$relationshipName": "flowsTo",
+        "name": "Special treatment feed",
+        "system": "waste",
+        "flow": {
+          "nehx-f-special-transfer": {
+            "quantityName": "Special treatment feed",
+            "displayName": "Special treatment feed",
+            "value": 275.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-special-recovery",
+        "$sourceId": "nehx-special-plant",
+        "$targetId": "nehx-recycler",
+        "$relationshipName": "flowsTo",
+        "name": "Recovered special materials",
+        "system": "waste",
+        "flow": {
+          "nehx-f-special-recovery": {
+            "quantityName": "Recovered special materials",
+            "displayName": "Recovered special materials",
+            "value": 200.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-special-landfill",
+        "$sourceId": "nehx-special-plant",
+        "$targetId": "nehx-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Special disposal residues",
+        "system": "waste",
+        "flow": {
+          "nehx-f-special-landfill": {
+            "quantityName": "Special disposal residues",
+            "displayName": "Special disposal residues",
+            "value": 75.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-inert-transfer",
+        "$sourceId": "nehx-inert",
+        "$targetId": "nehx-inert-plant",
+        "$relationshipName": "flowsTo",
+        "name": "Mineral sorting feed",
+        "system": "waste",
+        "flow": {
+          "nehx-f-inert-transfer": {
+            "quantityName": "Mineral sorting feed",
+            "displayName": "Mineral sorting feed",
+            "value": 500.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-inert-recovery",
+        "$sourceId": "nehx-inert-plant",
+        "$targetId": "nehx-aggregate-out",
+        "$relationshipName": "flowsTo",
+        "name": "Accepted mineral product",
+        "system": "waste",
+        "flow": {
+          "nehx-f-inert-recovery": {
+            "quantityName": "Accepted mineral product",
+            "displayName": "Accepted mineral product",
+            "value": 300.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-inert-landfill",
+        "$sourceId": "nehx-inert-plant",
+        "$targetId": "nehx-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Mineral disposal residues",
+        "system": "waste",
+        "flow": {
+          "nehx-f-inert-landfill": {
+            "quantityName": "Mineral disposal residues",
+            "displayName": "Mineral disposal residues",
+            "value": 200.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-residual-feed",
+        "$sourceId": "nehx-residual",
+        "$targetId": "nehx-wte",
+        "$relationshipName": "flowsTo",
+        "name": "Residual recovery feed",
+        "system": "waste",
+        "flow": {
+          "nehx-f-residual-feed": {
+            "quantityName": "Residual recovery feed",
+            "displayName": "Residual recovery feed",
+            "value": 5000.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-bottom-ash",
+        "$sourceId": "nehx-wte",
+        "$targetId": "nehx-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Bottom ash for disposal",
+        "system": "waste",
+        "flow": {
+          "nehx-f-bottom-ash": {
+            "quantityName": "Bottom ash for disposal",
+            "displayName": "Bottom ash for disposal",
+            "value": 1250.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-flue-residue",
+        "$sourceId": "nehx-wte",
+        "$targetId": "nehx-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Flue residues for disposal",
+        "system": "waste",
+        "flow": {
+          "nehx-f-flue-residue": {
+            "quantityName": "Flue residues for disposal",
+            "displayName": "Flue residues for disposal",
+            "value": 200.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-biogas",
+        "$sourceId": "nehx-ad",
+        "$targetId": "nehx-biogas-out",
+        "$relationshipName": "flowsTo",
+        "name": "Raw biogas",
+        "system": "waste",
+        "flow": {
+          "nehx-f-biogas": {
+            "quantityName": "Raw biogas",
+            "displayName": "Raw biogas",
+            "value": 427.5,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-digestate",
+        "$sourceId": "nehx-ad",
+        "$targetId": "nehx-digestate-out",
+        "$relationshipName": "flowsTo",
+        "name": "Whole digestate",
+        "system": "waste",
+        "flow": {
+          "nehx-f-digestate": {
+            "quantityName": "Whole digestate",
+            "displayName": "Whole digestate",
+            "value": 2422.5,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-waste-fuel",
+        "$sourceId": "nehx-residual",
+        "$targetId": "nehx-wte",
+        "$relationshipName": "flowsTo",
+        "name": "Residual chemical energy",
+        "system": "energy",
+        "flow": {
+          "nehx-f-waste-fuel": {
+            "quantityName": "Residual chemical energy",
+            "displayName": "Residual chemical energy",
+            "value": 10000.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-residual-energy",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-residual",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Residual energy received",
+        "displayName": "Residual energy received",
+        "value": 10000.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehx-r-returned-heat",
+        "$sourceId": "nehx-wte",
+        "$targetId": "nehx-header",
+        "$relationshipName": "flowsTo",
+        "name": "Returned waste heat",
+        "system": "energy",
+        "flow": {
+          "nehx-f-returned-heat": {
+            "quantityName": "Returned waste heat",
+            "displayName": "Returned waste heat",
+            "value": 9000.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-wte-loss",
+        "$sourceId": "nehx-wte",
+        "$targetId": "nehx-heat-reject",
+        "$relationshipName": "flowsTo",
+        "name": "WtE conversion and aux loss",
+        "system": "energy",
+        "flow": {
+          "nehx-f-wte-loss": {
+            "quantityName": "WtE conversion and aux loss",
+            "displayName": "WtE conversion and aux loss",
+            "value": 1150.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-power-bins",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-bins",
+        "$relationshipName": "flowsTo",
+        "name": "Power to bins",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-bins": {
+            "quantityName": "Power to bins",
+            "displayName": "Power to bins",
+            "value": 50.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-dissipation-bins",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-bins",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electric heat: bins",
+        "displayName": "Electric heat: bins",
+        "value": 50.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehx-r-power-repair",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-repair",
+        "$relationshipName": "flowsTo",
+        "name": "Power to repair",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-repair": {
+            "quantityName": "Power to repair",
+            "displayName": "Power to repair",
+            "value": 30.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-dissipation-repair",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-repair",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electric heat: repair",
+        "displayName": "Electric heat: repair",
+        "value": 30.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehx-r-power-organic",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-organic",
+        "$relationshipName": "flowsTo",
+        "name": "Power to organic",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-organic": {
+            "quantityName": "Power to organic",
+            "displayName": "Power to organic",
+            "value": 15.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-dissipation-organic",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-organic",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electric heat: organic",
+        "displayName": "Electric heat: organic",
+        "value": 15.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehx-r-power-special",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-special",
+        "$relationshipName": "flowsTo",
+        "name": "Power to special",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-special": {
+            "quantityName": "Power to special",
+            "displayName": "Power to special",
+            "value": 5.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-dissipation-special",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-special",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electric heat: special",
+        "displayName": "Electric heat: special",
+        "value": 5.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehx-r-power-inert",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-inert",
+        "$relationshipName": "flowsTo",
+        "name": "Power to inert",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-inert": {
+            "quantityName": "Power to inert",
+            "displayName": "Power to inert",
+            "value": 5.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-dissipation-inert",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-inert",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electric heat: inert",
+        "displayName": "Electric heat: inert",
+        "value": 5.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehx-r-power-fleet",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-fleet",
+        "$relationshipName": "flowsTo",
+        "name": "Power to fleet",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-fleet": {
+            "quantityName": "Power to fleet",
+            "displayName": "Power to fleet",
+            "value": 150.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-dissipation-fleet",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-fleet",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electric heat: fleet",
+        "displayName": "Electric heat: fleet",
+        "value": 150.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehx-r-power-mrf",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-mrf",
+        "$relationshipName": "flowsTo",
+        "name": "Power to mrf",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-mrf": {
+            "quantityName": "Power to mrf",
+            "displayName": "Power to mrf",
+            "value": 187.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-dissipation-mrf",
+        "$sourceId": "nehx-mrf",
+        "$targetId": "nehx-heat-reject",
+        "$relationshipName": "flowsTo",
+        "name": "Electric heat: mrf",
+        "system": "energy",
+        "flow": {
+          "nehx-f-dissipation-mrf": {
+            "quantityName": "Electric heat: mrf",
+            "displayName": "Electric heat: mrf",
+            "value": 187.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-power-ad",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-ad",
+        "$relationshipName": "flowsTo",
+        "name": "Power to ad",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-ad": {
+            "quantityName": "Power to ad",
+            "displayName": "Power to ad",
+            "value": 171.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-dissipation-ad",
+        "$sourceId": "nehx-ad",
+        "$targetId": "nehx-heat-reject",
+        "$relationshipName": "flowsTo",
+        "name": "Electric heat: ad",
+        "system": "energy",
+        "flow": {
+          "nehx-f-dissipation-ad": {
+            "quantityName": "Electric heat: ad",
+            "displayName": "Electric heat: ad",
+            "value": 171.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-power-special-plant",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-special-plant",
+        "$relationshipName": "flowsTo",
+        "name": "Power to special-plant",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-special-plant": {
+            "quantityName": "Power to special-plant",
+            "displayName": "Power to special-plant",
+            "value": 27.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-dissipation-special-plant",
+        "$sourceId": "nehx-special-plant",
+        "$targetId": "nehx-heat-reject",
+        "$relationshipName": "flowsTo",
+        "name": "Electric heat: special-plant",
+        "system": "energy",
+        "flow": {
+          "nehx-f-dissipation-special-plant": {
+            "quantityName": "Electric heat: special-plant",
+            "displayName": "Electric heat: special-plant",
+            "value": 27.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-power-inert-plant",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-inert-plant",
+        "$relationshipName": "flowsTo",
+        "name": "Power to inert-plant",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-inert-plant": {
+            "quantityName": "Power to inert-plant",
+            "displayName": "Power to inert-plant",
+            "value": 5.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-dissipation-inert-plant",
+        "$sourceId": "nehx-inert-plant",
+        "$targetId": "nehx-heat-reject",
+        "$relationshipName": "flowsTo",
+        "name": "Electric heat: inert-plant",
+        "system": "energy",
+        "flow": {
+          "nehx-f-dissipation-inert-plant": {
+            "quantityName": "Electric heat: inert-plant",
+            "displayName": "Electric heat: inert-plant",
+            "value": 5.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-r-power-wte",
+        "$sourceId": "nehx-grid",
+        "$targetId": "nehx-wte",
+        "$relationshipName": "flowsTo",
+        "name": "Power to wte",
+        "system": "energy",
+        "flow": {
+          "nehx-f-power-wte": {
+            "quantityName": "Power to wte",
+            "displayName": "Power to wte",
+            "value": 150.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-sludge-water",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-sludge",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Sludge carrier water in",
+        "displayName": "Sludge carrier water in",
+        "value": 4015.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehx-r-sludge-water",
+        "$sourceId": "nehx-sludge",
+        "$targetId": "nehx-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "Sludge carrier water",
+        "system": "water",
+        "flow": {
+          "nehx-f-sludge-water": {
+            "quantityName": "Sludge carrier water",
+            "displayName": "Sludge carrier water",
+            "value": 4015.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-sludge-cod",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-sludge",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "COD",
+        "quantityName": "Sludge oxygen equivalent in",
+        "displayName": "Sludge oxygen equivalent in",
+        "value": 91250.0,
+        "unit": "kg_O2eq/year"
+      },
+      {
+        "$relationshipId": "nehx-r-sludge-cod",
+        "$sourceId": "nehx-sludge",
+        "$targetId": "nehx-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "Sludge oxygen equivalent",
+        "system": "COD",
+        "flow": {
+          "nehx-f-sludge-cod": {
+            "quantityName": "Sludge oxygen equivalent",
+            "displayName": "Sludge oxygen equivalent",
+            "value": 91250.0,
+            "unit": "kg_O2eq/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-sludge-nitrogen",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-sludge",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "nitrogen",
+        "quantityName": "Sludge nitrogen in",
+        "displayName": "Sludge nitrogen in",
+        "value": 16425.0,
+        "unit": "kg_N/year"
+      },
+      {
+        "$relationshipId": "nehx-r-sludge-nitrogen",
+        "$sourceId": "nehx-sludge",
+        "$targetId": "nehx-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "Sludge nitrogen",
+        "system": "nitrogen",
+        "flow": {
+          "nehx-f-sludge-nitrogen": {
+            "quantityName": "Sludge nitrogen",
+            "displayName": "Sludge nitrogen",
+            "value": 16425.0,
+            "unit": "kg_N/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehx-x-sludge-phosphorus",
+        "$sourceId": "nehx-boundary",
+        "$targetId": "nehx-sludge",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "phosphorus",
+        "quantityName": "Sludge phosphorus in",
+        "displayName": "Sludge phosphorus in",
+        "value": 14782.5,
+        "unit": "kg_P/year"
+      },
+      {
+        "$relationshipId": "nehx-r-sludge-phosphorus",
+        "$sourceId": "nehx-sludge",
+        "$targetId": "nehx-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "Sludge phosphorus",
+        "system": "phosphorus",
+        "flow": {
+          "nehx-f-sludge-phosphorus": {
+            "quantityName": "Sludge phosphorus",
+            "displayName": "Sludge phosphorus",
+            "value": 14782.5,
+            "unit": "kg_P/year"
+          }
+        }
+      }
+    ]
+  }
+}
