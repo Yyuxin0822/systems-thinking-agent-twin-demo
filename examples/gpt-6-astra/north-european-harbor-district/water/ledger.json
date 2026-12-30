@@ -1,0 +1,2371 @@
+{
+  "schema_version": "1.0",
+  "design_id": "north-european-harbor-district-water",
+  "status": "Conditional concept design: nominal KPIs pass arithmetic; operational evidence and energy compatibility remain unresolved",
+  "provenance": {
+    "design_inputs": [
+      "Frozen water request",
+      "Preceding frozen energy request",
+      "Specified environmental-metabolism-modeling skill and bundled references",
+      "Verified saved read-only energy/ files"
+    ],
+    "energy_input_sha256": {
+      "calculations.py": "6392316938c3d225ccf47d68121798e9479559c346b1da0be4e33ddc730fce74",
+      "design-report.pdf": "cb9d2948a4f6d48edb224c373d2582faa3ddc3a16804a72f6df5fdddb42b38d3",
+      "graph.json": "5e8a1c036385a7a394bf4806acf6512d39903217c051fc8256235cc61fda35af",
+      "ledger.json": "33efa645d173773af77500f2b757faeaabf3b41cc9fe0f4511ca4384d38a0916",
+      "model.json": "652aac6996f8cbdbdc77a48e93831b6f3721f512793ec7ef8d190d26f70cf3fe"
+    },
+    "excluded_inputs": "No memory, chats, Notion, reference projects, other runs or cases; no external water-design evidence.",
+    "format_only_reference": {
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+      "observed": "Official documentation checked for DTDL v2 and JSON graph import/export only; exact envelope follows bundled specification; no Azure import."
+    }
+  },
+  "period": {
+    "label": "Reference operating year Y1, 365 days",
+    "duration_days": 365,
+    "opening_time": "Y1 day 0 00:00",
+    "closing_time": "Y1 day 365 00:00"
+  },
+  "scope": {
+    "district_ha": 200,
+    "land_ha": 150,
+    "water_ha": 50,
+    "residents": 25000,
+    "apartments": 11000,
+    "potable_KPI": "Purchased potable at district inlet divided by 25000 residents and 365 days; includes 2 L/person/day distribution leakage; target <=100, nominal 95. No rainwater substitution credited.",
+    "pollution_KPI": "At least 50% reduction in each of COD, total N and total P mass exported in liquid wastewater per year relative to same-population assumed untreated loads. Other pollutants unresolved. Concentration screen additionally shown with an explicitly assumed baseline sewer volume.",
+    "rainwater_KPI": "Route 100% of reference land precipitation to ET or controlled treated harbor return; direct rain on 50 ha waterbody already enters natural cycle. No native-ground infiltration credit or verified flood return period.",
+    "annual_boundary": "Whole site includes harbor, whose balance remains open; engineered water subsystem excluding natural waterbody closes conditionally.",
+    "pollutant_boundary": "Attributable domestic load begins at combined sewer inlet. Greywater quality and constituent recirculation are unresolved; no removal credit before local treatment.",
+    "energy_preservation": "All energy/ files are read-only inputs, unchanged. New water assets are distinct; water-side handover references nehe-wastewater-station in ledger only."
+  },
+  "systemUnits": {
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+    },
+    "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    },
+    "COD": {
+      "flowUnit": "kg_O2eq/year",
+      "stockUnit": "kg_O2eq",
+      "flowToStockFactor": 1.0
+    },
+    "nitrogen": {
+      "flowUnit": "kg_N/year",
+      "stockUnit": "kg_N",
+      "flowToStockFactor": 1.0
+    },
+    "phosphorus": {
+      "flowUnit": "kg_P/year",
+      "stockUnit": "kg_P",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assumptions": [
+    {
+      "id": "A01",
+      "name": "Resident demand allocation",
+      "value": 93,
+      "unit": "L/person/day potable indoors",
+      "basis": "40 bathing + 20 kitchen/drinking + 20 laundry + 7 dishwashing + 6 cleaning. Toilets receive 25 additional recycled liters. Network leaks 2; nominal purchased 95. These are performance requirements, not measured fixture results.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A02",
+      "name": "Greywater operation",
+      "value": 30,
+      "unit": "L/person/day captured",
+      "basis": "Capture shower water; 95% water yield, 25 L/person/day reused and 3.5 surplus to sewer, 1.5 reject to sewer. No potable makeup assumed in nominal year. No pollutant-removal credit for this stage.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A03",
+      "name": "Household consumptive use",
+      "value": 5,
+      "unit": "L/person/day",
+      "basis": "Combined food incorporation, evaporation and minor other consumption; unresolved real allocation and seasonal variation.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A04",
+      "name": "Local treatment water carrier allocation",
+      "value": 0.005,
+      "unit": "fraction of influent water to sludge",
+      "basis": "All other modeled water is treated effluent. Evaporation, wash water and chemicals can alter the balance and remain unquantified; not assumed proven zero.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A05",
+      "name": "Domestic pollutant comparator",
+      "value": 1,
+      "unit": "same-population baseline",
+      "basis": "100 g COD, 12 g N and 1.8 g P per person/day at sewer inlet, independent of reduced water volume; absent monitoring. 200 L/person/day is used only for an illustrative diluted concentration comparator, not claimed measured sewage flow.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A06",
+      "name": "Local treatment performance",
+      "value": 1,
+      "unit": "design requirement set",
+      "basis": "COD: 10% effluent, 10% sludge, 80% oxidized. N: 20% effluent, 15% sludge, 65% gas. P: 10% effluent and 90% sludge. No field, vendor, simulation or seasonal performance evidence.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A07",
+      "name": "Annual precipitation",
+      "value": 0.7,
+      "unit": "m/year",
+      "basis": "Uncalibrated concept scenario only; no city or station is specified. Roofs 45 ha, hardscape 55 ha and landscape 50 ha sum to land 150 ha; waterbody 50 ha separate.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A08",
+      "name": "Rainwater partition",
+      "value": 1,
+      "unit": "routing assumption",
+      "basis": "Green-roof rainfall 60% ET; landscape rainfall 60% ET; remaining catchment runoff enters lined treatment, where 10% ET and 90% controlled harbor discharge. No infiltration credit on potentially contaminated ground.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A09",
+      "name": "Storm screening event",
+      "value": 30,
+      "unit": "mm",
+      "basis": "Not a local return-period storm. Roof/hardscape runoff coefficient .9; landscape .3. No outflow credited during event. 300 L/s drawdown only after tide gate can open. 60 mm stress case overflows active capacity.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A10",
+      "name": "Incremental water electricity",
+      "value": 1,
+      "unit": "design allowance set",
+      "basis": "Potable network .15 kWh/m3 purchased; greywater .6 kWh/m3 feed; reuse .15 kWh/m3 reused; central treatment .65 kWh/m3 influent; storm .03 kWh/m3 managed runoff. Green-label supply required; no upstream waterworks or municipal polishing energy quantified.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A11",
+      "name": "Water-energy comparison",
+      "value": 15,
+      "unit": "degC wastewater benchmark",
+      "basis": "Retain frozen energy comparison only: 15 degC inlet, 7 degC floor, 1.163 kWh/m3/K, 90% source capture, wastewater COP4 and harbor COP3.5. These assumptions are not demonstrated after local treatment; original energy files remain unchanged.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    },
+    {
+      "id": "A12",
+      "name": "Stock endpoints",
+      "value": 365,
+      "unit": "day annual cycle",
+      "basis": "Explicit water inventory set points return at year end. Actual pipe inventories, process contaminant stocks and harbor levels are unresolved rather than entered as zero.",
+      "evidence_status": "Explicit design assumption or performance requirement; unverified"
+    }
+  ],
+  "assets": {
+    "nehw-site": {
+      "displayName": "Harbor district",
+      "role": "process",
+      "location": "on-site",
+      "description": "Water infrastructure serving 25,000 residents and 11,000 apartments on 200 ha, including 50 ha harbor water.",
+      "capacities": [],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-waterworks": {
+      "displayName": "Municipal waterworks",
+      "role": "input",
+      "location": "off-site",
+      "description": "Municipal drinking-water delivery interface; upstream treatment, abstraction and energy remain external dependencies.",
+      "capacities": [],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-grid": {
+      "displayName": "Green power delivery",
+      "role": "input",
+      "location": "off-site",
+      "description": "Electricity delivery interface for incremental water assets. Recognized green label is a procurement condition, not evidenced.",
+      "capacities": [],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-network": {
+      "displayName": "Potable network",
+      "role": "process",
+      "location": "on-site",
+      "description": "Metered supply reservoir and pressure-controlled district potable network; 2 L/person/day leakage allowance.",
+      "capacities": [
+        {
+          "name": "Reservoir gross water capacity",
+          "value": 1500.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Peak supply capability",
+          "value": 300.0,
+          "unit": "m3/h",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-homes": {
+      "displayName": "Residential water services",
+      "role": "process",
+      "location": "on-site",
+      "description": "11,000 apartment fixture assemblies, separate greywater stacks, labeled nonpotable toilet pipes, submeters and backflow protection.",
+      "capacities": [],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-grey": {
+      "displayName": "Greywater treatment",
+      "role": "process",
+      "location": "on-site",
+      "description": "Distributed shower-water filtration, membrane separation, disinfection and monitored nonpotable supply; residuals return to sewer. Microbial safety remains unproven.",
+      "capacities": [
+        {
+          "name": "Total installed capacity",
+          "value": 1500.0,
+          "unit": "m3/day",
+          "basis": "3 parallel 500 m3/day trains; any two meet the 750 m3/day mean duty"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-reuse": {
+      "displayName": "Toilet reuse reservoirs",
+      "role": "process",
+      "location": "on-site",
+      "description": "Distributed treated greywater storage and toilet reuse pumps, automatic fail-closed reuse valves and air-gapped potable backup.",
+      "capacities": [
+        {
+          "name": "Total gross reservoir capacity",
+          "value": 800.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Usable reserve above 200 m3 floor",
+          "value": 600.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-sewer": {
+      "displayName": "District sewer manifold",
+      "role": "process",
+      "location": "on-site",
+      "description": "Separate sanitary sewer and flow-proportional sampling manhole; pollutant accounting begins here after internal greywater circulation.",
+      "capacities": [],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-plant": {
+      "displayName": "District treatment works",
+      "role": "process",
+      "location": "on-site",
+      "description": "Enclosed warm wastewater biological nutrient-removal reactors, membrane solids separation, phosphorus capture and disinfection upstream of heat recovery.",
+      "capacities": [
+        {
+          "name": "Installed hydraulic duty",
+          "value": 6600.0,
+          "unit": "m3/day",
+          "basis": "3 x 2200 m3/day trains; any two meet provisional 4400 m3/day peak"
+        },
+        {
+          "name": "Equalization vessel capacity",
+          "value": 2000.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Reactor water capacity",
+          "value": 2500.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Building reservation",
+          "value": 0.8,
+          "unit": "ha",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "COD load capability per train",
+          "value": 1500.0,
+          "unit": "kg_O2eq/day",
+          "basis": "Any two trains exceed 2500 kg/day assumed domestic COD loading; process sizing unvalidated"
+        },
+        {
+          "name": "Nitrogen load capability per train",
+          "value": 180.0,
+          "unit": "kg_N/day",
+          "basis": "Any two exceed 300 kg/day assumed domestic N loading"
+        },
+        {
+          "name": "Phosphorus load capability per train",
+          "value": 27.0,
+          "unit": "kg_P/day",
+          "basis": "Any two exceed 45 kg/day assumed domestic P loading"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-sludge": {
+      "displayName": "Sludge holding tanks",
+      "role": "process",
+      "location": "on-site",
+      "description": "Sealed sludge collection tanks before licensed external treatment; water carrier and COD/N/P load are recorded separately.",
+      "capacities": [
+        {
+          "name": "Water-equivalent holding capacity",
+          "value": 100.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-effluent": {
+      "displayName": "Heat handover main",
+      "role": "output",
+      "location": "on-site",
+      "description": "New water-side treated-effluent handover chamber and transfer main to the fixed energy station and existing municipal sewer. No duplicate energy twins or revised energy dispatch are exported.",
+      "capacities": [],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-municipal": {
+      "displayName": "Municipal sewer receiver",
+      "role": "output",
+      "location": "off-site",
+      "description": "Existing municipal sewer/WWTP connection receiving locally treated district effluent after the separate energy heat-recovery station. Additional municipal treatment benefit is not credited.",
+      "capacities": [],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-biosolids": {
+      "displayName": "Licensed sludge receiver",
+      "role": "output",
+      "location": "off-site",
+      "description": "External licensed sludge treatment or disposal facility; nutrient recovery and chemical-energy recovery are not claimed without evidence.",
+      "capacities": [],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-greenroof": {
+      "displayName": "Vegetated roof assemblies",
+      "role": "process",
+      "location": "on-site",
+      "description": "30 ha of vegetated roof layers and controlled drains within 45 ha total roof footprint; cyclic retained water stock.",
+      "capacities": [
+        {
+          "name": "Area",
+          "value": 30.0,
+          "unit": "ha",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Maximum retained water",
+          "value": 6000.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-roof": {
+      "displayName": "Conventional roofs",
+      "role": "process",
+      "location": "on-site",
+      "description": "15 ha conventional roofs with debris screens and first-flush routing to lined stormwater treatment.",
+      "capacities": [
+        {
+          "name": "Area",
+          "value": 15.0,
+          "unit": "ha",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-hardscape": {
+      "displayName": "Streets and hardscape",
+      "role": "process",
+      "location": "on-site",
+      "description": "55 ha hard surfaces including the fixed 3 ha energy reservation; separate drainage, silt traps and spill isolation.",
+      "capacities": [
+        {
+          "name": "Area",
+          "value": 55.0,
+          "unit": "ha",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-landscape": {
+      "displayName": "Capped landscape soils",
+      "role": "process",
+      "location": "on-site",
+      "description": "50 ha clean soil and planting above brownfield containment; no infiltration to native ground credited.",
+      "capacities": [
+        {
+          "name": "Area",
+          "value": 50.0,
+          "unit": "ha",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Provisional retained water limit",
+          "value": 50000.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-storm": {
+      "displayName": "Lined blue-green basins",
+      "role": "process",
+      "location": "on-site",
+      "description": "8 ha of lined biofilters, planted basins, tanks and controlled coastal outfalls within the 50 ha landscape reservation; overflow routes kept away from buildings.",
+      "capacities": [
+        {
+          "name": "Active detention volume",
+          "value": 36000.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Minimum water inventory",
+          "value": 3000.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Maximum controlled inventory",
+          "value": 39000.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Gross storage including freeboard",
+          "value": 40000.0,
+          "unit": "m3",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        },
+        {
+          "name": "Provisional outfall flow",
+          "value": 300.0,
+          "unit": "L/s",
+          "basis": "Explicit concept sizing assumption; not field verified"
+        }
+      ],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    },
+    "nehw-harbor": {
+      "displayName": "District harbor water",
+      "role": "output",
+      "location": "on-site",
+      "description": "The district 50 ha harbor waterbody receives treated stormwater and direct rain. Tidal fluxes, evaporation, water level and sediment stocks are unmeasured; full balance remains open.",
+      "capacities": [],
+      "status": "Proposed identifiable asset or assembly; external interfaces not contracted"
+    }
+  },
+  "stocks": {
+    "nehw-s-potable": {
+      "quantityName": "Potable tank water retained quantity",
+      "displayName": "Potable tank water",
+      "opening": 500.0,
+      "closing": 500.0,
+      "unit": "m3",
+      "asset_id": "nehw-network",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "basis": "Assumed cyclic reference-year endpoint operating set point; not a measurement"
+    },
+    "nehw-s-grey": {
+      "quantityName": "Greywater plant water retained quantity",
+      "displayName": "Greywater plant water",
+      "opening": 100.0,
+      "closing": 100.0,
+      "unit": "m3",
+      "asset_id": "nehw-grey",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "basis": "Assumed cyclic reference-year endpoint operating set point; not a measurement"
+    },
+    "nehw-s-reuse": {
+      "quantityName": "Reuse stored water retained quantity",
+      "displayName": "Reuse stored water",
+      "opening": 600.0,
+      "closing": 600.0,
+      "unit": "m3",
+      "asset_id": "nehw-reuse",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "basis": "Assumed cyclic reference-year endpoint operating set point; not a measurement"
+    },
+    "nehw-s-plant": {
+      "quantityName": "Process water retained quantity",
+      "displayName": "Process water",
+      "opening": 2000.0,
+      "closing": 2000.0,
+      "unit": "m3",
+      "asset_id": "nehw-plant",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "basis": "Assumed cyclic reference-year endpoint operating set point; not a measurement"
+    },
+    "nehw-s-sludge": {
+      "quantityName": "Sludge carrier water retained quantity",
+      "displayName": "Sludge carrier water",
+      "opening": 40.0,
+      "closing": 40.0,
+      "unit": "m3",
+      "asset_id": "nehw-sludge",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "basis": "Assumed cyclic reference-year endpoint operating set point; not a measurement"
+    },
+    "nehw-s-roofs": {
+      "quantityName": "Roof retained water retained quantity",
+      "displayName": "Roof retained water",
+      "opening": 3000.0,
+      "closing": 3000.0,
+      "unit": "m3",
+      "asset_id": "nehw-greenroof",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "basis": "Assumed cyclic reference-year endpoint operating set point; not a measurement"
+    },
+    "nehw-s-soil": {
+      "quantityName": "Landscape soil water retained quantity",
+      "displayName": "Landscape soil water",
+      "opening": 25000.0,
+      "closing": 25000.0,
+      "unit": "m3",
+      "asset_id": "nehw-landscape",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "basis": "Assumed cyclic reference-year endpoint operating set point; not a measurement"
+    },
+    "nehw-s-detention": {
+      "quantityName": "Basin retained water retained quantity",
+      "displayName": "Basin retained water",
+      "opening": 3000.0,
+      "closing": 3000.0,
+      "unit": "m3",
+      "asset_id": "nehw-storm",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "opening_time": "Y1 day 0 00:00",
+      "closing_time": "Y1 day 365 00:00",
+      "basis": "Assumed cyclic reference-year endpoint operating set point; not a measurement"
+    }
+  },
+  "quantities": {
+    "nehw-f-potable-in": {
+      "quantityName": "Purchased drinking water",
+      "displayName": "Purchased drinking water",
+      "value": 866875.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-potable-in",
+      "source_asset": "nehw-waterworks",
+      "target_asset": "nehw-network",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-potable-homes": {
+      "quantityName": "Drinking water to homes",
+      "displayName": "Drinking water to homes",
+      "value": 848625.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-potable-homes",
+      "source_asset": "nehw-network",
+      "target_asset": "nehw-homes",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-potable-leak": {
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Potable network leakage",
+      "displayName": "Potable network leakage",
+      "value": 18250.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-network",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-f-grey-capture": {
+      "quantityName": "Captured shower water",
+      "displayName": "Captured shower water",
+      "value": 273750.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-grey-capture",
+      "source_asset": "nehw-homes",
+      "target_asset": "nehw-grey",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-reuse-product": {
+      "quantityName": "Disinfected reuse water",
+      "displayName": "Disinfected reuse water",
+      "value": 260062.5,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-reuse-product",
+      "source_asset": "nehw-grey",
+      "target_asset": "nehw-reuse",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-reuse-toilets": {
+      "quantityName": "Reused toilet water",
+      "displayName": "Reused toilet water",
+      "value": 228125.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-reuse-toilets",
+      "source_asset": "nehw-reuse",
+      "target_asset": "nehw-homes",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-reuse-surplus": {
+      "quantityName": "Surplus treated greywater",
+      "displayName": "Surplus treated greywater",
+      "value": 31937.5,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-reuse-surplus",
+      "source_asset": "nehw-reuse",
+      "target_asset": "nehw-sewer",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-grey-reject": {
+      "quantityName": "Greywater residual water",
+      "displayName": "Greywater residual water",
+      "value": 13687.5,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-grey-reject",
+      "source_asset": "nehw-grey",
+      "target_asset": "nehw-sewer",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-direct-sewage": {
+      "quantityName": "Direct household sewage",
+      "displayName": "Direct household sewage",
+      "value": 757375.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-direct-sewage",
+      "source_asset": "nehw-homes",
+      "target_asset": "nehw-sewer",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-house-consumption": {
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Household water consumed",
+      "displayName": "Household water consumed",
+      "value": 45625.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-homes",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-f-sewer-in": {
+      "quantityName": "District wastewater",
+      "displayName": "District wastewater",
+      "value": 803000.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-sewer-in",
+      "source_asset": "nehw-sewer",
+      "target_asset": "nehw-plant",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-plant-effluent": {
+      "quantityName": "Treated effluent",
+      "displayName": "Treated effluent",
+      "value": 798985.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-plant-effluent",
+      "source_asset": "nehw-plant",
+      "target_asset": "nehw-effluent",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-effluent-export": {
+      "quantityName": "Effluent after heat interface",
+      "displayName": "Effluent after heat interface",
+      "value": 798985.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-effluent-export",
+      "source_asset": "nehw-effluent",
+      "target_asset": "nehw-municipal",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-sludge-water": {
+      "quantityName": "Sludge carrier water",
+      "displayName": "Sludge carrier water",
+      "value": 4015.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-sludge-water",
+      "source_asset": "nehw-plant",
+      "target_asset": "nehw-sludge",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-sludge-export": {
+      "quantityName": "Sludge water export",
+      "displayName": "Sludge water export",
+      "value": 4015.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-sludge-export",
+      "source_asset": "nehw-sludge",
+      "target_asset": "nehw-biosolids",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-rain-greenroof": {
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on green roofs",
+      "displayName": "Rain on green roofs",
+      "value": 210000.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-greenroof",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-x-rain-roof": {
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on roofs",
+      "displayName": "Rain on roofs",
+      "value": 105000.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-roof",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-x-rain-hardscape": {
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on hard surfaces",
+      "displayName": "Rain on hard surfaces",
+      "value": 385000.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-hardscape",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-x-rain-landscape": {
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on landscape",
+      "displayName": "Rain on landscape",
+      "value": 350000.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-landscape",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-x-rain-harbor": {
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on harbor",
+      "displayName": "Rain on harbor",
+      "value": 350000.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-harbor",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-x-roof-et": {
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Green roof evapotranspiration",
+      "displayName": "Green roof evapotranspiration",
+      "value": 126000.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-greenroof",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-x-land-et": {
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Landscape evapotranspiration",
+      "displayName": "Landscape evapotranspiration",
+      "value": 210000.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-landscape",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-f-runoff-greenroof": {
+      "quantityName": "Green roof runoff",
+      "displayName": "Green roof runoff",
+      "value": 84000.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-runoff-greenroof",
+      "source_asset": "nehw-greenroof",
+      "target_asset": "nehw-storm",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-runoff-roof": {
+      "quantityName": "Roof runoff",
+      "displayName": "Roof runoff",
+      "value": 105000.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-runoff-roof",
+      "source_asset": "nehw-roof",
+      "target_asset": "nehw-storm",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-runoff-hardscape": {
+      "quantityName": "Hard surface runoff",
+      "displayName": "Hard surface runoff",
+      "value": 385000.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-runoff-hardscape",
+      "source_asset": "nehw-hardscape",
+      "target_asset": "nehw-storm",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-runoff-landscape": {
+      "quantityName": "Landscape runoff",
+      "displayName": "Landscape runoff",
+      "value": 140000.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-runoff-landscape",
+      "source_asset": "nehw-landscape",
+      "target_asset": "nehw-storm",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-storm-et": {
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Basin evapotranspiration",
+      "displayName": "Basin evapotranspiration",
+      "value": 71400.0,
+      "unit": "m3/year",
+      "asset_id": "nehw-storm",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated or explicitly assumed reference-year exchange",
+      "inside_boundary": true
+    },
+    "nehw-f-storm-harbor": {
+      "quantityName": "Treated stormwater return",
+      "displayName": "Treated stormwater return",
+      "value": 642600.0,
+      "unit": "m3/year",
+      "relationship_id": "nehw-r-storm-harbor",
+      "source_asset": "nehw-storm",
+      "target_asset": "nehw-harbor",
+      "system": "water",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-load-COD": {
+      "direction": "inflow",
+      "system": "COD",
+      "quantityName": "COD domestic load",
+      "displayName": "COD domestic load",
+      "value": 912500.0,
+      "unit": "kg_O2eq/year",
+      "asset_id": "nehw-sewer",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Assumed dry-weather attributable domestic load at combined sewer inlet; no observed baseline. Internal recirculation is not credited as pollutant removal.",
+      "inside_boundary": true
+    },
+    "nehw-f-COD-in": {
+      "quantityName": "COD to treatment",
+      "displayName": "COD to treatment",
+      "value": 912500.0,
+      "unit": "kg_O2eq/year",
+      "relationship_id": "nehw-r-COD-in",
+      "source_asset": "nehw-sewer",
+      "target_asset": "nehw-plant",
+      "system": "COD",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-COD-eff": {
+      "quantityName": "COD in effluent",
+      "displayName": "COD in effluent",
+      "value": 91250.0,
+      "unit": "kg_O2eq/year",
+      "relationship_id": "nehw-r-COD-eff",
+      "source_asset": "nehw-plant",
+      "target_asset": "nehw-effluent",
+      "system": "COD",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-COD-export": {
+      "quantityName": "COD sewer export",
+      "displayName": "COD sewer export",
+      "value": 91250.0,
+      "unit": "kg_O2eq/year",
+      "relationship_id": "nehw-r-COD-export",
+      "source_asset": "nehw-effluent",
+      "target_asset": "nehw-municipal",
+      "system": "COD",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-COD-sludge": {
+      "quantityName": "COD in sludge",
+      "displayName": "COD in sludge",
+      "value": 91250.0,
+      "unit": "kg_O2eq/year",
+      "relationship_id": "nehw-r-COD-sludge",
+      "source_asset": "nehw-plant",
+      "target_asset": "nehw-sludge",
+      "system": "COD",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-COD-sludge-export": {
+      "quantityName": "COD sludge export",
+      "displayName": "COD sludge export",
+      "value": 91250.0,
+      "unit": "kg_O2eq/year",
+      "relationship_id": "nehw-r-COD-sludge-export",
+      "source_asset": "nehw-sludge",
+      "target_asset": "nehw-biosolids",
+      "system": "COD",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-load-nitrogen": {
+      "direction": "inflow",
+      "system": "nitrogen",
+      "quantityName": "Nitrogen domestic load",
+      "displayName": "Nitrogen domestic load",
+      "value": 109500.0,
+      "unit": "kg_N/year",
+      "asset_id": "nehw-sewer",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Assumed dry-weather attributable domestic load at combined sewer inlet; no observed baseline. Internal recirculation is not credited as pollutant removal.",
+      "inside_boundary": true
+    },
+    "nehw-f-nitrogen-in": {
+      "quantityName": "Nitrogen to treatment",
+      "displayName": "Nitrogen to treatment",
+      "value": 109500.0,
+      "unit": "kg_N/year",
+      "relationship_id": "nehw-r-nitrogen-in",
+      "source_asset": "nehw-sewer",
+      "target_asset": "nehw-plant",
+      "system": "nitrogen",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-nitrogen-eff": {
+      "quantityName": "Nitrogen in effluent",
+      "displayName": "Nitrogen in effluent",
+      "value": 21900.0,
+      "unit": "kg_N/year",
+      "relationship_id": "nehw-r-nitrogen-eff",
+      "source_asset": "nehw-plant",
+      "target_asset": "nehw-effluent",
+      "system": "nitrogen",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-nitrogen-export": {
+      "quantityName": "Nitrogen sewer export",
+      "displayName": "Nitrogen sewer export",
+      "value": 21900.0,
+      "unit": "kg_N/year",
+      "relationship_id": "nehw-r-nitrogen-export",
+      "source_asset": "nehw-effluent",
+      "target_asset": "nehw-municipal",
+      "system": "nitrogen",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-nitrogen-sludge": {
+      "quantityName": "Nitrogen in sludge",
+      "displayName": "Nitrogen in sludge",
+      "value": 16425.0,
+      "unit": "kg_N/year",
+      "relationship_id": "nehw-r-nitrogen-sludge",
+      "source_asset": "nehw-plant",
+      "target_asset": "nehw-sludge",
+      "system": "nitrogen",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-nitrogen-sludge-export": {
+      "quantityName": "Nitrogen sludge export",
+      "displayName": "Nitrogen sludge export",
+      "value": 16425.0,
+      "unit": "kg_N/year",
+      "relationship_id": "nehw-r-nitrogen-sludge-export",
+      "source_asset": "nehw-sludge",
+      "target_asset": "nehw-biosolids",
+      "system": "nitrogen",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-nitrogen-gas": {
+      "direction": "outflow",
+      "system": "nitrogen",
+      "quantityName": "Nitrogen gas release",
+      "displayName": "Nitrogen gas release",
+      "value": 71175.0,
+      "unit": "kg_N/year",
+      "asset_id": "nehw-plant",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Assumed denitrification to N2; N2O speciation and emission evidence missing.",
+      "inside_boundary": true
+    },
+    "nehw-x-load-phosphorus": {
+      "direction": "inflow",
+      "system": "phosphorus",
+      "quantityName": "Phosphorus domestic load",
+      "displayName": "Phosphorus domestic load",
+      "value": 16425.0,
+      "unit": "kg_P/year",
+      "asset_id": "nehw-sewer",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Assumed dry-weather attributable domestic load at combined sewer inlet; no observed baseline. Internal recirculation is not credited as pollutant removal.",
+      "inside_boundary": true
+    },
+    "nehw-f-phosphorus-in": {
+      "quantityName": "Phosphorus to treatment",
+      "displayName": "Phosphorus to treatment",
+      "value": 16425.0,
+      "unit": "kg_P/year",
+      "relationship_id": "nehw-r-phosphorus-in",
+      "source_asset": "nehw-sewer",
+      "target_asset": "nehw-plant",
+      "system": "phosphorus",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-phosphorus-eff": {
+      "quantityName": "Phosphorus in effluent",
+      "displayName": "Phosphorus in effluent",
+      "value": 1642.5,
+      "unit": "kg_P/year",
+      "relationship_id": "nehw-r-phosphorus-eff",
+      "source_asset": "nehw-plant",
+      "target_asset": "nehw-effluent",
+      "system": "phosphorus",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-phosphorus-export": {
+      "quantityName": "Phosphorus sewer export",
+      "displayName": "Phosphorus sewer export",
+      "value": 1642.5,
+      "unit": "kg_P/year",
+      "relationship_id": "nehw-r-phosphorus-export",
+      "source_asset": "nehw-effluent",
+      "target_asset": "nehw-municipal",
+      "system": "phosphorus",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-phosphorus-sludge": {
+      "quantityName": "Phosphorus in sludge",
+      "displayName": "Phosphorus in sludge",
+      "value": 14782.5,
+      "unit": "kg_P/year",
+      "relationship_id": "nehw-r-phosphorus-sludge",
+      "source_asset": "nehw-plant",
+      "target_asset": "nehw-sludge",
+      "system": "phosphorus",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-phosphorus-sludge-export": {
+      "quantityName": "Phosphorus sludge export",
+      "displayName": "Phosphorus sludge export",
+      "value": 14782.5,
+      "unit": "kg_P/year",
+      "relationship_id": "nehw-r-phosphorus-sludge-export",
+      "source_asset": "nehw-sludge",
+      "target_asset": "nehw-biosolids",
+      "system": "phosphorus",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-f-power-network": {
+      "quantityName": "Potable network power",
+      "displayName": "Potable network power",
+      "value": 130.03125,
+      "unit": "MWh/year",
+      "relationship_id": "nehw-r-power-network",
+      "source_asset": "nehw-grid",
+      "target_asset": "nehw-network",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-power-release-network": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Potable motor heat",
+      "displayName": "Potable motor heat",
+      "value": 130.03125,
+      "unit": "MWh/year",
+      "asset_id": "nehw-network",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Bookkeeping of electrical work ultimately dissipated; not a complete process thermal balance or available heating credit.",
+      "inside_boundary": true
+    },
+    "nehw-f-power-grey": {
+      "quantityName": "Greywater treatment power",
+      "displayName": "Greywater treatment power",
+      "value": 164.25,
+      "unit": "MWh/year",
+      "relationship_id": "nehw-r-power-grey",
+      "source_asset": "nehw-grid",
+      "target_asset": "nehw-grey",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-power-release-grey": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Greywater process heat",
+      "displayName": "Greywater process heat",
+      "value": 164.25,
+      "unit": "MWh/year",
+      "asset_id": "nehw-grey",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Bookkeeping of electrical work ultimately dissipated; not a complete process thermal balance or available heating credit.",
+      "inside_boundary": true
+    },
+    "nehw-f-power-reuse": {
+      "quantityName": "Reuse pumping power",
+      "displayName": "Reuse pumping power",
+      "value": 34.21875,
+      "unit": "MWh/year",
+      "relationship_id": "nehw-r-power-reuse",
+      "source_asset": "nehw-grid",
+      "target_asset": "nehw-reuse",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-power-release-reuse": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Reuse motor heat",
+      "displayName": "Reuse motor heat",
+      "value": 34.21875,
+      "unit": "MWh/year",
+      "asset_id": "nehw-reuse",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Bookkeeping of electrical work ultimately dissipated; not a complete process thermal balance or available heating credit.",
+      "inside_boundary": true
+    },
+    "nehw-f-power-plant": {
+      "quantityName": "Wastewater treatment power",
+      "displayName": "Wastewater treatment power",
+      "value": 521.95,
+      "unit": "MWh/year",
+      "relationship_id": "nehw-r-power-plant",
+      "source_asset": "nehw-grid",
+      "target_asset": "nehw-plant",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-power-release-plant": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Treatment process heat",
+      "displayName": "Treatment process heat",
+      "value": 521.95,
+      "unit": "MWh/year",
+      "asset_id": "nehw-plant",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Bookkeeping of electrical work ultimately dissipated; not a complete process thermal balance or available heating credit.",
+      "inside_boundary": true
+    },
+    "nehw-f-power-storm": {
+      "quantityName": "Stormwater service power",
+      "displayName": "Stormwater service power",
+      "value": 21.42,
+      "unit": "MWh/year",
+      "relationship_id": "nehw-r-power-storm",
+      "source_asset": "nehw-grid",
+      "target_asset": "nehw-storm",
+      "system": "energy",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Calculated reference-year design scenario; uncalibrated",
+      "inside_boundary": true
+    },
+    "nehw-x-power-release-storm": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Stormwater motor heat",
+      "displayName": "Stormwater motor heat",
+      "value": 21.42,
+      "unit": "MWh/year",
+      "asset_id": "nehw-storm",
+      "period": "Reference operating year Y1, 365 days",
+      "duration_days": 365,
+      "basis": "Bookkeeping of electrical work ultimately dissipated; not a complete process thermal balance or available heating credit.",
+      "inside_boundary": true
+    }
+  },
+  "calculations": {
+    "residents": 25000,
+    "days": 365,
+    "baseline_potable_m3": 1825000.0,
+    "nominal_potable_m3": 866875.0,
+    "nominal_L_per_person_day": 95.0,
+    "target_max_m3": 912500.0,
+    "saving_fraction": 0.525,
+    "potable_headroom_m3": 45625.0,
+    "indoor_potable_m3": 848625.0,
+    "toilet_reuse_m3": 228125.0,
+    "greywater_capture_m3": 273750.0,
+    "greywater_product_m3": 260062.5,
+    "wastewater_m3": 803000.0,
+    "treated_effluent_m3": 798985.0,
+    "sludge_carrier_m3": 4015.0,
+    "mean_wastewater_m3_day": 2200.0,
+    "incremental_water_power_MWh": 871.87,
+    "land_precipitation_m3": 1050000.0,
+    "direct_waterbody_precipitation_m3": 350000.0,
+    "land_evapotranspiration_m3": 407400.0,
+    "land_harbor_return_m3": 642600.0,
+    "rainfall_return_fraction": 1.0,
+    "annual_infiltration_credit_m3": null,
+    "storm_design_depth_mm": 30.0,
+    "storm_effective_area_ha": 105.0,
+    "storm_design_storage_demand_m3": 31500.0,
+    "storm_active_storage_m3": 36000.0,
+    "storm_design_storage_headroom_m3": 4500.0,
+    "storm_drawdown_hours_at_300_L_s": 29.166666666666668,
+    "storm_60_mm_overflow_m3": 27000.0,
+    "reuse_10_percent_outage_Lpd": 97.5,
+    "reuse_max_outage_fraction_to_meet_100": 0.2,
+    "reuse_complete_outage_Lpd": 120.0,
+    "potable_tank_gross_hours_at_mean": 15.157894736842104,
+    "reuse_usable_hours_at_mean": 23.04,
+    "reuse_setpoint_available_hours": 15.36,
+    "energy_fixed_wastewater_flow_m3": 1368750.0,
+    "energy_water_flow_ratio": 0.5837333333333333,
+    "energy_fixed_wastewater_potential_MWh": 12734.85,
+    "energy_water_benchmark_potential_MWh": 7433.75644,
+    "energy_water_benchmark_source_MWh": 6690.380796,
+    "energy_fixed_heat_shortfall_MWh": 6361.312271999999,
+    "energy_rebalance_extra_HP_power_MWh": 227.18972400000007,
+    "energy_conditional_combined_conservative_kWh_m2": 23.146535264616084,
+    "energy_no_rebalance_extra_water_power_kWh_m2": 0.8806767676767677,
+    "engineered_water_input_m3": 1916875.0,
+    "engineered_water_output_m3": 1916875.0,
+    "engineered_water_residual_m3": 0.0
+  },
+  "pollutant_results": {
+    "COD": {
+      "baseline_load": 912500.0,
+      "effluent_load": 91250.0,
+      "sludge_load": 91250.0,
+      "reaction_loss": 730000.0,
+      "gas_export": 0.0,
+      "mass_reduction_fraction": 0.9,
+      "baseline_concentration_mg_L": 500.0,
+      "effluent_concentration_mg_L": 114.20740063956144,
+      "concentration_reduction_fraction_if_baseline_sewer_200_Lpd": 0.771585198720877
+    },
+    "nitrogen": {
+      "baseline_load": 109500.0,
+      "effluent_load": 21900.0,
+      "sludge_load": 16425.0,
+      "reaction_loss": 0.0,
+      "gas_export": 71175.0,
+      "mass_reduction_fraction": 0.8,
+      "baseline_concentration_mg_L": 60.0,
+      "effluent_concentration_mg_L": 27.409776153494747,
+      "concentration_reduction_fraction_if_baseline_sewer_200_Lpd": 0.5431703974417542
+    },
+    "phosphorus": {
+      "baseline_load": 16425.0,
+      "effluent_load": 1642.5,
+      "sludge_load": 14782.5,
+      "reaction_loss": 0.0,
+      "gas_export": 0.0,
+      "mass_reduction_fraction": 0.9,
+      "baseline_concentration_mg_L": 9.0,
+      "effluent_concentration_mg_L": 2.055733211512106,
+      "concentration_reduction_fraction_if_baseline_sewer_200_Lpd": 0.771585198720877
+    }
+  },
+  "asset_balances": {
+    "nehw-waterworks|water": {
+      "input": 0.0,
+      "output": 866875.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": -866875.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": -866875.0,
+      "unit": "m3/year",
+      "status": "open external interface"
+    },
+    "nehw-network|water": {
+      "input": 866875.0,
+      "output": 866875.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-homes|water": {
+      "input": 1076750.0,
+      "output": 1076750.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-grey|water": {
+      "input": 273750.0,
+      "output": 273750.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-reuse|water": {
+      "input": 260062.5,
+      "output": 260062.5,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-sewer|water": {
+      "input": 803000.0,
+      "output": 803000.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-plant|water": {
+      "input": 803000.0,
+      "output": 803000.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-effluent|water": {
+      "input": 798985.0,
+      "output": 798985.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-municipal|water": {
+      "input": 798985.0,
+      "output": 0.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 798985.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 798985.0,
+      "unit": "m3/year",
+      "status": "open external interface"
+    },
+    "nehw-sludge|water": {
+      "input": 4015.0,
+      "output": 4015.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-biosolids|water": {
+      "input": 4015.0,
+      "output": 0.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 4015.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 4015.0,
+      "unit": "m3/year",
+      "status": "open external interface"
+    },
+    "nehw-greenroof|water": {
+      "input": 210000.0,
+      "output": 210000.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-roof|water": {
+      "input": 105000.0,
+      "output": 105000.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-hardscape|water": {
+      "input": 385000.0,
+      "output": 385000.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-landscape|water": {
+      "input": 350000.0,
+      "output": 350000.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-harbor|water": {
+      "input": 992600.0,
+      "output": 0.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 992600.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 992600.0,
+      "unit": "m3/year",
+      "status": "incomplete: tidal flows, evaporation and stock change unknown"
+    },
+    "nehw-storm|water": {
+      "input": 714000.0,
+      "output": 714000.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "m3/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-sewer|COD": {
+      "input": 912500.0,
+      "output": 912500.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_O2eq/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-plant|COD": {
+      "input": 912500.0,
+      "output": 182500.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 730000.0,
+      "known_transfer_residual": 730000.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_O2eq/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-effluent|COD": {
+      "input": 91250.0,
+      "output": 91250.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_O2eq/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-municipal|COD": {
+      "input": 91250.0,
+      "output": 0.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 91250.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 91250.0,
+      "unit": "kg_O2eq/year",
+      "status": "open external interface; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-sludge|COD": {
+      "input": 91250.0,
+      "output": 91250.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_O2eq/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-biosolids|COD": {
+      "input": 91250.0,
+      "output": 0.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 91250.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 91250.0,
+      "unit": "kg_O2eq/year",
+      "status": "open external interface; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-sewer|nitrogen": {
+      "input": 109500.0,
+      "output": 109500.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_N/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-plant|nitrogen": {
+      "input": 109500.0,
+      "output": 109500.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_N/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-effluent|nitrogen": {
+      "input": 21900.0,
+      "output": 21900.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_N/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-municipal|nitrogen": {
+      "input": 21900.0,
+      "output": 0.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 21900.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 21900.0,
+      "unit": "kg_N/year",
+      "status": "open external interface; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-sludge|nitrogen": {
+      "input": 16425.0,
+      "output": 16425.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_N/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-biosolids|nitrogen": {
+      "input": 16425.0,
+      "output": 0.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 16425.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 16425.0,
+      "unit": "kg_N/year",
+      "status": "open external interface; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-sewer|phosphorus": {
+      "input": 16425.0,
+      "output": 16425.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_P/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-plant|phosphorus": {
+      "input": 16425.0,
+      "output": 16425.0,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_P/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-effluent|phosphorus": {
+      "input": 1642.5,
+      "output": 1642.5,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_P/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-municipal|phosphorus": {
+      "input": 1642.5,
+      "output": 0.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 1642.5,
+      "residual_after_assumed_reaction_and_cyclic_stock": 1642.5,
+      "unit": "kg_P/year",
+      "status": "open external interface; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-sludge|phosphorus": {
+      "input": 14782.5,
+      "output": 14782.5,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "kg_P/year",
+      "status": "conditional modeled closure; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-biosolids|phosphorus": {
+      "input": 14782.5,
+      "output": 0.0,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 14782.5,
+      "residual_after_assumed_reaction_and_cyclic_stock": 14782.5,
+      "unit": "kg_P/year",
+      "status": "open external interface; absolute pollutant inventories and cyclic assumption unverified"
+    },
+    "nehw-grid|energy": {
+      "input": 0.0,
+      "output": 871.87,
+      "stock_change_assumption": null,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": -871.87,
+      "residual_after_assumed_reaction_and_cyclic_stock": -871.87,
+      "unit": "MWh/year",
+      "status": "open external interface"
+    },
+    "nehw-network|energy": {
+      "input": 130.03125,
+      "output": 130.03125,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-grey|energy": {
+      "input": 164.25,
+      "output": 164.25,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-reuse|energy": {
+      "input": 34.21875,
+      "output": 34.21875,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-plant|energy": {
+      "input": 521.95,
+      "output": 521.95,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional modeled closure"
+    },
+    "nehw-storm|energy": {
+      "input": 21.42,
+      "output": 21.42,
+      "stock_change_assumption": 0.0,
+      "reaction_sink": 0.0,
+      "known_transfer_residual": 0.0,
+      "residual_after_assumed_reaction_and_cyclic_stock": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional modeled closure"
+    }
+  },
+  "boundary_balances": {
+    "water": {
+      "input": 2266875.0,
+      "output": 1274275.0,
+      "reaction_sink": 0,
+      "known_transfer_residual": 992600.0,
+      "residual_after_reaction": 992600.0,
+      "unit": "m3/year",
+      "status": "incomplete whole-site water balance due to harbor"
+    },
+    "COD": {
+      "input": 912500.0,
+      "output": 182500.0,
+      "reaction_sink": 730000.0,
+      "known_transfer_residual": 730000.0,
+      "residual_after_reaction": 0.0,
+      "unit": "kg_O2eq/year",
+      "status": "conditional annual closure; inventories/transformations assumed"
+    },
+    "nitrogen": {
+      "input": 109500.0,
+      "output": 109500.0,
+      "reaction_sink": 0,
+      "known_transfer_residual": 0.0,
+      "residual_after_reaction": 0.0,
+      "unit": "kg_N/year",
+      "status": "conditional annual closure; inventories/transformations assumed"
+    },
+    "phosphorus": {
+      "input": 16425.0,
+      "output": 16425.0,
+      "reaction_sink": 0,
+      "known_transfer_residual": 0.0,
+      "residual_after_reaction": 0.0,
+      "unit": "kg_P/year",
+      "status": "conditional annual closure; inventories/transformations assumed"
+    },
+    "energy": {
+      "input": 871.87,
+      "output": 871.87,
+      "reaction_sink": 0,
+      "known_transfer_residual": 0.0,
+      "residual_after_reaction": 0.0,
+      "unit": "MWh/year",
+      "status": "conditional annual closure; inventories/transformations assumed"
+    }
+  },
+  "reactions": {
+    "nehw-rx-cod": {
+      "asset_id": "nehw-plant",
+      "system": "COD",
+      "quantity": "COD oxygen-equivalent destroyed by biological oxidation",
+      "value": 730000.0,
+      "unit": "kg_O2eq/year",
+      "period": "Reference operating year Y1, 365 days",
+      "graph_input_ref": "nehw-f-COD-in",
+      "graph_output_refs": [
+        "nehw-f-COD-eff",
+        "nehw-f-COD-sludge"
+      ],
+      "explanation": "Nonconservative process-property sink, not a physical exported flow; no false boundaryExchange used. Carbon and oxygen mass closure unresolved."
+    }
+  },
+  "scenarios": {
+    "reuse_outage": {
+      "normal_Lpd": 95,
+      "ten_percent_outage_Lpd": 97.5,
+      "twenty_percent_outage_Lpd": 100,
+      "full_outage_Lpd": 120,
+      "full_outage_target_pass": false,
+      "basis": "Each unavailable reuse day adds 25 L/person potable; other demands/leaks unchanged."
+    },
+    "storm_stress": {
+      "event_mm": 60,
+      "effective_area_ha": 105,
+      "runoff_volume_m3": 63000,
+      "active_capacity_m3": 36000,
+      "exceedance_m3": 27000,
+      "passes_storage": false,
+      "basis": "No during-event outflow; emergency overland conveyance needs hydraulic validation."
+    },
+    "treatment_degradation": {
+      "nitrogen_removal_fraction": 0.6,
+      "mass_KPI_pass": true,
+      "effluent_N_mg_L": 54.81955230698949,
+      "concentration_reduction_fraction_against_assumed_baseline": 0.08634079488350843,
+      "concentration_KPI_pass": false
+    },
+    "dry_year": {
+      "rainfall_m": 0.35,
+      "potable_Lpd": 95,
+      "potable_KPI_pass": true,
+      "basis": "Rainwater is not credited toward potable substitution; actual ET/harbor split requires water-balance simulation, not linear extrapolation."
+    },
+    "fixed_energy_interface": {
+      "status": "FAIL compatibility at unchanged annual source output",
+      "heat_shortfall_MWh": 6361.312271999999,
+      "benchmark_caveat": "At unchanged 15/7 degC, COP4 and 90% source recovery; water treatment heat balance untested.",
+      "unapproved_rebalance_screen_kWh_m2": 23.146535264616084,
+      "rebalance_status": "Illustrative arithmetic only; not an edit to or validation of the fixed energy system."
+    }
+  },
+  "design_revision": [
+    {
+      "candidate": "Meet 100 L/person/day with no operating margin",
+      "finding": "Any potable fallback or excess leakage breaches target.",
+      "revision": "Adopt nominal 95 with 25 L/person/day toilet reuse, giving 5 L/person/day allowance."
+    },
+    {
+      "candidate": "Infiltrate stormwater directly on brownfield ground",
+      "finding": "Unsurveyed contamination could mobilize legacy pollutants.",
+      "revision": "Use lined storage and bioretention, ET and treated harbor return; infiltration remains an evidence gate."
+    },
+    {
+      "candidate": "Treat sewage after wastewater heat extraction",
+      "finding": "Cooling can undermine biological nitrogen removal; water conservation also removes heat-source volume.",
+      "revision": "Locate local biological treatment before heat handover and expose the incompatibility with the frozen energy assumptions."
+    }
+  ],
+  "spatial_and_social": {
+    "land_cover_ha": {
+      "all_roofs": 45,
+      "hardscape": 55,
+      "landscape": 50,
+      "waterbody": 50
+    },
+    "reservations_ha": {
+      "water_treatment_within_roofs": 0.8,
+      "potable_reservoir_within_hardscape": 0.15,
+      "bluegreen_within_landscape": 8,
+      "fixed_energy_within_hardscape": 3
+    },
+    "reservation_no_double_counting": "Water reservations total 8.95 ha within the 150 ha land cover; energy 3 ha is separate and unmodified. Buildings/roads/open-space masterplan not supplied.",
+    "operation": "Utility-led cross-connection inspections, alarms and maintenance. Meter district inflow daily; use rolling annual per-capita KPI, flow-proportional COD/N/P sampling, reuse quality alarms and rainfall/outfall monitoring.",
+    "equity": "Keep safe potable backup, legible nonpotable labels, equal service and accessible reporting; tariffs and household cost effects not quantified.",
+    "recovery_limit": "Captured nutrient mass in sludge is not claimed recycled. No chemical wastewater-energy credit or offsite final-treatment removal credited."
+  },
+  "validation": {
+    "local_schema": "PASS: exact bundled interfaces, types, map entries, labels, endpoints, unique IDs, containment, boundary references, units and graph/ledger equality checked locally",
+    "annual_arithmetic": "PASS: independent formula recomputation and conditional modeled closures; harbor and process evidence limitations retained",
+    "official_DTDL_parser": "Not run",
+    "Azure_import": "Not performed",
+    "PDF": "PASS: final six-page PDF reopened, text extracted, numeric claims checked, and all six final rendered pages visually inspected without clipping or overlap",
+    "whole_site_water_balance": "Incomplete due to harbor exchange and stocks",
+    "physical_process_validation": "No calibrated hydraulics, process simulation, field data or performance warranties",
+    "known_misses": [
+      "Full reuse outage exceeds 100 L/person/day",
+      "60 mm event exceeds active storage by 27,000 m3",
+      "Water design cannot retain frozen energy wastewater-heat output at unchanged temperature",
+      "Broad all-pollutant reduction, native groundwater recharge and complete harbor balance unproven"
+    ],
+    "energy_files": "PASS: SHA-256 of all five read-only energy files unchanged"
+  },
+  "requirement_results": [
+    {
+      "requirement": "Drinking water <=100 L/person/day, down from200",
+      "nominal": 95,
+      "unit": "L/person/day",
+      "result": "Conditional modeled pass, 52.5% reduction; full-outage failure retained"
+    },
+    {
+      "requirement": "Wastewater pollutants reduced50%",
+      "nominal": "COD 90%, TN 80%, TP 90% mass reduction",
+      "result": "Conditional pass for three named indicators only; assumed baseline and removal rates, not evidence of all-pollutant reduction"
+    },
+    {
+      "requirement": "Return rainwater to natural cycle",
+      "nominal": "1,050,000 m3/year land rain -> 407,400 ET +642,600 treated harbor return;350,000 direct harbor rain",
+      "result": "Conditional routing pass; water quality, hydrology and flood capacity need evidence"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "nehw-u-demand",
+      "asset": "nehw-homes",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Verified occupied water demand",
+      "unit": "m3/year",
+      "reason": "No observed fixture, household or occupancy data; behavior and additional commercial population are unknown.",
+      "affected_check": "100 L/person/day actual compliance",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-reuse-quality",
+      "asset": "nehw-grey",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Reuse microbial and chemical quality",
+      "unit": "site-specific units",
+      "reason": "No source quality, pathogen treatment validation, cross-connection inspection or regulatory reuse criteria supplied. Reuse must be interlocked until accepted.",
+      "affected_check": "Health and lawful nonpotable reuse",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-reuse-reliability",
+      "asset": "nehw-reuse",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Annual reuse availability",
+      "unit": "fraction",
+      "reason": "No outage or maintenance schedule; full backup reaches 120 L/person/day. Annual downtime must stay at or below 20% under other nominal assumptions.",
+      "affected_check": "Purchased-water target",
+      "severity": "modeled-failure-case",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-baseline",
+      "asset": "nehw-sewer",
+      "direction": "inflow",
+      "system": "COD",
+      "quantity": "Measured city and district pollutant loads",
+      "unit": "kg_O2eq/year",
+      "reason": "Normative per-capita loads are assumed, not monitoring evidence. Actual city pollutant baseline and discharge limit unknown.",
+      "affected_check": "50% pollutant comparison",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-other-pollutants",
+      "asset": "nehw-plant",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Metals, micropollutants, toxicity and pathogens",
+      "unit": "site-specific units",
+      "reason": "COD/N/P cover defined indicators only; cannot certify a 50% reduction of every pollutant or environmental toxicity.",
+      "affected_check": "Broad all-pollutant target",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-cold-treatment",
+      "asset": "nehw-plant",
+      "direction": "outflow",
+      "system": "nitrogen",
+      "quantity": "Seasonal achievable nitrogen removal",
+      "unit": "kg_N/year",
+      "reason": "80% is a design requirement. Winter kinetics, influent carbon and nitrate recycle require process modeling and pilot data. Heat recovery must follow biological treatment.",
+      "affected_check": "Treatment effectiveness",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-process-water",
+      "asset": "nehw-plant",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Wash water, chemical solution water and process evaporation",
+      "unit": "m3/year",
+      "reason": "Not defensibly quantified. Main balance is a simplified hydraulic carrier allocation, not a complete commissioned works balance.",
+      "affected_check": "Complete water balance",
+      "severity": "incomplete-balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-pollutant-stocks",
+      "asset": "nehw-plant",
+      "direction": "state",
+      "system": "nitrogen",
+      "quantity": "Opening and closing active-sludge N/P/COD inventories",
+      "unit": "kg_N; kg_P; kg_O2eq",
+      "reason": "Absolute pollutant stocks and annual change unknown. Conditional pollutant balance uses steady operation; single-system stock map cannot tag different stock substances per entry without linked records.",
+      "affected_check": "Contaminant inventory completeness",
+      "severity": "incomplete-balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-reaction",
+      "asset": "nehw-plant",
+      "direction": "outflow",
+      "system": "COD",
+      "quantity": "Carbon products and oxygen demand of mineralization",
+      "unit": "kg_C/year",
+      "reason": "COD is an oxygen-equivalent property; oxidation is a reaction sink, not exported material. Carbon, oxygen, reagent and gas balances not modeled.",
+      "affected_check": "Elemental and process chemistry closure",
+      "severity": "incomplete-balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-n2o",
+      "asset": "nehw-plant",
+      "direction": "outflow",
+      "system": "nitrogen",
+      "quantity": "N2O fraction and emissions",
+      "unit": "kg_N/year",
+      "reason": "Gas exported as total nitrogen is quantified; N2 versus N2O speciation is not known.",
+      "affected_check": "Greenhouse-gas effect",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-biosolids",
+      "asset": "nehw-biosolids",
+      "direction": "outflow",
+      "system": "phosphorus",
+      "quantity": "Safe sludge fate and actual nutrient recovery",
+      "unit": "kg_P/year",
+      "reason": "Removal to sludge is not destruction or verified beneficial reuse; contaminants, licensing and land-application acceptance unknown.",
+      "affected_check": "Residual pollution and recovery",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-storm-quality",
+      "asset": "nehw-storm",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Runoff metals and sediment discharge",
+      "unit": "kg/year",
+      "reason": "No runoff quality, sediment loading or treatment evidence. Lined treatment routing is a design, not a verified pollution-removal credit.",
+      "affected_check": "Clean return to natural water cycle",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-climate",
+      "asset": "nehw-storm",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Local precipitation and design storm hydrograph",
+      "unit": "m3/year",
+      "reason": "0.7 m/year and 30 mm event are assumptions; no IDF, climate allowance, tide or flood study.",
+      "affected_check": "Annual rainwater and peak drainage",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-overflow",
+      "asset": "nehw-storm",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Annual emergency overflow",
+      "unit": "m3/year",
+      "reason": "No event series. Do not interpret omission as zero; a 60 mm scenario exceeds active storage by 27000 m3.",
+      "affected_check": "Rainwater/flood guarantee",
+      "severity": "modeled-failure-case",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-infiltration",
+      "asset": "nehw-landscape",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Safe infiltration to native ground",
+      "unit": "m3/year",
+      "reason": "Brownfield hydrogeology and contamination are untested. Design uses liners and does not claim infiltration benefit.",
+      "affected_check": "Groundwater recharge interpretation",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-harbor-tide",
+      "asset": "nehw-harbor",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Net tidal exchange, evaporation and water-level change",
+      "unit": "m3/year",
+      "reason": "No tide, bathymetry or evaporation series. 992600 m3/year known net inputs cannot be closed without these unknowns.",
+      "affected_check": "Whole 200 ha water balance",
+      "severity": "incomplete-balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-harbor-stock",
+      "asset": "nehw-harbor",
+      "direction": "state",
+      "system": "water",
+      "quantity": "Opening and closing harbor water volume",
+      "unit": "m3",
+      "reason": "50 ha surface area does not supply depth, datum or level.",
+      "affected_check": "Whole 200 ha stock balance",
+      "severity": "incomplete-balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-pipe-stocks",
+      "asset": "nehw-network",
+      "direction": "state",
+      "system": "water",
+      "quantity": "Pipe, sewer and unlisted vessel water inventory",
+      "unit": "m3",
+      "reason": "No surveyed pipe lengths and dimensions. Only design-relevant tank, roof and landscape stocks populated.",
+      "affected_check": "Full water stock inventory",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-brownfield",
+      "asset": "nehw-site",
+      "direction": "state",
+      "system": "water",
+      "quantity": "Ground contamination, groundwater and flood levels",
+      "unit": "site-specific units",
+      "reason": "No site survey, utilities, contaminated soil map, geotechnics or coastal flood elevations.",
+      "affected_check": "Constructability and environmental protection",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-energy-conflict",
+      "asset": "nehw-effluent",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Compatible wastewater heat interface and dispatch",
+      "unit": "MWh/year",
+      "reason": "Fixed energy design assumes 1368750 m3/year raw sewage; new water effluent is 798985 m3/year. At unchanged temperature it cannot support original recovery. Coupled re-dispatch is not authorized or validated.",
+      "affected_check": "Unchanged energy design deliverability",
+      "severity": "modeled-interface-conflict",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-water-thermal",
+      "asset": "nehw-plant",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Actual effluent temperature and thermal process balance",
+      "unit": "MWh/year",
+      "reason": "No treatment thermal model; benchmark 15 degC may not survive storage, seasonal operation and reuse.",
+      "affected_check": "Wastewater heat potential",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-upstream",
+      "asset": "nehw-waterworks",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Upstream abstraction and treatment energy",
+      "unit": "MWh/year",
+      "reason": "External utility intake, water resource and energy data absent.",
+      "affected_check": "Complete supporting energy boundary",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-downstream",
+      "asset": "nehw-municipal",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Municipal receiving capacity and final effluent quality",
+      "unit": "m3/year",
+      "reason": "Sewer/WWTP connection, downstream permits and final discharge loads unknown; local treatment benefit only is modeled.",
+      "affected_check": "Discharge consent",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-labels",
+      "asset": "nehw-grid",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Verified recognized green-label supply",
+      "unit": "MWh/year",
+      "reason": "No accepted scheme, contract or certificate retirement evidence.",
+      "affected_check": "Inherited electricity-label condition",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-cost",
+      "asset": "nehw-site",
+      "direction": "state",
+      "system": "water",
+      "quantity": "Capital and operating cost, tariff affordability",
+      "unit": "currency/year",
+      "reason": "No approved currency, local unit costs, procurement or utility ownership.",
+      "affected_check": "Economic and equitable delivery",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    },
+    {
+      "id": "nehw-u-construction",
+      "asset": "nehw-site",
+      "direction": "state",
+      "system": "water",
+      "quantity": "Construction materials, embodied impacts and residual soils",
+      "unit": "tonne",
+      "reason": "No bill of quantities or contaminated excavation inventory.",
+      "affected_check": "Lifecycle and materials balances",
+      "severity": "evidence-gate",
+      "status": "unresolved"
+    }
+  ],
+  "schema_limitations": [
+    {
+      "issue": "No timestamp fields in DTDL stock/flow entries",
+      "resolution": "Ledger supplies common annual period, stock endpoint times and quantity IDs; capacity/event calculations are not represented as annual operating transfers."
+    },
+    {
+      "issue": "COD changes through reaction rather than a material boundary transfer",
+      "resolution": "Linked reactions record supplies an explicit nonconservative term; carbon and oxygen material balances remain unresolved. No invented export of destroyed COD."
+    },
+    {
+      "issue": "Stock entries lack a substance/system field",
+      "resolution": "All populated stock entries use asset water system and m3. Unknown COD/N/P process stocks are explicitly unresolved linked records; do not mix units or create abstract resource twins."
+    },
+    {
+      "issue": "Finite operating graph cannot represent unknown harbor tidal exchanges",
+      "resolution": "Leave unquantified exchanges absent; record IDs, assets, directions, units and impact under unresolved. Whole-site residual reported, not forced to zero."
+    }
+  ],
+  "import_instructions": {
+    "format": "Azure Digital Twins Explorer JSON envelope, fileVersion 1.0.0; five exact bundled models included.",
+    "prerequisite": "Load model.json if model IDs are absent. If identical model IDs already exist, retain them; use graph-only import with digitalTwinsModels emptied in a temporary copy if required. Never overwrite incompatible existing model definitions.",
+    "steps": "Import Graph, choose graph.json, review, then Save. Actual import not performed.",
+    "query": "SELECT * FROM digitaltwins T WHERE STARTSWITH(T.$dtId, 'nehw-')",
+    "isolation": "All water asset and relationship IDs use nehw-. No nehe- energy twins are imported or mutated. Import does not clear unrelated twins."
+  }
+}

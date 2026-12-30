@@ -1,0 +1,1575 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "nehw-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Water infrastructure serving 25,000 residents and 11,000 apartments on 200 ha, including 50 ha harbor water.",
+        "displayName": "Harbor district",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-waterworks",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Municipal drinking-water delivery interface; upstream treatment, abstraction and energy remain external dependencies.",
+        "displayName": "Municipal waterworks",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Electricity delivery interface for incremental water assets. Recognized green label is a procurement condition, not evidenced.",
+        "displayName": "Green power delivery",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-network",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Metered supply reservoir and pressure-controlled district potable network; 2 L/person/day leakage allowance.",
+        "displayName": "Potable network",
+        "system": "water",
+        "stock": {
+          "nehw-s-potable": {
+            "quantityName": "Potable tank water retained quantity",
+            "displayName": "Potable tank water",
+            "opening": 500.0,
+            "closing": 500.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehw-homes",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "11,000 apartment fixture assemblies, separate greywater stacks, labeled nonpotable toilet pipes, submeters and backflow protection.",
+        "displayName": "Residential water services",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-grey",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Distributed shower-water filtration, membrane separation, disinfection and monitored nonpotable supply; residuals return to sewer. Microbial safety remains unproven.",
+        "displayName": "Greywater treatment",
+        "system": "water",
+        "stock": {
+          "nehw-s-grey": {
+            "quantityName": "Greywater plant water retained quantity",
+            "displayName": "Greywater plant water",
+            "opening": 100.0,
+            "closing": 100.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehw-reuse",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Distributed treated greywater storage and toilet reuse pumps, automatic fail-closed reuse valves and air-gapped potable backup.",
+        "displayName": "Toilet reuse reservoirs",
+        "system": "water",
+        "stock": {
+          "nehw-s-reuse": {
+            "quantityName": "Reuse stored water retained quantity",
+            "displayName": "Reuse stored water",
+            "opening": 600.0,
+            "closing": 600.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehw-sewer",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Separate sanitary sewer and flow-proportional sampling manhole; pollutant accounting begins here after internal greywater circulation.",
+        "displayName": "District sewer manifold",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Enclosed warm wastewater biological nutrient-removal reactors, membrane solids separation, phosphorus capture and disinfection upstream of heat recovery.",
+        "displayName": "District treatment works",
+        "system": "water",
+        "stock": {
+          "nehw-s-plant": {
+            "quantityName": "Process water retained quantity",
+            "displayName": "Process water",
+            "opening": 2000.0,
+            "closing": 2000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehw-sludge",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Sealed sludge collection tanks before licensed external treatment; water carrier and COD/N/P load are recorded separately.",
+        "displayName": "Sludge holding tanks",
+        "system": "water",
+        "stock": {
+          "nehw-s-sludge": {
+            "quantityName": "Sludge carrier water retained quantity",
+            "displayName": "Sludge carrier water",
+            "opening": 40.0,
+            "closing": 40.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehw-effluent",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "New water-side treated-effluent handover chamber and transfer main to the fixed energy station and existing municipal sewer. No duplicate energy twins or revised energy dispatch are exported.",
+        "displayName": "Heat handover main",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-municipal",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Existing municipal sewer/WWTP connection receiving locally treated district effluent after the separate energy heat-recovery station. Additional municipal treatment benefit is not credited.",
+        "displayName": "Municipal sewer receiver",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-biosolids",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "External licensed sludge treatment or disposal facility; nutrient recovery and chemical-energy recovery are not claimed without evidence.",
+        "displayName": "Licensed sludge receiver",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-greenroof",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "30 ha of vegetated roof layers and controlled drains within 45 ha total roof footprint; cyclic retained water stock.",
+        "displayName": "Vegetated roof assemblies",
+        "system": "water",
+        "stock": {
+          "nehw-s-roofs": {
+            "quantityName": "Roof retained water retained quantity",
+            "displayName": "Roof retained water",
+            "opening": 3000.0,
+            "closing": 3000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehw-roof",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "15 ha conventional roofs with debris screens and first-flush routing to lined stormwater treatment.",
+        "displayName": "Conventional roofs",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-hardscape",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "55 ha hard surfaces including the fixed 3 ha energy reservation; separate drainage, silt traps and spill isolation.",
+        "displayName": "Streets and hardscape",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-landscape",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "50 ha clean soil and planting above brownfield containment; no infiltration to native ground credited.",
+        "displayName": "Capped landscape soils",
+        "system": "water",
+        "stock": {
+          "nehw-s-soil": {
+            "quantityName": "Landscape soil water retained quantity",
+            "displayName": "Landscape soil water",
+            "opening": 25000.0,
+            "closing": 25000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehw-storm",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "8 ha of lined biofilters, planted basins, tanks and controlled coastal outfalls within the 50 ha landscape reservation; overflow routes kept away from buildings.",
+        "displayName": "Lined blue-green basins",
+        "system": "water",
+        "stock": {
+          "nehw-s-detention": {
+            "quantityName": "Basin retained water retained quantity",
+            "displayName": "Basin retained water",
+            "opening": 3000.0,
+            "closing": 3000.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehw-harbor",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "The district 50 ha harbor waterbody receives treated stormwater and direct rain. Tidal fluxes, evaporation, water level and sediment stocks are unmeasured; full balance remains open.",
+        "displayName": "District harbor water",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehw-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "200 ha district including 150 ha land and 50 ha harbor water; water operations plus identified supporting interfaces",
+        "period": "Reference operating year Y1, 365 days",
+        "isEnvironment": true,
+        "stockIds": {
+          "nehw-s-potable": true,
+          "nehw-s-grey": true,
+          "nehw-s-reuse": true,
+          "nehw-s-plant": true,
+          "nehw-s-sludge": true,
+          "nehw-s-roofs": true,
+          "nehw-s-soil": true,
+          "nehw-s-detention": true
+        },
+        "flowIds": {
+          "nehw-f-potable-in": true,
+          "nehw-f-potable-homes": true,
+          "nehw-f-grey-capture": true,
+          "nehw-f-reuse-product": true,
+          "nehw-f-reuse-toilets": true,
+          "nehw-f-reuse-surplus": true,
+          "nehw-f-grey-reject": true,
+          "nehw-f-direct-sewage": true,
+          "nehw-f-sewer-in": true,
+          "nehw-f-plant-effluent": true,
+          "nehw-f-effluent-export": true,
+          "nehw-f-sludge-water": true,
+          "nehw-f-sludge-export": true,
+          "nehw-f-runoff-greenroof": true,
+          "nehw-f-runoff-roof": true,
+          "nehw-f-runoff-hardscape": true,
+          "nehw-f-runoff-landscape": true,
+          "nehw-f-storm-harbor": true,
+          "nehw-f-COD-in": true,
+          "nehw-f-COD-eff": true,
+          "nehw-f-COD-export": true,
+          "nehw-f-COD-sludge": true,
+          "nehw-f-COD-sludge-export": true,
+          "nehw-f-nitrogen-in": true,
+          "nehw-f-nitrogen-eff": true,
+          "nehw-f-nitrogen-export": true,
+          "nehw-f-nitrogen-sludge": true,
+          "nehw-f-nitrogen-sludge-export": true,
+          "nehw-f-phosphorus-in": true,
+          "nehw-f-phosphorus-eff": true,
+          "nehw-f-phosphorus-export": true,
+          "nehw-f-phosphorus-sludge": true,
+          "nehw-f-phosphorus-sludge-export": true,
+          "nehw-f-power-network": true,
+          "nehw-f-power-grey": true,
+          "nehw-f-power-reuse": true,
+          "nehw-f-power-plant": true,
+          "nehw-f-power-storm": true
+        },
+        "boundarySystemDefinition": {
+          "water": {
+            "flowUnit": "m3/year",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "nehw-r-potable-in",
+        "$sourceId": "nehw-waterworks",
+        "$targetId": "nehw-network",
+        "$relationshipName": "flowsTo",
+        "name": "Purchased drinking water",
+        "system": "water",
+        "flow": {
+          "nehw-f-potable-in": {
+            "quantityName": "Purchased drinking water",
+            "displayName": "Purchased drinking water",
+            "value": 866875.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-potable-homes",
+        "$sourceId": "nehw-network",
+        "$targetId": "nehw-homes",
+        "$relationshipName": "flowsTo",
+        "name": "Drinking water to homes",
+        "system": "water",
+        "flow": {
+          "nehw-f-potable-homes": {
+            "quantityName": "Drinking water to homes",
+            "displayName": "Drinking water to homes",
+            "value": 848625.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-potable-leak",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-network",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Potable network leakage",
+        "displayName": "Potable network leakage",
+        "value": 18250.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-r-grey-capture",
+        "$sourceId": "nehw-homes",
+        "$targetId": "nehw-grey",
+        "$relationshipName": "flowsTo",
+        "name": "Captured shower water",
+        "system": "water",
+        "flow": {
+          "nehw-f-grey-capture": {
+            "quantityName": "Captured shower water",
+            "displayName": "Captured shower water",
+            "value": 273750.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-reuse-product",
+        "$sourceId": "nehw-grey",
+        "$targetId": "nehw-reuse",
+        "$relationshipName": "flowsTo",
+        "name": "Disinfected reuse water",
+        "system": "water",
+        "flow": {
+          "nehw-f-reuse-product": {
+            "quantityName": "Disinfected reuse water",
+            "displayName": "Disinfected reuse water",
+            "value": 260062.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-reuse-toilets",
+        "$sourceId": "nehw-reuse",
+        "$targetId": "nehw-homes",
+        "$relationshipName": "flowsTo",
+        "name": "Reused toilet water",
+        "system": "water",
+        "flow": {
+          "nehw-f-reuse-toilets": {
+            "quantityName": "Reused toilet water",
+            "displayName": "Reused toilet water",
+            "value": 228125.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-reuse-surplus",
+        "$sourceId": "nehw-reuse",
+        "$targetId": "nehw-sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Surplus treated greywater",
+        "system": "water",
+        "flow": {
+          "nehw-f-reuse-surplus": {
+            "quantityName": "Surplus treated greywater",
+            "displayName": "Surplus treated greywater",
+            "value": 31937.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-grey-reject",
+        "$sourceId": "nehw-grey",
+        "$targetId": "nehw-sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Greywater residual water",
+        "system": "water",
+        "flow": {
+          "nehw-f-grey-reject": {
+            "quantityName": "Greywater residual water",
+            "displayName": "Greywater residual water",
+            "value": 13687.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-direct-sewage",
+        "$sourceId": "nehw-homes",
+        "$targetId": "nehw-sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Direct household sewage",
+        "system": "water",
+        "flow": {
+          "nehw-f-direct-sewage": {
+            "quantityName": "Direct household sewage",
+            "displayName": "Direct household sewage",
+            "value": 757375.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-house-consumption",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-homes",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Household water consumed",
+        "displayName": "Household water consumed",
+        "value": 45625.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-r-sewer-in",
+        "$sourceId": "nehw-sewer",
+        "$targetId": "nehw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "District wastewater",
+        "system": "water",
+        "flow": {
+          "nehw-f-sewer-in": {
+            "quantityName": "District wastewater",
+            "displayName": "District wastewater",
+            "value": 803000.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-plant-effluent",
+        "$sourceId": "nehw-plant",
+        "$targetId": "nehw-effluent",
+        "$relationshipName": "flowsTo",
+        "name": "Treated effluent",
+        "system": "water",
+        "flow": {
+          "nehw-f-plant-effluent": {
+            "quantityName": "Treated effluent",
+            "displayName": "Treated effluent",
+            "value": 798985.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-effluent-export",
+        "$sourceId": "nehw-effluent",
+        "$targetId": "nehw-municipal",
+        "$relationshipName": "flowsTo",
+        "name": "Effluent after heat interface",
+        "system": "water",
+        "flow": {
+          "nehw-f-effluent-export": {
+            "quantityName": "Effluent after heat interface",
+            "displayName": "Effluent after heat interface",
+            "value": 798985.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-sludge-water",
+        "$sourceId": "nehw-plant",
+        "$targetId": "nehw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "Sludge carrier water",
+        "system": "water",
+        "flow": {
+          "nehw-f-sludge-water": {
+            "quantityName": "Sludge carrier water",
+            "displayName": "Sludge carrier water",
+            "value": 4015.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-sludge-export",
+        "$sourceId": "nehw-sludge",
+        "$targetId": "nehw-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "Sludge water export",
+        "system": "water",
+        "flow": {
+          "nehw-f-sludge-export": {
+            "quantityName": "Sludge water export",
+            "displayName": "Sludge water export",
+            "value": 4015.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-rain-greenroof",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-greenroof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on green roofs",
+        "displayName": "Rain on green roofs",
+        "value": 210000.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-x-rain-roof",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on roofs",
+        "displayName": "Rain on roofs",
+        "value": 105000.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-x-rain-hardscape",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-hardscape",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on hard surfaces",
+        "displayName": "Rain on hard surfaces",
+        "value": 385000.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-x-rain-landscape",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-landscape",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on landscape",
+        "displayName": "Rain on landscape",
+        "value": 350000.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-x-rain-harbor",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-harbor",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on harbor",
+        "displayName": "Rain on harbor",
+        "value": 350000.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-x-roof-et",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-greenroof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Green roof evapotranspiration",
+        "displayName": "Green roof evapotranspiration",
+        "value": 126000.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-x-land-et",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-landscape",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Landscape evapotranspiration",
+        "displayName": "Landscape evapotranspiration",
+        "value": 210000.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-r-runoff-greenroof",
+        "$sourceId": "nehw-greenroof",
+        "$targetId": "nehw-storm",
+        "$relationshipName": "flowsTo",
+        "name": "Green roof runoff",
+        "system": "water",
+        "flow": {
+          "nehw-f-runoff-greenroof": {
+            "quantityName": "Green roof runoff",
+            "displayName": "Green roof runoff",
+            "value": 84000.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-runoff-roof",
+        "$sourceId": "nehw-roof",
+        "$targetId": "nehw-storm",
+        "$relationshipName": "flowsTo",
+        "name": "Roof runoff",
+        "system": "water",
+        "flow": {
+          "nehw-f-runoff-roof": {
+            "quantityName": "Roof runoff",
+            "displayName": "Roof runoff",
+            "value": 105000.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-runoff-hardscape",
+        "$sourceId": "nehw-hardscape",
+        "$targetId": "nehw-storm",
+        "$relationshipName": "flowsTo",
+        "name": "Hard surface runoff",
+        "system": "water",
+        "flow": {
+          "nehw-f-runoff-hardscape": {
+            "quantityName": "Hard surface runoff",
+            "displayName": "Hard surface runoff",
+            "value": 385000.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-runoff-landscape",
+        "$sourceId": "nehw-landscape",
+        "$targetId": "nehw-storm",
+        "$relationshipName": "flowsTo",
+        "name": "Landscape runoff",
+        "system": "water",
+        "flow": {
+          "nehw-f-runoff-landscape": {
+            "quantityName": "Landscape runoff",
+            "displayName": "Landscape runoff",
+            "value": 140000.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-storm-et",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-storm",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Basin evapotranspiration",
+        "displayName": "Basin evapotranspiration",
+        "value": 71400.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehw-r-storm-harbor",
+        "$sourceId": "nehw-storm",
+        "$targetId": "nehw-harbor",
+        "$relationshipName": "flowsTo",
+        "name": "Treated stormwater return",
+        "system": "water",
+        "flow": {
+          "nehw-f-storm-harbor": {
+            "quantityName": "Treated stormwater return",
+            "displayName": "Treated stormwater return",
+            "value": 642600.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-load-COD",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-sewer",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "COD",
+        "quantityName": "COD domestic load",
+        "displayName": "COD domestic load",
+        "value": 912500.0,
+        "unit": "kg_O2eq/year"
+      },
+      {
+        "$relationshipId": "nehw-r-COD-in",
+        "$sourceId": "nehw-sewer",
+        "$targetId": "nehw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "COD to treatment",
+        "system": "COD",
+        "flow": {
+          "nehw-f-COD-in": {
+            "quantityName": "COD to treatment",
+            "displayName": "COD to treatment",
+            "value": 912500.0,
+            "unit": "kg_O2eq/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-COD-eff",
+        "$sourceId": "nehw-plant",
+        "$targetId": "nehw-effluent",
+        "$relationshipName": "flowsTo",
+        "name": "COD in effluent",
+        "system": "COD",
+        "flow": {
+          "nehw-f-COD-eff": {
+            "quantityName": "COD in effluent",
+            "displayName": "COD in effluent",
+            "value": 91250.0,
+            "unit": "kg_O2eq/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-COD-export",
+        "$sourceId": "nehw-effluent",
+        "$targetId": "nehw-municipal",
+        "$relationshipName": "flowsTo",
+        "name": "COD sewer export",
+        "system": "COD",
+        "flow": {
+          "nehw-f-COD-export": {
+            "quantityName": "COD sewer export",
+            "displayName": "COD sewer export",
+            "value": 91250.0,
+            "unit": "kg_O2eq/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-COD-sludge",
+        "$sourceId": "nehw-plant",
+        "$targetId": "nehw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "COD in sludge",
+        "system": "COD",
+        "flow": {
+          "nehw-f-COD-sludge": {
+            "quantityName": "COD in sludge",
+            "displayName": "COD in sludge",
+            "value": 91250.0,
+            "unit": "kg_O2eq/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-COD-sludge-export",
+        "$sourceId": "nehw-sludge",
+        "$targetId": "nehw-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "COD sludge export",
+        "system": "COD",
+        "flow": {
+          "nehw-f-COD-sludge-export": {
+            "quantityName": "COD sludge export",
+            "displayName": "COD sludge export",
+            "value": 91250.0,
+            "unit": "kg_O2eq/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-load-nitrogen",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-sewer",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "nitrogen",
+        "quantityName": "Nitrogen domestic load",
+        "displayName": "Nitrogen domestic load",
+        "value": 109500.0,
+        "unit": "kg_N/year"
+      },
+      {
+        "$relationshipId": "nehw-r-nitrogen-in",
+        "$sourceId": "nehw-sewer",
+        "$targetId": "nehw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen to treatment",
+        "system": "nitrogen",
+        "flow": {
+          "nehw-f-nitrogen-in": {
+            "quantityName": "Nitrogen to treatment",
+            "displayName": "Nitrogen to treatment",
+            "value": 109500.0,
+            "unit": "kg_N/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-nitrogen-eff",
+        "$sourceId": "nehw-plant",
+        "$targetId": "nehw-effluent",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in effluent",
+        "system": "nitrogen",
+        "flow": {
+          "nehw-f-nitrogen-eff": {
+            "quantityName": "Nitrogen in effluent",
+            "displayName": "Nitrogen in effluent",
+            "value": 21900.0,
+            "unit": "kg_N/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-nitrogen-export",
+        "$sourceId": "nehw-effluent",
+        "$targetId": "nehw-municipal",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen sewer export",
+        "system": "nitrogen",
+        "flow": {
+          "nehw-f-nitrogen-export": {
+            "quantityName": "Nitrogen sewer export",
+            "displayName": "Nitrogen sewer export",
+            "value": 21900.0,
+            "unit": "kg_N/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-nitrogen-sludge",
+        "$sourceId": "nehw-plant",
+        "$targetId": "nehw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen in sludge",
+        "system": "nitrogen",
+        "flow": {
+          "nehw-f-nitrogen-sludge": {
+            "quantityName": "Nitrogen in sludge",
+            "displayName": "Nitrogen in sludge",
+            "value": 16425.0,
+            "unit": "kg_N/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-nitrogen-sludge-export",
+        "$sourceId": "nehw-sludge",
+        "$targetId": "nehw-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "Nitrogen sludge export",
+        "system": "nitrogen",
+        "flow": {
+          "nehw-f-nitrogen-sludge-export": {
+            "quantityName": "Nitrogen sludge export",
+            "displayName": "Nitrogen sludge export",
+            "value": 16425.0,
+            "unit": "kg_N/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-nitrogen-gas",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "nitrogen",
+        "quantityName": "Nitrogen gas release",
+        "displayName": "Nitrogen gas release",
+        "value": 71175.0,
+        "unit": "kg_N/year"
+      },
+      {
+        "$relationshipId": "nehw-x-load-phosphorus",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-sewer",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "phosphorus",
+        "quantityName": "Phosphorus domestic load",
+        "displayName": "Phosphorus domestic load",
+        "value": 16425.0,
+        "unit": "kg_P/year"
+      },
+      {
+        "$relationshipId": "nehw-r-phosphorus-in",
+        "$sourceId": "nehw-sewer",
+        "$targetId": "nehw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "Phosphorus to treatment",
+        "system": "phosphorus",
+        "flow": {
+          "nehw-f-phosphorus-in": {
+            "quantityName": "Phosphorus to treatment",
+            "displayName": "Phosphorus to treatment",
+            "value": 16425.0,
+            "unit": "kg_P/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-phosphorus-eff",
+        "$sourceId": "nehw-plant",
+        "$targetId": "nehw-effluent",
+        "$relationshipName": "flowsTo",
+        "name": "Phosphorus in effluent",
+        "system": "phosphorus",
+        "flow": {
+          "nehw-f-phosphorus-eff": {
+            "quantityName": "Phosphorus in effluent",
+            "displayName": "Phosphorus in effluent",
+            "value": 1642.5,
+            "unit": "kg_P/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-phosphorus-export",
+        "$sourceId": "nehw-effluent",
+        "$targetId": "nehw-municipal",
+        "$relationshipName": "flowsTo",
+        "name": "Phosphorus sewer export",
+        "system": "phosphorus",
+        "flow": {
+          "nehw-f-phosphorus-export": {
+            "quantityName": "Phosphorus sewer export",
+            "displayName": "Phosphorus sewer export",
+            "value": 1642.5,
+            "unit": "kg_P/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-phosphorus-sludge",
+        "$sourceId": "nehw-plant",
+        "$targetId": "nehw-sludge",
+        "$relationshipName": "flowsTo",
+        "name": "Phosphorus in sludge",
+        "system": "phosphorus",
+        "flow": {
+          "nehw-f-phosphorus-sludge": {
+            "quantityName": "Phosphorus in sludge",
+            "displayName": "Phosphorus in sludge",
+            "value": 14782.5,
+            "unit": "kg_P/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-phosphorus-sludge-export",
+        "$sourceId": "nehw-sludge",
+        "$targetId": "nehw-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "Phosphorus sludge export",
+        "system": "phosphorus",
+        "flow": {
+          "nehw-f-phosphorus-sludge-export": {
+            "quantityName": "Phosphorus sludge export",
+            "displayName": "Phosphorus sludge export",
+            "value": 14782.5,
+            "unit": "kg_P/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-r-power-network",
+        "$sourceId": "nehw-grid",
+        "$targetId": "nehw-network",
+        "$relationshipName": "flowsTo",
+        "name": "Potable network power",
+        "system": "energy",
+        "flow": {
+          "nehw-f-power-network": {
+            "quantityName": "Potable network power",
+            "displayName": "Potable network power",
+            "value": 130.03125,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-power-release-network",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-network",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Potable motor heat",
+        "displayName": "Potable motor heat",
+        "value": 130.03125,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehw-r-power-grey",
+        "$sourceId": "nehw-grid",
+        "$targetId": "nehw-grey",
+        "$relationshipName": "flowsTo",
+        "name": "Greywater treatment power",
+        "system": "energy",
+        "flow": {
+          "nehw-f-power-grey": {
+            "quantityName": "Greywater treatment power",
+            "displayName": "Greywater treatment power",
+            "value": 164.25,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-power-release-grey",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-grey",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Greywater process heat",
+        "displayName": "Greywater process heat",
+        "value": 164.25,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehw-r-power-reuse",
+        "$sourceId": "nehw-grid",
+        "$targetId": "nehw-reuse",
+        "$relationshipName": "flowsTo",
+        "name": "Reuse pumping power",
+        "system": "energy",
+        "flow": {
+          "nehw-f-power-reuse": {
+            "quantityName": "Reuse pumping power",
+            "displayName": "Reuse pumping power",
+            "value": 34.21875,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-power-release-reuse",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-reuse",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reuse motor heat",
+        "displayName": "Reuse motor heat",
+        "value": 34.21875,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehw-r-power-plant",
+        "$sourceId": "nehw-grid",
+        "$targetId": "nehw-plant",
+        "$relationshipName": "flowsTo",
+        "name": "Wastewater treatment power",
+        "system": "energy",
+        "flow": {
+          "nehw-f-power-plant": {
+            "quantityName": "Wastewater treatment power",
+            "displayName": "Wastewater treatment power",
+            "value": 521.95,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-power-release-plant",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Treatment process heat",
+        "displayName": "Treatment process heat",
+        "value": 521.95,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehw-r-power-storm",
+        "$sourceId": "nehw-grid",
+        "$targetId": "nehw-storm",
+        "$relationshipName": "flowsTo",
+        "name": "Stormwater service power",
+        "system": "energy",
+        "flow": {
+          "nehw-f-power-storm": {
+            "quantityName": "Stormwater service power",
+            "displayName": "Stormwater service power",
+            "value": 21.42,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehw-x-power-release-storm",
+        "$sourceId": "nehw-boundary",
+        "$targetId": "nehw-storm",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Stormwater motor heat",
+        "displayName": "Stormwater motor heat",
+        "value": 21.42,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehw-contains-effluent",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-effluent",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-greenroof",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-greenroof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-grey",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-grey",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-harbor",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-harbor",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-hardscape",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-hardscape",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-homes",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-homes",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-landscape",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-landscape",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-network",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-network",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-plant",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-plant",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-reuse",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-reuse",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-roof",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-roof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-sewer",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-sewer",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-sludge",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-sludge",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-contains-storm",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-storm",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehw-site-boundary",
+        "$sourceId": "nehw-site",
+        "$targetId": "nehw-boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}
