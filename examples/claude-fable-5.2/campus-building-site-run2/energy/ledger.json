@@ -1,0 +1,713 @@
+{
+  "design": "Campus building site (run 2) - energy system",
+  "idPrefix": "cbs2e",
+  "boundary": "cbs2e-boundary",
+  "spaceExtent": "0.5 ha (5,000 m2) campus site with one 3-storey, 3,400 m2 GFA building; humid subtropical (Cfa) climate; analysis boundary = site property line",
+  "period": "One typical operating year (year 1 of operation), 8,760 h",
+  "requestedSystems": {
+    "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "systemUnits": {},
+  "twins": [
+    {
+      "id": "cbs2e-site",
+      "role": "process",
+      "name": "Campus building site, 0.5 ha",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": "Site container twin; linked to the boundary with boundedBy. Carries no stocks or flows."
+    },
+    {
+      "id": "cbs2e-bldg",
+      "role": "output",
+      "name": "Campus building, 3 storeys, 3,400 m2 GFA (conditioned zones, lighting, plug loads, fans)",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2e-pvroof",
+      "role": "input",
+      "name": "Roof photovoltaic array, 700 m2 modules, 154 kWp, east-west 10 deg, with string inverters",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2e-pvcan",
+      "role": "input",
+      "name": "Parking and bike-court PV canopy, 300 m2 modules, 66 kWp, with string inverter",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2e-msb",
+      "role": "process",
+      "name": "Main low-voltage switchboard with energy management system and revenue meter",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2e-batt",
+      "role": "process",
+      "name": "Lithium iron phosphate battery, 200 kWh / 100 kW, outdoor enclosure",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2e-hp",
+      "role": "process",
+      "name": "Rooftop air-source heat pump plant (heat-recovery VRF with dedicated outdoor-air unit and energy recovery)",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2e-dhw",
+      "role": "process",
+      "name": "Heat pump water heater with 600 L storage tank",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2e-evc",
+      "role": "output",
+      "name": "Electric vehicle and e-bike charging bays (8 ports, 7 kW) under the PV canopy",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2e-slight",
+      "role": "output",
+      "name": "Exterior LED site lighting, dark-sky compliant",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2e-grid",
+      "role": "output",
+      "name": "Utility distribution grid (net-metered interconnection)",
+      "system": "energy",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": "Off-site. Receives net export; supplies import when PV and battery cannot cover load."
+    }
+  ],
+  "stocks": [
+    {
+      "id": "cbs2e-s-batt-energy",
+      "asset": "cbs2e-batt",
+      "system": "energy",
+      "quantityName": "Electrical energy stored in battery",
+      "opening": 0.09000000000000001,
+      "closing": 0.0,
+      "unit": "MWh",
+      "capacity": "0.200 MWh nameplate, 0.180 MWh usable, 0.100 MW",
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Hourly simulation; starts at 50 % of usable capacity."
+    },
+    {
+      "id": "cbs2e-s-dhw-heat",
+      "asset": "cbs2e-dhw",
+      "system": "energy",
+      "quantityName": "Heat stored in hot-water tank above mains temperature",
+      "opening": 0.027906666666666666,
+      "closing": 0.027906666666666666,
+      "unit": "MWh",
+      "capacity": "600 L",
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "600 L x 4.186 kJ/kg/K x 40 K; assumed same state at start and end of year."
+    }
+  ],
+  "flows": [
+    {
+      "id": "cbs2e-f-pvroof-ac",
+      "source": "cbs2e-pvroof",
+      "target": "cbs2e-msb",
+      "system": "energy",
+      "quantityName": "AC electricity from roof PV array",
+      "value": 183.73739999999998,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "calculated",
+      "basis": "incident x module efficiency 0.22 x performance ratio 0.82",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-pvcan-ac",
+      "source": "cbs2e-pvcan",
+      "target": "cbs2e-msb",
+      "system": "energy",
+      "quantityName": "AC electricity from PV canopy",
+      "value": 85.239,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "calculated",
+      "basis": "incident x 0.22 x 0.82",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-batt-charge",
+      "source": "cbs2e-msb",
+      "target": "cbs2e-batt",
+      "system": "energy",
+      "quantityName": "Electricity to battery charging",
+      "value": 54.0831036618825,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "hourly simulation (synthetic profiles)",
+      "basis": "surplus PV, power and capacity limited",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-batt-discharge",
+      "source": "cbs2e-batt",
+      "target": "cbs2e-msb",
+      "system": "energy",
+      "quantityName": "Electricity from battery discharge",
+      "value": 48.89550105485022,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "hourly simulation (synthetic profiles)",
+      "basis": "deficit hours",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-grid-import",
+      "source": "cbs2e-grid",
+      "target": "cbs2e-msb",
+      "system": "energy",
+      "quantityName": "Electricity imported from utility grid",
+      "value": 12.632303189976616,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "hourly simulation (synthetic profiles)",
+      "basis": "hours when PV + battery < load",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2e-f-grid-export",
+      "source": "cbs2e-msb",
+      "target": "cbs2e-grid",
+      "system": "energy",
+      "quantityName": "Electricity exported to utility grid",
+      "value": 81.00284300718549,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "hourly simulation (synthetic profiles)",
+      "basis": "hours when PV > load + battery charging",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2e-f-elec-direct",
+      "source": "cbs2e-msb",
+      "target": "cbs2e-bldg",
+      "system": "energy",
+      "quantityName": "Electricity for lighting, plug and IT loads, fans, pumps and lifts",
+      "value": 110.0,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "assumption",
+      "basis": "lighting 24 + plug/IT 56 + fans/pumps 22 + lifts/misc 8",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-elec-hp",
+      "source": "cbs2e-msb",
+      "target": "cbs2e-hp",
+      "system": "energy",
+      "quantityName": "Electricity to heat pump plant (cooling and heating)",
+      "value": 53.03030303030303,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "calculated",
+      "basis": "180/4.4 + 40/3.3",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-elec-dhw",
+      "source": "cbs2e-msb",
+      "target": "cbs2e-dhw",
+      "system": "energy",
+      "quantityName": "Electricity to heat pump water heater",
+      "value": 8.0,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "calculated",
+      "basis": "24/3.0",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-elec-ev",
+      "source": "cbs2e-msb",
+      "target": "cbs2e-evc",
+      "system": "energy",
+      "quantityName": "Electricity to EV and e-bike chargers",
+      "value": 18.0,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "assumption",
+      "basis": "8 ports; about 100,000 vehicle-km/yr at 0.18 kWh/km",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-elec-slight",
+      "source": "cbs2e-msb",
+      "target": "cbs2e-slight",
+      "system": "energy",
+      "quantityName": "Electricity to exterior lighting",
+      "value": 3.5,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "assumption",
+      "basis": "0.8 kW x 4,380 h",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-heat-extracted",
+      "source": "cbs2e-bldg",
+      "target": "cbs2e-hp",
+      "system": "energy",
+      "quantityName": "Heat extracted from building zones by cooling",
+      "value": 180.0,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "assumption",
+      "basis": "sensible + latent cooling load 53 kWh/m2/yr",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-heat-delivered",
+      "source": "cbs2e-hp",
+      "target": "cbs2e-bldg",
+      "system": "energy",
+      "quantityName": "Space heating delivered to building zones",
+      "value": 40.0,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "assumption",
+      "basis": "11.8 kWh/m2/yr",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2e-f-dhw-heat",
+      "source": "cbs2e-dhw",
+      "target": "cbs2e-bldg",
+      "system": "energy",
+      "quantityName": "Domestic hot water heat delivered to fixtures",
+      "value": 24.0,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (year 1 of operation), 8,760 h",
+      "evidenceClass": "assumption",
+      "basis": "7.1 kWh/m2/yr",
+      "crossesBoundary": false
+    }
+  ],
+  "boundaryExchanges": [
+    {
+      "id": "cbs2e-x-sun-roof",
+      "asset": "cbs2e-pvroof",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Solar irradiation incident on roof modules",
+      "value": 1018.5,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "GHI 1,500 kWh/m2/yr x 0.97 x 700 m2"
+    },
+    {
+      "id": "cbs2e-x-pvroof-loss",
+      "asset": "cbs2e-pvroof",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Reflected light and heat rejected by roof array and inverters",
+      "value": 834.7626,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "incident - AC output"
+    },
+    {
+      "id": "cbs2e-x-sun-can",
+      "asset": "cbs2e-pvcan",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Solar irradiation incident on canopy modules",
+      "value": 472.5,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "GHI 1,500 x 1.05 x 300 m2"
+    },
+    {
+      "id": "cbs2e-x-pvcan-loss",
+      "asset": "cbs2e-pvcan",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Reflected light and heat rejected by canopy array and inverter",
+      "value": 387.26099999999997,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "incident - AC output"
+    },
+    {
+      "id": "cbs2e-x-batt-loss",
+      "asset": "cbs2e-batt",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Battery conversion heat loss",
+      "value": 5.277602607032275,
+      "unit": "MWh/year",
+      "evidenceClass": "hourly simulation (synthetic profiles)",
+      "basis": "charge - discharge - stock change (95 %/95 %)"
+    },
+    {
+      "id": "cbs2e-x-dist-loss",
+      "asset": "cbs2e-msb",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Distribution, switchgear and cable heat loss",
+      "value": 2.887954545454545,
+      "unit": "MWh/year",
+      "evidenceClass": "assumption",
+      "basis": "1.5 % of delivered end use"
+    },
+    {
+      "id": "cbs2e-x-hp-ambient-in",
+      "asset": "cbs2e-hp",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Ambient heat absorbed by heat pump outdoor units in heating mode",
+      "value": 27.87878787878788,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "heating - electricity"
+    },
+    {
+      "id": "cbs2e-x-hp-reject",
+      "asset": "cbs2e-hp",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Heat rejected to outdoor air in cooling mode",
+      "value": 220.9090909090909,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "cooling load + compressor electricity"
+    },
+    {
+      "id": "cbs2e-x-dhw-ambient-in",
+      "asset": "cbs2e-dhw",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Ambient heat absorbed by heat pump water heater",
+      "value": 16.0,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "DHW heat - electricity"
+    },
+    {
+      "id": "cbs2e-x-gains",
+      "asset": "cbs2e-bldg",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Net solar, occupant and outdoor-air heat gains to building zones",
+      "value": 103.0,
+      "unit": "MWh/year",
+      "evidenceClass": "closure",
+      "basis": "Closure term of the zone heat balance; not independently simulated"
+    },
+    {
+      "id": "cbs2e-x-env-loss",
+      "asset": "cbs2e-bldg",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Envelope and ventilation heat loss plus hot-water drain heat",
+      "value": 97.0,
+      "unit": "MWh/year",
+      "evidenceClass": "assumption",
+      "basis": "Assumed = heating + DHW heat + 30 % of internal electrical gains; not independently simulated"
+    },
+    {
+      "id": "cbs2e-x-ev-out",
+      "asset": "cbs2e-evc",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Energy leaving the site in vehicle batteries (incl. charger heat)",
+      "value": 18.0,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "= charger electricity"
+    },
+    {
+      "id": "cbs2e-x-slight-out",
+      "asset": "cbs2e-slight",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Light and heat emitted by exterior luminaires",
+      "value": 3.5,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "= electricity"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "cbs2e-u-bldg-thermal-mass",
+      "asset": "cbs2e-bldg",
+      "direction": "stock",
+      "system": "energy",
+      "quantity": "Heat stored in building thermal mass (opening and closing level)",
+      "unit": "MWh",
+      "reason": "No dynamic thermal simulation was run; annual change assumed zero and the stock is left out of the graph.",
+      "affectedCheck": "Building zone heat balance closes only through the labelled closure term"
+    },
+    {
+      "id": "cbs2e-u-embodied-ops",
+      "asset": "cbs2e-pvroof",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Embodied energy of PV, battery and plant replacements",
+      "unit": "MWh/year",
+      "reason": "Outside the operational-energy boundary of this single-system run; not estimated here.",
+      "affectedCheck": "none of the operational balances"
+    }
+  ],
+  "schemaLimitations": [
+    "Stock and flow records have no field for capacity, timing or evidence class; these are kept in ledger.json keyed by stock, flow or exchange ID.",
+    "Electricity and heat share the system name 'energy' and the unit MWh/year so that heat-pump conversion balances; the ledger quantityName distinguishes electricity from heat."
+  ],
+  "assetBalances": [
+    {
+      "twin": "cbs2e-bldg",
+      "name": "Campus building",
+      "system": "energy",
+      "inflow": 277.0,
+      "outflow": 277.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2e-pvroof",
+      "name": "Roof PV array",
+      "system": "energy",
+      "inflow": 1018.5,
+      "outflow": 1018.5,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2e-pvcan",
+      "name": "PV canopy",
+      "system": "energy",
+      "inflow": 472.5,
+      "outflow": 472.5,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2e-msb",
+      "name": "Main switchboard",
+      "system": "energy",
+      "inflow": 330.5042,
+      "outflow": 330.5042,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2e-batt",
+      "name": "Battery",
+      "system": "energy",
+      "inflow": 54.0831,
+      "outflow": 54.1731,
+      "stockChange": -0.09,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2e-hp",
+      "name": "Air-source heat pump plant",
+      "system": "energy",
+      "inflow": 260.9091,
+      "outflow": 260.9091,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2e-dhw",
+      "name": "Heat pump water heater",
+      "system": "energy",
+      "inflow": 24.0,
+      "outflow": 24.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2e-evc",
+      "name": "EV charging bays",
+      "system": "energy",
+      "inflow": 18.0,
+      "outflow": 18.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2e-slight",
+      "name": "Site lighting",
+      "system": "energy",
+      "inflow": 3.5,
+      "outflow": 3.5,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    }
+  ],
+  "boundaryBalances": [
+    {
+      "system": "energy",
+      "inflowAcrossBoundary": 1650.5111,
+      "outflowAcrossBoundary": 1650.6011,
+      "onSiteStockChange": -0.09,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    }
+  ],
+  "kpis": {
+    "generation_to_use_ratio_year1": 1.3408202519852113,
+    "target": 1.05,
+    "ratio_year25": 1.1978492632216706,
+    "ratio_low_sun_year": 1.2067382267866902,
+    "ratio_low_sun_and_year25": 1.0780643368995035,
+    "self_sufficiency": 0.9357885881662241,
+    "self_consumption": 0.698847768773841,
+    "roof_modules_share_of_usable_roof": 0.8115942028985508,
+    "critical_load_autonomy_h": 14.25,
+    "required_generation_MWh": 210.63615319193067
+  },
+  "localStructuralChecks": [
+    {
+      "check": "twin IDs unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship IDs unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every twin references a bundled model ID",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship endpoints exist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship names declared in model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stock IDs and flow IDs unique across graph",
+      "passed": true,
+      "detail": "2 stocks, 14 flows"
+    },
+    {
+      "check": "map entries have exactly the declared fields",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all numeric values finite doubles, flows/exchanges nonnegative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "displayName labels <= 30 characters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary stockIds reference existing stocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary flowIds reference existing flows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "one boundarySystemDefinition entry per requested system",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "exactly one boundedBy link from the site twin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "containment is a tree (single parent, no cycles)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stocks/flows attached to assets, none on the site container",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every unit matches its system's declared flow/stock unit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger flow values equal graph flow values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger stock values equal graph stock values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every on-site asset balance closes (in - out - stock change = 0)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary balance closes for every system",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "validationScope": "Checks were run locally in Python (JSON structure, IDs, units, ledger agreement, balances). Not run: the official DTDL parser and an actual import into an Azure Digital Twins instance."
+}

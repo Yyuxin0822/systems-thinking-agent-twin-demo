@@ -1,0 +1,922 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "cbs2e-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "0.5 ha (5,000 m2) campus site with one 3-storey, 3,400 m2 GFA building; humid subtropical (Cfa) climate; analysis boundary = site property line",
+        "period": "One typical operating year (year 1 of operation), 8,760 h",
+        "isEnvironment": true,
+        "stockIds": {
+          "cbs2e-s-batt-energy": true,
+          "cbs2e-s-dhw-heat": true
+        },
+        "flowIds": {
+          "cbs2e-f-pvroof-ac": true,
+          "cbs2e-f-pvcan-ac": true,
+          "cbs2e-f-batt-charge": true,
+          "cbs2e-f-batt-discharge": true,
+          "cbs2e-f-grid-import": true,
+          "cbs2e-f-grid-export": true,
+          "cbs2e-f-elec-direct": true,
+          "cbs2e-f-elec-hp": true,
+          "cbs2e-f-elec-dhw": true,
+          "cbs2e-f-elec-ev": true,
+          "cbs2e-f-elec-slight": true,
+          "cbs2e-f-heat-extracted": true,
+          "cbs2e-f-heat-delivered": true,
+          "cbs2e-f-dhw-heat": true
+        },
+        "boundarySystemDefinition": {
+          "energy": {
+            "flowUnit": "MWh/year",
+            "stockUnit": "MWh",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2e-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus building site, 0.5 ha",
+        "displayName": "Campus site",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2e-bldg",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Campus building, 3 storeys, 3,400 m2 GFA (conditioned zones, lighting, plug loads, fans)",
+        "displayName": "Campus building",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2e-pvroof",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Roof photovoltaic array, 700 m2 modules, 154 kWp, east-west 10 deg, with string inverters",
+        "displayName": "Roof PV array",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2e-pvcan",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Parking and bike-court PV canopy, 300 m2 modules, 66 kWp, with string inverter",
+        "displayName": "PV canopy",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2e-msb",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Main low-voltage switchboard with energy management system and revenue meter",
+        "displayName": "Main switchboard",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2e-batt",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Lithium iron phosphate battery, 200 kWh / 100 kW, outdoor enclosure",
+        "displayName": "Battery",
+        "system": "energy",
+        "stock": {
+          "cbs2e-s-batt-energy": {
+            "quantityName": "Electrical energy stored in battery",
+            "displayName": "Battery charge",
+            "opening": 0.09000000000000001,
+            "closing": 0.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2e-hp",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Rooftop air-source heat pump plant (heat-recovery VRF with dedicated outdoor-air unit and energy recovery)",
+        "displayName": "Air-source heat pump plant",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2e-dhw",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Heat pump water heater with 600 L storage tank",
+        "displayName": "Heat pump water heater",
+        "system": "energy",
+        "stock": {
+          "cbs2e-s-dhw-heat": {
+            "quantityName": "Heat stored in hot-water tank above mains temperature",
+            "displayName": "Hot-water tank heat",
+            "opening": 0.027906666666666666,
+            "closing": 0.027906666666666666,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2e-evc",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Electric vehicle and e-bike charging bays (8 ports, 7 kW) under the PV canopy",
+        "displayName": "EV charging bays",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2e-slight",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Exterior LED site lighting, dark-sky compliant",
+        "displayName": "Site lighting",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2e-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Utility distribution grid (net-metered interconnection)",
+        "displayName": "Utility grid",
+        "system": "energy"
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "cbs2e-r-boundedby-site",
+        "$sourceId": "cbs2e-site",
+        "$targetId": "cbs2e-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "cbs2e-r-contains-bldg",
+        "$sourceId": "cbs2e-site",
+        "$targetId": "cbs2e-bldg",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2e-r-contains-pvroof",
+        "$sourceId": "cbs2e-bldg",
+        "$targetId": "cbs2e-pvroof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2e-r-contains-pvcan",
+        "$sourceId": "cbs2e-site",
+        "$targetId": "cbs2e-pvcan",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2e-r-contains-msb",
+        "$sourceId": "cbs2e-bldg",
+        "$targetId": "cbs2e-msb",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2e-r-contains-batt",
+        "$sourceId": "cbs2e-site",
+        "$targetId": "cbs2e-batt",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2e-r-contains-hp",
+        "$sourceId": "cbs2e-bldg",
+        "$targetId": "cbs2e-hp",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2e-r-contains-dhw",
+        "$sourceId": "cbs2e-bldg",
+        "$targetId": "cbs2e-dhw",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2e-r-contains-evc",
+        "$sourceId": "cbs2e-site",
+        "$targetId": "cbs2e-evc",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2e-r-contains-slight",
+        "$sourceId": "cbs2e-site",
+        "$targetId": "cbs2e-slight",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-pvroof-msb-energy",
+        "$sourceId": "cbs2e-pvroof",
+        "$targetId": "cbs2e-msb",
+        "$relationshipName": "flowsTo",
+        "name": "Roof PV array to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-pvroof-ac": {
+            "quantityName": "AC electricity from roof PV array",
+            "displayName": "Roof PV electricity",
+            "value": 183.73739999999998,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-pvcan-msb-energy",
+        "$sourceId": "cbs2e-pvcan",
+        "$targetId": "cbs2e-msb",
+        "$relationshipName": "flowsTo",
+        "name": "PV canopy to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-pvcan-ac": {
+            "quantityName": "AC electricity from PV canopy",
+            "displayName": "Canopy PV electricity",
+            "value": 85.239,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-msb-batt-energy",
+        "$sourceId": "cbs2e-msb",
+        "$targetId": "cbs2e-batt",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Battery (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-batt-charge": {
+            "quantityName": "Electricity to battery charging",
+            "displayName": "Battery charging",
+            "value": 54.0831036618825,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-batt-msb-energy",
+        "$sourceId": "cbs2e-batt",
+        "$targetId": "cbs2e-msb",
+        "$relationshipName": "flowsTo",
+        "name": "Battery to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-batt-discharge": {
+            "quantityName": "Electricity from battery discharge",
+            "displayName": "Battery discharge",
+            "value": 48.89550105485022,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-grid-msb-energy",
+        "$sourceId": "cbs2e-grid",
+        "$targetId": "cbs2e-msb",
+        "$relationshipName": "flowsTo",
+        "name": "Utility grid to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-grid-import": {
+            "quantityName": "Electricity imported from utility grid",
+            "displayName": "Grid import",
+            "value": 12.632303189976616,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-msb-grid-energy",
+        "$sourceId": "cbs2e-msb",
+        "$targetId": "cbs2e-grid",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Utility grid (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-grid-export": {
+            "quantityName": "Electricity exported to utility grid",
+            "displayName": "Grid export",
+            "value": 81.00284300718549,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-msb-bldg-energy",
+        "$sourceId": "cbs2e-msb",
+        "$targetId": "cbs2e-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Campus building (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-elec-direct": {
+            "quantityName": "Electricity for lighting, plug and IT loads, fans, pumps and lifts",
+            "displayName": "Building direct electricity",
+            "value": 110.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-msb-hp-energy",
+        "$sourceId": "cbs2e-msb",
+        "$targetId": "cbs2e-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Air-source heat pump plant (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-elec-hp": {
+            "quantityName": "Electricity to heat pump plant (cooling and heating)",
+            "displayName": "Heat pump electricity",
+            "value": 53.03030303030303,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-msb-dhw-energy",
+        "$sourceId": "cbs2e-msb",
+        "$targetId": "cbs2e-dhw",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Heat pump water heater (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-elec-dhw": {
+            "quantityName": "Electricity to heat pump water heater",
+            "displayName": "Water heater electricity",
+            "value": 8.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-msb-evc-energy",
+        "$sourceId": "cbs2e-msb",
+        "$targetId": "cbs2e-evc",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to EV charging bays (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-elec-ev": {
+            "quantityName": "Electricity to EV and e-bike chargers",
+            "displayName": "EV charging electricity",
+            "value": 18.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-msb-slight-energy",
+        "$sourceId": "cbs2e-msb",
+        "$targetId": "cbs2e-slight",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Site lighting (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-elec-slight": {
+            "quantityName": "Electricity to exterior lighting",
+            "displayName": "Site lighting electricity",
+            "value": 3.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-bldg-hp-energy",
+        "$sourceId": "cbs2e-bldg",
+        "$targetId": "cbs2e-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building to Air-source heat pump plant (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-heat-extracted": {
+            "quantityName": "Heat extracted from building zones by cooling",
+            "displayName": "Heat removed by cooling",
+            "value": 180.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-hp-bldg-energy",
+        "$sourceId": "cbs2e-hp",
+        "$targetId": "cbs2e-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Air-source heat pump plant to Campus building (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-heat-delivered": {
+            "quantityName": "Space heating delivered to building zones",
+            "displayName": "Space heating delivered",
+            "value": 40.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-r-flow-dhw-bldg-energy",
+        "$sourceId": "cbs2e-dhw",
+        "$targetId": "cbs2e-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Heat pump water heater to Campus building (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2e-f-dhw-heat": {
+            "quantityName": "Domestic hot water heat delivered to fixtures",
+            "displayName": "Hot water heat delivered",
+            "value": 24.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2e-x-sun-roof",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-pvroof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar irradiation incident on roof modules",
+        "displayName": "Sunlight on roof modules",
+        "value": 1018.5,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-pvroof-loss",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-pvroof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reflected light and heat rejected by roof array and inverters",
+        "displayName": "Roof PV heat and reflection",
+        "value": 834.7626,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-sun-can",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-pvcan",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar irradiation incident on canopy modules",
+        "displayName": "Sunlight on canopy modules",
+        "value": 472.5,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-pvcan-loss",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-pvcan",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reflected light and heat rejected by canopy array and inverter",
+        "displayName": "Canopy PV heat and reflection",
+        "value": 387.26099999999997,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-batt-loss",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-batt",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Battery conversion heat loss",
+        "displayName": "Battery heat loss",
+        "value": 5.277602607032275,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-dist-loss",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-msb",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Distribution, switchgear and cable heat loss",
+        "displayName": "Distribution heat loss",
+        "value": 2.887954545454545,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-hp-ambient-in",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-hp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Ambient heat absorbed by heat pump outdoor units in heating mode",
+        "displayName": "Ambient heat to heat pump",
+        "value": 27.87878787878788,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-hp-reject",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-hp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Heat rejected to outdoor air in cooling mode",
+        "displayName": "Heat rejected by cooling",
+        "value": 220.9090909090909,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-dhw-ambient-in",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-dhw",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Ambient heat absorbed by heat pump water heater",
+        "displayName": "Ambient heat to water heater",
+        "value": 16.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-gains",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-bldg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Net solar, occupant and outdoor-air heat gains to building zones",
+        "displayName": "Solar and occupant heat gains",
+        "value": 103.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-env-loss",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-bldg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Envelope and ventilation heat loss plus hot-water drain heat",
+        "displayName": "Envelope and drain heat loss",
+        "value": 97.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-ev-out",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-evc",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Energy leaving the site in vehicle batteries (incl. charger heat)",
+        "displayName": "Energy leaving in vehicles",
+        "value": 18.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2e-x-slight-out",
+        "$sourceId": "cbs2e-boundary",
+        "$targetId": "cbs2e-slight",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Light and heat emitted by exterior luminaires",
+        "displayName": "Site lighting light and heat",
+        "value": 3.5,
+        "unit": "MWh/year"
+      }
+    ]
+  }
+}
