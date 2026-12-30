@@ -1,0 +1,1354 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "bgrc-energy-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Proposed 1.2-hectare botanical garden extension site",
+        "displayName": "Garden extension site",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-building",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Proposed two-storey 2,260 m2 education research and office building",
+        "displayName": "Conditioned building",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-bus",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Metered main electrical switchboard and distribution system",
+        "displayName": "Electrical switchboard",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-roof-pv",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "100 kWp photovoltaic modules, racking and inverter assembly",
+        "displayName": "Roof solar array",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-canopy-pv",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "150 kWp photovoltaic modules, racking and inverter assembly",
+        "displayName": "Solar access canopy",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-space-hp",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Modular reversible air-source heat pump plant with integral electric backup",
+        "displayName": "Space heat pump plant",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-dhw-hp",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Outdoor-air-source domestic hot water heat pump",
+        "displayName": "Hot water heat pump",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-dhw-tank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Insulated 1,000 litre domestic hot water tank",
+        "displayName": "Hot water tank",
+        "system": "energy",
+        "stock": {
+          "bgrc-energy-s-tank-thermal": {
+            "quantityName": "Usable sensible heat above lower operating temperature",
+            "displayName": "Tank sensible heat",
+            "opening": 0.023255555555555557,
+            "closing": 0.023255555555555557,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-energy-fixtures",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Washroom and laboratory domestic hot water fixtures",
+        "displayName": "Hot water fixtures",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-ventilation",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed air handling units assembly",
+        "displayName": "Air handling units",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-distribution_pumps",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed hydronic pumps assembly",
+        "displayName": "Hydronic pumps",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-interior_light",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed interior lights assembly",
+        "displayName": "Interior lights",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-office_teaching",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed office and teaching devices assembly",
+        "displayName": "Office and teaching devices",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-research",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed research equipment assembly",
+        "displayName": "Research equipment",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-lift",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed accessible building lift assembly",
+        "displayName": "Accessible building lift",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-bms",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed controls and meters assembly",
+        "displayName": "Controls and meters",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-exterior_light",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed exterior path lights assembly",
+        "displayName": "Exterior path lights",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-site_pumps",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed site water pumps assembly",
+        "displayName": "Site water pumps",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-maintenance",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed garden electric tools assembly",
+        "displayName": "Garden electric tools",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-pv_controls",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed pv control equipment assembly",
+        "displayName": "PV control equipment",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Off-site electricity utility network and connection",
+        "displayName": "Utility grid connection",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-energy-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "New 1.2 ha botanical garden extension including 2,260 m2 building and all proposed site operations; existing campus excluded",
+        "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+        "isEnvironment": true,
+        "stockIds": {
+          "bgrc-energy-s-tank-thermal": true
+        },
+        "flowIds": {
+          "bgrc-energy-f-roof-pv": true,
+          "bgrc-energy-f-canopy-pv": true,
+          "bgrc-energy-f-grid-import": true,
+          "bgrc-energy-f-grid-export": true,
+          "bgrc-energy-f-space-heat-power": true,
+          "bgrc-energy-f-space-cool-power": true,
+          "bgrc-energy-f-space-heat": true,
+          "bgrc-energy-f-space-cool": true,
+          "bgrc-energy-f-dhw-power": true,
+          "bgrc-energy-f-dhw-charge": true,
+          "bgrc-energy-f-dhw-use": true,
+          "bgrc-energy-f-tank-loss": true,
+          "bgrc-energy-f-ventilation-power": true,
+          "bgrc-energy-f-ventilation-heat": true,
+          "bgrc-energy-f-distribution_pumps-power": true,
+          "bgrc-energy-f-distribution_pumps-heat": true,
+          "bgrc-energy-f-interior_light-power": true,
+          "bgrc-energy-f-interior_light-heat": true,
+          "bgrc-energy-f-office_teaching-power": true,
+          "bgrc-energy-f-office_teaching-heat": true,
+          "bgrc-energy-f-research-power": true,
+          "bgrc-energy-f-research-heat": true,
+          "bgrc-energy-f-lift-power": true,
+          "bgrc-energy-f-lift-heat": true,
+          "bgrc-energy-f-bms-power": true,
+          "bgrc-energy-f-bms-heat": true,
+          "bgrc-energy-f-exterior_light-power": true,
+          "bgrc-energy-f-site_pumps-power": true,
+          "bgrc-energy-f-maintenance-power": true,
+          "bgrc-energy-f-pv_controls-power": true
+        },
+        "boundarySystemDefinition": {
+          "energy": {
+            "flowUnit": "MWh/year",
+            "stockUnit": "MWh",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "bgrc-energy-x-roof-pv-sun",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-roof-pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar radiation incident on photovoltaic module faces",
+        "displayName": "Incident solar radiation",
+        "value": 642.8571428571429,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-roof-pv",
+        "$sourceId": "bgrc-energy-roof-pv",
+        "$targetId": "bgrc-energy-bus",
+        "$relationshipName": "flowsTo",
+        "name": "Net AC photovoltaic electricity generation",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-roof-pv": {
+            "quantityName": "Net AC photovoltaic electricity generation",
+            "displayName": "On-site PV electricity",
+            "value": 105.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-roof-pv-loss",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-roof-pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reflected solar radiation and module/inverter heat loss",
+        "displayName": "PV conversion losses",
+        "value": 537.8571428571429,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-canopy-pv-sun",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-canopy-pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar radiation incident on photovoltaic module faces",
+        "displayName": "Incident solar radiation",
+        "value": 964.2857142857144,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-canopy-pv",
+        "$sourceId": "bgrc-energy-canopy-pv",
+        "$targetId": "bgrc-energy-bus",
+        "$relationshipName": "flowsTo",
+        "name": "Net AC photovoltaic electricity generation",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-canopy-pv": {
+            "quantityName": "Net AC photovoltaic electricity generation",
+            "displayName": "On-site PV electricity",
+            "value": 157.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-canopy-pv-loss",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-canopy-pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reflected solar radiation and module/inverter heat loss",
+        "displayName": "PV conversion losses",
+        "value": 806.7857142857144,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-grid-import",
+        "$sourceId": "bgrc-energy-grid",
+        "$targetId": "bgrc-energy-bus",
+        "$relationshipName": "flowsTo",
+        "name": "Annual gross utility electricity import",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-grid-import": {
+            "quantityName": "Annual gross utility electricity import",
+            "displayName": "Grid electricity import",
+            "value": 64.0315238095238,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-grid-export",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-grid",
+        "$relationshipName": "flowsTo",
+        "name": "Annual gross utility electricity export",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-grid-export": {
+            "quantityName": "Annual gross utility electricity export",
+            "displayName": "Grid electricity export",
+            "value": 162.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-space-heat-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-space-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity for space heating including defrost and backup within system COP",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-space-heat-power": {
+            "quantityName": "Electricity for space heating including defrost and backup within system COP",
+            "displayName": "Heating electricity",
+            "value": 37.666666666666664,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-space-cool-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-space-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity for space cooling",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-space-cool-power": {
+            "quantityName": "Electricity for space cooling",
+            "displayName": "Cooling electricity",
+            "value": 11.622857142857143,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-space-heat",
+        "$sourceId": "bgrc-energy-space-hp",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "flowsTo",
+        "name": "Useful space heating delivered to conditioned rooms",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-space-heat": {
+            "quantityName": "Useful space heating delivered to conditioned rooms",
+            "displayName": "Space heating supplied",
+            "value": 101.7,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-space-cool",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-space-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Heat removed from conditioned rooms by cooling",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-space-cool": {
+            "quantityName": "Heat removed from conditioned rooms by cooling",
+            "displayName": "Space cooling removed",
+            "value": 40.68,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-space-ambient",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-space-hp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Outdoor ambient heat extracted in heating mode",
+        "displayName": "Heating ambient uptake",
+        "value": 64.03333333333333,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-cool-rejection",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-space-hp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Outdoor heat rejection in cooling mode",
+        "displayName": "Cooling heat rejected",
+        "value": 52.30285714285714,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-dhw-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-dhw-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity for domestic hot water heat pump",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-dhw-power": {
+            "quantityName": "Electricity for domestic hot water heat pump",
+            "displayName": "Hot water electricity",
+            "value": 7.962000000000001,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-dhw-ambient",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-dhw-hp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Outdoor ambient heat extracted for domestic hot water",
+        "displayName": "Hot water ambient uptake",
+        "value": 11.943000000000001,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-dhw-charge",
+        "$sourceId": "bgrc-energy-dhw-hp",
+        "$targetId": "bgrc-energy-dhw-tank",
+        "$relationshipName": "flowsTo",
+        "name": "Heat delivered from hot water heat pump to tank",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-dhw-charge": {
+            "quantityName": "Heat delivered from hot water heat pump to tank",
+            "displayName": "Tank charging heat",
+            "value": 19.905,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-dhw-use",
+        "$sourceId": "bgrc-energy-dhw-tank",
+        "$targetId": "bgrc-energy-fixtures",
+        "$relationshipName": "flowsTo",
+        "name": "Useful domestic hot water heat drawn to fixtures",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-dhw-use": {
+            "quantityName": "Useful domestic hot water heat drawn to fixtures",
+            "displayName": "Hot water useful heat",
+            "value": 18.080000000000002,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-tank-loss",
+        "$sourceId": "bgrc-energy-dhw-tank",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "flowsTo",
+        "name": "Tank heat loss to conditioned utility room",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-tank-loss": {
+            "quantityName": "Tank heat loss to conditioned utility room",
+            "displayName": "Tank standing heat loss",
+            "value": 1.825,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-dhw-disposal",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-fixtures",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Net domestic hot water heat discharged in wastewater and room/exhaust losses",
+        "displayName": "Hot water heat discharge",
+        "value": 18.080000000000002,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-ventilation-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-ventilation",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to air handling units",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-ventilation-power": {
+            "quantityName": "Electricity supplied to air handling units",
+            "displayName": "Air handling units power",
+            "value": 13.56,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-ventilation-heat",
+        "$sourceId": "bgrc-energy-ventilation",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "flowsTo",
+        "name": "Final dissipated energy from air handling units",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-ventilation-heat": {
+            "quantityName": "Final dissipated energy from air handling units",
+            "displayName": "Indoor dissipated heat",
+            "value": 13.56,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-distribution_pumps-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-distribution_pumps",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to hydronic pumps",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-distribution_pumps-power": {
+            "quantityName": "Electricity supplied to hydronic pumps",
+            "displayName": "Hydronic pumps power",
+            "value": 4.52,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-distribution_pumps-heat",
+        "$sourceId": "bgrc-energy-distribution_pumps",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "flowsTo",
+        "name": "Final dissipated energy from hydronic pumps",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-distribution_pumps-heat": {
+            "quantityName": "Final dissipated energy from hydronic pumps",
+            "displayName": "Indoor dissipated heat",
+            "value": 4.52,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-interior_light-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-interior_light",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to interior lights",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-interior_light-power": {
+            "quantityName": "Electricity supplied to interior lights",
+            "displayName": "Interior lights power",
+            "value": 11.3,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-interior_light-heat",
+        "$sourceId": "bgrc-energy-interior_light",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "flowsTo",
+        "name": "Final dissipated energy from interior lights",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-interior_light-heat": {
+            "quantityName": "Final dissipated energy from interior lights",
+            "displayName": "Indoor dissipated heat",
+            "value": 11.3,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-office_teaching-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-office_teaching",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to office and teaching devices",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-office_teaching-power": {
+            "quantityName": "Electricity supplied to office and teaching devices",
+            "displayName": "Device electricity",
+            "value": 31.64,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-office_teaching-heat",
+        "$sourceId": "bgrc-energy-office_teaching",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "flowsTo",
+        "name": "Final dissipated energy from office and teaching devices",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-office_teaching-heat": {
+            "quantityName": "Final dissipated energy from office and teaching devices",
+            "displayName": "Indoor dissipated heat",
+            "value": 31.64,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-research-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-research",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to research equipment",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-research-power": {
+            "quantityName": "Electricity supplied to research equipment",
+            "displayName": "Research equipment power",
+            "value": 27.12,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-research-heat",
+        "$sourceId": "bgrc-energy-research",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "flowsTo",
+        "name": "Final dissipated energy from research equipment",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-research-heat": {
+            "quantityName": "Final dissipated energy from research equipment",
+            "displayName": "Indoor dissipated heat",
+            "value": 27.12,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-lift-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-lift",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to accessible building lift",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-lift-power": {
+            "quantityName": "Electricity supplied to accessible building lift",
+            "displayName": "Accessible building lift power",
+            "value": 5.65,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-lift-heat",
+        "$sourceId": "bgrc-energy-lift",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "flowsTo",
+        "name": "Final dissipated energy from accessible building lift",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-lift-heat": {
+            "quantityName": "Final dissipated energy from accessible building lift",
+            "displayName": "Indoor dissipated heat",
+            "value": 5.65,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-bms-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-bms",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to controls and meters",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-bms-power": {
+            "quantityName": "Electricity supplied to controls and meters",
+            "displayName": "Controls and meters power",
+            "value": 3.39,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-bms-heat",
+        "$sourceId": "bgrc-energy-bms",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "flowsTo",
+        "name": "Final dissipated energy from controls and meters",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-bms-heat": {
+            "quantityName": "Final dissipated energy from controls and meters",
+            "displayName": "Indoor dissipated heat",
+            "value": 3.39,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-exterior_light-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-exterior_light",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to exterior path lights",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-exterior_light-power": {
+            "quantityName": "Electricity supplied to exterior path lights",
+            "displayName": "Exterior path lights power",
+            "value": 3.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-exterior_light-heat",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-exterior_light",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Final dissipation of electricity used by exterior path lights",
+        "displayName": "Site dissipated energy",
+        "value": 3.5,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-site_pumps-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-site_pumps",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to site water pumps",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-site_pumps-power": {
+            "quantityName": "Electricity supplied to site water pumps",
+            "displayName": "Site water pumps power",
+            "value": 3.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-site_pumps-heat",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-site_pumps",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Final dissipation of electricity used by site water pumps",
+        "displayName": "Site dissipated energy",
+        "value": 3.5,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-maintenance-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-maintenance",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to garden electric tools",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-maintenance-power": {
+            "quantityName": "Electricity supplied to garden electric tools",
+            "displayName": "Garden electric tools power",
+            "value": 2.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-maintenance-heat",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-maintenance",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Final dissipation of electricity used by garden electric tools",
+        "displayName": "Site dissipated energy",
+        "value": 2.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-r-pv_controls-power",
+        "$sourceId": "bgrc-energy-bus",
+        "$targetId": "bgrc-energy-pv_controls",
+        "$relationshipName": "flowsTo",
+        "name": "Electricity supplied to pv control equipment",
+        "system": "energy",
+        "flow": {
+          "bgrc-energy-f-pv_controls-power": {
+            "quantityName": "Electricity supplied to pv control equipment",
+            "displayName": "PV control equipment power",
+            "value": 0.6,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-pv_controls-heat",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-pv_controls",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Final dissipation of electricity used by pv control equipment",
+        "displayName": "Site dissipated energy",
+        "value": 0.6,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-x-building-net-heat",
+        "$sourceId": "bgrc-energy-boundary",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Net outward envelope and air heat transfer after passive gains",
+        "displayName": "Net building heat exchange",
+        "value": 160.02499999999998,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-building",
+        "$sourceId": "bgrc-energy-site",
+        "$targetId": "bgrc-energy-building",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-bus",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-bus",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-roof-pv",
+        "$sourceId": "bgrc-energy-site",
+        "$targetId": "bgrc-energy-roof-pv",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-canopy-pv",
+        "$sourceId": "bgrc-energy-site",
+        "$targetId": "bgrc-energy-canopy-pv",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-space-hp",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-space-hp",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-dhw-hp",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-dhw-hp",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-dhw-tank",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-dhw-tank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-fixtures",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-fixtures",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-ventilation",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-ventilation",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-distribution_pumps",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-distribution_pumps",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-interior_light",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-interior_light",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-office_teaching",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-office_teaching",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-research",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-research",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-lift",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-lift",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-bms",
+        "$sourceId": "bgrc-energy-building",
+        "$targetId": "bgrc-energy-bms",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-exterior_light",
+        "$sourceId": "bgrc-energy-site",
+        "$targetId": "bgrc-energy-exterior_light",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-site_pumps",
+        "$sourceId": "bgrc-energy-site",
+        "$targetId": "bgrc-energy-site_pumps",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-maintenance",
+        "$sourceId": "bgrc-energy-site",
+        "$targetId": "bgrc-energy-maintenance",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-contains-pv_controls",
+        "$sourceId": "bgrc-energy-site",
+        "$targetId": "bgrc-energy-pv_controls",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-energy-site-boundary",
+        "$sourceId": "bgrc-energy-site",
+        "$targetId": "bgrc-energy-boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}

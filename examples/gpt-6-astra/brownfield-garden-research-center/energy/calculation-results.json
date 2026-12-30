@@ -1,0 +1,117 @@
+{
+  "method": "Deterministic annual energy budgets; no hourly weather/building/dispatch simulation",
+  "loads_mwh_year": {
+    "ventilation": 13.56,
+    "distribution_pumps": 4.52,
+    "interior_light": 11.3,
+    "office_teaching": 31.64,
+    "research": 27.12,
+    "lift": 5.65,
+    "bms": 3.39,
+    "exterior_light": 3.5,
+    "site_pumps": 3.5,
+    "maintenance": 2.0,
+    "pv_controls": 0.6,
+    "space_heat": 37.666666666666664,
+    "space_cool": 11.622857142857143,
+    "dhw": 7.961999999999999
+  },
+  "building_electricity_mwh_year": 154.4315238095238,
+  "site_and_pv_aux_electricity_mwh_year": 9.6,
+  "total_electricity_mwh_year": 164.0315238095238,
+  "building_eui_kwh_m2_year": 68.33253265908134,
+  "site_inclusive_eui_kwh_m2_year": 72.5803202697008,
+  "pv_capacity_kwp": 250.0,
+  "generation_mwh_year": 262.5,
+  "coverage_ratio": 1.6003021486578364,
+  "surplus_mwh_year": 98.4684761904762,
+  "direct_pv_use_mwh_year_scenario": 100.0,
+  "grid_import_mwh_year_scenario": 64.0315238095238,
+  "grid_export_mwh_year_scenario": 162.5,
+  "self_supply_fraction_scenario": 0.6096389137744139,
+  "space_heating_mwh_year": 101.7,
+  "space_cooling_mwh_year": 40.68,
+  "dhw_useful_mwh_year": 18.08,
+  "tank_loss_mwh_year": 1.825,
+  "tank_capacity_mwh": 0.046511111111111114,
+  "tank_opening_mwh": 0.023255555555555557,
+  "tank_closing_mwh": 0.023255555555555557,
+  "space_ambient_heat_mwh_year": 64.03333333333333,
+  "cooling_rejection_mwh_year": 52.30285714285714,
+  "dhw_ambient_heat_mwh_year": 11.942999999999998,
+  "net_building_thermal_exchange_mwh_year": 160.02499999999998,
+  "module_area_m2": 1190.4761904761906,
+  "building_footprint_m2_assumed": 1130.0,
+  "unallocated_site_area_m2": 9970.0,
+  "minimum_first_year_yield_kwh_kwp": 656.1260952380952,
+  "minimum_pv_kwp_at_nominal_yield": 156.22049886621315,
+  "maximum_additional_load_mwh_year_at_nominal": 98.4684761904762,
+  "scenarios": [
+    {
+      "name": "Nominal first year",
+      "generation_mwh_year": 262.5,
+      "demand_mwh_year": 164.0315238095238,
+      "coverage_ratio": 1.6003021486578364,
+      "surplus_mwh_year": 98.4684761904762,
+      "annual_target_pass": true
+    },
+    {
+      "name": "Low solar yield",
+      "generation_mwh_year": 212.5,
+      "demand_mwh_year": 164.0315238095238,
+      "coverage_ratio": 1.2954826917706295,
+      "surplus_mwh_year": 48.468476190476196,
+      "annual_target_pass": true
+    },
+    {
+      "name": "Demand +25%",
+      "generation_mwh_year": 262.5,
+      "demand_mwh_year": 205.03940476190476,
+      "coverage_ratio": 1.2802417189262691,
+      "surplus_mwh_year": 57.46059523809524,
+      "annual_target_pass": true
+    },
+    {
+      "name": "Low solar and demand +25%",
+      "generation_mwh_year": 212.5,
+      "demand_mwh_year": 205.03940476190476,
+      "coverage_ratio": 1.0363861534165035,
+      "surplus_mwh_year": 7.460595238095237,
+      "annual_target_pass": true
+    },
+    {
+      "name": "Year 20 nominal",
+      "generation_mwh_year": 238.65351866541417,
+      "demand_mwh_year": 164.0315238095238,
+      "coverage_ratio": 1.454924718876249,
+      "surplus_mwh_year": 74.62199485589036,
+      "annual_target_pass": true
+    },
+    {
+      "name": "Year 20 low solar and demand +25%",
+      "generation_mwh_year": 193.19570558628766,
+      "demand_mwh_year": 205.03940476190476,
+      "coverage_ratio": 0.9422369607960469,
+      "surplus_mwh_year": -11.843699175617104,
+      "annual_target_pass": false
+    },
+    {
+      "name": "Low solar and demand +50%",
+      "generation_mwh_year": 212.5,
+      "demand_mwh_year": 246.0472857142857,
+      "coverage_ratio": 0.8636551278470864,
+      "surplus_mwh_year": -33.54728571428569,
+      "annual_target_pass": false
+    }
+  ],
+  "quantities_vs_scenarios": "Graph carries final nominal flows and explicit dispatch scenario; sensitivity alternatives do not represent concurrent transfers.",
+  "formulas": {
+    "demand": "sum of branch electricity allowances; useful heating/cooling/DHW divided by respective seasonal COP; DHW includes tank loss",
+    "pv": "(100 + 150) kWp * 1.05 MWh/(kWp year) = 262.5 MWh/year net AC",
+    "coverage": "on-site net AC renewable generation / all electricity demand",
+    "grid": "import = demand - direct PV use; export = generation - direct PV use; export - import = generation - demand",
+    "tank": "1000 kg * 4.186 kJ/(kg K) * 40 K / 3,600,000 kJ/MWh; opening and closing = capacity * 0.5",
+    "age": "year-N generation = first-year generation * (1 - 0.005)^(N-1)",
+    "thermal": "heating delivered = electrical input + ambient heat; cooling rejection = cooling removed + electrical input"
+  }
+}

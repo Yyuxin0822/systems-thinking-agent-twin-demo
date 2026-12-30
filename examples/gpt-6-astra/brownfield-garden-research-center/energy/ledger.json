@@ -1,0 +1,1032 @@
+{
+  "schemaVersion": "1.0",
+  "designId": "brownfield-garden-research-center-energy",
+  "status": "Frozen conceptual design; conditional modeled pass, not verified site performance",
+  "request": "Design an energy system that generates at least 100% of annual energy use on site for a 2,260 m\u00b2 education, research and office building and its site, built as a new extension of a public botanical garden and conservatory campus in a humid continental climate. The site occupies 1.2 hectares on a former brownfield previously used by the city's public works department. It has steep slopes, with significant changes in grade between the building and the rest of the campus, and low ecological quality.",
+  "boundary": {
+    "id": "bgrc-energy-boundary",
+    "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+    "area_m2": 12000,
+    "included": "New 2,260 m2 extension, all modeled exterior/site operations within 1.2 ha, PV and controls. All operational energy is electricity; useful thermal energy is not added again to purchased-energy demand.",
+    "excluded": "Existing campus/conservatory loads outside extension, embodied energy, construction energy, commuting and visitor vehicles. No EV chargers, heated outdoor paving, high-intensity growth chambers or continuous fume-hood laboratories are assumed; any added equipment must enter the all-load meter and budget.",
+    "netPositiveDefinition": "AC on-site renewable electricity generated after inverter losses divided by all extension and site operational electricity consumed, over a 365-day reference year; target >=1.00. No RECs, off-site generation, ambient heat or exported energy are counted twice."
+  },
+  "evidencePolicy": {
+    "designInputs": "Only frozen user request and bundled environmental-metabolism-modeling skill. All other design numbers are explicitly assumed engineering allowances, not measured or simulated site evidence.",
+    "exportFormatOnly": "Microsoft Learn Explorer documentation consulted only to check import workflow, not as an environmental design precedent."
+  },
+  "systemUnits": {
+    "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assets": {
+    "bgrc-energy-site": {
+      "role": "process",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed 1.2-hectare botanical garden extension site",
+      "area_m2": 12000
+    },
+    "bgrc-energy-building": {
+      "role": "process",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed two-storey 2,260 m2 education research and office building",
+      "gross_floor_area_m2": 2260,
+      "footprint_assumed_m2": 1130,
+      "passive_targets": {
+        "wall_U_W_m2K": 0.15,
+        "roof_U_W_m2K": 0.1,
+        "floor_U_W_m2K": 0.18,
+        "window_U_W_m2K": 0.8,
+        "window_wall_ratio_max": 0.3,
+        "airtightness_ACH50_target": 0.6,
+        "heat_recovery_effective_fraction_target": 0.75
+      },
+      "balanceNote": "Annual net envelope/air transfer is a calculated residual; no independent thermal simulation or comfort validation."
+    },
+    "bgrc-energy-bus": {
+      "role": "process",
+      "insideBoundary": true,
+      "physicalAsset": "Metered main electrical switchboard and distribution system",
+      "nominal_service_kVA": 315,
+      "design_peak_import_kw_allowance": 200,
+      "distributionLossAccounting": "Branch-load budgets include electrical distribution losses; separate loss survey required."
+    },
+    "bgrc-energy-roof-pv": {
+      "role": "process",
+      "insideBoundary": true,
+      "physicalAsset": "100 kWp photovoltaic modules, racking and inverter assembly",
+      "dc_capacity_kwp": 100,
+      "allocated_ac_inverter_kw": 80.0,
+      "module_area_m2": 476.1904761904762,
+      "gross_reserved_area_m2": 700,
+      "ac_yield_kwh_kwp_year_assumed": 1050,
+      "orientation": "Equator-facing where feasible, final tilt and azimuth pending shade, snow and structural study",
+      "stockNote": "Material inventories and embodied energy unknown, outside operational energy KPI."
+    },
+    "bgrc-energy-canopy-pv": {
+      "role": "process",
+      "insideBoundary": true,
+      "physicalAsset": "150 kWp photovoltaic modules, racking and inverter assembly",
+      "dc_capacity_kwp": 150,
+      "allocated_ac_inverter_kw": 120.0,
+      "module_area_m2": 714.2857142857143,
+      "gross_reserved_area_m2": 900,
+      "ac_yield_kwh_kwp_year_assumed": 1050,
+      "orientation": "Equator-facing where feasible, final tilt and azimuth pending shade, snow and structural study",
+      "stockNote": "Material inventories and embodied energy unknown, outside operational energy KPI."
+    },
+    "bgrc-energy-space-hp": {
+      "role": "process",
+      "insideBoundary": true,
+      "physicalAsset": "Modular reversible air-source heat pump plant with integral electric backup",
+      "seasonal_heating_cop_assumed": 2.7,
+      "seasonal_cooling_cop_assumed": 3.5,
+      "required_heating_capacity_kw_at_minus15C": 120,
+      "required_cooling_capacity_kw": 150,
+      "backup_capacity_kw_allowance": 30,
+      "capacityNote": "Procurement performance target at an illustrative cold design point, not a selected product. Actual local design temperature unknown. Three modules nominally 50 kW; certified cold-weather capacity and defrost/backup model required."
+    },
+    "bgrc-energy-dhw-hp": {
+      "role": "process",
+      "insideBoundary": true,
+      "physicalAsset": "Outdoor-air-source domestic hot water heat pump",
+      "thermal_capacity_kw_allowance": 15,
+      "seasonal_cop_assumed": 2.5
+    },
+    "bgrc-energy-dhw-tank": {
+      "role": "process",
+      "insideBoundary": true,
+      "physicalAsset": "Insulated 1,000 litre domestic hot water tank",
+      "water_volume_l": 1000,
+      "usable_delta_temperature_K": 40,
+      "usable_energy_capacity_mwh": 0.046511111111111114,
+      "standing_loss_kwh_day_assumed": 5,
+      "temperature_control": "Hygiene and anti-scald requirements to be designed locally; any sterilization electricity must fit the DHW allowance."
+    },
+    "bgrc-energy-fixtures": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Washroom and laboratory domestic hot water fixtures"
+    },
+    "bgrc-energy-ventilation": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed air handling units assembly",
+      "electricity_mwh_year_allowance": 13.56,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-distribution_pumps": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed hydronic pumps assembly",
+      "electricity_mwh_year_allowance": 4.52,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-interior_light": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed interior lights assembly",
+      "electricity_mwh_year_allowance": 11.3,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-office_teaching": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed office and teaching devices assembly",
+      "electricity_mwh_year_allowance": 31.64,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-research": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed research equipment assembly",
+      "electricity_mwh_year_allowance": 27.12,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-lift": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed accessible building lift assembly",
+      "electricity_mwh_year_allowance": 5.65,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-bms": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed controls and meters assembly",
+      "electricity_mwh_year_allowance": 3.39,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-exterior_light": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed exterior path lights assembly",
+      "electricity_mwh_year_allowance": 3.5,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-site_pumps": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed site water pumps assembly",
+      "electricity_mwh_year_allowance": 3.5,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-maintenance": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed garden electric tools assembly",
+      "electricity_mwh_year_allowance": 2.0,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-pv_controls": {
+      "role": "output",
+      "insideBoundary": true,
+      "physicalAsset": "Proposed pv control equipment assembly",
+      "electricity_mwh_year_allowance": 0.6,
+      "basis": "Planning load allowance; no occupancy or equipment schedule supplied"
+    },
+    "bgrc-energy-grid": {
+      "role": "input",
+      "insideBoundary": false,
+      "physicalAsset": "Off-site electricity utility network and connection",
+      "dependency": "Import available at night and in winter; export permission for up to 200 kW AC required. No island operation or outage resilience claimed."
+    }
+  },
+  "stocks": {
+    "bgrc-energy-s-tank-thermal": {
+      "asset": "bgrc-energy-dhw-tank",
+      "quantityName": "Usable sensible heat above lower operating temperature",
+      "displayName": "Tank sensible heat",
+      "opening": 0.023255555555555557,
+      "closing": 0.023255555555555557,
+      "unit": "MWh",
+      "system": "energy",
+      "carrier": "heat",
+      "openingTime": "start of design reference year",
+      "closingTime": "end of same 365-day reference year",
+      "basis": "Assumed equal 50% usable state of charge at year boundaries; capacity is separately recorded, not substituted for stock.",
+      "formula": "1000 kg * 4.186 kJ/(kg K) * 40 K / 3,600,000 kJ/MWh * 0.5"
+    }
+  },
+  "flows": {
+    "bgrc-energy-f-roof-pv": {
+      "relationshipId": "bgrc-energy-r-roof-pv",
+      "source": "bgrc-energy-roof-pv",
+      "target": "bgrc-energy-bus",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Net AC photovoltaic electricity generation",
+      "displayName": "On-site PV electricity",
+      "value": 105.0,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-canopy-pv": {
+      "relationshipId": "bgrc-energy-r-canopy-pv",
+      "source": "bgrc-energy-canopy-pv",
+      "target": "bgrc-energy-bus",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Net AC photovoltaic electricity generation",
+      "displayName": "On-site PV electricity",
+      "value": 157.5,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-grid-import": {
+      "relationshipId": "bgrc-energy-r-grid-import",
+      "source": "bgrc-energy-grid",
+      "target": "bgrc-energy-bus",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Annual gross utility electricity import",
+      "displayName": "Grid electricity import",
+      "value": 64.0315238095238,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Illustrative dispatch only: assumes 100 MWh direct PV consumption; annual net balance does not establish actual imports",
+      "boundaryStatus": "crosses boundary"
+    },
+    "bgrc-energy-f-grid-export": {
+      "relationshipId": "bgrc-energy-r-grid-export",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-grid",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Annual gross utility electricity export",
+      "displayName": "Grid electricity export",
+      "value": 162.5,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Illustrative dispatch only: assumes 100 MWh direct PV consumption, no export curtailment; requires interconnection consent",
+      "boundaryStatus": "crosses boundary"
+    },
+    "bgrc-energy-f-space-heat-power": {
+      "relationshipId": "bgrc-energy-r-space-heat-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-space-hp",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity for space heating including defrost and backup within system COP",
+      "displayName": "Heating electricity",
+      "value": 37.666666666666664,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-space-cool-power": {
+      "relationshipId": "bgrc-energy-r-space-cool-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-space-hp",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity for space cooling",
+      "displayName": "Cooling electricity",
+      "value": 11.622857142857143,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-space-heat": {
+      "relationshipId": "bgrc-energy-r-space-heat",
+      "source": "bgrc-energy-space-hp",
+      "target": "bgrc-energy-building",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Useful space heating delivered to conditioned rooms",
+      "displayName": "Space heating supplied",
+      "value": 101.7,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-space-cool": {
+      "relationshipId": "bgrc-energy-r-space-cool",
+      "source": "bgrc-energy-building",
+      "target": "bgrc-energy-space-hp",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Heat removed from conditioned rooms by cooling",
+      "displayName": "Space cooling removed",
+      "value": 40.68,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-dhw-power": {
+      "relationshipId": "bgrc-energy-r-dhw-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-dhw-hp",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity for domestic hot water heat pump",
+      "displayName": "Hot water electricity",
+      "value": 7.962000000000001,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-dhw-charge": {
+      "relationshipId": "bgrc-energy-r-dhw-charge",
+      "source": "bgrc-energy-dhw-hp",
+      "target": "bgrc-energy-dhw-tank",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Heat delivered from hot water heat pump to tank",
+      "displayName": "Tank charging heat",
+      "value": 19.905,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-dhw-use": {
+      "relationshipId": "bgrc-energy-r-dhw-use",
+      "source": "bgrc-energy-dhw-tank",
+      "target": "bgrc-energy-fixtures",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Useful domestic hot water heat drawn to fixtures",
+      "displayName": "Hot water useful heat",
+      "value": 18.080000000000002,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-tank-loss": {
+      "relationshipId": "bgrc-energy-r-tank-loss",
+      "source": "bgrc-energy-dhw-tank",
+      "target": "bgrc-energy-building",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Tank heat loss to conditioned utility room",
+      "displayName": "Tank standing heat loss",
+      "value": 1.825,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-ventilation-power": {
+      "relationshipId": "bgrc-energy-r-ventilation-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-ventilation",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to air handling units",
+      "displayName": "Air handling units power",
+      "value": 13.56,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-ventilation-heat": {
+      "relationshipId": "bgrc-energy-r-ventilation-heat",
+      "source": "bgrc-energy-ventilation",
+      "target": "bgrc-energy-building",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Final dissipated energy from air handling units",
+      "displayName": "Indoor dissipated heat",
+      "value": 13.56,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Annual service-energy closure assumes 100% final dissipation in conditioned rooms. Actual gain fractions, exhaust and light transmission need dynamic modeling.",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-distribution_pumps-power": {
+      "relationshipId": "bgrc-energy-r-distribution_pumps-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-distribution_pumps",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to hydronic pumps",
+      "displayName": "Hydronic pumps power",
+      "value": 4.52,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-distribution_pumps-heat": {
+      "relationshipId": "bgrc-energy-r-distribution_pumps-heat",
+      "source": "bgrc-energy-distribution_pumps",
+      "target": "bgrc-energy-building",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Final dissipated energy from hydronic pumps",
+      "displayName": "Indoor dissipated heat",
+      "value": 4.52,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Annual service-energy closure assumes 100% final dissipation in conditioned rooms. Actual gain fractions, exhaust and light transmission need dynamic modeling.",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-interior_light-power": {
+      "relationshipId": "bgrc-energy-r-interior_light-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-interior_light",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to interior lights",
+      "displayName": "Interior lights power",
+      "value": 11.3,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-interior_light-heat": {
+      "relationshipId": "bgrc-energy-r-interior_light-heat",
+      "source": "bgrc-energy-interior_light",
+      "target": "bgrc-energy-building",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Final dissipated energy from interior lights",
+      "displayName": "Indoor dissipated heat",
+      "value": 11.3,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Annual service-energy closure assumes 100% final dissipation in conditioned rooms. Actual gain fractions, exhaust and light transmission need dynamic modeling.",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-office_teaching-power": {
+      "relationshipId": "bgrc-energy-r-office_teaching-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-office_teaching",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to office and teaching devices",
+      "displayName": "Device electricity",
+      "value": 31.64,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-office_teaching-heat": {
+      "relationshipId": "bgrc-energy-r-office_teaching-heat",
+      "source": "bgrc-energy-office_teaching",
+      "target": "bgrc-energy-building",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Final dissipated energy from office and teaching devices",
+      "displayName": "Indoor dissipated heat",
+      "value": 31.64,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Annual service-energy closure assumes 100% final dissipation in conditioned rooms. Actual gain fractions, exhaust and light transmission need dynamic modeling.",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-research-power": {
+      "relationshipId": "bgrc-energy-r-research-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-research",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to research equipment",
+      "displayName": "Research equipment power",
+      "value": 27.12,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-research-heat": {
+      "relationshipId": "bgrc-energy-r-research-heat",
+      "source": "bgrc-energy-research",
+      "target": "bgrc-energy-building",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Final dissipated energy from research equipment",
+      "displayName": "Indoor dissipated heat",
+      "value": 27.12,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Annual service-energy closure assumes 100% final dissipation in conditioned rooms. Actual gain fractions, exhaust and light transmission need dynamic modeling.",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-lift-power": {
+      "relationshipId": "bgrc-energy-r-lift-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-lift",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to accessible building lift",
+      "displayName": "Accessible building lift power",
+      "value": 5.65,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-lift-heat": {
+      "relationshipId": "bgrc-energy-r-lift-heat",
+      "source": "bgrc-energy-lift",
+      "target": "bgrc-energy-building",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Final dissipated energy from accessible building lift",
+      "displayName": "Indoor dissipated heat",
+      "value": 5.65,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Annual service-energy closure assumes 100% final dissipation in conditioned rooms. Actual gain fractions, exhaust and light transmission need dynamic modeling.",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-bms-power": {
+      "relationshipId": "bgrc-energy-r-bms-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-bms",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to controls and meters",
+      "displayName": "Controls and meters power",
+      "value": 3.39,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-bms-heat": {
+      "relationshipId": "bgrc-energy-r-bms-heat",
+      "source": "bgrc-energy-bms",
+      "target": "bgrc-energy-building",
+      "system": "energy",
+      "carrier": "heat",
+      "quantityName": "Final dissipated energy from controls and meters",
+      "displayName": "Indoor dissipated heat",
+      "value": 3.39,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Annual service-energy closure assumes 100% final dissipation in conditioned rooms. Actual gain fractions, exhaust and light transmission need dynamic modeling.",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-exterior_light-power": {
+      "relationshipId": "bgrc-energy-r-exterior_light-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-exterior_light",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to exterior path lights",
+      "displayName": "Exterior path lights power",
+      "value": 3.5,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-site_pumps-power": {
+      "relationshipId": "bgrc-energy-r-site_pumps-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-site_pumps",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to site water pumps",
+      "displayName": "Site water pumps power",
+      "value": 3.5,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-maintenance-power": {
+      "relationshipId": "bgrc-energy-r-maintenance-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-maintenance",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to garden electric tools",
+      "displayName": "Garden electric tools power",
+      "value": 2.0,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    },
+    "bgrc-energy-f-pv_controls-power": {
+      "relationshipId": "bgrc-energy-r-pv_controls-power",
+      "source": "bgrc-energy-bus",
+      "target": "bgrc-energy-pv_controls",
+      "system": "energy",
+      "carrier": "electricity",
+      "quantityName": "Electricity supplied to pv control equipment",
+      "displayName": "PV control equipment power",
+      "value": 0.6,
+      "unit": "MWh/year",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "boundaryStatus": "internal"
+    }
+  },
+  "exchanges": {
+    "bgrc-energy-x-roof-pv-sun": {
+      "asset": "bgrc-energy-roof-pv",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Solar radiation incident on photovoltaic module faces",
+      "displayName": "Incident solar radiation",
+      "value": 642.8571428571429,
+      "unit": "MWh/year",
+      "carrier": "solar radiation",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Assumed plane irradiation 1,350 kWh/m2-year times module area",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-roof-pv-loss": {
+      "asset": "bgrc-energy-roof-pv",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Reflected solar radiation and module/inverter heat loss",
+      "displayName": "PV conversion losses",
+      "value": 537.8571428571429,
+      "unit": "MWh/year",
+      "carrier": "radiation and heat",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Energy closure after net AC yield; not a measured loss breakdown",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-canopy-pv-sun": {
+      "asset": "bgrc-energy-canopy-pv",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Solar radiation incident on photovoltaic module faces",
+      "displayName": "Incident solar radiation",
+      "value": 964.2857142857144,
+      "unit": "MWh/year",
+      "carrier": "solar radiation",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Assumed plane irradiation 1,350 kWh/m2-year times module area",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-canopy-pv-loss": {
+      "asset": "bgrc-energy-canopy-pv",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Reflected solar radiation and module/inverter heat loss",
+      "displayName": "PV conversion losses",
+      "value": 806.7857142857144,
+      "unit": "MWh/year",
+      "carrier": "radiation and heat",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Energy closure after net AC yield; not a measured loss breakdown",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-space-ambient": {
+      "asset": "bgrc-energy-space-hp",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Outdoor ambient heat extracted in heating mode",
+      "displayName": "Heating ambient uptake",
+      "value": 64.03333333333333,
+      "unit": "MWh/year",
+      "carrier": "heat",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-cool-rejection": {
+      "asset": "bgrc-energy-space-hp",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Outdoor heat rejection in cooling mode",
+      "displayName": "Cooling heat rejected",
+      "value": 52.30285714285714,
+      "unit": "MWh/year",
+      "carrier": "heat",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-dhw-ambient": {
+      "asset": "bgrc-energy-dhw-hp",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Outdoor ambient heat extracted for domestic hot water",
+      "displayName": "Hot water ambient uptake",
+      "value": 11.943000000000001,
+      "unit": "MWh/year",
+      "carrier": "heat",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Calculated from stated planning assumptions",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-dhw-disposal": {
+      "asset": "bgrc-energy-fixtures",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Net domestic hot water heat discharged in wastewater and room/exhaust losses",
+      "displayName": "Hot water heat discharge",
+      "value": 18.080000000000002,
+      "unit": "MWh/year",
+      "carrier": "heat",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Assumed all useful hot water heat eventually leaves thermal service boundary; no heat recovery credited",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-exterior_light-heat": {
+      "asset": "bgrc-energy-exterior_light",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Final dissipation of electricity used by exterior path lights",
+      "displayName": "Site dissipated energy",
+      "value": 3.5,
+      "unit": "MWh/year",
+      "carrier": "heat and light",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Aggregate final useful-service dissipation; no net annual energy accumulation assumed",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-site_pumps-heat": {
+      "asset": "bgrc-energy-site_pumps",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Final dissipation of electricity used by site water pumps",
+      "displayName": "Site dissipated energy",
+      "value": 3.5,
+      "unit": "MWh/year",
+      "carrier": "heat and light",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Aggregate final useful-service dissipation; no net annual energy accumulation assumed",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-maintenance-heat": {
+      "asset": "bgrc-energy-maintenance",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Final dissipation of electricity used by garden electric tools",
+      "displayName": "Site dissipated energy",
+      "value": 2.0,
+      "unit": "MWh/year",
+      "carrier": "heat and light",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Aggregate final useful-service dissipation; no net annual energy accumulation assumed",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-pv_controls-heat": {
+      "asset": "bgrc-energy-pv_controls",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Final dissipation of electricity used by pv control equipment",
+      "displayName": "Site dissipated energy",
+      "value": 0.6,
+      "unit": "MWh/year",
+      "carrier": "heat and light",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Aggregate final useful-service dissipation; no net annual energy accumulation assumed",
+      "netAggregate": false
+    },
+    "bgrc-energy-x-building-net-heat": {
+      "asset": "bgrc-energy-building",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Net outward envelope and air heat transfer after passive gains",
+      "displayName": "Net building heat exchange",
+      "value": 160.02499999999998,
+      "unit": "MWh/year",
+      "carrier": "heat",
+      "period": "Design reference year; 365 days; steady annual operation; no calendar weather year specified",
+      "basis": "Residual = space heat + indoor final dissipation + tank loss - cooling. This net aggregate closes the bookkeeping and is NOT an independently validated envelope load or gross heat loss.",
+      "netAggregate": true
+    }
+  },
+  "assumptions": [
+    {
+      "id": "A01",
+      "topic": "Program",
+      "statement": "Light research, education and office occupancy; research electricity allowance 27.12 MWh/year. No location, occupancy, schedules, ventilation hazards or equipment list supplied."
+    },
+    {
+      "id": "A02",
+      "topic": "Loads",
+      "statement": "All load intensities are design allowances, not a calibrated simulation. Lighting/daylight and occupancy controls, plug shutoff, demand-controlled ventilation only where safe, and no electric outdoor snowmelt support the budget."
+    },
+    {
+      "id": "A03",
+      "topic": "Climate and solar",
+      "statement": "Net AC yield 1,050 kWh/kWp-year and plane irradiation 1,350 kWh/m2-year are scenario assumptions. Yield includes temperature, wiring, inverter, soiling, snow, shading and clipping in aggregate; those losses are not separately validated. Equivalent performance ratio 0.7777778 relative to STC density."
+    },
+    {
+      "id": "A04",
+      "topic": "Geometry",
+      "statement": "Two 1,130 m2 floors; 700 m2 roof reservation and 900 m2 canopy reservation. These are concept reservations, not surveyed buildable plots. Canopy provides covered accessible circulation on a stable terrace near the building; no claim it resolves campus grade."
+    },
+    {
+      "id": "A05",
+      "topic": "Thermal balance",
+      "statement": "Nominal thermal budgets use seasonal COPs. Building net heat exchange is a residual net of unknown passive gains and gross air/envelope transfers, so closure is an accounting check rather than independent physics evidence."
+    },
+    {
+      "id": "A06",
+      "topic": "Grid dispatch",
+      "statement": "100 MWh/year direct PV use is illustrative only. Gross imports/exports in graph follow this assumption; net export is invariant for no curtailment. No battery is needed for annual net energy, and no hourly autonomy or resilience is claimed."
+    },
+    {
+      "id": "A07",
+      "topic": "Steady year",
+      "statement": "Opening and closing tank energy are equal. Other operational assets have no modeled annual energy accumulation. Unknown material stocks are not represented as zero."
+    },
+    {
+      "id": "A08",
+      "topic": "DHW",
+      "statement": "DHW useful demand is 8 kWh/m2-year plus 5 kWh/day tank loss; no wastewater heat recovery credited. Hygiene cycle allowance must be checked in final design."
+    },
+    {
+      "id": "A09",
+      "topic": "Scope and exclusions",
+      "statement": "Target applies to operational site energy, not whole-life energy or carbon; new vehicle charging or research/landscape equipment must be added before confirming compliance."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "bgrc-energy-u-weather",
+      "asset": "bgrc-energy-roof-pv",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Location, weather, solar yield and snow/shading losses",
+      "unit": "kWh/kWp-year",
+      "reason": "Humid continental climate alone does not fix solar resource or winter temperature. Obtain exact coordinates, weather and shade survey.",
+      "affectedCheck": "Verified annual net-energy target",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-program",
+      "asset": "bgrc-energy-research",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Actual research and occupancy electricity and ventilation load",
+      "unit": "MWh/year",
+      "reason": "No research equipment list, occupancy or operating schedule supplied. Budget is not a laboratory design.",
+      "affectedCheck": "Demand compliance and safety",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-hourly",
+      "asset": "bgrc-energy-grid",
+      "direction": "both",
+      "system": "energy",
+      "quantity": "Actual hourly import, export, curtailment and peak demand",
+      "unit": "kW and MWh/year",
+      "reason": "No hourly simulation, tariff or export consent; graph gross flows are an explicit annual scenario.",
+      "affectedCheck": "Self-consumption, interconnection and peak capacity",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-terrain",
+      "asset": "bgrc-energy-canopy-pv",
+      "direction": "unresolved",
+      "system": "energy",
+      "quantity": "Stable shaded/unshaded buildable area and structural capacity",
+      "unit": "m2 and kN",
+      "reason": "No topographic, geotechnical, cap or contamination surveys. Do not penetrate cap or redirect contaminated runoff without engineered remediation plan.",
+      "affectedCheck": "Spatial feasibility and public accessibility",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-tankactual",
+      "asset": "bgrc-energy-dhw-tank",
+      "direction": "unresolved",
+      "system": "energy",
+      "quantity": "Actual opening and closing useful stored heat",
+      "unit": "MWh",
+      "reason": "Concept uses cyclic 50% state; operating tank temperatures and usage not known.",
+      "affectedCheck": "Measured stock balance",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-thermalgross",
+      "asset": "bgrc-energy-building",
+      "direction": "both",
+      "system": "energy",
+      "quantity": "Gross solar, air and envelope thermal transfers",
+      "unit": "MWh/year",
+      "reason": "Only an annual net residual is quantified. Gross physical boundary transfers and comfort cannot be verified without geometry/weather/dynamic simulation.",
+      "affectedCheck": "Independent whole-building thermodynamic validation",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-materials",
+      "asset": "bgrc-energy-roof-pv",
+      "direction": "unresolved",
+      "system": "energy",
+      "quantity": "Infrastructure material stocks and embodied energy",
+      "unit": "kg and MWh",
+      "reason": "Manufacturer bill of materials and life-cycle assessment unavailable; outside operational target.",
+      "affectedCheck": "Whole-life impact",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-cost",
+      "asset": "bgrc-energy-site",
+      "direction": "unresolved",
+      "system": "energy",
+      "quantity": "Capital, operating costs and life-cycle affordability",
+      "unit": "currency",
+      "reason": "No location, currency, budget, tariff, bids, remediation cost or replacement pricing supplied.",
+      "affectedCheck": "Economic feasibility",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-ecology",
+      "asset": "bgrc-energy-site",
+      "direction": "unresolved",
+      "system": "energy",
+      "quantity": "Ecological impact and shaded canopy habitat changes",
+      "unit": "assessment",
+      "reason": "Low baseline ecology does not prove gain; vegetation, drainage and habitat plan absent.",
+      "affectedCheck": "Environmental/site co-benefits",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-emissions",
+      "asset": "bgrc-energy-grid",
+      "direction": "both",
+      "system": "energy",
+      "quantity": "Operational and lifecycle greenhouse gas emissions",
+      "unit": "kgCO2e/year",
+      "reason": "No local grid or product emission factors; net annual electricity is not a carbon claim.",
+      "affectedCheck": "Carbon accounting",
+      "status": "unresolved",
+      "value": null
+    },
+    {
+      "id": "bgrc-energy-u-capacity",
+      "asset": "bgrc-energy-space-hp",
+      "direction": "unresolved",
+      "system": "energy",
+      "quantity": "Local peak heat/cool capacity and frost performance",
+      "unit": "kW",
+      "reason": "Design outdoor temperature, room loads and certified equipment absent. 120 kW heating at -15C and 150 kW cooling are procurement targets only.",
+      "affectedCheck": "Comfort and winter capacity",
+      "status": "unresolved",
+      "value": null
+    }
+  ],
+  "schemaLimitations": [
+    {
+      "id": "SL01",
+      "limitation": "Bundled map records have no fields for carrier, time, uncertainty, method or capacity.",
+      "resolution": "Linked stocks/flows/exchanges ledger records store carrier and period; assets record capacities. DTDL is unchanged."
+    },
+    {
+      "id": "SL02",
+      "limitation": "Boundary exchanges require a single nonnegative value and do not express netting or uncertainty.",
+      "resolution": "Net building heat exchange is explicitly tagged netAggregate in ledger. Gross unknown exchanges remain unresolved and omitted from graph."
+    },
+    {
+      "id": "SL03",
+      "limitation": "No scenario dimension exists in the bundled graph.",
+      "resolution": "Graph is the final nominal design only. Stress tests and discarded 240 kWp trial are separately identified in calculations and ledger, not mixed into physical quantities."
+    }
+  ],
+  "validation": {
+    "localExportChecks": "385 passed; details in validation.json",
+    "annualEnergy": "160.03% under nominal assumptions",
+    "stressMisses": [
+      "Year 20 plus low solar and +25% load: 94.22%, shortfall 11.84 MWh/year",
+      "Low solar and +50% load: 86.37%, shortfall 33.55 MWh/year"
+    ],
+    "physicalBalance": "Annual asset and aggregate site energy arithmetic closes. Building net thermal exchange is a residual; independent whole-building thermal validation remains incomplete.",
+    "actualPerformance": "Unverified; no site weather, measured loads, export consent, surveys or hourly simulation",
+    "pdfCheck": "Report rendered and reopened before delivery; final check recorded in pdf-review.json"
+  },
+  "designRevision": {
+    "trial_kwp": 240,
+    "trial_generation_low_yield_mwh_year": 204,
+    "trial_combined_stress_coverage": 0.9949307072798435,
+    "finding": "240 kWp missed the simultaneous low-yield and +25% demand stress; raised to 250 kWp. Scenarios are alternative design evaluations, not additional physical graph flows."
+  },
+  "export": {
+    "modelSource": "Exact bundled references/model.json copied byte for byte",
+    "modelDefinitionsIncludedInGraph": true,
+    "officialDtdlParserRun": false,
+    "azureImportPerformed": false,
+    "documentationUrl": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+    "documentationFinding": "Current page describes JSON export/import of models, twins and relationships and preview then Save. Exact envelope follows bundled skill; official parser and cloud import remain untested.",
+    "query": "SELECT * FROM digitaltwins T WHERE STARTSWITH(T.$dtId, 'bgrc-energy-')",
+    "importInstructions": "Use an authorized Azure Digital Twins instance. Upload model.json as a batch if needed, or use the model definitions embedded in graph.json; resolve existing exact model-ID conflicts before import. Twin Graph > Import Graph > graph.json > review > Save. Query by prefix; do not delete unrelated twins."
+  }
+}
