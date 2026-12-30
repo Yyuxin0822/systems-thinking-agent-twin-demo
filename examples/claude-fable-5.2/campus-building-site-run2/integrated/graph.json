@@ -1,0 +1,3573 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "cbs2i-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "0.5 ha (5,000 m2) campus site with one 3-storey, 3,400 m2 GFA building; humid subtropical (Cfa) climate; analysis boundary = site property line",
+        "period": "30 months: 18-month construction phase followed by the first full operating year. Materials and carbon flows are construction-phase totals; energy, water and food flows are operating-year totals.",
+        "isEnvironment": true,
+        "stockIds": {
+          "cbs2i-s-batt-energy": true,
+          "cbs2i-s-dhw-heat": true,
+          "cbs2i-s-cistern-water": true,
+          "cbs2i-s-rtank-water": true,
+          "cbs2i-s-ftank-water": true,
+          "cbs2i-s-beds-amend": true,
+          "cbs2i-s-gh-amend": true,
+          "cbs2i-s-orch-amend": true,
+          "cbs2i-s-orch-wood": true,
+          "cbs2i-s-cold-room": true,
+          "cbs2i-s-curing": true,
+          "cbs2i-s-bldg-materials": true,
+          "cbs2i-s-sitew-materials": true,
+          "cbs2i-s-sitew-soil": true,
+          "cbs2i-s-bldg-soil": true,
+          "cbs2i-s-yard-materials": true,
+          "cbs2i-s-bldg-carbon": true,
+          "cbs2i-s-sitew-carbon": true,
+          "cbs2i-s-bldg-biogenic": true,
+          "cbs2i-s-sitew-biogenic": true
+        },
+        "flowIds": {
+          "cbs2i-f-pvroof-ac": true,
+          "cbs2i-f-pvfac-ac": true,
+          "cbs2i-f-pvcan-ac": true,
+          "cbs2i-f-pvshed-ac": true,
+          "cbs2i-f-batt-charge": true,
+          "cbs2i-f-batt-discharge": true,
+          "cbs2i-f-grid-import": true,
+          "cbs2i-f-grid-export": true,
+          "cbs2i-f-elec-direct": true,
+          "cbs2i-f-elec-hp": true,
+          "cbs2i-f-elec-dhw": true,
+          "cbs2i-f-elec-ev": true,
+          "cbs2i-f-elec-slight": true,
+          "cbs2i-f-elec-cafe": true,
+          "cbs2i-f-elec-ptp": true,
+          "cbs2i-f-elec-wwt": true,
+          "cbs2i-f-elec-reuse": true,
+          "cbs2i-f-elec-gh": true,
+          "cbs2i-f-elec-pack": true,
+          "cbs2i-f-elec-compost": true,
+          "cbs2i-f-heat-extracted": true,
+          "cbs2i-f-heat-delivered": true,
+          "cbs2i-f-dhw-heat": true,
+          "cbs2i-f-roof-cistern": true,
+          "cbs2i-f-roof-firstflush": true,
+          "cbs2i-f-canopy-cistern": true,
+          "cbs2i-f-canopy-firstflush": true,
+          "cbs2i-f-cistern-overflow": true,
+          "cbs2i-f-cistern-ptp": true,
+          "cbs2i-f-cistern-beds": true,
+          "cbs2i-f-potable-bldg": true,
+          "cbs2i-f-potable-cafe": true,
+          "cbs2i-f-potable-pack": true,
+          "cbs2i-f-backwash": true,
+          "cbs2i-f-flush": true,
+          "cbs2i-f-ww-bldg": true,
+          "cbs2i-f-ww-cafe": true,
+          "cbs2i-f-ww-pack": true,
+          "cbs2i-f-reclaimed": true,
+          "cbs2i-f-sludge": true,
+          "cbs2i-f-condensate-gh": true,
+          "cbs2i-f-condensate-rtank": true,
+          "cbs2i-f-recl-beds": true,
+          "cbs2i-f-recl-orchard": true,
+          "cbs2i-f-recl-land": true,
+          "cbs2i-f-recl-surplus": true,
+          "cbs2i-f-land-runoff": true,
+          "cbs2i-f-storm-overflow": true,
+          "cbs2i-f-fire-makeup": true,
+          "cbs2i-f-fire-test": true,
+          "cbs2i-f-beds-harvest": true,
+          "cbs2i-f-beds-residue": true,
+          "cbs2i-f-compost-beds": true,
+          "cbs2i-f-gh-harvest": true,
+          "cbs2i-f-gh-residue": true,
+          "cbs2i-f-compost-gh": true,
+          "cbs2i-f-orchard-harvest": true,
+          "cbs2i-f-orchard-residue": true,
+          "cbs2i-f-compost-orchard": true,
+          "cbs2i-f-produce-cafe": true,
+          "cbs2i-f-produce-pantry": true,
+          "cbs2i-f-cull": true,
+          "cbs2i-f-food-imported": true,
+          "cbs2i-f-scraps": true,
+          "cbs2i-f-bulking": true,
+          "cbs2i-f-deliv-concrete": true,
+          "cbs2i-f-inc-bldg-concrete": true,
+          "cbs2i-f-inc-sitew-concrete": true,
+          "cbs2i-f-deliv-aggregate": true,
+          "cbs2i-f-inc-sitew-aggregate": true,
+          "cbs2i-f-deliv-timber": true,
+          "cbs2i-f-inc-bldg-timber": true,
+          "cbs2i-f-inc-sitew-timber": true,
+          "cbs2i-f-deliv-steel": true,
+          "cbs2i-f-inc-bldg-steel": true,
+          "cbs2i-f-inc-sitew-steel": true,
+          "cbs2i-f-deliv-envelope": true,
+          "cbs2i-f-inc-bldg-envelope": true,
+          "cbs2i-f-deliv-fitout": true,
+          "cbs2i-f-inc-bldg-fitout": true,
+          "cbs2i-f-deliv-services": true,
+          "cbs2i-f-inc-bldg-services": true,
+          "cbs2i-f-deliv-pv": true,
+          "cbs2i-f-inc-bldg-pv": true,
+          "cbs2i-f-inc-sitew-pv": true,
+          "cbs2i-f-deliv-waterinfra": true,
+          "cbs2i-f-inc-sitew-waterinfra": true,
+          "cbs2i-f-deliv-foodinfra": true,
+          "cbs2i-f-inc-sitew-foodinfra": true,
+          "cbs2i-f-deliv-reclaimed": true,
+          "cbs2i-f-inc-bldg-reclaimed": true,
+          "cbs2i-f-inc-sitew-reclaimed": true,
+          "cbs2i-f-deliv-packaging": true,
+          "cbs2i-f-waste-recycler": true,
+          "cbs2i-f-waste-landfill": true,
+          "cbs2i-f-waste-reuse-sitew": true,
+          "cbs2i-f-waste-mrf": true,
+          "cbs2i-f-waste-steel": true,
+          "cbs2i-f-waste-products": true,
+          "cbs2i-f-soil": true,
+          "cbs2i-f-c-a13-readymix": true,
+          "cbs2i-f-c-a4-readymix": true,
+          "cbs2i-f-c-a13-recycler": true,
+          "cbs2i-f-c-a4-recycler": true,
+          "cbs2i-f-c-a13-timber": true,
+          "cbs2i-f-c-a4-timber": true,
+          "cbs2i-f-c-a13-steel": true,
+          "cbs2i-f-c-a4-steel": true,
+          "cbs2i-f-c-a13-products": true,
+          "cbs2i-f-c-a4-products": true,
+          "cbs2i-f-c-a13-salvage": true,
+          "cbs2i-f-c-a4-salvage": true,
+          "cbs2i-f-c-bldg": true,
+          "cbs2i-f-c-sitew": true,
+          "cbs2i-f-off-bldg-biochar": true,
+          "cbs2i-f-off-sitew-biochar": true,
+          "cbs2i-f-off-bldg-forest": true,
+          "cbs2i-f-off-sitew-forest": true,
+          "cbs2i-f-bio-deliv": true,
+          "cbs2i-f-bio-bldg": true,
+          "cbs2i-f-bio-sitew": true,
+          "cbs2i-f-bio-mrf": true,
+          "cbs2i-f-bio-landfill": true,
+          "cbs2i-f-site-elec": true
+        },
+        "boundarySystemDefinition": {
+          "energy": {
+            "flowUnit": "MWh/year",
+            "stockUnit": "MWh",
+            "flowToStockFactor": 1.0
+          },
+          "water": {
+            "flowUnit": "m3/year",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          },
+          "food": {
+            "flowUnit": "t/year",
+            "stockUnit": "t",
+            "flowToStockFactor": 1.0
+          },
+          "materials": {
+            "flowUnit": "t/construction phase",
+            "stockUnit": "t",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus building site, 0.5 ha",
+        "displayName": "Campus site",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2i-bldg",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Campus building, 3 storeys, 3,400 m2 GFA: mass-timber frame; conditioned zones, lighting, plug loads, taps and WCs for 350 occupants",
+        "displayName": "Campus building",
+        "system": "energy",
+        "stock": {
+          "cbs2i-s-bldg-materials": {
+            "quantityName": "Materials incorporated in the building",
+            "displayName": "Building material stock",
+            "opening": 0.0,
+            "closing": 2573.0,
+            "unit": "t"
+          },
+          "cbs2i-s-bldg-soil": {
+            "quantityName": "In-situ soil within foundation and cistern excavation",
+            "displayName": "Soil in excavation zone",
+            "opening": 1500.0,
+            "closing": 0.0,
+            "unit": "t"
+          },
+          "cbs2i-s-bldg-carbon": {
+            "quantityName": "Un-offset embodied carbon liability of the building (A1-A5)",
+            "displayName": "Un-offset carbon, building",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "tCO2e"
+          },
+          "cbs2i-s-bldg-biogenic": {
+            "quantityName": "Biogenic carbon dioxide stored in building timber",
+            "displayName": "Carbon stored in timber",
+            "opening": 0.0,
+            "closing": 596.9333333333333,
+            "unit": "tCO2"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-pvroof",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Roof PV array, 700 m2 modules, 154 kWp, east-west 10 deg",
+        "displayName": "Roof PV array",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2i-pvfac",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "South facade PV shading louvres, 150 m2 modules, 33 kWp",
+        "displayName": "Facade PV louvres",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2i-pvcan",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Parking and bike-court PV canopy, 400 m2 plan, 360 m2 modules, 79 kWp; also a rain catchment",
+        "displayName": "PV canopy",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2i-pvshed",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "PV roof on compost and wash-pack shed, 60 m2 modules, 13 kWp",
+        "displayName": "Shed PV roof",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2i-msb",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Main low-voltage switchboard with energy management system and revenue meter",
+        "displayName": "Main switchboard",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2i-batt",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Lithium iron phosphate battery, 200 kWh / 100 kW",
+        "displayName": "Battery",
+        "system": "energy",
+        "stock": {
+          "cbs2i-s-batt-energy": {
+            "quantityName": "Electrical energy stored in battery",
+            "displayName": "Battery charge",
+            "opening": 0.09000000000000001,
+            "closing": 0.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-hp",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Rooftop air-source heat pump plant with dedicated outdoor-air units; cooling coils with condensate collection",
+        "displayName": "Air-source heat pump plant",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2i-dhw",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Heat pump water heater with 600 L storage tank",
+        "displayName": "Heat pump water heater",
+        "system": "energy",
+        "stock": {
+          "cbs2i-s-dhw-heat": {
+            "quantityName": "Heat stored in hot-water tank above mains temperature",
+            "displayName": "Hot-water tank heat",
+            "opening": 0.027906666666666666,
+            "closing": 0.027906666666666666,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-evc",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "EV and e-bike charging bays (8 ports) under the PV canopy",
+        "displayName": "EV charging bays",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2i-slight",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Exterior LED site lighting",
+        "displayName": "Site lighting",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2i-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Utility distribution grid (net-metered interconnection; also supplied the construction site)",
+        "displayName": "Utility grid",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2i-roof",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Building roof rainwater catchment, 1,150 m2, gutters and first-flush diverters",
+        "displayName": "Roof rain catchment",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2i-cistern",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Buried rainwater cistern, 200 m3, under the entrance plaza",
+        "displayName": "Rainwater cistern",
+        "system": "water",
+        "stock": {
+          "cbs2i-s-cistern-water": {
+            "quantityName": "Rainwater held in cistern",
+            "displayName": "Cistern water",
+            "opening": 172.98256072862782,
+            "closing": 172.98256072862782,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-ptp",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Potable treatment plant: filtration, ultrafiltration, UV, chlorine residual",
+        "displayName": "Potable treatment plant",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2i-wwt",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Wastewater reclamation plant: grease trap, membrane bioreactor, UV, 60 m2 polishing wetland",
+        "displayName": "Wastewater reclamation plant",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2i-rtank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Reclaimed-water tank, 20 m3, booster set and purple-pipe network",
+        "displayName": "Reclaimed-water tank",
+        "system": "water",
+        "stock": {
+          "cbs2i-s-rtank-water": {
+            "quantityName": "Reclaimed water held in tank",
+            "displayName": "Reclaimed water in tank",
+            "opening": 10.0,
+            "closing": 10.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-land",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Ground surfaces receiving rain: habitat landscape, food-growing plots and permeable paving, 3,150 m2",
+        "displayName": "Landscape and paving",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2i-rg",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Rain gardens and infiltration basin, 300 m2",
+        "displayName": "Rain gardens",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2i-ftank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Fire-water tank, 90 m3",
+        "displayName": "Fire-water tank",
+        "system": "water",
+        "stock": {
+          "cbs2i-s-ftank-water": {
+            "quantityName": "Fire-water reserve",
+            "displayName": "Fire-water reserve",
+            "opening": 90.0,
+            "closing": 90.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-main",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Municipal water main (fire service connection only)",
+        "displayName": "Municipal water main",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2i-storm",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Municipal storm sewer",
+        "displayName": "Municipal storm sewer",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2i-biosolids",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Regional biosolids composting facility",
+        "displayName": "Biosolids facility",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2i-beds",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Market garden, 700 m2 plot with 500 m2 raised beds built with reused timber offcuts and excavated soil",
+        "displayName": "Market garden beds",
+        "system": "food",
+        "stock": {
+          "cbs2i-s-beds-amend": {
+            "quantityName": "Compost-derived organic amendment retained in bed soil (wet-mass equivalent)",
+            "displayName": "Bed soil amendment",
+            "opening": 25.0,
+            "closing": 25.3,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-gh",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Passive polytunnel greenhouse, 100 m2 with 75 m2 beds",
+        "displayName": "Greenhouse",
+        "system": "food",
+        "stock": {
+          "cbs2i-s-gh-amend": {
+            "quantityName": "Compost-derived organic amendment retained in greenhouse soil",
+            "displayName": "Greenhouse soil amendment",
+            "opening": 3.75,
+            "closing": 3.81,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-orchard",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Food forest, 300 m2",
+        "displayName": "Food forest",
+        "system": "food",
+        "stock": {
+          "cbs2i-s-orch-amend": {
+            "quantityName": "Compost and mulch retained in food-forest soil",
+            "displayName": "Food-forest soil amendment",
+            "opening": 3.0,
+            "closing": 3.0609,
+            "unit": "t"
+          },
+          "cbs2i-s-orch-wood": {
+            "quantityName": "Standing woody biomass of trees and shrubs (fresh mass)",
+            "displayName": "Tree and shrub biomass",
+            "opening": 1.5,
+            "closing": 1.6,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-pack",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Wash-pack station with cold room and electric cart",
+        "displayName": "Wash-pack and cold room",
+        "system": "food",
+        "stock": {
+          "cbs2i-s-cold-room": {
+            "quantityName": "Produce held in cold room",
+            "displayName": "Produce in cold room",
+            "opening": 0.05,
+            "closing": 0.05,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-cafe",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Campus cafe: all-electric kitchen and servery, about 190 lunches a day",
+        "displayName": "Campus cafe",
+        "system": "food"
+      },
+      {
+        "$dtId": "cbs2i-compost",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "In-vessel composter with curing bays",
+        "displayName": "Composter and curing bays",
+        "system": "food",
+        "stock": {
+          "cbs2i-s-curing": {
+            "quantityName": "Material in composter and curing bays",
+            "displayName": "Compost in process",
+            "opening": 0.9,
+            "closing": 0.9,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-farms",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Regional farms and food hub",
+        "displayName": "Regional farms and food hub",
+        "system": "food"
+      },
+      {
+        "$dtId": "cbs2i-grounds",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Campus grounds maintenance yard (leaves, wood chips)",
+        "displayName": "Campus grounds yard",
+        "system": "food"
+      },
+      {
+        "$dtId": "cbs2i-pantry",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Campus food pantry",
+        "displayName": "Campus food pantry",
+        "system": "food"
+      },
+      {
+        "$dtId": "cbs2i-yard",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Construction logistics yard with waste-sorting station (on the future parking court; removed at completion)",
+        "displayName": "Logistics and sorting yard",
+        "system": "materials",
+        "stock": {
+          "cbs2i-s-yard-materials": {
+            "quantityName": "Materials and waste held in the logistics yard",
+            "displayName": "Yard inventory",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-sitew",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Site hardscape, earthworks and external structures (paving, berms, canopy and shed frames, cistern shell, bed frames)",
+        "displayName": "Site works and earthworks",
+        "system": "materials",
+        "stock": {
+          "cbs2i-s-sitew-materials": {
+            "quantityName": "Materials incorporated in site works, incl. reused timber offcuts",
+            "displayName": "Site-works material stock",
+            "opening": 0.0,
+            "closing": 1151.938775510204,
+            "unit": "t"
+          },
+          "cbs2i-s-sitew-soil": {
+            "quantityName": "Excavated soil reused in berms and garden beds",
+            "displayName": "Reused excavated soil",
+            "opening": 0.0,
+            "closing": 1500.0,
+            "unit": "t"
+          },
+          "cbs2i-s-sitew-carbon": {
+            "quantityName": "Un-offset embodied carbon liability of site works (A1-A5)",
+            "displayName": "Un-offset carbon, site works",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "tCO2e"
+          },
+          "cbs2i-s-sitew-biogenic": {
+            "quantityName": "Biogenic carbon dioxide stored in site timber",
+            "displayName": "Carbon stored, site timber",
+            "opening": 0.0,
+            "closing": 32.16789115646261,
+            "unit": "tCO2"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2i-readymix",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Regional ready-mix plant (low-carbon concrete)",
+        "displayName": "Low-carbon concrete plant",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2i-recycler",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Regional construction-and-demolition recycling yard",
+        "displayName": "C&D recycling yard",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2i-timber",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Mass-timber fabrication plant (certified forests)",
+        "displayName": "Mass-timber plant",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2i-steel",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Electric-arc-furnace steel mill and fabricator",
+        "displayName": "Recycled-steel mill",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2i-products",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Building-product manufacturers and distributors with take-back schemes",
+        "displayName": "Product manufacturers",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2i-salvage",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Regional salvage and reuse depot",
+        "displayName": "Salvage depot",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2i-mrf",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Regional materials recovery facility",
+        "displayName": "Materials recovery facility",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2i-landfill",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Regional landfill",
+        "displayName": "Landfill",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2i-biochar",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Biochar carbon-removal plant (durable removal credits)",
+        "displayName": "Biochar removal plant",
+        "system": "embodied-carbon"
+      },
+      {
+        "$dtId": "cbs2i-forest",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Regional reforestation project (verified removal credits)",
+        "displayName": "Reforestation project",
+        "system": "embodied-carbon"
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "cbs2i-r-boundedby-site",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-bldg",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-pvroof",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-pvroof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-pvfac",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-pvfac",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-pvcan",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-pvcan",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-pvshed",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-pvshed",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-msb",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-msb",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-batt",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-batt",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-hp",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-hp",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-dhw",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-dhw",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-evc",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-evc",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-slight",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-slight",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-roof",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-roof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-cistern",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-cistern",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-ptp",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-ptp",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-wwt",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-wwt",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-rtank",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-rtank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-land",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-land",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-rg",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-ftank",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-ftank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-beds",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-beds",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-gh",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-gh",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-orchard",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-orchard",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-pack",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-pack",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-cafe",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-cafe",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-compost",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-yard",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-contains-sitew",
+        "$sourceId": "cbs2i-site",
+        "$targetId": "cbs2i-sitew",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pvroof-msb-energy",
+        "$sourceId": "cbs2i-pvroof",
+        "$targetId": "cbs2i-msb",
+        "$relationshipName": "flowsTo",
+        "name": "Roof PV array to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-pvroof-ac": {
+            "quantityName": "AC electricity from PV roof array",
+            "displayName": "PV electricity",
+            "value": 183.73739999999998,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pvfac-msb-energy",
+        "$sourceId": "cbs2i-pvfac",
+        "$targetId": "cbs2i-msb",
+        "$relationshipName": "flowsTo",
+        "name": "Facade PV louvres to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-pvfac-ac": {
+            "quantityName": "AC electricity from PV facade louvres",
+            "displayName": "PV electricity",
+            "value": 26.383499999999994,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pvcan-msb-energy",
+        "$sourceId": "cbs2i-pvcan",
+        "$targetId": "cbs2i-msb",
+        "$relationshipName": "flowsTo",
+        "name": "PV canopy to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-pvcan-ac": {
+            "quantityName": "AC electricity from PV canopy",
+            "displayName": "PV electricity",
+            "value": 102.28679999999999,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pvshed-msb-energy",
+        "$sourceId": "cbs2i-pvshed",
+        "$targetId": "cbs2i-msb",
+        "$relationshipName": "flowsTo",
+        "name": "Shed PV roof to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-pvshed-ac": {
+            "quantityName": "AC electricity from PV shed roof",
+            "displayName": "PV electricity",
+            "value": 17.0478,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-batt-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-batt",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Battery (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-batt-charge": {
+            "quantityName": "Electricity to battery charging",
+            "displayName": "Battery charging",
+            "value": 57.496473131449434,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-batt-msb-energy",
+        "$sourceId": "cbs2i-batt",
+        "$targetId": "cbs2i-msb",
+        "$relationshipName": "flowsTo",
+        "name": "Battery to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-batt-discharge": {
+            "quantityName": "Electricity from battery discharge",
+            "displayName": "Battery discharge",
+            "value": 51.976067001133885,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-grid-msb-energy",
+        "$sourceId": "cbs2i-grid",
+        "$targetId": "cbs2i-msb",
+        "$relationshipName": "flowsTo",
+        "name": "Utility grid to Main switchboard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-grid-import": {
+            "quantityName": "Electricity imported from utility grid",
+            "displayName": "Grid import",
+            "value": 18.265239531235483,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-grid-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-grid",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Utility grid (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-grid-export": {
+            "quantityName": "Electricity exported to utility grid",
+            "displayName": "Grid export",
+            "value": 103.35439282307829,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-bldg-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Campus building (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-direct": {
+            "quantityName": "Electricity for lighting, plug and IT loads, fans, pumps and lifts",
+            "displayName": "Building direct electricity",
+            "value": 110.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-hp-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Air-source heat pump plant (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-hp": {
+            "quantityName": "Electricity to heat pump plant",
+            "displayName": "Heat pump electricity",
+            "value": 53.03030303030303,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-dhw-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-dhw",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Heat pump water heater (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-dhw": {
+            "quantityName": "Electricity to heat pump water heater",
+            "displayName": "Water heater electricity",
+            "value": 8.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-evc-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-evc",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to EV charging bays (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-ev": {
+            "quantityName": "Electricity to EV and e-bike chargers",
+            "displayName": "EV charging electricity",
+            "value": 18.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-slight-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-slight",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Site lighting (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-slight": {
+            "quantityName": "Electricity to exterior lighting",
+            "displayName": "Site lighting electricity",
+            "value": 3.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-cafe-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-cafe",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Campus cafe (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-cafe": {
+            "quantityName": "Electricity to cafe kitchen (induction cooking, refrigeration, dishwashing)",
+            "displayName": "Cafe kitchen electricity",
+            "value": 33.88,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-ptp-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-ptp",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Potable treatment plant (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-ptp": {
+            "quantityName": "Electricity to potable treatment and pumping",
+            "displayName": "Potable plant electricity",
+            "value": 0.7404583333333339,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-wwt-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-wwt",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Wastewater reclamation plant (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-wwt": {
+            "quantityName": "Electricity to membrane bioreactor and UV",
+            "displayName": "Reclamation plant electricity",
+            "value": 3.0326362500000004,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-rtank-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-rtank",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Reclaimed-water tank (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-reuse": {
+            "quantityName": "Electricity to reclaimed-water and irrigation booster pumps",
+            "displayName": "Reuse pumping electricity",
+            "value": 0.4328,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-gh-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-gh",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Greenhouse (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-gh": {
+            "quantityName": "Electricity to greenhouse fans",
+            "displayName": "Greenhouse electricity",
+            "value": 0.5,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-pack-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-pack",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Wash-pack and cold room (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-pack": {
+            "quantityName": "Electricity to cold room and electric cart",
+            "displayName": "Cold room electricity",
+            "value": 3.4,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-msb-compost-energy",
+        "$sourceId": "cbs2i-msb",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Composter and curing bays (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-elec-compost": {
+            "quantityName": "Electricity to composter drum",
+            "displayName": "Composter electricity",
+            "value": 0.8,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-bldg-hp-energy",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building to Air-source heat pump plant (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-heat-extracted": {
+            "quantityName": "Heat extracted from building zones by cooling",
+            "displayName": "Heat removed by cooling",
+            "value": 180.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-hp-bldg-energy",
+        "$sourceId": "cbs2i-hp",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Air-source heat pump plant to Campus building (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-heat-delivered": {
+            "quantityName": "Space heating delivered to building zones",
+            "displayName": "Space heating delivered",
+            "value": 40.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-dhw-bldg-energy",
+        "$sourceId": "cbs2i-dhw",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Heat pump water heater to Campus building (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2i-f-dhw-heat": {
+            "quantityName": "Domestic hot water heat delivered",
+            "displayName": "Hot water heat delivered",
+            "value": 24.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-roof-cistern-water",
+        "$sourceId": "cbs2i-roof",
+        "$targetId": "cbs2i-cistern",
+        "$relationshipName": "flowsTo",
+        "name": "Roof rain catchment to Rainwater cistern (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-roof-cistern": {
+            "quantityName": "Roof runoff delivered to cistern",
+            "displayName": "Roof runoff to cistern",
+            "value": 1153.6799999999998,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-roof-rg-water",
+        "$sourceId": "cbs2i-roof",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Roof rain catchment to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-roof-firstflush": {
+            "quantityName": "First-flush roof runoff to rain gardens",
+            "displayName": "Roof first flush",
+            "value": 60.72,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pvcan-cistern-water",
+        "$sourceId": "cbs2i-pvcan",
+        "$targetId": "cbs2i-cistern",
+        "$relationshipName": "flowsTo",
+        "name": "PV canopy to Rainwater cistern (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-canopy-cistern": {
+            "quantityName": "Canopy runoff delivered to cistern",
+            "displayName": "Canopy runoff to cistern",
+            "value": 410.4,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pvcan-rg-water",
+        "$sourceId": "cbs2i-pvcan",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "flowsTo",
+        "name": "PV canopy to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-canopy-firstflush": {
+            "quantityName": "First-flush canopy runoff to rain gardens",
+            "displayName": "Canopy first flush",
+            "value": 21.6,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-cistern-rg-water",
+        "$sourceId": "cbs2i-cistern",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Rainwater cistern to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-cistern-overflow": {
+            "quantityName": "Cistern overflow to rain gardens",
+            "displayName": "Cistern overflow",
+            "value": 551.0070833333325,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-cistern-ptp-water",
+        "$sourceId": "cbs2i-cistern",
+        "$targetId": "cbs2i-ptp",
+        "$relationshipName": "flowsTo",
+        "name": "Rainwater cistern to Potable treatment plant (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-cistern-ptp": {
+            "quantityName": "Raw rainwater to potable treatment",
+            "displayName": "Raw rainwater to treatment",
+            "value": 925.5729166666673,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-cistern-beds-water",
+        "$sourceId": "cbs2i-cistern",
+        "$targetId": "cbs2i-beds",
+        "$relationshipName": "flowsTo",
+        "name": "Rainwater cistern to Market garden beds (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-cistern-beds": {
+            "quantityName": "Filtered rainwater for drip irrigation of leaf and root crops",
+            "displayName": "Rainwater bed irrigation",
+            "value": 87.50000000000014,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-ptp-bldg-water",
+        "$sourceId": "cbs2i-ptp",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Potable treatment plant to Campus building (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-potable-bldg": {
+            "quantityName": "Potable water to building fixtures and cleaning",
+            "displayName": "Potable water, building",
+            "value": 666.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-ptp-cafe-water",
+        "$sourceId": "cbs2i-ptp",
+        "$targetId": "cbs2i-cafe",
+        "$relationshipName": "flowsTo",
+        "name": "Potable treatment plant to Campus cafe (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-potable-cafe": {
+            "quantityName": "Potable water to cafe kitchen",
+            "displayName": "Potable water, cafe",
+            "value": 211.75,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-ptp-pack-water",
+        "$sourceId": "cbs2i-ptp",
+        "$targetId": "cbs2i-pack",
+        "$relationshipName": "flowsTo",
+        "name": "Potable treatment plant to Wash-pack and cold room (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-potable-pack": {
+            "quantityName": "Potable water for produce washing",
+            "displayName": "Produce wash water",
+            "value": 10.799999999999999,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-ptp-wwt-water",
+        "$sourceId": "cbs2i-ptp",
+        "$targetId": "cbs2i-wwt",
+        "$relationshipName": "flowsTo",
+        "name": "Potable treatment plant to Wastewater reclamation plant (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-backwash": {
+            "quantityName": "Filter backwash",
+            "displayName": "Filter backwash",
+            "value": 37.022916666666696,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-rtank-bldg-water",
+        "$sourceId": "cbs2i-rtank",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed-water tank to Campus building (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-flush": {
+            "quantityName": "Reclaimed water for WC and urinal flushing",
+            "displayName": "Flushing water",
+            "value": 847.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-bldg-wwt-water",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-wwt",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building to Wastewater reclamation plant (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-ww-bldg": {
+            "quantityName": "Greywater and blackwater from building",
+            "displayName": "Building wastewater",
+            "value": 1446.4,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-cafe-wwt-water",
+        "$sourceId": "cbs2i-cafe",
+        "$targetId": "cbs2i-wwt",
+        "$relationshipName": "flowsTo",
+        "name": "Campus cafe to Wastewater reclamation plant (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-ww-cafe": {
+            "quantityName": "Kitchen wastewater via grease trap",
+            "displayName": "Kitchen wastewater",
+            "value": 190.575,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pack-wwt-water",
+        "$sourceId": "cbs2i-pack",
+        "$targetId": "cbs2i-wwt",
+        "$relationshipName": "flowsTo",
+        "name": "Wash-pack and cold room to Wastewater reclamation plant (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-ww-pack": {
+            "quantityName": "Produce wash water to reclamation",
+            "displayName": "Wash wastewater",
+            "value": 10.799999999999999,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-wwt-rtank-water",
+        "$sourceId": "cbs2i-wwt",
+        "$targetId": "cbs2i-rtank",
+        "$relationshipName": "flowsTo",
+        "name": "Wastewater reclamation plant to Reclaimed-water tank (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-reclaimed": {
+            "quantityName": "Reclaimed water (unrestricted non-potable reuse quality)",
+            "displayName": "Reclaimed water",
+            "value": 1516.3181250000002,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-wwt-biosolids-water",
+        "$sourceId": "cbs2i-wwt",
+        "$targetId": "cbs2i-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "Wastewater reclamation plant to Biosolids facility (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-sludge": {
+            "quantityName": "Waste sludge hauled off site",
+            "displayName": "Hauled sludge",
+            "value": 33.69595833333334,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-hp-gh-water",
+        "$sourceId": "cbs2i-hp",
+        "$targetId": "cbs2i-gh",
+        "$relationshipName": "flowsTo",
+        "name": "Air-source heat pump plant to Greenhouse (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-condensate-gh": {
+            "quantityName": "Cooling-coil condensate for greenhouse irrigation",
+            "displayName": "Condensate to greenhouse",
+            "value": 67.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-hp-rtank-water",
+        "$sourceId": "cbs2i-hp",
+        "$targetId": "cbs2i-rtank",
+        "$relationshipName": "flowsTo",
+        "name": "Air-source heat pump plant to Reclaimed-water tank (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-condensate-rtank": {
+            "quantityName": "Remaining condensate to reclaimed-water tank",
+            "displayName": "Condensate to reuse tank",
+            "value": 11.841757272994428,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-rtank-beds-water",
+        "$sourceId": "cbs2i-rtank",
+        "$targetId": "cbs2i-beds",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed-water tank to Market garden beds (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-recl-beds": {
+            "quantityName": "Reclaimed water, subsurface drip, fruiting and trellised crops",
+            "displayName": "Reclaimed bed irrigation",
+            "value": 87.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-rtank-orchard-water",
+        "$sourceId": "cbs2i-rtank",
+        "$targetId": "cbs2i-orchard",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed-water tank to Food forest (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-recl-orchard": {
+            "quantityName": "Reclaimed water, subsurface drip, food forest",
+            "displayName": "Food-forest irrigation",
+            "value": 30.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-rtank-land-water",
+        "$sourceId": "cbs2i-rtank",
+        "$targetId": "cbs2i-land",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed-water tank to Landscape and paving (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-recl-land": {
+            "quantityName": "Reclaimed water for establishment and dry-spell irrigation of habitat planting",
+            "displayName": "Landscape irrigation",
+            "value": 30.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-rtank-rg-water",
+        "$sourceId": "cbs2i-rtank",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed-water tank to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-recl-surplus": {
+            "quantityName": "Surplus reclaimed water to rain gardens for infiltration",
+            "displayName": "Surplus reclaimed water",
+            "value": 533.6598822729948,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-land-rg-water",
+        "$sourceId": "cbs2i-land",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Landscape and paving to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-land-runoff": {
+            "quantityName": "Surface runoff to rain gardens",
+            "displayName": "Ground runoff",
+            "value": 567.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-rg-storm-water",
+        "$sourceId": "cbs2i-rg",
+        "$targetId": "cbs2i-storm",
+        "$relationshipName": "flowsTo",
+        "name": "Rain gardens to Municipal storm sewer (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-storm-overflow": {
+            "quantityName": "Rain-garden overflow to municipal storm sewer",
+            "displayName": "Storm overflow",
+            "value": 125.99921793637964,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-main-ftank-water",
+        "$sourceId": "cbs2i-main",
+        "$targetId": "cbs2i-ftank",
+        "$relationshipName": "flowsTo",
+        "name": "Municipal water main to Fire-water tank (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-fire-makeup": {
+            "quantityName": "Municipal water for fire-system testing and top-up",
+            "displayName": "Fire-system top-up",
+            "value": 6.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-ftank-rg-water",
+        "$sourceId": "cbs2i-ftank",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Fire-water tank to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2i-f-fire-test": {
+            "quantityName": "Fire-system test discharge",
+            "displayName": "Fire test discharge",
+            "value": 6.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-beds-pack-food",
+        "$sourceId": "cbs2i-beds",
+        "$targetId": "cbs2i-pack",
+        "$relationshipName": "flowsTo",
+        "name": "Market garden beds to Wash-pack and cold room (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-beds-harvest": {
+            "quantityName": "Fresh produce harvested from market garden",
+            "displayName": "Harvested produce",
+            "value": 2.25,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-beds-compost-food",
+        "$sourceId": "cbs2i-beds",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "flowsTo",
+        "name": "Market garden beds to Composter and curing bays (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-beds-residue": {
+            "quantityName": "Crop residues and prunings from market garden",
+            "displayName": "Crop residues",
+            "value": 0.75,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-compost-beds-food",
+        "$sourceId": "cbs2i-compost",
+        "$targetId": "cbs2i-beds",
+        "$relationshipName": "flowsTo",
+        "name": "Composter and curing bays to Market garden beds (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-compost-beds": {
+            "quantityName": "Finished compost applied to market garden",
+            "displayName": "Compost applied",
+            "value": 1.5,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-gh-pack-food",
+        "$sourceId": "cbs2i-gh",
+        "$targetId": "cbs2i-pack",
+        "$relationshipName": "flowsTo",
+        "name": "Greenhouse to Wash-pack and cold room (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-gh-harvest": {
+            "quantityName": "Fresh produce harvested from greenhouse",
+            "displayName": "Harvested produce",
+            "value": 1.05,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-gh-compost-food",
+        "$sourceId": "cbs2i-gh",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "flowsTo",
+        "name": "Greenhouse to Composter and curing bays (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-gh-residue": {
+            "quantityName": "Crop residues and prunings from greenhouse",
+            "displayName": "Crop residues",
+            "value": 0.225,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-compost-gh-food",
+        "$sourceId": "cbs2i-compost",
+        "$targetId": "cbs2i-gh",
+        "$relationshipName": "flowsTo",
+        "name": "Composter and curing bays to Greenhouse (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-compost-gh": {
+            "quantityName": "Finished compost applied to greenhouse",
+            "displayName": "Compost applied",
+            "value": 0.3,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-orchard-pack-food",
+        "$sourceId": "cbs2i-orchard",
+        "$targetId": "cbs2i-pack",
+        "$relationshipName": "flowsTo",
+        "name": "Food forest to Wash-pack and cold room (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-orchard-harvest": {
+            "quantityName": "Fresh produce harvested from food forest",
+            "displayName": "Harvested produce",
+            "value": 0.3,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-orchard-compost-food",
+        "$sourceId": "cbs2i-orchard",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "flowsTo",
+        "name": "Food forest to Composter and curing bays (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-orchard-residue": {
+            "quantityName": "Crop residues and prunings from food forest",
+            "displayName": "Crop residues",
+            "value": 0.15,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-compost-orchard-food",
+        "$sourceId": "cbs2i-compost",
+        "$targetId": "cbs2i-orchard",
+        "$relationshipName": "flowsTo",
+        "name": "Composter and curing bays to Food forest (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-compost-orchard": {
+            "quantityName": "Finished compost applied to food forest",
+            "displayName": "Compost applied",
+            "value": 0.3044999999999998,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pack-cafe-food",
+        "$sourceId": "cbs2i-pack",
+        "$targetId": "cbs2i-cafe",
+        "$relationshipName": "flowsTo",
+        "name": "Wash-pack and cold room to Campus cafe (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-produce-cafe": {
+            "quantityName": "Site produce delivered to cafe",
+            "displayName": "Site produce to cafe",
+            "value": 3.2327999999999997,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pack-pantry-food",
+        "$sourceId": "cbs2i-pack",
+        "$targetId": "cbs2i-pantry",
+        "$relationshipName": "flowsTo",
+        "name": "Wash-pack and cold room to Campus food pantry (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-produce-pantry": {
+            "quantityName": "Summer surplus produce to campus food pantry",
+            "displayName": "Surplus produce",
+            "value": 0.007200000000000095,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-pack-compost-food",
+        "$sourceId": "cbs2i-pack",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "flowsTo",
+        "name": "Wash-pack and cold room to Composter and curing bays (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-cull": {
+            "quantityName": "Culled and trimmed produce",
+            "displayName": "Culls and trimmings",
+            "value": 0.36,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-farms-cafe-food",
+        "$sourceId": "cbs2i-farms",
+        "$targetId": "cbs2i-cafe",
+        "$relationshipName": "flowsTo",
+        "name": "Regional farms and food hub to Campus cafe (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-food-imported": {
+            "quantityName": "Food purchased from regional farms and food hub",
+            "displayName": "Purchased regional food",
+            "value": 17.9422,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-cafe-compost-food",
+        "$sourceId": "cbs2i-cafe",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "flowsTo",
+        "name": "Campus cafe to Composter and curing bays (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-scraps": {
+            "quantityName": "Kitchen scraps and plate waste",
+            "displayName": "Food scraps",
+            "value": 3.17625,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-grounds-compost-food",
+        "$sourceId": "cbs2i-grounds",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "flowsTo",
+        "name": "Campus grounds yard to Composter and curing bays (food)",
+        "system": "food",
+        "flow": {
+          "cbs2i-f-bulking": {
+            "quantityName": "Leaves and wood chips as bulking agent",
+            "displayName": "Leaves and wood chips",
+            "value": 0.6,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-readymix-yard-materials",
+        "$sourceId": "cbs2i-readymix",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Low-carbon concrete plant to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-deliv-concrete": {
+            "quantityName": "Delivered: Low-carbon concrete (50 % cement replacement)",
+            "displayName": "Delivered concrete",
+            "value": 1804.1237113402062,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-bldg-materials",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Campus building (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-inc-bldg-concrete": {
+            "quantityName": "Incorporated in building: Low-carbon concrete (50 % cement replacement)",
+            "displayName": "Installed concrete",
+            "value": 1650.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-bldg-timber": {
+            "quantityName": "Incorporated in building: Mass timber (CLT, glulam, canopy, shed)",
+            "displayName": "Installed timber",
+            "value": 370.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-bldg-steel": {
+            "quantityName": "Incorporated in building: Recycled steel",
+            "displayName": "Installed steel",
+            "value": 90.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-bldg-envelope": {
+            "quantityName": "Incorporated in building: Envelope",
+            "displayName": "Installed envelope",
+            "value": 190.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-bldg-fitout": {
+            "quantityName": "Incorporated in building: Interior fit-out incl. cafe kitchen",
+            "displayName": "Installed fitout",
+            "value": 154.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-bldg-services": {
+            "quantityName": "Incorporated in building: Building services",
+            "displayName": "Installed services",
+            "value": 60.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-bldg-pv": {
+            "quantityName": "Incorporated in building: PV arrays, mounting and battery (279 kWp, 200 kWh)",
+            "displayName": "Installed pv",
+            "value": 19.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-bldg-reclaimed": {
+            "quantityName": "Incorporated in building: Reclaimed components",
+            "displayName": "Installed reclaimed",
+            "value": 40.0,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-sitew-materials",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-sitew",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Site works and earthworks (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-inc-sitew-concrete": {
+            "quantityName": "Incorporated in site works: Low-carbon concrete (50 % cement replacement)",
+            "displayName": "Installed concrete (site)",
+            "value": 100.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-sitew-aggregate": {
+            "quantityName": "Incorporated in site works: Recycled crushed aggregate",
+            "displayName": "Installed aggregate (site)",
+            "value": 850.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-sitew-timber": {
+            "quantityName": "Incorporated in site works: Mass timber (CLT, glulam, canopy, shed)",
+            "displayName": "Installed timber (site)",
+            "value": 16.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-sitew-steel": {
+            "quantityName": "Incorporated in site works: Recycled steel",
+            "displayName": "Installed steel (site)",
+            "value": 5.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-sitew-pv": {
+            "quantityName": "Incorporated in site works: PV arrays, mounting and battery (279 kWp, 200 kWh)",
+            "displayName": "Installed pv (site)",
+            "value": 9.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-sitew-waterinfra": {
+            "quantityName": "Incorporated in site works: Water infrastructure (200 m3 cistern, tanks, plant, pipework)",
+            "displayName": "Installed waterinfra (site)",
+            "value": 92.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-sitew-foodinfra": {
+            "quantityName": "Incorporated in site works: Food infrastructure (polytunnel, composter, cold room)",
+            "displayName": "Installed foodinfra (site)",
+            "value": 6.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-inc-sitew-reclaimed": {
+            "quantityName": "Incorporated in site works: Reclaimed components",
+            "displayName": "Installed reclaimed (site)",
+            "value": 70.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-waste-reuse-sitew": {
+            "quantityName": "Timber offcuts reused for raised beds and benches",
+            "displayName": "Offcuts reused on site",
+            "value": 3.9387755102040956,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-recycler-yard-materials",
+        "$sourceId": "cbs2i-recycler",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "C&D recycling yard to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-deliv-aggregate": {
+            "quantityName": "Delivered: Recycled crushed aggregate",
+            "displayName": "Delivered aggregate",
+            "value": 867.3469387755102,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-timber-yard-materials",
+        "$sourceId": "cbs2i-timber",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Mass-timber plant to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-deliv-timber": {
+            "quantityName": "Delivered: Mass timber (CLT, glulam, canopy, shed)",
+            "displayName": "Delivered timber",
+            "value": 393.8775510204082,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-steel-yard-materials",
+        "$sourceId": "cbs2i-steel",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Recycled-steel mill to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-deliv-steel": {
+            "quantityName": "Delivered: Recycled steel",
+            "displayName": "Delivered steel",
+            "value": 96.93877551020408,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-products-yard-materials",
+        "$sourceId": "cbs2i-products",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Product manufacturers to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-deliv-envelope": {
+            "quantityName": "Delivered: Envelope",
+            "displayName": "Delivered envelope",
+            "value": 200.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-deliv-fitout": {
+            "quantityName": "Delivered: Interior fit-out incl. cafe kitchen",
+            "displayName": "Delivered fitout",
+            "value": 167.3913043478261,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-deliv-services": {
+            "quantityName": "Delivered: Building services",
+            "displayName": "Delivered services",
+            "value": 61.855670103092784,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-deliv-pv": {
+            "quantityName": "Delivered: PV arrays, mounting and battery (279 kWp, 200 kWh)",
+            "displayName": "Delivered pv",
+            "value": 28.282828282828284,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-deliv-waterinfra": {
+            "quantityName": "Delivered: Water infrastructure (200 m3 cistern, tanks, plant, pipework)",
+            "displayName": "Delivered waterinfra",
+            "value": 93.87755102040816,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-deliv-foodinfra": {
+            "quantityName": "Delivered: Food infrastructure (polytunnel, composter, cold room)",
+            "displayName": "Delivered foodinfra",
+            "value": 6.185567010309279,
+            "unit": "t/construction phase"
+          },
+          "cbs2i-f-deliv-packaging": {
+            "quantityName": "Delivered packaging",
+            "displayName": "Delivered packaging",
+            "value": 12.0,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-salvage-yard-materials",
+        "$sourceId": "cbs2i-salvage",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Salvage depot to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-deliv-reclaimed": {
+            "quantityName": "Delivered: Reclaimed components",
+            "displayName": "Delivered reclaimed",
+            "value": 115.78947368421053,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-recycler-materials",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-recycler",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to C&D recycling yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-waste-recycler": {
+            "quantityName": "Sorted construction waste to C&D recycling yard",
+            "displayName": "Waste to recycler",
+            "value": 76.74726100966711,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-landfill-materials",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Landfill (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-waste-landfill": {
+            "quantityName": "Sorted construction waste to Landfill",
+            "displayName": "Waste to landfill",
+            "value": 6.195371594767803,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-mrf-materials",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-mrf",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Materials recovery facility (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-waste-mrf": {
+            "quantityName": "Sorted construction waste to Materials recovery facility",
+            "displayName": "Waste to mrf",
+            "value": 15.06039773506894,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-steel-materials",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-steel",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Recycled-steel mill (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-waste-steel": {
+            "quantityName": "Sorted construction waste to Recycled-steel mill",
+            "displayName": "Waste to steel",
+            "value": 3.23774458236903,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-products-materials",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-products",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Product manufacturers (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-waste-products": {
+            "quantityName": "Sorted construction waste to Product manufacturers",
+            "displayName": "Waste to products",
+            "value": 21.489820662926896,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-bldg-sitew-materials",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-sitew",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building to Site works and earthworks (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2i-f-soil": {
+            "quantityName": "Excavated soil moved to berms and garden beds",
+            "displayName": "Excavated soil reused",
+            "value": 1500.0,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-readymix-yard-embodied-carbon",
+        "$sourceId": "cbs2i-readymix",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Low-carbon concrete plant to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-c-a13-readymix": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 135.30927835051546,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2i-f-c-a4-readymix": {
+            "quantityName": "Transport-to-site emissions attributed (A4)",
+            "displayName": "Transport carbon",
+            "value": 5.953608247422681,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-recycler-yard-embodied-carbon",
+        "$sourceId": "cbs2i-recycler",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "C&D recycling yard to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-c-a13-recycler": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 4.336734693877552,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2i-f-c-a4-recycler": {
+            "quantityName": "Transport-to-site emissions attributed (A4)",
+            "displayName": "Transport carbon",
+            "value": 2.862244897959184,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-timber-yard-embodied-carbon",
+        "$sourceId": "cbs2i-timber",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Mass-timber plant to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-c-a13-timber": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 98.46938775510205,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2i-f-c-a4-timber": {
+            "quantityName": "Transport-to-site emissions attributed (A4)",
+            "displayName": "Transport carbon",
+            "value": 25.995918367346942,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-steel-yard-embodied-carbon",
+        "$sourceId": "cbs2i-steel",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Recycled-steel mill to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-c-a13-steel": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 84.33673469387755,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2i-f-c-a4-steel": {
+            "quantityName": "Transport-to-site emissions attributed (A4)",
+            "displayName": "Transport carbon",
+            "value": 4.26530612244898,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-products-yard-embodied-carbon",
+        "$sourceId": "cbs2i-products",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Product manufacturers to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-c-a13-products": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 779.6221949523871,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2i-f-c-a4-products": {
+            "quantityName": "Transport-to-site emissions attributed (A4)",
+            "displayName": "Transport carbon",
+            "value": 31.327610642045556,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-salvage-yard-embodied-carbon",
+        "$sourceId": "cbs2i-salvage",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Salvage depot to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-c-a13-salvage": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 2.3157894736842106,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2i-f-c-a4-salvage": {
+            "quantityName": "Transport-to-site emissions attributed (A4)",
+            "displayName": "Transport carbon",
+            "value": 0.636842105263158,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-bldg-embodied-carbon",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Campus building (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-c-bldg": {
+            "quantityName": "Embodied carbon attributed to the building (A1-A5)",
+            "displayName": "Carbon attributed, building",
+            "value": 1071.532778118693,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-sitew-embodied-carbon",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-sitew",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Site works and earthworks (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-c-sitew": {
+            "quantityName": "Embodied carbon attributed to site works (A1-A5)",
+            "displayName": "Carbon attributed, site works",
+            "value": 126.83225960513755,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-bldg-biochar-embodied-carbon",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-biochar",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building to Biochar removal plant (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-off-bldg-biochar": {
+            "quantityName": "Building carbon liability neutralised by retired removal credits (biochar)",
+            "displayName": "Offset, building",
+            "value": 321.4598334356079,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-sitew-biochar-embodied-carbon",
+        "$sourceId": "cbs2i-sitew",
+        "$targetId": "cbs2i-biochar",
+        "$relationshipName": "flowsTo",
+        "name": "Site works and earthworks to Biochar removal plant (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-off-sitew-biochar": {
+            "quantityName": "Site-works carbon liability neutralised by retired removal credits (biochar)",
+            "displayName": "Offset, site works",
+            "value": 38.049677881541264,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-bldg-forest-embodied-carbon",
+        "$sourceId": "cbs2i-bldg",
+        "$targetId": "cbs2i-forest",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building to Reforestation project (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-off-bldg-forest": {
+            "quantityName": "Building carbon liability neutralised by retired removal credits (forest)",
+            "displayName": "Offset, building",
+            "value": 750.072944683085,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-sitew-forest-embodied-carbon",
+        "$sourceId": "cbs2i-sitew",
+        "$targetId": "cbs2i-forest",
+        "$relationshipName": "flowsTo",
+        "name": "Site works and earthworks to Reforestation project (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2i-f-off-sitew-forest": {
+            "quantityName": "Site-works carbon liability neutralised by retired removal credits (forest)",
+            "displayName": "Offset, site works",
+            "value": 88.78258172359628,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-timber-yard-biogenic-carbon",
+        "$sourceId": "cbs2i-timber",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Mass-timber plant to Logistics and sorting yard (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2i-f-bio-deliv": {
+            "quantityName": "Biogenic carbon dioxide stored in delivered timber",
+            "displayName": "Stored carbon delivered",
+            "value": 635.4557823129252,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-bldg-biogenic-carbon",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Campus building (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2i-f-bio-bldg": {
+            "quantityName": "Biogenic carbon dioxide stored in building timber",
+            "displayName": "Stored carbon to building",
+            "value": 596.9333333333333,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-sitew-biogenic-carbon",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-sitew",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Site works and earthworks (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2i-f-bio-sitew": {
+            "quantityName": "Biogenic carbon dioxide stored in site timber and reused offcuts",
+            "displayName": "Stored carbon to site works",
+            "value": 32.16789115646261,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-mrf-biogenic-carbon",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-mrf",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Materials recovery facility (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2i-f-bio-mrf": {
+            "quantityName": "Biogenic carbon dioxide in offcuts to board mill",
+            "displayName": "Stored carbon to recovery",
+            "value": 5.719102040816346,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-yard-landfill-biogenic-carbon",
+        "$sourceId": "cbs2i-yard",
+        "$targetId": "cbs2i-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Landfill (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2i-f-bio-landfill": {
+            "quantityName": "Biogenic carbon dioxide in offcuts to landfill",
+            "displayName": "Stored carbon to landfill",
+            "value": 0.6354557823129274,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-r-flow-grid-yard-construction-energy",
+        "$sourceId": "cbs2i-grid",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Utility grid to Logistics and sorting yard (construction-energy)",
+        "system": "construction-energy",
+        "flow": {
+          "cbs2i-f-site-elec": {
+            "quantityName": "Electricity for the all-electric construction site",
+            "displayName": "Site electricity",
+            "value": 51.0,
+            "unit": "MWh/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2i-x-sun-pvroof",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvroof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar irradiation incident on roof array modules",
+        "displayName": "Sunlight on modules",
+        "value": 1018.5,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-pvroof-loss",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvroof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reflected light and heat rejected by PV roof array",
+        "displayName": "PV heat and reflection",
+        "value": 834.7626,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-sun-pvfac",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvfac",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar irradiation incident on facade louvres modules",
+        "displayName": "Sunlight on modules",
+        "value": 146.25,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-pvfac-loss",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvfac",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reflected light and heat rejected by PV facade louvres",
+        "displayName": "PV heat and reflection",
+        "value": 119.8665,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-sun-pvcan",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvcan",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar irradiation incident on canopy modules",
+        "displayName": "Sunlight on modules",
+        "value": 567.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-pvcan-loss",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvcan",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reflected light and heat rejected by PV canopy",
+        "displayName": "PV heat and reflection",
+        "value": 464.71320000000003,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-sun-pvshed",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvshed",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Solar irradiation incident on shed roof modules",
+        "displayName": "Sunlight on modules",
+        "value": 94.5,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-pvshed-loss",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvshed",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reflected light and heat rejected by PV shed roof",
+        "displayName": "PV heat and reflection",
+        "value": 77.4522,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-batt-loss",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-batt",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Battery conversion heat loss",
+        "displayName": "Battery heat loss",
+        "value": 5.61040613031555,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-dist-loss",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-msb",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Distribution heat loss",
+        "displayName": "Distribution heat loss",
+        "value": 3.5297429642045453,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-heat-cafe",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-cafe",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Cafe kitchen heat released to surroundings (equal to electricity supplied)",
+        "displayName": "Cafe kitchen heat",
+        "value": 33.88,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-heat-ptp",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-ptp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Potable plant heat released to surroundings (equal to electricity supplied)",
+        "displayName": "Potable plant heat",
+        "value": 0.7404583333333339,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-heat-wwt",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-wwt",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Reclamation plant heat released to surroundings (equal to electricity supplied)",
+        "displayName": "Reclamation plant heat",
+        "value": 3.0326362500000004,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-heat-rtank",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-rtank",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Booster pump heat released to surroundings (equal to electricity supplied)",
+        "displayName": "Booster pump heat",
+        "value": 0.4328,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-heat-gh",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-gh",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Greenhouse fan heat released to surroundings (equal to electricity supplied)",
+        "displayName": "Greenhouse fan heat",
+        "value": 0.5,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-heat-pack",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pack",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Cold room heat released to surroundings (equal to electricity supplied)",
+        "displayName": "Cold room heat",
+        "value": 3.4,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-heat-compost",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Composter drive heat released to surroundings (equal to electricity supplied)",
+        "displayName": "Composter drive heat",
+        "value": 0.8,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-heat-evc",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-evc",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Energy leaving in vehicles released to surroundings (equal to electricity supplied)",
+        "displayName": "Energy leaving in vehicles",
+        "value": 18.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-heat-slight",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-slight",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Site lighting light and heat released to surroundings (equal to electricity supplied)",
+        "displayName": "Site lighting light and heat",
+        "value": 3.5,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-hp-ambient-in",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-hp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Ambient heat absorbed in heating mode",
+        "displayName": "Ambient heat to heat pump",
+        "value": 27.87878787878788,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-hp-reject",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-hp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Heat rejected to outdoor air in cooling mode",
+        "displayName": "Heat rejected by cooling",
+        "value": 220.9090909090909,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-dhw-ambient-in",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-dhw",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Ambient heat absorbed by heat pump water heater",
+        "displayName": "Ambient heat to water heater",
+        "value": 16.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-gains",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Net solar, occupant and outdoor-air heat gains to building zones",
+        "displayName": "Solar and occupant heat gains",
+        "value": 103.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-env-loss",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Envelope and ventilation heat loss plus hot-water drain heat",
+        "displayName": "Envelope and drain heat loss",
+        "value": 97.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-rain-roof",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain falling on building roof",
+        "displayName": "Rain on roof",
+        "value": 1380.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-roof-evap",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Roof wetting and evaporation loss",
+        "displayName": "Roof evaporation loss",
+        "value": 165.6,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-rain-canopy",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvcan",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain falling on PV canopy",
+        "displayName": "Rain on canopy",
+        "value": 480.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-canopy-evap",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-pvcan",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Canopy wetting and evaporation loss",
+        "displayName": "Canopy evaporation loss",
+        "value": 47.999999999999986,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-consumed-bldg",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-bldg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Water drunk, evaporated or carried out of building",
+        "displayName": "Water consumed, building",
+        "value": 66.60000000000001,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-consumed-cafe",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-cafe",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Water leaving in food and as steam from kitchen",
+        "displayName": "Water consumed, cafe",
+        "value": 21.175,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-wetland-et",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-wwt",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration from polishing wetland",
+        "displayName": "Wetland evapotranspiration",
+        "value": 134.7838333333333,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-vapour",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-hp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Water vapour condensed from outdoor air on cooling coils",
+        "displayName": "Condensed air moisture",
+        "value": 79.34175727299443,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-et-beds",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-beds",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Irrigation water transpired, evaporated or held in crops (market garden)",
+        "displayName": "Bed evapotranspiration",
+        "value": 175.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-et-gh",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-gh",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Irrigation water transpired, evaporated or held in crops (greenhouse)",
+        "displayName": "Greenhouse evapotranspiration",
+        "value": 67.5,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-et-orchard",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-orchard",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Irrigation water transpired by food forest",
+        "displayName": "Food-forest transpiration",
+        "value": 30.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-rain-land",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-land",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain falling on landscape, food plots and paving",
+        "displayName": "Rain on ground surfaces",
+        "value": 3780.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-land-et",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-land",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration of rain and landscape irrigation",
+        "displayName": "Ground evapotranspiration",
+        "value": 1731.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-land-infil",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-land",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Infiltration below root zone",
+        "displayName": "Ground infiltration",
+        "value": 1512.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-rain-rg",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain falling on rain gardens",
+        "displayName": "Rain on rain gardens",
+        "value": 360.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-rg-infil",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Infiltration from rain gardens to groundwater",
+        "displayName": "Rain-garden infiltration",
+        "value": 1847.9885297335682,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-rg-et",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-rg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration from rain gardens",
+        "displayName": "Rain-garden evapotranspiration",
+        "value": 125.99921793637964,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-beds-growth",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-beds",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "food",
+        "quantityName": "Biomass built from air, water and sunlight in market garden (fresh mass)",
+        "displayName": "Plant growth",
+        "value": 3.0,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-beds-mineral",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-beds",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "food",
+        "quantityName": "Compost decomposed in market garden soil",
+        "displayName": "Compost decomposition",
+        "value": 1.2000000000000002,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-gh-growth",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-gh",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "food",
+        "quantityName": "Biomass built from air, water and sunlight in greenhouse (fresh mass)",
+        "displayName": "Plant growth",
+        "value": 1.2750000000000001,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-gh-mineral",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-gh",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "food",
+        "quantityName": "Compost decomposed in greenhouse soil",
+        "displayName": "Compost decomposition",
+        "value": 0.24,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-orchard-growth",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-orchard",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "food",
+        "quantityName": "Biomass built from air, water and sunlight in food forest (fresh mass)",
+        "displayName": "Plant growth",
+        "value": 0.5499999999999999,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-orchard-mineral",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-orchard",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "food",
+        "quantityName": "Compost decomposed in food forest soil",
+        "displayName": "Compost decomposition",
+        "value": 0.24359999999999987,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-eaten",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-cafe",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "food",
+        "quantityName": "Food eaten by building occupants",
+        "displayName": "Food eaten",
+        "value": 17.99875,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-compost-loss",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-compost",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "food",
+        "quantityName": "Water vapour and carbon dioxide released during composting",
+        "displayName": "Composting mass loss",
+        "value": 3.1567499999999997,
+        "unit": "t/year"
+      },
+      {
+        "$relationshipId": "cbs2i-x-c-a5",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "embodied-carbon",
+        "quantityName": "Construction-process emissions attributed (A5)",
+        "displayName": "Construction-process carbon",
+        "value": 22.93338742190008,
+        "unit": "tCO2e/construction phase"
+      },
+      {
+        "$relationshipId": "cbs2i-x-site-heat",
+        "$sourceId": "cbs2i-boundary",
+        "$targetId": "cbs2i-yard",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "construction-energy",
+        "quantityName": "Heat dissipated by site plant and cabins",
+        "displayName": "Site plant heat",
+        "value": 51.0,
+        "unit": "MWh/construction phase"
+      }
+    ]
+  }
+}
