@@ -1,0 +1,65 @@
+STRUCTURAL CHECKS ON EXPORTED graph.json / ledger.json (local; not an Azure import, not the official DTDL parser)
+[PASS] Explorer envelope fileVersion 1.0.0
+[PASS] twin IDs unique (17)
+[PASS] every twin references a model ID defined in model.json
+[PASS] exactly one SpatiotemporalBoundary
+[PASS] twins carry only declared properties
+[PASS] twin name/system are strings; displayName <= 30 chars
+[PASS] stock map entries well-formed with finite opening/closing (22 stocks)
+[PASS] relationship IDs unique (53)
+[PASS] relationship endpoints exist
+[PASS] relationship names declared in model
+[PASS] flowsTo relationships and flow map entries well-formed (26 flows)
+[PASS] stock and flow IDs unique across the graph
+[PASS] boundary exchanges run boundary -> asset with direction and nonnegative value (14)
+[PASS] site twin linked to the boundary with boundedBy
+[PASS] boundary stockIds/flowIds reference existing IDs, all true
+[PASS] containment has no cycles and one parent per asset
+[PASS] no stocks attached to the site container twin
+[PASS] boundary stockIds = all stocks of contained (on-site) assets
+[PASS] boundary flowIds = all flows with at least one end inside
+[PASS] boundarySystemDefinition entries: ['habitat']
+[PASS] ledger.json lists the same stocks, flows and exchanges with identical values
+[PASS] every system name used on a relationship has units recorded in the ledger
+
+MASS / ENERGY BALANCES (inflows - outflows - stock change)
+[PASS] habitat | Existing ruderal vegetation: in 0.000 - out 0.288 - dStock -2.880/10 = +0.0000 t DM/year
+[PASS] habitat | Oak-hickory woodland: in 2.890 - out 1.630 - dStock 12.600/10 = +0.0000 t DM/year
+[PASS] habitat | Shrubland and edge: in 0.750 - out 0.476 - dStock 2.743/10 = +0.0000 t DM/year
+[PASS] habitat | Native meadow: in 2.455 - out 2.070 - dStock 3.850/10 = +0.0000 t DM/year
+[PASS] habitat | Meadow under solar array: in 0.147 - out 0.124 - dStock 0.231/10 = -0.0000 t DM/year
+[PASS] habitat | Rain garden wet meadow: in 0.451 - out 0.381 - dStock 0.700/10 = +0.0000 t DM/year
+[PASS] habitat | Treatment wetland plants: in 0.225 - out 0.195 - dStock 0.300/10 = +0.0000 t DM/year
+[PASS] habitat | Lagoon aquatic community: in 0.321 - out 0.297 - dStock 0.241/10 = +0.0000 t DM/year
+[PASS] habitat | Demonstration gardens: in 0.481 - out 0.433 - dStock 0.480/10 = -0.0000 t DM/year
+[PASS] habitat | Green roof planting: in 0.085 - out 0.077 - dStock 0.085/10 = -0.0000 t DM/year
+[PASS] habitat | Atrium planting: in 0.019 - out 0.017 - dStock 0.018/10 = -0.0000 t DM/year
+[PASS] habitat | Rebuilt soil profile: in 4.777 - out 8.839 - dStock -40.617/10 = +0.0000 t DM/year
+[PASS] habitat | WHOLE BOUNDARY: in 8.115 - out 10.339 - dStock -22.249/10 = +0.0000 t DM/year
+[SKIP] habitat-quality: state indicator, not a conserved quantity - no balance applies
+
+DESIGN AND PERFORMANCE CHECKS
+[PASS] KPI ecological quality: site-wide score 0.08 -> 0.54 (0.09 -> 0.65 habitat-ha; target >= 0.50 and >= 4x baseline)
+[PASS] KPI biomass: live biomass 2.9 -> 21.2 t DM at year 10 (7.4x; target >= 5x)
+[PASS] soil organic matter 41 t before soil rebuilding -> 125 t at planting -> 85 t at year 10 (target >= 1.5x the pre-rebuild level)
+[PASS] KPI native communities: 10086 m2 = 84% of the site planted with native communities (target >= 70 %); 1314 m2 stays sealed (PV roof, paving)
+[PASS] KPI biodiversity (specification): 9 community types, 150 native species specified (target >= 6 and >= 120)
+[PASS] fauna habitat features specified: 70 in 7 types
+[PASS] KPI aquatic life, overwintering: 2.0 m deep zone on 30% of the lagoon leaves 1.4 m of water under 0.6 m of ice (target >= 1.0 m)
+[PASS] aquatic life, water level: lagoon holds 374 m3 or more in the dry-year test (minimum 300 m3, 0.25 m drawdown)
+[PASS] aquatic life, flushing: mean residence time 73 days (target <= 120 days to limit stagnation)
+[INFO] aquatic life, water quality: by the water design, treated wastewater does not enter the lagoon (it goes to the dispersal bed); inflow is roof and slope runoff only
+[PASS] KPI biophilic, views: plan depth 15 m puts all floor area within 7.5 m of a window (target <= 7.5 m)
+[PASS] biophilic design patterns addressed: 14 of 14 (target >= 10), each tied to a named design element
+[PASS] nature access: 420 m accessible switchback path at 5 % grade or less and an 80 m2 outdoor classroom use 836 m2 of the 900 m2 paving allocation
+[PASS] establishment watering matches the water design: 1,000 container-grown woody plants, 500 per season over two seasons
+[PASS] community areas plus sealed surfaces sum to the 12,000 m2 site
+[INFO] live biomass plus soil organic matter: 44 t before restoration -> 106 t at year 10 (2.4x); between planting and year 10 the total falls by 19 t as construction-stage compost decomposes
+[INFO] net primary production 7.8 t DM/yr; carbon held in live biomass at year 10 about 37 tCO2
+[INFO] meadow under the solar array is given 60 % of open-meadow growth and a lower condition score (0.45 vs 0.70) because of shade
+[INFO] trade-off: fish eat amphibian eggs and larvae, so fish are limited to the lagoon and three fishless pools are built in the rain gardens
+[UNTESTED] baseline ecological survey; condition scores are design judgement
+[UNTESTED] species lists against the local ecoregion and nursery availability of local-ecotype stock
+[UNTESTED] fauna response, invasive re-colonisation and deer browse (monitoring plan specified, outcomes unknown)
+[UNTESTED] soil contamination effects on planting; lagoon water quality (dissolved oxygen, nutrients)
+[UNTESTED] occupant experience of the biophilic measures (post-occupancy survey)

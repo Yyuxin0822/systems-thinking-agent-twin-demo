@@ -1,0 +1,1381 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "bgrc-ha-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "1.2 ha brownfield extension site of the botanical garden and conservatory campus (building, slopes and landscape inside the property line)",
+    "period": "2030-01-01/2039-12-31 (first ten years after planting)",
+    "isEnvironment": true,
+    "stockIds": {
+     "bgrc-ha-stk-ruderal": true,
+     "bgrc-ha-stk-live-woodland": true,
+     "bgrc-ha-stk-q-woodland": true,
+     "bgrc-ha-stk-live-shrub": true,
+     "bgrc-ha-stk-q-shrub": true,
+     "bgrc-ha-stk-live-meadow": true,
+     "bgrc-ha-stk-q-meadow": true,
+     "bgrc-ha-stk-live-pvmeadow": true,
+     "bgrc-ha-stk-q-pvmeadow": true,
+     "bgrc-ha-stk-live-raing": true,
+     "bgrc-ha-stk-q-raing": true,
+     "bgrc-ha-stk-live-wetland": true,
+     "bgrc-ha-stk-q-wetland": true,
+     "bgrc-ha-stk-live-lagoon": true,
+     "bgrc-ha-stk-q-lagoon": true,
+     "bgrc-ha-stk-fauna": true,
+     "bgrc-ha-stk-live-gardens": true,
+     "bgrc-ha-stk-q-gardens": true,
+     "bgrc-ha-stk-live-groof": true,
+     "bgrc-ha-stk-q-groof": true,
+     "bgrc-ha-stk-live-atrium": true,
+     "bgrc-ha-stk-som": true
+    },
+    "flowIds": {
+     "bgrc-ha-flw-clear": true,
+     "bgrc-ha-flw-plant-woodland": true,
+     "bgrc-ha-flw-litter-woodland": true,
+     "bgrc-ha-flw-plant-shrub": true,
+     "bgrc-ha-flw-litter-shrub": true,
+     "bgrc-ha-flw-plant-meadow": true,
+     "bgrc-ha-flw-cut-meadow": true,
+     "bgrc-ha-flw-litter-meadow": true,
+     "bgrc-ha-flw-plant-pvmeadow": true,
+     "bgrc-ha-flw-cut-pvmeadow": true,
+     "bgrc-ha-flw-litter-pvmeadow": true,
+     "bgrc-ha-flw-plant-raing": true,
+     "bgrc-ha-flw-cut-raing": true,
+     "bgrc-ha-flw-litter-raing": true,
+     "bgrc-ha-flw-plant-wetland": true,
+     "bgrc-ha-flw-cut-wetland": true,
+     "bgrc-ha-flw-plant-lagoon": true,
+     "bgrc-ha-flw-cut-lagoon": true,
+     "bgrc-ha-flw-plant-gardens": true,
+     "bgrc-ha-flw-cut-gardens": true,
+     "bgrc-ha-flw-litter-gardens": true,
+     "bgrc-ha-flw-plant-groof": true,
+     "bgrc-ha-flw-fish": true,
+     "bgrc-ha-flw-plant-atrium": true,
+     "bgrc-ha-flw-cut-atrium": true,
+     "bgrc-ha-flw-compost-back": true
+    },
+    "boundarySystemDefinition": {
+     "habitat": {
+      "flowUnit": "t DM/year",
+      "stockUnit": "t DM",
+      "flowToStockFactor": 10.0
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Brownfield garden research center site (1.2 ha)",
+    "displayName": "Research center site",
+    "system": "habitat",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ha-nursery",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock)",
+    "displayName": "Native plant nursery",
+    "system": "habitat",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ha-compost",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Botanical garden campus composting facility",
+    "displayName": "Campus compost facility",
+    "system": "habitat",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ha-bldg",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Education, research and office building (carries green roof and atrium planting)",
+    "displayName": "Research center building",
+    "system": "habitat",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ha-ruderal",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing ruderal and invasive vegetation on the brownfield",
+    "displayName": "Existing ruderal vegetation",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-ruderal": {
+      "quantityName": "live biomass of ruderal and invasive vegetation",
+      "displayName": "Ruderal biomass",
+      "opening": 2.8800000000000003,
+      "closing": 0.0,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-woodland",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Oak-hickory woodland on steep slopes, 3600 m2",
+    "displayName": "Oak-hickory woodland",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-woodland": {
+      "quantityName": "live plant biomass (above and below ground) in oak-hickory woodland",
+      "displayName": "Woodland biomass",
+      "opening": 0.0,
+      "closing": 12.6,
+      "unit": "t DM"
+     },
+     "bgrc-ha-stk-q-woodland": {
+      "quantityName": "habitat quality of oak-hickory woodland (area x condition score)",
+      "displayName": "Woodland quality",
+      "opening": 0.028800000000000006,
+      "closing": 0.216,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-shrub",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Native shrubland and woodland edge, 1247 m2",
+    "displayName": "Shrubland and edge",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-shrub": {
+      "quantityName": "live plant biomass (above and below ground) in shrubland and edge",
+      "displayName": "Shrubland biomass",
+      "opening": 0.0,
+      "closing": 2.7426666666666653,
+      "unit": "t DM"
+     },
+     "bgrc-ha-stk-q-shrub": {
+      "quantityName": "habitat quality of shrubland and edge (area x condition score)",
+      "displayName": "Shrubland quality",
+      "opening": 0.00997333333333333,
+      "closing": 0.07479999999999996,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-meadow",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Native tallgrass and forb meadow on slopes, 3500 m2",
+    "displayName": "Native meadow",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-meadow": {
+      "quantityName": "live plant biomass (above and below ground) in native meadow",
+      "displayName": "Meadow biomass",
+      "opening": 0.0,
+      "closing": 3.8499999999999996,
+      "unit": "t DM"
+     },
+     "bgrc-ha-stk-q-meadow": {
+      "quantityName": "habitat quality of native meadow (area x condition score)",
+      "displayName": "Meadow quality",
+      "opening": 0.028000000000000004,
+      "closing": 0.24499999999999997,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-pvmeadow",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Shade-tolerant meadow under the solar slope array, 350 m2",
+    "displayName": "Meadow under solar array",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-pvmeadow": {
+      "quantityName": "live plant biomass (above and below ground) in meadow under solar array",
+      "displayName": "Array meadow biomass",
+      "opening": 0.0,
+      "closing": 0.231,
+      "unit": "t DM"
+     },
+     "bgrc-ha-stk-q-pvmeadow": {
+      "quantityName": "habitat quality of meadow under solar array (area x condition score)",
+      "displayName": "Array meadow quality",
+      "opening": 0.002800000000000001,
+      "closing": 0.015750000000000004,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-raing",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Rain garden wet meadow with fishless amphibian pools, 500 m2",
+    "displayName": "Rain garden wet meadow",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-raing": {
+      "quantityName": "live plant biomass (above and below ground) in rain garden wet meadow",
+      "displayName": "Rain garden biomass",
+      "opening": 0.0,
+      "closing": 0.7000000000000001,
+      "unit": "t DM"
+     },
+     "bgrc-ha-stk-q-raing": {
+      "quantityName": "habitat quality of rain garden wet meadow (area x condition score)",
+      "displayName": "Rain garden quality",
+      "opening": 0.004000000000000001,
+      "closing": 0.03,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-wetland",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Treatment wetland bulrush and sedge bed, 150 m2",
+    "displayName": "Treatment wetland plants",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-wetland": {
+      "quantityName": "live plant biomass (above and below ground) in treatment wetland plants",
+      "displayName": "Wetland biomass",
+      "opening": 0.0,
+      "closing": 0.3,
+      "unit": "t DM"
+     },
+     "bgrc-ha-stk-q-wetland": {
+      "quantityName": "habitat quality of treatment wetland plants (area x condition score)",
+      "displayName": "Wetland quality",
+      "opening": 0.0012000000000000001,
+      "closing": 0.0075,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-lagoon",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lagoon: emergent shelf, floating and submerged plants, aquatic fauna, 400 m2",
+    "displayName": "Lagoon aquatic community",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-lagoon": {
+      "quantityName": "live plant biomass (above and below ground) in lagoon aquatic community",
+      "displayName": "Lagoon biomass",
+      "opening": 0.0,
+      "closing": 0.24,
+      "unit": "t DM"
+     },
+     "bgrc-ha-stk-q-lagoon": {
+      "quantityName": "habitat quality of lagoon aquatic community (area x condition score)",
+      "displayName": "Lagoon quality",
+      "opening": 0.0032000000000000006,
+      "closing": 0.024,
+      "unit": "habitat-ha"
+     },
+     "bgrc-ha-stk-fauna": {
+      "quantityName": "fish, amphibian and aquatic invertebrate biomass in the lagoon",
+      "displayName": "Lagoon fauna",
+      "opening": 0.0,
+      "closing": 0.0015,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-gardens",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Demonstration gardens: native cultivars, pollinator and edible beds, 600 m2",
+    "displayName": "Demonstration gardens",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-gardens": {
+      "quantityName": "live plant biomass (above and below ground) in demonstration gardens",
+      "displayName": "Gardens biomass",
+      "opening": 0.0,
+      "closing": 0.48,
+      "unit": "t DM"
+     },
+     "bgrc-ha-stk-q-gardens": {
+      "quantityName": "habitat quality of demonstration gardens (area x condition score)",
+      "displayName": "Gardens quality",
+      "opening": 0.0048000000000000004,
+      "closing": 0.024,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-groof",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Green roof: native sedge, forb and sedum mix, 339 m2",
+    "displayName": "Green roof planting",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-groof": {
+      "quantityName": "live plant biomass (above and below ground) in green roof planting",
+      "displayName": "Green roof biomass",
+      "opening": 0.0,
+      "closing": 0.08483333333333334,
+      "unit": "t DM"
+     },
+     "bgrc-ha-stk-q-groof": {
+      "quantityName": "habitat quality of green roof planting (area x condition score)",
+      "displayName": "Green roof quality",
+      "opening": 0.0027146666666666673,
+      "closing": 0.013573333333333335,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-atrium",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Atrium planting beds and green wall, 60 m2",
+    "displayName": "Atrium planting",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-live-atrium": {
+      "quantityName": "live plant biomass in atrium beds and green wall",
+      "displayName": "Atrium plant biomass",
+      "opening": 0.0,
+      "closing": 0.018,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ha-soil",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m",
+    "displayName": "Rebuilt soil profile",
+    "system": "habitat",
+    "stock": {
+     "bgrc-ha-stk-som": {
+      "quantityName": "soil organic matter in rebuilt soil profile",
+      "displayName": "Soil organic matter",
+      "opening": 125.14599999999999,
+      "closing": 84.52886005502086,
+      "unit": "t DM"
+     }
+    }
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "bgrc-ha-rel-bounded",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-bldg",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-bldg",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-ruderal",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-ruderal",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-woodland",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-woodland",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-shrub",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-shrub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-meadow",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-meadow",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-pvmeadow",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-pvmeadow",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-raing",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-raing",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-wetland",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-wetland",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-lagoon",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-lagoon",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-gardens",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-gardens",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-groof",
+    "$sourceId": "bgrc-ha-bldg",
+    "$targetId": "bgrc-ha-groof",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-atrium",
+    "$sourceId": "bgrc-ha-bldg",
+    "$targetId": "bgrc-ha-atrium",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-contains-soil",
+    "$sourceId": "bgrc-ha-site",
+    "$targetId": "bgrc-ha-soil",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-ruderal--compost--habitat",
+    "$sourceId": "bgrc-ha-ruderal",
+    "$targetId": "bgrc-ha-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Existing ruderal and invasive vegetation on the brownfield to Botanical garden campus composting facility (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-clear": {
+      "quantityName": "cleared ruderal and invasive vegetation sent for hot composting",
+      "displayName": "Cleared vegetation",
+      "value": 0.28800000000000003,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--woodland--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-woodland",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Oak-hickory woodland on steep slopes, 3600 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-woodland": {
+      "quantityName": "nursery plants and seed for oak-hickory woodland",
+      "displayName": "Woodland planting",
+      "value": 0.01,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-woodland--soil--habitat",
+    "$sourceId": "bgrc-ha-woodland",
+    "$targetId": "bgrc-ha-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Oak-hickory woodland on steep slopes, 3600 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-litter-woodland": {
+      "quantityName": "leaf, stem and root litter from oak-hickory woodland",
+      "displayName": "Woodland litter",
+      "value": 1.6299999999999997,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--shrub--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-shrub",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Native shrubland and woodland edge, 1247 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-shrub": {
+      "quantityName": "nursery plants and seed for shrubland and edge",
+      "displayName": "Shrubland planting",
+      "value": 0.002,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-shrub--soil--habitat",
+    "$sourceId": "bgrc-ha-shrub",
+    "$targetId": "bgrc-ha-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Native shrubland and woodland edge, 1247 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-litter-shrub": {
+      "quantityName": "leaf, stem and root litter from shrubland and edge",
+      "displayName": "Shrubland litter",
+      "value": 0.4757333333333331,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--meadow--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-meadow",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Native tallgrass and forb meadow on slopes, 3500 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-meadow": {
+      "quantityName": "nursery plants and seed for native meadow",
+      "displayName": "Meadow planting",
+      "value": 0.0047,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-meadow--compost--habitat",
+    "$sourceId": "bgrc-ha-meadow",
+    "$targetId": "bgrc-ha-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Native tallgrass and forb meadow on slopes, 3500 m2 to Botanical garden campus composting facility (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-cut-meadow": {
+      "quantityName": "mowings, harvest and cut-back from native meadow",
+      "displayName": "Meadow cuttings",
+      "value": 0.35,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-meadow--soil--habitat",
+    "$sourceId": "bgrc-ha-meadow",
+    "$targetId": "bgrc-ha-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Native tallgrass and forb meadow on slopes, 3500 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-litter-meadow": {
+      "quantityName": "leaf, stem and root litter from native meadow",
+      "displayName": "Meadow litter",
+      "value": 1.7196999999999998,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--pvmeadow--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-pvmeadow",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Shade-tolerant meadow under the solar slope array, 350 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-pvmeadow": {
+      "quantityName": "nursery plants and seed for meadow under solar array",
+      "displayName": "Array meadow planting",
+      "value": 0.0004,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-pvmeadow--compost--habitat",
+    "$sourceId": "bgrc-ha-pvmeadow",
+    "$targetId": "bgrc-ha-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Shade-tolerant meadow under the solar slope array, 350 m2 to Botanical garden campus composting facility (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-cut-pvmeadow": {
+      "quantityName": "mowings, harvest and cut-back from meadow under solar array",
+      "displayName": "Array meadow cuttings",
+      "value": 0.021,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-pvmeadow--soil--habitat",
+    "$sourceId": "bgrc-ha-pvmeadow",
+    "$targetId": "bgrc-ha-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Shade-tolerant meadow under the solar slope array, 350 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-litter-pvmeadow": {
+      "quantityName": "leaf, stem and root litter from meadow under solar array",
+      "displayName": "Array meadow litter",
+      "value": 0.10330000000000003,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--raing--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Rain garden wet meadow with fishless amphibian pools, 500 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-raing": {
+      "quantityName": "nursery plants and seed for rain garden wet meadow",
+      "displayName": "Rain garden planting",
+      "value": 0.0008,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-raing--compost--habitat",
+    "$sourceId": "bgrc-ha-raing",
+    "$targetId": "bgrc-ha-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Rain garden wet meadow with fishless amphibian pools, 500 m2 to Botanical garden campus composting facility (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-cut-raing": {
+      "quantityName": "mowings, harvest and cut-back from rain garden wet meadow",
+      "displayName": "Rain garden cuttings",
+      "value": 0.07500000000000001,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-raing--soil--habitat",
+    "$sourceId": "bgrc-ha-raing",
+    "$targetId": "bgrc-ha-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Rain garden wet meadow with fishless amphibian pools, 500 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-litter-raing": {
+      "quantityName": "leaf, stem and root litter from rain garden wet meadow",
+      "displayName": "Rain garden litter",
+      "value": 0.3058,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--wetland--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Treatment wetland bulrush and sedge bed, 150 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-wetland": {
+      "quantityName": "nursery plants and seed for treatment wetland plants",
+      "displayName": "Wetland planting",
+      "value": 0.00045000000000000004,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-wetland--compost--habitat",
+    "$sourceId": "bgrc-ha-wetland",
+    "$targetId": "bgrc-ha-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Treatment wetland bulrush and sedge bed, 150 m2 to Botanical garden campus composting facility (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-cut-wetland": {
+      "quantityName": "mowings, harvest and cut-back from treatment wetland plants",
+      "displayName": "Wetland cuttings",
+      "value": 0.06,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--lagoon--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Lagoon: emergent shelf, floating and submerged plants, aquatic fauna, 400 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-lagoon": {
+      "quantityName": "nursery plants and seed for lagoon aquatic community",
+      "displayName": "Lagoon planting",
+      "value": 0.00075,
+      "unit": "t DM/year"
+     },
+     "bgrc-ha-flw-fish": {
+      "quantityName": "native small-bodied fish and invertebrates introduced",
+      "displayName": "Native fish stocking",
+      "value": 2.9999999999999997e-05,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-lagoon--compost--habitat",
+    "$sourceId": "bgrc-ha-lagoon",
+    "$targetId": "bgrc-ha-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Lagoon: emergent shelf, floating and submerged plants, aquatic fauna, 400 m2 to Botanical garden campus composting facility (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-cut-lagoon": {
+      "quantityName": "mowings, harvest and cut-back from lagoon aquatic community",
+      "displayName": "Lagoon cuttings",
+      "value": 0.02,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--gardens--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-gardens",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Demonstration gardens: native cultivars, pollinator and edible beds, 600 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-gardens": {
+      "quantityName": "nursery plants and seed for demonstration gardens",
+      "displayName": "Gardens planting",
+      "value": 0.0015,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-gardens--compost--habitat",
+    "$sourceId": "bgrc-ha-gardens",
+    "$targetId": "bgrc-ha-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Demonstration gardens: native cultivars, pollinator and edible beds, 600 m2 to Botanical garden campus composting facility (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-cut-gardens": {
+      "quantityName": "mowings, harvest and cut-back from demonstration gardens",
+      "displayName": "Gardens cuttings",
+      "value": 0.18,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-gardens--soil--habitat",
+    "$sourceId": "bgrc-ha-gardens",
+    "$targetId": "bgrc-ha-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Demonstration gardens: native cultivars, pollinator and edible beds, 600 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-litter-gardens": {
+      "quantityName": "leaf, stem and root litter from demonstration gardens",
+      "displayName": "Gardens litter",
+      "value": 0.2535,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--groof--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-groof",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Green roof: native sedge, forb and sedum mix, 339 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-groof": {
+      "quantityName": "nursery plants and seed for green roof planting",
+      "displayName": "Green roof planting",
+      "value": 0.0005,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-nursery--atrium--habitat",
+    "$sourceId": "bgrc-ha-nursery",
+    "$targetId": "bgrc-ha-atrium",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Atrium planting beds and green wall, 60 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-plant-atrium": {
+      "quantityName": "indoor plants for atrium",
+      "displayName": "Atrium planting",
+      "value": 0.0012000000000000001,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-atrium--compost--habitat",
+    "$sourceId": "bgrc-ha-atrium",
+    "$targetId": "bgrc-ha-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Atrium planting beds and green wall, 60 m2 to Botanical garden campus composting facility (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-cut-atrium": {
+      "quantityName": "prunings and collected litter from atrium",
+      "displayName": "Atrium prunings",
+      "value": 0.0174,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-rel-flow-compost--soil--habitat",
+    "$sourceId": "bgrc-ha-compost",
+    "$targetId": "bgrc-ha-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Botanical garden campus composting facility to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-ha-flw-compost-back": {
+      "quantityName": "finished compost returned as top-dressing for garden beds",
+      "displayName": "Compost top-dressing",
+      "value": 0.28936,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-woodland",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-woodland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of oak-hickory woodland",
+    "displayName": "Woodland growth",
+    "value": 2.88,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-shrub",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-shrub",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of shrubland and edge",
+    "displayName": "Shrubland growth",
+    "value": 0.7479999999999997,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-meadow",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-meadow",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of native meadow",
+    "displayName": "Meadow growth",
+    "value": 2.4499999999999997,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-pvmeadow",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-pvmeadow",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of meadow under solar array",
+    "displayName": "Array meadow growth",
+    "value": 0.14700000000000002,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-raing",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of rain garden wet meadow",
+    "displayName": "Rain garden growth",
+    "value": 0.45,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-wetland",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of treatment wetland plants",
+    "displayName": "Wetland growth",
+    "value": 0.22499999999999998,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-decay-wetland",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "litter decomposed in place in treatment wetland plants",
+    "displayName": "Wetland litter decay",
+    "value": 0.13545,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-lagoon",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of lagoon aquatic community",
+    "displayName": "Lagoon growth",
+    "value": 0.32,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-decay-lagoon",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "litter decomposed in place in lagoon aquatic community",
+    "displayName": "Lagoon litter decay",
+    "value": 0.27662999999999993,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-gardens",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-gardens",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of demonstration gardens",
+    "displayName": "Gardens growth",
+    "value": 0.48,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-groof",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-groof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of green roof planting",
+    "displayName": "Green roof growth",
+    "value": 0.08483333333333334,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-decay-groof",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-groof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "litter decomposed in place in green roof planting",
+    "displayName": "Green roof litter decay",
+    "value": 0.07685000000000002,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-npp-atrium",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-atrium",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of atrium planting",
+    "displayName": "Atrium growth",
+    "value": 0.018,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-ha-exc-decomp",
+    "$sourceId": "bgrc-ha-boundary",
+    "$targetId": "bgrc-ha-soil",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "soil organic matter decomposed to carbon dioxide",
+    "displayName": "Soil decomposition",
+    "value": 8.839107327831245,
+    "unit": "t DM/year"
+   }
+  ]
+ }
+}
