@@ -1,0 +1,1531 @@
+{
+  "schemaVersion": "1.0",
+  "designId": "brownfield-garden-research-center-water",
+  "status": "Frozen conceptual design; conditional modeled passes, actual compliance unresolved",
+  "request": "Design a water system for this building and its site that supplies all irrigation, toilet flushing and janitorial water without municipal supply, with municipal water allowed for potable uses. Treat 100% of greywater and sanitary water on site, up to 1.57 m³/day, and reuse it for toilet flushing. Manage the 5-year, 24-hour storm on site.",
+  "sourcePolicy": {
+    "allowed": "Frozen human requests; verified preceding energy folder at commit 9961d3a442d25697d98fa384ef5aedcb94212d0a; exact environmental-metabolism-modeling skill and its two bundled references. No memory, other chats, reference projects, other models or runs used.",
+    "newNumbers": "Every design quantity not in those sources is an explicit planning assumption, not measured evidence.",
+    "technicalOnly": "Microsoft Learn Explorer documentation checked solely for export/import workflow."
+  },
+  "boundary": {
+    "space": "New 2,260 m2 building and its 12,000 m2 site; excludes existing campus demands and upstream catchments. Offsite water utility, storm receiving drain and residual facility are explicit dependencies.",
+    "period": "Nominal non-leap 365-day reference year, January 1 to December 31; cyclic tank stocks. Separate 24-hour storm graph is an alternative scenario, not additional annual volume.",
+    "goals": [
+      {
+        "target": "100% nonpotable municipal-free",
+        "test": "All 855.50 m3/year irrigation, toilet and janitorial demand from on-site treated effluent and harvested rain; no municipal makeup connection.",
+        "finding": "Conditional pass for assumptions and 60-day dry stress; indefinite autonomy not shown."
+      },
+      {
+        "target": "100% wastewater treated onsite, up to 1.57 m3/day",
+        "test": "All 573.05 m3/year enters onsite treatment; two independently rated 2 m3/day trains, each capable of full load, plus redundancy and raw reserve.",
+        "finding": "Hydraulic design passes; treatment quality and actual load not validated. Only full toilet flushing demand is reused to toilets; remaining recovered water serves cleaning/irrigation."
+      },
+      {
+        "target": "5-year 24-hour storm onsite",
+        "test": "Interpret manage as full onsite capture during event, filtration and controlled post-storm discharge; no infiltration or forecast emptying credit.",
+        "finding": "100 mm scenario passes 1,300 m3 usable storage; local 5-year depth and routing unknown. Permanent retention/zero discharge is not achieved."
+      }
+    ]
+  },
+  "systemUnits": {
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+    },
+    "electricity": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    },
+    "heat": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assets": {
+    "bgrc-water-site": {
+      "physicalAsset": "Garden extension site",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "area_m2": 12000
+    },
+    "bgrc-water-municipal": {
+      "physicalAsset": "Municipal potable network",
+      "insideBoundary": false,
+      "role": "input",
+      "scenario": "annual",
+      "restriction": "Potable fixtures only; no nonpotable makeup connection"
+    },
+    "bgrc-water-potable": {
+      "physicalAsset": "Potable fixtures",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "daily_m3": 1.0,
+      "wastewater_return_daily_m3": 0.87,
+      "consumptive_daily_m3": 0.13
+    },
+    "bgrc-water-toilets": {
+      "physicalAsset": "Dual-pipe toilets",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "daily_reclaimed_m3": 0.65
+    },
+    "bgrc-water-janitorial": {
+      "physicalAsset": "Janitorial fixtures",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "daily_reclaimed_m3": 0.05,
+      "return_fraction": 1.0
+    },
+    "bgrc-water-raw": {
+      "physicalAsset": "Raw equalization tank",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "usable_capacity_m3": 15.0,
+      "normal_inventory_m3": 2.0,
+      "emergency_reserve_m3": 13.0,
+      "controls": "No untreated overflow; high level alarms, standby train, occupancy stop before 13 m3 reserve used."
+    },
+    "bgrc-water-plant": {
+      "physicalAsset": "Onsite treatment plant",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "train_count": 2,
+      "each_train_hydraulic_m3_day": 2.0,
+      "design_feed_m3_day": 1.57,
+      "recovery_assumed": 0.95,
+      "plant_room_reservation_m2": 60.0,
+      "treatment": "Screening, equalization, aerobic MBR with nutrient-removal capability, UV plus controlled residual disinfection; separate stabilized residual holding. Either train carries full hydraulic load. Organic/nutrient and pathogen performance unverified.",
+      "quality_control": "Continuous flow, level, turbidity, UV intensity and disinfectant residual; divert off-spec water to raw equalization. Validated quality interlock releases to reuse only. Actual thresholds, log-removal credits, sensors, sampling and permits pending.",
+      "winter": "Enclosed insulated plant and buried frost-protected piping; verified freeze/backup-power design pending."
+    },
+    "bgrc-water-reuse": {
+      "physicalAsset": "Reclaimed service tank",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "usable_capacity_m3": 5.0,
+      "control": "Short-turnover service buffer, recirculation/disinfection; air-gapped rain backup available only after suitable polishing, no municipal backup."
+    },
+    "bgrc-water-seasonal": {
+      "physicalAsset": "Seasonal reclaimed tank",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "usable_capacity_m3": 220.0,
+      "geometric_allowance_m3": 250.0,
+      "controls": "Sealed separate tank, level telemetry, recirculation and disinfection again before reuse. No overflow connection to stormwater. At high-high level cease sanitary inflow/occupancy unless separately approved effluent route exists."
+    },
+    "bgrc-water-roof": {
+      "physicalAsset": "Roof gutters and filters",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "area_m2": 1130.0,
+      "integration": "Uses roof area below/around the frozen 100 kWp PV; cleanable gutters and access, no increase to energy roof footprint."
+    },
+    "bgrc-water-canopy": {
+      "physicalAsset": "PV canopy gutters",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "area_m2": 900.0,
+      "integration": "Requires continuous watertight catchment under frozen 150 kWp PV canopy; 900 m2 is reservation, not verified waterproof area."
+    },
+    "bgrc-water-rain": {
+      "physicalAsset": "Rainwater cistern",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "usable_capacity_m3": 300.0,
+      "geometric_allowance_m3": 360.0,
+      "controls": "Covered, screened, first-flush diverted, filtered and disinfected as required at use. Cyclic opening full is harvested precharge, never municipal top-up."
+    },
+    "bgrc-water-irrigation": {
+      "physicalAsset": "Drip irrigation assembly",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "annual_m3": 600.0,
+      "peak_m3_day": 5.0,
+      "controls": "Soil-moisture interlock; use reclaimed first within plant/soil limits, rain second. No irrigation for disposal on saturated soil."
+    },
+    "bgrc-water-garden": {
+      "physicalAsset": "Irrigated planting beds",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "area_m2": 4000.0,
+      "annual_supplemental_depth_m": 0.15,
+      "irrigation_ET_fraction_assumed": 1.0
+    },
+    "bgrc-water-native": {
+      "physicalAsset": "Other planting terraces",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "area_m2": 3270.0
+    },
+    "bgrc-water-paving": {
+      "physicalAsset": "Accessible paved paths",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "area_m2": 1500.0
+    },
+    "bgrc-water-terraces": {
+      "physicalAsset": "Lined storm terraces",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "area_m2": 1200.0,
+      "usable_ponding_capacity_m3": 300.0,
+      "effective_ponding_depth_m": 0.25,
+      "controls": "Clean imported substrate over engineered isolation liner/cap; no infiltration credited. Terraces separated from steep natural slope; accessible shallow edges, check dams and emergency protected overflow route pending grading design."
+    },
+    "bgrc-water-vault": {
+      "physicalAsset": "Sealed storm vault",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "usable_capacity_m3": 1000.0,
+      "footprint_m2_allowance": 600.0,
+      "effective_water_depth_m": 1.6666666666666667,
+      "controls": "Dedicated storm capacity, normally empty; no reuse storage counted toward storm volume. Retaining, buoyancy and contamination controls require geotechnical design."
+    },
+    "bgrc-water-filter": {
+      "physicalAsset": "Storm polishing chamber",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "controls": "Sediment forebay and filter, contamination-specific media only after sampling. Automated outlet closes through design event; post-event metered release over 72 h, subject to receiving capacity."
+    },
+    "bgrc-water-outfall": {
+      "physicalAsset": "Permitted storm drain",
+      "insideBoundary": false,
+      "role": "output",
+      "scenario": "annual",
+      "dependency": "Receiving storm network or watercourse connection not identified or permitted. Storm-only water; sanitary surplus prohibited."
+    },
+    "bgrc-water-residual": {
+      "physicalAsset": "Treated residual tank",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "usable_capacity_m3": 4.0,
+      "liquid_water_stock_m3": 1.0,
+      "controls": "Water fraction of aerobically stabilized/dewatered treatment residual; monthly licensed collection assumed. All water has passed onsite biological/residual treatment; pathogen and disposal classification unresolved."
+    },
+    "bgrc-water-hauler": {
+      "physicalAsset": "Licensed residual facility",
+      "insideBoundary": false,
+      "role": "output",
+      "scenario": "annual",
+      "dependency": "Hauler and final facility not selected; solids mass and receiving standards unknown."
+    },
+    "bgrc-water-utilities": {
+      "physicalAsset": "Water plant utilities",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "annual",
+      "electricity_mwh_year_allowance": 6.0,
+      "note": "Budget includes aeration, membranes, pumps, UV, recirculation and freeze protection; not vendor verified. Frozen energy site-pump allowance 3.5 MWh/year may overlap, giving 2.5 MWh/year net increment for screening only."
+    },
+    "bgrc-water-storm-site": {
+      "physicalAsset": "Garden storm scenario",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "storm24h",
+      "area_m2": 12000.0,
+      "physicalDesignMapping": "bgrc-water-site"
+    },
+    "bgrc-water-storm-roof": {
+      "physicalAsset": "Roof storm catchment",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "storm24h",
+      "area_m2": 1130,
+      "physicalDesignMapping": "bgrc-water-roof"
+    },
+    "bgrc-water-storm-canopy": {
+      "physicalAsset": "Canopy storm catchment",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "storm24h",
+      "area_m2": 900,
+      "physicalDesignMapping": "bgrc-water-canopy"
+    },
+    "bgrc-water-storm-paving": {
+      "physicalAsset": "Paved storm catchment",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "storm24h",
+      "area_m2": 1500,
+      "physicalDesignMapping": "bgrc-water-paving"
+    },
+    "bgrc-water-storm-garden": {
+      "physicalAsset": "Garden storm catchment",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "storm24h",
+      "area_m2": 4000,
+      "physicalDesignMapping": "bgrc-water-garden"
+    },
+    "bgrc-water-storm-native": {
+      "physicalAsset": "Other planted catchment",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "storm24h",
+      "area_m2": 3270,
+      "physicalDesignMapping": "bgrc-water-native"
+    },
+    "bgrc-water-storm-terraces": {
+      "physicalAsset": "Lined storm terraces",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "storm24h",
+      "area_m2": 1200,
+      "physicalDesignMapping": "bgrc-water-terraces"
+    },
+    "bgrc-water-storm-vault": {
+      "physicalAsset": "Sealed storm vault",
+      "insideBoundary": true,
+      "role": "process",
+      "scenario": "storm24h",
+      "usable_capacity_m3": 1000.0,
+      "physicalDesignMapping": "bgrc-water-vault"
+    }
+  },
+  "stocks": {
+    "bgrc-water-s-raw": {
+      "asset": "bgrc-water-raw",
+      "quantityName": "Raw water inventory",
+      "displayName": "Raw water inventory",
+      "opening": 2.0,
+      "closing": 2.0,
+      "unit": "m3",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "usable_capacity_m3": 15,
+      "basis": "Assumed controlled operating inventory; capacity is separate from stock."
+    },
+    "bgrc-water-s-service": {
+      "asset": "bgrc-water-reuse",
+      "quantityName": "Service water inventory",
+      "displayName": "Service water inventory",
+      "opening": 2.5,
+      "closing": 2.5,
+      "unit": "m3",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "usable_capacity_m3": 5,
+      "basis": "Assumed controlled operating inventory; capacity is separate from stock."
+    },
+    "bgrc-water-s-seasonal": {
+      "asset": "bgrc-water-seasonal",
+      "quantityName": "Seasonal water inventory",
+      "displayName": "Seasonal water inventory",
+      "opening": 74.40100000000001,
+      "closing": 74.40100000000001,
+      "unit": "m3",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "usable_capacity_m3": 220,
+      "basis": "Assumed controlled operating inventory; capacity is separate from stock."
+    },
+    "bgrc-water-s-rain": {
+      "asset": "bgrc-water-rain",
+      "quantityName": "Rainwater inventory",
+      "displayName": "Rainwater inventory",
+      "opening": 300.0,
+      "closing": 300.0,
+      "unit": "m3",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "usable_capacity_m3": 300,
+      "basis": "Assumed controlled operating inventory; capacity is separate from stock."
+    },
+    "bgrc-water-s-residual": {
+      "asset": "bgrc-water-residual",
+      "quantityName": "Residual water inventory",
+      "displayName": "Residual water inventory",
+      "opening": 1.0,
+      "closing": 1.0,
+      "unit": "m3",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "usable_capacity_m3": 4,
+      "basis": "Assumed controlled operating inventory; capacity is separate from stock."
+    },
+    "bgrc-water-s-terrace": {
+      "asset": "bgrc-water-terraces",
+      "quantityName": "Storm ponded water",
+      "displayName": "Storm ponded water",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "m3",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "usable_capacity_m3": 300,
+      "basis": "Assumed controlled operating inventory; capacity is separate from stock."
+    },
+    "bgrc-water-s-vault": {
+      "asset": "bgrc-water-vault",
+      "quantityName": "Storm vault water",
+      "displayName": "Storm vault water",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "m3",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "usable_capacity_m3": 1000,
+      "basis": "Assumed controlled operating inventory; capacity is separate from stock."
+    },
+    "bgrc-water-storm-s-terrace": {
+      "asset": "bgrc-water-storm-terraces",
+      "quantityName": "Event ponded water",
+      "displayName": "Event ponded water",
+      "opening": 0.0,
+      "closing": 300.0,
+      "unit": "m3",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "usable_capacity_m3": 300,
+      "basis": "Assumed controlled operating inventory; capacity is separate from stock."
+    },
+    "bgrc-water-storm-s-vault": {
+      "asset": "bgrc-water-storm-vault",
+      "quantityName": "Event vault water",
+      "displayName": "Event vault water",
+      "opening": 0.0,
+      "closing": 900.0,
+      "unit": "m3",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "usable_capacity_m3": 1000,
+      "basis": "Assumed controlled operating inventory; capacity is separate from stock."
+    }
+  },
+  "flows": {
+    "bgrc-water-f-municipal": {
+      "source": "bgrc-water-municipal",
+      "target": "bgrc-water-potable",
+      "system": "water",
+      "quantityName": "Potable supply",
+      "displayName": "Potable supply",
+      "value": 365.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-potable-return": {
+      "source": "bgrc-water-potable",
+      "target": "bgrc-water-raw",
+      "system": "water",
+      "quantityName": "Potable fixture wastewater",
+      "displayName": "Potable fixture wastewater",
+      "value": 317.55,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-flush-supply": {
+      "source": "bgrc-water-reuse",
+      "target": "bgrc-water-toilets",
+      "system": "water",
+      "quantityName": "Reclaimed flushing supply",
+      "displayName": "Reclaimed flushing supply",
+      "value": 237.25,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-flush-return": {
+      "source": "bgrc-water-toilets",
+      "target": "bgrc-water-raw",
+      "system": "water",
+      "quantityName": "Toilet wastewater",
+      "displayName": "Toilet wastewater",
+      "value": 237.25,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-jan-supply": {
+      "source": "bgrc-water-reuse",
+      "target": "bgrc-water-janitorial",
+      "system": "water",
+      "quantityName": "Reclaimed janitorial supply",
+      "displayName": "Reclaimed janitorial supply",
+      "value": 18.25,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-jan-return": {
+      "source": "bgrc-water-janitorial",
+      "target": "bgrc-water-raw",
+      "system": "water",
+      "quantityName": "Janitorial wastewater",
+      "displayName": "Janitorial wastewater",
+      "value": 18.25,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-raw-plant": {
+      "source": "bgrc-water-raw",
+      "target": "bgrc-water-plant",
+      "system": "water",
+      "quantityName": "All sanitary and greywater",
+      "displayName": "All sanitary and greywater",
+      "value": 573.0500000000001,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-recovered": {
+      "source": "bgrc-water-plant",
+      "target": "bgrc-water-reuse",
+      "system": "water",
+      "quantityName": "Disinfected recovered water",
+      "displayName": "Disinfected recovered water",
+      "value": 544.3975,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-residual-water": {
+      "source": "bgrc-water-plant",
+      "target": "bgrc-water-residual",
+      "system": "water",
+      "quantityName": "Treated residual water",
+      "displayName": "Treated residual water",
+      "value": 28.652500000000032,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-residual-haul": {
+      "source": "bgrc-water-residual",
+      "target": "bgrc-water-hauler",
+      "system": "water",
+      "quantityName": "Residual water haulage",
+      "displayName": "Residual water haulage",
+      "value": 28.652500000000032,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-seasonal-charge": {
+      "source": "bgrc-water-reuse",
+      "target": "bgrc-water-seasonal",
+      "system": "water",
+      "quantityName": "Surplus reclaimed water",
+      "displayName": "Surplus reclaimed water",
+      "value": 288.89750000000004,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-seasonal-irrig": {
+      "source": "bgrc-water-seasonal",
+      "target": "bgrc-water-irrigation",
+      "system": "water",
+      "quantityName": "Reclaimed irrigation supply",
+      "displayName": "Reclaimed irrigation supply",
+      "value": 288.89750000000004,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-rain-irrig": {
+      "source": "bgrc-water-rain",
+      "target": "bgrc-water-irrigation",
+      "system": "water",
+      "quantityName": "Rain irrigation supply",
+      "displayName": "Rain irrigation supply",
+      "value": 311.10249999999996,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-irrig-delivery": {
+      "source": "bgrc-water-irrigation",
+      "target": "bgrc-water-garden",
+      "system": "water",
+      "quantityName": "Drip irrigation delivery",
+      "displayName": "Drip irrigation delivery",
+      "value": 600.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-roof-capture": {
+      "source": "bgrc-water-roof",
+      "target": "bgrc-water-rain",
+      "system": "water",
+      "quantityName": "Collected roof rain",
+      "displayName": "Collected roof rain",
+      "value": 960.5,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-roof-reject": {
+      "source": "bgrc-water-roof",
+      "target": "bgrc-water-terraces",
+      "system": "water",
+      "quantityName": "Roof first flush",
+      "displayName": "Roof first flush",
+      "value": 169.5,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-canopy-capture": {
+      "source": "bgrc-water-canopy",
+      "target": "bgrc-water-rain",
+      "system": "water",
+      "quantityName": "Collected canopy rain",
+      "displayName": "Collected canopy rain",
+      "value": 765.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-canopy-reject": {
+      "source": "bgrc-water-canopy",
+      "target": "bgrc-water-terraces",
+      "system": "water",
+      "quantityName": "Canopy first flush",
+      "displayName": "Canopy first flush",
+      "value": 135.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-rain-overflow": {
+      "source": "bgrc-water-rain",
+      "target": "bgrc-water-terraces",
+      "system": "water",
+      "quantityName": "Cistern overflow",
+      "displayName": "Cistern overflow",
+      "value": 1414.3975,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-garden-runoff": {
+      "source": "bgrc-water-garden",
+      "target": "bgrc-water-terraces",
+      "system": "water",
+      "quantityName": "Surface runoff",
+      "displayName": "Surface runoff",
+      "value": 1200.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-native-runoff": {
+      "source": "bgrc-water-native",
+      "target": "bgrc-water-terraces",
+      "system": "water",
+      "quantityName": "Surface runoff",
+      "displayName": "Surface runoff",
+      "value": 981.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-paving-runoff": {
+      "source": "bgrc-water-paving",
+      "target": "bgrc-water-terraces",
+      "system": "water",
+      "quantityName": "Surface runoff",
+      "displayName": "Surface runoff",
+      "value": 1350.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-terrace-vault": {
+      "source": "bgrc-water-terraces",
+      "target": "bgrc-water-vault",
+      "system": "water",
+      "quantityName": "Managed stormwater",
+      "displayName": "Managed stormwater",
+      "value": 5609.8975,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-vault-filter": {
+      "source": "bgrc-water-vault",
+      "target": "bgrc-water-filter",
+      "system": "water",
+      "quantityName": "Post-storm drawdown",
+      "displayName": "Post-storm drawdown",
+      "value": 5609.8975,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-f-filter-outfall": {
+      "source": "bgrc-water-filter",
+      "target": "bgrc-water-outfall",
+      "system": "water",
+      "quantityName": "Filtered controlled outfall",
+      "displayName": "Filtered controlled outfall",
+      "value": 5609.8975,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-storm-f-roof-runoff": {
+      "source": "bgrc-water-storm-roof",
+      "target": "bgrc-water-storm-terraces",
+      "system": "water",
+      "quantityName": "Event runoff",
+      "displayName": "Event runoff",
+      "value": 113.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-storm-f-canopy-runoff": {
+      "source": "bgrc-water-storm-canopy",
+      "target": "bgrc-water-storm-terraces",
+      "system": "water",
+      "quantityName": "Event runoff",
+      "displayName": "Event runoff",
+      "value": 90.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-storm-f-paving-runoff": {
+      "source": "bgrc-water-storm-paving",
+      "target": "bgrc-water-storm-terraces",
+      "system": "water",
+      "quantityName": "Event runoff",
+      "displayName": "Event runoff",
+      "value": 150.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-storm-f-garden-runoff": {
+      "source": "bgrc-water-storm-garden",
+      "target": "bgrc-water-storm-terraces",
+      "system": "water",
+      "quantityName": "Event runoff",
+      "displayName": "Event runoff",
+      "value": 400.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-storm-f-native-runoff": {
+      "source": "bgrc-water-storm-native",
+      "target": "bgrc-water-storm-terraces",
+      "system": "water",
+      "quantityName": "Event runoff",
+      "displayName": "Event runoff",
+      "value": 327.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    },
+    "bgrc-water-storm-f-terrace-vault": {
+      "source": "bgrc-water-storm-terraces",
+      "target": "bgrc-water-storm-vault",
+      "system": "water",
+      "quantityName": "Event transfer to vault",
+      "displayName": "Event transfer to vault",
+      "value": 900.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Nominal engineering assumption and calculation; see inputs.json"
+    }
+  },
+  "exchanges": {
+    "bgrc-water-x-potable-consumed": {
+      "asset": "bgrc-water-potable",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Consumptive potable use",
+      "displayName": "Consumptive potable use",
+      "value": 47.45,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-roof-rain": {
+      "asset": "bgrc-water-roof",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on roof",
+      "displayName": "Rain on roof",
+      "value": 1130.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-canopy-rain": {
+      "asset": "bgrc-water-canopy",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on canopy",
+      "displayName": "Rain on canopy",
+      "value": 900.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-garden-rain": {
+      "asset": "bgrc-water-garden",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on garden",
+      "displayName": "Rain on garden",
+      "value": 4000.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-garden-ET": {
+      "asset": "bgrc-water-garden",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Evapotranspiration",
+      "displayName": "Evapotranspiration",
+      "value": 3400.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-native-rain": {
+      "asset": "bgrc-water-native",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on native",
+      "displayName": "Rain on native",
+      "value": 3270.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-native-ET": {
+      "asset": "bgrc-water-native",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Evapotranspiration",
+      "displayName": "Evapotranspiration",
+      "value": 2289.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-paving-rain": {
+      "asset": "bgrc-water-paving",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on paving",
+      "displayName": "Rain on paving",
+      "value": 1500.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-paving-ET": {
+      "asset": "bgrc-water-paving",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Evapotranspiration",
+      "displayName": "Evapotranspiration",
+      "value": 150.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-terraces-rain": {
+      "asset": "bgrc-water-terraces",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain on terraces",
+      "displayName": "Rain on terraces",
+      "value": 1200.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-terraces-ET": {
+      "asset": "bgrc-water-terraces",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Evapotranspiration",
+      "displayName": "Evapotranspiration",
+      "value": 840.0,
+      "unit": "m3/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-electricity": {
+      "asset": "bgrc-water-utilities",
+      "direction": "inflow",
+      "system": "electricity",
+      "quantityName": "Water plant electricity",
+      "displayName": "Water plant electricity",
+      "value": 6.0,
+      "unit": "MWh/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-x-heat": {
+      "asset": "bgrc-water-utilities",
+      "direction": "outflow",
+      "system": "heat",
+      "quantityName": "Ultimate heat dissipation",
+      "displayName": "Ultimate heat dissipation",
+      "value": 6.0,
+      "unit": "MWh/year",
+      "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+      "scenario": "annual",
+      "basis": "Annual aggregate end-use dissipation assumption; no stored electrical energy. Independent heat/pump-work details unmodeled."
+    },
+    "bgrc-water-storm-x-roof-rain": {
+      "asset": "bgrc-water-storm-roof",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "100 mm event rain",
+      "displayName": "100 mm event rain",
+      "value": 113.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-storm-x-canopy-rain": {
+      "asset": "bgrc-water-storm-canopy",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "100 mm event rain",
+      "displayName": "100 mm event rain",
+      "value": 90.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-storm-x-paving-rain": {
+      "asset": "bgrc-water-storm-paving",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "100 mm event rain",
+      "displayName": "100 mm event rain",
+      "value": 150.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-storm-x-garden-rain": {
+      "asset": "bgrc-water-storm-garden",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "100 mm event rain",
+      "displayName": "100 mm event rain",
+      "value": 400.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-storm-x-native-rain": {
+      "asset": "bgrc-water-storm-native",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "100 mm event rain",
+      "displayName": "100 mm event rain",
+      "value": 327.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Explicit planning assumption; not measured"
+    },
+    "bgrc-water-storm-x-terraces-rain": {
+      "asset": "bgrc-water-storm-terraces",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "100 mm event rain",
+      "displayName": "100 mm event rain",
+      "value": 120.0,
+      "unit": "m3/event",
+      "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+      "scenario": "storm24h",
+      "basis": "Explicit planning assumption; not measured"
+    }
+  },
+  "assumptions": [
+    {
+      "id": "A01",
+      "statement": "365-day maximum daily wastewater scenario; no supplied headcount. Potable 1.0, consumptive 0.13, flush 0.65 and janitorial 0.05 m3/day sum to 1.57 m3/day treatment feed. No additional research process wastewater allowed without characterization and capacity review."
+    },
+    {
+      "id": "A02",
+      "statement": "Annual rain 1,000 mm and monthly sequence are invented engineering stress inputs, not local climate data. 85% roof/canopy collection, 90% paving runoff, 70% planted rainfall ET; no infiltration credited. Garden supplemental irrigation 150 mm over 4,000 m2 in 120 days."
+    },
+    {
+      "id": "A03",
+      "statement": "No municipal water is connected directly to irrigation, toilets or janitorial network. Recycled potable-origin sanitary water is an expressly allowed source under the user requirement; this is not independence from municipal potable service."
+    },
+    {
+      "id": "A04",
+      "statement": "95% net treatment recovery; 5% water in stabilized treated residual is removed to licensed facility. No untreated hydraulic bypass. Solids, nutrients, pathogens and chemicals need separate mass/quality records once measured."
+    },
+    {
+      "id": "A05",
+      "statement": "600 m3 irrigation is consumptive ET in the annual accounting; soil moisture is cyclic, drainage/leaching unquantified. Monthly balance assumes delivered monthly rain timing; event/daily rain sequence unverified."
+    },
+    {
+      "id": "A06",
+      "statement": "Cyclic annual rain stock starts/ends full at 300 m3 after commissioning with harvested water. Seasonal reclaimed starts/ends at 74.401 m3 and peaks at 193.9175 m3; 120-day June 1-September 28 irrigation season."
+    },
+    {
+      "id": "A07",
+      "statement": "100 mm storm assumes 100% runoff from the entire 12,000 m2, no infiltration, no rainwater storage credit, no drawdown during rainfall and no upstream run-on. Storage is 1,300 m3 usable excluding media, sediment allowance, structural displacement and freeboard; detailed geometry still needed."
+    },
+    {
+      "id": "A08",
+      "statement": "Manage onsite is interpreted as capture and treatment during the event followed by permitted controlled stormwater discharge. Permanent zero discharge would fail the modeled annual balance and needs a different design."
+    },
+    {
+      "id": "A09",
+      "statement": "Water plant electricity budget 6 MWh/year is an allowance. If the frozen 3.5 MWh site-pump budget covers part of it, extra 2.5 MWh gives nominal combined energy coverage 157.63%; this is a screening comparison, not modification or revalidation of the frozen energy design."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "bgrc-water-u-climate",
+      "asset": "bgrc-water-rain",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Actual precipitation and drought sequence",
+      "unit": "mm/day",
+      "value": null,
+      "reason": "Location, historical daily rain, climate change and irrigation demand absent. Annual and dry-spell supply reliability incomplete.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-storm-depth",
+      "asset": "bgrc-water-terraces",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Local 5-year 24-hour depth and hyetograph",
+      "unit": "mm/24h",
+      "value": null,
+      "reason": "100 mm is an assumed sizing envelope, not a local return-period estimate. Actual event compliance unverified.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-storm-route",
+      "asset": "bgrc-water-vault",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Peak runoff, run-on, pipe and inlet capacities",
+      "unit": "L/s",
+      "value": null,
+      "reason": "No topography, storm routing or upstream catchments; volumetric storage alone does not validate conveyance.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-outfall",
+      "asset": "bgrc-water-outfall",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Authorized filtered storm release",
+      "unit": "m3/year",
+      "value": null,
+      "reason": "Connection, receiving capacity, water quality limits and permitted 72-hour drawdown not established. Zero-discharge interpretation fails.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-wet-year",
+      "asset": "bgrc-water-seasonal",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Alternative treated sanitary surplus endpoint",
+      "unit": "m3/year",
+      "value": null,
+      "reason": "No-irrigation year leaves 288.8975 m3 surplus; tank fills. No discharge is authorized or credited. Keep sanitary separate; stop/reduce sanitary inflow or obtain separate approved endpoint.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-quality",
+      "asset": "bgrc-water-plant",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Reuse treatment and pathogen performance",
+      "unit": "mg/L and log removal",
+      "value": null,
+      "reason": "Influent loading, nutrients, pathogens, metals, organics, salinity and local reuse criteria unknown; 95% water recovery is not water-quality validation.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-residual",
+      "asset": "bgrc-water-residual",
+      "direction": "outflow",
+      "system": "residual-solids",
+      "quantity": "Dry solids and contaminant export",
+      "unit": "kg/year",
+      "value": null,
+      "reason": "Only residual water fraction estimated; solids mass, stabilization quality, permit and licensed receiver unknown.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-soil",
+      "asset": "bgrc-water-garden",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Irrigation drainage and contaminant transport",
+      "unit": "m3/year",
+      "value": null,
+      "reason": "All irrigation assigned to ET; soil storage, leaching, plant nutrient uptake and salt balance unresolved. No unsafe overwatering for disposal.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-leak",
+      "asset": "bgrc-water-rain",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Leaks and unmetered losses",
+      "unit": "m3/year",
+      "value": null,
+      "reason": "Leak-tight concept assumed; actual leak rates unknown and not represented as zero measured flows.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-ground",
+      "asset": "bgrc-water-vault",
+      "direction": "unresolved",
+      "system": "water",
+      "quantity": "Stable tank and terrace fit on brownfield",
+      "unit": "m2 and kN",
+      "value": null,
+      "reason": "Survey, contamination, groundwater, slope stability, liner, foundation and buoyancy design missing. No cap penetration/infiltration approved.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-program",
+      "asset": "bgrc-water-raw",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Actual peak and laboratory wastewater",
+      "unit": "m3/day and L/s",
+      "value": null,
+      "reason": "1.57 m3/day is supplied limit, not measured actual demand or peak-hour profile. Hazardous laboratory liquids require separate collection and are not sanitary feed.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-power",
+      "asset": "bgrc-water-utilities",
+      "direction": "inflow",
+      "system": "electricity",
+      "quantity": "Actual power and outage service",
+      "unit": "MWh/year and kW",
+      "value": null,
+      "reason": "No certified equipment, pump head, UV load, winter losses or backup-power sizing; power loss needs gravity isolation and raw retention.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-cost",
+      "asset": "bgrc-water-site",
+      "direction": "unresolved",
+      "system": "cost",
+      "quantity": "Capital and operating affordability",
+      "unit": "currency",
+      "value": null,
+      "reason": "Large tanks, remediation, electricity, residual hauling and staffing not priced; no financial feasibility claim.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-materials",
+      "asset": "bgrc-water-site",
+      "direction": "unresolved",
+      "system": "materials",
+      "quantity": "Infrastructure and living biomass stocks",
+      "unit": "kg",
+      "value": null,
+      "reason": "Bills of materials and ecological survey absent; embodied impacts and habitat benefits unquantified.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-hold-up",
+      "asset": "bgrc-water-plant",
+      "direction": "unresolved",
+      "system": "water",
+      "quantity": "Operating water and biomass hold-up",
+      "unit": "m3 and kg",
+      "value": null,
+      "reason": "Reactor, membrane, filter and pipework liquid and biomass inventories unavailable. Design assumes cyclic operation for water budget; actual startup/retention and solids balance incomplete.",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-water-u-commissioning",
+      "asset": "bgrc-water-rain",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Harvested commissioning inventory",
+      "unit": "m3",
+      "value": null,
+      "reason": "Required 300 m3 initial rain stock needs prior rain capture and verified quality; no immediate startup municipal substitute allowed.",
+      "status": "unresolved"
+    }
+  ],
+  "schemaLimitations": [
+    {
+      "id": "SL01",
+      "limitation": "Bundled stock and flow records lack period, uncertainty, capacity and evidence fields.",
+      "resolution": "This linked ledger supplies timing, scenario, capacities and assumptions. The bundled model is unchanged."
+    },
+    {
+      "id": "SL02",
+      "limitation": "The graph has no scenario dimension.",
+      "resolution": "graph.json is annual; storm-event-graph.json has unique bgrc-water-storm- IDs and a separate 24h boundary, with mapping to the same physical design. Do not sum or spatially combine their inventories. Other sensitivities are alternatives in calculations, not concurrent physical transfers."
+    },
+    {
+      "id": "SL03",
+      "limitation": "Unknown flows cannot carry null or textual values in the model.",
+      "resolution": "Unknown leakage, quality loads, effluent endpoint, embodied materials and actual climatic quantities are omitted and recorded under unresolved; no unknown is replaced by zero."
+    }
+  ],
+  "export": {
+    "modelSource": "Exact bundled references/model.json copied byte for byte",
+    "documentationUrl": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+    "documentationFinding": "Microsoft Learn supports JSON model/twin/relationship import, preview and Save; DTDL v2 fully supported. Exact envelope follows bundled reference.",
+    "officialDtdlParserRun": false,
+    "azureImportPerformed": false,
+    "query": "SELECT * FROM digitaltwins T WHERE STARTSWITH(T.$dtId, 'bgrc-water-')",
+    "importInstructions": "Check existing exact model IDs; bulk upload model.json if needed or use embedded definitions. Twin Graph > Import Graph > graph.json > review > Save. Storm-event-graph.json is separate scenario data, with distinct IDs. No unrelated twins are deleted."
+  },
+  "siteAllocation": {
+    "building_m2": 1130,
+    "canopy_m2": 900,
+    "pavement_m2": 1500,
+    "irrigated_garden_m2": 4000,
+    "storm_terraces_m2": 1200,
+    "other_planting_m2": 3270,
+    "total_m2": 12000,
+    "note": "Concept disjoint surface allocations only. Rain tank (190 m2 allowance), seasonal tank (150 m2) and storm vault (600 m2) fit arithmetically under 1,500 m2 pavement without adding surface area; 60 m2 plant room within building. No surveyed layout or slope stability claim."
+  },
+  "operatingRules": [
+    "Separate potable, reclaimed and rain/storm pipe networks with backflow protection, clear identification and physical air gaps where required. No municipal nonpotable bypass.",
+    "During dry weather prioritize toilet and janitorial service; retain rain reserve and manage planting demand within agreed constraints, without counting curtailed demand as target attainment.",
+    "Divert off-spec reclaimed water to raw reserve. Switch duty/standby plant; stop occupied sanitary use before reserve exhaustion. No untreated sewer bypass or raw tanker disposal credited.",
+    "Treat residuals onsite before licensed offsite solids management. Monitor actual solids and water exports separately.",
+    "No reclaimed tank overflow to stormwater. Wet-year excess needs a separately approved treated-effluent endpoint or curtailed sanitary inflow; current design retains this unresolved failure.",
+    "Close storm outlet during design event. Reopen only if quality and receiving conditions allow, aiming to restore dedicated storage in 72 hours; consecutive events can fail.",
+    "Protect brownfield cap, slopes, public access and tanks from contamination. Use lined terraces, native vegetation and low-head distribution, subject to engineered site remediation."
+  ],
+  "supportingConversion": {
+    "asset": "bgrc-water-utilities",
+    "input_system": "electricity",
+    "output_system": "heat",
+    "input_mwh_year": 6.0,
+    "output_mwh_year": 6.0,
+    "basis": "Annual aggregate eventual electricity dissipation; water pumping work ultimately dissipates. No recoverable heat credit and no independently resolved thermal routing."
+  },
+  "monthlyDiagnosticMappings": {
+    "rain_capture_m3": [
+      "bgrc-water-f-roof-capture",
+      "bgrc-water-f-canopy-capture"
+    ],
+    "irrigation_m3": "bgrc-water-f-irrig-delivery",
+    "reclaimed_irrigation_m3": "bgrc-water-f-seasonal-irrig",
+    "rain_irrigation_m3": "bgrc-water-f-rain-irrig",
+    "rain_opening_m3": "bgrc-water-s-rain",
+    "rain_closing_m3": "bgrc-water-s-rain",
+    "rain_overflow_m3": "bgrc-water-f-rain-overflow",
+    "reclaimed_opening_m3": "bgrc-water-s-seasonal",
+    "reclaimed_closing_m3": "bgrc-water-s-seasonal",
+    "note": "Monthly diagnostics partition annual flow totals and sample stocks; do not sum monthly opening/closing levels."
+  },
+  "scenarioResults": [
+    {
+      "name": "Nominal annual nonpotable",
+      "demand_m3": 855.5,
+      "municipal_nonpotable_m3": 0.0,
+      "status": "conditional pass; assumed demands and rainfall"
+    },
+    {
+      "name": "60-day dry, daily surplus only",
+      "required_rain_m3": 252.51,
+      "available_rain_m3": 300.0,
+      "status": "pass if tank initially full and treatment sustained"
+    },
+    {
+      "name": "90-day dry, daily surplus only",
+      "required_rain_m3": 378.765,
+      "shortfall_m3": 78.76499999999999,
+      "status": "fail"
+    },
+    {
+      "name": "No irrigation year",
+      "reclaimed_surplus_m3": 288.89750000000004,
+      "increase_beyond_empty_seasonal_capacity_m3": 68.89750000000004,
+      "overflow_from_cyclic_opening_m3": 143.29850000000005,
+      "status": "fail without separately permitted effluent endpoint or occupancy limit"
+    },
+    {
+      "name": "100 mm storm, empty storage",
+      "event_m3": 1200.0,
+      "margin_m3": 100.0,
+      "status": "volumetric pass; actual 5-year depth unknown"
+    },
+    {
+      "name": "125 mm storm",
+      "event_m3": 1500.0,
+      "shortfall_m3": 200.0,
+      "status": "fail"
+    },
+    {
+      "name": "100 mm storm, 20% occupied",
+      "event_m3": 1200.0,
+      "available_m3": 1040.0,
+      "shortfall_m3": 160.0,
+      "status": "fail"
+    },
+    {
+      "name": "8-day treatment outage",
+      "raw_accumulation_m3": 12.56,
+      "raw_reserve_m3": 13.0,
+      "rain_flushing_janitorial_m3": 5.6000000000000005,
+      "status": "capacity pass only; no untreated bypass; stop occupancy before reserve exhausted"
+    }
+  ],
+  "monthlyDiagnostics": [
+    {
+      "month": 1,
+      "days": 31,
+      "rain_capture_m3": 103.53,
+      "irrigation_m3": 0.0,
+      "reclaimed_irrigation_m3": 0.0,
+      "rain_irrigation_m3": 0.0,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 103.52999999999997,
+      "reclaimed_opening_m3": 74.40100000000001,
+      "reclaimed_closing_m3": 98.93750000000001
+    },
+    {
+      "month": 2,
+      "days": 28,
+      "rain_capture_m3": 94.9025,
+      "irrigation_m3": 0.0,
+      "reclaimed_irrigation_m3": 0.0,
+      "rain_irrigation_m3": 0.0,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 94.90250000000003,
+      "reclaimed_opening_m3": 98.93750000000001,
+      "reclaimed_closing_m3": 121.09950000000002
+    },
+    {
+      "month": 3,
+      "days": 31,
+      "rain_capture_m3": 120.785,
+      "irrigation_m3": 0.0,
+      "reclaimed_irrigation_m3": 0.0,
+      "rain_irrigation_m3": 0.0,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 120.78499999999997,
+      "reclaimed_opening_m3": 121.09950000000002,
+      "reclaimed_closing_m3": 145.63600000000002
+    },
+    {
+      "month": 4,
+      "days": 30,
+      "rain_capture_m3": 146.66750000000002,
+      "irrigation_m3": 0.0,
+      "reclaimed_irrigation_m3": 0.0,
+      "rain_irrigation_m3": 0.0,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 146.66750000000002,
+      "reclaimed_opening_m3": 145.63600000000002,
+      "reclaimed_closing_m3": 169.38100000000003
+    },
+    {
+      "month": 5,
+      "days": 31,
+      "rain_capture_m3": 163.92249999999999,
+      "irrigation_m3": 0.0,
+      "reclaimed_irrigation_m3": 0.0,
+      "rain_irrigation_m3": 0.0,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 163.9225,
+      "reclaimed_opening_m3": 169.38100000000003,
+      "reclaimed_closing_m3": 193.91750000000002
+    },
+    {
+      "month": 6,
+      "days": 30,
+      "rain_capture_m3": 172.54999999999998,
+      "irrigation_m3": 150.0,
+      "reclaimed_irrigation_m3": 72.22437500000001,
+      "rain_irrigation_m3": 77.77562499999999,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 94.77437499999996,
+      "reclaimed_opening_m3": 193.91750000000002,
+      "reclaimed_closing_m3": 145.438125
+    },
+    {
+      "month": 7,
+      "days": 31,
+      "rain_capture_m3": 189.805,
+      "irrigation_m3": 155.0,
+      "reclaimed_irrigation_m3": 74.63185416666668,
+      "rain_irrigation_m3": 80.36814583333332,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 109.4368541666667,
+      "reclaimed_opening_m3": 145.438125,
+      "reclaimed_closing_m3": 95.34277083333333
+    },
+    {
+      "month": 8,
+      "days": 31,
+      "rain_capture_m3": 172.54999999999998,
+      "irrigation_m3": 155.0,
+      "reclaimed_irrigation_m3": 74.63185416666668,
+      "rain_irrigation_m3": 80.36814583333332,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 92.18185416666665,
+      "reclaimed_opening_m3": 95.34277083333333,
+      "reclaimed_closing_m3": 45.24741666666665
+    },
+    {
+      "month": 9,
+      "days": 30,
+      "rain_capture_m3": 146.66750000000002,
+      "irrigation_m3": 140.0,
+      "reclaimed_irrigation_m3": 67.40941666666667,
+      "rain_irrigation_m3": 72.59058333333333,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 74.0769166666667,
+      "reclaimed_opening_m3": 45.24741666666665,
+      "reclaimed_closing_m3": 1.5829999999999842
+    },
+    {
+      "month": 10,
+      "days": 31,
+      "rain_capture_m3": 155.295,
+      "irrigation_m3": 0.0,
+      "reclaimed_irrigation_m3": 0.0,
+      "rain_irrigation_m3": 0.0,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 155.29499999999996,
+      "reclaimed_opening_m3": 1.5829999999999842,
+      "reclaimed_closing_m3": 26.119499999999988
+    },
+    {
+      "month": 11,
+      "days": 30,
+      "rain_capture_m3": 138.04,
+      "irrigation_m3": 0.0,
+      "reclaimed_irrigation_m3": 0.0,
+      "rain_irrigation_m3": 0.0,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 138.03999999999996,
+      "reclaimed_opening_m3": 26.119499999999988,
+      "reclaimed_closing_m3": 49.86449999999999
+    },
+    {
+      "month": 12,
+      "days": 31,
+      "rain_capture_m3": 120.785,
+      "irrigation_m3": 0.0,
+      "reclaimed_irrigation_m3": 0.0,
+      "rain_irrigation_m3": 0.0,
+      "rain_opening_m3": 300.0,
+      "rain_closing_m3": 300.0,
+      "rain_overflow_m3": 120.78499999999997,
+      "reclaimed_opening_m3": 49.86449999999999,
+      "reclaimed_closing_m3": 74.401
+    }
+  ],
+  "validation": {
+    "annualWaterBalance": "Closes arithmetically; planning coefficients and quality remain unverified.",
+    "storm": "Separate event graph closes rainfall to 1,200 m3 stored water; 100 m3 spare. Local storm standard unknown.",
+    "previousFolder": "Read-only energy files were not edited.",
+    "independentReview": "Second reviewer confirmed numerical closure and identified wet-year surplus, drought, storm routing and outlet dependencies; retained in final design."
+  },
+  "designRevision": {
+    "rain_storage_trial_m3": 200,
+    "60day_required_m3": 252.51,
+    "trial_shortfall_m3": 52.50999999999999,
+    "final_usable_m3": 300,
+    "finding": "200 m3 concept missed the 60-day test; selected 300 m3 before freeze. 90-day miss retained."
+  }
+}

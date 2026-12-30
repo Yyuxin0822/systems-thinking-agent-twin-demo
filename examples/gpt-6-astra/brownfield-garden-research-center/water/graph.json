@@ -1,0 +1,1343 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "bgrc-water-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "12,000 m2 brownfield botanical garden extension and 2,260 m2 building",
+        "period": "Reference year: 365 days; Jan 1 to Dec 31; cyclic nominal operation",
+        "isEnvironment": true,
+        "stockIds": {
+          "bgrc-water-s-raw": true,
+          "bgrc-water-s-service": true,
+          "bgrc-water-s-seasonal": true,
+          "bgrc-water-s-rain": true,
+          "bgrc-water-s-residual": true,
+          "bgrc-water-s-terrace": true,
+          "bgrc-water-s-vault": true
+        },
+        "flowIds": {
+          "bgrc-water-f-municipal": true,
+          "bgrc-water-f-potable-return": true,
+          "bgrc-water-f-flush-supply": true,
+          "bgrc-water-f-flush-return": true,
+          "bgrc-water-f-jan-supply": true,
+          "bgrc-water-f-jan-return": true,
+          "bgrc-water-f-raw-plant": true,
+          "bgrc-water-f-recovered": true,
+          "bgrc-water-f-residual-water": true,
+          "bgrc-water-f-residual-haul": true,
+          "bgrc-water-f-seasonal-charge": true,
+          "bgrc-water-f-seasonal-irrig": true,
+          "bgrc-water-f-rain-irrig": true,
+          "bgrc-water-f-irrig-delivery": true,
+          "bgrc-water-f-roof-capture": true,
+          "bgrc-water-f-roof-reject": true,
+          "bgrc-water-f-canopy-capture": true,
+          "bgrc-water-f-canopy-reject": true,
+          "bgrc-water-f-rain-overflow": true,
+          "bgrc-water-f-garden-runoff": true,
+          "bgrc-water-f-native-runoff": true,
+          "bgrc-water-f-paving-runoff": true,
+          "bgrc-water-f-terrace-vault": true,
+          "bgrc-water-f-vault-filter": true,
+          "bgrc-water-f-filter-outfall": true
+        },
+        "boundarySystemDefinition": {
+          "water": {
+            "flowUnit": "m3/year",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-water-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Garden extension site",
+        "displayName": "Garden extension site",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-municipal",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Municipal potable network",
+        "displayName": "Municipal potable network",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-potable",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Potable fixtures",
+        "displayName": "Potable fixtures",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-toilets",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Dual-pipe toilets",
+        "displayName": "Dual-pipe toilets",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-janitorial",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Janitorial fixtures",
+        "displayName": "Janitorial fixtures",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-raw",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Raw equalization tank",
+        "displayName": "Raw equalization tank",
+        "system": "water",
+        "stock": {
+          "bgrc-water-s-raw": {
+            "quantityName": "Raw water inventory",
+            "displayName": "Raw water inventory",
+            "opening": 2.0,
+            "closing": 2.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-water-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Onsite treatment plant",
+        "displayName": "Onsite treatment plant",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-reuse",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Reclaimed service tank",
+        "displayName": "Reclaimed service tank",
+        "system": "water",
+        "stock": {
+          "bgrc-water-s-service": {
+            "quantityName": "Service water inventory",
+            "displayName": "Service water inventory",
+            "opening": 2.5,
+            "closing": 2.5,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-water-seasonal",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Seasonal reclaimed tank",
+        "displayName": "Seasonal reclaimed tank",
+        "system": "water",
+        "stock": {
+          "bgrc-water-s-seasonal": {
+            "quantityName": "Seasonal water inventory",
+            "displayName": "Seasonal water inventory",
+            "opening": 74.40100000000001,
+            "closing": 74.40100000000001,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-water-roof",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Roof gutters and filters",
+        "displayName": "Roof gutters and filters",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-canopy",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "PV canopy gutters",
+        "displayName": "PV canopy gutters",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-rain",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Rainwater cistern",
+        "displayName": "Rainwater cistern",
+        "system": "water",
+        "stock": {
+          "bgrc-water-s-rain": {
+            "quantityName": "Rainwater inventory",
+            "displayName": "Rainwater inventory",
+            "opening": 300.0,
+            "closing": 300.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-water-irrigation",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Drip irrigation assembly",
+        "displayName": "Drip irrigation assembly",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-garden",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Irrigated planting beds",
+        "displayName": "Irrigated planting beds",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-native",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Other planting terraces",
+        "displayName": "Other planting terraces",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-paving",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Accessible paved paths",
+        "displayName": "Accessible paved paths",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-terraces",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Lined storm terraces",
+        "displayName": "Lined storm terraces",
+        "system": "water",
+        "stock": {
+          "bgrc-water-s-terrace": {
+            "quantityName": "Storm ponded water",
+            "displayName": "Storm ponded water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-water-vault",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Sealed storm vault",
+        "displayName": "Sealed storm vault",
+        "system": "water",
+        "stock": {
+          "bgrc-water-s-vault": {
+            "quantityName": "Storm vault water",
+            "displayName": "Storm vault water",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-water-filter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Storm polishing chamber",
+        "displayName": "Storm polishing chamber",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-outfall",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Permitted storm drain",
+        "displayName": "Permitted storm drain",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-residual",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Treated residual tank",
+        "displayName": "Treated residual tank",
+        "system": "water",
+        "stock": {
+          "bgrc-water-s-residual": {
+            "quantityName": "Residual water inventory",
+            "displayName": "Residual water inventory",
+            "opening": 1.0,
+            "closing": 1.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-water-hauler",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Licensed residual facility",
+        "displayName": "Licensed residual facility",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-water-utilities",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Water plant utilities",
+        "displayName": "Water plant utilities",
+        "system": "electricity",
+        "stock": {}
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "bgrc-water-contains-potable",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-potable",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-toilets",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-toilets",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-janitorial",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-janitorial",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-raw",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-raw",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-plant",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-plant",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-reuse",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-reuse",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-seasonal",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-seasonal",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-roof",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-roof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-canopy",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-canopy",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-rain",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-rain",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-irrigation",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-irrigation",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-garden",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-garden",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-native",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-native",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-paving",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-paving",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-terraces",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-terraces",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-vault",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-vault",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-filter",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-filter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-residual",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-residual",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-contains-utilities",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-utilities",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-water-r-municipal",
+        "$sourceId": "bgrc-water-municipal",
+        "$targetId": "bgrc-water-potable",
+        "$relationshipName": "flowsTo",
+        "name": "Potable supply",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-municipal": {
+            "quantityName": "Potable supply",
+            "displayName": "Potable supply",
+            "value": 365.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-potable-return",
+        "$sourceId": "bgrc-water-potable",
+        "$targetId": "bgrc-water-raw",
+        "$relationshipName": "flowsTo",
+        "name": "Potable fixture wastewater",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-potable-return": {
+            "quantityName": "Potable fixture wastewater",
+            "displayName": "Potable fixture wastewater",
+            "value": 317.55,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-x-potable-consumed",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-potable",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Consumptive potable use",
+        "displayName": "Consumptive potable use",
+        "value": 47.45,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-r-flush-supply",
+        "$sourceId": "bgrc-water-reuse",
+        "$targetId": "bgrc-water-toilets",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed flushing supply",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-flush-supply": {
+            "quantityName": "Reclaimed flushing supply",
+            "displayName": "Reclaimed flushing supply",
+            "value": 237.25,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-flush-return",
+        "$sourceId": "bgrc-water-toilets",
+        "$targetId": "bgrc-water-raw",
+        "$relationshipName": "flowsTo",
+        "name": "Toilet wastewater",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-flush-return": {
+            "quantityName": "Toilet wastewater",
+            "displayName": "Toilet wastewater",
+            "value": 237.25,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-jan-supply",
+        "$sourceId": "bgrc-water-reuse",
+        "$targetId": "bgrc-water-janitorial",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed janitorial supply",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-jan-supply": {
+            "quantityName": "Reclaimed janitorial supply",
+            "displayName": "Reclaimed janitorial supply",
+            "value": 18.25,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-jan-return",
+        "$sourceId": "bgrc-water-janitorial",
+        "$targetId": "bgrc-water-raw",
+        "$relationshipName": "flowsTo",
+        "name": "Janitorial wastewater",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-jan-return": {
+            "quantityName": "Janitorial wastewater",
+            "displayName": "Janitorial wastewater",
+            "value": 18.25,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-raw-plant",
+        "$sourceId": "bgrc-water-raw",
+        "$targetId": "bgrc-water-plant",
+        "$relationshipName": "flowsTo",
+        "name": "All sanitary and greywater",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-raw-plant": {
+            "quantityName": "All sanitary and greywater",
+            "displayName": "All sanitary and greywater",
+            "value": 573.0500000000001,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-recovered",
+        "$sourceId": "bgrc-water-plant",
+        "$targetId": "bgrc-water-reuse",
+        "$relationshipName": "flowsTo",
+        "name": "Disinfected recovered water",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-recovered": {
+            "quantityName": "Disinfected recovered water",
+            "displayName": "Disinfected recovered water",
+            "value": 544.3975,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-residual-water",
+        "$sourceId": "bgrc-water-plant",
+        "$targetId": "bgrc-water-residual",
+        "$relationshipName": "flowsTo",
+        "name": "Treated residual water",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-residual-water": {
+            "quantityName": "Treated residual water",
+            "displayName": "Treated residual water",
+            "value": 28.652500000000032,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-residual-haul",
+        "$sourceId": "bgrc-water-residual",
+        "$targetId": "bgrc-water-hauler",
+        "$relationshipName": "flowsTo",
+        "name": "Residual water haulage",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-residual-haul": {
+            "quantityName": "Residual water haulage",
+            "displayName": "Residual water haulage",
+            "value": 28.652500000000032,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-seasonal-charge",
+        "$sourceId": "bgrc-water-reuse",
+        "$targetId": "bgrc-water-seasonal",
+        "$relationshipName": "flowsTo",
+        "name": "Surplus reclaimed water",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-seasonal-charge": {
+            "quantityName": "Surplus reclaimed water",
+            "displayName": "Surplus reclaimed water",
+            "value": 288.89750000000004,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-seasonal-irrig",
+        "$sourceId": "bgrc-water-seasonal",
+        "$targetId": "bgrc-water-irrigation",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed irrigation supply",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-seasonal-irrig": {
+            "quantityName": "Reclaimed irrigation supply",
+            "displayName": "Reclaimed irrigation supply",
+            "value": 288.89750000000004,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-rain-irrig",
+        "$sourceId": "bgrc-water-rain",
+        "$targetId": "bgrc-water-irrigation",
+        "$relationshipName": "flowsTo",
+        "name": "Rain irrigation supply",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-rain-irrig": {
+            "quantityName": "Rain irrigation supply",
+            "displayName": "Rain irrigation supply",
+            "value": 311.10249999999996,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-irrig-delivery",
+        "$sourceId": "bgrc-water-irrigation",
+        "$targetId": "bgrc-water-garden",
+        "$relationshipName": "flowsTo",
+        "name": "Drip irrigation delivery",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-irrig-delivery": {
+            "quantityName": "Drip irrigation delivery",
+            "displayName": "Drip irrigation delivery",
+            "value": 600.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-x-roof-rain",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on roof",
+        "displayName": "Rain on roof",
+        "value": 1130.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-r-roof-capture",
+        "$sourceId": "bgrc-water-roof",
+        "$targetId": "bgrc-water-rain",
+        "$relationshipName": "flowsTo",
+        "name": "Collected roof rain",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-roof-capture": {
+            "quantityName": "Collected roof rain",
+            "displayName": "Collected roof rain",
+            "value": 960.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-roof-reject",
+        "$sourceId": "bgrc-water-roof",
+        "$targetId": "bgrc-water-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Roof first flush",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-roof-reject": {
+            "quantityName": "Roof first flush",
+            "displayName": "Roof first flush",
+            "value": 169.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-x-canopy-rain",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-canopy",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on canopy",
+        "displayName": "Rain on canopy",
+        "value": 900.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-r-canopy-capture",
+        "$sourceId": "bgrc-water-canopy",
+        "$targetId": "bgrc-water-rain",
+        "$relationshipName": "flowsTo",
+        "name": "Collected canopy rain",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-canopy-capture": {
+            "quantityName": "Collected canopy rain",
+            "displayName": "Collected canopy rain",
+            "value": 765.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-canopy-reject",
+        "$sourceId": "bgrc-water-canopy",
+        "$targetId": "bgrc-water-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Canopy first flush",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-canopy-reject": {
+            "quantityName": "Canopy first flush",
+            "displayName": "Canopy first flush",
+            "value": 135.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-rain-overflow",
+        "$sourceId": "bgrc-water-rain",
+        "$targetId": "bgrc-water-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Cistern overflow",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-rain-overflow": {
+            "quantityName": "Cistern overflow",
+            "displayName": "Cistern overflow",
+            "value": 1414.3975,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-x-garden-rain",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-garden",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on garden",
+        "displayName": "Rain on garden",
+        "value": 4000.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-x-garden-ET",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-garden",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration",
+        "displayName": "Evapotranspiration",
+        "value": 3400.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-r-garden-runoff",
+        "$sourceId": "bgrc-water-garden",
+        "$targetId": "bgrc-water-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Surface runoff",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-garden-runoff": {
+            "quantityName": "Surface runoff",
+            "displayName": "Surface runoff",
+            "value": 1200.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-x-native-rain",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-native",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on native",
+        "displayName": "Rain on native",
+        "value": 3270.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-x-native-ET",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-native",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration",
+        "displayName": "Evapotranspiration",
+        "value": 2289.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-r-native-runoff",
+        "$sourceId": "bgrc-water-native",
+        "$targetId": "bgrc-water-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Surface runoff",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-native-runoff": {
+            "quantityName": "Surface runoff",
+            "displayName": "Surface runoff",
+            "value": 981.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-x-paving-rain",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-paving",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on paving",
+        "displayName": "Rain on paving",
+        "value": 1500.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-x-paving-ET",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-paving",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration",
+        "displayName": "Evapotranspiration",
+        "value": 150.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-r-paving-runoff",
+        "$sourceId": "bgrc-water-paving",
+        "$targetId": "bgrc-water-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Surface runoff",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-paving-runoff": {
+            "quantityName": "Surface runoff",
+            "displayName": "Surface runoff",
+            "value": 1350.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-x-terraces-rain",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-terraces",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain on terraces",
+        "displayName": "Rain on terraces",
+        "value": 1200.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-x-terraces-ET",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-terraces",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration",
+        "displayName": "Evapotranspiration",
+        "value": 840.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-r-terrace-vault",
+        "$sourceId": "bgrc-water-terraces",
+        "$targetId": "bgrc-water-vault",
+        "$relationshipName": "flowsTo",
+        "name": "Managed stormwater",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-terrace-vault": {
+            "quantityName": "Managed stormwater",
+            "displayName": "Managed stormwater",
+            "value": 5609.8975,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-vault-filter",
+        "$sourceId": "bgrc-water-vault",
+        "$targetId": "bgrc-water-filter",
+        "$relationshipName": "flowsTo",
+        "name": "Post-storm drawdown",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-vault-filter": {
+            "quantityName": "Post-storm drawdown",
+            "displayName": "Post-storm drawdown",
+            "value": 5609.8975,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-r-filter-outfall",
+        "$sourceId": "bgrc-water-filter",
+        "$targetId": "bgrc-water-outfall",
+        "$relationshipName": "flowsTo",
+        "name": "Filtered controlled outfall",
+        "system": "water",
+        "flow": {
+          "bgrc-water-f-filter-outfall": {
+            "quantityName": "Filtered controlled outfall",
+            "displayName": "Filtered controlled outfall",
+            "value": 5609.8975,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-water-x-electricity",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-utilities",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "electricity",
+        "quantityName": "Water plant electricity",
+        "displayName": "Water plant electricity",
+        "value": 6.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-x-heat",
+        "$sourceId": "bgrc-water-boundary",
+        "$targetId": "bgrc-water-utilities",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "heat",
+        "quantityName": "Ultimate heat dissipation",
+        "displayName": "Ultimate heat dissipation",
+        "value": 6.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "bgrc-water-bounded",
+        "$sourceId": "bgrc-water-site",
+        "$targetId": "bgrc-water-boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}
