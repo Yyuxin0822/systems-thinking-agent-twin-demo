@@ -1,0 +1,669 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "bgrc-integrated-water-storm-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "12,000 m2 brownfield botanical garden extension and 2,260 m2 building",
+        "period": "Alternative 24-hour 100 mm event; storage empty initially; no discharge during event",
+        "isEnvironment": true,
+        "stockIds": {
+          "bgrc-integrated-water-storm-s-terrace": true,
+          "bgrc-integrated-water-storm-s-vault": true
+        },
+        "flowIds": {
+          "bgrc-integrated-water-storm-f-roof-runoff": true,
+          "bgrc-integrated-water-storm-f-canopy-runoff": true,
+          "bgrc-integrated-water-storm-f-paving-runoff": true,
+          "bgrc-integrated-water-storm-f-garden-runoff": true,
+          "bgrc-integrated-water-storm-f-native-runoff": true,
+          "bgrc-integrated-water-storm-f-terrace-vault": true
+        },
+        "boundarySystemDefinition": {
+          "water": {
+            "flowUnit": "m3/event",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-water-storm-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Garden storm scenario",
+        "displayName": "Garden storm scenario",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-water-storm-roof",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Roof storm catchment",
+        "displayName": "Roof storm catchment",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-water-storm-canopy",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Canopy storm catchment",
+        "displayName": "Canopy storm catchment",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-water-storm-paving",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Paved storm catchment",
+        "displayName": "Paved storm catchment",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-water-storm-garden",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Garden storm catchment",
+        "displayName": "Garden storm catchment",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-water-storm-native",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Other planted catchment",
+        "displayName": "Other planted catchment",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-water-storm-terraces",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Lined storm terraces",
+        "displayName": "Lined storm terraces",
+        "system": "water",
+        "stock": {
+          "bgrc-integrated-water-storm-s-terrace": {
+            "quantityName": "Event ponded water",
+            "displayName": "Event ponded water",
+            "opening": 0.0,
+            "closing": 300.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-water-storm-vault",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Sealed storm vault",
+        "displayName": "Sealed storm vault",
+        "system": "water",
+        "stock": {
+          "bgrc-integrated-water-storm-s-vault": {
+            "quantityName": "Event vault water",
+            "displayName": "Event vault water",
+            "opening": 0.0,
+            "closing": 900.0,
+            "unit": "m3"
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-contains-roof",
+        "$sourceId": "bgrc-integrated-water-storm-site",
+        "$targetId": "bgrc-integrated-water-storm-roof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-x-roof-rain",
+        "$sourceId": "bgrc-integrated-water-storm-boundary",
+        "$targetId": "bgrc-integrated-water-storm-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "100 mm event rain",
+        "displayName": "100 mm event rain",
+        "value": 113.0,
+        "unit": "m3/event"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-r-roof-runoff",
+        "$sourceId": "bgrc-integrated-water-storm-roof",
+        "$targetId": "bgrc-integrated-water-storm-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Event runoff",
+        "system": "water",
+        "flow": {
+          "bgrc-integrated-water-storm-f-roof-runoff": {
+            "quantityName": "Event runoff",
+            "displayName": "Event runoff",
+            "value": 113.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-contains-canopy",
+        "$sourceId": "bgrc-integrated-water-storm-site",
+        "$targetId": "bgrc-integrated-water-storm-canopy",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-x-canopy-rain",
+        "$sourceId": "bgrc-integrated-water-storm-boundary",
+        "$targetId": "bgrc-integrated-water-storm-canopy",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "100 mm event rain",
+        "displayName": "100 mm event rain",
+        "value": 90.0,
+        "unit": "m3/event"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-r-canopy-runoff",
+        "$sourceId": "bgrc-integrated-water-storm-canopy",
+        "$targetId": "bgrc-integrated-water-storm-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Event runoff",
+        "system": "water",
+        "flow": {
+          "bgrc-integrated-water-storm-f-canopy-runoff": {
+            "quantityName": "Event runoff",
+            "displayName": "Event runoff",
+            "value": 90.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-contains-paving",
+        "$sourceId": "bgrc-integrated-water-storm-site",
+        "$targetId": "bgrc-integrated-water-storm-paving",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-x-paving-rain",
+        "$sourceId": "bgrc-integrated-water-storm-boundary",
+        "$targetId": "bgrc-integrated-water-storm-paving",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "100 mm event rain",
+        "displayName": "100 mm event rain",
+        "value": 150.0,
+        "unit": "m3/event"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-r-paving-runoff",
+        "$sourceId": "bgrc-integrated-water-storm-paving",
+        "$targetId": "bgrc-integrated-water-storm-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Event runoff",
+        "system": "water",
+        "flow": {
+          "bgrc-integrated-water-storm-f-paving-runoff": {
+            "quantityName": "Event runoff",
+            "displayName": "Event runoff",
+            "value": 150.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-contains-garden",
+        "$sourceId": "bgrc-integrated-water-storm-site",
+        "$targetId": "bgrc-integrated-water-storm-garden",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-x-garden-rain",
+        "$sourceId": "bgrc-integrated-water-storm-boundary",
+        "$targetId": "bgrc-integrated-water-storm-garden",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "100 mm event rain",
+        "displayName": "100 mm event rain",
+        "value": 400.0,
+        "unit": "m3/event"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-r-garden-runoff",
+        "$sourceId": "bgrc-integrated-water-storm-garden",
+        "$targetId": "bgrc-integrated-water-storm-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Event runoff",
+        "system": "water",
+        "flow": {
+          "bgrc-integrated-water-storm-f-garden-runoff": {
+            "quantityName": "Event runoff",
+            "displayName": "Event runoff",
+            "value": 400.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-contains-native",
+        "$sourceId": "bgrc-integrated-water-storm-site",
+        "$targetId": "bgrc-integrated-water-storm-native",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-x-native-rain",
+        "$sourceId": "bgrc-integrated-water-storm-boundary",
+        "$targetId": "bgrc-integrated-water-storm-native",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "100 mm event rain",
+        "displayName": "100 mm event rain",
+        "value": 327.0,
+        "unit": "m3/event"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-r-native-runoff",
+        "$sourceId": "bgrc-integrated-water-storm-native",
+        "$targetId": "bgrc-integrated-water-storm-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Event runoff",
+        "system": "water",
+        "flow": {
+          "bgrc-integrated-water-storm-f-native-runoff": {
+            "quantityName": "Event runoff",
+            "displayName": "Event runoff",
+            "value": 327.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-contains-terraces",
+        "$sourceId": "bgrc-integrated-water-storm-site",
+        "$targetId": "bgrc-integrated-water-storm-terraces",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-x-terraces-rain",
+        "$sourceId": "bgrc-integrated-water-storm-boundary",
+        "$targetId": "bgrc-integrated-water-storm-terraces",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "100 mm event rain",
+        "displayName": "100 mm event rain",
+        "value": 120.0,
+        "unit": "m3/event"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-contains-vault",
+        "$sourceId": "bgrc-integrated-water-storm-site",
+        "$targetId": "bgrc-integrated-water-storm-vault",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-r-terrace-vault",
+        "$sourceId": "bgrc-integrated-water-storm-terraces",
+        "$targetId": "bgrc-integrated-water-storm-vault",
+        "$relationshipName": "flowsTo",
+        "name": "Event transfer to vault",
+        "system": "water",
+        "flow": {
+          "bgrc-integrated-water-storm-f-terrace-vault": {
+            "quantityName": "Event transfer to vault",
+            "displayName": "Event transfer to vault",
+            "value": 900.0,
+            "unit": "m3/event"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-water-storm-bounded",
+        "$sourceId": "bgrc-integrated-water-storm-site",
+        "$targetId": "bgrc-integrated-water-storm-boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}

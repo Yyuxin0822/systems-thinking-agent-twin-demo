@@ -1,0 +1,2708 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "bgrc-integrated-construction-materials-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Proposed 1.2 hectare botanical garden research center extension",
+        "displayName": "Garden construction site",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-receiving",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered receiving, cutting and prefabrication yard",
+        "displayName": "Material receiving yard",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-sorting",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Segregated construction offcut and packaging bays",
+        "displayName": "Sorting and return bay",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-building",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "New building foundations, timber frame and service assemblies",
+        "displayName": "Building frame",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-materials-stock-building-concrete": {
+            "quantityName": "Installed concrete nominal product mass",
+            "displayName": "Concrete",
+            "opening": 0.0,
+            "closing": 1080.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-building-timber-new": {
+            "quantityName": "Installed timber-new nominal product mass",
+            "displayName": "FSC wood target",
+            "opening": 0.0,
+            "closing": 160.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-building-steel-new": {
+            "quantityName": "Installed steel-new nominal product mass",
+            "displayName": "New steel",
+            "opening": 0.0,
+            "closing": 48.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-building-equipment": {
+            "quantityName": "Installed equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "opening": 0.0,
+            "closing": 12.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-envelope",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Building rain-screen, roof, windows and roof photovoltaic assembly",
+        "displayName": "Roof and envelope",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-materials-stock-envelope-metal-panels": {
+            "quantityName": "Installed metal-panels nominal product mass",
+            "displayName": "Roof and wall panels",
+            "opening": 0.0,
+            "closing": 32.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-envelope-insulation": {
+            "quantityName": "Installed insulation nominal product mass",
+            "displayName": "Mineral insulation",
+            "opening": 0.0,
+            "closing": 35.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-envelope-glazing": {
+            "quantityName": "Installed glazing nominal product mass",
+            "displayName": "Glazing units",
+            "opening": 0.0,
+            "closing": 45.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-envelope-aluminum": {
+            "quantityName": "Installed aluminum nominal product mass",
+            "displayName": "Aluminum frames",
+            "opening": 0.0,
+            "closing": 6.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-envelope-equipment": {
+            "quantityName": "Installed equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "opening": 0.0,
+            "closing": 8.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-interiors",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Demountable partitions, teaching fit-out and recycling stations",
+        "displayName": "Adaptable interiors",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-materials-stock-interiors-timber-salvaged": {
+            "quantityName": "Installed timber-salvaged nominal product mass",
+            "displayName": "Salvaged wood",
+            "opening": 0.0,
+            "closing": 18.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-interiors-gypsum": {
+            "quantityName": "Installed gypsum nominal product mass",
+            "displayName": "Gypsum interiors",
+            "opening": 0.0,
+            "closing": 100.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-interiors-equipment": {
+            "quantityName": "Installed equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "opening": 0.0,
+            "closing": 8.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-canopy",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Timber/steel photovoltaic canopy with waterproof collector",
+        "displayName": "PV and rain canopy",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-materials-stock-canopy-concrete": {
+            "quantityName": "Installed concrete nominal product mass",
+            "displayName": "Concrete",
+            "opening": 0.0,
+            "closing": 96.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-canopy-timber-new": {
+            "quantityName": "Installed timber-new nominal product mass",
+            "displayName": "FSC wood target",
+            "opening": 0.0,
+            "closing": 20.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-canopy-steel-new": {
+            "quantityName": "Installed steel-new nominal product mass",
+            "displayName": "New steel",
+            "opening": 0.0,
+            "closing": 8.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-canopy-steel-salvaged": {
+            "quantityName": "Installed steel-salvaged nominal product mass",
+            "displayName": "Salvaged steel",
+            "opening": 0.0,
+            "closing": 8.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-canopy-metal-panels": {
+            "quantityName": "Installed metal-panels nominal product mass",
+            "displayName": "Roof and wall panels",
+            "opening": 0.0,
+            "closing": 8.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-canopy-equipment": {
+            "quantityName": "Installed equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "opening": 0.0,
+            "closing": 12.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-waterworks",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Rain, reuse, raw and storm tanks plus treatment and conveyance",
+        "displayName": "Water tanks and plant",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-materials-stock-waterworks-concrete": {
+            "quantityName": "Installed concrete nominal product mass",
+            "displayName": "Concrete",
+            "opening": 0.0,
+            "closing": 1440.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-waterworks-steel-new": {
+            "quantityName": "Installed steel-new nominal product mass",
+            "displayName": "New steel",
+            "opening": 0.0,
+            "closing": 46.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-waterworks-polymers": {
+            "quantityName": "Installed polymers nominal product mass",
+            "displayName": "Liners and pipes",
+            "opening": 0.0,
+            "closing": 4.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-waterworks-equipment": {
+            "quantityName": "Installed equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "opening": 0.0,
+            "closing": 10.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-landscape",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Accessible paths, retaining structures, lined terraces and drainage",
+        "displayName": "Paths and retaining works",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-materials-stock-landscape-concrete": {
+            "quantityName": "Installed concrete nominal product mass",
+            "displayName": "Concrete",
+            "opening": 0.0,
+            "closing": 444.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-landscape-steel-new": {
+            "quantityName": "Installed steel-new nominal product mass",
+            "displayName": "New steel",
+            "opening": 0.0,
+            "closing": 18.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-landscape-steel-salvaged": {
+            "quantityName": "Installed steel-salvaged nominal product mass",
+            "displayName": "Salvaged steel",
+            "opening": 0.0,
+            "closing": 4.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-landscape-polymers": {
+            "quantityName": "Installed polymers nominal product mass",
+            "displayName": "Liners and pipes",
+            "opening": 0.0,
+            "closing": 1.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-landscape-aggregate": {
+            "quantityName": "Installed aggregate nominal product mass",
+            "displayName": "Clean aggregate",
+            "opening": 0.0,
+            "closing": 600.0,
+            "unit": "t"
+          },
+          "bgrc-integrated-construction-materials-stock-landscape-pavers": {
+            "quantityName": "Installed pavers nominal product mass",
+            "displayName": "Salvaged pavers",
+            "opening": 0.0,
+            "closing": 264.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-passport",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Digital product passport, procurement approval and maintenance register",
+        "displayName": "Materials passport register",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-concrete-plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Proposed regional low-carbon concrete production plant",
+        "displayName": "Concrete producer",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-product-factories",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Proposed building and equipment manufacturing works assembly",
+        "displayName": "Product fabrication works",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-salvage-depot",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Proposed reclaimed timber, steel and paver inspection depot",
+        "displayName": "Salvage inspection depot",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-mineral-soil-yard",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Proposed clean aggregate, soil and compost supply yard",
+        "displayName": "Mineral and soil yard",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-return-depot",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed supplier take-back and reusable packaging depot",
+        "displayName": "Supplier return depot",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed licensed segregated mineral, metal, glass and fiber recycling works assembly",
+        "displayName": "Materials recycling works",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-materials-disposal-facility",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Proposed permitted construction residual disposal facility",
+        "displayName": "Residual disposal facility",
+        "system": "materials",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-habitat-grove-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Native grove",
+        "displayName": "Native grove soil",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-habitat-s-grove-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 0,
+            "closing": 1468.0975609756097,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-habitat-sensory-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Sensory native garden",
+        "displayName": "Sensory native g soil",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-habitat-s-sensory-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 0,
+            "closing": 285.4634146341463,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-habitat-wet-meadow-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Mesic wet meadow",
+        "displayName": "Mesic wet meadow soil",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-habitat-s-wet-meadow-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 0,
+            "closing": 475.7723577235772,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-habitat-dry-meadow-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Dry native meadow",
+        "displayName": "Dry native meado soil",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-habitat-s-dry-meadow-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 0,
+            "closing": 889.0146341463415,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-habitat-storm-terraces-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Storm terrace planting",
+        "displayName": "Storm terrace pl soil",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-habitat-s-storm-terraces-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 0,
+            "closing": 407.8048780487805,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-habitat-aquatic-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Rain-fed aquatic refuge",
+        "displayName": "Rain-fed aquatic soil",
+        "system": "materials",
+        "stock": {
+          "bgrc-integrated-construction-habitat-s-aquatic-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 0,
+            "closing": 40.78048780487804,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-integrated-construction-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "12,000 m2 brownfield garden extension; 2,260 m2 education/research/office building. Existing conservatory campus excluded.",
+        "period": "One initial construction campaign ending before annual graph opening; root medium fully installed; nursery planting and operation follow. Dates unknown.",
+        "isEnvironment": true,
+        "stockIds": {
+          "bgrc-integrated-construction-materials-stock-building-concrete": true,
+          "bgrc-integrated-construction-materials-stock-building-timber-new": true,
+          "bgrc-integrated-construction-materials-stock-building-steel-new": true,
+          "bgrc-integrated-construction-materials-stock-building-equipment": true,
+          "bgrc-integrated-construction-materials-stock-envelope-metal-panels": true,
+          "bgrc-integrated-construction-materials-stock-envelope-insulation": true,
+          "bgrc-integrated-construction-materials-stock-envelope-glazing": true,
+          "bgrc-integrated-construction-materials-stock-envelope-aluminum": true,
+          "bgrc-integrated-construction-materials-stock-envelope-equipment": true,
+          "bgrc-integrated-construction-materials-stock-interiors-timber-salvaged": true,
+          "bgrc-integrated-construction-materials-stock-interiors-gypsum": true,
+          "bgrc-integrated-construction-materials-stock-interiors-equipment": true,
+          "bgrc-integrated-construction-materials-stock-canopy-concrete": true,
+          "bgrc-integrated-construction-materials-stock-canopy-timber-new": true,
+          "bgrc-integrated-construction-materials-stock-canopy-steel-new": true,
+          "bgrc-integrated-construction-materials-stock-canopy-steel-salvaged": true,
+          "bgrc-integrated-construction-materials-stock-canopy-metal-panels": true,
+          "bgrc-integrated-construction-materials-stock-canopy-equipment": true,
+          "bgrc-integrated-construction-materials-stock-waterworks-concrete": true,
+          "bgrc-integrated-construction-materials-stock-waterworks-steel-new": true,
+          "bgrc-integrated-construction-materials-stock-waterworks-polymers": true,
+          "bgrc-integrated-construction-materials-stock-waterworks-equipment": true,
+          "bgrc-integrated-construction-materials-stock-landscape-concrete": true,
+          "bgrc-integrated-construction-materials-stock-landscape-steel-new": true,
+          "bgrc-integrated-construction-materials-stock-landscape-steel-salvaged": true,
+          "bgrc-integrated-construction-materials-stock-landscape-polymers": true,
+          "bgrc-integrated-construction-materials-stock-landscape-aggregate": true,
+          "bgrc-integrated-construction-materials-stock-landscape-pavers": true,
+          "bgrc-integrated-construction-habitat-s-grove-rootzone-medium": true,
+          "bgrc-integrated-construction-habitat-s-sensory-rootzone-medium": true,
+          "bgrc-integrated-construction-habitat-s-wet-meadow-rootzone-medium": true,
+          "bgrc-integrated-construction-habitat-s-dry-meadow-rootzone-medium": true,
+          "bgrc-integrated-construction-habitat-s-storm-terraces-rootzone-medium": true,
+          "bgrc-integrated-construction-habitat-s-aquatic-rootzone-medium": true
+        },
+        "flowIds": {
+          "bgrc-integrated-construction-materials-flow-delivery-concrete": true,
+          "bgrc-integrated-construction-materials-flow-install-building-concrete": true,
+          "bgrc-integrated-construction-materials-flow-install-waterworks-concrete": true,
+          "bgrc-integrated-construction-materials-flow-install-landscape-concrete": true,
+          "bgrc-integrated-construction-materials-flow-install-canopy-concrete": true,
+          "bgrc-integrated-construction-materials-flow-offcut-concrete": true,
+          "bgrc-integrated-construction-materials-flow-recycle-concrete": true,
+          "bgrc-integrated-construction-materials-flow-delivery-timber-new": true,
+          "bgrc-integrated-construction-materials-flow-install-building-timber-new": true,
+          "bgrc-integrated-construction-materials-flow-install-canopy-timber-new": true,
+          "bgrc-integrated-construction-materials-flow-offcut-timber-new": true,
+          "bgrc-integrated-construction-materials-flow-return-timber-new": true,
+          "bgrc-integrated-construction-materials-flow-recycle-timber-new": true,
+          "bgrc-integrated-construction-materials-flow-delivery-timber-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-install-interiors-timber-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-offcut-timber-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-return-timber-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-recycle-timber-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-delivery-steel-new": true,
+          "bgrc-integrated-construction-materials-flow-install-building-steel-new": true,
+          "bgrc-integrated-construction-materials-flow-install-waterworks-steel-new": true,
+          "bgrc-integrated-construction-materials-flow-install-landscape-steel-new": true,
+          "bgrc-integrated-construction-materials-flow-install-canopy-steel-new": true,
+          "bgrc-integrated-construction-materials-flow-offcut-steel-new": true,
+          "bgrc-integrated-construction-materials-flow-recycle-steel-new": true,
+          "bgrc-integrated-construction-materials-flow-delivery-steel-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-install-canopy-steel-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-install-landscape-steel-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-offcut-steel-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-recycle-steel-salvaged": true,
+          "bgrc-integrated-construction-materials-flow-delivery-metal-panels": true,
+          "bgrc-integrated-construction-materials-flow-install-envelope-metal-panels": true,
+          "bgrc-integrated-construction-materials-flow-install-canopy-metal-panels": true,
+          "bgrc-integrated-construction-materials-flow-offcut-metal-panels": true,
+          "bgrc-integrated-construction-materials-flow-recycle-metal-panels": true,
+          "bgrc-integrated-construction-materials-flow-delivery-insulation": true,
+          "bgrc-integrated-construction-materials-flow-install-envelope-insulation": true,
+          "bgrc-integrated-construction-materials-flow-offcut-insulation": true,
+          "bgrc-integrated-construction-materials-flow-recycle-insulation": true,
+          "bgrc-integrated-construction-materials-flow-disposal-insulation": true,
+          "bgrc-integrated-construction-materials-flow-delivery-glazing": true,
+          "bgrc-integrated-construction-materials-flow-install-envelope-glazing": true,
+          "bgrc-integrated-construction-materials-flow-offcut-glazing": true,
+          "bgrc-integrated-construction-materials-flow-recycle-glazing": true,
+          "bgrc-integrated-construction-materials-flow-disposal-glazing": true,
+          "bgrc-integrated-construction-materials-flow-delivery-gypsum": true,
+          "bgrc-integrated-construction-materials-flow-install-interiors-gypsum": true,
+          "bgrc-integrated-construction-materials-flow-offcut-gypsum": true,
+          "bgrc-integrated-construction-materials-flow-recycle-gypsum": true,
+          "bgrc-integrated-construction-materials-flow-disposal-gypsum": true,
+          "bgrc-integrated-construction-materials-flow-delivery-aluminum": true,
+          "bgrc-integrated-construction-materials-flow-install-envelope-aluminum": true,
+          "bgrc-integrated-construction-materials-flow-offcut-aluminum": true,
+          "bgrc-integrated-construction-materials-flow-recycle-aluminum": true,
+          "bgrc-integrated-construction-materials-flow-delivery-polymers": true,
+          "bgrc-integrated-construction-materials-flow-install-waterworks-polymers": true,
+          "bgrc-integrated-construction-materials-flow-install-landscape-polymers": true,
+          "bgrc-integrated-construction-materials-flow-offcut-polymers": true,
+          "bgrc-integrated-construction-materials-flow-recycle-polymers": true,
+          "bgrc-integrated-construction-materials-flow-disposal-polymers": true,
+          "bgrc-integrated-construction-materials-flow-delivery-equipment": true,
+          "bgrc-integrated-construction-materials-flow-install-building-equipment": true,
+          "bgrc-integrated-construction-materials-flow-install-interiors-equipment": true,
+          "bgrc-integrated-construction-materials-flow-install-waterworks-equipment": true,
+          "bgrc-integrated-construction-materials-flow-install-envelope-equipment": true,
+          "bgrc-integrated-construction-materials-flow-install-canopy-equipment": true,
+          "bgrc-integrated-construction-materials-flow-offcut-equipment": true,
+          "bgrc-integrated-construction-materials-flow-return-equipment": true,
+          "bgrc-integrated-construction-materials-flow-delivery-aggregate": true,
+          "bgrc-integrated-construction-materials-flow-install-landscape-aggregate": true,
+          "bgrc-integrated-construction-materials-flow-offcut-aggregate": true,
+          "bgrc-integrated-construction-materials-flow-recycle-aggregate": true,
+          "bgrc-integrated-construction-materials-flow-delivery-pavers": true,
+          "bgrc-integrated-construction-materials-flow-install-landscape-pavers": true,
+          "bgrc-integrated-construction-materials-flow-offcut-pavers": true,
+          "bgrc-integrated-construction-materials-flow-recycle-pavers": true,
+          "bgrc-integrated-construction-materials-flow-delivery-soil": true,
+          "bgrc-integrated-construction-materials-flow-delivery-compost": true,
+          "bgrc-integrated-construction-materials-flow-packaging-in": true,
+          "bgrc-integrated-construction-materials-flow-packaging-sort": true,
+          "bgrc-integrated-construction-materials-flow-return-packaging": true,
+          "bgrc-integrated-construction-materials-flow-recycle-packaging": true,
+          "bgrc-integrated-construction-materials-flow-disposal-packaging": true,
+          "bgrc-integrated-construction-f-campaign-grove-inherited-soil": true,
+          "bgrc-integrated-construction-f-campaign-grove-inherited-compost": true,
+          "bgrc-integrated-construction-f-campaign-grove-extra-soil": true,
+          "bgrc-integrated-construction-f-campaign-sensory-inherited-soil": true,
+          "bgrc-integrated-construction-f-campaign-sensory-inherited-compost": true,
+          "bgrc-integrated-construction-f-campaign-sensory-extra-soil": true,
+          "bgrc-integrated-construction-f-campaign-wet-meadow-inherited-soil": true,
+          "bgrc-integrated-construction-f-campaign-wet-meadow-inherited-compost": true,
+          "bgrc-integrated-construction-f-campaign-wet-meadow-extra-soil": true,
+          "bgrc-integrated-construction-f-campaign-dry-meadow-inherited-soil": true,
+          "bgrc-integrated-construction-f-campaign-dry-meadow-inherited-compost": true,
+          "bgrc-integrated-construction-f-campaign-dry-meadow-extra-soil": true,
+          "bgrc-integrated-construction-f-campaign-storm-terraces-inherited-soil": true,
+          "bgrc-integrated-construction-f-campaign-storm-terraces-inherited-compost": true,
+          "bgrc-integrated-construction-f-campaign-storm-terraces-extra-soil": true,
+          "bgrc-integrated-construction-f-campaign-aquatic-inherited-soil": true,
+          "bgrc-integrated-construction-f-campaign-aquatic-inherited-compost": true,
+          "bgrc-integrated-construction-f-campaign-aquatic-extra-soil": true,
+          "bgrc-integrated-construction-f-campaign-extra-soil": true
+        },
+        "boundarySystemDefinition": {
+          "energy": {
+            "flowUnit": "MWh/year",
+            "stockUnit": "MWh",
+            "flowToStockFactor": 1.0
+          },
+          "water": {
+            "flowUnit": "m3/year",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          },
+          "materials": {
+            "flowUnit": "t/construction campaign",
+            "stockUnit": "t",
+            "flowToStockFactor": 1.0
+          },
+          "habitat": {
+            "flowUnit": "kg C/year",
+            "stockUnit": "kg C",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-concrete",
+        "$sourceId": "bgrc-integrated-construction-materials-concrete-plant",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery concrete",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-concrete": {
+            "quantityName": "concrete nominal product mass",
+            "displayName": "Concrete",
+            "value": 3122.4489795918366,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-building-concrete",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-building",
+        "$relationshipName": "flowsTo",
+        "name": "installation concrete",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-building-concrete": {
+            "quantityName": "concrete nominal product mass",
+            "displayName": "Concrete",
+            "value": 1080.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-waterworks-concrete",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-waterworks",
+        "$relationshipName": "flowsTo",
+        "name": "installation concrete",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-waterworks-concrete": {
+            "quantityName": "concrete nominal product mass",
+            "displayName": "Concrete",
+            "value": 1440.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-landscape-concrete",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-landscape",
+        "$relationshipName": "flowsTo",
+        "name": "installation concrete",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-landscape-concrete": {
+            "quantityName": "concrete nominal product mass",
+            "displayName": "Concrete",
+            "value": 444.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-canopy-concrete",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-canopy",
+        "$relationshipName": "flowsTo",
+        "name": "installation concrete",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-canopy-concrete": {
+            "quantityName": "concrete nominal product mass",
+            "displayName": "Concrete",
+            "value": 96.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-concrete",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue concrete",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-concrete": {
+            "quantityName": "concrete nominal product mass",
+            "displayName": "Concrete",
+            "value": 62.44897959183663,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-concrete",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle concrete",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-concrete": {
+            "quantityName": "concrete nominal product mass",
+            "displayName": "Concrete",
+            "value": 62.44897959183663,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-timber-new",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery timber-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-timber-new": {
+            "quantityName": "timber-new nominal product mass",
+            "displayName": "FSC wood target",
+            "value": 189.47368421052633,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-building-timber-new",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-building",
+        "$relationshipName": "flowsTo",
+        "name": "installation timber-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-building-timber-new": {
+            "quantityName": "timber-new nominal product mass",
+            "displayName": "FSC wood target",
+            "value": 160.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-canopy-timber-new",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-canopy",
+        "$relationshipName": "flowsTo",
+        "name": "installation timber-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-canopy-timber-new": {
+            "quantityName": "timber-new nominal product mass",
+            "displayName": "FSC wood target",
+            "value": 20.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-timber-new",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue timber-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-timber-new": {
+            "quantityName": "timber-new nominal product mass",
+            "displayName": "FSC wood target",
+            "value": 9.47368421052633,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-return-timber-new",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-return-depot",
+        "$relationshipName": "flowsTo",
+        "name": "return timber-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-return-timber-new": {
+            "quantityName": "timber-new nominal product mass",
+            "displayName": "FSC wood target",
+            "value": 5.684210526315797,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-timber-new",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle timber-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-timber-new": {
+            "quantityName": "timber-new nominal product mass",
+            "displayName": "FSC wood target",
+            "value": 3.789473684210532,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-timber-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-salvage-depot",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery timber-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-timber-salvaged": {
+            "quantityName": "timber-salvaged nominal product mass",
+            "displayName": "Salvaged wood",
+            "value": 20.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-interiors-timber-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-interiors",
+        "$relationshipName": "flowsTo",
+        "name": "installation timber-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-interiors-timber-salvaged": {
+            "quantityName": "timber-salvaged nominal product mass",
+            "displayName": "Salvaged wood",
+            "value": 18.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-timber-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue timber-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-timber-salvaged": {
+            "quantityName": "timber-salvaged nominal product mass",
+            "displayName": "Salvaged wood",
+            "value": 2.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-return-timber-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-return-depot",
+        "$relationshipName": "flowsTo",
+        "name": "return timber-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-return-timber-salvaged": {
+            "quantityName": "timber-salvaged nominal product mass",
+            "displayName": "Salvaged wood",
+            "value": 1.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-timber-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle timber-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-timber-salvaged": {
+            "quantityName": "timber-salvaged nominal product mass",
+            "displayName": "Salvaged wood",
+            "value": 1.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-steel-new",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery steel-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-steel-new": {
+            "quantityName": "steel-new nominal product mass",
+            "displayName": "New steel",
+            "value": 122.44897959183673,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-building-steel-new",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-building",
+        "$relationshipName": "flowsTo",
+        "name": "installation steel-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-building-steel-new": {
+            "quantityName": "steel-new nominal product mass",
+            "displayName": "New steel",
+            "value": 48.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-waterworks-steel-new",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-waterworks",
+        "$relationshipName": "flowsTo",
+        "name": "installation steel-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-waterworks-steel-new": {
+            "quantityName": "steel-new nominal product mass",
+            "displayName": "New steel",
+            "value": 46.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-landscape-steel-new",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-landscape",
+        "$relationshipName": "flowsTo",
+        "name": "installation steel-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-landscape-steel-new": {
+            "quantityName": "steel-new nominal product mass",
+            "displayName": "New steel",
+            "value": 18.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-canopy-steel-new",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-canopy",
+        "$relationshipName": "flowsTo",
+        "name": "installation steel-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-canopy-steel-new": {
+            "quantityName": "steel-new nominal product mass",
+            "displayName": "New steel",
+            "value": 8.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-steel-new",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue steel-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-steel-new": {
+            "quantityName": "steel-new nominal product mass",
+            "displayName": "New steel",
+            "value": 2.448979591836732,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-steel-new",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle steel-new",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-steel-new": {
+            "quantityName": "steel-new nominal product mass",
+            "displayName": "New steel",
+            "value": 2.448979591836732,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-steel-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-salvage-depot",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery steel-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-steel-salvaged": {
+            "quantityName": "steel-salvaged nominal product mass",
+            "displayName": "Salvaged steel",
+            "value": 12.631578947368421,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-canopy-steel-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-canopy",
+        "$relationshipName": "flowsTo",
+        "name": "installation steel-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-canopy-steel-salvaged": {
+            "quantityName": "steel-salvaged nominal product mass",
+            "displayName": "Salvaged steel",
+            "value": 8.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-landscape-steel-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-landscape",
+        "$relationshipName": "flowsTo",
+        "name": "installation steel-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-landscape-steel-salvaged": {
+            "quantityName": "steel-salvaged nominal product mass",
+            "displayName": "Salvaged steel",
+            "value": 4.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-steel-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue steel-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-steel-salvaged": {
+            "quantityName": "steel-salvaged nominal product mass",
+            "displayName": "Salvaged steel",
+            "value": 0.6315789473684212,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-steel-salvaged",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle steel-salvaged",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-steel-salvaged": {
+            "quantityName": "steel-salvaged nominal product mass",
+            "displayName": "Salvaged steel",
+            "value": 0.6315789473684212,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-metal-panels",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery metal-panels",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-metal-panels": {
+            "quantityName": "metal-panels nominal product mass",
+            "displayName": "Roof and wall panels",
+            "value": 41.23711340206186,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-envelope-metal-panels",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-envelope",
+        "$relationshipName": "flowsTo",
+        "name": "installation metal-panels",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-envelope-metal-panels": {
+            "quantityName": "metal-panels nominal product mass",
+            "displayName": "Roof and wall panels",
+            "value": 32.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-canopy-metal-panels",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-canopy",
+        "$relationshipName": "flowsTo",
+        "name": "installation metal-panels",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-canopy-metal-panels": {
+            "quantityName": "metal-panels nominal product mass",
+            "displayName": "Roof and wall panels",
+            "value": 8.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-metal-panels",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue metal-panels",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-metal-panels": {
+            "quantityName": "metal-panels nominal product mass",
+            "displayName": "Roof and wall panels",
+            "value": 1.2371134020618584,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-metal-panels",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle metal-panels",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-metal-panels": {
+            "quantityName": "metal-panels nominal product mass",
+            "displayName": "Roof and wall panels",
+            "value": 1.2371134020618584,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-insulation",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery insulation",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-insulation": {
+            "quantityName": "insulation nominal product mass",
+            "displayName": "Mineral insulation",
+            "value": 36.8421052631579,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-envelope-insulation",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-envelope",
+        "$relationshipName": "flowsTo",
+        "name": "installation insulation",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-envelope-insulation": {
+            "quantityName": "insulation nominal product mass",
+            "displayName": "Mineral insulation",
+            "value": 35.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-insulation",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue insulation",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-insulation": {
+            "quantityName": "insulation nominal product mass",
+            "displayName": "Mineral insulation",
+            "value": 1.8421052631578974,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-insulation",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle insulation",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-insulation": {
+            "quantityName": "insulation nominal product mass",
+            "displayName": "Mineral insulation",
+            "value": 1.473684210526318,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-disposal-insulation",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-disposal-facility",
+        "$relationshipName": "flowsTo",
+        "name": "disposal insulation",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-disposal-insulation": {
+            "quantityName": "insulation nominal product mass",
+            "displayName": "Mineral insulation",
+            "value": 0.3684210526315795,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-glazing",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery glazing",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-glazing": {
+            "quantityName": "glazing nominal product mass",
+            "displayName": "Glazing units",
+            "value": 45.91836734693878,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-envelope-glazing",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-envelope",
+        "$relationshipName": "flowsTo",
+        "name": "installation glazing",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-envelope-glazing": {
+            "quantityName": "glazing nominal product mass",
+            "displayName": "Glazing units",
+            "value": 45.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-glazing",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue glazing",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-glazing": {
+            "quantityName": "glazing nominal product mass",
+            "displayName": "Glazing units",
+            "value": 0.9183673469387799,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-glazing",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle glazing",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-glazing": {
+            "quantityName": "glazing nominal product mass",
+            "displayName": "Glazing units",
+            "value": 0.8265306122449019,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-disposal-glazing",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-disposal-facility",
+        "$relationshipName": "flowsTo",
+        "name": "disposal glazing",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-disposal-glazing": {
+            "quantityName": "glazing nominal product mass",
+            "displayName": "Glazing units",
+            "value": 0.09183673469387799,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-gypsum",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery gypsum",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-gypsum": {
+            "quantityName": "gypsum nominal product mass",
+            "displayName": "Gypsum interiors",
+            "value": 105.26315789473685,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-interiors-gypsum",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-interiors",
+        "$relationshipName": "flowsTo",
+        "name": "installation gypsum",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-interiors-gypsum": {
+            "quantityName": "gypsum nominal product mass",
+            "displayName": "Gypsum interiors",
+            "value": 100.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-gypsum",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue gypsum",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-gypsum": {
+            "quantityName": "gypsum nominal product mass",
+            "displayName": "Gypsum interiors",
+            "value": 5.26315789473685,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-gypsum",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle gypsum",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-gypsum": {
+            "quantityName": "gypsum nominal product mass",
+            "displayName": "Gypsum interiors",
+            "value": 5.000000000000007,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-disposal-gypsum",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-disposal-facility",
+        "$relationshipName": "flowsTo",
+        "name": "disposal gypsum",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-disposal-gypsum": {
+            "quantityName": "gypsum nominal product mass",
+            "displayName": "Gypsum interiors",
+            "value": 0.2631578947368425,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-aluminum",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery aluminum",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-aluminum": {
+            "quantityName": "aluminum nominal product mass",
+            "displayName": "Aluminum frames",
+            "value": 6.122448979591836,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-envelope-aluminum",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-envelope",
+        "$relationshipName": "flowsTo",
+        "name": "installation aluminum",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-envelope-aluminum": {
+            "quantityName": "aluminum nominal product mass",
+            "displayName": "Aluminum frames",
+            "value": 6.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-aluminum",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue aluminum",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-aluminum": {
+            "quantityName": "aluminum nominal product mass",
+            "displayName": "Aluminum frames",
+            "value": 0.12244897959183643,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-aluminum",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle aluminum",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-aluminum": {
+            "quantityName": "aluminum nominal product mass",
+            "displayName": "Aluminum frames",
+            "value": 0.12244897959183643,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-polymers",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery polymers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-polymers": {
+            "quantityName": "polymers nominal product mass",
+            "displayName": "Liners and pipes",
+            "value": 5.2631578947368425,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-waterworks-polymers",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-waterworks",
+        "$relationshipName": "flowsTo",
+        "name": "installation polymers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-waterworks-polymers": {
+            "quantityName": "polymers nominal product mass",
+            "displayName": "Liners and pipes",
+            "value": 4.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-landscape-polymers",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-landscape",
+        "$relationshipName": "flowsTo",
+        "name": "installation polymers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-landscape-polymers": {
+            "quantityName": "polymers nominal product mass",
+            "displayName": "Liners and pipes",
+            "value": 1.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-polymers",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue polymers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-polymers": {
+            "quantityName": "polymers nominal product mass",
+            "displayName": "Liners and pipes",
+            "value": 0.2631578947368425,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-polymers",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle polymers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-polymers": {
+            "quantityName": "polymers nominal product mass",
+            "displayName": "Liners and pipes",
+            "value": 0.210526315789474,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-disposal-polymers",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-disposal-facility",
+        "$relationshipName": "flowsTo",
+        "name": "disposal polymers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-disposal-polymers": {
+            "quantityName": "polymers nominal product mass",
+            "displayName": "Liners and pipes",
+            "value": 0.0526315789473685,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-equipment",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery equipment",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-equipment": {
+            "quantityName": "equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "value": 50.505050505050505,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-building-equipment",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-building",
+        "$relationshipName": "flowsTo",
+        "name": "installation equipment",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-building-equipment": {
+            "quantityName": "equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "value": 12.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-interiors-equipment",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-interiors",
+        "$relationshipName": "flowsTo",
+        "name": "installation equipment",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-interiors-equipment": {
+            "quantityName": "equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "value": 8.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-waterworks-equipment",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-waterworks",
+        "$relationshipName": "flowsTo",
+        "name": "installation equipment",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-waterworks-equipment": {
+            "quantityName": "equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "value": 10.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-envelope-equipment",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-envelope",
+        "$relationshipName": "flowsTo",
+        "name": "installation equipment",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-envelope-equipment": {
+            "quantityName": "equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "value": 8.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-canopy-equipment",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-canopy",
+        "$relationshipName": "flowsTo",
+        "name": "installation equipment",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-canopy-equipment": {
+            "quantityName": "equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "value": 12.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-equipment",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue equipment",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-equipment": {
+            "quantityName": "equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "value": 0.5050505050505052,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-return-equipment",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-return-depot",
+        "$relationshipName": "flowsTo",
+        "name": "return equipment",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-return-equipment": {
+            "quantityName": "equipment nominal product mass",
+            "displayName": "Plant and PV equipment",
+            "value": 0.5050505050505052,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-aggregate",
+        "$sourceId": "bgrc-integrated-construction-materials-mineral-soil-yard",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery aggregate",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-aggregate": {
+            "quantityName": "aggregate nominal product mass",
+            "displayName": "Clean aggregate",
+            "value": 612.2448979591837,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-landscape-aggregate",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-landscape",
+        "$relationshipName": "flowsTo",
+        "name": "installation aggregate",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-landscape-aggregate": {
+            "quantityName": "aggregate nominal product mass",
+            "displayName": "Clean aggregate",
+            "value": 600.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-aggregate",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue aggregate",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-aggregate": {
+            "quantityName": "aggregate nominal product mass",
+            "displayName": "Clean aggregate",
+            "value": 12.244897959183731,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-aggregate",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle aggregate",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-aggregate": {
+            "quantityName": "aggregate nominal product mass",
+            "displayName": "Clean aggregate",
+            "value": 12.244897959183731,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-pavers",
+        "$sourceId": "bgrc-integrated-construction-materials-salvage-depot",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery pavers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-pavers": {
+            "quantityName": "pavers nominal product mass",
+            "displayName": "Salvaged pavers",
+            "value": 293.3333333333333,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-install-landscape-pavers",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-landscape",
+        "$relationshipName": "flowsTo",
+        "name": "installation pavers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-install-landscape-pavers": {
+            "quantityName": "pavers nominal product mass",
+            "displayName": "Salvaged pavers",
+            "value": 264.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-offcut-pavers",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue pavers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-offcut-pavers": {
+            "quantityName": "pavers nominal product mass",
+            "displayName": "Salvaged pavers",
+            "value": 29.333333333333314,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-pavers",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle pavers",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-pavers": {
+            "quantityName": "pavers nominal product mass",
+            "displayName": "Salvaged pavers",
+            "value": 29.333333333333314,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-mineral-soil-yard",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery soil",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-soil": {
+            "quantityName": "soil nominal product mass",
+            "displayName": "Clean planting soil",
+            "value": 800.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-delivery-compost",
+        "$sourceId": "bgrc-integrated-construction-materials-mineral-soil-yard",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery compost",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-delivery-compost": {
+            "quantityName": "compost nominal product mass",
+            "displayName": "Screened compost",
+            "value": 80.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-packaging-in",
+        "$sourceId": "bgrc-integrated-construction-materials-product-factories",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "delivery packaging",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-packaging-in": {
+            "quantityName": "packaging nominal product mass",
+            "displayName": "Delivery packaging",
+            "value": 12.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-packaging-sort",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "flowsTo",
+        "name": "construction residue packaging",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-packaging-sort": {
+            "quantityName": "packaging nominal product mass",
+            "displayName": "Packaging sorting",
+            "value": 12.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-return-packaging",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-return-depot",
+        "$relationshipName": "flowsTo",
+        "name": "return packaging",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-return-packaging": {
+            "quantityName": "packaging nominal product mass",
+            "displayName": "Packaging return",
+            "value": 8.0,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-recycle-packaging",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-recycling-facility",
+        "$relationshipName": "flowsTo",
+        "name": "recycle packaging",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-recycle-packaging": {
+            "quantityName": "packaging nominal product mass",
+            "displayName": "Packaging recycle",
+            "value": 3.5,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-rel-disposal-packaging",
+        "$sourceId": "bgrc-integrated-construction-materials-sorting",
+        "$targetId": "bgrc-integrated-construction-materials-disposal-facility",
+        "$relationshipName": "flowsTo",
+        "name": "disposal packaging",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-materials-flow-disposal-packaging": {
+            "quantityName": "packaging nominal product mass",
+            "displayName": "Packaging disposal",
+            "value": 0.5,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-grove-inherited-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-grove-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-soil installed in grove",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-grove-inherited-soil": {
+            "quantityName": "inherited-soil installed in grove",
+            "displayName": "Root medium installation",
+            "value": 329.2682926829268,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-grove-inherited-compost",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-grove-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-compost installed in grove",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-grove-inherited-compost": {
+            "quantityName": "inherited-compost installed in grove",
+            "displayName": "Root medium installation",
+            "value": 32.92682926829268,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-grove-extra-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-grove-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "extra-soil installed in grove",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-grove-extra-soil": {
+            "quantityName": "extra-soil installed in grove",
+            "displayName": "Root medium installation",
+            "value": 1105.90243902439,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-sensory-inherited-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-sensory-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-soil installed in sensory",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-sensory-inherited-soil": {
+            "quantityName": "inherited-soil installed in sensory",
+            "displayName": "Root medium installation",
+            "value": 64.02439024390245,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-sensory-inherited-compost",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-sensory-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-compost installed in sensory",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-sensory-inherited-compost": {
+            "quantityName": "inherited-compost installed in sensory",
+            "displayName": "Root medium installation",
+            "value": 6.402439024390244,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-sensory-extra-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-sensory-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "extra-soil installed in sensory",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-sensory-extra-soil": {
+            "quantityName": "extra-soil installed in sensory",
+            "displayName": "Root medium installation",
+            "value": 215.03658536585363,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-wet-meadow-inherited-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-wet-meadow-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-soil installed in wet-meadow",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-wet-meadow-inherited-soil": {
+            "quantityName": "inherited-soil installed in wet-meadow",
+            "displayName": "Root medium installation",
+            "value": 106.70731707317074,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-wet-meadow-inherited-compost",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-wet-meadow-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-compost installed in wet-meadow",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-wet-meadow-inherited-compost": {
+            "quantityName": "inherited-compost installed in wet-meadow",
+            "displayName": "Root medium installation",
+            "value": 10.670731707317074,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-wet-meadow-extra-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-wet-meadow-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "extra-soil installed in wet-meadow",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-wet-meadow-extra-soil": {
+            "quantityName": "extra-soil installed in wet-meadow",
+            "displayName": "Root medium installation",
+            "value": 358.3943089430894,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-dry-meadow-inherited-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-dry-meadow-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-soil installed in dry-meadow",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-dry-meadow-inherited-soil": {
+            "quantityName": "inherited-soil installed in dry-meadow",
+            "displayName": "Root medium installation",
+            "value": 199.390243902439,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-dry-meadow-inherited-compost",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-dry-meadow-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-compost installed in dry-meadow",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-dry-meadow-inherited-compost": {
+            "quantityName": "inherited-compost installed in dry-meadow",
+            "displayName": "Root medium installation",
+            "value": 19.9390243902439,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-dry-meadow-extra-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-dry-meadow-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "extra-soil installed in dry-meadow",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-dry-meadow-extra-soil": {
+            "quantityName": "extra-soil installed in dry-meadow",
+            "displayName": "Root medium installation",
+            "value": 669.6853658536585,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-storm-terraces-inherited-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-storm-terraces-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-soil installed in storm-terraces",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-storm-terraces-inherited-soil": {
+            "quantityName": "inherited-soil installed in storm-terraces",
+            "displayName": "Root medium installation",
+            "value": 91.46341463414635,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-storm-terraces-inherited-compost",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-storm-terraces-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-compost installed in storm-terraces",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-storm-terraces-inherited-compost": {
+            "quantityName": "inherited-compost installed in storm-terraces",
+            "displayName": "Root medium installation",
+            "value": 9.146341463414634,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-storm-terraces-extra-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-storm-terraces-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "extra-soil installed in storm-terraces",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-storm-terraces-extra-soil": {
+            "quantityName": "extra-soil installed in storm-terraces",
+            "displayName": "Root medium installation",
+            "value": 307.1951219512195,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-aquatic-inherited-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-aquatic-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-soil installed in aquatic",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-aquatic-inherited-soil": {
+            "quantityName": "inherited-soil installed in aquatic",
+            "displayName": "Root medium installation",
+            "value": 9.146341463414634,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-aquatic-inherited-compost",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-aquatic-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "inherited-compost installed in aquatic",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-aquatic-inherited-compost": {
+            "quantityName": "inherited-compost installed in aquatic",
+            "displayName": "Root medium installation",
+            "value": 0.9146341463414633,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-aquatic-extra-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-receiving",
+        "$targetId": "bgrc-integrated-construction-habitat-aquatic-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "extra-soil installed in aquatic",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-aquatic-extra-soil": {
+            "quantityName": "extra-soil installed in aquatic",
+            "displayName": "Root medium installation",
+            "value": 30.719512195121947,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-r-campaign-extra-soil",
+        "$sourceId": "bgrc-integrated-construction-materials-mineral-soil-yard",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "flowsTo",
+        "name": "Additional habitat clean mineral soil delivered",
+        "system": "materials",
+        "flow": {
+          "bgrc-integrated-construction-f-campaign-extra-soil": {
+            "quantityName": "Additional habitat clean mineral soil delivered",
+            "displayName": "Additional soil delivery",
+            "value": 2686.933333333333,
+            "unit": "t/construction campaign"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-receiving-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-materials-receiving",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-sorting-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-materials-sorting",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-building-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-materials-building",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-envelope-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-materials-envelope",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-interiors-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-materials-interiors",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-canopy-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-materials-canopy",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-waterworks-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-materials-waterworks",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-landscape-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-materials-landscape",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-passport-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-materials-passport",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-habitat-grove-rootzone-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-habitat-grove-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-habitat-sensory-rootzone-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-habitat-sensory-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-habitat-wet-meadow-rootzone-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-habitat-wet-meadow-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-habitat-dry-meadow-rootzone-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-habitat-dry-meadow-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-habitat-storm-terraces-rootzone-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-habitat-storm-terraces-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-habitat-aquatic-rootzone-contained",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-habitat-aquatic-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-integrated-construction-materials-site-bounded",
+        "$sourceId": "bgrc-integrated-construction-materials-site",
+        "$targetId": "bgrc-integrated-construction-boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1440 @@
+{
+  "site_area_m2": 12000,
+  "building_footprint_m2": 1130,
+  "canopy_footprint_m2": 900,
+  "paving_m2": 1500,
+  "habitat_m2": 8470,
+  "sourceResults": {
+    "energy": {
+      "method": "Deterministic annual energy budgets; no hourly weather/building/dispatch simulation",
+      "loads_mwh_year": {
+        "ventilation": 13.56,
+        "distribution_pumps": 4.52,
+        "interior_light": 11.3,
+        "office_teaching": 31.64,
+        "research": 27.12,
+        "lift": 5.65,
+        "bms": 3.39,
+        "exterior_light": 3.5,
+        "site_pumps": 3.5,
+        "maintenance": 2.0,
+        "pv_controls": 0.6,
+        "space_heat": 37.666666666666664,
+        "space_cool": 11.622857142857143,
+        "dhw": 7.961999999999999
+      },
+      "building_electricity_mwh_year": 154.4315238095238,
+      "site_and_pv_aux_electricity_mwh_year": 9.6,
+      "total_electricity_mwh_year": 164.0315238095238,
+      "building_eui_kwh_m2_year": 68.33253265908134,
+      "site_inclusive_eui_kwh_m2_year": 72.5803202697008,
+      "pv_capacity_kwp": 250.0,
+      "generation_mwh_year": 262.5,
+      "coverage_ratio": 1.6003021486578364,
+      "surplus_mwh_year": 98.4684761904762,
+      "direct_pv_use_mwh_year_scenario": 100.0,
+      "grid_import_mwh_year_scenario": 64.0315238095238,
+      "grid_export_mwh_year_scenario": 162.5,
+      "self_supply_fraction_scenario": 0.6096389137744139,
+      "space_heating_mwh_year": 101.7,
+      "space_cooling_mwh_year": 40.68,
+      "dhw_useful_mwh_year": 18.08,
+      "tank_loss_mwh_year": 1.825,
+      "tank_capacity_mwh": 0.046511111111111114,
+      "tank_opening_mwh": 0.023255555555555557,
+      "tank_closing_mwh": 0.023255555555555557,
+      "space_ambient_heat_mwh_year": 64.03333333333333,
+      "cooling_rejection_mwh_year": 52.30285714285714,
+      "dhw_ambient_heat_mwh_year": 11.942999999999998,
+      "net_building_thermal_exchange_mwh_year": 160.02499999999998,
+      "module_area_m2": 1190.4761904761906,
+      "building_footprint_m2_assumed": 1130.0,
+      "unallocated_site_area_m2": 9970.0,
+      "minimum_first_year_yield_kwh_kwp": 656.1260952380952,
+      "minimum_pv_kwp_at_nominal_yield": 156.22049886621315,
+      "maximum_additional_load_mwh_year_at_nominal": 98.4684761904762,
+      "scenarios": [
+        {
+          "name": "Nominal first year",
+          "generation_mwh_year": 262.5,
+          "demand_mwh_year": 164.0315238095238,
+          "coverage_ratio": 1.6003021486578364,
+          "surplus_mwh_year": 98.4684761904762,
+          "annual_target_pass": true
+        },
+        {
+          "name": "Low solar yield",
+          "generation_mwh_year": 212.5,
+          "demand_mwh_year": 164.0315238095238,
+          "coverage_ratio": 1.2954826917706295,
+          "surplus_mwh_year": 48.468476190476196,
+          "annual_target_pass": true
+        },
+        {
+          "name": "Demand +25%",
+          "generation_mwh_year": 262.5,
+          "demand_mwh_year": 205.03940476190476,
+          "coverage_ratio": 1.2802417189262691,
+          "surplus_mwh_year": 57.46059523809524,
+          "annual_target_pass": true
+        },
+        {
+          "name": "Low solar and demand +25%",
+          "generation_mwh_year": 212.5,
+          "demand_mwh_year": 205.03940476190476,
+          "coverage_ratio": 1.0363861534165035,
+          "surplus_mwh_year": 7.460595238095237,
+          "annual_target_pass": true
+        },
+        {
+          "name": "Year 20 nominal",
+          "generation_mwh_year": 238.65351866541417,
+          "demand_mwh_year": 164.0315238095238,
+          "coverage_ratio": 1.454924718876249,
+          "surplus_mwh_year": 74.62199485589036,
+          "annual_target_pass": true
+        },
+        {
+          "name": "Year 20 low solar and demand +25%",
+          "generation_mwh_year": 193.19570558628766,
+          "demand_mwh_year": 205.03940476190476,
+          "coverage_ratio": 0.9422369607960469,
+          "surplus_mwh_year": -11.843699175617104,
+          "annual_target_pass": false
+        },
+        {
+          "name": "Low solar and demand +50%",
+          "generation_mwh_year": 212.5,
+          "demand_mwh_year": 246.0472857142857,
+          "coverage_ratio": 0.8636551278470864,
+          "surplus_mwh_year": -33.54728571428569,
+          "annual_target_pass": false
+        }
+      ],
+      "quantities_vs_scenarios": "Graph carries final nominal flows and explicit dispatch scenario; sensitivity alternatives do not represent concurrent transfers.",
+      "formulas": {
+        "demand": "sum of branch electricity allowances; useful heating/cooling/DHW divided by respective seasonal COP; DHW includes tank loss",
+        "pv": "(100 + 150) kWp * 1.05 MWh/(kWp year) = 262.5 MWh/year net AC",
+        "coverage": "on-site net AC renewable generation / all electricity demand",
+        "grid": "import = demand - direct PV use; export = generation - direct PV use; export - import = generation - demand",
+        "tank": "1000 kg * 4.186 kJ/(kg K) * 40 K / 3,600,000 kJ/MWh; opening and closing = capacity * 0.5",
+        "age": "year-N generation = first-year generation * (1 - 0.005)^(N-1)",
+        "thermal": "heating delivered = electrical input + ambient heat; cooling rejection = cooling removed + electrical input"
+      }
+    },
+    "water": {
+      "annual_wastewater_m3": 573.0500000000001,
+      "wastewater_m3_day": 1.57,
+      "annual_recovered_m3": 544.3975,
+      "annual_treated_residual_water_m3": 28.652500000000032,
+      "toilet_m3_year": 237.25,
+      "janitorial_m3_year": 18.25,
+      "potable_m3_year": 365.0,
+      "potable_consumptive_m3_year": 47.45,
+      "potable_wastewater_m3_year": 317.55,
+      "irrigation_m3_year": 600.0,
+      "reclaimed_irrigation_m3_year": 288.89750000000004,
+      "rain_irrigation_m3_year": 311.10249999999996,
+      "rain_capture_m3_year": 1725.5,
+      "rain_overflow_m3_year": 1414.3975,
+      "storm_outfall_m3_year": 5609.8975,
+      "site_ET_m3_year": 6679.0,
+      "precipitation_m3_year": 12000.0,
+      "boundary_in_m3": 12365.0,
+      "boundary_out_m3": 12365.0,
+      "boundary_residual_m3": -1.1368683772161603e-13,
+      "reclaimed_daily_surplus_m3": 0.7915000000000001,
+      "seasonal_opening_closing_m3": 74.40100000000001,
+      "seasonal_peak_m3": 193.91750000000002,
+      "seasonal_spare_m3": 26.082499999999982,
+      "additional_no_irrigation_days": 32.953253316487654,
+      "dry_test_rain_draw_m3": 252.51,
+      "dry_test_rain_closing_m3": 47.49000000000001,
+      "dry_autonomy_days": 71.28430557205655,
+      "raw_emergency_days": 8.280254777070063,
+      "sludge_30day_water_m3": 2.3550000000000026,
+      "storm_capacity_m3": 1300.0,
+      "storm_event_m3": 1200.0,
+      "storm_margin_m3": 100.0,
+      "storm_max_depth_mm": 108.33333333333334,
+      "storm_drawdown_l_s": 4.62962962962963,
+      "full_storm_drawdown_l_s": 5.015432098765433,
+      "monthly": [
+        {
+          "month": 1,
+          "days": 31,
+          "rain_capture_m3": 103.53,
+          "irrigation_m3": 0.0,
+          "reclaimed_irrigation_m3": 0.0,
+          "rain_irrigation_m3": 0.0,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 103.52999999999997,
+          "reclaimed_opening_m3": 74.40100000000001,
+          "reclaimed_closing_m3": 98.93750000000001
+        },
+        {
+          "month": 2,
+          "days": 28,
+          "rain_capture_m3": 94.9025,
+          "irrigation_m3": 0.0,
+          "reclaimed_irrigation_m3": 0.0,
+          "rain_irrigation_m3": 0.0,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 94.90250000000003,
+          "reclaimed_opening_m3": 98.93750000000001,
+          "reclaimed_closing_m3": 121.09950000000002
+        },
+        {
+          "month": 3,
+          "days": 31,
+          "rain_capture_m3": 120.785,
+          "irrigation_m3": 0.0,
+          "reclaimed_irrigation_m3": 0.0,
+          "rain_irrigation_m3": 0.0,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 120.78499999999997,
+          "reclaimed_opening_m3": 121.09950000000002,
+          "reclaimed_closing_m3": 145.63600000000002
+        },
+        {
+          "month": 4,
+          "days": 30,
+          "rain_capture_m3": 146.66750000000002,
+          "irrigation_m3": 0.0,
+          "reclaimed_irrigation_m3": 0.0,
+          "rain_irrigation_m3": 0.0,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 146.66750000000002,
+          "reclaimed_opening_m3": 145.63600000000002,
+          "reclaimed_closing_m3": 169.38100000000003
+        },
+        {
+          "month": 5,
+          "days": 31,
+          "rain_capture_m3": 163.92249999999999,
+          "irrigation_m3": 0.0,
+          "reclaimed_irrigation_m3": 0.0,
+          "rain_irrigation_m3": 0.0,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 163.9225,
+          "reclaimed_opening_m3": 169.38100000000003,
+          "reclaimed_closing_m3": 193.91750000000002
+        },
+        {
+          "month": 6,
+          "days": 30,
+          "rain_capture_m3": 172.54999999999998,
+          "irrigation_m3": 150.0,
+          "reclaimed_irrigation_m3": 72.22437500000001,
+          "rain_irrigation_m3": 77.77562499999999,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 94.77437499999996,
+          "reclaimed_opening_m3": 193.91750000000002,
+          "reclaimed_closing_m3": 145.438125
+        },
+        {
+          "month": 7,
+          "days": 31,
+          "rain_capture_m3": 189.805,
+          "irrigation_m3": 155.0,
+          "reclaimed_irrigation_m3": 74.63185416666668,
+          "rain_irrigation_m3": 80.36814583333332,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 109.4368541666667,
+          "reclaimed_opening_m3": 145.438125,
+          "reclaimed_closing_m3": 95.34277083333333
+        },
+        {
+          "month": 8,
+          "days": 31,
+          "rain_capture_m3": 172.54999999999998,
+          "irrigation_m3": 155.0,
+          "reclaimed_irrigation_m3": 74.63185416666668,
+          "rain_irrigation_m3": 80.36814583333332,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 92.18185416666665,
+          "reclaimed_opening_m3": 95.34277083333333,
+          "reclaimed_closing_m3": 45.24741666666665
+        },
+        {
+          "month": 9,
+          "days": 30,
+          "rain_capture_m3": 146.66750000000002,
+          "irrigation_m3": 140.0,
+          "reclaimed_irrigation_m3": 67.40941666666667,
+          "rain_irrigation_m3": 72.59058333333333,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 74.0769166666667,
+          "reclaimed_opening_m3": 45.24741666666665,
+          "reclaimed_closing_m3": 1.5829999999999842
+        },
+        {
+          "month": 10,
+          "days": 31,
+          "rain_capture_m3": 155.295,
+          "irrigation_m3": 0.0,
+          "reclaimed_irrigation_m3": 0.0,
+          "rain_irrigation_m3": 0.0,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 155.29499999999996,
+          "reclaimed_opening_m3": 1.5829999999999842,
+          "reclaimed_closing_m3": 26.119499999999988
+        },
+        {
+          "month": 11,
+          "days": 30,
+          "rain_capture_m3": 138.04,
+          "irrigation_m3": 0.0,
+          "reclaimed_irrigation_m3": 0.0,
+          "rain_irrigation_m3": 0.0,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 138.03999999999996,
+          "reclaimed_opening_m3": 26.119499999999988,
+          "reclaimed_closing_m3": 49.86449999999999
+        },
+        {
+          "month": 12,
+          "days": 31,
+          "rain_capture_m3": 120.785,
+          "irrigation_m3": 0.0,
+          "reclaimed_irrigation_m3": 0.0,
+          "rain_irrigation_m3": 0.0,
+          "rain_opening_m3": 300.0,
+          "rain_closing_m3": 300.0,
+          "rain_overflow_m3": 120.78499999999997,
+          "reclaimed_opening_m3": 49.86449999999999,
+          "reclaimed_closing_m3": 74.401
+        }
+      ],
+      "energy_increment_over_frozen_pumps_mwh_year": 2.5,
+      "residual_peak_31day_m3": 3.4335000000000027,
+      "energy_nominal_coverage_with_increment": 1.576278136386018,
+      "scenarios": [
+        {
+          "name": "Nominal annual nonpotable",
+          "demand_m3": 855.5,
+          "municipal_nonpotable_m3": 0.0,
+          "status": "conditional pass; assumed demands and rainfall"
+        },
+        {
+          "name": "60-day dry, daily surplus only",
+          "required_rain_m3": 252.51,
+          "available_rain_m3": 300.0,
+          "status": "pass if tank initially full and treatment sustained"
+        },
+        {
+          "name": "90-day dry, daily surplus only",
+          "required_rain_m3": 378.765,
+          "shortfall_m3": 78.76499999999999,
+          "status": "fail"
+        },
+        {
+          "name": "No irrigation year",
+          "reclaimed_surplus_m3": 288.89750000000004,
+          "increase_beyond_empty_seasonal_capacity_m3": 68.89750000000004,
+          "overflow_from_cyclic_opening_m3": 143.29850000000005,
+          "status": "fail without separately permitted effluent endpoint or occupancy limit"
+        },
+        {
+          "name": "100 mm storm, empty storage",
+          "event_m3": 1200.0,
+          "margin_m3": 100.0,
+          "status": "volumetric pass; actual 5-year depth unknown"
+        },
+        {
+          "name": "125 mm storm",
+          "event_m3": 1500.0,
+          "shortfall_m3": 200.0,
+          "status": "fail"
+        },
+        {
+          "name": "100 mm storm, 20% occupied",
+          "event_m3": 1200.0,
+          "available_m3": 1040.0,
+          "shortfall_m3": 160.0,
+          "status": "fail"
+        },
+        {
+          "name": "8-day treatment outage",
+          "raw_accumulation_m3": 12.56,
+          "raw_reserve_m3": 13.0,
+          "rain_flushing_janitorial_m3": 5.6000000000000005,
+          "status": "capacity pass only; no untreated bypass; stop occupancy before reserve exhausted"
+        }
+      ]
+    },
+    "materials": {
+      "mass_rows": [
+        {
+          "id": "concrete",
+          "installed_t": 3060,
+          "delivered_t": 3122.4489795918366,
+          "residue_t": 62.44897959183663,
+          "return_t": 0.0,
+          "recycle_t": 62.44897959183663,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "timber-new",
+          "installed_t": 180,
+          "delivered_t": 189.47368421052633,
+          "residue_t": 9.47368421052633,
+          "return_t": 5.684210526315797,
+          "recycle_t": 3.789473684210532,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "timber-salvaged",
+          "installed_t": 18,
+          "delivered_t": 20.0,
+          "residue_t": 2.0,
+          "return_t": 1.0,
+          "recycle_t": 1.0,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "steel-new",
+          "installed_t": 120,
+          "delivered_t": 122.44897959183673,
+          "residue_t": 2.448979591836732,
+          "return_t": 0.0,
+          "recycle_t": 2.448979591836732,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "steel-salvaged",
+          "installed_t": 12,
+          "delivered_t": 12.631578947368421,
+          "residue_t": 0.6315789473684212,
+          "return_t": 0.0,
+          "recycle_t": 0.6315789473684212,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "metal-panels",
+          "installed_t": 40,
+          "delivered_t": 41.23711340206186,
+          "residue_t": 1.2371134020618584,
+          "return_t": 0.0,
+          "recycle_t": 1.2371134020618584,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "insulation",
+          "installed_t": 35,
+          "delivered_t": 36.8421052631579,
+          "residue_t": 1.8421052631578974,
+          "return_t": 0.0,
+          "recycle_t": 1.473684210526318,
+          "disposal_t": 0.3684210526315795
+        },
+        {
+          "id": "glazing",
+          "installed_t": 45,
+          "delivered_t": 45.91836734693878,
+          "residue_t": 0.9183673469387799,
+          "return_t": 0.0,
+          "recycle_t": 0.8265306122449019,
+          "disposal_t": 0.09183673469387799
+        },
+        {
+          "id": "gypsum",
+          "installed_t": 100,
+          "delivered_t": 105.26315789473685,
+          "residue_t": 5.26315789473685,
+          "return_t": 0.0,
+          "recycle_t": 5.000000000000007,
+          "disposal_t": 0.2631578947368425
+        },
+        {
+          "id": "aluminum",
+          "installed_t": 6,
+          "delivered_t": 6.122448979591836,
+          "residue_t": 0.12244897959183643,
+          "return_t": 0.0,
+          "recycle_t": 0.12244897959183643,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "polymers",
+          "installed_t": 5,
+          "delivered_t": 5.2631578947368425,
+          "residue_t": 0.2631578947368425,
+          "return_t": 0.0,
+          "recycle_t": 0.210526315789474,
+          "disposal_t": 0.0526315789473685
+        },
+        {
+          "id": "equipment",
+          "installed_t": 50,
+          "delivered_t": 50.505050505050505,
+          "residue_t": 0.5050505050505052,
+          "return_t": 0.5050505050505052,
+          "recycle_t": 0.0,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "aggregate",
+          "installed_t": 600,
+          "delivered_t": 612.2448979591837,
+          "residue_t": 12.244897959183731,
+          "return_t": 0.0,
+          "recycle_t": 12.244897959183731,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "pavers",
+          "installed_t": 264,
+          "delivered_t": 293.3333333333333,
+          "residue_t": 29.333333333333314,
+          "return_t": 0.0,
+          "recycle_t": 29.333333333333314,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "soil",
+          "installed_t": 800,
+          "delivered_t": 800.0,
+          "residue_t": 0.0,
+          "return_t": 0.0,
+          "recycle_t": 0.0,
+          "disposal_t": 0.0
+        },
+        {
+          "id": "compost",
+          "installed_t": 80,
+          "delivered_t": 80.0,
+          "residue_t": 0.0,
+          "return_t": 0.0,
+          "recycle_t": 0.0,
+          "disposal_t": 0.0
+        }
+      ],
+      "construction_mass": {
+        "installed_t": 5415,
+        "delivered_t": 5543.732854920359,
+        "residue_t": 128.73285492035973,
+        "return_t": 7.189261031366303,
+        "recycle_t": 120.76754662798376,
+        "disposal_t": 0.7760472610096685,
+        "delivered_with_packaging_t": 5555.732854920359,
+        "residue_with_packaging_t": 140.73285492035973,
+        "return_with_packaging_t": 15.189261031366303,
+        "recycle_with_packaging_t": 124.26754662798376,
+        "disposal_with_packaging_t": 1.2760472610096685,
+        "diversion_fraction": 0.9909328403681444,
+        "boundary_residual_t": -3.410605131648481e-13
+      },
+      "sourcing": {
+        "salvaged_installed_t": 294,
+        "salvaged_installed_fraction": 0.054293628808864264,
+        "candidate_local_installed_t": 4804,
+        "candidate_local_installed_fraction": 0.8871652816251154,
+        "new_wood_installed_t": 180,
+        "new_wood_delivered_t": 189.47368421052633,
+        "verified_local_t": null,
+        "verified_fsc_t": null,
+        "verified_red_list_products": null,
+        "without_salvaged_pavers_fraction": 0.00554016620498615,
+        "local_metric_note": "Candidate allocation is conditional. Distance/certificates unknown. Installed mass denominator includes mineral and soil products."
+      },
+      "concrete_carbon": {
+        "installed_volume_m3": 1275,
+        "delivered_volume_including_loss_m3": 1301.0204081632653,
+        "baseline_A1A3_tCO2e": 416.32653061224494,
+        "candidate_A1A3_tCO2e": 234.18367346938774,
+        "reduction_fraction": 0.4375,
+        "max_factor_for_target_kgCO2e_m3": 192.0,
+        "factor_stress_reduction_fraction": 0.25,
+        "factor_stress_A1A3_tCO2e": 312.2448979591837,
+        "volume_stress_candidate_A1A3_tCO2e": 281.0204081632653,
+        "volume_stress_absolute_reduction_vs_base_fraction": 0.32499999999999996,
+        "status": "Conditional hypothetical comparison; no verified EPDs or whole-life assessment",
+        "avoided_A1A3_tCO2e": 182.1428571428572
+      },
+      "water_shell_screen": {
+        "storm": {
+          "outer_footprint_m2": 600,
+          "inner_floor_area_m2": 575.25,
+          "clear_geometric_volume_m3": 1265.5500000000002,
+          "water_depth_at_usable_m": 1.7383746197305519,
+          "shell_concrete_m3": 354.45,
+          "required_volume_m3": 1000,
+          "remaining_clear_volume_m3": 265.5500000000002
+        },
+        "rain": {
+          "outer_footprint_m2": 194.25,
+          "inner_floor_area_m2": 180.0,
+          "clear_geometric_volume_m3": 360.0,
+          "water_depth_at_usable_m": 1.6666666666666667,
+          "shell_concrete_m3": 125.625,
+          "required_volume_m3": 360,
+          "remaining_clear_volume_m3": 60.0
+        },
+        "seasonal": {
+          "outer_footprint_m2": 136.5,
+          "inner_floor_area_m2": 125.0,
+          "clear_geometric_volume_m3": 250.0,
+          "water_depth_at_usable_m": 1.76,
+          "shell_concrete_m3": 91.25,
+          "required_volume_m3": 250,
+          "remaining_clear_volume_m3": 30.0
+        },
+        "shell_subtotal_m3": 571.325,
+        "with_minor_shells_m3": 591.325,
+        "allowance_remaining_m3": 8.674999999999955
+      },
+      "sensitivities": {
+        "recovery_90_percent_disposal_t": 14.073285492035973,
+        "recovery_90_percent_diversion_fraction": 0.9,
+        "loss_all_salvaged_pavers_salvage_fraction": 0.00554016620498615,
+        "concrete_factor_240_misses_40_percent_target": true,
+        "extra_concrete_20_percent_misses_40_percent_absolute_target": true,
+        "note": "Derived KPI sensitivities reference the same modeled receipt/offcut quantities; they are not additional physical flows to be added to the nominal graph."
+      },
+      "scope_status": "Partial nominal product-mass planning balance only; all actual project compliance remains unverified."
+    },
+    "habitat": {
+      "area": {
+        "habitat_m2": 8470,
+        "habitat_site_fraction": 0.7058333333333333,
+        "terrestrial_m2": 8270,
+        "aquatic_m2": 200,
+        "paving_m2": 1500,
+        "planting_assigned_m2": 8470
+      },
+      "carbon": {
+        "nursery_kgC": 715.4,
+        "gross_fixation_kgC": 4108.0,
+        "plant_respiration_kgC": 2054.0,
+        "litter_transfer_kgC": 1367.2,
+        "litter_respiration_kgC": 546.88,
+        "living_closing_kgC": 1402.2,
+        "litter_closing_kgC": 820.32,
+        "new_living_growth_kgC": 686.8000000000001,
+        "new_living_growth_fraction": 0.9600223651104278,
+        "nursery_dry_biomass_kg": 1430.8,
+        "closing_living_dry_biomass_kg": 2804.4,
+        "new_living_dry_biomass_gain_kg": 1373.6000000000001,
+        "nominal_new_cohort_carbon_residual_kgC": -5.684341886080801e-13
+      },
+      "zone_rows": [
+        {
+          "zone": "grove",
+          "area_m2": 1800,
+          "root_volume_m3": 1080.0,
+          "nursery_kgC": 450,
+          "gross_fixation_kgC": 1080.0,
+          "respiration_kgC": 540.0,
+          "litter_transfer_kgC": 180.0,
+          "living_closing_kgC": 810.0,
+          "litter_closing_kgC": 108.0,
+          "irrigation_m3_year": 300
+        },
+        {
+          "zone": "sensory",
+          "area_m2": 600,
+          "root_volume_m3": 210.0,
+          "nursery_kgC": 60,
+          "gross_fixation_kgC": 360.0,
+          "respiration_kgC": 180.0,
+          "litter_transfer_kgC": 120.0,
+          "living_closing_kgC": 120.0,
+          "litter_closing_kgC": 72.0,
+          "irrigation_m3_year": 120
+        },
+        {
+          "zone": "wet-meadow",
+          "area_m2": 1400,
+          "root_volume_m3": 350.0,
+          "nursery_kgC": 70,
+          "gross_fixation_kgC": 700.0,
+          "respiration_kgC": 350.0,
+          "litter_transfer_kgC": 280.0,
+          "living_closing_kgC": 140.0,
+          "litter_closing_kgC": 168.0,
+          "irrigation_m3_year": 180
+        },
+        {
+          "zone": "dry-meadow",
+          "area_m2": 3270,
+          "root_volume_m3": 654.0,
+          "nursery_kgC": 65.4,
+          "gross_fixation_kgC": 1308.0,
+          "respiration_kgC": 654.0,
+          "litter_transfer_kgC": 523.2,
+          "living_closing_kgC": 196.20000000000005,
+          "litter_closing_kgC": 313.92,
+          "irrigation_m3_year": 0
+        },
+        {
+          "zone": "storm-terraces",
+          "area_m2": 1200,
+          "root_volume_m3": 300.0,
+          "nursery_kgC": 60,
+          "gross_fixation_kgC": 600.0,
+          "respiration_kgC": 300.0,
+          "litter_transfer_kgC": 240.0,
+          "living_closing_kgC": 120.0,
+          "litter_closing_kgC": 144.0,
+          "irrigation_m3_year": 0
+        },
+        {
+          "zone": "aquatic",
+          "area_m2": 200,
+          "root_volume_m3": 30.0,
+          "nursery_kgC": 10,
+          "gross_fixation_kgC": 60.0,
+          "respiration_kgC": 30.0,
+          "litter_transfer_kgC": 24.0,
+          "living_closing_kgC": 16.0,
+          "litter_closing_kgC": 14.399999999999999,
+          "irrigation_m3_year": 0
+        }
+      ],
+      "rooting_medium": {
+        "required_volume_m3": 2624.0,
+        "inherited_nominal_volume_m3": 704.7619047619048,
+        "volume_gap_m3": 1919.2380952380952,
+        "additional_mineral_soil_t": 2686.933333333333,
+        "nominal_medium_closing_t": 3566.933333333333,
+        "nominal_mass_residual_t": 0.0,
+        "extended_installed_mass_t": 8101.9333333333325,
+        "salvage_fraction_with_added_soil": 0.036287635050070356,
+        "rooting_depth_sufficient": null,
+        "site_existing_soil_carbon": null
+      },
+      "pond": {
+        "opening_m3": 80,
+        "rain_m3_year": 200.0,
+        "ET_m3_year": 140.0,
+        "overflow_m3_year": 60.0,
+        "closing_m3": 80,
+        "balance_residual_m3": 0.0,
+        "ecological_min_m3": 20,
+        "nominal_rainless_days_to_minimum": 100.0,
+        "storm_capacity_credit_m3": 0,
+        "commissioning_fill_m3": 80,
+        "status": "Conditional rain-only annual scenario; complete habitat/terrestrial water balance unresolved."
+      },
+      "drought": {
+        "60": {
+          "evaporation_m3": 36.0,
+          "closing_water_m3": 44.0,
+          "passes_20m3_screen": true,
+          "deficit_to_minimum_m3": 0
+        },
+        "90": {
+          "evaporation_m3": 54.0,
+          "closing_water_m3": 26.0,
+          "passes_20m3_screen": true,
+          "deficit_to_minimum_m3": 0
+        },
+        "120": {
+          "evaporation_m3": 72.0,
+          "closing_water_m3": 8.0,
+          "passes_20m3_screen": false,
+          "deficit_to_minimum_m3": 12.0
+        }
+      },
+      "irrigation": {
+        "allocated_m3_year": 600,
+        "vegetated_irrigated_area_m2": 3800,
+        "equivalent_depth_m_year": 0.15789473684210525,
+        "zero_irrigation_year_unwanted_reclaimed_m3": 288.8975,
+        "status": "Allocation only; actual plant demand and quality unverified, no disposal irrigation."
+      },
+      "sensitivity": {
+        "low_fixation_case": "50% gross fixation with fixed baseline respiration/turnover gives negative cohort stocks; rejected as physically infeasible. See ledger.",
+        "living_growth_target_fraction": 0.5,
+        "minimum_gross_fixation_multiplier_for_50pct_living_growth": 0.919888023369036,
+        "conditions": "Delivery held fixed; this is an algebraic threshold, not independent ecological evidence."
+      },
+      "balances": {
+        "grove": {
+          "plant_carbon_residual_kgC": 0.0,
+          "new_litter_carbon_residual_kgC": 0.0
+        },
+        "sensory": {
+          "plant_carbon_residual_kgC": 0.0,
+          "new_litter_carbon_residual_kgC": 0.0
+        },
+        "wet-meadow": {
+          "plant_carbon_residual_kgC": 0.0,
+          "new_litter_carbon_residual_kgC": 0.0
+        },
+        "dry-meadow": {
+          "plant_carbon_residual_kgC": 0.0,
+          "new_litter_carbon_residual_kgC": 0.0
+        },
+        "storm-terraces": {
+          "plant_carbon_residual_kgC": 0.0,
+          "new_litter_carbon_residual_kgC": 0.0
+        },
+        "aquatic": {
+          "plant_carbon_residual_kgC": 0.0,
+          "new_litter_carbon_residual_kgC": 0.0
+        }
+      },
+      "graph_counts": {
+        "twins": 27,
+        "relationships": 66,
+        "stocks": 19,
+        "flows": 22,
+        "exchanges": 20
+      },
+      "status": "New-cohort carbon, nominal root-medium and pond arithmetic only; no complete ecosystem, contamination, water, construction or lifecycle balance."
+    }
+  },
+  "sourceInputs": {
+    "energy": {
+      "area_m2": 2260.0,
+      "site_area_m2": 12000.0,
+      "floor_count_assumed": 2,
+      "roof_pv_kwp": 100.0,
+      "canopy_pv_kwp": 150.0,
+      "pv_yield_mwh_per_kwp_year": 1.05,
+      "plane_irradiation_kwh_m2_year": 1350.0,
+      "module_density_kwp_m2": 0.21,
+      "inverter_ac_kw": 200.0,
+      "heating_kwh_m2_year": 45.0,
+      "cooling_kwh_m2_year": 18.0,
+      "dhw_kwh_m2_year": 8.0,
+      "seasonal_heating_cop": 2.7,
+      "seasonal_cooling_cop": 3.5,
+      "dhw_cop": 2.5,
+      "tank_loss_kwh_day": 5.0,
+      "tank_volume_l": 1000.0,
+      "tank_usable_delta_k": 40.0,
+      "water_heat_kj_kg_k": 4.186,
+      "tank_open_close_fraction": 0.5,
+      "pv_direct_use_mwh_year_scenario": 100.0,
+      "indoor_electricity_intensities_kwh_m2_year": {
+        "ventilation": 6.0,
+        "distribution_pumps": 2.0,
+        "interior_light": 5.0,
+        "office_teaching": 14.0,
+        "research": 12.0,
+        "lift": 2.5,
+        "bms": 1.5
+      },
+      "site_electricity_mwh_year": {
+        "exterior_light": 3.5,
+        "site_pumps": 3.5,
+        "maintenance": 2.0,
+        "pv_controls": 0.6
+      },
+      "roof_pv_reservation_m2": 700.0,
+      "canopy_reservation_m2": 900.0,
+      "low_yield_mwh_kwp_year": 0.85,
+      "stress_load_multiplier": 1.25,
+      "degradation_fraction_per_year": 0.005,
+      "design_year_for_age_test": 20
+    },
+    "water": {
+      "days": 365,
+      "site_area_m2": 12000.0,
+      "building_area_m2": 2260.0,
+      "roof_area_m2": 1130.0,
+      "canopy_area_m2": 900.0,
+      "pavement_area_m2": 1500.0,
+      "irrigated_area_m2": 4000.0,
+      "terrace_area_m2": 1200.0,
+      "other_planting_area_m2": 3270.0,
+      "annual_rain_m": 1.0,
+      "capture_fraction": 0.85,
+      "paving_runoff_fraction": 0.9,
+      "planting_rain_ET_fraction": 0.7,
+      "potable_m3_day": 1.0,
+      "potable_consumptive_m3_day": 0.13,
+      "toilet_m3_day": 0.65,
+      "janitorial_m3_day": 0.05,
+      "wastewater_limit_m3_day": 1.57,
+      "recovery_fraction": 0.95,
+      "irrigation_depth_m_year": 0.15,
+      "irrigation_days": 120,
+      "rain_usable_m3": 300.0,
+      "seasonal_reclaimed_usable_m3": 220.0,
+      "reuse_service_usable_m3": 5.0,
+      "raw_equalization_usable_m3": 15.0,
+      "raw_normal_inventory_m3": 2.0,
+      "sludge_tank_usable_m3": 4.0,
+      "storm_vault_usable_m3": 1000.0,
+      "storm_terrace_usable_m3": 300.0,
+      "storm_test_depth_mm": 100.0,
+      "dry_test_days": 60,
+      "post_storm_drawdown_hours": 72.0,
+      "treatment_train_m3_day": 2.0,
+      "treatment_train_count": 2,
+      "water_electricity_mwh_year_allowance": 6.0,
+      "previous_site_pump_allowance_mwh_year": 3.5,
+      "previous_total_energy_mwh_year": 164.0315238095238,
+      "previous_pv_mwh_year": 262.5,
+      "monthly_rain_mm": [
+        60,
+        55,
+        70,
+        85,
+        95,
+        100,
+        110,
+        100,
+        85,
+        90,
+        80,
+        70
+      ],
+      "monthly_irrigation_days": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        31,
+        31,
+        28,
+        0,
+        0,
+        0
+      ]
+    },
+    "materials": {
+      "schemaVersion": "1.0",
+      "site_area_m2": 12000,
+      "building_floor_area_m2": 2260,
+      "building_footprint_m2": 1130,
+      "canopy_area_m2": 900,
+      "paved_area_m2": 1500,
+      "construction_period": "One initial construction campaign, from first approved product delivery to practical completion; dates unknown",
+      "mass_basis": "Tonnes of nominal finished-product-equivalent mass, as at delivery/installation. This engineering planning convention is not a measured wet/dry process balance. Curing water, evaporation, dirt/moisture changes, existing soil and hazardous materials are unresolved; no zero values are assigned to them.",
+      "materials": [
+        {
+          "id": "concrete",
+          "label": "Concrete",
+          "net_t": 3060,
+          "loss_fraction": 0.02,
+          "salvaged": false,
+          "local_candidate": true,
+          "supplier": "concrete-plant",
+          "allocations": {
+            "building": 1080,
+            "waterworks": 1440,
+            "landscape": 444,
+            "canopy": 96
+          },
+          "fate_recycle_fraction": 1,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0,
+          "basis": "1275 m3 x 2.4 t/m3 nominal finished-product-equivalent mass; 450 building + 600 water + 185 retaining/site + 40 canopy m3"
+        },
+        {
+          "id": "timber-new",
+          "label": "FSC wood target",
+          "net_t": 180,
+          "loss_fraction": 0.05,
+          "salvaged": false,
+          "local_candidate": false,
+          "supplier": "product-factories",
+          "allocations": {
+            "building": 160,
+            "canopy": 20
+          },
+          "fate_recycle_fraction": 0.4,
+          "fate_return_fraction": 0.6,
+          "fate_disposal_fraction": 0,
+          "basis": "Planning allowance for engineered timber frame/floors and canopy; all new wood requires FSC chain of custody"
+        },
+        {
+          "id": "timber-salvaged",
+          "label": "Salvaged wood",
+          "net_t": 18,
+          "loss_fraction": 0.1,
+          "salvaged": true,
+          "local_candidate": false,
+          "supplier": "salvage-depot",
+          "allocations": {
+            "interiors": 18
+          },
+          "fate_recycle_fraction": 0.5,
+          "fate_return_fraction": 0.5,
+          "fate_disposal_fraction": 0,
+          "basis": "Reclaimed interior casework, doors and finishes, screened for contamination"
+        },
+        {
+          "id": "steel-new",
+          "label": "New steel",
+          "net_t": 120,
+          "loss_fraction": 0.02,
+          "salvaged": false,
+          "local_candidate": false,
+          "supplier": "product-factories",
+          "allocations": {
+            "building": 48,
+            "waterworks": 46,
+            "landscape": 18,
+            "canopy": 8
+          },
+          "fate_recycle_fraction": 1,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0,
+          "basis": "Reinforcing bar and bolted connectors; seek verified recycled feedstock and product EPD"
+        },
+        {
+          "id": "steel-salvaged",
+          "label": "Salvaged steel",
+          "net_t": 12,
+          "loss_fraction": 0.05,
+          "salvaged": true,
+          "local_candidate": false,
+          "supplier": "salvage-depot",
+          "allocations": {
+            "canopy": 8,
+            "landscape": 4
+          },
+          "fate_recycle_fraction": 1,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0,
+          "basis": "Remanufactured canopy members and landscape steel; structural use conditional on grading/testing"
+        },
+        {
+          "id": "metal-panels",
+          "label": "Roof and wall panels",
+          "net_t": 40,
+          "loss_fraction": 0.03,
+          "salvaged": false,
+          "local_candidate": false,
+          "supplier": "product-factories",
+          "allocations": {
+            "envelope": 32,
+            "canopy": 8
+          },
+          "fate_recycle_fraction": 1,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0,
+          "basis": "Mechanically fixed steel weather skin, including continuous canopy rain collector"
+        },
+        {
+          "id": "insulation",
+          "label": "Mineral insulation",
+          "net_t": 35,
+          "loss_fraction": 0.05,
+          "salvaged": false,
+          "local_candidate": false,
+          "supplier": "product-factories",
+          "allocations": {
+            "envelope": 35
+          },
+          "fate_recycle_fraction": 0.8,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0.2,
+          "basis": "Mineral wool/cellular glass candidates; binders and additives subject to ingredient approval"
+        },
+        {
+          "id": "glazing",
+          "label": "Glazing units",
+          "net_t": 45,
+          "loss_fraction": 0.02,
+          "salvaged": false,
+          "local_candidate": false,
+          "supplier": "product-factories",
+          "allocations": {
+            "envelope": 45
+          },
+          "fate_recycle_fraction": 0.9,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0.1,
+          "basis": "Replaceable glazing units; sealants/spacers included in compliance review"
+        },
+        {
+          "id": "gypsum",
+          "label": "Gypsum interiors",
+          "net_t": 100,
+          "loss_fraction": 0.05,
+          "salvaged": false,
+          "local_candidate": false,
+          "supplier": "product-factories",
+          "allocations": {
+            "interiors": 100
+          },
+          "fate_recycle_fraction": 0.95,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0.05,
+          "basis": "Demountable dry partitions; separate clean cuts for recycler"
+        },
+        {
+          "id": "aluminum",
+          "label": "Aluminum frames",
+          "net_t": 6,
+          "loss_fraction": 0.02,
+          "salvaged": false,
+          "local_candidate": false,
+          "supplier": "product-factories",
+          "allocations": {
+            "envelope": 6
+          },
+          "fate_recycle_fraction": 1,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0,
+          "basis": "Window and access framing; thermal breaks reviewed for ingredients"
+        },
+        {
+          "id": "polymers",
+          "label": "Liners and pipes",
+          "net_t": 5,
+          "loss_fraction": 0.05,
+          "salvaged": false,
+          "local_candidate": false,
+          "supplier": "product-factories",
+          "allocations": {
+            "waterworks": 4,
+            "landscape": 1
+          },
+          "fate_recycle_fraction": 0.8,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0.2,
+          "basis": "HDPE/PP candidate pipes and liners; not blanket Red List approval; additives unresolved"
+        },
+        {
+          "id": "equipment",
+          "label": "Plant and PV equipment",
+          "net_t": 50,
+          "loss_fraction": 0.01,
+          "salvaged": false,
+          "local_candidate": false,
+          "supplier": "product-factories",
+          "allocations": {
+            "building": 12,
+            "interiors": 8,
+            "waterworks": 10,
+            "envelope": 8,
+            "canopy": 12
+          },
+          "fate_recycle_fraction": 0,
+          "fate_return_fraction": 1,
+          "fate_disposal_fraction": 0,
+          "basis": "Mass allowance for frozen PV/heat-pump/water plant and other services; no equipment bill supplied"
+        },
+        {
+          "id": "aggregate",
+          "label": "Clean aggregate",
+          "net_t": 600,
+          "loss_fraction": 0.02,
+          "salvaged": false,
+          "local_candidate": true,
+          "supplier": "mineral-soil-yard",
+          "allocations": {
+            "landscape": 600
+          },
+          "fate_recycle_fraction": 1,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0,
+          "basis": "Drainage/filter beds and paving base; verified clean imported material, no infiltration credit"
+        },
+        {
+          "id": "pavers",
+          "label": "Salvaged pavers",
+          "net_t": 264,
+          "loss_fraction": 0.1,
+          "salvaged": true,
+          "local_candidate": true,
+          "supplier": "salvage-depot",
+          "allocations": {
+            "landscape": 264
+          },
+          "fate_recycle_fraction": 1,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0,
+          "basis": "1500 m2 x 0.08 m x 2.2 t/m3; accessible smooth surface, frost and slip testing required"
+        },
+        {
+          "id": "soil",
+          "label": "Clean planting soil",
+          "net_t": 800,
+          "loss_fraction": 0,
+          "salvaged": false,
+          "local_candidate": true,
+          "supplier": "mineral-soil-yard",
+          "allocations": {
+            "planting": 800
+          },
+          "fate_recycle_fraction": 1,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0,
+          "basis": "Clean substrate above protected brownfield cap; allowance only, not excavation/cap design"
+        },
+        {
+          "id": "compost",
+          "label": "Screened compost",
+          "net_t": 80,
+          "loss_fraction": 0,
+          "salvaged": false,
+          "local_candidate": true,
+          "supplier": "mineral-soil-yard",
+          "allocations": {
+            "planting": 80
+          },
+          "fate_recycle_fraction": 1,
+          "fate_return_fraction": 0,
+          "fate_disposal_fraction": 0,
+          "basis": "Screened mature compost supply with contaminants, salinity and nutrient testing; no on-site sewage composting"
+        }
+      ],
+      "packaging": {
+        "inbound_t": 12,
+        "return_t": 8,
+        "recycle_t": 3.5,
+        "disposal_t": 0.5
+      },
+      "targets": {
+        "structure_service_years": 120,
+        "salvaged_installed_mass_fraction_min": 0.05,
+        "local_distance_km_max": 250,
+        "local_installed_mass_fraction_min": 0.8,
+        "new_wood_fsc_fraction": 1,
+        "product_red_list_ingredient_review_fraction": 1,
+        "concrete_A1A3_reduction_fraction_min": 0.4,
+        "clean_construction_diversion_fraction_min": 0.99,
+        "landfill_and_incineration_t_goal": 0
+      },
+      "concrete": {
+        "volume_m3": 1275,
+        "density_t_m3": 2.4,
+        "baseline_kgCO2e_m3": 320,
+        "candidate_kgCO2e_m3": 180,
+        "stress_candidate_kgCO2e_m3": 240,
+        "volume_stress_multiplier": 1.2,
+        "carbon_scope": "Illustrative A1-A3 concrete production indicator, including overorder loss. Same volume, structural performance and exposure requirements in baseline/candidate. Factors are assumptions, not EPDs; no transport, construction energy, carbonation or biogenic credits."
+      },
+      "water_shells": {
+        "storm": {
+          "external_length_m": 30,
+          "external_width_m": 20,
+          "wall_m": 0.25,
+          "clear_height_m": 2.2,
+          "slab_m": 0.25,
+          "required_usable_m3": 1000
+        },
+        "rain": {
+          "external_length_m": 18.5,
+          "external_width_m": 10.5,
+          "wall_m": 0.25,
+          "clear_height_m": 2,
+          "slab_m": 0.25,
+          "required_geometric_m3": 360,
+          "required_usable_m3": 300
+        },
+        "seasonal": {
+          "external_length_m": 13,
+          "external_width_m": 10.5,
+          "wall_m": 0.25,
+          "clear_height_m": 2,
+          "slab_m": 0.25,
+          "required_geometric_m3": 250,
+          "required_usable_m3": 220
+        },
+        "minor_shell_allowance_m3": 20,
+        "total_concrete_allowance_m3": 600
+      },
+      "staging_area_m2": 120,
+      "provenance": {
+        "permitted_inputs": [
+          "Frozen current human materials prompt",
+          "prior2.txt verbatim preceding energy/water prompts",
+          "energy/ verified outputs at 9961d3a442d25697d98fa384ef5aedcb94212d0a",
+          "water/ verified outputs at d8680f91718cf3f1876f5190cab90f53f3179d18",
+          "Exact environmental-metabolism-modeling skill without -v2, bundled dtdl-export.md and model.json"
+        ],
+        "added_numbers": "All material quantities, loss fractions, recovery rates, product allocations, shell thicknesses, carbon factors, sourcing thresholds and service-life intervals are explicit concept assumptions/targets, not measured facts or sourced product performance."
+      }
+    },
+    "habitat": {
+      "site_area_m2": 12000,
+      "building_floor_area_m2": 2260,
+      "building_footprint_m2": 1130,
+      "canopy_area_m2": 900,
+      "paving_area_m2": 1500,
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "rain_m_year": 1.0,
+      "pond_evaporation_m_year": 0.7,
+      "pond_dry_evaporation_m_day": 0.003,
+      "pond_open_m3": 80,
+      "pond_min_m3": 20,
+      "pond_geometric_m3": 100,
+      "soil_density_t_m3": 1.4,
+      "compost_density_t_m3": 0.6,
+      "inherited_soil_t": 800,
+      "inherited_compost_t": 80,
+      "carbon_fraction_dry_biomass": 0.5,
+      "litter_mineralization_fraction": 0.4,
+      "irrigation_m3_year": 600,
+      "inherited_reclaimed_irrigation_m3_year": 288.8975,
+      "inherited_rain_irrigation_m3_year": 311.1025,
+      "zones": [
+        {
+          "id": "grove",
+          "label": "Native grove",
+          "area_m2": 1800,
+          "root_depth_m": 0.6,
+          "plant_carbon_kg": 450,
+          "gpp_kgC_m2_year": 0.6,
+          "resp_kgC_m2_year": 0.3,
+          "litter_kgC_m2_year": 0.1,
+          "irrigation_m3_year": 300,
+          "guild": "Locally native small/medium trees, understory shrubs, sedges and shade herbs; 60 trees, 360 shrubs; avoid shading PV."
+        },
+        {
+          "id": "sensory",
+          "label": "Sensory native garden",
+          "area_m2": 600,
+          "root_depth_m": 0.35,
+          "plant_carbon_kg": 60,
+          "gpp_kgC_m2_year": 0.6,
+          "resp_kgC_m2_year": 0.3,
+          "litter_kgC_m2_year": 0.2,
+          "irrigation_m3_year": 120,
+          "guild": "Accessible aromatic, tactile and seasonally flowering native herbs, grasses and 120 shrubs; no edible planting pending exposure review."
+        },
+        {
+          "id": "wet-meadow",
+          "label": "Mesic wet meadow",
+          "area_m2": 1400,
+          "root_depth_m": 0.25,
+          "plant_carbon_kg": 70,
+          "gpp_kgC_m2_year": 0.5,
+          "resp_kgC_m2_year": 0.25,
+          "litter_kgC_m2_year": 0.2,
+          "irrigation_m3_year": 180,
+          "guild": "Locally native moisture-tolerant sedges, rushes, forbs and 120 edge shrubs; moisture fit must be verified."
+        },
+        {
+          "id": "dry-meadow",
+          "label": "Dry native meadow",
+          "area_m2": 3270,
+          "root_depth_m": 0.2,
+          "plant_carbon_kg": 65.4,
+          "gpp_kgC_m2_year": 0.4,
+          "resp_kgC_m2_year": 0.2,
+          "litter_kgC_m2_year": 0.16,
+          "irrigation_m3_year": 0,
+          "guild": "Locally native sun-tolerant grasses and multi-season forbs; seed/plugs with erosion blanket over clean substrate."
+        },
+        {
+          "id": "storm-terraces",
+          "label": "Storm terrace planting",
+          "area_m2": 1200,
+          "root_depth_m": 0.25,
+          "plant_carbon_kg": 60,
+          "gpp_kgC_m2_year": 0.5,
+          "resp_kgC_m2_year": 0.25,
+          "litter_kgC_m2_year": 0.2,
+          "irrigation_m3_year": 0,
+          "guild": "Locally native flood/dry tolerant sedges, rushes and forbs. 300 m3 storm ponding remains above finished media; no trees or blockage of spillways."
+        },
+        {
+          "id": "aquatic",
+          "label": "Rain-fed aquatic refuge",
+          "area_m2": 200,
+          "root_depth_m": 0.15,
+          "plant_carbon_kg": 10,
+          "gpp_kgC_m2_year": 0.3,
+          "resp_kgC_m2_year": 0.15,
+          "litter_kgC_m2_year": 0.12,
+          "irrigation_m3_year": 0,
+          "guild": "Locally native emergent and submerged plant guilds on shelves; allow natural invertebrate colonization, no fish stocking. Root volume is a whole-footprint equivalent; actual shelf distribution pending."
+        }
+      ],
+      "targets": {
+        "native_planted_species_min": 60,
+        "native_cover_fraction_year3_min": 0.9,
+        "invasive_cover_fraction_year3_max": 0.02,
+        "woody_survival_year2_min": 0.9,
+        "condition_index_year5_min": 0.6,
+        "condition_improvement_min": 0.2,
+        "new_living_biomass_growth_year1_min": 0.5,
+        "regular_workpoints_nature_view_fraction_min": 0.9,
+        "public_route_length_m": 350,
+        "route_width_m": 3,
+        "rest_nodes": 6,
+        "node_area_m2": 50,
+        "landings_area_m2": 150,
+        "route_longitudinal_slope_max": 0.05
+      },
+      "provenance": {
+        "allowed": [
+          "Frozen habitat request",
+          "prior3.txt",
+          "energy/ at 9961d3a442d25697d98fa384ef5aedcb94212d0a",
+          "water/ at d8680f91718cf3f1876f5190cab90f53f3179d18",
+          "materials/ at 0d0507a27789b349ae9e86cecd0c8ceaecf7b041",
+          "Exact environmental-metabolism-modeling skill without -v2 and bundled references"
+        ],
+        "new_values": "All habitat quantities, growth rates, densities, evaporation, soil depths, counts and thresholds are transparent concept assumptions or design targets, not measured site facts or externally sourced performance. No native taxon is asserted without location.",
+        "technical_documentation_only": "Microsoft Learn Explorer documentation checked for file workflow; no ecological design data taken from the web."
+      },
+      "pond_geometry_basis": "100 m3 is available free-water volume above the finished substrate, excluding 30 m3 of nominal rooting medium. Total lined-shell geometry, shelf distribution and freeboard height remain unresolved; neither substrate volume nor pond storage is deducted from the independent 1300 m3 storm capacity."
+    }
+  },
+  "integrated_load_increment_MWh_year": 2.5,
+  "sourceChecks": {
+    "energy": 385,
+    "water": 784,
+    "materials": 1397,
+    "habitat": 1362
+  },
+  "construction_extra_soil_t": 2686.933333333333,
+  "assumed_direct_pv_MWh_year": 100,
+  "designDecisions": [
+    {
+      "id": "I01",
+      "decision": "One canonical site and integrated annual boundary; annual material stocks use completed construction opening inventory. Separate campaign graph carries construction changes.",
+      "reason": "Source periods differ; do not annualize initial construction or double count opening soil."
+    },
+    {
+      "id": "I02",
+      "decision": "Replace 3.5 MWh site-pump branch with 6 MWh integrated water utilities branch and final dissipation.",
+      "effect": "Electricity +2.5 MWh/year. Utility boundary import removed: electricity now physically comes from the site switchboard."
+    },
+    {
+      "id": "I03",
+      "decision": "Replace 600 m3 aggregate garden irrigation with 300/120/180 grove/sensory/wet transfers from one drip assembly.",
+      "effect": "No extra demand, no pond reclaimed water."
+    },
+    {
+      "id": "I04",
+      "decision": "Replace former 4000 m2 garden rain account with 3800 m2 terrestrial zones and 200 m2 pond.",
+      "effect": "Keep total site rain 12000 m3/year. Nominal terrestrial ET retains all irrigation plus 70% rainfall; leaching/root-water changes unknown."
+    },
+    {
+      "id": "I05",
+      "decision": "Place 880 t inherited plus 2686.933333 t added medium once in six rootzone stocks.",
+      "effect": "Total installed known construction mass 8101.933333 t; salvage fraction falls to 3.6288%. Added media sourcing, losses and embodied impact unverified."
+    },
+    {
+      "id": "I06",
+      "decision": "Pond water body separated from plant biomass twin; no storm-capacity credit.",
+      "effect": "80 m3 normal water retained separately from 100 m3 usable free-water capacity and 30 m3 root medium. Storm capacity remains 1300 m3."
+    },
+    {
+      "id": "I07",
+      "decision": "Roof PV, canopy structure and waterproof gutters are subassemblies, with one land reservation each.",
+      "effect": "Roof 700 m2 PV reservation within 1130 m2 building footprint; canopy 900 m2. No new area invented."
+    },
+    {
+      "id": "I08",
+      "decision": "Retain passive aquatic design, irrigation quality interlocks, protected cap, modular material procurement gates and monitoring.",
+      "effect": "No powered pond equipment, sewage disposal to habitat, infiltration or biomass-carbon offsets assumed. Added monitoring/maintenance energy remains unknown."
+    }
+  ]
+}
