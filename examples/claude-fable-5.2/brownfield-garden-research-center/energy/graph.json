@@ -1,0 +1,1017 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "bgrc-en-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "1.2 ha brownfield extension site of the botanical garden and conservatory campus (building, slopes and landscape inside the property line)",
+    "period": "2030-01-01/2030-12-31 (first full operating year; representative humid continental weather year)",
+    "isEnvironment": true,
+    "stockIds": {
+     "bgrc-en-stk-bess-soc": true,
+     "bgrc-en-stk-bore-heat": true
+    },
+    "flowIds": {
+     "bgrc-en-flw-pvroof-dc": true,
+     "bgrc-en-flw-pvslope-dc": true,
+     "bgrc-en-flw-inv-ac": true,
+     "bgrc-en-flw-el-bldg": true,
+     "bgrc-en-flw-el-erv": true,
+     "bgrc-en-flw-el-gshp": true,
+     "bgrc-en-flw-el-site": true,
+     "bgrc-en-flw-el-charge": true,
+     "bgrc-en-flw-el-discharge": true,
+     "bgrc-en-flw-el-export": true,
+     "bgrc-en-flw-el-import": true,
+     "bgrc-en-flw-heat-space": true,
+     "bgrc-en-flw-heat-dhw": true,
+     "bgrc-en-flw-heat-cooling": true,
+     "bgrc-en-flw-heat-ground-ext": true,
+     "bgrc-en-flw-heat-ground-rej": true,
+     "bgrc-en-flw-heat-exhaust": true,
+     "bgrc-en-flw-heat-recovered": true
+    },
+    "boundarySystemDefinition": {
+     "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-en-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Brownfield garden research center site (1.2 ha)",
+    "displayName": "Research center site",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-en-grid",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "City electric distribution feeder (net-metered service connection)",
+    "displayName": "City grid feeder",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-en-bldg",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Education, research and office building, 2,260 m2 (conditioned volume and end uses)",
+    "displayName": "Research center building",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-en-pvroof",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Roof photovoltaic array, 72.6 kWp, 10 deg tilt",
+    "displayName": "Roof PV array",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-en-pvslope",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "South-slope ground-mount photovoltaic array, 50.6 kWp, 30 deg tilt, over meadow",
+    "displayName": "Slope PV array",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-en-inv",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "String inverters, 110 kW AC total",
+    "displayName": "PV inverters",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-en-swbd",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Main switchboard with bidirectional revenue meter",
+    "displayName": "Main switchboard",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-en-bess",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lithium iron phosphate battery, 120 kWh / 60 kW",
+    "displayName": "Battery",
+    "system": "energy",
+    "stock": {
+     "bgrc-en-stk-bess-soc": {
+      "quantityName": "electricity stored in battery (midnight state of charge)",
+      "displayName": "Battery charge",
+      "opening": 0.012,
+      "closing": 0.012,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-en-gshp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Ground-source heat pump plant (water-to-water, heating, cooling and hot water)",
+    "displayName": "Ground-source heat pumps",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-en-bore",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Geo-exchange borefield, 7 x 135 m closed-loop bores under the entry terrace",
+    "displayName": "Geo-exchange borefield",
+    "system": "energy",
+    "stock": {
+     "bgrc-en-stk-bore-heat": {
+      "quantityName": "net heat stored in borefield ground volume relative to undisturbed ground",
+      "displayName": "Borefield stored heat",
+      "opening": 0.0,
+      "closing": 5.560669193855958,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-en-erv",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Dedicated outdoor air unit with energy-recovery wheel",
+    "displayName": "Outdoor air unit with ERV",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-en-sitepanel",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Site distribution panel (path lighting, EV chargers, water-system pumps)",
+    "displayName": "Site loads panel",
+    "system": "energy",
+    "stock": {}
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "bgrc-en-rel-bounded",
+    "$sourceId": "bgrc-en-site",
+    "$targetId": "bgrc-en-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-bldg",
+    "$sourceId": "bgrc-en-site",
+    "$targetId": "bgrc-en-bldg",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-pvroof",
+    "$sourceId": "bgrc-en-bldg",
+    "$targetId": "bgrc-en-pvroof",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-pvslope",
+    "$sourceId": "bgrc-en-site",
+    "$targetId": "bgrc-en-pvslope",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-inv",
+    "$sourceId": "bgrc-en-bldg",
+    "$targetId": "bgrc-en-inv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-swbd",
+    "$sourceId": "bgrc-en-bldg",
+    "$targetId": "bgrc-en-swbd",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-bess",
+    "$sourceId": "bgrc-en-bldg",
+    "$targetId": "bgrc-en-bess",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-gshp",
+    "$sourceId": "bgrc-en-bldg",
+    "$targetId": "bgrc-en-gshp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-bore",
+    "$sourceId": "bgrc-en-site",
+    "$targetId": "bgrc-en-bore",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-erv",
+    "$sourceId": "bgrc-en-bldg",
+    "$targetId": "bgrc-en-erv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-contains-sitepanel",
+    "$sourceId": "bgrc-en-site",
+    "$targetId": "bgrc-en-sitepanel",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-pvroof--inv--energy",
+    "$sourceId": "bgrc-en-pvroof",
+    "$targetId": "bgrc-en-inv",
+    "$relationshipName": "flowsTo",
+    "name": "Roof photovoltaic array, 72.6 kWp, 10 deg tilt to String inverters, 110 kW AC total (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-pvroof-dc": {
+      "quantityName": "DC electricity from roof array",
+      "displayName": "Roof DC power",
+      "value": 86.826810708,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-pvslope--inv--energy",
+    "$sourceId": "bgrc-en-pvslope",
+    "$targetId": "bgrc-en-inv",
+    "$relationshipName": "flowsTo",
+    "name": "South-slope ground-mount photovoltaic array, 50.6 kWp, 30 deg tilt, over meadow to String inverters, 110 kW AC total (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-pvslope-dc": {
+      "quantityName": "DC electricity from slope array",
+      "displayName": "Slope DC power",
+      "value": 63.905987508,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-inv--swbd--energy",
+    "$sourceId": "bgrc-en-inv",
+    "$targetId": "bgrc-en-swbd",
+    "$relationshipName": "flowsTo",
+    "name": "String inverters, 110 kW AC total to Main switchboard with bidirectional revenue meter (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-inv-ac": {
+      "quantityName": "AC electricity from inverters",
+      "displayName": "PV AC power",
+      "value": 146.21081426952,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-swbd--bldg--energy",
+    "$sourceId": "bgrc-en-swbd",
+    "$targetId": "bgrc-en-bldg",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Education, research and office building, 2,260 m2 (conditioned volume and end uses) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-el-bldg": {
+      "quantityName": "electricity for lighting, plug loads, IT and hydronic pumps",
+      "displayName": "Building electricity",
+      "value": 69.51312,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-swbd--erv--energy",
+    "$sourceId": "bgrc-en-swbd",
+    "$targetId": "bgrc-en-erv",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Dedicated outdoor air unit with energy-recovery wheel (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-el-erv": {
+      "quantityName": "electricity for outdoor-air fans",
+      "displayName": "Fan electricity",
+      "value": 3.5942399999999997,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-swbd--gshp--energy",
+    "$sourceId": "bgrc-en-swbd",
+    "$targetId": "bgrc-en-gshp",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Ground-source heat pump plant (water-to-water, heating, cooling and hot water) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-el-gshp": {
+      "quantityName": "electricity for heat pumps and source pumps",
+      "displayName": "Heat pump electricity",
+      "value": 10.800169262948916,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-swbd--sitepanel--energy",
+    "$sourceId": "bgrc-en-swbd",
+    "$targetId": "bgrc-en-sitepanel",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Site distribution panel (path lighting, EV chargers, water-system pumps) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-el-site": {
+      "quantityName": "electricity for site lighting, EV charging and water-system pumps",
+      "displayName": "Site electricity",
+      "value": 14.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-swbd--bess--energy",
+    "$sourceId": "bgrc-en-swbd",
+    "$targetId": "bgrc-en-bess",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Lithium iron phosphate battery, 120 kWh / 60 kW (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-el-charge": {
+      "quantityName": "electricity charging the battery",
+      "displayName": "Battery charging",
+      "value": 23.021201662942573,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-bess--swbd--energy",
+    "$sourceId": "bgrc-en-bess",
+    "$targetId": "bgrc-en-swbd",
+    "$relationshipName": "flowsTo",
+    "name": "Lithium iron phosphate battery, 120 kWh / 60 kW to Main switchboard with bidirectional revenue meter (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-el-discharge": {
+      "quantityName": "electricity discharged from the battery",
+      "displayName": "Battery discharge",
+      "value": 20.719081496648318,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-swbd--grid--energy",
+    "$sourceId": "bgrc-en-swbd",
+    "$targetId": "bgrc-en-grid",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to City electric distribution feeder (net-metered service connection) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-el-export": {
+      "quantityName": "surplus electricity exported to the grid",
+      "displayName": "Grid export",
+      "value": 54.96720977255623,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-grid--swbd--energy",
+    "$sourceId": "bgrc-en-grid",
+    "$targetId": "bgrc-en-swbd",
+    "$relationshipName": "flowsTo",
+    "name": "City electric distribution feeder (net-metered service connection) to Main switchboard with bidirectional revenue meter (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-el-import": {
+      "quantityName": "electricity imported from the grid",
+      "displayName": "Grid import",
+      "value": 8.966044932279406,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-gshp--bldg--energy",
+    "$sourceId": "bgrc-en-gshp",
+    "$targetId": "bgrc-en-bldg",
+    "$relationshipName": "flowsTo",
+    "name": "Ground-source heat pump plant (water-to-water, heating, cooling and hot water) to Education, research and office building, 2,260 m2 (conditioned volume and end uses) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-heat-space": {
+      "quantityName": "space heating delivered to the building",
+      "displayName": "Space heating",
+      "value": 23.184112881629936,
+      "unit": "MWh/year"
+     },
+     "bgrc-en-flw-heat-dhw": {
+      "quantityName": "domestic hot water heat",
+      "displayName": "Hot water heat",
+      "value": 4.0813500000000005,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-bldg--gshp--energy",
+    "$sourceId": "bgrc-en-bldg",
+    "$targetId": "bgrc-en-gshp",
+    "$relationshipName": "flowsTo",
+    "name": "Education, research and office building, 2,260 m2 (conditioned volume and end uses) to Ground-source heat pump plant (water-to-water, heating, cooling and hot water) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-heat-cooling": {
+      "quantityName": "heat removed from the building by cooling (sensible and latent)",
+      "displayName": "Cooling heat removed",
+      "value": 22.02596281253698,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-bore--gshp--energy",
+    "$sourceId": "bgrc-en-bore",
+    "$targetId": "bgrc-en-gshp",
+    "$relationshipName": "flowsTo",
+    "name": "Geo-exchange borefield, 7 x 135 m closed-loop bores under the entry terrace to Ground-source heat pump plant (water-to-water, heating, cooling and hot water) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-heat-ground-ext": {
+      "quantityName": "heat extracted from the ground",
+      "displayName": "Ground heat extracted",
+      "value": 20.470014130051382,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-gshp--bore--energy",
+    "$sourceId": "bgrc-en-gshp",
+    "$targetId": "bgrc-en-bore",
+    "$relationshipName": "flowsTo",
+    "name": "Ground-source heat pump plant (water-to-water, heating, cooling and hot water) to Geo-exchange borefield, 7 x 135 m closed-loop bores under the entry terrace (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-heat-ground-rej": {
+      "quantityName": "heat rejected to the ground",
+      "displayName": "Heat rejected to ground",
+      "value": 26.03068332390734,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-bldg--erv--energy",
+    "$sourceId": "bgrc-en-bldg",
+    "$targetId": "bgrc-en-erv",
+    "$relationshipName": "flowsTo",
+    "name": "Education, research and office building, 2,260 m2 (conditioned volume and end uses) to Dedicated outdoor air unit with energy-recovery wheel (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-heat-exhaust": {
+      "quantityName": "heat in exhaust air above outdoor temperature",
+      "displayName": "Exhaust air heat",
+      "value": 43.30491428571429,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-rel-flow-erv--bldg--energy",
+    "$sourceId": "bgrc-en-erv",
+    "$targetId": "bgrc-en-bldg",
+    "$relationshipName": "flowsTo",
+    "name": "Dedicated outdoor air unit with energy-recovery wheel to Education, research and office building, 2,260 m2 (conditioned volume and end uses) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-en-flw-heat-recovered": {
+      "quantityName": "recovered heat and fan heat in supply air",
+      "displayName": "Recovered supply heat",
+      "value": 36.441051428571434,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-sun-roof",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-pvroof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "solar irradiation on roof module plane",
+    "displayName": "Sun on roof modules",
+    "value": 458.91549,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-sun-slope",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-pvslope",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "solar irradiation on slope module plane",
+    "displayName": "Sun on slope modules",
+    "value": 337.76949,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-pvroof-loss",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-pvroof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "reflected light and module heat from roof array",
+    "displayName": "Roof array heat loss",
+    "value": 372.088679292,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-pvslope-loss",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-pvslope",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "reflected light and module heat from slope array",
+    "displayName": "Slope array heat loss",
+    "value": 273.863502492,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-inv-loss",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-inv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "inverter conversion heat",
+    "displayName": "Inverter heat loss",
+    "value": 4.521983946480003,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-bess-loss",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-bess",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "battery round-trip heat loss",
+    "displayName": "Battery heat loss",
+    "value": 2.302120166294255,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-erv-exhaust",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-erv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "heat leaving in exhaust air after recovery",
+    "displayName": "Exhaust heat to outdoors",
+    "value": 10.458102857142855,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-solar-gain",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "solar heat gain through glazing",
+    "displayName": "Solar gain through glass",
+    "value": 56.93153552016001,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-people-gain",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "sensible heat from occupants",
+    "displayName": "Occupant heat",
+    "value": 22.5,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-latent-gain",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "latent heat of moisture from outdoor air and occupants",
+    "displayName": "Moisture latent heat",
+    "value": 5.082914495200843,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-envelope-loss",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "heat lost through envelope, infiltration and night-flush ventilation",
+    "displayName": "Envelope and flush loss",
+    "value": 148.32185722731094,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-dhw-drain",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "hot water heat leaving in drains",
+    "displayName": "Hot water heat to drain",
+    "value": 4.0813500000000005,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-site-heat",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-sitepanel",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "site lighting and pump energy dissipated outdoors",
+    "displayName": "Site load heat",
+    "value": 8.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-en-exc-ev-out",
+    "$sourceId": "bgrc-en-boundary",
+    "$targetId": "bgrc-en-sitepanel",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "electricity leaving the site in vehicle batteries",
+    "displayName": "EV energy driven away",
+    "value": 6.0,
+    "unit": "MWh/year"
+   }
+  ]
+ }
+}
