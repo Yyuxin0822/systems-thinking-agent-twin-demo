@@ -1,0 +1,1830 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "bgrc-ma-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "1.2 ha brownfield extension site of the botanical garden and conservatory campus (building, slopes and landscape inside the property line)",
+    "period": "2028-01-01/2029-12-31 (deconstruction and construction period, 24 months)",
+    "isEnvironment": true,
+    "stockIds": {
+     "bgrc-ma-stk-existing": true,
+     "bgrc-ma-stk-mass-found": true,
+     "bgrc-ma-stk-ec-found": true,
+     "bgrc-ma-stk-mass-frame": true,
+     "bgrc-ma-stk-ec-frame": true,
+     "bgrc-ma-stk-mass-env": true,
+     "bgrc-ma-stk-ec-env": true,
+     "bgrc-ma-stk-mass-int": true,
+     "bgrc-ma-stk-ec-int": true,
+     "bgrc-ma-stk-mass-mep": true,
+     "bgrc-ma-stk-ec-mep": true,
+     "bgrc-ma-stk-mass-sitew": true,
+     "bgrc-ma-stk-ec-sitew": true
+    },
+    "flowIds": {
+     "bgrc-ma-flw-m01": true,
+     "bgrc-ma-flw-c01": true,
+     "bgrc-ma-flw-m02": true,
+     "bgrc-ma-flw-c02": true,
+     "bgrc-ma-flw-m03": true,
+     "bgrc-ma-flw-c03": true,
+     "bgrc-ma-flw-m04": true,
+     "bgrc-ma-flw-c04": true,
+     "bgrc-ma-flw-m05": true,
+     "bgrc-ma-flw-c05": true,
+     "bgrc-ma-flw-m06": true,
+     "bgrc-ma-flw-c06": true,
+     "bgrc-ma-flw-m07": true,
+     "bgrc-ma-flw-c07": true,
+     "bgrc-ma-flw-m08": true,
+     "bgrc-ma-flw-c08": true,
+     "bgrc-ma-flw-m09": true,
+     "bgrc-ma-flw-c09": true,
+     "bgrc-ma-flw-m10": true,
+     "bgrc-ma-flw-c10": true,
+     "bgrc-ma-flw-m11": true,
+     "bgrc-ma-flw-c11": true,
+     "bgrc-ma-flw-m12": true,
+     "bgrc-ma-flw-c12": true,
+     "bgrc-ma-flw-m13": true,
+     "bgrc-ma-flw-c13": true,
+     "bgrc-ma-flw-m14": true,
+     "bgrc-ma-flw-c14": true,
+     "bgrc-ma-flw-m15": true,
+     "bgrc-ma-flw-c15": true,
+     "bgrc-ma-flw-m16": true,
+     "bgrc-ma-flw-c16": true,
+     "bgrc-ma-flw-m17": true,
+     "bgrc-ma-flw-c17": true,
+     "bgrc-ma-flw-m18": true,
+     "bgrc-ma-flw-c18": true,
+     "bgrc-ma-flw-m19": true,
+     "bgrc-ma-flw-c19": true,
+     "bgrc-ma-flw-m20": true,
+     "bgrc-ma-flw-c20": true,
+     "bgrc-ma-flw-m21": true,
+     "bgrc-ma-flw-c21": true,
+     "bgrc-ma-flw-m22": true,
+     "bgrc-ma-flw-c22": true,
+     "bgrc-ma-flw-m23": true,
+     "bgrc-ma-flw-c23": true,
+     "bgrc-ma-flw-m24": true,
+     "bgrc-ma-flw-c24": true,
+     "bgrc-ma-flw-m25": true,
+     "bgrc-ma-flw-c25": true,
+     "bgrc-ma-flw-m26": true,
+     "bgrc-ma-flw-c26": true,
+     "bgrc-ma-flw-m27": true,
+     "bgrc-ma-flw-c27": true,
+     "bgrc-ma-flw-m28": true,
+     "bgrc-ma-flw-c28": true,
+     "bgrc-ma-flw-m29": true,
+     "bgrc-ma-flw-c29": true,
+     "bgrc-ma-flw-m30": true,
+     "bgrc-ma-flw-c30": true,
+     "bgrc-ma-flw-m31": true,
+     "bgrc-ma-flw-c31": true,
+     "bgrc-ma-flw-m32": true,
+     "bgrc-ma-flw-c32": true,
+     "bgrc-ma-flw-m33": true,
+     "bgrc-ma-flw-c33": true,
+     "bgrc-ma-flw-w-found": true,
+     "bgrc-ma-flw-w-frame": true,
+     "bgrc-ma-flw-w-env": true,
+     "bgrc-ma-flw-w-int": true,
+     "bgrc-ma-flw-w-mep": true,
+     "bgrc-ma-flw-w-sitew": true,
+     "bgrc-ma-flw-r-in-sitew": true,
+     "bgrc-ma-flw-r-out-sitew": true,
+     "bgrc-ma-flw-demo": true,
+     "bgrc-ma-flw-recycle-demo": true,
+     "bgrc-ma-flw-recycle-cw": true,
+     "bgrc-ma-flw-landfill": true
+    },
+    "boundarySystemDefinition": {
+     "materials": {
+      "flowUnit": "t/period",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ma-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Brownfield garden research center site (1.2 ha)",
+    "displayName": "Research center site",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-readymix",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional ready-mix concrete plant (about 45 km)",
+    "displayName": "Ready-mix plant",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-steelmill",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km)",
+    "displayName": "Steel mini-mill",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-timberfab",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km)",
+    "displayName": "FSC timber fabricator",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-salvage",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km)",
+    "displayName": "Salvage yards",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-quarry",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Local stone quarry and clay pit (about 60 km)",
+    "displayName": "Local quarry and clay pit",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-products",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km)",
+    "displayName": "Building product makers",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-mepmfr",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mechanical, electrical and plumbing equipment manufacturers (about 1200 km)",
+    "displayName": "MEP equipment makers",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-pvmfr",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Photovoltaic module and battery manufacturers (about 9000 km)",
+    "displayName": "PV and battery makers",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-compost",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Botanical garden campus composting facility (about 2 km)",
+    "displayName": "Campus compost facility",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-existing",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing public-works structures and pavements on the brownfield",
+    "displayName": "Existing yard structures",
+    "system": "materials",
+    "stock": {
+     "bgrc-ma-stk-existing": {
+      "quantityName": "materials in existing structures and pavements",
+      "displayName": "Existing structures",
+      "opening": 2325.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ma-yard",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "On-site deconstruction, crushing and waste-sorting yard",
+    "displayName": "Sorting and crushing yard",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-bldg",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Education, research and office building (contains building assemblies)",
+    "displayName": "Research center building",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-found",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Substructure: foundations, ground slab, retaining walls, cistern, floor toppings",
+    "displayName": "Substructure and concrete",
+    "system": "materials",
+    "stock": {
+     "bgrc-ma-stk-mass-found": {
+      "quantityName": "materials incorporated in substructure and concrete",
+      "displayName": "Substructure and concrete mass",
+      "opening": 0.0,
+      "closing": 1498.0299999999997,
+      "unit": "t"
+     },
+     "bgrc-ma-stk-ec-found": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for substructure and concrete",
+      "displayName": "Substructure and con CO2e",
+      "opening": 0.0,
+      "closing": 115.123815,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ma-frame",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mass-timber superstructure: CLT floors and roof, glulam frame, connectors",
+    "displayName": "Mass-timber structure",
+    "system": "materials",
+    "stock": {
+     "bgrc-ma-stk-mass-frame": {
+      "quantityName": "materials incorporated in mass-timber structure",
+      "displayName": "Mass-timber structure mass",
+      "opening": 0.0,
+      "closing": 234.435,
+      "unit": "t"
+     },
+     "bgrc-ma-stk-ec-frame": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for mass-timber structure",
+      "displayName": "Mass-timber structur CO2e",
+      "opening": 0.0,
+      "closing": 73.272975,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ma-env",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Building envelope: walls, cladding, windows, roof build-up, green roof",
+    "displayName": "Building envelope",
+    "system": "materials",
+    "stock": {
+     "bgrc-ma-stk-mass-env": {
+      "quantityName": "materials incorporated in building envelope",
+      "displayName": "Building envelope mass",
+      "opening": 0.0,
+      "closing": 164.55296733333336,
+      "unit": "t"
+     },
+     "bgrc-ma-stk-ec-env": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for building envelope",
+      "displayName": "Building envelope CO2e",
+      "opening": 0.0,
+      "closing": 126.41443609360002,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ma-int",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Interiors: partitions, finishes, fitted furniture",
+    "displayName": "Interiors and finishes",
+    "system": "materials",
+    "stock": {
+     "bgrc-ma-stk-mass-int": {
+      "quantityName": "materials incorporated in interiors and finishes",
+      "displayName": "Interiors and finishes mass",
+      "opening": 0.0,
+      "closing": 98.408,
+      "unit": "t"
+     },
+     "bgrc-ma-stk-ec-int": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for interiors and finishes",
+      "displayName": "Interiors and finish CO2e",
+      "opening": 0.0,
+      "closing": 25.9602,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ma-mep",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Building services: MEP, photovoltaics, battery, borefield",
+    "displayName": "Services and PV",
+    "system": "materials",
+    "stock": {
+     "bgrc-ma-stk-mass-mep": {
+      "quantityName": "materials incorporated in services and pv",
+      "displayName": "Services and PV mass",
+      "opening": 0.0,
+      "closing": 78.43333982893354,
+      "unit": "t"
+     },
+     "bgrc-ma-stk-ec-mep": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for services and pv",
+      "displayName": "Services and PV CO2e",
+      "opening": 0.0,
+      "closing": 215.0101480047603,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ma-sitew",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Site works: paving, gabion walls, stone, liners, boardwalk, soils",
+    "displayName": "Site works",
+    "system": "materials",
+    "stock": {
+     "bgrc-ma-stk-mass-sitew": {
+      "quantityName": "materials incorporated in site works",
+      "displayName": "Site works mass",
+      "opening": 0.0,
+      "closing": 1665.4,
+      "unit": "t"
+     },
+     "bgrc-ma-stk-ec-sitew": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for site works",
+      "displayName": "Site works CO2e",
+      "opening": 0.0,
+      "closing": 65.42024,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-ma-recycler",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Regional recycling processors and manufacturer take-back (aggregate, asphalt, metals, wood, gypsum, cardboard)",
+    "displayName": "Recyclers and take-back",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-ma-landfill",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Regional landfill and licensed disposal facility",
+    "displayName": "Landfill",
+    "system": "materials",
+    "stock": {}
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "bgrc-ma-rel-bounded",
+    "$sourceId": "bgrc-ma-site",
+    "$targetId": "bgrc-ma-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-contains-existing",
+    "$sourceId": "bgrc-ma-site",
+    "$targetId": "bgrc-ma-existing",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-contains-yard",
+    "$sourceId": "bgrc-ma-site",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-contains-bldg",
+    "$sourceId": "bgrc-ma-site",
+    "$targetId": "bgrc-ma-bldg",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-contains-found",
+    "$sourceId": "bgrc-ma-bldg",
+    "$targetId": "bgrc-ma-found",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-contains-frame",
+    "$sourceId": "bgrc-ma-bldg",
+    "$targetId": "bgrc-ma-frame",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-contains-env",
+    "$sourceId": "bgrc-ma-bldg",
+    "$targetId": "bgrc-ma-env",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-contains-int",
+    "$sourceId": "bgrc-ma-bldg",
+    "$targetId": "bgrc-ma-int",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-contains-mep",
+    "$sourceId": "bgrc-ma-bldg",
+    "$targetId": "bgrc-ma-mep",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-contains-sitew",
+    "$sourceId": "bgrc-ma-site",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-readymix--found--materials",
+    "$sourceId": "bgrc-ma-readymix",
+    "$targetId": "bgrc-ma-found",
+    "$relationshipName": "flowsTo",
+    "name": "Regional ready-mix concrete plant (about 45 km) to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m01": {
+      "quantityName": "low-carbon ready-mix concrete",
+      "displayName": "low-carbon ready-mix concrete",
+      "value": 1099.2383999999997,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-readymix--found--embodied-carbon",
+    "$sourceId": "bgrc-ma-readymix",
+    "$targetId": "bgrc-ma-found",
+    "$relationshipName": "flowsTo",
+    "name": "Regional ready-mix concrete plant (about 45 km) to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c01": {
+      "quantityName": "embodied carbon of low-carbon ready-mix concrete",
+      "displayName": "CO2e: low-carbon ready-mix con",
+      "value": 87.02303999999998,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-steelmill--found--materials",
+    "$sourceId": "bgrc-ma-steelmill",
+    "$targetId": "bgrc-ma-found",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m02": {
+      "quantityName": "reinforcing steel, 97 % recycled",
+      "displayName": "reinforcing steel, 97 % rec...",
+      "value": 35.298100000000005,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-steelmill--found--embodied-carbon",
+    "$sourceId": "bgrc-ma-steelmill",
+    "$targetId": "bgrc-ma-found",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c02": {
+      "quantityName": "embodied carbon of reinforcing steel, 97 % recycled",
+      "displayName": "CO2e: reinforcing steel, 97 % ",
+      "value": 26.473575000000004,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-yard--found--materials",
+    "$sourceId": "bgrc-ma-yard",
+    "$targetId": "bgrc-ma-found",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m03": {
+      "quantityName": "crushed site concrete as sub-slab fill",
+      "displayName": "crushed site concrete as su...",
+      "value": 406.8,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-yard--found--embodied-carbon",
+    "$sourceId": "bgrc-ma-yard",
+    "$targetId": "bgrc-ma-found",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c03": {
+      "quantityName": "embodied carbon of crushed site concrete as sub-slab fill",
+      "displayName": "CO2e: crushed site concrete as",
+      "value": 1.6272,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-timberfab--frame--materials",
+    "$sourceId": "bgrc-ma-timberfab",
+    "$targetId": "bgrc-ma-frame",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Mass-timber superstructure: CLT floors and roof, glulam frame, connectors (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m04": {
+      "quantityName": "FSC cross-laminated timber panels",
+      "displayName": "FSC cross-laminated timber ...",
+      "value": 189.6027,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m05": {
+      "quantityName": "FSC glulam columns and beams",
+      "displayName": "FSC glulam columns and beams",
+      "value": 40.34100000000001,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-timberfab--frame--embodied-carbon",
+    "$sourceId": "bgrc-ma-timberfab",
+    "$targetId": "bgrc-ma-frame",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Mass-timber superstructure: CLT floors and roof, glulam frame, connectors (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c04": {
+      "quantityName": "embodied carbon of FSC cross-laminated timber panels",
+      "displayName": "CO2e: FSC cross-laminated timb",
+      "value": 47.400675,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c05": {
+      "quantityName": "embodied carbon of FSC glulam columns and beams",
+      "displayName": "CO2e: FSC glulam columns and b",
+      "value": 12.102300000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-steelmill--frame--materials",
+    "$sourceId": "bgrc-ma-steelmill",
+    "$targetId": "bgrc-ma-frame",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Mass-timber superstructure: CLT floors and roof, glulam frame, connectors (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m06": {
+      "quantityName": "steel connectors and fasteners",
+      "displayName": "steel connectors and fasteners",
+      "value": 9.18,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-steelmill--frame--embodied-carbon",
+    "$sourceId": "bgrc-ma-steelmill",
+    "$targetId": "bgrc-ma-frame",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Mass-timber superstructure: CLT floors and roof, glulam frame, connectors (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c06": {
+      "quantityName": "embodied carbon of steel connectors and fasteners",
+      "displayName": "CO2e: steel connectors and fas",
+      "value": 13.77,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-timberfab--env--materials",
+    "$sourceId": "bgrc-ma-timberfab",
+    "$targetId": "bgrc-ma-env",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m07": {
+      "quantityName": "FSC timber wall framing",
+      "displayName": "FSC timber wall framing",
+      "value": 13.461084000000003,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-timberfab--env--embodied-carbon",
+    "$sourceId": "bgrc-ma-timberfab",
+    "$targetId": "bgrc-ma-env",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c07": {
+      "quantityName": "embodied carbon of FSC timber wall framing",
+      "displayName": "CO2e: FSC timber wall framing",
+      "value": 3.365271000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-products--env--materials",
+    "$sourceId": "bgrc-ma-products",
+    "$targetId": "bgrc-ma-env",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m08": {
+      "quantityName": "FSC wood-fibre insulation",
+      "displayName": "FSC wood-fibre insulation",
+      "value": 46.68308400000001,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m10": {
+      "quantityName": "triple-glazed windows",
+      "displayName": "triple-glazed windows",
+      "value": 27.888604800000003,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m11": {
+      "quantityName": "PVC-free roof membrane and cover board",
+      "displayName": "PVC-free roof membrane and ...",
+      "value": 3.1640000000000006,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m12": {
+      "quantityName": "sheathing, air and vapour membranes, tapes",
+      "displayName": "sheathing, air and vapour m...",
+      "value": 13.845686400000004,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-products--env--embodied-carbon",
+    "$sourceId": "bgrc-ma-products",
+    "$targetId": "bgrc-ma-env",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c08": {
+      "quantityName": "embodied carbon of FSC wood-fibre insulation",
+      "displayName": "CO2e: FSC wood-fibre insulatio",
+      "value": 21.007387800000004,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c10": {
+      "quantityName": "embodied carbon of triple-glazed windows",
+      "displayName": "CO2e: triple-glazed windows",
+      "value": 78.08809344000001,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c11": {
+      "quantityName": "embodied carbon of PVC-free roof membrane and cover board",
+      "displayName": "CO2e: PVC-free roof membrane a",
+      "value": 11.074000000000002,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c12": {
+      "quantityName": "embodied carbon of sheathing, air and vapour membranes, tapes",
+      "displayName": "CO2e: sheathing, air and vapou",
+      "value": 8.307411840000002,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-salvage--env--materials",
+    "$sourceId": "bgrc-ma-salvage",
+    "$targetId": "bgrc-ma-env",
+    "$relationshipName": "flowsTo",
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m09": {
+      "quantityName": "salvaged barn-wood rainscreen cladding",
+      "displayName": "salvaged barn-wood rainscre...",
+      "value": 13.961067120000004,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-salvage--env--embodied-carbon",
+    "$sourceId": "bgrc-ma-salvage",
+    "$targetId": "bgrc-ma-env",
+    "$relationshipName": "flowsTo",
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c09": {
+      "quantityName": "embodied carbon of salvaged barn-wood rainscreen cladding",
+      "displayName": "CO2e: salvaged barn-wood rains",
+      "value": 0.4188320136000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-quarry--env--materials",
+    "$sourceId": "bgrc-ma-quarry",
+    "$targetId": "bgrc-ma-env",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m13": {
+      "quantityName": "green roof growing medium (local shale and compost blend)",
+      "displayName": "green roof growing medium (...",
+      "value": 51.918000000000006,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-quarry--env--embodied-carbon",
+    "$sourceId": "bgrc-ma-quarry",
+    "$targetId": "bgrc-ma-env",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c13": {
+      "quantityName": "embodied carbon of green roof growing medium (local shale and compost blend)",
+      "displayName": "CO2e: green roof growing mediu",
+      "value": 4.153440000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-products--int--materials",
+    "$sourceId": "bgrc-ma-products",
+    "$targetId": "bgrc-ma-int",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Interiors: partitions, finishes, fitted furniture (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m14": {
+      "quantityName": "recycled-content gypsum board",
+      "displayName": "recycled-content gypsum board",
+      "value": 26.8488,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m18": {
+      "quantityName": "linoleum, cork and low-emission finishes",
+      "displayName": "linoleum, cork and low-emis...",
+      "value": 5.4,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-products--int--embodied-carbon",
+    "$sourceId": "bgrc-ma-products",
+    "$targetId": "bgrc-ma-int",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Interiors: partitions, finishes, fitted furniture (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c14": {
+      "quantityName": "embodied carbon of recycled-content gypsum board",
+      "displayName": "CO2e: recycled-content gypsum ",
+      "value": 6.7122,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c18": {
+      "quantityName": "embodied carbon of linoleum, cork and low-emission finishes",
+      "displayName": "CO2e: linoleum, cork and low-e",
+      "value": 8.100000000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-salvage--int--materials",
+    "$sourceId": "bgrc-ma-salvage",
+    "$targetId": "bgrc-ma-int",
+    "$relationshipName": "flowsTo",
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km) to Interiors: partitions, finishes, fitted furniture (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m15": {
+      "quantityName": "salvaged doors, millwork and wood flooring",
+      "displayName": "salvaged doors, millwork an...",
+      "value": 6.300000000000001,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m20": {
+      "quantityName": "reused access floor and furniture systems",
+      "displayName": "reused access floor and fur...",
+      "value": 12.24,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-salvage--int--embodied-carbon",
+    "$sourceId": "bgrc-ma-salvage",
+    "$targetId": "bgrc-ma-int",
+    "$relationshipName": "flowsTo",
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km) to Interiors: partitions, finishes, fitted furniture (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c15": {
+      "quantityName": "embodied carbon of salvaged doors, millwork and wood flooring",
+      "displayName": "CO2e: salvaged doors, millwork",
+      "value": 0.189,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c20": {
+      "quantityName": "embodied carbon of reused access floor and furniture systems",
+      "displayName": "CO2e: reused access floor and ",
+      "value": 0.6120000000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-yard--int--materials",
+    "$sourceId": "bgrc-ma-yard",
+    "$targetId": "bgrc-ma-int",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Interiors: partitions, finishes, fitted furniture (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m16": {
+      "quantityName": "site timber re-milled for millwork",
+      "displayName": "site timber re-milled for m...",
+      "value": 3.3000000000000003,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m17": {
+      "quantityName": "salvaged site brick for feature walls and plinths",
+      "displayName": "salvaged site brick for fea...",
+      "value": 42.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-yard--int--embodied-carbon",
+    "$sourceId": "bgrc-ma-yard",
+    "$targetId": "bgrc-ma-int",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Interiors: partitions, finishes, fitted furniture (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c16": {
+      "quantityName": "embodied carbon of site timber re-milled for millwork",
+      "displayName": "CO2e: site timber re-milled fo",
+      "value": 0.099,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c17": {
+      "quantityName": "embodied carbon of salvaged site brick for feature walls and plinths",
+      "displayName": "CO2e: salvaged site brick for ",
+      "value": 0.168,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-steelmill--int--materials",
+    "$sourceId": "bgrc-ma-steelmill",
+    "$targetId": "bgrc-ma-int",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Interiors: partitions, finishes, fitted furniture (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m19": {
+      "quantityName": "recycled steel studs and misc. metals",
+      "displayName": "recycled steel studs and mi...",
+      "value": 8.4,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-steelmill--int--embodied-carbon",
+    "$sourceId": "bgrc-ma-steelmill",
+    "$targetId": "bgrc-ma-int",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Interiors: partitions, finishes, fitted furniture (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c19": {
+      "quantityName": "embodied carbon of recycled steel studs and misc. metals",
+      "displayName": "CO2e: recycled steel studs and",
+      "value": 10.08,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-mepmfr--mep--materials",
+    "$sourceId": "bgrc-ma-mepmfr",
+    "$targetId": "bgrc-ma-mep",
+    "$relationshipName": "flowsTo",
+    "name": "Mechanical, electrical and plumbing equipment manufacturers (about 1200 km) to Building services: MEP, photovoltaics, battery, borefield (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m21": {
+      "quantityName": "MEP equipment, ducts, PP/HDPE pipe, halogen-free cable",
+      "displayName": "MEP equipment, ducts, PP/HD...",
+      "value": 41.9004,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m24": {
+      "quantityName": "borefield HDPE loops and bentonite grout",
+      "displayName": "borefield HDPE loops and be...",
+      "value": 25.248740023801545,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-mepmfr--mep--embodied-carbon",
+    "$sourceId": "bgrc-ma-mepmfr",
+    "$targetId": "bgrc-ma-mep",
+    "$relationshipName": "flowsTo",
+    "name": "Mechanical, electrical and plumbing equipment manufacturers (about 1200 km) to Building services: MEP, photovoltaics, battery, borefield (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c21": {
+      "quantityName": "embodied carbon of MEP equipment, ducts, PP/HDPE pipe, halogen-free cable",
+      "displayName": "CO2e: MEP equipment, ducts, PP",
+      "value": 125.7012,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c24": {
+      "quantityName": "embodied carbon of borefield HDPE loops and bentonite grout",
+      "displayName": "CO2e: borefield HDPE loops and",
+      "value": 5.04974800476031,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-pvmfr--mep--materials",
+    "$sourceId": "bgrc-ma-pvmfr",
+    "$targetId": "bgrc-ma-mep",
+    "$relationshipName": "flowsTo",
+    "name": "Photovoltaic module and battery manufacturers (about 9000 km) to Building services: MEP, photovoltaics, battery, borefield (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m22": {
+      "quantityName": "photovoltaic modules and racking",
+      "displayName": "photovoltaic modules and ra...",
+      "value": 12.0594,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m23": {
+      "quantityName": "lithium iron phosphate battery",
+      "displayName": "lithium iron phosphate battery",
+      "value": 1.3,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-pvmfr--mep--embodied-carbon",
+    "$sourceId": "bgrc-ma-pvmfr",
+    "$targetId": "bgrc-ma-mep",
+    "$relationshipName": "flowsTo",
+    "name": "Photovoltaic module and battery manufacturers (about 9000 km) to Building services: MEP, photovoltaics, battery, borefield (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c22": {
+      "quantityName": "embodied carbon of photovoltaic modules and racking",
+      "displayName": "CO2e: photovoltaic modules and",
+      "value": 74.6592,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c23": {
+      "quantityName": "embodied carbon of lithium iron phosphate battery",
+      "displayName": "CO2e: lithium iron phosphate b",
+      "value": 9.6,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-yard--sitew--materials",
+    "$sourceId": "bgrc-ma-yard",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m25": {
+      "quantityName": "crushed site concrete as paving sub-base and gabion fill",
+      "displayName": "crushed site concrete as pa...",
+      "value": 774.0,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m26": {
+      "quantityName": "site structural steel reused for canopy and trellis",
+      "displayName": "site structural steel reuse...",
+      "value": 12.600000000000001,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-yard--sitew--embodied-carbon",
+    "$sourceId": "bgrc-ma-yard",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c25": {
+      "quantityName": "embodied carbon of crushed site concrete as paving sub-base and gabion fill",
+      "displayName": "CO2e: crushed site concrete as",
+      "value": 3.096,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c26": {
+      "quantityName": "embodied carbon of site structural steel reused for canopy and trellis",
+      "displayName": "CO2e: site structural steel re",
+      "value": 1.2600000000000002,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-steelmill--sitew--materials",
+    "$sourceId": "bgrc-ma-steelmill",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m27": {
+      "quantityName": "galvanised gabion baskets",
+      "displayName": "galvanised gabion baskets",
+      "value": 4.08,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-steelmill--sitew--embodied-carbon",
+    "$sourceId": "bgrc-ma-steelmill",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c27": {
+      "quantityName": "embodied carbon of galvanised gabion baskets",
+      "displayName": "CO2e: galvanised gabion basket",
+      "value": 10.2,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-quarry--sitew--materials",
+    "$sourceId": "bgrc-ma-quarry",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m28": {
+      "quantityName": "permeable unit pavers",
+      "displayName": "permeable unit pavers",
+      "value": 163.15200000000002,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m29": {
+      "quantityName": "local stone for steps, seat walls and lagoon edge",
+      "displayName": "local stone for steps, seat...",
+      "value": 123.60000000000001,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-m30": {
+      "quantityName": "clay liner for lagoon and treatment wetland",
+      "displayName": "clay liner for lagoon and t...",
+      "value": 297.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-quarry--sitew--embodied-carbon",
+    "$sourceId": "bgrc-ma-quarry",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c28": {
+      "quantityName": "embodied carbon of permeable unit pavers",
+      "displayName": "CO2e: permeable unit pavers",
+      "value": 19.57824,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c29": {
+      "quantityName": "embodied carbon of local stone for steps, seat walls and lagoon edge",
+      "displayName": "CO2e: local stone for steps, s",
+      "value": 7.416,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-ma-flw-c30": {
+      "quantityName": "embodied carbon of clay liner for lagoon and treatment wetland",
+      "displayName": "CO2e: clay liner for lagoon an",
+      "value": 2.97,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-compost--sitew--materials",
+    "$sourceId": "bgrc-ma-compost",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Botanical garden campus composting facility (about 2 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m31": {
+      "quantityName": "campus compost for soil rebuilding",
+      "displayName": "campus compost for soil reb...",
+      "value": 280.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-compost--sitew--embodied-carbon",
+    "$sourceId": "bgrc-ma-compost",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Botanical garden campus composting facility (about 2 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c31": {
+      "quantityName": "embodied carbon of campus compost for soil rebuilding",
+      "displayName": "CO2e: campus compost for soil ",
+      "value": 5.6000000000000005,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-timberfab--sitew--materials",
+    "$sourceId": "bgrc-ma-timberfab",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m32": {
+      "quantityName": "FSC black locust boardwalk, decks and benches",
+      "displayName": "FSC black locust boardwalk,...",
+      "value": 14.700000000000001,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-timberfab--sitew--embodied-carbon",
+    "$sourceId": "bgrc-ma-timberfab",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c32": {
+      "quantityName": "embodied carbon of FSC black locust boardwalk, decks and benches",
+      "displayName": "CO2e: FSC black locust boardwa",
+      "value": 2.9400000000000004,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-products--sitew--materials",
+    "$sourceId": "bgrc-ma-products",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-m33": {
+      "quantityName": "HDPE site pipe, tanks and liners",
+      "displayName": "HDPE site pipe, tanks and l...",
+      "value": 6.18,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-products--sitew--embodied-carbon",
+    "$sourceId": "bgrc-ma-products",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-ma-flw-c33": {
+      "quantityName": "embodied carbon of HDPE site pipe, tanks and liners",
+      "displayName": "CO2e: HDPE site pipe, tanks an",
+      "value": 12.36,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-found--yard--materials",
+    "$sourceId": "bgrc-ma-found",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Substructure: foundations, ground slab, retaining walls, cistern, floor toppings to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-w-found": {
+      "quantityName": "offcuts and site waste from substructure and concrete",
+      "displayName": "Substructure and concr offcuts",
+      "value": 43.30649999999999,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-frame--yard--materials",
+    "$sourceId": "bgrc-ma-frame",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Mass-timber superstructure: CLT floors and roof, glulam frame, connectors to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-w-frame": {
+      "quantityName": "offcuts and site waste from mass-timber structure",
+      "displayName": "Mass-timber structure offcuts",
+      "value": 4.6887,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-env--yard--materials",
+    "$sourceId": "bgrc-ma-env",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Building envelope: walls, cladding, windows, roof build-up, green roof to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-w-env": {
+      "quantityName": "offcuts and site waste from building envelope",
+      "displayName": "Building envelope offcuts",
+      "value": 6.368558986666668,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-int--yard--materials",
+    "$sourceId": "bgrc-ma-int",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Interiors: partitions, finishes, fitted furniture to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-w-int": {
+      "quantityName": "offcuts and site waste from interiors and finishes",
+      "displayName": "Interiors and finishes offcuts",
+      "value": 6.0808,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-mep--yard--materials",
+    "$sourceId": "bgrc-ma-mep",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Building services: MEP, photovoltaics, battery, borefield to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-w-mep": {
+      "quantityName": "offcuts and site waste from services and pv",
+      "displayName": "Services and PV offcuts",
+      "value": 2.075200194868006,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-sitew--yard--materials",
+    "$sourceId": "bgrc-ma-sitew",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Site works: paving, gabion walls, stone, liners, boardwalk, soils to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-w-sitew": {
+      "quantityName": "offcuts and site waste from site works",
+      "displayName": "Site works offcuts",
+      "value": 9.911999999999999,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-quarry--sitew--materials-100y",
+    "$sourceId": "bgrc-ma-quarry",
+    "$targetId": "bgrc-ma-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials-100y)",
+    "system": "materials-100y",
+    "flow": {
+     "bgrc-ma-flw-r-in-sitew": {
+      "quantityName": "replacement materials for site works over 100 years",
+      "displayName": "Site works replacement",
+      "value": 208.4,
+      "unit": "t/100 years"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-sitew--recycler--materials-100y",
+    "$sourceId": "bgrc-ma-sitew",
+    "$targetId": "bgrc-ma-recycler",
+    "$relationshipName": "flowsTo",
+    "name": "Site works: paving, gabion walls, stone, liners, boardwalk, soils to Regional recycling processors and manufacturer take-back (aggregate, asphalt, metals, wood, gypsum, cardboard) (materials-100y)",
+    "system": "materials-100y",
+    "flow": {
+     "bgrc-ma-flw-r-out-sitew": {
+      "quantityName": "materials removed from site works at replacement over 100 years",
+      "displayName": "Site works removed",
+      "value": 208.4,
+      "unit": "t/100 years"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-existing--yard--materials",
+    "$sourceId": "bgrc-ma-existing",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Existing public-works structures and pavements on the brownfield to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-demo": {
+      "quantityName": "deconstructed structures and lifted pavements",
+      "displayName": "Deconstructed materials",
+      "value": 2325.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-yard--recycler--materials",
+    "$sourceId": "bgrc-ma-yard",
+    "$targetId": "bgrc-ma-recycler",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Regional recycling processors and manufacturer take-back (aggregate, asphalt, metals, wood, gypsum, cardboard) (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-recycle-demo": {
+      "quantityName": "deconstruction materials sent to recycling",
+      "displayName": "Demolition recycling",
+      "value": 1076.3,
+      "unit": "t/period"
+     },
+     "bgrc-ma-flw-recycle-cw": {
+      "quantityName": "sorted construction waste and packaging sent to recycling or take-back",
+      "displayName": "Construction recycling",
+      "value": 78.8827226547405,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-rel-flow-yard--landfill--materials",
+    "$sourceId": "bgrc-ma-yard",
+    "$targetId": "bgrc-ma-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Regional landfill and licensed disposal facility (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-ma-flw-landfill": {
+      "quantityName": "residual waste to landfill or licensed disposal",
+      "displayName": "Residual to landfill",
+      "value": 11.432760515151188,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-ma-exc-packaging",
+    "$sourceId": "bgrc-ma-boundary",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "materials",
+    "quantityName": "packaging arriving with delivered products",
+    "displayName": "Packaging delivered",
+    "value": 7.883723988357024,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "bgrc-ma-exc-processing-co2e",
+    "$sourceId": "bgrc-ma-boundary",
+    "$targetId": "bgrc-ma-yard",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "embodied-carbon",
+    "quantityName": "emissions of crushing, sorting and re-milling salvaged site materials",
+    "displayName": "Salvage processing CO2e",
+    "value": 6.2502,
+    "unit": "tCO2e/period"
+   }
+  ]
+ }
+}
