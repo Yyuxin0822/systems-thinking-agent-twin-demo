@@ -1,0 +1,1591 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "bgrc-wa-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "1.2 ha brownfield extension site of the botanical garden and conservatory campus (building, slopes and landscape inside the property line)",
+    "period": "2030-01-01/2030-12-31 (first operating year, average rainfall 950 mm; includes first-season plant establishment)",
+    "isEnvironment": true,
+    "stockIds": {
+     "bgrc-wa-stk-ev-roof": true,
+     "bgrc-wa-stk-cistern": true,
+     "bgrc-wa-stk-septic-water": true,
+     "bgrc-wa-stk-septic-sludge": true,
+     "bgrc-wa-stk-wetland-pore": true,
+     "bgrc-wa-stk-ev-wet": true,
+     "bgrc-wa-stk-reclaim": true,
+     "bgrc-wa-stk-ev-slope": true,
+     "bgrc-wa-stk-ev-pave": true,
+     "bgrc-wa-stk-lagoon": true,
+     "bgrc-wa-stk-ev-lag": true,
+     "bgrc-wa-stk-ev-rg": true
+    },
+    "flowIds": {
+     "bgrc-wa-flw-muni-potable": true,
+     "bgrc-wa-flw-grey": true,
+     "bgrc-wa-flw-reclaim-wc": true,
+     "bgrc-wa-flw-black": true,
+     "bgrc-wa-flw-cist-jan": true,
+     "bgrc-wa-flw-jan-ww": true,
+     "bgrc-wa-flw-settled": true,
+     "bgrc-wa-flw-wet-out": true,
+     "bgrc-wa-flw-polished": true,
+     "bgrc-wa-flw-surplus": true,
+     "bgrc-wa-flw-harvest": true,
+     "bgrc-wa-flw-firstflush": true,
+     "bgrc-wa-flw-cist-irr": true,
+     "bgrc-wa-flw-cist-over": true,
+     "bgrc-wa-flw-lag-irr": true,
+     "bgrc-wa-flw-irr-gard": true,
+     "bgrc-wa-flw-irr-green": true,
+     "bgrc-wa-flw-irr-est": true,
+     "bgrc-wa-flw-gard-run": true,
+     "bgrc-wa-flw-slope-run": true,
+     "bgrc-wa-flw-pave-over": true,
+     "bgrc-wa-flw-lag-over": true,
+     "bgrc-wa-flw-ev-roof-cist": true,
+     "bgrc-wa-flw-ev-cist-lag": true,
+     "bgrc-wa-flw-ev-slope-lag": true,
+     "bgrc-wa-flw-ev-lag-rg": true,
+     "bgrc-wa-flw-el-water": true
+    },
+    "boundarySystemDefinition": {
+     "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Brownfield garden research center site (1.2 ha)",
+    "displayName": "Research center site",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-muni",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Municipal potable water main (campus service connection)",
+    "displayName": "Municipal water main",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-bldg",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Education, research and office building (contains fixtures and water plant room)",
+    "displayName": "Research center building",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-roof",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Building roof: 414 m2 PV/hard roof and 339 m2 green roof",
+    "displayName": "Roof catchment",
+    "system": "water",
+    "stock": {
+     "bgrc-wa-stk-ev-roof": {
+      "quantityName": "storm water held on roof (green roof substrate, surface wetting)",
+      "displayName": "Roof retention",
+      "opening": 0.0,
+      "closing": 10.346333333333334,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-cistern",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter",
+    "displayName": "Rainwater cistern",
+    "system": "water",
+    "stock": {
+     "bgrc-wa-stk-cistern": {
+      "quantityName": "rainwater stored in cistern",
+      "displayName": "Cistern water",
+      "opening": 60.0,
+      "closing": 60.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-potfix",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Potable fixtures: taps, kitchenettes, showers, lab sinks, drinking fountains",
+    "displayName": "Potable fixtures",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-wc",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Dual-flush toilets and low-flow urinals",
+    "displayName": "Toilets and urinals",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-jan",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Janitorial sinks and cleaning taps",
+    "displayName": "Janitorial sinks",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-septic",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Two-chamber primary settling tank, 6 m3",
+    "displayName": "Primary settling tank",
+    "system": "water",
+    "stock": {
+     "bgrc-wa-stk-septic-water": {
+      "quantityName": "wastewater in settling tank",
+      "displayName": "Tank liquid",
+      "opening": 5.0,
+      "closing": 4.6,
+      "unit": "m3"
+     },
+     "bgrc-wa-stk-septic-sludge": {
+      "quantityName": "settled sludge and scum",
+      "displayName": "Sludge and scum",
+      "opening": 1.0,
+      "closing": 1.4,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-wetland",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Subsurface-flow constructed treatment wetland, 150 m2",
+    "displayName": "Treatment wetland",
+    "system": "water",
+    "stock": {
+     "bgrc-wa-stk-wetland-pore": {
+      "quantityName": "water in wetland gravel bed",
+      "displayName": "Wetland pore water",
+      "opening": 34.2,
+      "closing": 34.2,
+      "unit": "m3"
+     },
+     "bgrc-wa-stk-ev-wet": {
+      "quantityName": "storm water held in wetland freeboard",
+      "displayName": "Wetland freeboard",
+      "opening": 0.0,
+      "closing": 13.5,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-polish",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Recirculating sand filter and UV disinfection unit (water plant room)",
+    "displayName": "Sand filter and UV",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-reclaim",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Reclaimed water tank, 8 m3, with booster pump",
+    "displayName": "Reclaimed water tank",
+    "system": "water",
+    "stock": {
+     "bgrc-wa-stk-reclaim": {
+      "quantityName": "treated water held for toilet flushing",
+      "displayName": "Reclaimed water",
+      "opening": 6.0,
+      "closing": 6.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-disp",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Planted subsurface dispersal bed, 150 m2, under meadow in clean fill",
+    "displayName": "Dispersal bed",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-irr",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Drip irrigation network and lagoon irrigation pump",
+    "displayName": "Irrigation network",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-gardens",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Demonstration gardens, 600 m2",
+    "displayName": "Demonstration gardens",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-slopes",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Restored slopes: meadow, woodland, shrubland and under-array meadow, 8697 m2",
+    "displayName": "Restored slopes",
+    "system": "water",
+    "stock": {
+     "bgrc-wa-stk-ev-slope": {
+      "quantityName": "storm water retained in slope and garden soils",
+      "displayName": "Slope soil retention",
+      "opening": 0.0,
+      "closing": 536.8340090506474,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-paving",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Permeable paving with open-graded sub-base, 900 m2",
+    "displayName": "Permeable paving",
+    "system": "water",
+    "stock": {
+     "bgrc-wa-stk-ev-pave": {
+      "quantityName": "storm water held in paving sub-base",
+      "displayName": "Sub-base storage",
+      "opening": 0.0,
+      "closing": 81.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-lagoon",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined",
+    "displayName": "Lagoon",
+    "system": "water",
+    "stock": {
+     "bgrc-wa-stk-lagoon": {
+      "quantityName": "water in lagoon",
+      "displayName": "Lagoon water",
+      "opening": 400.0,
+      "closing": 400.0,
+      "unit": "m3"
+     },
+     "bgrc-wa-stk-ev-lag": {
+      "quantityName": "storm water held above lagoon normal pool",
+      "displayName": "Lagoon storm storage",
+      "opening": 0.0,
+      "closing": 270.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-raing",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Rain gardens / bioretention cells, 500 m2",
+    "displayName": "Rain gardens",
+    "system": "water",
+    "stock": {
+     "bgrc-wa-stk-ev-rg": {
+      "quantityName": "storm water held in rain garden ponding, soil and gravel",
+      "displayName": "Rain garden storage",
+      "opening": 0.0,
+      "closing": 144.31965761601913,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-wa-panel",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Site loads panel (from the energy system)",
+    "displayName": "Site loads panel",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-wa-plant",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Water plant room pumps, UV lamp, lagoon circulator and controls",
+    "displayName": "Water pumps and UV",
+    "system": "energy",
+    "stock": {}
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "bgrc-wa-rel-bounded",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-bldg",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-bldg",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-roof",
+    "$sourceId": "bgrc-wa-bldg",
+    "$targetId": "bgrc-wa-roof",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-cistern",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-cistern",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-potfix",
+    "$sourceId": "bgrc-wa-bldg",
+    "$targetId": "bgrc-wa-potfix",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-wc",
+    "$sourceId": "bgrc-wa-bldg",
+    "$targetId": "bgrc-wa-wc",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-jan",
+    "$sourceId": "bgrc-wa-bldg",
+    "$targetId": "bgrc-wa-jan",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-septic",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-septic",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-wetland",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-wetland",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-polish",
+    "$sourceId": "bgrc-wa-bldg",
+    "$targetId": "bgrc-wa-polish",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-reclaim",
+    "$sourceId": "bgrc-wa-bldg",
+    "$targetId": "bgrc-wa-reclaim",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-disp",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-disp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-irr",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-irr",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-gardens",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-gardens",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-slopes",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-slopes",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-paving",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-paving",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-lagoon",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-lagoon",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-raing",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-panel",
+    "$sourceId": "bgrc-wa-site",
+    "$targetId": "bgrc-wa-panel",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-contains-plant",
+    "$sourceId": "bgrc-wa-bldg",
+    "$targetId": "bgrc-wa-plant",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-muni--potfix--water",
+    "$sourceId": "bgrc-wa-muni",
+    "$targetId": "bgrc-wa-potfix",
+    "$relationshipName": "flowsTo",
+    "name": "Municipal potable water main (campus service connection) to Potable fixtures: taps, kitchenettes, showers, lab sinks, drinking fountains (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-muni-potable": {
+      "quantityName": "municipal potable water",
+      "displayName": "Municipal potable",
+      "value": 167.23199999999997,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-potfix--septic--water",
+    "$sourceId": "bgrc-wa-potfix",
+    "$targetId": "bgrc-wa-septic",
+    "$relationshipName": "flowsTo",
+    "name": "Potable fixtures: taps, kitchenettes, showers, lab sinks, drinking fountains to Two-chamber primary settling tank, 6 m3 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-grey": {
+      "quantityName": "greywater from taps, showers, kitchenettes and lab sinks",
+      "displayName": "Greywater",
+      "value": 138.83999999999997,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-reclaim--wc--water",
+    "$sourceId": "bgrc-wa-reclaim",
+    "$targetId": "bgrc-wa-wc",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed water tank, 8 m3, with booster pump to Dual-flush toilets and low-flow urinals (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-reclaim-wc": {
+      "quantityName": "reclaimed water for flushing",
+      "displayName": "Flush water",
+      "value": 172.78559999999996,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-wc--septic--water",
+    "$sourceId": "bgrc-wa-wc",
+    "$targetId": "bgrc-wa-septic",
+    "$relationshipName": "flowsTo",
+    "name": "Dual-flush toilets and low-flow urinals to Two-chamber primary settling tank, 6 m3 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-black": {
+      "quantityName": "toilet and urinal wastewater",
+      "displayName": "Blackwater",
+      "value": 172.78559999999996,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-cistern--jan--water",
+    "$sourceId": "bgrc-wa-cistern",
+    "$targetId": "bgrc-wa-jan",
+    "$relationshipName": "flowsTo",
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter to Janitorial sinks and cleaning taps (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-cist-jan": {
+      "quantityName": "rainwater for cleaning",
+      "displayName": "Cleaning water",
+      "value": 12.479999999999997,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-jan--septic--water",
+    "$sourceId": "bgrc-wa-jan",
+    "$targetId": "bgrc-wa-septic",
+    "$relationshipName": "flowsTo",
+    "name": "Janitorial sinks and cleaning taps to Two-chamber primary settling tank, 6 m3 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-jan-ww": {
+      "quantityName": "janitorial wastewater",
+      "displayName": "Cleaning wastewater",
+      "value": 12.479999999999997,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-septic--wetland--water",
+    "$sourceId": "bgrc-wa-septic",
+    "$targetId": "bgrc-wa-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "Two-chamber primary settling tank, 6 m3 to Subsurface-flow constructed treatment wetland, 150 m2 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-settled": {
+      "quantityName": "settled wastewater",
+      "displayName": "Settled wastewater",
+      "value": 324.1056,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-wetland--polish--water",
+    "$sourceId": "bgrc-wa-wetland",
+    "$targetId": "bgrc-wa-polish",
+    "$relationshipName": "flowsTo",
+    "name": "Subsurface-flow constructed treatment wetland, 150 m2 to Recirculating sand filter and UV disinfection unit (water plant room) (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-wet-out": {
+      "quantityName": "wetland effluent",
+      "displayName": "Wetland effluent",
+      "value": 335.2056,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-polish--reclaim--water",
+    "$sourceId": "bgrc-wa-polish",
+    "$targetId": "bgrc-wa-reclaim",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating sand filter and UV disinfection unit (water plant room) to Reclaimed water tank, 8 m3, with booster pump (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-polished": {
+      "quantityName": "filtered and disinfected water",
+      "displayName": "Treated water",
+      "value": 335.2056,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-reclaim--disp--water",
+    "$sourceId": "bgrc-wa-reclaim",
+    "$targetId": "bgrc-wa-disp",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed water tank, 8 m3, with booster pump to Planted subsurface dispersal bed, 150 m2, under meadow in clean fill (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-surplus": {
+      "quantityName": "treated water surplus to flushing",
+      "displayName": "Treated surplus",
+      "value": 162.42,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-roof--cistern--water",
+    "$sourceId": "bgrc-wa-roof",
+    "$targetId": "bgrc-wa-cistern",
+    "$relationshipName": "flowsTo",
+    "name": "Building roof: 414 m2 PV/hard roof and 339 m2 green roof to Buried rainwater cistern, 60 m3, with first-flush diverter and filter (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-harvest": {
+      "quantityName": "roof runoff harvested",
+      "displayName": "Harvested rain",
+      "value": 505.6011,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-roof--raing--water",
+    "$sourceId": "bgrc-wa-roof",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Building roof: 414 m2 PV/hard roof and 339 m2 green roof to Rain gardens / bioretention cells, 500 m2 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-firstflush": {
+      "quantityName": "first-flush diversion",
+      "displayName": "First flush",
+      "value": 19.665000000000003,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-cistern--irr--water",
+    "$sourceId": "bgrc-wa-cistern",
+    "$targetId": "bgrc-wa-irr",
+    "$relationshipName": "flowsTo",
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter to Drip irrigation network and lagoon irrigation pump (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-cist-irr": {
+      "quantityName": "rainwater for drip irrigation",
+      "displayName": "Irrigation rainwater",
+      "value": 118.58000000000007,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-cistern--lagoon--water",
+    "$sourceId": "bgrc-wa-cistern",
+    "$targetId": "bgrc-wa-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter to Lagoon, 400 m2, 400 m3 normal pool, clay-lined (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-cist-over": {
+      "quantityName": "cistern overflow",
+      "displayName": "Cistern overflow",
+      "value": 374.5411,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-lagoon--irr--water",
+    "$sourceId": "bgrc-wa-lagoon",
+    "$targetId": "bgrc-wa-irr",
+    "$relationshipName": "flowsTo",
+    "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined to Drip irrigation network and lagoon irrigation pump (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-lag-irr": {
+      "quantityName": "lagoon water for first-season establishment watering",
+      "displayName": "Establishment water",
+      "value": 111.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-irr--gardens--water",
+    "$sourceId": "bgrc-wa-irr",
+    "$targetId": "bgrc-wa-gardens",
+    "$relationshipName": "flowsTo",
+    "name": "Drip irrigation network and lagoon irrigation pump to Demonstration gardens, 600 m2 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-irr-gard": {
+      "quantityName": "drip irrigation to demonstration gardens",
+      "displayName": "Garden irrigation",
+      "value": 108.40000000000006,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-irr--roof--water",
+    "$sourceId": "bgrc-wa-irr",
+    "$targetId": "bgrc-wa-roof",
+    "$relationshipName": "flowsTo",
+    "name": "Drip irrigation network and lagoon irrigation pump to Building roof: 414 m2 PV/hard roof and 339 m2 green roof (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-irr-green": {
+      "quantityName": "drought irrigation to green roof",
+      "displayName": "Green roof irrigation",
+      "value": 10.180000000000001,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-irr--slopes--water",
+    "$sourceId": "bgrc-wa-irr",
+    "$targetId": "bgrc-wa-slopes",
+    "$relationshipName": "flowsTo",
+    "name": "Drip irrigation network and lagoon irrigation pump to Restored slopes: meadow, woodland, shrubland and under-array meadow, 8697 m2 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-irr-est": {
+      "quantityName": "establishment watering of new woodland and shrub plantings",
+      "displayName": "Establishment watering",
+      "value": 111.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-gardens--raing--water",
+    "$sourceId": "bgrc-wa-gardens",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Demonstration gardens, 600 m2 to Rain gardens / bioretention cells, 500 m2 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-gard-run": {
+      "quantityName": "garden runoff",
+      "displayName": "Garden runoff",
+      "value": 57.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-slopes--lagoon--water",
+    "$sourceId": "bgrc-wa-slopes",
+    "$targetId": "bgrc-wa-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Restored slopes: meadow, woodland, shrubland and under-array meadow, 8697 m2 to Lagoon, 400 m2, 400 m3 normal pool, clay-lined (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-slope-run": {
+      "quantityName": "slope runoff collected by swales",
+      "displayName": "Slope runoff",
+      "value": 1239.2749999999999,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-paving--raing--water",
+    "$sourceId": "bgrc-wa-paving",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Permeable paving with open-graded sub-base, 900 m2 to Rain gardens / bioretention cells, 500 m2 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-pave-over": {
+      "quantityName": "paving overflow",
+      "displayName": "Paving overflow",
+      "value": 42.75,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-lagoon--raing--water",
+    "$sourceId": "bgrc-wa-lagoon",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined to Rain gardens / bioretention cells, 500 m2 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-wa-flw-lag-over": {
+      "quantityName": "lagoon overflow above normal pool",
+      "displayName": "Lagoon overflow",
+      "value": 1590.8161,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-roof--cistern--storm-event",
+    "$sourceId": "bgrc-wa-roof",
+    "$targetId": "bgrc-wa-cistern",
+    "$relationshipName": "flowsTo",
+    "name": "Building roof: 414 m2 PV/hard roof and 339 m2 green roof to Buried rainwater cistern, 60 m3, with first-flush diverter and filter (storm-event)",
+    "system": "storm-event",
+    "flow": {
+     "bgrc-wa-flw-ev-roof-cist": {
+      "quantityName": "storm roof runoff",
+      "displayName": "Storm roof runoff",
+      "value": 57.45366666666666,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-cistern--lagoon--storm-event",
+    "$sourceId": "bgrc-wa-cistern",
+    "$targetId": "bgrc-wa-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter to Lagoon, 400 m2, 400 m3 normal pool, clay-lined (storm-event)",
+    "system": "storm-event",
+    "flow": {
+     "bgrc-wa-flw-ev-cist-lag": {
+      "quantityName": "storm overflow of a full cistern",
+      "displayName": "Storm cistern overflow",
+      "value": 57.45366666666666,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-slopes--lagoon--storm-event",
+    "$sourceId": "bgrc-wa-slopes",
+    "$targetId": "bgrc-wa-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Restored slopes: meadow, woodland, shrubland and under-array meadow, 8697 m2 to Lagoon, 400 m2, 400 m3 normal pool, clay-lined (storm-event)",
+    "system": "storm-event",
+    "flow": {
+     "bgrc-wa-flw-ev-slope-lag": {
+      "quantityName": "storm runoff from slopes and gardens",
+      "displayName": "Storm slope runoff",
+      "value": 299.86599094935247,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-lagoon--raing--storm-event",
+    "$sourceId": "bgrc-wa-lagoon",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined to Rain gardens / bioretention cells, 500 m2 (storm-event)",
+    "system": "storm-event",
+    "flow": {
+     "bgrc-wa-flw-ev-lag-rg": {
+      "quantityName": "storm overflow from lagoon to rain gardens",
+      "displayName": "Storm lagoon overflow",
+      "value": 123.31965761601913,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-rel-flow-panel--plant--energy",
+    "$sourceId": "bgrc-wa-panel",
+    "$targetId": "bgrc-wa-plant",
+    "$relationshipName": "flowsTo",
+    "name": "Site loads panel (from the energy system) to Water plant room pumps, UV lamp, lagoon circulator and controls (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-wa-flw-el-water": {
+      "quantityName": "electricity for water-system pumps, UV and controls",
+      "displayName": "Water-system electricity",
+      "value": 2.05154384,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-drunk",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-potfix",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "drinking water consumed by people",
+    "displayName": "Water drunk",
+    "value": 28.392,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-rain-wet",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on treatment wetland",
+    "displayName": "Rain on wetland",
+    "value": 142.50000000000003,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-et-wet",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration from treatment wetland",
+    "displayName": "Wetland ET",
+    "value": 131.4,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-disp-inf",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-disp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "infiltration and plant uptake from dispersal bed",
+    "displayName": "Dispersal infiltration",
+    "value": 162.42,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-rain-roof",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-roof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on roof",
+    "displayName": "Rain on roof",
+    "value": 715.6666666666667,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-et-roof",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-roof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation from roof and green roof evapotranspiration",
+    "displayName": "Roof evaporation and ET",
+    "value": 200.58056666666667,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-rain-gard",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-gardens",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on gardens",
+    "displayName": "Rain on gardens",
+    "value": 570.0000000000001,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-et-gard",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-gardens",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "garden evapotranspiration",
+    "displayName": "Garden ET",
+    "value": 350.40000000000003,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-perc-gard",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-gardens",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "percolation below garden root zone",
+    "displayName": "Garden percolation",
+    "value": 271.00000000000006,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-rain-slope",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-slopes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on restored slopes",
+    "displayName": "Rain on slopes",
+    "value": 8261.833333333332,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-et-slope",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-slopes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration from restored slopes",
+    "displayName": "Slope ET",
+    "value": 5018.529,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-perc-slope",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-slopes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "percolation below root zone on slopes",
+    "displayName": "Slope percolation",
+    "value": 2115.029333333333,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-rain-pave",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-paving",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on permeable paving",
+    "displayName": "Rain on paving",
+    "value": 855.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-evap-pave",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-paving",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation from paving",
+    "displayName": "Paving evaporation",
+    "value": 128.25,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-perc-pave",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-paving",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "infiltration below paving sub-base",
+    "displayName": "Paving infiltration",
+    "value": 684.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-rain-lag",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on lagoon",
+    "displayName": "Rain on lagoon",
+    "value": 380.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-evap-lag",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "lagoon evaporation",
+    "displayName": "Lagoon evaporation",
+    "value": 292.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-rain-rg",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on rain gardens",
+    "displayName": "Rain on rain gardens",
+    "value": 475.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-et-rg",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "rain garden evapotranspiration",
+    "displayName": "Rain garden ET",
+    "value": 365.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-inf-rg",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "infiltration from rain gardens",
+    "displayName": "Rain garden infiltration",
+    "value": 1820.2311,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-ev-rain-roof",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-roof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on roof",
+    "displayName": "Storm rain on roof",
+    "value": 67.8,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-ev-rain-slope",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-slopes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on slopes and gardens",
+    "displayName": "Storm rain on slopes",
+    "value": 836.6999999999999,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-ev-rain-pave",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-paving",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on paving",
+    "displayName": "Storm rain on paving",
+    "value": 81.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-ev-rain-wet",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on treatment wetland",
+    "displayName": "Storm rain on wetland",
+    "value": 13.5,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-ev-rain-lag",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on lagoon",
+    "displayName": "Storm rain on lagoon",
+    "value": 36.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-ev-rain-rg",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on rain gardens",
+    "displayName": "Storm rain on rain gardens",
+    "value": 45.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-ev-inf-rg",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "storm-event",
+    "quantityName": "infiltration from rain gardens during the storm",
+    "displayName": "Storm infiltration",
+    "value": 24.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-el-heat",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-plant",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "pump and lamp energy dissipated as heat",
+    "displayName": "Pump and UV heat",
+    "value": 2.05154384,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-wa-exc-el-supply",
+    "$sourceId": "bgrc-wa-boundary",
+    "$targetId": "bgrc-wa-panel",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "electricity supplied by the energy system",
+    "displayName": "Supply from energy system",
+    "value": 2.05154384,
+    "unit": "MWh/year"
+   }
+  ]
+ }
+}

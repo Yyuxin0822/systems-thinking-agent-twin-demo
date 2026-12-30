@@ -1,0 +1,855 @@
+{
+ "boundary": {
+  "id": "bgrc-wa-boundary",
+  "spaceExtent": "1.2 ha brownfield extension site of the botanical garden and conservatory campus (building, slopes and landscape inside the property line)",
+  "period": "2030-01-01/2030-12-31 (first operating year, average rainfall 950 mm; includes first-season plant establishment)"
+ },
+ "systemUnits": {
+  "water": {
+   "flowUnit": "m3/year",
+   "stockUnit": "m3",
+   "flowToStockFactor": 1.0,
+   "requested": true,
+   "conserved": true,
+   "note": ""
+  },
+  "storm-event": {
+   "flowUnit": "m3/event",
+   "stockUnit": "m3",
+   "flowToStockFactor": 1.0,
+   "requested": false,
+   "conserved": true,
+   "note": "5-year 24-hour design storm, 90 mm in one day; stocks open empty (live storage) before the storm and close at the end of the 24 h; separate from the annual balance"
+  },
+  "energy": {
+   "flowUnit": "MWh/year",
+   "stockUnit": "MWh",
+   "flowToStockFactor": 1.0,
+   "requested": false,
+   "conserved": true,
+   "note": "supporting dependency: electricity for water-system pumps and UV"
+  }
+ },
+ "assets": {
+  "bgrc-wa-site": {
+   "name": "Brownfield garden research center site (1.2 ha)",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-muni": {
+   "name": "Municipal potable water main (campus service connection)",
+   "role": "InputTwin",
+   "location": "outside boundary"
+  },
+  "bgrc-wa-bldg": {
+   "name": "Education, research and office building (contains fixtures and water plant room)",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-roof": {
+   "name": "Building roof: 414 m2 PV/hard roof and 339 m2 green roof",
+   "role": "InputTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-cistern": {
+   "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-potfix": {
+   "name": "Potable fixtures: taps, kitchenettes, showers, lab sinks, drinking fountains",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-wc": {
+   "name": "Dual-flush toilets and low-flow urinals",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-jan": {
+   "name": "Janitorial sinks and cleaning taps",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-septic": {
+   "name": "Two-chamber primary settling tank, 6 m3",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-wetland": {
+   "name": "Subsurface-flow constructed treatment wetland, 150 m2",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-polish": {
+   "name": "Recirculating sand filter and UV disinfection unit (water plant room)",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-reclaim": {
+   "name": "Reclaimed water tank, 8 m3, with booster pump",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-disp": {
+   "name": "Planted subsurface dispersal bed, 150 m2, under meadow in clean fill",
+   "role": "OutputTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-irr": {
+   "name": "Drip irrigation network and lagoon irrigation pump",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-gardens": {
+   "name": "Demonstration gardens, 600 m2",
+   "role": "OutputTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-slopes": {
+   "name": "Restored slopes: meadow, woodland, shrubland and under-array meadow, 8697 m2",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-paving": {
+   "name": "Permeable paving with open-graded sub-base, 900 m2",
+   "role": "OutputTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-lagoon": {
+   "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-raing": {
+   "name": "Rain gardens / bioretention cells, 500 m2",
+   "role": "OutputTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-panel": {
+   "name": "Site loads panel (from the energy system)",
+   "role": "InputTwin",
+   "location": "inside boundary"
+  },
+  "bgrc-wa-plant": {
+   "name": "Water plant room pumps, UV lamp, lagoon circulator and controls",
+   "role": "ProcessTwin",
+   "location": "inside boundary"
+  }
+ },
+ "stocks": {
+  "bgrc-wa-stk-ev-roof": {
+   "quantityName": "storm water held on roof (green roof substrate, surface wetting)",
+   "displayName": "Roof retention",
+   "opening": 0.0,
+   "closing": 10.346333333333334,
+   "unit": "m3",
+   "twin": "bgrc-wa-roof",
+   "system": "storm-event",
+   "capacity": "25 mm on green roof",
+   "timing": "start and end of the 24 h design storm"
+  },
+  "bgrc-wa-stk-cistern": {
+   "quantityName": "rainwater stored in cistern",
+   "displayName": "Cistern water",
+   "opening": 60.0,
+   "closing": 60.0,
+   "unit": "m3",
+   "twin": "bgrc-wa-cistern",
+   "system": "water",
+   "capacity": "60 m3",
+   "timing": "1 Jan / 31 Dec",
+   "basis": "periodic monthly simulation; range 60-60 m3 at month ends"
+  },
+  "bgrc-wa-stk-septic-water": {
+   "quantityName": "wastewater in settling tank",
+   "displayName": "Tank liquid",
+   "opening": 5.0,
+   "closing": 4.6,
+   "unit": "m3",
+   "twin": "bgrc-wa-septic",
+   "system": "water",
+   "basis": "liquid volume = tank volume - sludge"
+  },
+  "bgrc-wa-stk-septic-sludge": {
+   "quantityName": "settled sludge and scum",
+   "displayName": "Sludge and scum",
+   "opening": 1.0,
+   "closing": 1.4,
+   "unit": "m3",
+   "twin": "bgrc-wa-septic",
+   "system": "water",
+   "basis": "accumulates 0.4 m3/yr; pumped out about every 4 years (see unresolved)",
+   "status": "assumption"
+  },
+  "bgrc-wa-stk-wetland-pore": {
+   "quantityName": "water in wetland gravel bed",
+   "displayName": "Wetland pore water",
+   "opening": 34.2,
+   "closing": 34.2,
+   "unit": "m3",
+   "twin": "bgrc-wa-wetland",
+   "system": "water",
+   "basis": "150 m2 x 0.6 m x porosity 0.38; level held by outlet standpipe"
+  },
+  "bgrc-wa-stk-ev-wet": {
+   "quantityName": "storm water held in wetland freeboard",
+   "displayName": "Wetland freeboard",
+   "opening": 0.0,
+   "closing": 13.5,
+   "unit": "m3",
+   "twin": "bgrc-wa-wetland",
+   "system": "storm-event",
+   "capacity": "15 m3",
+   "timing": "start and end of the 24 h design storm"
+  },
+  "bgrc-wa-stk-reclaim": {
+   "quantityName": "treated water held for toilet flushing",
+   "displayName": "Reclaimed water",
+   "opening": 6.0,
+   "closing": 6.0,
+   "unit": "m3",
+   "twin": "bgrc-wa-reclaim",
+   "system": "water",
+   "capacity": "8 m3",
+   "basis": "operating level held at 75 %; about 11 days of average toilet demand"
+  },
+  "bgrc-wa-stk-ev-slope": {
+   "quantityName": "storm water retained in slope and garden soils",
+   "displayName": "Slope soil retention",
+   "opening": 0.0,
+   "closing": 536.8340090506474,
+   "unit": "m3",
+   "twin": "bgrc-wa-slopes",
+   "system": "storm-event",
+   "capacity": "SCS curve number 74",
+   "timing": "start and end of the 24 h design storm"
+  },
+  "bgrc-wa-stk-ev-pave": {
+   "quantityName": "storm water held in paving sub-base",
+   "displayName": "Sub-base storage",
+   "opening": 0.0,
+   "closing": 81.0,
+   "unit": "m3",
+   "twin": "bgrc-wa-paving",
+   "system": "storm-event",
+   "capacity": "94 m3",
+   "timing": "start and end of the 24 h design storm"
+  },
+  "bgrc-wa-stk-lagoon": {
+   "quantityName": "water in lagoon",
+   "displayName": "Lagoon water",
+   "opening": 400.0,
+   "closing": 400.0,
+   "unit": "m3",
+   "twin": "bgrc-wa-lagoon",
+   "system": "water",
+   "capacity": "400 m3 normal pool + 270 m3 storm storage above it",
+   "timing": "1 Jan / 31 Dec",
+   "basis": "periodic monthly simulation; lowest month end 400 m3"
+  },
+  "bgrc-wa-stk-ev-lag": {
+   "quantityName": "storm water held above lagoon normal pool",
+   "displayName": "Lagoon storm storage",
+   "opening": 0.0,
+   "closing": 270.0,
+   "unit": "m3",
+   "twin": "bgrc-wa-lagoon",
+   "system": "storm-event",
+   "capacity": "270 m3",
+   "timing": "start and end of the 24 h design storm"
+  },
+  "bgrc-wa-stk-ev-rg": {
+   "quantityName": "storm water held in rain garden ponding, soil and gravel",
+   "displayName": "Rain garden storage",
+   "opening": 0.0,
+   "closing": 144.31965761601913,
+   "unit": "m3",
+   "twin": "bgrc-wa-raing",
+   "system": "storm-event",
+   "capacity": "285 m3",
+   "timing": "start and end of the 24 h design storm"
+  }
+ },
+ "flows": {
+  "bgrc-wa-flw-muni-potable": {
+   "quantityName": "municipal potable water",
+   "value": 167.23199999999997,
+   "unit": "m3/year",
+   "source": "bgrc-wa-muni",
+   "target": "bgrc-wa-potfix",
+   "system": "water",
+   "basis": "536 L/day x 312 days",
+   "boundary": "enters site"
+  },
+  "bgrc-wa-flw-grey": {
+   "quantityName": "greywater from taps, showers, kitchenettes and lab sinks",
+   "value": 138.83999999999997,
+   "unit": "m3/year",
+   "source": "bgrc-wa-potfix",
+   "target": "bgrc-wa-septic",
+   "system": "water",
+   "basis": "445 L/day"
+  },
+  "bgrc-wa-flw-reclaim-wc": {
+   "quantityName": "reclaimed water for flushing",
+   "value": 172.78559999999996,
+   "unit": "m3/year",
+   "source": "bgrc-wa-reclaim",
+   "target": "bgrc-wa-wc",
+   "system": "water",
+   "basis": "554 L/day"
+  },
+  "bgrc-wa-flw-black": {
+   "quantityName": "toilet and urinal wastewater",
+   "value": 172.78559999999996,
+   "unit": "m3/year",
+   "source": "bgrc-wa-wc",
+   "target": "bgrc-wa-septic",
+   "system": "water",
+   "basis": "flush water in = wastewater out; urine and faeces volume neglected"
+  },
+  "bgrc-wa-flw-cist-jan": {
+   "quantityName": "rainwater for cleaning",
+   "value": 12.479999999999997,
+   "unit": "m3/year",
+   "source": "bgrc-wa-cistern",
+   "target": "bgrc-wa-jan",
+   "system": "water",
+   "basis": "40 L/day"
+  },
+  "bgrc-wa-flw-jan-ww": {
+   "quantityName": "janitorial wastewater",
+   "value": 12.479999999999997,
+   "unit": "m3/year",
+   "source": "bgrc-wa-jan",
+   "target": "bgrc-wa-septic",
+   "system": "water"
+  },
+  "bgrc-wa-flw-settled": {
+   "quantityName": "settled wastewater",
+   "value": 324.1056,
+   "unit": "m3/year",
+   "source": "bgrc-wa-septic",
+   "target": "bgrc-wa-wetland",
+   "system": "water",
+   "basis": "tank contents are constant in total (sludge displaces liquid), so outflow = inflow"
+  },
+  "bgrc-wa-flw-wet-out": {
+   "quantityName": "wetland effluent",
+   "value": 335.2056,
+   "unit": "m3/year",
+   "source": "bgrc-wa-wetland",
+   "target": "bgrc-wa-polish",
+   "system": "water"
+  },
+  "bgrc-wa-flw-polished": {
+   "quantityName": "filtered and disinfected water",
+   "value": 335.2056,
+   "unit": "m3/year",
+   "source": "bgrc-wa-polish",
+   "target": "bgrc-wa-reclaim",
+   "system": "water",
+   "basis": "no loss in filter; backwash returns upstream (not modelled)"
+  },
+  "bgrc-wa-flw-surplus": {
+   "quantityName": "treated water surplus to flushing",
+   "value": 162.42,
+   "unit": "m3/year",
+   "source": "bgrc-wa-reclaim",
+   "target": "bgrc-wa-disp",
+   "system": "water",
+   "basis": "greywater and rain exceed the closed flushing loop"
+  },
+  "bgrc-wa-flw-harvest": {
+   "quantityName": "roof runoff harvested",
+   "value": 505.6011,
+   "unit": "m3/year",
+   "source": "bgrc-wa-roof",
+   "target": "bgrc-wa-cistern",
+   "system": "water",
+   "basis": "90 % of PV/hard roof rain; 30-70 % of green roof rain by month"
+  },
+  "bgrc-wa-flw-firstflush": {
+   "quantityName": "first-flush diversion",
+   "value": 19.665000000000003,
+   "unit": "m3/year",
+   "source": "bgrc-wa-roof",
+   "target": "bgrc-wa-raing",
+   "system": "water",
+   "basis": "5 % of PV/hard roof rain"
+  },
+  "bgrc-wa-flw-cist-irr": {
+   "quantityName": "rainwater for drip irrigation",
+   "value": 118.58000000000007,
+   "unit": "m3/year",
+   "source": "bgrc-wa-cistern",
+   "target": "bgrc-wa-irr",
+   "system": "water"
+  },
+  "bgrc-wa-flw-cist-over": {
+   "quantityName": "cistern overflow",
+   "value": 374.5411,
+   "unit": "m3/year",
+   "source": "bgrc-wa-cistern",
+   "target": "bgrc-wa-lagoon",
+   "system": "water"
+  },
+  "bgrc-wa-flw-lag-irr": {
+   "quantityName": "lagoon water for first-season establishment watering",
+   "value": 111.0,
+   "unit": "m3/year",
+   "source": "bgrc-wa-lagoon",
+   "target": "bgrc-wa-irr",
+   "system": "water",
+   "basis": "500 woody plants x 15 L/week in dry weeks; planting phased over two seasons",
+   "status": "temporary; ends after establishment"
+  },
+  "bgrc-wa-flw-irr-gard": {
+   "quantityName": "drip irrigation to demonstration gardens",
+   "value": 108.40000000000006,
+   "unit": "m3/year",
+   "source": "bgrc-wa-irr",
+   "target": "bgrc-wa-gardens",
+   "system": "water"
+  },
+  "bgrc-wa-flw-irr-green": {
+   "quantityName": "drought irrigation to green roof",
+   "value": 10.180000000000001,
+   "unit": "m3/year",
+   "source": "bgrc-wa-irr",
+   "target": "bgrc-wa-roof",
+   "system": "water"
+  },
+  "bgrc-wa-flw-irr-est": {
+   "quantityName": "establishment watering of new woodland and shrub plantings",
+   "value": 111.0,
+   "unit": "m3/year",
+   "source": "bgrc-wa-irr",
+   "target": "bgrc-wa-slopes",
+   "system": "water"
+  },
+  "bgrc-wa-flw-gard-run": {
+   "quantityName": "garden runoff",
+   "value": 57.0,
+   "unit": "m3/year",
+   "source": "bgrc-wa-gardens",
+   "target": "bgrc-wa-raing",
+   "system": "water"
+  },
+  "bgrc-wa-flw-slope-run": {
+   "quantityName": "slope runoff collected by swales",
+   "value": 1239.2749999999999,
+   "unit": "m3/year",
+   "source": "bgrc-wa-slopes",
+   "target": "bgrc-wa-lagoon",
+   "system": "water",
+   "basis": "annual runoff coefficient 0.15"
+  },
+  "bgrc-wa-flw-pave-over": {
+   "quantityName": "paving overflow",
+   "value": 42.75,
+   "unit": "m3/year",
+   "source": "bgrc-wa-paving",
+   "target": "bgrc-wa-raing",
+   "system": "water"
+  },
+  "bgrc-wa-flw-lag-over": {
+   "quantityName": "lagoon overflow above normal pool",
+   "value": 1590.8161,
+   "unit": "m3/year",
+   "source": "bgrc-wa-lagoon",
+   "target": "bgrc-wa-raing",
+   "system": "water"
+  },
+  "bgrc-wa-flw-ev-roof-cist": {
+   "quantityName": "storm roof runoff",
+   "value": 57.45366666666666,
+   "unit": "m3/event",
+   "source": "bgrc-wa-roof",
+   "target": "bgrc-wa-cistern",
+   "system": "storm-event"
+  },
+  "bgrc-wa-flw-ev-cist-lag": {
+   "quantityName": "storm overflow of a full cistern",
+   "value": 57.45366666666666,
+   "unit": "m3/event",
+   "source": "bgrc-wa-cistern",
+   "target": "bgrc-wa-lagoon",
+   "system": "storm-event",
+   "basis": "cistern assumed full before the storm"
+  },
+  "bgrc-wa-flw-ev-slope-lag": {
+   "quantityName": "storm runoff from slopes and gardens",
+   "value": 299.86599094935247,
+   "unit": "m3/event",
+   "source": "bgrc-wa-slopes",
+   "target": "bgrc-wa-lagoon",
+   "system": "storm-event",
+   "basis": "SCS curve number 74; garden terraces lumped with slopes for the event"
+  },
+  "bgrc-wa-flw-ev-lag-rg": {
+   "quantityName": "storm overflow from lagoon to rain gardens",
+   "value": 123.31965761601913,
+   "unit": "m3/event",
+   "source": "bgrc-wa-lagoon",
+   "target": "bgrc-wa-raing",
+   "system": "storm-event"
+  },
+  "bgrc-wa-flw-el-water": {
+   "quantityName": "electricity for water-system pumps, UV and controls",
+   "value": 2.05154384,
+   "unit": "MWh/year",
+   "source": "bgrc-wa-panel",
+   "target": "bgrc-wa-plant",
+   "system": "energy",
+   "basis": "rainwater_booster 0.05; reclaimed_booster 0.07; sand_filter_recirculation 0.32; uv 0.35; lagoon_circulation 1.00; irrigation_pump 0.06; controls 0.20"
+  }
+ },
+ "boundaryExchanges": {
+  "bgrc-wa-exc-drunk": {
+   "quantityName": "drinking water consumed by people",
+   "direction": "outflow",
+   "value": 28.392,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-potfix",
+   "system": "water",
+   "basis": "leaves with people; the part returned via toilets is not counted twice"
+  },
+  "bgrc-wa-exc-rain-wet": {
+   "quantityName": "rain on treatment wetland",
+   "direction": "inflow",
+   "value": 142.50000000000003,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-wetland",
+   "system": "water"
+  },
+  "bgrc-wa-exc-et-wet": {
+   "quantityName": "evapotranspiration from treatment wetland",
+   "direction": "outflow",
+   "value": 131.4,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-wetland",
+   "system": "water",
+   "basis": "1.2 x reference ET"
+  },
+  "bgrc-wa-exc-disp-inf": {
+   "quantityName": "infiltration and plant uptake from dispersal bed",
+   "direction": "outflow",
+   "value": 162.42,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-disp",
+   "system": "water"
+  },
+  "bgrc-wa-exc-rain-roof": {
+   "quantityName": "rain on roof",
+   "direction": "inflow",
+   "value": 715.6666666666667,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-roof",
+   "system": "water"
+  },
+  "bgrc-wa-exc-et-roof": {
+   "quantityName": "evaporation from roof and green roof evapotranspiration",
+   "direction": "outflow",
+   "value": 200.58056666666667,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-roof",
+   "system": "water"
+  },
+  "bgrc-wa-exc-rain-gard": {
+   "quantityName": "rain on gardens",
+   "direction": "inflow",
+   "value": 570.0000000000001,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-gardens",
+   "system": "water"
+  },
+  "bgrc-wa-exc-et-gard": {
+   "quantityName": "garden evapotranspiration",
+   "direction": "outflow",
+   "value": 350.40000000000003,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-gardens",
+   "system": "water"
+  },
+  "bgrc-wa-exc-perc-gard": {
+   "quantityName": "percolation below garden root zone",
+   "direction": "outflow",
+   "value": 271.00000000000006,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-gardens",
+   "system": "water"
+  },
+  "bgrc-wa-exc-rain-slope": {
+   "quantityName": "rain on restored slopes",
+   "direction": "inflow",
+   "value": 8261.833333333332,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-slopes",
+   "system": "water"
+  },
+  "bgrc-wa-exc-et-slope": {
+   "quantityName": "evapotranspiration from restored slopes",
+   "direction": "outflow",
+   "value": 5018.529,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-slopes",
+   "system": "water",
+   "basis": "0.9 x reference ET, limited by available water"
+  },
+  "bgrc-wa-exc-perc-slope": {
+   "quantityName": "percolation below root zone on slopes",
+   "direction": "outflow",
+   "value": 2115.029333333333,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-slopes",
+   "system": "water",
+   "status": "soil-moisture carry-over between months not modelled"
+  },
+  "bgrc-wa-exc-rain-pave": {
+   "quantityName": "rain on permeable paving",
+   "direction": "inflow",
+   "value": 855.0,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-paving",
+   "system": "water"
+  },
+  "bgrc-wa-exc-evap-pave": {
+   "quantityName": "evaporation from paving",
+   "direction": "outflow",
+   "value": 128.25,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-paving",
+   "system": "water"
+  },
+  "bgrc-wa-exc-perc-pave": {
+   "quantityName": "infiltration below paving sub-base",
+   "direction": "outflow",
+   "value": 684.0,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-paving",
+   "system": "water"
+  },
+  "bgrc-wa-exc-rain-lag": {
+   "quantityName": "rain on lagoon",
+   "direction": "inflow",
+   "value": 380.0,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-lagoon",
+   "system": "water"
+  },
+  "bgrc-wa-exc-evap-lag": {
+   "quantityName": "lagoon evaporation",
+   "direction": "outflow",
+   "value": 292.0,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-lagoon",
+   "system": "water",
+   "basis": "reference ET x surface area"
+  },
+  "bgrc-wa-exc-rain-rg": {
+   "quantityName": "rain on rain gardens",
+   "direction": "inflow",
+   "value": 475.0,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-raing",
+   "system": "water"
+  },
+  "bgrc-wa-exc-et-rg": {
+   "quantityName": "rain garden evapotranspiration",
+   "direction": "outflow",
+   "value": 365.0,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-raing",
+   "system": "water"
+  },
+  "bgrc-wa-exc-inf-rg": {
+   "quantityName": "infiltration from rain gardens",
+   "direction": "outflow",
+   "value": 1820.2311,
+   "unit": "m3/year",
+   "asset": "bgrc-wa-raing",
+   "system": "water",
+   "status": "depends on field infiltration rate and clean subsoil"
+  },
+  "bgrc-wa-exc-ev-rain-roof": {
+   "quantityName": "design-storm rain on roof",
+   "direction": "inflow",
+   "value": 67.8,
+   "unit": "m3/event",
+   "asset": "bgrc-wa-roof",
+   "system": "storm-event"
+  },
+  "bgrc-wa-exc-ev-rain-slope": {
+   "quantityName": "design-storm rain on slopes and gardens",
+   "direction": "inflow",
+   "value": 836.6999999999999,
+   "unit": "m3/event",
+   "asset": "bgrc-wa-slopes",
+   "system": "storm-event"
+  },
+  "bgrc-wa-exc-ev-rain-pave": {
+   "quantityName": "design-storm rain on paving",
+   "direction": "inflow",
+   "value": 81.0,
+   "unit": "m3/event",
+   "asset": "bgrc-wa-paving",
+   "system": "storm-event"
+  },
+  "bgrc-wa-exc-ev-rain-wet": {
+   "quantityName": "design-storm rain on treatment wetland",
+   "direction": "inflow",
+   "value": 13.5,
+   "unit": "m3/event",
+   "asset": "bgrc-wa-wetland",
+   "system": "storm-event"
+  },
+  "bgrc-wa-exc-ev-rain-lag": {
+   "quantityName": "design-storm rain on lagoon",
+   "direction": "inflow",
+   "value": 36.0,
+   "unit": "m3/event",
+   "asset": "bgrc-wa-lagoon",
+   "system": "storm-event"
+  },
+  "bgrc-wa-exc-ev-rain-rg": {
+   "quantityName": "design-storm rain on rain gardens",
+   "direction": "inflow",
+   "value": 45.0,
+   "unit": "m3/event",
+   "asset": "bgrc-wa-raing",
+   "system": "storm-event"
+  },
+  "bgrc-wa-exc-ev-inf-rg": {
+   "quantityName": "infiltration from rain gardens during the storm",
+   "direction": "outflow",
+   "value": 24.0,
+   "unit": "m3/event",
+   "asset": "bgrc-wa-raing",
+   "system": "storm-event",
+   "basis": "2 mm/h x 24 h"
+  },
+  "bgrc-wa-exc-el-heat": {
+   "quantityName": "pump and lamp energy dissipated as heat",
+   "direction": "outflow",
+   "value": 2.05154384,
+   "unit": "MWh/year",
+   "asset": "bgrc-wa-plant",
+   "system": "energy"
+  },
+  "bgrc-wa-exc-el-supply": {
+   "quantityName": "electricity supplied by the energy system",
+   "direction": "inflow",
+   "value": 2.05154384,
+   "unit": "MWh/year",
+   "asset": "bgrc-wa-panel",
+   "system": "energy",
+   "basis": "the energy system is outside this model; its supply appears as a boundary inflow"
+  }
+ },
+ "unresolved": [
+  {
+   "id": "bgrc-wa-unr-offsite-large-storms",
+   "asset": "bgrc-wa-raing",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "overflow to the city storm sewer in storms larger than the design storm",
+   "unit": "m3/year",
+   "reason": "needs continuous simulation with a long local rainfall record; the modelled average year has no off-site discharge",
+   "affectedCheck": "annual boundary water balance in wet years"
+  },
+  {
+   "id": "bgrc-wa-unr-sludge-haul",
+   "asset": "bgrc-wa-septic",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "sludge pumped out and hauled to the municipal septage facility",
+   "unit": "m3 about every 4 years",
+   "reason": "outside the one-year period; this is the one part of sanitary treatment that leaves the site",
+   "affectedCheck": "100 % on-site treatment (solids)"
+  },
+  {
+   "id": "bgrc-wa-unr-infiltration-rate",
+   "asset": "bgrc-wa-raing",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "field infiltration rate and permitted infiltration zones on the brownfield",
+   "unit": "mm/h",
+   "reason": "no geotechnical or contamination data; 2 mm/h assumed, infiltration only in clean or capped zones",
+   "affectedCheck": "storm recovery time; annual infiltration"
+  },
+  {
+   "id": "bgrc-wa-unr-backwash",
+   "asset": "bgrc-wa-polish",
+   "direction": "outflow",
+   "system": "water",
+   "quantity": "sand filter backwash returned to the settling tank",
+   "unit": "m3/year",
+   "reason": "internal recycle, small; not sized",
+   "affectedCheck": "none (internal loop)"
+  },
+  {
+   "id": "bgrc-wa-unr-peak-flow",
+   "asset": "bgrc-wa-lagoon",
+   "direction": "outflow",
+   "system": "storm-event",
+   "quantity": "peak discharge rate during the storm",
+   "unit": "m3/s",
+   "reason": "volume control only was modelled; no hydrograph routing",
+   "affectedCheck": "storm peak-rate control"
+  }
+ ],
+ "designBasis": {
+  "given": [
+   "all irrigation, toilet flushing and janitorial water without municipal supply",
+   "municipal water allowed for potable uses",
+   "treat 100 % of greywater and sanitary water on site, up to 1.57 m3/day, and reuse it for toilet flushing",
+   "manage the 5-year, 24-hour storm on site",
+   "2,260 m2 building, 1.2 ha brownfield site, steep slopes, humid continental climate"
+  ],
+  "kpi": {
+   "non-potable municipal share": "0 % of irrigation + flushing + cleaning water, every month, average and dry year",
+   "treatment": "peak-day grey + sanitary flow <= 1.57 m3/day and all of it enters the on-site train; flushing supplied from treated water",
+   "storm": "zero off-site discharge volume for the 90 mm, 24-hour storm with cistern full and lagoon at normal pool"
+  },
+  "assumptions": [
+   "950 mm/yr rainfall and monthly reference ET in sitedata.py are representative, not local records",
+   "5-year 24-hour depth 90 mm is assumed",
+   "50 staff and 80 visitors per day, 312 operating days",
+   "restored soils behave as hydrologic soil group C; subsoil exfiltration 2 mm/h",
+   "infiltration is allowed where fill is clean or capped; otherwise cells are lined and the storm KPI must be re-checked"
+  ]
+ },
+ "capacities": {
+  "cistern": "60 m3",
+  "reclaimed tank": "8 m3",
+  "settling tank": "6 m3",
+  "treatment wetland": "150 m2, 1.57 m3/day",
+  "lagoon": "400 m3 pool + 270 m3 storm storage",
+  "rain gardens": "500 m2, 285 m3",
+  "paving sub-base": "94 m3",
+  "dispersal bed": "150 m2"
+ },
+ "schemaLimitations": [
+  "The boundary has one period. The design-storm quantities belong to a 24-hour event, so they are carried under their own system name 'storm-event' with unit m3/event and their timing is stated here.",
+  "A twin has one 'system' value; stocks of the storm-event system sit on water-system twins and are identified by stock ID in this ledger.",
+  "Monthly traces (cistern and lagoon levels) cannot be held in the stock map; they are in results.json."
+ ],
+ "dependencies": {
+  "energy system": "2.1 MWh/yr electricity from the site loads panel (6 MWh/yr was reserved)",
+  "municipal": "potable supply; septage haul about every 4 years; emergency overflow to the storm sewer for storms beyond the design storm"
+ },
+ "landAllocation_m2": {
+  "building footprint": 753.3333333333334,
+  "solar slope array (meadow beneath)": 350.0,
+  "permeable paving, paths and terraces": 900.0,
+  "lagoon (open water and emergent shelf)": 400.0,
+  "rain gardens / bioretention": 500.0,
+  "constructed treatment wetland": 150.0,
+  "demonstration gardens (irrigated)": 600.0,
+  "native meadow on slopes": 3500.0,
+  "oak-hickory woodland on steep slopes": 3600.0,
+  "shrubland and woodland edge": 1246.666666666666
+ }
+}
