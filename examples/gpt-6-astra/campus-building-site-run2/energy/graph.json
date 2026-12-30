@@ -1,0 +1,1109 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "cbsr2e_site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus building and site physical assembly",
+        "displayName": "Campus site",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_building",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus occupied building fabric and conditioned-space assembly",
+        "displayName": "Campus building",
+        "system": "energy",
+        "stock": {
+          "cbsr2e_s_fabric_heat": {
+            "quantityName": "Effective building fabric thermal energy above 20 degrees C",
+            "displayName": "Fabric stored heat",
+            "opening": 0.68,
+            "closing": 0.68,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2e_roof_pv",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Rooftop photovoltaic module assembly",
+        "displayName": "Roof PV",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_canopy_pv",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Photovoltaic shade-canopy module and support assembly",
+        "displayName": "Canopy PV",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_inverters",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Photovoltaic inverters and DC collection assembly",
+        "displayName": "PV inverters",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_switchboard",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Site main switchboard, revenue meter and distribution feeders",
+        "displayName": "Main switchboard",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_hvac",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Reversible heat pump and air-side cooling/heating plant assembly",
+        "displayName": "Heat pump HVAC",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_fans",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Dedicated outdoor-air and ventilation fan assembly",
+        "displayName": "Ventilation fans",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_lighting",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Efficient luminaires and occupancy/daylight control assembly",
+        "displayName": "Lighting",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_plugs",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Campus teaching, office and plug-equipment assembly",
+        "displayName": "Campus equipment",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_controls",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Building management, monitoring and network equipment assembly",
+        "displayName": "Controls and network",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_site_services",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "External site lighting, circulation pumps and service equipment",
+        "displayName": "Site services",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_dhw_hp",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Outdoor domestic-hot-water heat pump assembly",
+        "displayName": "Hot-water heat pump",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_hot_water",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Insulated hot-water tank, distribution and draw-off assembly",
+        "displayName": "Hot-water assembly",
+        "system": "energy",
+        "stock": {
+          "cbsr2e_s_tank_heat": {
+            "quantityName": "Sensible thermal energy in tank water above 20 degrees C",
+            "displayName": "Tank stored heat",
+            "opening": 0.0930222222,
+            "closing": 0.0930222222,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2e_utility",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Existing public electricity distribution network connection",
+        "displayName": "Utility network",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2e_boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "5000 m2 campus site, including 3400 m2 building, rooftop and canopy PV, utility meter and all on-site energy assets.",
+        "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+        "isEnvironment": true,
+        "stockIds": {
+          "cbsr2e_s_tank_heat": true,
+          "cbsr2e_s_fabric_heat": true
+        },
+        "flowIds": {
+          "cbsr2e_f_roof_dc": true,
+          "cbsr2e_f_canopy_dc": true,
+          "cbsr2e_f_pv_ac": true,
+          "cbsr2e_f_grid_import": true,
+          "cbsr2e_f_grid_export": true,
+          "cbsr2e_f_cooling_electricity": true,
+          "cbsr2e_f_heating_electricity": true,
+          "cbsr2e_f_fans_electricity": true,
+          "cbsr2e_f_lighting_electricity": true,
+          "cbsr2e_f_plugs_electricity": true,
+          "cbsr2e_f_controls_electricity": true,
+          "cbsr2e_f_site_services_electricity": true,
+          "cbsr2e_f_dhw_hp_electricity": true,
+          "cbsr2e_f_fans_heat": true,
+          "cbsr2e_f_lighting_heat": true,
+          "cbsr2e_f_plugs_heat": true,
+          "cbsr2e_f_controls_heat": true,
+          "cbsr2e_f_cooling_heat": true,
+          "cbsr2e_f_heating_heat": true,
+          "cbsr2e_f_dhw_heat": true
+        },
+        "boundarySystemDefinition": {
+          "energy": {
+            "flowUnit": "MWh/year",
+            "stockUnit": "MWh",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "cbsr2e_r_roof_dc",
+        "$sourceId": "cbsr2e_roof_pv",
+        "$targetId": "cbsr2e_inverters",
+        "$relationshipName": "flowsTo",
+        "name": "Roof photovoltaic DC electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_roof_dc": {
+            "quantityName": "Roof photovoltaic DC electricity",
+            "displayName": "Roof DC",
+            "value": 224.46,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_x_roof_sun",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_roof_pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Roof module incident solar energy",
+        "displayName": "Roof sunlight",
+        "value": 1305.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_x_roof_release",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_roof_pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Roof non-electric solar energy release",
+        "displayName": "Roof solar release",
+        "value": 1080.54,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_r_canopy_dc",
+        "$sourceId": "cbsr2e_canopy_pv",
+        "$targetId": "cbsr2e_inverters",
+        "$relationshipName": "flowsTo",
+        "name": "Canopy photovoltaic DC electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_canopy_dc": {
+            "quantityName": "Canopy photovoltaic DC electricity",
+            "displayName": "Canopy DC",
+            "value": 149.64,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_x_canopy_sun",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_canopy_pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Canopy module incident solar energy",
+        "displayName": "Canopy sunlight",
+        "value": 870.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_x_canopy_release",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_canopy_pv",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Canopy non-electric solar energy release",
+        "displayName": "Canopy solar release",
+        "value": 720.36,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_r_pv_ac",
+        "$sourceId": "cbsr2e_inverters",
+        "$targetId": "cbsr2e_switchboard",
+        "$relationshipName": "flowsTo",
+        "name": "Net photovoltaic AC electricity generation",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_pv_ac": {
+            "quantityName": "Net photovoltaic AC electricity generation",
+            "displayName": "PV AC generation",
+            "value": 362.877,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_x_inverter_heat",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_inverters",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Inverter conversion heat release",
+        "displayName": "Inverter heat",
+        "value": 11.223,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_r_grid_import",
+        "$sourceId": "cbsr2e_utility",
+        "$targetId": "cbsr2e_switchboard",
+        "$relationshipName": "flowsTo",
+        "name": "Imported utility electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_grid_import": {
+            "quantityName": "Imported utility electricity",
+            "displayName": "Grid import",
+            "value": 77.55,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_grid_export",
+        "$sourceId": "cbsr2e_switchboard",
+        "$targetId": "cbsr2e_utility",
+        "$relationshipName": "flowsTo",
+        "name": "Exported photovoltaic electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_grid_export": {
+            "quantityName": "Exported photovoltaic electricity",
+            "displayName": "Grid export",
+            "value": 182.877,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_cooling_electricity",
+        "$sourceId": "cbsr2e_switchboard",
+        "$targetId": "cbsr2e_hvac",
+        "$relationshipName": "flowsTo",
+        "name": "Cooling compressor electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_cooling_electricity": {
+            "quantityName": "Cooling compressor electricity",
+            "displayName": "Cooling electricity",
+            "value": 68.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_heating_electricity",
+        "$sourceId": "cbsr2e_switchboard",
+        "$targetId": "cbsr2e_hvac",
+        "$relationshipName": "flowsTo",
+        "name": "Heating compressor electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_heating_electricity": {
+            "quantityName": "Heating compressor electricity",
+            "displayName": "Heating electricity",
+            "value": 10.2,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_fans_electricity",
+        "$sourceId": "cbsr2e_switchboard",
+        "$targetId": "cbsr2e_fans",
+        "$relationshipName": "flowsTo",
+        "name": "Fan electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_fans_electricity": {
+            "quantityName": "Fan electricity",
+            "displayName": "Fan electricity",
+            "value": 30.6,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_lighting_electricity",
+        "$sourceId": "cbsr2e_switchboard",
+        "$targetId": "cbsr2e_lighting",
+        "$relationshipName": "flowsTo",
+        "name": "Lighting electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_lighting_electricity": {
+            "quantityName": "Lighting electricity",
+            "displayName": "Lighting electricity",
+            "value": 27.2,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_plugs_electricity",
+        "$sourceId": "cbsr2e_switchboard",
+        "$targetId": "cbsr2e_plugs",
+        "$relationshipName": "flowsTo",
+        "name": "Equipment electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_plugs_electricity": {
+            "quantityName": "Equipment electricity",
+            "displayName": "Equipment electricity",
+            "value": 81.6,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_controls_electricity",
+        "$sourceId": "cbsr2e_switchboard",
+        "$targetId": "cbsr2e_controls",
+        "$relationshipName": "flowsTo",
+        "name": "Control electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_controls_electricity": {
+            "quantityName": "Control electricity",
+            "displayName": "Control electricity",
+            "value": 6.8,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_site_services_electricity",
+        "$sourceId": "cbsr2e_switchboard",
+        "$targetId": "cbsr2e_site_services",
+        "$relationshipName": "flowsTo",
+        "name": "Site electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_site_services_electricity": {
+            "quantityName": "Site electricity",
+            "displayName": "Site electricity",
+            "value": 20.4,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_dhw_hp_electricity",
+        "$sourceId": "cbsr2e_switchboard",
+        "$targetId": "cbsr2e_dhw_hp",
+        "$relationshipName": "flowsTo",
+        "name": "Hot-water electricity",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_dhw_hp_electricity": {
+            "quantityName": "Hot-water electricity",
+            "displayName": "Hot-water electricity",
+            "value": 10.2,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_x_wire_heat",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_switchboard",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Electrical distribution heat release",
+        "displayName": "Wiring heat",
+        "value": 2.55,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_r_fans_heat",
+        "$sourceId": "cbsr2e_fans",
+        "$targetId": "cbsr2e_building",
+        "$relationshipName": "flowsTo",
+        "name": "Fan internal heat",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_fans_heat": {
+            "quantityName": "Fan internal heat",
+            "displayName": "Fan internal heat",
+            "value": 30.6,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_lighting_heat",
+        "$sourceId": "cbsr2e_lighting",
+        "$targetId": "cbsr2e_building",
+        "$relationshipName": "flowsTo",
+        "name": "Lighting internal heat",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_lighting_heat": {
+            "quantityName": "Lighting internal heat",
+            "displayName": "Lighting internal heat",
+            "value": 27.2,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_plugs_heat",
+        "$sourceId": "cbsr2e_plugs",
+        "$targetId": "cbsr2e_building",
+        "$relationshipName": "flowsTo",
+        "name": "Equipment internal heat",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_plugs_heat": {
+            "quantityName": "Equipment internal heat",
+            "displayName": "Equipment internal heat",
+            "value": 81.6,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_controls_heat",
+        "$sourceId": "cbsr2e_controls",
+        "$targetId": "cbsr2e_building",
+        "$relationshipName": "flowsTo",
+        "name": "Control internal heat",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_controls_heat": {
+            "quantityName": "Control internal heat",
+            "displayName": "Control internal heat",
+            "value": 6.8,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_cooling_heat",
+        "$sourceId": "cbsr2e_building",
+        "$targetId": "cbsr2e_hvac",
+        "$relationshipName": "flowsTo",
+        "name": "Heat extracted by space cooling including latent load",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_cooling_heat": {
+            "quantityName": "Heat extracted by space cooling including latent load",
+            "displayName": "Cooling extraction",
+            "value": 272.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_r_heating_heat",
+        "$sourceId": "cbsr2e_hvac",
+        "$targetId": "cbsr2e_building",
+        "$relationshipName": "flowsTo",
+        "name": "Useful space heating delivery",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_heating_heat": {
+            "quantityName": "Useful space heating delivery",
+            "displayName": "Space heat",
+            "value": 30.6,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_x_cooling_reject",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_hvac",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Outdoor heat rejection during cooling",
+        "displayName": "Cooling rejection",
+        "value": 340.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_x_heating_ambient",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_hvac",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Outdoor heat absorbed during space heating",
+        "displayName": "Ambient heating input",
+        "value": 20.4,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_x_building_gain",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_building",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Net envelope and ventilation gain in cooling season",
+        "displayName": "Cooling-season gain",
+        "value": 147.73,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_x_building_loss",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_building",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Net envelope and ventilation loss in heating season",
+        "displayName": "Heating-season loss",
+        "value": 52.53,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_x_site_release",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_site_services",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Final outdoor site service energy dissipation",
+        "displayName": "Site service release",
+        "value": 20.4,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_x_dhw_ambient",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_dhw_hp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Ambient heat absorbed for hot water",
+        "displayName": "Hot-water ambient input",
+        "value": 18.36,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_r_dhw_heat",
+        "$sourceId": "cbsr2e_dhw_hp",
+        "$targetId": "cbsr2e_hot_water",
+        "$relationshipName": "flowsTo",
+        "name": "Heat delivered to domestic hot water",
+        "system": "energy",
+        "flow": {
+          "cbsr2e_f_dhw_heat": {
+            "quantityName": "Heat delivered to domestic hot water",
+            "displayName": "Hot-water heat",
+            "value": 28.56,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2e_x_tank_loss",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_hot_water",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Hot-water assembly standing heat loss",
+        "displayName": "Tank heat loss",
+        "value": 1.8,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_x_draw_heat",
+        "$sourceId": "cbsr2e_boundary",
+        "$targetId": "cbsr2e_hot_water",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Hot-water draw-off energy released after use",
+        "displayName": "Draw-off heat",
+        "value": 26.76,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_building",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_building",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_roof_pv",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_roof_pv",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_canopy_pv",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_canopy_pv",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_inverters",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_inverters",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_switchboard",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_switchboard",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_hvac",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_hvac",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_fans",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_fans",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_lighting",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_lighting",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_plugs",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_plugs",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_controls",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_controls",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_site_services",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_site_services",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_dhw_hp",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_dhw_hp",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_contains_hot_water",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_hot_water",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2e_bounded_by",
+        "$sourceId": "cbsr2e_site",
+        "$targetId": "cbsr2e_boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}

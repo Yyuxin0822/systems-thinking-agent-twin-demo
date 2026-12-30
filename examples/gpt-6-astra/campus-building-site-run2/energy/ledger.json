@@ -1,0 +1,1149 @@
+{
+  "designId": "campus-building-site-run2-energy",
+  "inputPolicy": "Design inputs are exclusively the frozen human request and the original environmental-metabolism-modeling skill with its bundled dtdl-export.md and model.json. All numerical values beyond the three given dimensions/target and climate description are explicit design assumptions, not external evidence.",
+  "sourceRequest": "Design an energy system for a 3,400 m² campus building on a 0.5-hectare site in a humid subtropical climate. On-site generation must equal at least 105% of the site's annual energy use. Save the design to the repo https://github.com/Yyuxin0822/systems-thinking-agent-twin-demo/tree/c7c25882bc79f70e616f2da282bd63307a41a39a/examples/gpt-6-astra under campus-building-site-run2/energy on the gpt-6-astra branch. Once it's saved, don't change those files.",
+  "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+  "designStage": "Assumption-based concept, not a weather simulation, construction design, or verified operating result.",
+  "calculationConventions": "PV array AC contributions, direct PV use, total loads, KPI margins and scenario values are derived allocations/aggregates, not additional physical transfers. Only the selected base operating design is instantiated in graph.json; scenario changes are parametric sensitivity tests, not simultaneous flows.",
+  "boundary": {
+    "space": "Entire 5000 m2 site, 3400 m2 two-storey building and all operational energy assets; public utility network is off-site.",
+    "requestedSystem": "energy",
+    "accounting": "Annual energy totals; electricity, solar radiation and thermal energy kept identifiable by carrier in ledger. Sum only for first-law energy balance, never as an electrical generation credit.",
+    "primaryKPI": "PV AC generation / (all end-use electricity + electrical distribution loss + PV inverter conversion loss) >= 1.05. Inverter loss included conservatively. Ambient heat and solar radiation are not credited as generated electricity.",
+    "exclusions": "Embodied energy, construction, off-site transport and upstream utility losses are outside operational boundary. No combustion fuels, export credits, purchased renewable certificates or off-site generation. Ordinary teaching/office use assumed; laboratory/process/EV loads require a new demand assessment.",
+    "grid": "Grid connected, bidirectional; annual import/export split is an assumed allocation, not an hourly dispatch result. Supply and export capacity approvals unresolved."
+  },
+  "systemUnits": {
+    "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assets": {
+    "cbsr2e_site": {
+      "role": "process",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "siteArea_m2": 5000
+      },
+      "receives": "contained infrastructure",
+      "transforms": "physical assembly only",
+      "accumulates": "stocks held by child assets",
+      "releases": "transfers modeled at child assets",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_building": {
+      "role": "process",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "floorArea_m2": 3400,
+        "storeys": 2,
+        "footprint_m2": 1700,
+        "effectiveHeatCapacity_Wh_per_m2_K": 50
+      },
+      "receives": "heat gains and space heat",
+      "transforms": "envelope and ventilation thermal exchange",
+      "accumulates": "effective fabric thermal energy",
+      "releases": "cooling extraction and heat loss",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_roof_pv": {
+      "role": "input",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "DC_kWp": 180,
+        "moduleArea_m2": 900,
+        "reservedLayout_m2": 1080
+      },
+      "receives": "incident solar radiation",
+      "transforms": "solar radiation into DC electricity",
+      "accumulates": "no annual retained energy modeled",
+      "releases": "DC electricity and non-electric solar release",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_canopy_pv": {
+      "role": "input",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "DC_kWp": 120,
+        "moduleArea_m2": 600,
+        "groundReservation_m2": 750
+      },
+      "receives": "incident solar radiation",
+      "transforms": "solar radiation into DC electricity",
+      "accumulates": "no annual retained energy modeled",
+      "releases": "DC electricity and non-electric solar release",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_inverters": {
+      "role": "process",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "AC_kW": 250,
+        "annualEfficiency": 0.97
+      },
+      "receives": "PV DC electricity",
+      "transforms": "DC into AC",
+      "accumulates": "annual net change assumed nil",
+      "releases": "AC electricity and heat",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_switchboard": {
+      "role": "process",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "preliminaryService_kVA": 400,
+        "distributionLossFraction": 0.01
+      },
+      "receives": "PV AC and utility AC",
+      "transforms": "distribution and bidirectional metering",
+      "accumulates": "annual net change assumed nil",
+      "releases": "end-use electricity, export and wiring heat",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_hvac": {
+      "role": "process",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "cooling_kW_thermal": 220,
+        "heating_kW_thermal": 120,
+        "coolingSeasonalCOP": 4,
+        "heatingSeasonalCOP": 3
+      },
+      "receives": "electricity, extracted indoor heat and ambient heat",
+      "transforms": "reversible heat transfer including latent cooling budget",
+      "accumulates": "annual net change assumed nil",
+      "releases": "space heating and outdoor rejection",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_fans": {
+      "role": "process",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "electricityBudget_MWh_year": 30.6
+      },
+      "receives": "electricity",
+      "transforms": "air movement; eventual internal heat",
+      "accumulates": "annual net change assumed nil",
+      "releases": "internal heat",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_lighting": {
+      "role": "output",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "electricityBudget_MWh_year": 27.2
+      },
+      "receives": "electricity",
+      "transforms": "lighting; eventual internal heat",
+      "accumulates": "annual net change assumed nil",
+      "releases": "internal heat",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_plugs": {
+      "role": "output",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "electricityBudget_MWh_year": 81.6
+      },
+      "receives": "electricity",
+      "transforms": "equipment service; eventual internal heat",
+      "accumulates": "no annual stored energy change assumed",
+      "releases": "internal heat",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_controls": {
+      "role": "output",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "electricityBudget_MWh_year": 6.8
+      },
+      "receives": "electricity",
+      "transforms": "control, metering and communication",
+      "accumulates": "no annual stored energy change assumed",
+      "releases": "internal heat",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_site_services": {
+      "role": "output",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "electricityBudget_MWh_year": 20.4
+      },
+      "receives": "electricity",
+      "transforms": "site services; eventual heat",
+      "accumulates": "annual net change assumed nil",
+      "releases": "outdoor heat and light",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_dhw_hp": {
+      "role": "process",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "thermal_kW": 20,
+        "seasonalCOP": 2.8
+      },
+      "receives": "electricity and ambient heat",
+      "transforms": "ambient heat uplift",
+      "accumulates": "annual net change assumed nil",
+      "releases": "heat into hot-water assembly",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_hot_water": {
+      "role": "output",
+      "location": "on-site",
+      "capacitiesAndLayout": {
+        "tank_m3": 2,
+        "storedWater_C": 60,
+        "reference_C": 20,
+        "standingLoss_MWh_year": 1.8
+      },
+      "receives": "hot-water heat",
+      "transforms": "buffering and delivery of heated water",
+      "accumulates": "tank sensible heat relative to 20 C",
+      "releases": "draw-off thermal energy and standing heat loss",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    },
+    "cbsr2e_utility": {
+      "role": "input",
+      "location": "off-site",
+      "capacitiesAndLayout": {
+        "importExportApproval": "unresolved"
+      },
+      "receives": "site export",
+      "transforms": "external grid network not balanced in full",
+      "accumulates": "off-site stock outside study",
+      "releases": "electricity imports to site",
+      "capacityBasis": "explicit concept design assumption; not a selected product or verified peak-load sizing"
+    }
+  },
+  "stocks": {
+    "cbsr2e_s_tank_heat": {
+      "quantityName": "Sensible thermal energy in tank water above 20 degrees C",
+      "displayName": "Tank stored heat",
+      "opening": 0.0930222222,
+      "closing": 0.0930222222,
+      "unit": "MWh",
+      "asset": "cbsr2e_hot_water",
+      "system": "energy",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "2 m3 x 1000 kg/m3 x 4.186 kJ/kg/K x (60-20) K / 3600000; matched endpoint temperatures. Tank water energy only, not total assembly material inventory.",
+      "status": "estimated cyclic operating stock, not storage capacity"
+    },
+    "cbsr2e_s_fabric_heat": {
+      "quantityName": "Effective building fabric thermal energy above 20 degrees C",
+      "displayName": "Fabric stored heat",
+      "opening": 0.68,
+      "closing": 0.68,
+      "unit": "MWh",
+      "asset": "cbsr2e_building",
+      "system": "energy",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x assumed 50 Wh/m2/K x (24-20) K / 1000000. Lumped effective fabric, not an as-built material inventory; matched endpoint state.",
+      "status": "estimated cyclic operating stock, not storage capacity"
+    }
+  },
+  "flows": {
+    "cbsr2e_f_roof_dc": {
+      "quantityName": "Roof photovoltaic DC electricity",
+      "displayName": "Roof DC",
+      "value": 224.46,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_roof_dc",
+      "source": "cbsr2e_roof_pv",
+      "destination": "cbsr2e_inverters",
+      "system": "energy",
+      "carrier": "electricity_DC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "module area x irradiation x reference efficiency x DC performance factor",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_canopy_dc": {
+      "quantityName": "Canopy photovoltaic DC electricity",
+      "displayName": "Canopy DC",
+      "value": 149.64,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_canopy_dc",
+      "source": "cbsr2e_canopy_pv",
+      "destination": "cbsr2e_inverters",
+      "system": "energy",
+      "carrier": "electricity_DC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "module area x irradiation x reference efficiency x DC performance factor",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_pv_ac": {
+      "quantityName": "Net photovoltaic AC electricity generation",
+      "displayName": "PV AC generation",
+      "value": 362.877,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_pv_ac",
+      "source": "cbsr2e_inverters",
+      "destination": "cbsr2e_switchboard",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "PV DC x assumed annual inverter efficiency 0.97",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_grid_import": {
+      "quantityName": "Imported utility electricity",
+      "displayName": "Grid import",
+      "value": 77.55,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_grid_import",
+      "source": "cbsr2e_utility",
+      "destination": "cbsr2e_switchboard",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "end use + distribution loss - assumed direct PV use 180 MWh/year; unvalidated allocation",
+      "boundaryStatus": "crossing"
+    },
+    "cbsr2e_f_grid_export": {
+      "quantityName": "Exported photovoltaic electricity",
+      "displayName": "Grid export",
+      "value": 182.877,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_grid_export",
+      "source": "cbsr2e_switchboard",
+      "destination": "cbsr2e_utility",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "PV AC generation - assumed direct PV use 180 MWh/year; no curtailment assumed",
+      "boundaryStatus": "crossing"
+    },
+    "cbsr2e_f_cooling_electricity": {
+      "quantityName": "Cooling compressor electricity",
+      "displayName": "Cooling electricity",
+      "value": 68.0,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_cooling_electricity",
+      "source": "cbsr2e_switchboard",
+      "destination": "cbsr2e_hvac",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x 20 kWh/m2/year; cooling thermal load / seasonal COP 4",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_heating_electricity": {
+      "quantityName": "Heating compressor electricity",
+      "displayName": "Heating electricity",
+      "value": 10.2,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_heating_electricity",
+      "source": "cbsr2e_switchboard",
+      "destination": "cbsr2e_hvac",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x 3 kWh/m2/year; heating thermal load / seasonal COP 3",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_fans_electricity": {
+      "quantityName": "Fan electricity",
+      "displayName": "Fan electricity",
+      "value": 30.6,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_fans_electricity",
+      "source": "cbsr2e_switchboard",
+      "destination": "cbsr2e_fans",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x corresponding EUI budget / 1000; end-use components in calculations.json",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_lighting_electricity": {
+      "quantityName": "Lighting electricity",
+      "displayName": "Lighting electricity",
+      "value": 27.2,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_lighting_electricity",
+      "source": "cbsr2e_switchboard",
+      "destination": "cbsr2e_lighting",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x corresponding EUI budget / 1000; end-use components in calculations.json",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_plugs_electricity": {
+      "quantityName": "Equipment electricity",
+      "displayName": "Equipment electricity",
+      "value": 81.6,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_plugs_electricity",
+      "source": "cbsr2e_switchboard",
+      "destination": "cbsr2e_plugs",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x corresponding EUI budget / 1000; end-use components in calculations.json",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_controls_electricity": {
+      "quantityName": "Control electricity",
+      "displayName": "Control electricity",
+      "value": 6.8,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_controls_electricity",
+      "source": "cbsr2e_switchboard",
+      "destination": "cbsr2e_controls",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x corresponding EUI budget / 1000; end-use components in calculations.json",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_site_services_electricity": {
+      "quantityName": "Site electricity",
+      "displayName": "Site electricity",
+      "value": 20.4,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_site_services_electricity",
+      "source": "cbsr2e_switchboard",
+      "destination": "cbsr2e_site_services",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x corresponding EUI budget / 1000; end-use components in calculations.json",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_dhw_hp_electricity": {
+      "quantityName": "Hot-water electricity",
+      "displayName": "Hot-water electricity",
+      "value": 10.2,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_dhw_hp_electricity",
+      "source": "cbsr2e_switchboard",
+      "destination": "cbsr2e_dhw_hp",
+      "system": "energy",
+      "carrier": "electricity_AC",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x corresponding EUI budget / 1000; end-use components in calculations.json",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_fans_heat": {
+      "quantityName": "Fan internal heat",
+      "displayName": "Fan internal heat",
+      "value": 30.6,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_fans_heat",
+      "source": "cbsr2e_fans",
+      "destination": "cbsr2e_building",
+      "system": "energy",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "100% of electrical energy eventually becomes internal heat; no annual retained energy assumed",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_lighting_heat": {
+      "quantityName": "Lighting internal heat",
+      "displayName": "Lighting internal heat",
+      "value": 27.2,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_lighting_heat",
+      "source": "cbsr2e_lighting",
+      "destination": "cbsr2e_building",
+      "system": "energy",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "100% of electrical energy eventually becomes internal heat; no annual retained energy assumed",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_plugs_heat": {
+      "quantityName": "Equipment internal heat",
+      "displayName": "Equipment internal heat",
+      "value": 81.6,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_plugs_heat",
+      "source": "cbsr2e_plugs",
+      "destination": "cbsr2e_building",
+      "system": "energy",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "100% of electrical energy eventually becomes internal heat; no annual retained energy assumed",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_controls_heat": {
+      "quantityName": "Control internal heat",
+      "displayName": "Control internal heat",
+      "value": 6.8,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_controls_heat",
+      "source": "cbsr2e_controls",
+      "destination": "cbsr2e_building",
+      "system": "energy",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "100% of electrical energy eventually becomes internal heat; no annual retained energy assumed",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_cooling_heat": {
+      "quantityName": "Heat extracted by space cooling including latent load",
+      "displayName": "Cooling extraction",
+      "value": 272.0,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_cooling_heat",
+      "source": "cbsr2e_building",
+      "destination": "cbsr2e_hvac",
+      "system": "energy",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x assumed 80 kWh thermal/m2/year",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_heating_heat": {
+      "quantityName": "Useful space heating delivery",
+      "displayName": "Space heat",
+      "value": 30.6,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_heating_heat",
+      "source": "cbsr2e_hvac",
+      "destination": "cbsr2e_building",
+      "system": "energy",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "3400 m2 x assumed 9 kWh thermal/m2/year",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2e_f_dhw_heat": {
+      "quantityName": "Heat delivered to domestic hot water",
+      "displayName": "Hot-water heat",
+      "value": 28.56,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2e_r_dhw_heat",
+      "source": "cbsr2e_dhw_hp",
+      "destination": "cbsr2e_hot_water",
+      "system": "energy",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "hot-water heat-pump electricity x assumed seasonal COP 2.8",
+      "boundaryStatus": "internal"
+    }
+  },
+  "boundaryExchanges": {
+    "cbsr2e_x_roof_sun": {
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Roof module incident solar energy",
+      "displayName": "Roof sunlight",
+      "value": 1305.0,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_roof_pv",
+      "carrier": "solar_radiation",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "module plane area x assumed 1450 kWh/m2/year; not site-wide solar"
+    },
+    "cbsr2e_x_roof_release": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Roof non-electric solar energy release",
+      "displayName": "Roof solar release",
+      "value": 1080.54,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_roof_pv",
+      "carrier": "thermal_and_reflected_radiation",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "incident solar minus DC; includes reflection, thermal conversion losses and availability/clipping losses; subcomponents unresolved"
+    },
+    "cbsr2e_x_canopy_sun": {
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Canopy module incident solar energy",
+      "displayName": "Canopy sunlight",
+      "value": 870.0,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_canopy_pv",
+      "carrier": "solar_radiation",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "module plane area x assumed 1450 kWh/m2/year; not site-wide solar"
+    },
+    "cbsr2e_x_canopy_release": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Canopy non-electric solar energy release",
+      "displayName": "Canopy solar release",
+      "value": 720.36,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_canopy_pv",
+      "carrier": "thermal_and_reflected_radiation",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "incident solar minus DC; includes reflection, thermal conversion losses and availability/clipping losses; subcomponents unresolved"
+    },
+    "cbsr2e_x_inverter_heat": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Inverter conversion heat release",
+      "displayName": "Inverter heat",
+      "value": 11.223,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_inverters",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "PV DC minus PV AC"
+    },
+    "cbsr2e_x_wire_heat": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Electrical distribution heat release",
+      "displayName": "Wiring heat",
+      "value": 2.55,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_switchboard",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "assumed 1% of end-use electricity"
+    },
+    "cbsr2e_x_cooling_reject": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Outdoor heat rejection during cooling",
+      "displayName": "Cooling rejection",
+      "value": 340.0,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_hvac",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "space cooling extraction + cooling compressor electricity"
+    },
+    "cbsr2e_x_heating_ambient": {
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Outdoor heat absorbed during space heating",
+      "displayName": "Ambient heating input",
+      "value": 20.4,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_hvac",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "space heating output minus heating compressor electricity"
+    },
+    "cbsr2e_x_building_gain": {
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Net envelope and ventilation gain in cooling season",
+      "displayName": "Cooling-season gain",
+      "value": 147.73,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_building",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "cooling load minus 85% of annual internal gains; inferred compatibility residual, not simulated weather evidence"
+    },
+    "cbsr2e_x_building_loss": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Net envelope and ventilation loss in heating season",
+      "displayName": "Heating-season loss",
+      "value": 52.53,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_building",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "heating delivery + 15% of annual internal gains; inferred compatibility residual, not simulated weather evidence"
+    },
+    "cbsr2e_x_site_release": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Final outdoor site service energy dissipation",
+      "displayName": "Site service release",
+      "value": 20.4,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_site_services",
+      "carrier": "thermal_and_light",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "annual terminal electrical energy eventually released; no annual stored energy assumed"
+    },
+    "cbsr2e_x_dhw_ambient": {
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Ambient heat absorbed for hot water",
+      "displayName": "Hot-water ambient input",
+      "value": 18.36,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_dhw_hp",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "hot-water heat-pump electricity x (COP-1)"
+    },
+    "cbsr2e_x_tank_loss": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Hot-water assembly standing heat loss",
+      "displayName": "Tank heat loss",
+      "value": 1.8,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_hot_water",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "assumed annual standing loss to external plant area"
+    },
+    "cbsr2e_x_draw_heat": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Hot-water draw-off energy released after use",
+      "displayName": "Draw-off heat",
+      "value": 26.76,
+      "unit": "MWh/year",
+      "asset": "cbsr2e_hot_water",
+      "carrier": "thermal",
+      "period": "One representative operating year of 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated matched-state annual cycle, not a specified calendar year.",
+      "basis": "hot-water generation - standing loss; water supply/return mass outside requested energy accounting"
+    }
+  },
+  "assumptions": [
+    {
+      "id": "A_storeys",
+      "parameter": "storeys",
+      "value": 2,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_roof_module_area_m2",
+      "parameter": "roof_module_area_m2",
+      "value": 900,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_canopy_module_area_m2",
+      "parameter": "canopy_module_area_m2",
+      "value": 600,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_module_power_density_kwp_per_m2",
+      "parameter": "module_power_density_kwp_per_m2",
+      "value": 0.2,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_module_reference_efficiency",
+      "parameter": "module_reference_efficiency",
+      "value": 0.2,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_plane_of_array_irradiation_kwh_per_m2_year",
+      "parameter": "plane_of_array_irradiation_kwh_per_m2_year",
+      "value": 1450,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_dc_performance_factor",
+      "parameter": "dc_performance_factor",
+      "value": 0.86,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_inverter_efficiency",
+      "parameter": "inverter_efficiency",
+      "value": 0.97,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_inverter_ac_capacity_kw",
+      "parameter": "inverter_ac_capacity_kw",
+      "value": 250,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_roof_layout_allowance_m2",
+      "parameter": "roof_layout_allowance_m2",
+      "value": 1080,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_canopy_ground_area_m2",
+      "parameter": "canopy_ground_area_m2",
+      "value": 750,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_access_hardscape_area_m2",
+      "parameter": "access_hardscape_area_m2",
+      "value": 950,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_landscape_area_m2",
+      "parameter": "landscape_area_m2",
+      "value": 1500,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_plant_service_area_m2",
+      "parameter": "plant_service_area_m2",
+      "value": 100,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_distribution_loss_fraction_of_end_use",
+      "parameter": "distribution_loss_fraction_of_end_use",
+      "value": 0.01,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_direct_pv_served_load_mwh_year",
+      "parameter": "direct_pv_served_load_mwh_year",
+      "value": 180,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_cooling_eui_kwh_per_m2_year",
+      "parameter": "cooling_eui_kwh_per_m2_year",
+      "value": 80,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_heating_eui_kwh_per_m2_year",
+      "parameter": "heating_eui_kwh_per_m2_year",
+      "value": 9,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_cooling_seasonal_cop",
+      "parameter": "cooling_seasonal_cop",
+      "value": 4,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_heating_seasonal_cop",
+      "parameter": "heating_seasonal_cop",
+      "value": 3,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_hot_water_seasonal_cop",
+      "parameter": "hot_water_seasonal_cop",
+      "value": 2.8,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_internal_gains_cooling_season_fraction",
+      "parameter": "internal_gains_cooling_season_fraction",
+      "value": 0.85,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_hot_water_tank_volume_m3",
+      "parameter": "hot_water_tank_volume_m3",
+      "value": 2,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_water_density_kg_per_m3",
+      "parameter": "water_density_kg_per_m3",
+      "value": 1000,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_water_specific_heat_kj_per_kg_K",
+      "parameter": "water_specific_heat_kj_per_kg_K",
+      "value": 4.186,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_hot_water_tank_temperature_C",
+      "parameter": "hot_water_tank_temperature_C",
+      "value": 60,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_thermal_reference_temperature_C",
+      "parameter": "thermal_reference_temperature_C",
+      "value": 20,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_tank_standing_loss_mwh_year",
+      "parameter": "tank_standing_loss_mwh_year",
+      "value": 1.8,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_building_effective_heat_capacity_wh_per_m2_K",
+      "parameter": "building_effective_heat_capacity_wh_per_m2_K",
+      "value": 50,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_building_endpoint_temperature_C",
+      "parameter": "building_endpoint_temperature_C",
+      "value": 24,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_cooling_plant_capacity_kw_thermal",
+      "parameter": "cooling_plant_capacity_kw_thermal",
+      "value": 220,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_heating_plant_capacity_kw_thermal",
+      "parameter": "heating_plant_capacity_kw_thermal",
+      "value": 120,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_hot_water_plant_capacity_kw_thermal",
+      "parameter": "hot_water_plant_capacity_kw_thermal",
+      "value": 20,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_target_indoor_temperature_C",
+      "parameter": "target_indoor_temperature_C",
+      "value": 25,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_target_indoor_relative_humidity_percent",
+      "parameter": "target_indoor_relative_humidity_percent",
+      "value": 55,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_indoor_relative_humidity_upper_target_percent",
+      "parameter": "indoor_relative_humidity_upper_target_percent",
+      "value": 60,
+      "basis": "explicit engineering assumption selected for this concept; no external performance evidence supplied",
+      "source": "design-inputs.json"
+    },
+    {
+      "id": "A_end_use",
+      "parameter": "end_use_eui_kwh_per_m2_year",
+      "value": {
+        "cooling_compressor": 20,
+        "heating_compressor": 3,
+        "ventilation_fans": 9,
+        "lighting": 8,
+        "plug_and_process": 24,
+        "hot_water_heat_pump": 3,
+        "site_services": 6,
+        "controls_and_network": 2
+      },
+      "basis": "teaching/office energy budget including all stated site services, not a benchmark or simulation"
+    },
+    {
+      "id": "A_zero_stock_change",
+      "parameter": "annual_other_asset_stock_change",
+      "value": 0.0,
+      "unit": "MWh",
+      "basis": "steady repeating operation of conversion/distribution assets with no storage function; zero is an explicit cyclic-state condition, not a substitute for missing capacity or inventory"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "cbsr2e_u_weather",
+      "asset": "cbsr2e_roof_pv",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Local plane-of-array solar resource",
+      "unit": "kWh/m2/year",
+      "reason": "No geographic location, weather file, horizon or shade survey. 1450 is an assumption; PV yield and degradation require site study.",
+      "affectedCheck": "Actual generation target unverified"
+    },
+    {
+      "id": "cbsr2e_u_demand",
+      "asset": "cbsr2e_building",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Actual annual and hourly site energy demand",
+      "unit": "MWh/year",
+      "reason": "No occupancy, calendar, process loads, ventilation rates or metered history. 75 kWh/m2/year is a design budget.",
+      "affectedCheck": "Actual demand and hourly match unverified"
+    },
+    {
+      "id": "cbsr2e_u_thermal",
+      "asset": "cbsr2e_building",
+      "direction": "inflow/outflow",
+      "system": "energy",
+      "quantity": "Weather-resolved envelope, ventilation and latent heat exchanges",
+      "unit": "MWh/year",
+      "reason": "147.73/52.53 MWh are derived compatibility residuals, not independently predicted gains/losses; detailed thermal and moisture model missing.",
+      "affectedCheck": "Comfort, humidity and peak HVAC sizing unverified"
+    },
+    {
+      "id": "cbsr2e_u_pv_release_split",
+      "asset": "cbsr2e_roof_pv",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Separate reflected, thermal and unavailable solar energy components",
+      "unit": "MWh/year",
+      "reason": "Only total non-electric solar release estimated; independent components and canopy components unresolved.",
+      "affectedCheck": "Aggregate first-law balance only"
+    },
+    {
+      "id": "cbsr2e_u_grid",
+      "asset": "cbsr2e_utility",
+      "direction": "inflow/outflow",
+      "system": "energy",
+      "quantity": "Hourly import, export, curtailment and service peaks",
+      "unit": "kW",
+      "reason": "No hourly simulation or utility agreement. 180 MWh direct use is an illustrative allocation; no daily autonomy claim.",
+      "affectedCheck": "Grid capacity and revenue not validated"
+    },
+    {
+      "id": "cbsr2e_u_structure",
+      "asset": "cbsr2e_site",
+      "direction": "not_applicable",
+      "system": "energy",
+      "quantity": "Roof/canopy strength and safe buildable geometry",
+      "unit": "not_quantified",
+      "reason": "No survey, orientation, drainage, wind or structural data. Two-storey massing and area reservations need confirmation.",
+      "affectedCheck": "Spatial fit is arithmetic, not permit-ready geometry"
+    },
+    {
+      "id": "cbsr2e_u_economics",
+      "asset": "cbsr2e_site",
+      "direction": "not_applicable",
+      "system": "energy",
+      "quantity": "Capital cost, tariff, lifecycle cost and embodied impacts",
+      "unit": "not_quantified",
+      "reason": "No supplier quotes, tariffs, budget, material inventory or carbon factors permitted/supplied.",
+      "affectedCheck": "Economic optimum and lifecycle impact untested"
+    },
+    {
+      "id": "cbsr2e_u_material_stocks",
+      "asset": "cbsr2e_site",
+      "direction": "not_applicable",
+      "system": "energy",
+      "quantity": "Installed material and refrigerant inventories",
+      "unit": "not_quantified",
+      "reason": "Not needed in annual operational-energy balances; design does not quantify embodied material stocks or refrigerant leakage.",
+      "affectedCheck": "Lifecycle environmental balance incomplete"
+    },
+    {
+      "id": "cbsr2e_u_import",
+      "asset": "cbsr2e_boundary",
+      "direction": "not_applicable",
+      "system": "energy",
+      "quantity": "Official DTDL validation and Azure import",
+      "unit": "not_applicable",
+      "reason": "No official DTDL parser or Azure instance used. Local structural validation and current documentation review only.",
+      "affectedCheck": "Actual cloud import untested"
+    }
+  ],
+  "schemaLimitations": [
+    {
+      "id": "SL1",
+      "limitation": "Bundled DTDL has no per-quantity carrier, timing, capacity, uncertainty, evidence or unresolved fields.",
+      "resolution": "Keep agreed model unchanged. ledger.json links those fields by exact stock/flow/exchange or asset ID; period also stored on boundary. No undeclared properties are added."
+    },
+    {
+      "id": "SL2",
+      "limitation": "Bundled boundary interface does not declare displayName.",
+      "resolution": "Boundary itself has no undeclared label; all asset twins and every quantity/exchange have 1-30 character displayName."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "type": "human_request",
+      "content": "3400 m2 floor area; 0.5 ha site; humid subtropical climate; annual generation >=105% of use."
+    },
+    {
+      "id": "E2",
+      "type": "permitted_skill",
+      "content": "Original environmental-metabolism-modeling SKILL.md, references/dtdl-export.md and references/model.json; no -v2 or other designs used."
+    },
+    {
+      "id": "E3",
+      "type": "export_validation_only",
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+      "content": "Current documentation reviewed during this run: DTDL v2 supported, JSON graph import can include models, preview then Save. Documentation does not expose the exact JSON envelope; that structure follows the bundled export instruction. This source supplies no design numbers."
+    }
+  ],
+  "designResults": {
+    "generation_ratio_primary": 1.3501244545,
+    "target_mwh": 282.21165,
+    "margin_above_target_mwh": 80.66535,
+    "site_use_including_inverter_loss_mwh": 268.773,
+    "scenarios": [
+      {
+        "name": "Base assumptions",
+        "specific_ac_yield_kwh_per_kwp": 1209.59,
+        "end_use_multiplier": 1,
+        "generation_mwh": 362.877,
+        "site_use_including_inverter_loss_mwh": 268.773,
+        "generation_ratio": 1.3501244545,
+        "margin_above_105pct_mwh": 80.66535,
+        "passes": true
+      },
+      {
+        "name": "Yield 1050; load +10%",
+        "specific_ac_yield_kwh_per_kwp": 1050.0,
+        "end_use_multiplier": 1.1,
+        "generation_mwh": 315.0,
+        "site_use_including_inverter_loss_mwh": 293.0472680412,
+        "generation_ratio": 1.0749119147,
+        "margin_above_105pct_mwh": 7.3003685567,
+        "passes": true
+      },
+      {
+        "name": "Yield 950; load +10%",
+        "specific_ac_yield_kwh_per_kwp": 950.0,
+        "end_use_multiplier": 1.1,
+        "generation_mwh": 285.0,
+        "site_use_including_inverter_loss_mwh": 292.1194329897,
+        "generation_ratio": 0.9756283486,
+        "margin_above_105pct_mwh": -21.7254046392,
+        "passes": false
+      },
+      {
+        "name": "Base yield; load +30%",
+        "specific_ac_yield_kwh_per_kwp": 1209.59,
+        "end_use_multiplier": 1.3,
+        "generation_mwh": 362.877,
+        "site_use_including_inverter_loss_mwh": 346.038,
+        "generation_ratio": 1.0486622856,
+        "margin_above_105pct_mwh": -0.4629,
+        "passes": false
+      }
+    ]
+  }
+}
