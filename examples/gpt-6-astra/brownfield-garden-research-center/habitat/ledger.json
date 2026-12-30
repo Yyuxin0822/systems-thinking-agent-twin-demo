@@ -1,0 +1,1484 @@
+{
+  "schemaVersion": "1.0",
+  "designId": "brownfield-garden-research-center-habitat",
+  "status": "Frozen concept scenario; numerical assumptions and targets, not verified restoration performance",
+  "sourcePolicy": {
+    "allowed": [
+      "Frozen habitat request",
+      "prior3.txt",
+      "energy/ at 9961d3a442d25697d98fa384ef5aedcb94212d0a",
+      "water/ at d8680f91718cf3f1876f5190cab90f53f3179d18",
+      "materials/ at 0d0507a27789b349ae9e86cecd0c8ceaecf7b041",
+      "Exact environmental-metabolism-modeling skill without -v2 and bundled references"
+    ],
+    "new_values": "All habitat quantities, growth rates, densities, evaporation, soil depths, counts and thresholds are transparent concept assumptions or design targets, not measured site facts or externally sourced performance. No native taxon is asserted without location.",
+    "technical_documentation_only": "Microsoft Learn Explorer documentation checked for file workflow; no ecological design data taken from the web."
+  },
+  "boundary": {
+    "space": "Habitat subsystem on the 12,000 m2 brownfield garden extension; includes proposed plant communities, clean root zones, litter beds and aquatic refuge. Existing on-site irrigation and storm inlet are external interfaces to this subsystem, not off-site facilities. Existing contaminated soil, upstream treatment and the rest of the campus are not balanced.",
+    "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+    "requestedSystems": [
+      "habitat"
+    ]
+  },
+  "systemUnits": {
+    "habitat": {
+      "flowUnit": "kg C/year",
+      "stockUnit": "kg C",
+      "flowToStockFactor": 1.0
+    },
+    "rooting-medium": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+    },
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+    },
+    "materials": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+    },
+    "contaminants": {
+      "flowUnit": "kg/year",
+      "stockUnit": "kg",
+      "flowToStockFactor": 1.0
+    },
+    "electricity": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assets": {
+    "bgrc-habitat-site": {
+      "physicalAsset": "Proposed habitat assemblies at garden research center",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true
+    },
+    "bgrc-habitat-nursery": {
+      "physicalAsset": "Unselected external native plant and seed nursery",
+      "role": "input",
+      "insideBoundary": false,
+      "physicallyOnSite": false,
+      "dependency": "Exact location, native status, genetic provenance, supply, disease and container-return documents unresolved."
+    },
+    "bgrc-habitat-soil-yard": {
+      "physicalAsset": "Unselected certified clean mineral-soil supplier",
+      "role": "input",
+      "insideBoundary": false,
+      "physicallyOnSite": false,
+      "dependency": "Clean chemistry, grading, settled density, hydraulic properties and local sourcing unresolved."
+    },
+    "bgrc-habitat-irrigation": {
+      "physicalAsset": "Frozen water-system irrigation distribution interface",
+      "role": "input",
+      "insideBoundary": false,
+      "physicallyOnSite": true,
+      "referenceAsset": "bgrc-water-irrigation",
+      "dependency": "Same 600 m3/year allocation as water snapshot; not an additional site demand. Releases only when moisture and quality permit; no irrigation for disposal."
+    },
+    "bgrc-habitat-storm-inlet": {
+      "physicalAsset": "Frozen water-system lined storm collection inlet",
+      "role": "output",
+      "insideBoundary": false,
+      "physicallyOnSite": true,
+      "referenceAsset": "bgrc-water-terraces",
+      "dependency": "Receives pond overflow only; pond not credited toward 1300 m3 storm capacity. This interface is not the unpermitted off-site outlet."
+    },
+    "bgrc-habitat-paths": {
+      "physicalAsset": "Accessible paths, six rest nodes and campus connection assembly",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "route_length_m": 350,
+      "route_width_m": 3,
+      "rest_nodes": 6,
+      "area_m2": 1500,
+      "dependency": "Fits frozen paving allowance. Grading, campus connection and legal accessibility remain unverified."
+    },
+    "bgrc-habitat-building-edge": {
+      "physicalAsset": "Nature-facing occupied rooms, bird-conscious glazing and sheltered threshold assembly",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "dependency": "Uses existing footprint and canopy. Targets 90% nature views, glare control, visible change of season and bird collision mitigation; actual geometry and products unknown."
+    },
+    "bgrc-habitat-monitoring": {
+      "physicalAsset": "Permanent vegetation quadrats, aquatic sampling points, depth staff and habitat monitoring database",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "dependency": "Manual monitoring: 24 fixed quadrats/edge stations across six communities; repeat season and effort; no automated aeration or fountain added."
+    },
+    "bgrc-habitat-grove": {
+      "physicalAsset": "Native grove plant community assembly",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "area_m2": 1800,
+      "rooting_depth_target_m": 0.6,
+      "guild": "Locally native small/medium trees, understory shrubs, sedges and shade herbs; 60 trees, 360 shrubs; avoid shading PV.",
+      "native_status": "Unverified until local floristic survey and provenance schedule",
+      "referenceLandClass": "4000 m2 irrigated garden"
+    },
+    "bgrc-habitat-grove-litter": {
+      "physicalAsset": "New litter and deadwood layer of Native grove",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true
+    },
+    "bgrc-habitat-grove-rootzone": {
+      "physicalAsset": "Engineered clean rooting-medium bed under Native grove",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "root_volume_m3": 1080.0,
+      "dependency": "Contained above protected brownfield cap; nominal mixed volumes assume additive settled volumes. No contamination removal or existing soil suitability credit."
+    },
+    "bgrc-habitat-sensory": {
+      "physicalAsset": "Sensory native garden plant community assembly",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "area_m2": 600,
+      "rooting_depth_target_m": 0.35,
+      "guild": "Accessible aromatic, tactile and seasonally flowering native herbs, grasses and 120 shrubs; no edible planting pending exposure review.",
+      "native_status": "Unverified until local floristic survey and provenance schedule",
+      "referenceLandClass": "4000 m2 irrigated garden"
+    },
+    "bgrc-habitat-sensory-litter": {
+      "physicalAsset": "New litter and deadwood layer of Sensory native garden",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true
+    },
+    "bgrc-habitat-sensory-rootzone": {
+      "physicalAsset": "Engineered clean rooting-medium bed under Sensory native garden",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "root_volume_m3": 210.0,
+      "dependency": "Contained above protected brownfield cap; nominal mixed volumes assume additive settled volumes. No contamination removal or existing soil suitability credit."
+    },
+    "bgrc-habitat-wet-meadow": {
+      "physicalAsset": "Mesic wet meadow plant community assembly",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "area_m2": 1400,
+      "rooting_depth_target_m": 0.25,
+      "guild": "Locally native moisture-tolerant sedges, rushes, forbs and 120 edge shrubs; moisture fit must be verified.",
+      "native_status": "Unverified until local floristic survey and provenance schedule",
+      "referenceLandClass": "4000 m2 irrigated garden"
+    },
+    "bgrc-habitat-wet-meadow-litter": {
+      "physicalAsset": "New litter and deadwood layer of Mesic wet meadow",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true
+    },
+    "bgrc-habitat-wet-meadow-rootzone": {
+      "physicalAsset": "Engineered clean rooting-medium bed under Mesic wet meadow",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "root_volume_m3": 350.0,
+      "dependency": "Contained above protected brownfield cap; nominal mixed volumes assume additive settled volumes. No contamination removal or existing soil suitability credit."
+    },
+    "bgrc-habitat-dry-meadow": {
+      "physicalAsset": "Dry native meadow plant community assembly",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "area_m2": 3270,
+      "rooting_depth_target_m": 0.2,
+      "guild": "Locally native sun-tolerant grasses and multi-season forbs; seed/plugs with erosion blanket over clean substrate.",
+      "native_status": "Unverified until local floristic survey and provenance schedule",
+      "referenceLandClass": "3270 m2 other planting"
+    },
+    "bgrc-habitat-dry-meadow-litter": {
+      "physicalAsset": "New litter and deadwood layer of Dry native meadow",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true
+    },
+    "bgrc-habitat-dry-meadow-rootzone": {
+      "physicalAsset": "Engineered clean rooting-medium bed under Dry native meadow",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "root_volume_m3": 654.0,
+      "dependency": "Contained above protected brownfield cap; nominal mixed volumes assume additive settled volumes. No contamination removal or existing soil suitability credit."
+    },
+    "bgrc-habitat-storm-terraces": {
+      "physicalAsset": "Storm terrace planting plant community assembly",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "area_m2": 1200,
+      "rooting_depth_target_m": 0.25,
+      "guild": "Locally native flood/dry tolerant sedges, rushes and forbs. 300 m3 storm ponding remains above finished media; no trees or blockage of spillways.",
+      "native_status": "Unverified until local floristic survey and provenance schedule",
+      "referenceLandClass": "1200 m2 lined terraces"
+    },
+    "bgrc-habitat-storm-terraces-litter": {
+      "physicalAsset": "New litter and deadwood layer of Storm terrace planting",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true
+    },
+    "bgrc-habitat-storm-terraces-rootzone": {
+      "physicalAsset": "Engineered clean rooting-medium bed under Storm terrace planting",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "root_volume_m3": 300.0,
+      "dependency": "Contained above protected brownfield cap; nominal mixed volumes assume additive settled volumes. No contamination removal or existing soil suitability credit."
+    },
+    "bgrc-habitat-aquatic": {
+      "physicalAsset": "Rain-fed aquatic refuge plant community assembly",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "area_m2": 200,
+      "rooting_depth_target_m": 0.15,
+      "guild": "Locally native emergent and submerged plant guilds on shelves; allow natural invertebrate colonization, no fish stocking. Root volume is a whole-footprint equivalent; actual shelf distribution pending.",
+      "native_status": "Unverified until local floristic survey and provenance schedule",
+      "referenceLandClass": "4000 m2 irrigated garden",
+      "normal_water_m3": 80,
+      "minimum_screening_water_m3": 20,
+      "geometric_capacity_m3": 100,
+      "mean_normal_depth_m": 0.4,
+      "configuration": "Lined basin raised/isolated above brownfield, clean aquatic substrate, shelf gradients and escape margins, screened controllable overflow. Shallow observation edge and planted exclusion buffer; detailed slopes/barriers pending. No fish introduction, pump, aerator or fountain in this concept.",
+      "hydroperiod": "Seasonal aquatic refuge, not a guaranteed permanent pond. Winter ice, dissolved oxygen and colonization unknown.",
+      "geometry_basis": "100 m3 is available free-water volume above the finished substrate, excluding 30 m3 of nominal rooting medium. Total lined-shell geometry, shelf distribution and freeboard height remain unresolved; neither substrate volume nor pond storage is deducted from the independent 1300 m3 storm capacity."
+    },
+    "bgrc-habitat-aquatic-litter": {
+      "physicalAsset": "New litter and deadwood layer of Rain-fed aquatic refuge",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true
+    },
+    "bgrc-habitat-aquatic-rootzone": {
+      "physicalAsset": "Engineered clean rooting-medium bed under Rain-fed aquatic refuge",
+      "role": "process",
+      "insideBoundary": true,
+      "physicallyOnSite": true,
+      "root_volume_m3": 30.0,
+      "dependency": "Contained above protected brownfield cap; nominal mixed volumes assume additive settled volumes. No contamination removal or existing soil suitability credit."
+    }
+  },
+  "stocks": {
+    "bgrc-habitat-s-grove-living": {
+      "asset": "bgrc-habitat-grove",
+      "system": "habitat",
+      "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+      "displayName": "New living biomass C",
+      "opening": 0.0,
+      "closing": 810.0,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening zero applies only to new planting cohort before planting. Closing = nursery C + assumed gross fixation - autotrophic respiration - litter turnover. Existing vegetation is unresolved."
+    },
+    "bgrc-habitat-s-grove-litter-dead": {
+      "asset": "bgrc-habitat-grove-litter",
+      "system": "habitat",
+      "quantityName": "Carbon in new retained litter and deadwood",
+      "displayName": "Retained litter carbon",
+      "opening": 0.0,
+      "closing": 108.0,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Only new litter cohort. Opening zero does not assert zero pre-existing soil organic carbon."
+    },
+    "bgrc-habitat-s-grove-rootzone-medium": {
+      "asset": "bgrc-habitat-grove-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Nominal mass of clean root-zone medium",
+      "displayName": "Clean root medium",
+      "opening": 362.1951219512195,
+      "closing": 1468.0975609756097,
+      "unit": "t",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening inherited 800 t soil + 80 t compost allocated by target bed volume; closing adds clean mineral soil. Nominal media mass excludes independently tracked new living/litter C and pore water. Erosion, moisture and organic matter changes unquantified."
+    },
+    "bgrc-habitat-s-sensory-living": {
+      "asset": "bgrc-habitat-sensory",
+      "system": "habitat",
+      "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+      "displayName": "New living biomass C",
+      "opening": 0.0,
+      "closing": 120.0,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening zero applies only to new planting cohort before planting. Closing = nursery C + assumed gross fixation - autotrophic respiration - litter turnover. Existing vegetation is unresolved."
+    },
+    "bgrc-habitat-s-sensory-litter-dead": {
+      "asset": "bgrc-habitat-sensory-litter",
+      "system": "habitat",
+      "quantityName": "Carbon in new retained litter and deadwood",
+      "displayName": "Retained litter carbon",
+      "opening": 0.0,
+      "closing": 72.0,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Only new litter cohort. Opening zero does not assert zero pre-existing soil organic carbon."
+    },
+    "bgrc-habitat-s-sensory-rootzone-medium": {
+      "asset": "bgrc-habitat-sensory-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Nominal mass of clean root-zone medium",
+      "displayName": "Clean root medium",
+      "opening": 70.42682926829268,
+      "closing": 285.4634146341463,
+      "unit": "t",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening inherited 800 t soil + 80 t compost allocated by target bed volume; closing adds clean mineral soil. Nominal media mass excludes independently tracked new living/litter C and pore water. Erosion, moisture and organic matter changes unquantified."
+    },
+    "bgrc-habitat-s-wet-meadow-living": {
+      "asset": "bgrc-habitat-wet-meadow",
+      "system": "habitat",
+      "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+      "displayName": "New living biomass C",
+      "opening": 0.0,
+      "closing": 140.0,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening zero applies only to new planting cohort before planting. Closing = nursery C + assumed gross fixation - autotrophic respiration - litter turnover. Existing vegetation is unresolved."
+    },
+    "bgrc-habitat-s-wet-meadow-litter-dead": {
+      "asset": "bgrc-habitat-wet-meadow-litter",
+      "system": "habitat",
+      "quantityName": "Carbon in new retained litter and deadwood",
+      "displayName": "Retained litter carbon",
+      "opening": 0.0,
+      "closing": 168.0,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Only new litter cohort. Opening zero does not assert zero pre-existing soil organic carbon."
+    },
+    "bgrc-habitat-s-wet-meadow-rootzone-medium": {
+      "asset": "bgrc-habitat-wet-meadow-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Nominal mass of clean root-zone medium",
+      "displayName": "Clean root medium",
+      "opening": 117.37804878048782,
+      "closing": 475.7723577235772,
+      "unit": "t",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening inherited 800 t soil + 80 t compost allocated by target bed volume; closing adds clean mineral soil. Nominal media mass excludes independently tracked new living/litter C and pore water. Erosion, moisture and organic matter changes unquantified."
+    },
+    "bgrc-habitat-s-dry-meadow-living": {
+      "asset": "bgrc-habitat-dry-meadow",
+      "system": "habitat",
+      "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+      "displayName": "New living biomass C",
+      "opening": 0.0,
+      "closing": 196.20000000000005,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening zero applies only to new planting cohort before planting. Closing = nursery C + assumed gross fixation - autotrophic respiration - litter turnover. Existing vegetation is unresolved."
+    },
+    "bgrc-habitat-s-dry-meadow-litter-dead": {
+      "asset": "bgrc-habitat-dry-meadow-litter",
+      "system": "habitat",
+      "quantityName": "Carbon in new retained litter and deadwood",
+      "displayName": "Retained litter carbon",
+      "opening": 0.0,
+      "closing": 313.92,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Only new litter cohort. Opening zero does not assert zero pre-existing soil organic carbon."
+    },
+    "bgrc-habitat-s-dry-meadow-rootzone-medium": {
+      "asset": "bgrc-habitat-dry-meadow-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Nominal mass of clean root-zone medium",
+      "displayName": "Clean root medium",
+      "opening": 219.32926829268294,
+      "closing": 889.0146341463415,
+      "unit": "t",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening inherited 800 t soil + 80 t compost allocated by target bed volume; closing adds clean mineral soil. Nominal media mass excludes independently tracked new living/litter C and pore water. Erosion, moisture and organic matter changes unquantified."
+    },
+    "bgrc-habitat-s-storm-terraces-living": {
+      "asset": "bgrc-habitat-storm-terraces",
+      "system": "habitat",
+      "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+      "displayName": "New living biomass C",
+      "opening": 0.0,
+      "closing": 120.0,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening zero applies only to new planting cohort before planting. Closing = nursery C + assumed gross fixation - autotrophic respiration - litter turnover. Existing vegetation is unresolved."
+    },
+    "bgrc-habitat-s-storm-terraces-litter-dead": {
+      "asset": "bgrc-habitat-storm-terraces-litter",
+      "system": "habitat",
+      "quantityName": "Carbon in new retained litter and deadwood",
+      "displayName": "Retained litter carbon",
+      "opening": 0.0,
+      "closing": 144.0,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Only new litter cohort. Opening zero does not assert zero pre-existing soil organic carbon."
+    },
+    "bgrc-habitat-s-storm-terraces-rootzone-medium": {
+      "asset": "bgrc-habitat-storm-terraces-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Nominal mass of clean root-zone medium",
+      "displayName": "Clean root medium",
+      "opening": 100.60975609756098,
+      "closing": 407.8048780487805,
+      "unit": "t",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening inherited 800 t soil + 80 t compost allocated by target bed volume; closing adds clean mineral soil. Nominal media mass excludes independently tracked new living/litter C and pore water. Erosion, moisture and organic matter changes unquantified."
+    },
+    "bgrc-habitat-s-aquatic-living": {
+      "asset": "bgrc-habitat-aquatic",
+      "system": "habitat",
+      "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+      "displayName": "New living biomass C",
+      "opening": 0.0,
+      "closing": 16.0,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening zero applies only to new planting cohort before planting. Closing = nursery C + assumed gross fixation - autotrophic respiration - litter turnover. Existing vegetation is unresolved."
+    },
+    "bgrc-habitat-s-aquatic-litter-dead": {
+      "asset": "bgrc-habitat-aquatic-litter",
+      "system": "habitat",
+      "quantityName": "Carbon in new retained litter and deadwood",
+      "displayName": "Retained litter carbon",
+      "opening": 0.0,
+      "closing": 14.399999999999999,
+      "unit": "kg C",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Only new litter cohort. Opening zero does not assert zero pre-existing soil organic carbon."
+    },
+    "bgrc-habitat-s-aquatic-rootzone-medium": {
+      "asset": "bgrc-habitat-aquatic-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Nominal mass of clean root-zone medium",
+      "displayName": "Clean root medium",
+      "opening": 10.060975609756097,
+      "closing": 40.78048780487804,
+      "unit": "t",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Opening inherited 800 t soil + 80 t compost allocated by target bed volume; closing adds clean mineral soil. Nominal media mass excludes independently tracked new living/litter C and pore water. Erosion, moisture and organic matter changes unquantified."
+    },
+    "bgrc-habitat-s-aquatic-water": {
+      "asset": "bgrc-habitat-aquatic",
+      "system": "water",
+      "quantityName": "Water retained in the isolated aquatic refuge",
+      "displayName": "Aquatic refuge water",
+      "opening": 80.0,
+      "closing": 80.0,
+      "unit": "m3",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Cyclic nominal annual scenario after precharge from rainfall; 80 m3 commissioning fill occurred before boundary and is not municipal makeup. Pond geometric capacity 100 m3; ecological minimum screening target 20 m3."
+    }
+  },
+  "flows": {
+    "bgrc-habitat-f-plant-grove": {
+      "relationshipId": "bgrc-habitat-r-plant-grove",
+      "source": "bgrc-habitat-nursery",
+      "target": "bgrc-habitat-grove",
+      "system": "habitat",
+      "quantityName": "Carbon in nursery plants and seeds delivered to Native grove",
+      "displayName": "Nursery plant carbon",
+      "value": 450.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "One initial delivery in the establishment year; dry mass = carbon / assumed 0.50 carbon fraction."
+    },
+    "bgrc-habitat-f-litter-grove": {
+      "relationshipId": "bgrc-habitat-r-litter-grove",
+      "source": "bgrc-habitat-grove",
+      "target": "bgrc-habitat-grove-litter",
+      "system": "habitat",
+      "quantityName": "Carbon transferred from new plant cohort to litter layer",
+      "displayName": "Plant litter carbon",
+      "value": 180.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed annual turnover including first-year mortality/pruning; no imported deadwood quantified."
+    },
+    "bgrc-habitat-f-soil-grove": {
+      "relationshipId": "bgrc-habitat-r-soil-grove",
+      "source": "bgrc-habitat-soil-yard",
+      "target": "bgrc-habitat-grove-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Additional clean mineral soil delivered to Native grove",
+      "displayName": "Additional clean soil",
+      "value": 1105.90243902439,
+      "unit": "t/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Target root volume minus inherited nominal volume; 1.4 t/m3 soil and 0.6 t/m3 compost densities are assumptions. All delivery installed nominally; actual residue unresolved."
+    },
+    "bgrc-habitat-f-irrigation-grove": {
+      "relationshipId": "bgrc-habitat-r-irrigation-grove",
+      "source": "bgrc-habitat-irrigation",
+      "target": "bgrc-habitat-grove",
+      "system": "water",
+      "quantityName": "Allocated existing water-system irrigation to Native grove",
+      "displayName": "Existing irrigation share",
+      "value": 300.0,
+      "unit": "m3/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Subset of frozen 600 m3/year irrigation, not new demand. Actual water uptake, ET and root-zone stocks remain unresolved."
+    },
+    "bgrc-habitat-f-plant-sensory": {
+      "relationshipId": "bgrc-habitat-r-plant-sensory",
+      "source": "bgrc-habitat-nursery",
+      "target": "bgrc-habitat-sensory",
+      "system": "habitat",
+      "quantityName": "Carbon in nursery plants and seeds delivered to Sensory native garden",
+      "displayName": "Nursery plant carbon",
+      "value": 60.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "One initial delivery in the establishment year; dry mass = carbon / assumed 0.50 carbon fraction."
+    },
+    "bgrc-habitat-f-litter-sensory": {
+      "relationshipId": "bgrc-habitat-r-litter-sensory",
+      "source": "bgrc-habitat-sensory",
+      "target": "bgrc-habitat-sensory-litter",
+      "system": "habitat",
+      "quantityName": "Carbon transferred from new plant cohort to litter layer",
+      "displayName": "Plant litter carbon",
+      "value": 120.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed annual turnover including first-year mortality/pruning; no imported deadwood quantified."
+    },
+    "bgrc-habitat-f-soil-sensory": {
+      "relationshipId": "bgrc-habitat-r-soil-sensory",
+      "source": "bgrc-habitat-soil-yard",
+      "target": "bgrc-habitat-sensory-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Additional clean mineral soil delivered to Sensory native garden",
+      "displayName": "Additional clean soil",
+      "value": 215.03658536585363,
+      "unit": "t/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Target root volume minus inherited nominal volume; 1.4 t/m3 soil and 0.6 t/m3 compost densities are assumptions. All delivery installed nominally; actual residue unresolved."
+    },
+    "bgrc-habitat-f-irrigation-sensory": {
+      "relationshipId": "bgrc-habitat-r-irrigation-sensory",
+      "source": "bgrc-habitat-irrigation",
+      "target": "bgrc-habitat-sensory",
+      "system": "water",
+      "quantityName": "Allocated existing water-system irrigation to Sensory native garden",
+      "displayName": "Existing irrigation share",
+      "value": 120.0,
+      "unit": "m3/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Subset of frozen 600 m3/year irrigation, not new demand. Actual water uptake, ET and root-zone stocks remain unresolved."
+    },
+    "bgrc-habitat-f-plant-wet-meadow": {
+      "relationshipId": "bgrc-habitat-r-plant-wet-meadow",
+      "source": "bgrc-habitat-nursery",
+      "target": "bgrc-habitat-wet-meadow",
+      "system": "habitat",
+      "quantityName": "Carbon in nursery plants and seeds delivered to Mesic wet meadow",
+      "displayName": "Nursery plant carbon",
+      "value": 70.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "One initial delivery in the establishment year; dry mass = carbon / assumed 0.50 carbon fraction."
+    },
+    "bgrc-habitat-f-litter-wet-meadow": {
+      "relationshipId": "bgrc-habitat-r-litter-wet-meadow",
+      "source": "bgrc-habitat-wet-meadow",
+      "target": "bgrc-habitat-wet-meadow-litter",
+      "system": "habitat",
+      "quantityName": "Carbon transferred from new plant cohort to litter layer",
+      "displayName": "Plant litter carbon",
+      "value": 280.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed annual turnover including first-year mortality/pruning; no imported deadwood quantified."
+    },
+    "bgrc-habitat-f-soil-wet-meadow": {
+      "relationshipId": "bgrc-habitat-r-soil-wet-meadow",
+      "source": "bgrc-habitat-soil-yard",
+      "target": "bgrc-habitat-wet-meadow-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Additional clean mineral soil delivered to Mesic wet meadow",
+      "displayName": "Additional clean soil",
+      "value": 358.3943089430894,
+      "unit": "t/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Target root volume minus inherited nominal volume; 1.4 t/m3 soil and 0.6 t/m3 compost densities are assumptions. All delivery installed nominally; actual residue unresolved."
+    },
+    "bgrc-habitat-f-irrigation-wet-meadow": {
+      "relationshipId": "bgrc-habitat-r-irrigation-wet-meadow",
+      "source": "bgrc-habitat-irrigation",
+      "target": "bgrc-habitat-wet-meadow",
+      "system": "water",
+      "quantityName": "Allocated existing water-system irrigation to Mesic wet meadow",
+      "displayName": "Existing irrigation share",
+      "value": 180.0,
+      "unit": "m3/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Subset of frozen 600 m3/year irrigation, not new demand. Actual water uptake, ET and root-zone stocks remain unresolved."
+    },
+    "bgrc-habitat-f-plant-dry-meadow": {
+      "relationshipId": "bgrc-habitat-r-plant-dry-meadow",
+      "source": "bgrc-habitat-nursery",
+      "target": "bgrc-habitat-dry-meadow",
+      "system": "habitat",
+      "quantityName": "Carbon in nursery plants and seeds delivered to Dry native meadow",
+      "displayName": "Nursery plant carbon",
+      "value": 65.4,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "One initial delivery in the establishment year; dry mass = carbon / assumed 0.50 carbon fraction."
+    },
+    "bgrc-habitat-f-litter-dry-meadow": {
+      "relationshipId": "bgrc-habitat-r-litter-dry-meadow",
+      "source": "bgrc-habitat-dry-meadow",
+      "target": "bgrc-habitat-dry-meadow-litter",
+      "system": "habitat",
+      "quantityName": "Carbon transferred from new plant cohort to litter layer",
+      "displayName": "Plant litter carbon",
+      "value": 523.2,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed annual turnover including first-year mortality/pruning; no imported deadwood quantified."
+    },
+    "bgrc-habitat-f-soil-dry-meadow": {
+      "relationshipId": "bgrc-habitat-r-soil-dry-meadow",
+      "source": "bgrc-habitat-soil-yard",
+      "target": "bgrc-habitat-dry-meadow-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Additional clean mineral soil delivered to Dry native meadow",
+      "displayName": "Additional clean soil",
+      "value": 669.6853658536585,
+      "unit": "t/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Target root volume minus inherited nominal volume; 1.4 t/m3 soil and 0.6 t/m3 compost densities are assumptions. All delivery installed nominally; actual residue unresolved."
+    },
+    "bgrc-habitat-f-plant-storm-terraces": {
+      "relationshipId": "bgrc-habitat-r-plant-storm-terraces",
+      "source": "bgrc-habitat-nursery",
+      "target": "bgrc-habitat-storm-terraces",
+      "system": "habitat",
+      "quantityName": "Carbon in nursery plants and seeds delivered to Storm terrace planting",
+      "displayName": "Nursery plant carbon",
+      "value": 60.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "One initial delivery in the establishment year; dry mass = carbon / assumed 0.50 carbon fraction."
+    },
+    "bgrc-habitat-f-litter-storm-terraces": {
+      "relationshipId": "bgrc-habitat-r-litter-storm-terraces",
+      "source": "bgrc-habitat-storm-terraces",
+      "target": "bgrc-habitat-storm-terraces-litter",
+      "system": "habitat",
+      "quantityName": "Carbon transferred from new plant cohort to litter layer",
+      "displayName": "Plant litter carbon",
+      "value": 240.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed annual turnover including first-year mortality/pruning; no imported deadwood quantified."
+    },
+    "bgrc-habitat-f-soil-storm-terraces": {
+      "relationshipId": "bgrc-habitat-r-soil-storm-terraces",
+      "source": "bgrc-habitat-soil-yard",
+      "target": "bgrc-habitat-storm-terraces-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Additional clean mineral soil delivered to Storm terrace planting",
+      "displayName": "Additional clean soil",
+      "value": 307.1951219512195,
+      "unit": "t/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Target root volume minus inherited nominal volume; 1.4 t/m3 soil and 0.6 t/m3 compost densities are assumptions. All delivery installed nominally; actual residue unresolved."
+    },
+    "bgrc-habitat-f-plant-aquatic": {
+      "relationshipId": "bgrc-habitat-r-plant-aquatic",
+      "source": "bgrc-habitat-nursery",
+      "target": "bgrc-habitat-aquatic",
+      "system": "habitat",
+      "quantityName": "Carbon in nursery plants and seeds delivered to Rain-fed aquatic refuge",
+      "displayName": "Nursery plant carbon",
+      "value": 10.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "One initial delivery in the establishment year; dry mass = carbon / assumed 0.50 carbon fraction."
+    },
+    "bgrc-habitat-f-litter-aquatic": {
+      "relationshipId": "bgrc-habitat-r-litter-aquatic",
+      "source": "bgrc-habitat-aquatic",
+      "target": "bgrc-habitat-aquatic-litter",
+      "system": "habitat",
+      "quantityName": "Carbon transferred from new plant cohort to litter layer",
+      "displayName": "Plant litter carbon",
+      "value": 24.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed annual turnover including first-year mortality/pruning; no imported deadwood quantified."
+    },
+    "bgrc-habitat-f-soil-aquatic": {
+      "relationshipId": "bgrc-habitat-r-soil-aquatic",
+      "source": "bgrc-habitat-soil-yard",
+      "target": "bgrc-habitat-aquatic-rootzone",
+      "system": "rooting-medium",
+      "quantityName": "Additional clean mineral soil delivered to Rain-fed aquatic refuge",
+      "displayName": "Additional clean soil",
+      "value": 30.719512195121947,
+      "unit": "t/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Target root volume minus inherited nominal volume; 1.4 t/m3 soil and 0.6 t/m3 compost densities are assumptions. All delivery installed nominally; actual residue unresolved."
+    },
+    "bgrc-habitat-f-pond-overflow": {
+      "relationshipId": "bgrc-habitat-r-pond-overflow",
+      "source": "bgrc-habitat-aquatic",
+      "target": "bgrc-habitat-storm-inlet",
+      "system": "water",
+      "quantityName": "Aquatic-refuge filtered overflow to existing storm system",
+      "displayName": "Pond overflow",
+      "value": 60.0,
+      "unit": "m3/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Annual residual 200 rain - 140 ET with cyclic stock; actual overflow timing unverified. No sanitary/reclaimed water enters refuge."
+    }
+  },
+  "exchanges": {
+    "bgrc-habitat-x-fixation-grove": {
+      "asset": "bgrc-habitat-grove",
+      "direction": "inflow",
+      "system": "habitat",
+      "quantityName": "Atmospheric CO2 carbon fixed by Native grove",
+      "displayName": "Gross carbon fixation",
+      "value": 1080.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed first-year gross primary production; not a biomass mass inflow and not validated by simulation."
+    },
+    "bgrc-habitat-x-respiration-grove": {
+      "asset": "bgrc-habitat-grove",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon released in autotrophic respiration by Native grove",
+      "displayName": "Plant respiration C",
+      "value": 540.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed autotrophic respiration, separate from litter decomposition; carbon mass only, not CO2 mass."
+    },
+    "bgrc-habitat-x-decomposition-grove": {
+      "asset": "bgrc-habitat-grove-litter",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon mineralized from new litter cohort",
+      "displayName": "Litter respiration C",
+      "value": 72.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Nominal 40% mineralization during year. Remaining organic C held in litter cohort; transfer to old soil pool and dissolved loss unquantified."
+    },
+    "bgrc-habitat-x-fixation-sensory": {
+      "asset": "bgrc-habitat-sensory",
+      "direction": "inflow",
+      "system": "habitat",
+      "quantityName": "Atmospheric CO2 carbon fixed by Sensory native garden",
+      "displayName": "Gross carbon fixation",
+      "value": 360.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed first-year gross primary production; not a biomass mass inflow and not validated by simulation."
+    },
+    "bgrc-habitat-x-respiration-sensory": {
+      "asset": "bgrc-habitat-sensory",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon released in autotrophic respiration by Sensory native garden",
+      "displayName": "Plant respiration C",
+      "value": 180.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed autotrophic respiration, separate from litter decomposition; carbon mass only, not CO2 mass."
+    },
+    "bgrc-habitat-x-decomposition-sensory": {
+      "asset": "bgrc-habitat-sensory-litter",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon mineralized from new litter cohort",
+      "displayName": "Litter respiration C",
+      "value": 48.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Nominal 40% mineralization during year. Remaining organic C held in litter cohort; transfer to old soil pool and dissolved loss unquantified."
+    },
+    "bgrc-habitat-x-fixation-wet-meadow": {
+      "asset": "bgrc-habitat-wet-meadow",
+      "direction": "inflow",
+      "system": "habitat",
+      "quantityName": "Atmospheric CO2 carbon fixed by Mesic wet meadow",
+      "displayName": "Gross carbon fixation",
+      "value": 700.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed first-year gross primary production; not a biomass mass inflow and not validated by simulation."
+    },
+    "bgrc-habitat-x-respiration-wet-meadow": {
+      "asset": "bgrc-habitat-wet-meadow",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon released in autotrophic respiration by Mesic wet meadow",
+      "displayName": "Plant respiration C",
+      "value": 350.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed autotrophic respiration, separate from litter decomposition; carbon mass only, not CO2 mass."
+    },
+    "bgrc-habitat-x-decomposition-wet-meadow": {
+      "asset": "bgrc-habitat-wet-meadow-litter",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon mineralized from new litter cohort",
+      "displayName": "Litter respiration C",
+      "value": 112.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Nominal 40% mineralization during year. Remaining organic C held in litter cohort; transfer to old soil pool and dissolved loss unquantified."
+    },
+    "bgrc-habitat-x-fixation-dry-meadow": {
+      "asset": "bgrc-habitat-dry-meadow",
+      "direction": "inflow",
+      "system": "habitat",
+      "quantityName": "Atmospheric CO2 carbon fixed by Dry native meadow",
+      "displayName": "Gross carbon fixation",
+      "value": 1308.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed first-year gross primary production; not a biomass mass inflow and not validated by simulation."
+    },
+    "bgrc-habitat-x-respiration-dry-meadow": {
+      "asset": "bgrc-habitat-dry-meadow",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon released in autotrophic respiration by Dry native meadow",
+      "displayName": "Plant respiration C",
+      "value": 654.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed autotrophic respiration, separate from litter decomposition; carbon mass only, not CO2 mass."
+    },
+    "bgrc-habitat-x-decomposition-dry-meadow": {
+      "asset": "bgrc-habitat-dry-meadow-litter",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon mineralized from new litter cohort",
+      "displayName": "Litter respiration C",
+      "value": 209.28000000000003,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Nominal 40% mineralization during year. Remaining organic C held in litter cohort; transfer to old soil pool and dissolved loss unquantified."
+    },
+    "bgrc-habitat-x-fixation-storm-terraces": {
+      "asset": "bgrc-habitat-storm-terraces",
+      "direction": "inflow",
+      "system": "habitat",
+      "quantityName": "Atmospheric CO2 carbon fixed by Storm terrace planting",
+      "displayName": "Gross carbon fixation",
+      "value": 600.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed first-year gross primary production; not a biomass mass inflow and not validated by simulation."
+    },
+    "bgrc-habitat-x-respiration-storm-terraces": {
+      "asset": "bgrc-habitat-storm-terraces",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon released in autotrophic respiration by Storm terrace planting",
+      "displayName": "Plant respiration C",
+      "value": 300.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed autotrophic respiration, separate from litter decomposition; carbon mass only, not CO2 mass."
+    },
+    "bgrc-habitat-x-decomposition-storm-terraces": {
+      "asset": "bgrc-habitat-storm-terraces-litter",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon mineralized from new litter cohort",
+      "displayName": "Litter respiration C",
+      "value": 96.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Nominal 40% mineralization during year. Remaining organic C held in litter cohort; transfer to old soil pool and dissolved loss unquantified."
+    },
+    "bgrc-habitat-x-fixation-aquatic": {
+      "asset": "bgrc-habitat-aquatic",
+      "direction": "inflow",
+      "system": "habitat",
+      "quantityName": "Atmospheric CO2 carbon fixed by Rain-fed aquatic refuge",
+      "displayName": "Gross carbon fixation",
+      "value": 60.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed first-year gross primary production; not a biomass mass inflow and not validated by simulation."
+    },
+    "bgrc-habitat-x-respiration-aquatic": {
+      "asset": "bgrc-habitat-aquatic",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon released in autotrophic respiration by Rain-fed aquatic refuge",
+      "displayName": "Plant respiration C",
+      "value": 30.0,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Assumed autotrophic respiration, separate from litter decomposition; carbon mass only, not CO2 mass."
+    },
+    "bgrc-habitat-x-decomposition-aquatic": {
+      "asset": "bgrc-habitat-aquatic-litter",
+      "direction": "outflow",
+      "system": "habitat",
+      "quantityName": "Carbon mineralized from new litter cohort",
+      "displayName": "Litter respiration C",
+      "value": 9.600000000000001,
+      "unit": "kg C/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "Nominal 40% mineralization during year. Remaining organic C held in litter cohort; transfer to old soil pool and dissolved loss unquantified."
+    },
+    "bgrc-habitat-x-pond-rain": {
+      "asset": "bgrc-habitat-aquatic",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Direct rainfall on aquatic-refuge surface",
+      "displayName": "Pond direct rain",
+      "value": 200.0,
+      "unit": "m3/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "200 m2 x assumed 1.0 m/year rain inherited from water scenario; contaminated run-on excluded."
+    },
+    "bgrc-habitat-x-pond-evap": {
+      "asset": "bgrc-habitat-aquatic",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Open-water and aquatic-plant evapotranspiration",
+      "displayName": "Pond evapotranspiration",
+      "value": 140.0,
+      "unit": "m3/year",
+      "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+      "basis": "200 m2 x independent 0.7 m/year habitat ET assumption. Matching frozen 70% land-cover ET is bookkeeping compatibility, not a measured water balance."
+    }
+  },
+  "unresolved": [
+    {
+      "id": "bgrc-habitat-u-location",
+      "asset": "bgrc-habitat-site",
+      "direction": "unresolved",
+      "system": "habitat",
+      "quantity": "Exact location, ecoregion and verified native taxon schedule",
+      "unit": "coordinates/taxa",
+      "value": null,
+      "reason": "Humid continental climate alone cannot establish nativity, habitat affinity or provenance.",
+      "affectedCheck": "Native-community claim",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-baseline",
+      "asset": "bgrc-habitat-site",
+      "direction": "unresolved",
+      "system": "habitat",
+      "quantity": "Existing vegetation, wildlife biomass and ecological condition",
+      "unit": "kg C / index",
+      "value": null,
+      "reason": "Low ecological quality is qualitative; no baseline survey or existing biomass was supplied. Existing stocks are not assigned zero.",
+      "affectedCheck": "Restoration gain versus pre-project site",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-contaminants",
+      "asset": "bgrc-habitat-site",
+      "direction": "unresolved",
+      "system": "contaminants",
+      "quantity": "Contaminant inventory and remediation/excavation flows",
+      "unit": "kg/year",
+      "value": null,
+      "reason": "No chemical/geotechnical investigation; planting and capping are conditional. No phytoremediation removal is credited.",
+      "affectedCheck": "Safe brownfield restoration and whole-site balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-soil-carbon",
+      "asset": "bgrc-habitat-grove-rootzone",
+      "direction": "both",
+      "system": "habitat",
+      "quantity": "Old soil and inherited compost organic carbon and decomposition",
+      "unit": "kg C/year",
+      "value": null,
+      "reason": "880 t inherited nominal medium does not specify organic-C content or respiration. New litter accounting excludes this pool.",
+      "affectedCheck": "Whole ecosystem carbon balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-carbon-leaks",
+      "asset": "bgrc-habitat-aquatic-litter",
+      "direction": "both",
+      "system": "habitat",
+      "quantity": "Dissolved organic carbon, herbivory and lateral litter transfers",
+      "unit": "kg C/year",
+      "value": null,
+      "reason": "No measurements; simplified new-cohort carbon sub-balance omits these terms.",
+      "affectedCheck": "Complete physical carbon balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-growth",
+      "asset": "bgrc-habitat-site",
+      "direction": "both",
+      "system": "habitat",
+      "quantity": "Actual fixation, respiration, mortality and biomass carbon fraction",
+      "unit": "kg C/year",
+      "value": null,
+      "reason": "All rates and 0.50 dry-mass carbon fraction are assumptions; weather, establishment, species and soil are unknown.",
+      "affectedCheck": "Measured biomass gain",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-root-volume",
+      "asset": "bgrc-habitat-site",
+      "direction": "unresolved",
+      "system": "rooting-medium",
+      "quantity": "Safe settled rooting volumes, bed load and cap integrity",
+      "unit": "m3 / kPa",
+      "value": null,
+      "reason": "Depths and densities are preliminary; additional mineral soil and retained water impose slope loads. Deep roots must not reach contaminants or damage liner.",
+      "affectedCheck": "Geotechnical and rooting feasibility",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-soil-loss",
+      "asset": "bgrc-habitat-site",
+      "direction": "outflow",
+      "system": "rooting-medium",
+      "quantity": "Root-zone erosion, medium moisture change and installation residue",
+      "unit": "t/year",
+      "value": null,
+      "reason": "Nominal soil balance installs all new material; actual residues and water/organic changes unknown. No whole-site zero waste claim.",
+      "affectedCheck": "Whole media mass and waste balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-hardware",
+      "asset": "bgrc-habitat-aquatic",
+      "direction": "unresolved",
+      "system": "materials",
+      "quantity": "Additional habitat liner, edge, glazing treatment and furnishing materials",
+      "unit": "t",
+      "value": null,
+      "reason": "Frozen material totals do not include a checked habitat bill of quantities. Product ingredient, reuse/FSC/local checks required.",
+      "affectedCheck": "Material compliance and lifecycle impacts",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-water-uptake",
+      "asset": "bgrc-habitat-grove",
+      "direction": "both",
+      "system": "water",
+      "quantity": "Terrestrial irrigation fate, rainwater fluxes and root-zone water stocks",
+      "unit": "m3/year",
+      "value": null,
+      "reason": "Graph records 600 m3 interface allocation only; no terrestrial annual water balance claimed. Irrigation demand may fall or rise.",
+      "affectedCheck": "Complete habitat water balance",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-pond-quality",
+      "asset": "bgrc-habitat-aquatic",
+      "direction": "unresolved",
+      "system": "water",
+      "quantity": "Aquatic chemical/pathogen/nutrient and oxygen regime",
+      "unit": "mg/L",
+      "value": null,
+      "reason": "No water-quality data, criteria, ice model or hydroperiod evidence. Clear appearance is insufficient.",
+      "affectedCheck": "Aquatic life suitability",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-rain-series",
+      "asset": "bgrc-habitat-aquatic",
+      "direction": "both",
+      "system": "water",
+      "quantity": "Actual rainfall/evaporation sequence and seepage/leakage",
+      "unit": "m3/year",
+      "value": null,
+      "reason": "Annual and drought values are scenarios; liner integrity and daily climate unknown. 80 m3 precharge timing unproven.",
+      "affectedCheck": "Refuge reliability",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-water-surplus",
+      "asset": "bgrc-habitat-irrigation",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Unused seasonal reclaimed water when native demand drops",
+      "unit": "m3/year",
+      "value": null,
+      "reason": "Frozen water design already misses zero-irrigation-year surplus handling; no refuge connection may be used for disposal.",
+      "affectedCheck": "Water-system interface feasibility",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-access",
+      "asset": "bgrc-habitat-paths",
+      "direction": "unresolved",
+      "system": "habitat",
+      "quantity": "Topography, route gradients, public safety and habitat disturbance",
+      "unit": "m / assessment",
+      "value": null,
+      "reason": "No survey; paved area alone cannot verify step-free campus connection, barriers, sightlines or slope stability.",
+      "affectedCheck": "Inclusive biophilic access",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-view",
+      "asset": "bgrc-habitat-building-edge",
+      "direction": "unresolved",
+      "system": "habitat",
+      "quantity": "Actual nature-view fraction and bird-safe facade performance",
+      "unit": "fraction",
+      "value": null,
+      "reason": "No drawings, glazing schedule or workstation layout. Product approvals and collision monitoring needed.",
+      "affectedCheck": "Biophilic interior and collision risk",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-energy",
+      "asset": "bgrc-habitat-site",
+      "direction": "unresolved",
+      "system": "electricity",
+      "quantity": "PV shade loss and incremental maintenance/monitoring energy",
+      "unit": "MWh/year",
+      "value": null,
+      "reason": "No tree growth/shadow model or habitat equipment schedule. Keep PV access and solar envelope clear; existing energy misses remain.",
+      "affectedCheck": "Integrated annual energy claim",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-economics",
+      "asset": "bgrc-habitat-site",
+      "direction": "unresolved",
+      "system": "habitat",
+      "quantity": "Capital/operating costs and stewardship staffing",
+      "unit": "currency / hours",
+      "value": null,
+      "reason": "No local costs, budget, wages, supplier bids or maintenance contract. Extra root media and cap works may dominate costs.",
+      "affectedCheck": "Economic feasibility",
+      "status": "unresolved"
+    },
+    {
+      "id": "bgrc-habitat-u-wildlife",
+      "asset": "bgrc-habitat-monitoring",
+      "direction": "unresolved",
+      "system": "habitat",
+      "quantity": "Observed terrestrial and aquatic biodiversity improvement",
+      "unit": "taxa / abundance",
+      "value": null,
+      "reason": "Targets describe planting intent; no colonization or population data. Ecological corridor continuity to campus not mapped.",
+      "affectedCheck": "Biodiversity outcome",
+      "status": "unresolved"
+    }
+  ],
+  "scenarios": {
+    "drought-60-graph.json": {
+      "physicalAssetMapping": {
+        "bgrc-habitat-dry60-aquatic": "bgrc-habitat-aquatic"
+      },
+      "period_days": 60,
+      "systemUnits": {
+        "water": {
+          "flowUnit": "m3/event",
+          "stockUnit": "m3",
+          "flowToStockFactor": 1.0
+        }
+      },
+      "stocks": {
+        "bgrc-habitat-dry60-s-water": {
+          "asset": "bgrc-habitat-dry60-aquatic",
+          "quantityName": "Aquatic refuge liquid water",
+          "displayName": "Refuge water",
+          "opening": 80.0,
+          "closing": 44.0,
+          "unit": "m3"
+        }
+      },
+      "exchanges": {
+        "bgrc-habitat-dry60-x-evap": {
+          "asset": "bgrc-habitat-dry60-aquatic",
+          "direction": "outflow",
+          "system": "water",
+          "quantityName": "Evapotranspiration during rainless test",
+          "displayName": "Drought evaporation",
+          "value": 36.0,
+          "unit": "m3/event"
+        }
+      },
+      "ecologicalMinimum_m3": 20,
+      "result": "passes minimum volume screen",
+      "interpretation": "Not a guarantee of biological survival; ignores ice, leakage and actual daily weather. Zero rainfall is an explicit imposed test condition, not a missing unknown."
+    },
+    "drought-90-graph.json": {
+      "physicalAssetMapping": {
+        "bgrc-habitat-dry90-aquatic": "bgrc-habitat-aquatic"
+      },
+      "period_days": 90,
+      "systemUnits": {
+        "water": {
+          "flowUnit": "m3/event",
+          "stockUnit": "m3",
+          "flowToStockFactor": 1.0
+        }
+      },
+      "stocks": {
+        "bgrc-habitat-dry90-s-water": {
+          "asset": "bgrc-habitat-dry90-aquatic",
+          "quantityName": "Aquatic refuge liquid water",
+          "displayName": "Refuge water",
+          "opening": 80.0,
+          "closing": 26.0,
+          "unit": "m3"
+        }
+      },
+      "exchanges": {
+        "bgrc-habitat-dry90-x-evap": {
+          "asset": "bgrc-habitat-dry90-aquatic",
+          "direction": "outflow",
+          "system": "water",
+          "quantityName": "Evapotranspiration during rainless test",
+          "displayName": "Drought evaporation",
+          "value": 54.0,
+          "unit": "m3/event"
+        }
+      },
+      "ecologicalMinimum_m3": 20,
+      "result": "passes minimum volume screen",
+      "interpretation": "Not a guarantee of biological survival; ignores ice, leakage and actual daily weather. Zero rainfall is an explicit imposed test condition, not a missing unknown."
+    },
+    "drought-120-graph.json": {
+      "physicalAssetMapping": {
+        "bgrc-habitat-dry120-aquatic": "bgrc-habitat-aquatic"
+      },
+      "period_days": 120,
+      "systemUnits": {
+        "water": {
+          "flowUnit": "m3/event",
+          "stockUnit": "m3",
+          "flowToStockFactor": 1.0
+        }
+      },
+      "stocks": {
+        "bgrc-habitat-dry120-s-water": {
+          "asset": "bgrc-habitat-dry120-aquatic",
+          "quantityName": "Aquatic refuge liquid water",
+          "displayName": "Refuge water",
+          "opening": 80.0,
+          "closing": 8.0,
+          "unit": "m3"
+        }
+      },
+      "exchanges": {
+        "bgrc-habitat-dry120-x-evap": {
+          "asset": "bgrc-habitat-dry120-aquatic",
+          "direction": "outflow",
+          "system": "water",
+          "quantityName": "Evapotranspiration during rainless test",
+          "displayName": "Drought evaporation",
+          "value": 72.0,
+          "unit": "m3/event"
+        }
+      },
+      "ecologicalMinimum_m3": 20,
+      "result": "fails minimum volume screen",
+      "interpretation": "Not a guarantee of biological survival; ignores ice, leakage and actual daily weather. Zero rainfall is an explicit imposed test condition, not a missing unknown."
+    },
+    "low_fixation_rejected": {
+      "gross_fixation_multiplier": 0.5,
+      "respiration_and_turnover": "Held at nominal in diagnostic only",
+      "negative_living_stocks_kgC": [
+        [
+          "bgrc-habitat-lowgrowth-sensory",
+          -60.0
+        ],
+        [
+          "bgrc-habitat-lowgrowth-wet-meadow",
+          -210.0
+        ],
+        [
+          "bgrc-habitat-lowgrowth-dry-meadow",
+          -457.79999999999995
+        ],
+        [
+          "bgrc-habitat-lowgrowth-storm-terraces",
+          -180.0
+        ],
+        [
+          "bgrc-habitat-lowgrowth-aquatic",
+          -14.0
+        ]
+      ],
+      "status": "Infeasible stress: some prescribed turnover exceeds available new-cohort carbon. No negative-biomass graph exported. Actual plant loss, respiration and litter would change; quantified nominal flows remain in graph and this is an algebraic feasibility check, not an alternative physical flow set."
+    }
+  },
+  "schemaLimitations": [
+    {
+      "id": "SL01",
+      "limitation": "DTDL quantity maps omit time, capacity, source, uncertainty and biological pool qualifiers.",
+      "resolution": "Linked ledger records keyed by quantity ID hold these; no undeclared model fields added."
+    },
+    {
+      "id": "SL02",
+      "limitation": "Mixed substance stock maps have no system field per stock.",
+      "resolution": "Each stock is assigned its substance system in ledger; kg C, m3 and nominal t are never summed. Boundary requests only habitat; supporting system definitions remain in ledger."
+    },
+    {
+      "id": "SL03",
+      "limitation": "No scenario dimension or ecological KPI schema.",
+      "resolution": "Main graph is nominal first year. Drought graphs use separate prefixes and one boundary each; same physical refuge mapped in ledger. The low-fixation diagnostic is rejected as infeasible and has no physical graph export. Indicators and capacities are linked ledger records, not material flows."
+    },
+    {
+      "id": "SL04",
+      "limitation": "Inherited shared-asset models cannot be mutated.",
+      "resolution": "External subsystem interfaces have new habitat IDs with referenceAsset mapping; their site location is explicit. Do not add interface volumes or areas to frozen-system totals."
+    }
+  ],
+  "design": {
+    "areaAllocation": [
+      {
+        "id": "grove",
+        "label": "Native grove",
+        "area_m2": 1800,
+        "root_depth_m": 0.6,
+        "plant_carbon_kg": 450,
+        "gpp_kgC_m2_year": 0.6,
+        "resp_kgC_m2_year": 0.3,
+        "litter_kgC_m2_year": 0.1,
+        "irrigation_m3_year": 300,
+        "guild": "Locally native small/medium trees, understory shrubs, sedges and shade herbs; 60 trees, 360 shrubs; avoid shading PV."
+      },
+      {
+        "id": "sensory",
+        "label": "Sensory native garden",
+        "area_m2": 600,
+        "root_depth_m": 0.35,
+        "plant_carbon_kg": 60,
+        "gpp_kgC_m2_year": 0.6,
+        "resp_kgC_m2_year": 0.3,
+        "litter_kgC_m2_year": 0.2,
+        "irrigation_m3_year": 120,
+        "guild": "Accessible aromatic, tactile and seasonally flowering native herbs, grasses and 120 shrubs; no edible planting pending exposure review."
+      },
+      {
+        "id": "wet-meadow",
+        "label": "Mesic wet meadow",
+        "area_m2": 1400,
+        "root_depth_m": 0.25,
+        "plant_carbon_kg": 70,
+        "gpp_kgC_m2_year": 0.5,
+        "resp_kgC_m2_year": 0.25,
+        "litter_kgC_m2_year": 0.2,
+        "irrigation_m3_year": 180,
+        "guild": "Locally native moisture-tolerant sedges, rushes, forbs and 120 edge shrubs; moisture fit must be verified."
+      },
+      {
+        "id": "dry-meadow",
+        "label": "Dry native meadow",
+        "area_m2": 3270,
+        "root_depth_m": 0.2,
+        "plant_carbon_kg": 65.4,
+        "gpp_kgC_m2_year": 0.4,
+        "resp_kgC_m2_year": 0.2,
+        "litter_kgC_m2_year": 0.16,
+        "irrigation_m3_year": 0,
+        "guild": "Locally native sun-tolerant grasses and multi-season forbs; seed/plugs with erosion blanket over clean substrate."
+      },
+      {
+        "id": "storm-terraces",
+        "label": "Storm terrace planting",
+        "area_m2": 1200,
+        "root_depth_m": 0.25,
+        "plant_carbon_kg": 60,
+        "gpp_kgC_m2_year": 0.5,
+        "resp_kgC_m2_year": 0.25,
+        "litter_kgC_m2_year": 0.2,
+        "irrigation_m3_year": 0,
+        "guild": "Locally native flood/dry tolerant sedges, rushes and forbs. 300 m3 storm ponding remains above finished media; no trees or blockage of spillways."
+      },
+      {
+        "id": "aquatic",
+        "label": "Rain-fed aquatic refuge",
+        "area_m2": 200,
+        "root_depth_m": 0.15,
+        "plant_carbon_kg": 10,
+        "gpp_kgC_m2_year": 0.3,
+        "resp_kgC_m2_year": 0.15,
+        "litter_kgC_m2_year": 0.12,
+        "irrigation_m3_year": 0,
+        "guild": "Locally native emergent and submerged plant guilds on shelves; allow natural invertebrate colonization, no fish stocking. Root volume is a whole-footprint equivalent; actual shelf distribution pending."
+      }
+    ],
+    "rootingMedium": {
+      "target_volume_m3": 2624.0,
+      "inherited_nominal_volume_m3": 704.7619047619048,
+      "additional_soil_t": 2686.933333333333,
+      "status": "Major construction dependency; not present in frozen materials bill. Reject assumption that 880 t alone provides rooting depth. Slope load, cap, volume compaction and clean material supply need engineering."
+    },
+    "biophilia": {
+      "intent": "Three experiences within existing paving: near-building sensory garden and shaded seating; an overlooking grove/meadow loop; protected aquatic observation. Keep quieter habitat interiors away from route edges. Natural textures use materials-compliant products, seasonal change visible from teaching/work areas, interpret restoration and water cycles through accessible signs.",
+      "targets": {
+        "native_planted_species_min": 60,
+        "native_cover_fraction_year3_min": 0.9,
+        "invasive_cover_fraction_year3_max": 0.02,
+        "woody_survival_year2_min": 0.9,
+        "condition_index_year5_min": 0.6,
+        "condition_improvement_min": 0.2,
+        "new_living_biomass_growth_year1_min": 0.5,
+        "regular_workpoints_nature_view_fraction_min": 0.9,
+        "public_route_length_m": 350,
+        "route_width_m": 3,
+        "rest_nodes": 6,
+        "node_area_m2": 50,
+        "landings_area_m2": 150,
+        "route_longitudinal_slope_max": 0.05
+      },
+      "accessibility": "350 m x 3 m path + six 50 m2 nodes + 150 m2 landings = 1500 m2. 5% longitudinal grade is a design target, not a code assertion. A theoretical 17.5 m rise does not validate campus grade, switchbacks, handrails or cross-slope. Step-free campus route must be surveyed; upper and lower routes require linked accessible alternatives."
+    },
+    "ecologicalQuality": {
+      "metric": "Project condition score = mean of four 0..1 field scores: native cover fraction; one minus invasive cover fraction; locally appropriate vegetation structural-layer score; soil/hydrology function score. Area-weight by the six community footprints. Structural and soil/hydrology rubrics must be fixed with baseline ecologist before use. This is a project monitoring index, not regulatory biodiversity units.",
+      "baseline": null,
+      "targetYear5": 0.6,
+      "targetImprovement": 0.2,
+      "status": "Cannot calculate improvement from unspecified low baseline ecological quality. Planted richness is not wildlife biodiversity."
+    },
+    "speciesSelection": "No species list is claimed native: exact coordinates/ecoregion absent. Survey remnants and reference habitat on the permitted site/campus; approve local-native palette, provenance, moisture/exposure and containment compatibility before purchase. Target at least 60 distinct locally native plant taxa across the six communities; counts must be de-duplicated across zones.",
+    "management": "Staged invasive control after contaminant survey; keep covered/contained soils during works; annual inspection and selective invasive removal; rotational meadow cut leaving refuges; retain clean leaf/woody litter in dedicated layers when testing permits, keep storm inlets clear. No routine pesticide, fertilizer or fish stocking assumption. Replant mortality from approved nursery; added replacements not yet quantified.",
+    "monitoring": "Baseline plus years 1, 3, 5 and annually thereafter: same-season 24 permanent quadrats/edge stations, survival/cover/native richness, photo points and cap inspection. Six fixed pollinator stations with three equal-effort seasonal rounds; bird observations with fixed effort. Aquatic monthly growing-season and post-storm depth, temperature, oxygen, pH, turbidity and nutrients; community survey with no introductions. Set numeric water-quality thresholds with local aquatic ecologist before claiming habitat suitability.",
+    "commissioning": "Investigate contaminants, groundwater, cap and slopes first; define exposure/remediation plan; install stable protected root zones and isolated refuge; certify clean soils/liners; harvest 80 m3 precharge from direct rainfall before aquatic planting; establish terrestrial planting and monitor irrigation demand; open accessible routes only after safety and grade verification."
+  },
+  "integration": {
+    "frozenOutputs": "All preceding files are read-only; habitat additions are separate proposed scope, not edits to prior snapshots.",
+    "water": "Refuge replaces 200 m2 within former 4000 m2 irrigated-garden allocation, leaving 3800 m2 with the same 600 m3/year irrigation envelope. The 0.7 m/year pond ET assumption happens to preserve aggregate annual ET/runoff under inherited assumptions; water scenario is not independently revalidated. Reclaimed 288.8975 and rain 311.1025 m3/year remain terrestrial only. 300 m3 terrace + 1000 m3 vault storage retained; media is below final storm-ponding datum. No pond storage credit to 5-year event.",
+    "materials": "Additional nominal mineral soil is outside the frozen 5415 t installed material total. Revised screening denominator lowers 294 t salvage percentage below 5%; actual habitat hardware masses remain unknown. Additional soil carbon/transport emissions unquantified. Frozen 1.276 t construction disposal persists.",
+    "energy": "No new pump/aerator/fountain proposed. Additional establishment/maintenance energy and tree shading unquantified; no free-energy or zero-energy claim. Avoid mature tree shade on 700 m2 roof PV reservation and 900 m2 canopy."
+  },
+  "export": {
+    "modelSource": "Exact bundled model.json copied byte-for-byte",
+    "modelsIncluded": true,
+    "officialDtdlParserRun": false,
+    "azureImportPerformed": false,
+    "documentationUrl": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+    "documentationScope": "Checked current Explorer JSON import/export workflow only; exact envelope follows bundled reference.",
+    "instructions": "Load exact models as needed, resolve existing model ID conflicts without deleting twins, then Twin Graph > Import Graph > graph.json > review > Save. Scenario graphs are alternatives, not additional physical assets.",
+    "query": "SELECT * FROM digitaltwins T WHERE STARTSWITH(T.$dtId, 'bgrc-habitat-')"
+  }
+}

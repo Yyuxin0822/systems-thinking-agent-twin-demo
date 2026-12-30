@@ -1,0 +1,1537 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "bgrc-habitat-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Proposed habitat assemblies at garden research center",
+        "displayName": "Habitat garden site",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-habitat-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "Habitat subsystem on the 12,000 m2 brownfield garden extension; includes proposed plant communities, clean root zones, litter beds and aquatic refuge. Existing on-site irrigation and storm inlet are external interfaces to this subsystem, not off-site facilities. Existing contaminated soil, upstream treatment and the rest of the campus are not balanced.",
+        "period": "First 365-day establishment year, beginning before nursery planting; calendar dates unknown. Inherited soil/compost already delivered at opening. New root-zone installation and planting occur at the start of this year.",
+        "isEnvironment": true,
+        "stockIds": {
+          "bgrc-habitat-s-grove-living": true,
+          "bgrc-habitat-s-grove-litter-dead": true,
+          "bgrc-habitat-s-grove-rootzone-medium": true,
+          "bgrc-habitat-s-sensory-living": true,
+          "bgrc-habitat-s-sensory-litter-dead": true,
+          "bgrc-habitat-s-sensory-rootzone-medium": true,
+          "bgrc-habitat-s-wet-meadow-living": true,
+          "bgrc-habitat-s-wet-meadow-litter-dead": true,
+          "bgrc-habitat-s-wet-meadow-rootzone-medium": true,
+          "bgrc-habitat-s-dry-meadow-living": true,
+          "bgrc-habitat-s-dry-meadow-litter-dead": true,
+          "bgrc-habitat-s-dry-meadow-rootzone-medium": true,
+          "bgrc-habitat-s-storm-terraces-living": true,
+          "bgrc-habitat-s-storm-terraces-litter-dead": true,
+          "bgrc-habitat-s-storm-terraces-rootzone-medium": true,
+          "bgrc-habitat-s-aquatic-living": true,
+          "bgrc-habitat-s-aquatic-litter-dead": true,
+          "bgrc-habitat-s-aquatic-rootzone-medium": true,
+          "bgrc-habitat-s-aquatic-water": true
+        },
+        "flowIds": {
+          "bgrc-habitat-f-plant-grove": true,
+          "bgrc-habitat-f-litter-grove": true,
+          "bgrc-habitat-f-soil-grove": true,
+          "bgrc-habitat-f-irrigation-grove": true,
+          "bgrc-habitat-f-plant-sensory": true,
+          "bgrc-habitat-f-litter-sensory": true,
+          "bgrc-habitat-f-soil-sensory": true,
+          "bgrc-habitat-f-irrigation-sensory": true,
+          "bgrc-habitat-f-plant-wet-meadow": true,
+          "bgrc-habitat-f-litter-wet-meadow": true,
+          "bgrc-habitat-f-soil-wet-meadow": true,
+          "bgrc-habitat-f-irrigation-wet-meadow": true,
+          "bgrc-habitat-f-plant-dry-meadow": true,
+          "bgrc-habitat-f-litter-dry-meadow": true,
+          "bgrc-habitat-f-soil-dry-meadow": true,
+          "bgrc-habitat-f-plant-storm-terraces": true,
+          "bgrc-habitat-f-litter-storm-terraces": true,
+          "bgrc-habitat-f-soil-storm-terraces": true,
+          "bgrc-habitat-f-plant-aquatic": true,
+          "bgrc-habitat-f-litter-aquatic": true,
+          "bgrc-habitat-f-soil-aquatic": true,
+          "bgrc-habitat-f-pond-overflow": true
+        },
+        "boundarySystemDefinition": {
+          "habitat": {
+            "flowUnit": "kg C/year",
+            "stockUnit": "kg C",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-nursery",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Unselected external native plant and seed nursery",
+        "displayName": "Native plant nursery",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-habitat-soil-yard",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Unselected certified clean mineral-soil supplier",
+        "displayName": "Clean soil supplier",
+        "system": "rooting-medium",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-habitat-irrigation",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Frozen water-system irrigation distribution interface",
+        "displayName": "Existing drip interface",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-habitat-storm-inlet",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Frozen water-system lined storm collection inlet",
+        "displayName": "Existing storm inlet",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-habitat-paths",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Accessible paths, six rest nodes and campus connection assembly",
+        "displayName": "Garden paths and seats",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-habitat-building-edge",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Nature-facing occupied rooms, bird-conscious glazing and sheltered threshold assembly",
+        "displayName": "Building biophilic edge",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-habitat-monitoring",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Permanent vegetation quadrats, aquatic sampling points, depth staff and habitat monitoring database",
+        "displayName": "Habitat monitoring kit",
+        "system": "habitat",
+        "stock": {}
+      },
+      {
+        "$dtId": "bgrc-habitat-grove",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Native grove plant community assembly",
+        "displayName": "Native grove",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-grove-living": {
+            "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+            "displayName": "New living biomass C",
+            "opening": 0.0,
+            "closing": 810.0,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-grove-litter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "New litter and deadwood layer of Native grove",
+        "displayName": "Native grove litter",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-grove-litter-dead": {
+            "quantityName": "Carbon in new retained litter and deadwood",
+            "displayName": "Retained litter carbon",
+            "opening": 0.0,
+            "closing": 108.0,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-grove-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Native grove",
+        "displayName": "Native grove soil",
+        "system": "rooting-medium",
+        "stock": {
+          "bgrc-habitat-s-grove-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 362.1951219512195,
+            "closing": 1468.0975609756097,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-sensory",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Sensory native garden plant community assembly",
+        "displayName": "Sensory native garden",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-sensory-living": {
+            "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+            "displayName": "New living biomass C",
+            "opening": 0.0,
+            "closing": 120.0,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-sensory-litter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "New litter and deadwood layer of Sensory native garden",
+        "displayName": "Sensory native  litter",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-sensory-litter-dead": {
+            "quantityName": "Carbon in new retained litter and deadwood",
+            "displayName": "Retained litter carbon",
+            "opening": 0.0,
+            "closing": 72.0,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-sensory-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Sensory native garden",
+        "displayName": "Sensory native g soil",
+        "system": "rooting-medium",
+        "stock": {
+          "bgrc-habitat-s-sensory-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 70.42682926829268,
+            "closing": 285.4634146341463,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-wet-meadow",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Mesic wet meadow plant community assembly",
+        "displayName": "Mesic wet meadow",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-wet-meadow-living": {
+            "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+            "displayName": "New living biomass C",
+            "opening": 0.0,
+            "closing": 140.0,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-wet-meadow-litter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "New litter and deadwood layer of Mesic wet meadow",
+        "displayName": "Mesic wet meado litter",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-wet-meadow-litter-dead": {
+            "quantityName": "Carbon in new retained litter and deadwood",
+            "displayName": "Retained litter carbon",
+            "opening": 0.0,
+            "closing": 168.0,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-wet-meadow-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Mesic wet meadow",
+        "displayName": "Mesic wet meadow soil",
+        "system": "rooting-medium",
+        "stock": {
+          "bgrc-habitat-s-wet-meadow-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 117.37804878048782,
+            "closing": 475.7723577235772,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-dry-meadow",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Dry native meadow plant community assembly",
+        "displayName": "Dry native meadow",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-dry-meadow-living": {
+            "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+            "displayName": "New living biomass C",
+            "opening": 0.0,
+            "closing": 196.20000000000005,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-dry-meadow-litter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "New litter and deadwood layer of Dry native meadow",
+        "displayName": "Dry native mead litter",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-dry-meadow-litter-dead": {
+            "quantityName": "Carbon in new retained litter and deadwood",
+            "displayName": "Retained litter carbon",
+            "opening": 0.0,
+            "closing": 313.92,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-dry-meadow-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Dry native meadow",
+        "displayName": "Dry native meado soil",
+        "system": "rooting-medium",
+        "stock": {
+          "bgrc-habitat-s-dry-meadow-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 219.32926829268294,
+            "closing": 889.0146341463415,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-storm-terraces",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Storm terrace planting plant community assembly",
+        "displayName": "Storm terrace planting",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-storm-terraces-living": {
+            "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+            "displayName": "New living biomass C",
+            "opening": 0.0,
+            "closing": 120.0,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-storm-terraces-litter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "New litter and deadwood layer of Storm terrace planting",
+        "displayName": "Storm terrace p litter",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-storm-terraces-litter-dead": {
+            "quantityName": "Carbon in new retained litter and deadwood",
+            "displayName": "Retained litter carbon",
+            "opening": 0.0,
+            "closing": 144.0,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-storm-terraces-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Storm terrace planting",
+        "displayName": "Storm terrace pl soil",
+        "system": "rooting-medium",
+        "stock": {
+          "bgrc-habitat-s-storm-terraces-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 100.60975609756098,
+            "closing": 407.8048780487805,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-aquatic",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Rain-fed aquatic refuge plant community assembly",
+        "displayName": "Rain-fed aquatic refuge",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-aquatic-living": {
+            "quantityName": "Carbon in newly planted living above- and below-ground biomass",
+            "displayName": "New living biomass C",
+            "opening": 0.0,
+            "closing": 16.0,
+            "unit": "kg C"
+          },
+          "bgrc-habitat-s-aquatic-water": {
+            "quantityName": "Water retained in the isolated aquatic refuge",
+            "displayName": "Aquatic refuge water",
+            "opening": 80.0,
+            "closing": 80.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-aquatic-litter",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "New litter and deadwood layer of Rain-fed aquatic refuge",
+        "displayName": "Rain-fed aquati litter",
+        "system": "habitat",
+        "stock": {
+          "bgrc-habitat-s-aquatic-litter-dead": {
+            "quantityName": "Carbon in new retained litter and deadwood",
+            "displayName": "Retained litter carbon",
+            "opening": 0.0,
+            "closing": 14.399999999999999,
+            "unit": "kg C"
+          }
+        }
+      },
+      {
+        "$dtId": "bgrc-habitat-aquatic-rootzone",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Engineered clean rooting-medium bed under Rain-fed aquatic refuge",
+        "displayName": "Rain-fed aquatic soil",
+        "system": "rooting-medium",
+        "stock": {
+          "bgrc-habitat-s-aquatic-rootzone-medium": {
+            "quantityName": "Nominal mass of clean root-zone medium",
+            "displayName": "Clean root medium",
+            "opening": 10.060975609756097,
+            "closing": 40.78048780487804,
+            "unit": "t"
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "bgrc-habitat-r-boundary",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-irrigation",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-irrigation",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-storm-inlet",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-storm-inlet",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-paths",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-paths",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-building-edge",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-building-edge",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-monitoring",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-monitoring",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-grove",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-grove",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-plant-grove",
+        "$sourceId": "bgrc-habitat-nursery",
+        "$targetId": "bgrc-habitat-grove",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon in nursery plants and seeds delivered to Native grove",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-plant-grove": {
+            "quantityName": "Carbon in nursery plants and seeds delivered to Native grove",
+            "displayName": "Nursery plant carbon",
+            "value": 450.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-fixation-grove",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-grove",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "habitat",
+        "quantityName": "Atmospheric CO2 carbon fixed by Native grove",
+        "displayName": "Gross carbon fixation",
+        "value": 1080.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-respiration-grove",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-grove",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon released in autotrophic respiration by Native grove",
+        "displayName": "Plant respiration C",
+        "value": 540.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-grove-litter",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-grove-litter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-litter-grove",
+        "$sourceId": "bgrc-habitat-grove",
+        "$targetId": "bgrc-habitat-grove-litter",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon transferred from new plant cohort to litter layer",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-litter-grove": {
+            "quantityName": "Carbon transferred from new plant cohort to litter layer",
+            "displayName": "Plant litter carbon",
+            "value": 180.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-decomposition-grove",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-grove-litter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon mineralized from new litter cohort",
+        "displayName": "Litter respiration C",
+        "value": 72.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-grove-rootzone",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-grove-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-soil-grove",
+        "$sourceId": "bgrc-habitat-soil-yard",
+        "$targetId": "bgrc-habitat-grove-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "Additional clean mineral soil delivered to Native grove",
+        "system": "rooting-medium",
+        "flow": {
+          "bgrc-habitat-f-soil-grove": {
+            "quantityName": "Additional clean mineral soil delivered to Native grove",
+            "displayName": "Additional clean soil",
+            "value": 1105.90243902439,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-irrigation-grove",
+        "$sourceId": "bgrc-habitat-irrigation",
+        "$targetId": "bgrc-habitat-grove",
+        "$relationshipName": "flowsTo",
+        "name": "Allocated existing water-system irrigation to Native grove",
+        "system": "water",
+        "flow": {
+          "bgrc-habitat-f-irrigation-grove": {
+            "quantityName": "Allocated existing water-system irrigation to Native grove",
+            "displayName": "Existing irrigation share",
+            "value": 300.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-sensory",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-sensory",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-plant-sensory",
+        "$sourceId": "bgrc-habitat-nursery",
+        "$targetId": "bgrc-habitat-sensory",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon in nursery plants and seeds delivered to Sensory native garden",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-plant-sensory": {
+            "quantityName": "Carbon in nursery plants and seeds delivered to Sensory native garden",
+            "displayName": "Nursery plant carbon",
+            "value": 60.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-fixation-sensory",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-sensory",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "habitat",
+        "quantityName": "Atmospheric CO2 carbon fixed by Sensory native garden",
+        "displayName": "Gross carbon fixation",
+        "value": 360.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-respiration-sensory",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-sensory",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon released in autotrophic respiration by Sensory native garden",
+        "displayName": "Plant respiration C",
+        "value": 180.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-sensory-litter",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-sensory-litter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-litter-sensory",
+        "$sourceId": "bgrc-habitat-sensory",
+        "$targetId": "bgrc-habitat-sensory-litter",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon transferred from new plant cohort to litter layer",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-litter-sensory": {
+            "quantityName": "Carbon transferred from new plant cohort to litter layer",
+            "displayName": "Plant litter carbon",
+            "value": 120.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-decomposition-sensory",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-sensory-litter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon mineralized from new litter cohort",
+        "displayName": "Litter respiration C",
+        "value": 48.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-sensory-rootzone",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-sensory-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-soil-sensory",
+        "$sourceId": "bgrc-habitat-soil-yard",
+        "$targetId": "bgrc-habitat-sensory-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "Additional clean mineral soil delivered to Sensory native garden",
+        "system": "rooting-medium",
+        "flow": {
+          "bgrc-habitat-f-soil-sensory": {
+            "quantityName": "Additional clean mineral soil delivered to Sensory native garden",
+            "displayName": "Additional clean soil",
+            "value": 215.03658536585363,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-irrigation-sensory",
+        "$sourceId": "bgrc-habitat-irrigation",
+        "$targetId": "bgrc-habitat-sensory",
+        "$relationshipName": "flowsTo",
+        "name": "Allocated existing water-system irrigation to Sensory native garden",
+        "system": "water",
+        "flow": {
+          "bgrc-habitat-f-irrigation-sensory": {
+            "quantityName": "Allocated existing water-system irrigation to Sensory native garden",
+            "displayName": "Existing irrigation share",
+            "value": 120.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-wet-meadow",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-wet-meadow",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-plant-wet-meadow",
+        "$sourceId": "bgrc-habitat-nursery",
+        "$targetId": "bgrc-habitat-wet-meadow",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon in nursery plants and seeds delivered to Mesic wet meadow",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-plant-wet-meadow": {
+            "quantityName": "Carbon in nursery plants and seeds delivered to Mesic wet meadow",
+            "displayName": "Nursery plant carbon",
+            "value": 70.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-fixation-wet-meadow",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-wet-meadow",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "habitat",
+        "quantityName": "Atmospheric CO2 carbon fixed by Mesic wet meadow",
+        "displayName": "Gross carbon fixation",
+        "value": 700.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-respiration-wet-meadow",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-wet-meadow",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon released in autotrophic respiration by Mesic wet meadow",
+        "displayName": "Plant respiration C",
+        "value": 350.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-wet-meadow-litter",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-wet-meadow-litter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-litter-wet-meadow",
+        "$sourceId": "bgrc-habitat-wet-meadow",
+        "$targetId": "bgrc-habitat-wet-meadow-litter",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon transferred from new plant cohort to litter layer",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-litter-wet-meadow": {
+            "quantityName": "Carbon transferred from new plant cohort to litter layer",
+            "displayName": "Plant litter carbon",
+            "value": 280.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-decomposition-wet-meadow",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-wet-meadow-litter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon mineralized from new litter cohort",
+        "displayName": "Litter respiration C",
+        "value": 112.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-wet-meadow-rootzone",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-wet-meadow-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-soil-wet-meadow",
+        "$sourceId": "bgrc-habitat-soil-yard",
+        "$targetId": "bgrc-habitat-wet-meadow-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "Additional clean mineral soil delivered to Mesic wet meadow",
+        "system": "rooting-medium",
+        "flow": {
+          "bgrc-habitat-f-soil-wet-meadow": {
+            "quantityName": "Additional clean mineral soil delivered to Mesic wet meadow",
+            "displayName": "Additional clean soil",
+            "value": 358.3943089430894,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-irrigation-wet-meadow",
+        "$sourceId": "bgrc-habitat-irrigation",
+        "$targetId": "bgrc-habitat-wet-meadow",
+        "$relationshipName": "flowsTo",
+        "name": "Allocated existing water-system irrigation to Mesic wet meadow",
+        "system": "water",
+        "flow": {
+          "bgrc-habitat-f-irrigation-wet-meadow": {
+            "quantityName": "Allocated existing water-system irrigation to Mesic wet meadow",
+            "displayName": "Existing irrigation share",
+            "value": 180.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-dry-meadow",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-dry-meadow",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-plant-dry-meadow",
+        "$sourceId": "bgrc-habitat-nursery",
+        "$targetId": "bgrc-habitat-dry-meadow",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon in nursery plants and seeds delivered to Dry native meadow",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-plant-dry-meadow": {
+            "quantityName": "Carbon in nursery plants and seeds delivered to Dry native meadow",
+            "displayName": "Nursery plant carbon",
+            "value": 65.4,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-fixation-dry-meadow",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-dry-meadow",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "habitat",
+        "quantityName": "Atmospheric CO2 carbon fixed by Dry native meadow",
+        "displayName": "Gross carbon fixation",
+        "value": 1308.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-respiration-dry-meadow",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-dry-meadow",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon released in autotrophic respiration by Dry native meadow",
+        "displayName": "Plant respiration C",
+        "value": 654.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-dry-meadow-litter",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-dry-meadow-litter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-litter-dry-meadow",
+        "$sourceId": "bgrc-habitat-dry-meadow",
+        "$targetId": "bgrc-habitat-dry-meadow-litter",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon transferred from new plant cohort to litter layer",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-litter-dry-meadow": {
+            "quantityName": "Carbon transferred from new plant cohort to litter layer",
+            "displayName": "Plant litter carbon",
+            "value": 523.2,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-decomposition-dry-meadow",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-dry-meadow-litter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon mineralized from new litter cohort",
+        "displayName": "Litter respiration C",
+        "value": 209.28000000000003,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-dry-meadow-rootzone",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-dry-meadow-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-soil-dry-meadow",
+        "$sourceId": "bgrc-habitat-soil-yard",
+        "$targetId": "bgrc-habitat-dry-meadow-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "Additional clean mineral soil delivered to Dry native meadow",
+        "system": "rooting-medium",
+        "flow": {
+          "bgrc-habitat-f-soil-dry-meadow": {
+            "quantityName": "Additional clean mineral soil delivered to Dry native meadow",
+            "displayName": "Additional clean soil",
+            "value": 669.6853658536585,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-storm-terraces",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-storm-terraces",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-plant-storm-terraces",
+        "$sourceId": "bgrc-habitat-nursery",
+        "$targetId": "bgrc-habitat-storm-terraces",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon in nursery plants and seeds delivered to Storm terrace planting",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-plant-storm-terraces": {
+            "quantityName": "Carbon in nursery plants and seeds delivered to Storm terrace planting",
+            "displayName": "Nursery plant carbon",
+            "value": 60.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-fixation-storm-terraces",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-storm-terraces",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "habitat",
+        "quantityName": "Atmospheric CO2 carbon fixed by Storm terrace planting",
+        "displayName": "Gross carbon fixation",
+        "value": 600.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-respiration-storm-terraces",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-storm-terraces",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon released in autotrophic respiration by Storm terrace planting",
+        "displayName": "Plant respiration C",
+        "value": 300.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-storm-terraces-litter",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-storm-terraces-litter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-litter-storm-terraces",
+        "$sourceId": "bgrc-habitat-storm-terraces",
+        "$targetId": "bgrc-habitat-storm-terraces-litter",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon transferred from new plant cohort to litter layer",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-litter-storm-terraces": {
+            "quantityName": "Carbon transferred from new plant cohort to litter layer",
+            "displayName": "Plant litter carbon",
+            "value": 240.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-decomposition-storm-terraces",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-storm-terraces-litter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon mineralized from new litter cohort",
+        "displayName": "Litter respiration C",
+        "value": 96.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-storm-terraces-rootzone",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-storm-terraces-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-soil-storm-terraces",
+        "$sourceId": "bgrc-habitat-soil-yard",
+        "$targetId": "bgrc-habitat-storm-terraces-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "Additional clean mineral soil delivered to Storm terrace planting",
+        "system": "rooting-medium",
+        "flow": {
+          "bgrc-habitat-f-soil-storm-terraces": {
+            "quantityName": "Additional clean mineral soil delivered to Storm terrace planting",
+            "displayName": "Additional clean soil",
+            "value": 307.1951219512195,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-aquatic",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-aquatic",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-plant-aquatic",
+        "$sourceId": "bgrc-habitat-nursery",
+        "$targetId": "bgrc-habitat-aquatic",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon in nursery plants and seeds delivered to Rain-fed aquatic refuge",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-plant-aquatic": {
+            "quantityName": "Carbon in nursery plants and seeds delivered to Rain-fed aquatic refuge",
+            "displayName": "Nursery plant carbon",
+            "value": 10.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-fixation-aquatic",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-aquatic",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "habitat",
+        "quantityName": "Atmospheric CO2 carbon fixed by Rain-fed aquatic refuge",
+        "displayName": "Gross carbon fixation",
+        "value": 60.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-respiration-aquatic",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-aquatic",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon released in autotrophic respiration by Rain-fed aquatic refuge",
+        "displayName": "Plant respiration C",
+        "value": 30.0,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-aquatic-litter",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-aquatic-litter",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-litter-aquatic",
+        "$sourceId": "bgrc-habitat-aquatic",
+        "$targetId": "bgrc-habitat-aquatic-litter",
+        "$relationshipName": "flowsTo",
+        "name": "Carbon transferred from new plant cohort to litter layer",
+        "system": "habitat",
+        "flow": {
+          "bgrc-habitat-f-litter-aquatic": {
+            "quantityName": "Carbon transferred from new plant cohort to litter layer",
+            "displayName": "Plant litter carbon",
+            "value": 24.0,
+            "unit": "kg C/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-decomposition-aquatic",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-aquatic-litter",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "habitat",
+        "quantityName": "Carbon mineralized from new litter cohort",
+        "displayName": "Litter respiration C",
+        "value": 9.600000000000001,
+        "unit": "kg C/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-contains-aquatic-rootzone",
+        "$sourceId": "bgrc-habitat-site",
+        "$targetId": "bgrc-habitat-aquatic-rootzone",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-soil-aquatic",
+        "$sourceId": "bgrc-habitat-soil-yard",
+        "$targetId": "bgrc-habitat-aquatic-rootzone",
+        "$relationshipName": "flowsTo",
+        "name": "Additional clean mineral soil delivered to Rain-fed aquatic refuge",
+        "system": "rooting-medium",
+        "flow": {
+          "bgrc-habitat-f-soil-aquatic": {
+            "quantityName": "Additional clean mineral soil delivered to Rain-fed aquatic refuge",
+            "displayName": "Additional clean soil",
+            "value": 30.719512195121947,
+            "unit": "t/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-pond-rain",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-aquatic",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Direct rainfall on aquatic-refuge surface",
+        "displayName": "Pond direct rain",
+        "value": 200.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-x-pond-evap",
+        "$sourceId": "bgrc-habitat-boundary",
+        "$targetId": "bgrc-habitat-aquatic",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Open-water and aquatic-plant evapotranspiration",
+        "displayName": "Pond evapotranspiration",
+        "value": 140.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "bgrc-habitat-r-pond-overflow",
+        "$sourceId": "bgrc-habitat-aquatic",
+        "$targetId": "bgrc-habitat-storm-inlet",
+        "$relationshipName": "flowsTo",
+        "name": "Aquatic-refuge filtered overflow to existing storm system",
+        "system": "water",
+        "flow": {
+          "bgrc-habitat-f-pond-overflow": {
+            "quantityName": "Aquatic-refuge filtered overflow to existing storm system",
+            "displayName": "Pond overflow",
+            "value": 60.0,
+            "unit": "m3/year"
+          }
+        }
+      }
+    ]
+  }
+}
