@@ -1,0 +1,2580 @@
+{
+  "schema_version": "1.0",
+  "design_id": "north-european-harbor-district-energy",
+  "status": "Conditional concept design; arithmetic verified; target compliance not empirically demonstrated",
+  "provenance": {
+    "design_inputs": [
+      "Frozen human request in this task",
+      "environmental-metabolism-modeling SKILL.md",
+      "bundled references/dtdl-export.md",
+      "bundled references/model.json"
+    ],
+    "excluded_inputs": "No prior conversations, memory, Notion, other projects, runs or cases used. No external design evidence used.",
+    "format_only_reference": {
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+      "observed": "Current documentation supports JSON graph import/export and DTDL v2 models; retrieved 2026-12-30 in tool environment. Exact envelope from bundled export specification; no live export or import performed."
+    }
+  },
+  "period": {
+    "label": "Reference operating year Y1",
+    "duration_days": 365,
+    "start": "Y1 day 0, 00:00",
+    "end": "Y1 day 365, 00:00",
+    "weather": "Uncalibrated representative North European year; no specific city weather file"
+  },
+  "scope": {
+    "district_ha": 200,
+    "water_ha": 50,
+    "land_ha": 150,
+    "apartments": 11000,
+    "residents": 25000,
+    "selected_option": "Heat extraction, evaluated against 80 kWh/m2/year total and 25 electricity",
+    "building_system": "Balanced ventilation heat recovery, low-temperature space heating, central wastewater and harbor heat extraction; authority classification not established",
+    "energy_boundary": "All purchased heat at district inlet plus gross electricity to building common services and central energy assets; no export netting and no renewable certificate energy offset. Household electricity excluded from cap.",
+    "waste_recovery_denominator": "10000 MWh/year chemical LHV of assumed energy-eligible residual waste after material hierarchy; all omitted fractions must be audited.",
+    "wastewater_recovery_denominator": "12734.85 MWh/year sensible heat above 7 degC in assumed sanitary wastewater. Wastewater chemical energy unresolved.",
+    "recovered_energy_numerator": "Source-origin energy reaching building heat meters after proportional network and buffer losses. Heat-pump electricity excluded. Separate 80% tests for each stream and combined test.",
+    "all_heating_definition": "Waste heat + wastewater heat + ambient harbor heat + electricity with accepted renewable green label, including resistance backup. No fossil dispatch assumed. Waste heat is allowed by brief, not claimed entirely biogenic or carbon-neutral.",
+    "operational_scope_limit": "Consumer goods energy begins at waste receiving interface; household electricity and complete life-cycle, transport, water and treatment systems not closed."
+  },
+  "systemUnits": {
+    "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    },
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+    },
+    "waste_mass": {
+      "flowUnit": "tonne/year",
+      "stockUnit": "tonne",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assumptions": [
+    {
+      "id": "A01",
+      "name": "Heated area",
+      "value": 90.0,
+      "unit": "m2/apartment",
+      "basis": "11,000 x 90 = 990,000 m2, including allocated heated common areas. The brief does not provide the regulatory floor-area definition. Not a surveyed value.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A02",
+      "name": "Annual useful heat intensity",
+      "value": 50.0,
+      "unit": "kWh/m2/year",
+      "basis": "25 space heating + 25 domestic hot water. Envelope, balanced ventilation heat recovery and low-temperature emitters are design requirements; no calibrated building simulation.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A03",
+      "name": "Building services electricity intensity",
+      "value": 9.0,
+      "unit": "kWh/m2/year",
+      "basis": "4 fans, 2 pumps/controls, 2 lifts, 1 common lighting. Additional central plant auxiliaries separately included; 150 MWh off-site waste hub electricity included in a conservative scope check. No household demand estimate.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A04",
+      "name": "Wastewater flow and sensible heat basis",
+      "value": 150.0,
+      "unit": "L/resident/day",
+      "basis": "25,000 residents, 365 days, 15 degC inlet, 7 degC reference floor, water heat capacity 1.163 kWh/m3/K. Simplified supply equals wastewater with no net water storage. Temperatures, dilution, potable losses and downstream treatment constraints unverified.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A05",
+      "name": "Residual waste feed and recovery",
+      "value": 5000.0,
+      "unit": "tonne/year",
+      "basis": "200 kg/resident/year, LHV 2 MWh/tonne, 10,000 MWh extractable denominator. 90% chemical-to-heat efficiency net of off-site return-main losses, before on-site losses. Material hierarchy retained; audit of all energy-eligible waste fractions is required before applying this denominator.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A06",
+      "name": "Wastewater source capture fraction",
+      "value": 0.9,
+      "unit": "dimensionless",
+      "basis": "Extract 90% of sensible heat above 7 degC. This corresponds to 7.8 degC before the additional 50 MWh/year equalization loss (about 7.769 degC after it) at constant 15 degC inlet. Compressor electricity is excluded from recovered-energy numerator.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A07",
+      "name": "Wastewater heat pump annual COP",
+      "value": 4.0,
+      "unit": "dimensionless",
+      "basis": "Electric drive = captured source/(COP-1); no source-heat double counting. Annual scenario at 65 degC header supply only; no manufacturer curve or measured fouling.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A08",
+      "name": "Harbor heat pump and water basis",
+      "value": 3.5,
+      "unit": "annual COP",
+      "basis": "Harbor heat supplies the residual annual balance. Intake/outfall cooling 3 K and 1.163 kWh/m3/K. Heat-pump output feeds a provisional 65 degC header. Peak sizing COP 3.0 is a separate assumption. Temperature, ice, ecology and available flow unknown.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A09",
+      "name": "Green electric boiler annual dispatch",
+      "value": 100.0,
+      "unit": "MWh electricity/year",
+      "basis": "99% conversion, 99 MWh heat and 1 MWh loss. Installed capacity 45 MW thermal (3 x 15); annual operation is not inferred from nameplate. Winter duty may be materially greater.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A10",
+      "name": "Buffer operation",
+      "value": 5000.0,
+      "unit": "MWh charge/year",
+      "basis": "4,950 MWh discharge + 50 MWh loss, opening and closing heat 50 MWh above 35 degC, water 2,870 m3. Capacity 100.1343 MWh at 30 K usable swing (65 to 35 degC); charge/discharge rating 12 MW. Cyclic operation is an assumption, not an optimized schedule.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A11",
+      "name": "Waste inventory at reference-year endpoints",
+      "value": 40.0,
+      "unit": "tonne",
+      "basis": "40 tonne and 80 MWh LHV at both endpoints; 100 tonne storage capacity. Endpoint stocks are operating set points, not measurements.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A12",
+      "name": "Annual and peak district network heat delivery efficiency",
+      "value": 0.95,
+      "unit": "dimensionless",
+      "basis": "5% heat loss downstream of central production; buffer loss is additional. Uniform source allocation of total losses; source tracing is accounting, not segregated piping.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A13",
+      "name": "Monthly heat load allocation",
+      "value": 1.0,
+      "unit": "year",
+      "basis": "DHW and source recovery proportional to month days. Space-heat fractions Jan-Dec: 0.18,0.15,0.12,0.08,0.03,0.005,0,0.005,0.03,0.09,0.14,0.17. An illustrative seasonality check, not hourly validation.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A14",
+      "name": "Land reservation",
+      "value": 3.0,
+      "unit": "ha",
+      "basis": "0.60 energy center, 0.15 tank compound, 1.50 service corridors, 0.25 intake/outfall access, 0.50 refuse stations. Concept reservations; no surveyed layout or buried utility plan.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A15",
+      "name": "Peak heat sizing",
+      "value": 35.0,
+      "unit": "W/m2 space heat",
+      "basis": "34.65 MW space heat + 6 MW diversified DHW = 40.65 MW useful; divided by 0.95 gives 42.789 MW at plant. No weather design temperature or hourly diversity evidence.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "A16",
+      "name": "Wastewater equalization vessel",
+      "value": 1000.0,
+      "unit": "m3 capacity",
+      "basis": "300 m3 opening/closing inventory at 15 degC holds 2.7912 MWh above 7 degC. Standing loss 50 MWh/year assumed. 700 m3 available headroom buffers about 3.78 h at 400 m3/h inlet and 214.96 m3/h heat-pump-compatible processing. This is a static screen only.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    },
+    {
+      "id": "P01",
+      "name": "Electricity environmental attribute",
+      "value": 1.0,
+      "unit": "required green-label share",
+      "basis": "Every purchased kWh for heat, auxiliaries and common services must carry a locally recognized independent renewable-electricity green label with matching certificate retirement. Household contracts should meet the same policy although their energy is excluded from the cap. Specific scheme recognition and procurement not evidenced.",
+      "evidence_status": "Explicit design assumption / procurement requirement; not measured or independently evidenced"
+    }
+  ],
+  "assets": {
+    "nehe-site": {
+      "location": "on-site",
+      "role": "process",
+      "description": "200 ha site, 150 ha land and 50 ha water. Operational energy subsystem; excludes household electricity from purchase KPI only.",
+      "capacity": [],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-residential-services": {
+      "location": "on-site",
+      "role": "output",
+      "description": "Identifiable building service assemblies for all apartments and heated common areas. Internal sensible gains are not credited separately.",
+      "capacity": [
+        {
+          "name": "Conditioned floor area",
+          "value": 990000.0,
+          "unit": "m2",
+          "basis": "A01"
+        },
+        {
+          "name": "Design heat delivery",
+          "value": 40.65,
+          "unit": "MW",
+          "basis": "A15"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-network": {
+      "location": "on-site",
+      "role": "process",
+      "description": "65/35 degC provisional network, weather compensated; DHW hygiene temperatures require final substation design.",
+      "capacity": [
+        {
+          "name": "Thermal transfer rating",
+          "value": 50.0,
+          "unit": "MW",
+          "basis": "Design choice"
+        },
+        {
+          "name": "Provisional supply temperature",
+          "value": 65.0,
+          "unit": "degC",
+          "basis": "Unverified design choice"
+        },
+        {
+          "name": "Provisional return temperature",
+          "value": 35.0,
+          "unit": "degC",
+          "basis": "Unverified design choice"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-buffer": {
+      "location": "on-site",
+      "role": "process",
+      "description": "Daily and intraday buffer; no seasonal storage credit.",
+      "capacity": [
+        {
+          "name": "Usable sensible heat capacity",
+          "value": 100.1343,
+          "unit": "MWh",
+          "basis": "2870 m3 x 1.163 kWh/m3/K x 30 K / 1000"
+        },
+        {
+          "name": "Charge and discharge rating",
+          "value": 12.0,
+          "unit": "MW",
+          "basis": "Design choice"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-buffer-vessel": {
+      "location": "on-site",
+      "role": "process",
+      "description": "Physical water inventory separated from thermal state to respect declared system units.",
+      "capacity": [],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-wastewater-station": {
+      "location": "on-site",
+      "role": "process",
+      "description": "Extracts heat before off-site treatment; capture limit and downstream biological impacts require measurements.",
+      "capacity": [
+        {
+          "name": "Average wastewater throughput",
+          "value": 156.25,
+          "unit": "m3/h",
+          "basis": "A04"
+        },
+        {
+          "name": "Provisional hydraulic peak rating",
+          "value": 400.0,
+          "unit": "m3/h",
+          "basis": "Design allowance, not a measured peak"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-ww-equalization": {
+      "location": "on-site",
+      "role": "process",
+      "description": "1000 m3 enclosed equalization vessel; 300 m3 reference inventory. Buffering of diurnal flows requires hourly verification.",
+      "capacity": [
+        {
+          "name": "Working liquid capacity",
+          "value": 1000.0,
+          "unit": "m3",
+          "basis": "Design choice, not calibrated hydraulic sizing"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-ww-hp": {
+      "location": "on-site",
+      "role": "process",
+      "description": "Three 0.8 MW thermal modules; annual source extraction, not nominal nameplate, limits duty.",
+      "capacity": [
+        {
+          "name": "Installed thermal output",
+          "value": 2.4,
+          "unit": "MW",
+          "basis": "3 x 0.8 MW"
+        },
+        {
+          "name": "Annual heating COP",
+          "value": 4.0,
+          "unit": "dimensionless",
+          "basis": "A07"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-harbor-intake": {
+      "location": "on-site",
+      "role": "process",
+      "description": "Screened intake with closed secondary circuit; 3 K cooling design, plume and ecology untested.",
+      "capacity": [
+        {
+          "name": "Source heat rating at peak",
+          "value": 24.0,
+          "unit": "MW",
+          "basis": "36 MW heat at COP 3"
+        },
+        {
+          "name": "Peak once-through flow",
+          "value": 6878.761822871883,
+          "unit": "m3/h",
+          "basis": "24 MW source, 3 K cooling"
+        },
+        {
+          "name": "Annual once-through flow",
+          "value": 5686124.382322962,
+          "unit": "m3/year",
+          "basis": "f-seawater-in"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-harbor-hp": {
+      "location": "on-site",
+      "role": "process",
+      "description": "3 x 12 MW thermal; average annual loading is low because capacity is set by winter peak.",
+      "capacity": [
+        {
+          "name": "Installed thermal output",
+          "value": 36.0,
+          "unit": "MW",
+          "basis": "3 x 12 MW"
+        },
+        {
+          "name": "Annual heating COP",
+          "value": 3.5,
+          "unit": "dimensionless",
+          "basis": "A08"
+        },
+        {
+          "name": "Peak sizing COP",
+          "value": 3.0,
+          "unit": "dimensionless",
+          "basis": "Unverified winter assumption"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-boilers": {
+      "location": "on-site",
+      "role": "process",
+      "description": "3 x 15 MW thermal. 100 MWh annual electrical test/peak duty is a scenario allocation, not evidence that backup need is this small.",
+      "capacity": [
+        {
+          "name": "Installed thermal output",
+          "value": 45.0,
+          "unit": "MW",
+          "basis": "3 x 15 MW"
+        },
+        {
+          "name": "Heat conversion efficiency",
+          "value": 0.99,
+          "unit": "dimensionless",
+          "basis": "A09"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-refuse-stations": {
+      "location": "on-site",
+      "role": "input",
+      "description": "Receives energy-eligible waste after material recovery; collection electricity included. Transport beyond the station is unresolved.",
+      "capacity": [
+        {
+          "name": "Working waste capacity",
+          "value": 100.0,
+          "unit": "tonne",
+          "basis": "Design choice, distinct from 40 tonne inventory"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-waste-bunkers": {
+      "location": "on-site",
+      "role": "process",
+      "description": "Mass stock paired with energy content held by parent station; same physical waste, different conserved quantity.",
+      "capacity": [],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "Complete modeled annual energy transfers"
+    },
+    "nehe-grid": {
+      "location": "off-site",
+      "role": "input",
+      "description": "Grid electricity delivery interface. Recognized ecolabel and cancellation of matching certificates are contract requirements, not verified facts.",
+      "capacity": [
+        {
+          "name": "Provisional firm energy-system connection",
+          "value": 55.0,
+          "unit": "MW",
+          "basis": "Excludes household electricity; network study required"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "External interface; only attributed district transfers modeled"
+    },
+    "nehe-waste-hub": {
+      "location": "off-site",
+      "role": "process",
+      "description": "District-attributed 5000 tonne/year feed; 90% net chemical-to-delivered-heat efficiency at district inlet must be contractually guaranteed. Return-main loss is inside this efficiency.",
+      "capacity": [
+        {
+          "name": "Allocated heat export rating",
+          "value": 3.0,
+          "unit": "MW",
+          "basis": "Design allocation"
+        },
+        {
+          "name": "Minimum required feed processing",
+          "value": 5000.0,
+          "unit": "tonne/year",
+          "basis": "A05"
+        }
+      ],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "External interface; only attributed district transfers modeled"
+    },
+    "nehe-waste-outlet": {
+      "location": "off-site",
+      "role": "output",
+      "description": "Terminal external assembly of heat rejection surfaces for attributed conversion, return-main and auxiliary losses. Full combustion mass balance unresolved.",
+      "capacity": [],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "External interface; only attributed district transfers modeled"
+    },
+    "nehe-waterworks": {
+      "location": "off-site",
+      "role": "input",
+      "description": "Supporting water interface; 150 L/resident/day supplied and discharged in the simplified energy model.",
+      "capacity": [],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "External interface; only attributed district transfers modeled"
+    },
+    "nehe-wwtp": {
+      "location": "off-site",
+      "role": "output",
+      "description": "External water and remaining wastewater-heat receiver; treatment energy and process performance are not modeled.",
+      "capacity": [],
+      "status": "Proposed assembly; not a verified existing asset",
+      "balance_scope": "External interface; only attributed district transfers modeled"
+    }
+  },
+  "stocks": {
+    "nehe-s-buffer-heat": {
+      "asset_id": "nehe-buffer",
+      "system": "energy",
+      "quantityName": "Sensible heat retained above the defined cold state",
+      "displayName": "Stored thermal energy",
+      "opening": 50.0,
+      "closing": 50.0,
+      "unit": "MWh",
+      "period": "Reference operating year Y1",
+      "opening_time": "Y1 day 0, 00:00",
+      "closing_time": "Y1 day 365, 00:00",
+      "basis": [
+        "A10"
+      ],
+      "status": "Assumed operating set points, not measurements",
+      "inside_boundary": true
+    },
+    "nehe-s-buffer-water": {
+      "asset_id": "nehe-buffer-vessel",
+      "system": "water",
+      "quantityName": "Water retained in the buffer vessel",
+      "displayName": "Tank water inventory",
+      "opening": 2870.0,
+      "closing": 2870.0,
+      "unit": "m3",
+      "period": "Reference operating year Y1",
+      "opening_time": "Y1 day 0, 00:00",
+      "closing_time": "Y1 day 365, 00:00",
+      "basis": [
+        "A10"
+      ],
+      "status": "Assumed operating set points, not measurements",
+      "inside_boundary": true
+    },
+    "nehe-s-waste-energy": {
+      "asset_id": "nehe-refuse-stations",
+      "system": "energy",
+      "quantityName": "Chemical energy retained in collected waste at 2 MWh/tonne",
+      "displayName": "Waste energy inventory",
+      "opening": 80.0,
+      "closing": 80.0,
+      "unit": "MWh",
+      "period": "Reference operating year Y1",
+      "opening_time": "Y1 day 0, 00:00",
+      "closing_time": "Y1 day 365, 00:00",
+      "basis": [
+        "A05",
+        "A11"
+      ],
+      "status": "Assumed operating set points, not measurements",
+      "inside_boundary": true
+    },
+    "nehe-s-ww-water": {
+      "asset_id": "nehe-ww-equalization",
+      "system": "water",
+      "quantityName": "Wastewater held in equalization vessel at reference endpoints",
+      "displayName": "Equalization water",
+      "opening": 300.0,
+      "closing": 300.0,
+      "unit": "m3",
+      "period": "Reference operating year Y1",
+      "opening_time": "Y1 day 0, 00:00",
+      "closing_time": "Y1 day 365, 00:00",
+      "basis": [
+        "A16"
+      ],
+      "status": "Assumed operating set points, not measurements",
+      "inside_boundary": true
+    },
+    "nehe-s-ww-heat": {
+      "asset_id": "nehe-wastewater-station",
+      "system": "energy",
+      "quantityName": "Sensible heat held in equalization wastewater above 7 degC",
+      "displayName": "Equalization stored heat",
+      "opening": 2.7912000000000003,
+      "closing": 2.7912000000000003,
+      "unit": "MWh",
+      "period": "Reference operating year Y1",
+      "opening_time": "Y1 day 0, 00:00",
+      "closing_time": "Y1 day 365, 00:00",
+      "basis": [
+        "A16"
+      ],
+      "status": "Assumed operating set points, not measurements",
+      "inside_boundary": true
+    },
+    "nehe-s-waste-mass": {
+      "asset_id": "nehe-waste-bunkers",
+      "system": "waste_mass",
+      "quantityName": "Mass retained in waste receiving bunkers",
+      "displayName": "Waste mass inventory",
+      "opening": 40.0,
+      "closing": 40.0,
+      "unit": "tonne",
+      "period": "Reference operating year Y1",
+      "opening_time": "Y1 day 0, 00:00",
+      "closing_time": "Y1 day 365, 00:00",
+      "basis": [
+        "A11"
+      ],
+      "status": "Assumed operating set points, not measurements",
+      "inside_boundary": true
+    }
+  },
+  "quantities": {
+    "nehe-f-heat-homes": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-heat-homes",
+      "source_asset": "nehe-network",
+      "target_asset": "nehe-residential-services",
+      "system": "energy",
+      "quantityName": "Delivered space and domestic hot-water heat",
+      "displayName": "Delivered building heat",
+      "value": 49500.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A01",
+        "A02"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-ww-thermal": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-ww-thermal",
+      "source_asset": "nehe-residential-services",
+      "target_asset": "nehe-wastewater-station",
+      "system": "energy",
+      "quantityName": "Wastewater sensible heat above 7 degC reference floor",
+      "displayName": "Wastewater heat potential",
+      "value": 12734.85,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A04"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-ww-source": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-ww-source",
+      "source_asset": "nehe-wastewater-station",
+      "target_asset": "nehe-ww-hp",
+      "system": "energy",
+      "quantityName": "Extracted wastewater-source heat",
+      "displayName": "Recovered wastewater heat",
+      "value": 11461.365,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A04",
+        "A06"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-ww-residual": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-ww-residual",
+      "source_asset": "nehe-wastewater-station",
+      "target_asset": "nehe-wwtp",
+      "system": "energy",
+      "quantityName": "Wastewater heat not extracted above reference floor",
+      "displayName": "Residual wastewater heat",
+      "value": 1223.4850000000006,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A04",
+        "A06",
+        "A16"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-ww-heat": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-ww-heat",
+      "source_asset": "nehe-ww-hp",
+      "target_asset": "nehe-network",
+      "system": "energy",
+      "quantityName": "Useful upgraded wastewater-source heat",
+      "displayName": "Wastewater pump heat",
+      "value": 15281.82,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A07"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-harbor-source": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-harbor-source",
+      "source_asset": "nehe-harbor-intake",
+      "target_asset": "nehe-harbor-hp",
+      "system": "energy",
+      "quantityName": "Ambient harbor-water source heat",
+      "displayName": "Harbor source heat",
+      "value": 19838.887969924814,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A08"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-harbor-heat": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-harbor-heat",
+      "source_asset": "nehe-harbor-hp",
+      "target_asset": "nehe-network",
+      "system": "energy",
+      "quantityName": "Useful upgraded harbor-water heat",
+      "displayName": "Harbor pump heat",
+      "value": 27774.44315789474,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A08"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-boiler-heat": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-boiler-heat",
+      "source_asset": "nehe-boilers",
+      "target_asset": "nehe-network",
+      "system": "energy",
+      "quantityName": "Electric boiler output during test and allocated peak operation",
+      "displayName": "Backup boiler heat",
+      "value": 99.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A09"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-store-charge": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-store-charge",
+      "source_asset": "nehe-network",
+      "target_asset": "nehe-buffer",
+      "system": "energy",
+      "quantityName": "Thermal energy charged into buffer",
+      "displayName": "Buffer charge",
+      "value": 5000.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A10"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-store-discharge": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-store-discharge",
+      "source_asset": "nehe-buffer",
+      "target_asset": "nehe-network",
+      "system": "energy",
+      "quantityName": "Thermal energy discharged from buffer",
+      "displayName": "Buffer discharge",
+      "value": 4950.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A10"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-waste-export": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-waste-export",
+      "source_asset": "nehe-refuse-stations",
+      "target_asset": "nehe-waste-hub",
+      "system": "energy",
+      "quantityName": "Chemical energy of district waste exported for recovery",
+      "displayName": "Waste fuel energy",
+      "value": 10000.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "chemical LHV",
+      "basis": [
+        "A05"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-waste-heat": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-waste-heat",
+      "source_asset": "nehe-waste-hub",
+      "target_asset": "nehe-network",
+      "system": "energy",
+      "quantityName": "Waste heat purchased at district inlet including return-main loss",
+      "displayName": "Returned waste heat",
+      "value": 9000.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A05"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-waste-loss": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-waste-loss",
+      "source_asset": "nehe-waste-hub",
+      "target_asset": "nehe-waste-outlet",
+      "system": "energy",
+      "quantityName": "Conversion, return-main and auxiliary energy discharged at external hub",
+      "displayName": "Waste hub energy loss",
+      "value": 1150.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A05",
+        "A03"
+      ],
+      "boundary_status": "outside",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-elec-services": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-elec-services",
+      "source_asset": "nehe-grid",
+      "target_asset": "nehe-residential-services",
+      "system": "energy",
+      "quantityName": "Recognized-green-label electricity supplied to residential-services",
+      "displayName": "Building services power",
+      "value": 8910.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "electricity",
+      "basis": [
+        "A03",
+        "P01"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-elec-ww": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-elec-ww",
+      "source_asset": "nehe-grid",
+      "target_asset": "nehe-ww-hp",
+      "system": "energy",
+      "quantityName": "Recognized-green-label electricity supplied to ww-hp",
+      "displayName": "Wastewater pump power",
+      "value": 3820.455,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "electricity",
+      "basis": [
+        "A03",
+        "P01"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-elec-harbor": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-elec-harbor",
+      "source_asset": "nehe-grid",
+      "target_asset": "nehe-harbor-hp",
+      "system": "energy",
+      "quantityName": "Recognized-green-label electricity supplied to harbor-hp",
+      "displayName": "Harbor pump power",
+      "value": 7935.555187969926,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "electricity",
+      "basis": [
+        "A03",
+        "P01"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-elec-boiler": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-elec-boiler",
+      "source_asset": "nehe-grid",
+      "target_asset": "nehe-boilers",
+      "system": "energy",
+      "quantityName": "Recognized-green-label electricity supplied to boilers",
+      "displayName": "Backup boiler power",
+      "value": 100.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "electricity",
+      "basis": [
+        "A03",
+        "P01"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-elec-network": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-elec-network",
+      "source_asset": "nehe-grid",
+      "target_asset": "nehe-network",
+      "system": "energy",
+      "quantityName": "Recognized-green-label electricity supplied to network",
+      "displayName": "Heat network power",
+      "value": 500.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "electricity",
+      "basis": [
+        "A03",
+        "P01"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-elec-ww-aux": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-elec-ww-aux",
+      "source_asset": "nehe-grid",
+      "target_asset": "nehe-wastewater-station",
+      "system": "energy",
+      "quantityName": "Recognized-green-label electricity supplied to wastewater-station",
+      "displayName": "Wastewater station power",
+      "value": 150.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "electricity",
+      "basis": [
+        "A03",
+        "P01"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-elec-intake": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-elec-intake",
+      "source_asset": "nehe-grid",
+      "target_asset": "nehe-harbor-intake",
+      "system": "energy",
+      "quantityName": "Recognized-green-label electricity supplied to harbor-intake",
+      "displayName": "Harbor intake power",
+      "value": 200.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "electricity",
+      "basis": [
+        "A03",
+        "P01"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-elec-refuse": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-elec-refuse",
+      "source_asset": "nehe-grid",
+      "target_asset": "nehe-refuse-stations",
+      "system": "energy",
+      "quantityName": "Recognized-green-label electricity supplied to refuse-stations",
+      "displayName": "Waste collection power",
+      "value": 50.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "electricity",
+      "basis": [
+        "A03",
+        "P01"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-elec-waste-hub": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-elec-waste-hub",
+      "source_asset": "nehe-grid",
+      "target_asset": "nehe-waste-hub",
+      "system": "energy",
+      "quantityName": "Recognized-green-label electricity supplied to waste-hub",
+      "displayName": "Off-site waste hub power",
+      "value": 150.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "electricity",
+      "basis": [
+        "A03",
+        "P01"
+      ],
+      "boundary_status": "outside",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-water-supply": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-water-supply",
+      "source_asset": "nehe-waterworks",
+      "target_asset": "nehe-residential-services",
+      "system": "water",
+      "quantityName": "Water supplied to modeled domestic hot-water and sanitary services",
+      "displayName": "Water supply",
+      "value": 1368750.0,
+      "unit": "m3/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "water volume",
+      "basis": [
+        "A04"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-water-waste": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-water-waste",
+      "source_asset": "nehe-residential-services",
+      "target_asset": "nehe-wastewater-station",
+      "system": "water",
+      "quantityName": "Wastewater discharged by residential services",
+      "displayName": "Wastewater collected",
+      "value": 1368750.0,
+      "unit": "m3/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "water volume",
+      "basis": [
+        "A04"
+      ],
+      "boundary_status": "internal",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-water-treatment": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-water-treatment",
+      "source_asset": "nehe-wastewater-station",
+      "target_asset": "nehe-wwtp",
+      "system": "water",
+      "quantityName": "Cooled wastewater conveyed to municipal treatment",
+      "displayName": "Wastewater to treatment",
+      "value": 1368750.0,
+      "unit": "m3/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "water volume",
+      "basis": [
+        "A04"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-f-waste-mass": {
+      "kind": "flow",
+      "relationship_id": "nehe-r-f-waste-mass",
+      "source_asset": "nehe-refuse-stations",
+      "target_asset": "nehe-waste-hub",
+      "system": "waste_mass",
+      "quantityName": "Residual waste mass transferred to recovery hub",
+      "displayName": "Waste for recovery",
+      "value": 5000.0,
+      "unit": "tonne/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "solid mass",
+      "basis": [
+        "A05"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-waste-energy": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-waste-energy",
+      "asset_id": "nehe-refuse-stations",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Chemical energy in waste entering the energy-recovery subsystem",
+      "displayName": "Waste energy received",
+      "value": 10000.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "chemical LHV",
+      "basis": [
+        "A05"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-waste-mass": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-waste-mass",
+      "asset_id": "nehe-refuse-stations",
+      "direction": "inflow",
+      "system": "waste_mass",
+      "quantityName": "Residual waste entering energy-recovery subsystem after materials recovery",
+      "displayName": "Waste mass received",
+      "value": 5000.0,
+      "unit": "tonne/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "solid mass",
+      "basis": [
+        "A05"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-harbor-heat": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-harbor-heat",
+      "asset_id": "nehe-harbor-intake",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Heat extracted from the harbor water environment",
+      "displayName": "Ambient harbor heat",
+      "value": 19838.887969924814,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A08"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-seawater-in": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-seawater-in",
+      "asset_id": "nehe-harbor-intake",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Harbor water drawn through heat-exchanger train",
+      "displayName": "Seawater intake",
+      "value": 5686124.382322962,
+      "unit": "m3/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "water volume",
+      "basis": [
+        "A08"
+      ],
+      "boundary_status": "inflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-seawater-out": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-seawater-out",
+      "asset_id": "nehe-harbor-intake",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Cooled harbor water returned to the same waterbody",
+      "displayName": "Seawater return",
+      "value": 5686124.382322962,
+      "unit": "m3/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "water volume",
+      "basis": [
+        "A08"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-building-dissipation": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-building-dissipation",
+      "asset_id": "nehe-residential-services",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Delivered heat and service electricity ultimately dissipated excluding wastewater heat",
+      "displayName": "Building heat release",
+      "value": 45675.15,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-network-loss": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-network-loss",
+      "asset_id": "nehe-network",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "District distribution thermal loss",
+      "displayName": "Network heat loss",
+      "value": 2605.2631578947403,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A12"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-buffer-loss": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-buffer-loss",
+      "asset_id": "nehe-buffer",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Buffer standing and cycling heat loss",
+      "displayName": "Buffer heat loss",
+      "value": 50.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A10"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-ww-tank-loss": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-ww-tank-loss",
+      "asset_id": "nehe-wastewater-station",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Standing thermal loss from wastewater equalization tank",
+      "displayName": "Equalization heat loss",
+      "value": 50.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A16"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-boiler-loss": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-boiler-loss",
+      "asset_id": "nehe-boilers",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Boiler conversion loss during modeled annual duty",
+      "displayName": "Boiler heat loss",
+      "value": 1.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A09"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-aux-network": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-aux-network",
+      "asset_id": "nehe-network",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Dissipation of auxiliary electricity for network",
+      "displayName": "Network motor heat",
+      "value": 500.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A03"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-aux-wastewater-station": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-aux-wastewater-station",
+      "asset_id": "nehe-wastewater-station",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Dissipation of auxiliary electricity for wastewater-station",
+      "displayName": "Station motor heat",
+      "value": 150.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A03"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-aux-harbor-intake": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-aux-harbor-intake",
+      "asset_id": "nehe-harbor-intake",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Dissipation of auxiliary electricity for harbor-intake",
+      "displayName": "Intake motor heat",
+      "value": 200.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A03"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    },
+    "nehe-x-aux-refuse-stations": {
+      "kind": "boundaryExchange",
+      "relationship_id": "nehe-x-aux-refuse-stations",
+      "asset_id": "nehe-refuse-stations",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Dissipation of auxiliary electricity for refuse-stations",
+      "displayName": "Collection motor heat",
+      "value": 50.0,
+      "unit": "MWh/year",
+      "period": "Reference operating year Y1",
+      "duration_days": 365,
+      "interpretation": "Annual total normalized to one 365-day year",
+      "carrier": "heat",
+      "basis": [
+        "A03"
+      ],
+      "boundary_status": "outflow",
+      "status": "Modeled assumption or derived value; no meter evidence"
+    }
+  },
+  "calculations": {
+    "heated_area_m2": 990000.0,
+    "useful_heat_MWh": 49500.0,
+    "plant_heat_MWh": 52155.26315789474,
+    "grid_onsite_MWh": 21666.010187969925,
+    "offsite_waste_aux_MWh": 150.0,
+    "purchased_heat_MWh": 9000.0,
+    "purchased_energy_MWh": 30666.010187969925,
+    "purchased_energy_kWh_per_m2": 30.97576786663629,
+    "electricity_kWh_per_m2": 21.8848587757272,
+    "conservative_electricity_kWh_per_m2": 22.03637392724235,
+    "conservative_total_kWh_per_m2": 31.12728301815144,
+    "delivered_fraction_of_source_heat": 0.9490892577829355,
+    "waste_extractable_MWh": 10000.0,
+    "waste_delivered_source_energy_MWh": 8541.80332004642,
+    "wastewater_extractable_MWh": 12734.85,
+    "wastewater_delivered_source_energy_MWh": 10877.858401029314,
+    "waste_recovery_fraction": 0.8541803320046419,
+    "wastewater_recovery_fraction": 0.8541803320046419,
+    "combined_recovery_fraction": 0.8541803320046419,
+    "peak_delivered_MW": 40.65,
+    "peak_plant_MW": 42.78947368421053,
+    "firm_heat_with_harbor_intake_unavailable_MW": 45.0,
+    "backup_electrical_MW": 45.45454545454545,
+    "provisional_electric_service_MW": 55.0,
+    "support_peak_electric_MW": 51.75454545454545,
+    "storage_capacity_MWh": 100.1343,
+    "storage_50_MWh_duration_at_12_MW_h": 4.166666666666667,
+    "harbor_peak_intake_m3_per_h": 6878.761822871883,
+    "harbor_annual_intake_m3": 5686124.382322962,
+    "ww_effective_outlet_degC": 7.7685901286626855,
+    "ww_peak_compatible_flow_m3_per_h": 214.96130696474634,
+    "ww_equalization_peak_buffer_hours": 3.782992565055762,
+    "exhaust_air_alternative_electric_limit_pass": false,
+    "max_extra_boiler_heat_before_conservative_25_limit_MWh": 4050.308644894107,
+    "operational_renewable_or_waste_heat_share_design_target": 1.0
+  },
+  "asset_balances": {
+    "nehe-residential-services|energy": {
+      "asset_id": "nehe-residential-services",
+      "system": "energy",
+      "input": 58410.0,
+      "output": 58410.0,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-residential-services|water": {
+      "asset_id": "nehe-residential-services",
+      "system": "water",
+      "input": 1368750.0,
+      "output": 1368750.0,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "m3/year",
+      "stock_unit": "m3",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-network|energy": {
+      "asset_id": "nehe-network",
+      "system": "energy",
+      "input": 57605.26315789474,
+      "output": 57605.26315789474,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-buffer|energy": {
+      "asset_id": "nehe-buffer",
+      "system": "energy",
+      "input": 5000.0,
+      "output": 5000.0,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-buffer-vessel|water": {
+      "asset_id": "nehe-buffer-vessel",
+      "system": "water",
+      "input": 0.0,
+      "output": 0.0,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "flow_unit": "m3/year",
+      "stock_unit": "m3",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-wastewater-station|energy": {
+      "asset_id": "nehe-wastewater-station",
+      "system": "energy",
+      "input": 12884.85,
+      "output": 12884.85,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-wastewater-station|water": {
+      "asset_id": "nehe-wastewater-station",
+      "system": "water",
+      "input": 1368750.0,
+      "output": 1368750.0,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "m3/year",
+      "stock_unit": "m3",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-ww-equalization|water": {
+      "asset_id": "nehe-ww-equalization",
+      "system": "water",
+      "input": 0.0,
+      "output": 0.0,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "flow_unit": "m3/year",
+      "stock_unit": "m3",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-ww-hp|energy": {
+      "asset_id": "nehe-ww-hp",
+      "system": "energy",
+      "input": 15281.82,
+      "output": 15281.82,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-harbor-intake|energy": {
+      "asset_id": "nehe-harbor-intake",
+      "system": "energy",
+      "input": 20038.887969924814,
+      "output": 20038.887969924814,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-harbor-intake|water": {
+      "asset_id": "nehe-harbor-intake",
+      "system": "water",
+      "input": 5686124.382322962,
+      "output": 5686124.382322962,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "m3/year",
+      "stock_unit": "m3",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-harbor-hp|energy": {
+      "asset_id": "nehe-harbor-hp",
+      "system": "energy",
+      "input": 27774.44315789474,
+      "output": 27774.44315789474,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-boilers|energy": {
+      "asset_id": "nehe-boilers",
+      "system": "energy",
+      "input": 100.0,
+      "output": 100.0,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-refuse-stations|energy": {
+      "asset_id": "nehe-refuse-stations",
+      "system": "energy",
+      "input": 10050.0,
+      "output": 10050.0,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-refuse-stations|waste_mass": {
+      "asset_id": "nehe-refuse-stations",
+      "system": "waste_mass",
+      "input": 5000.0,
+      "output": 5000.0,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "tonne/year",
+      "stock_unit": "tonne",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-waste-bunkers|waste_mass": {
+      "asset_id": "nehe-waste-bunkers",
+      "system": "waste_mass",
+      "input": 0.0,
+      "output": 0.0,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "flow_unit": "tonne/year",
+      "stock_unit": "tonne",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-grid|energy": {
+      "asset_id": "nehe-grid",
+      "system": "energy",
+      "input": 0.0,
+      "output": 21816.010187969925,
+      "stock_change": 0,
+      "residual": -21816.010187969925,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "incomplete-external-interface",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-waste-hub|energy": {
+      "asset_id": "nehe-waste-hub",
+      "system": "energy",
+      "input": 10150.0,
+      "output": 10150.0,
+      "stock_change": 0,
+      "residual": 0.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "pass",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-waste-hub|waste_mass": {
+      "asset_id": "nehe-waste-hub",
+      "system": "waste_mass",
+      "input": 5000.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "residual": 5000.0,
+      "flow_unit": "tonne/year",
+      "stock_unit": "tonne",
+      "status": "incomplete-combustion-mass-balance",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-waste-outlet|energy": {
+      "asset_id": "nehe-waste-outlet",
+      "system": "energy",
+      "input": 1150.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "residual": 1150.0,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "incomplete-external-interface",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-waterworks|water": {
+      "asset_id": "nehe-waterworks",
+      "system": "water",
+      "input": 0.0,
+      "output": 1368750.0,
+      "stock_change": 0,
+      "residual": -1368750.0,
+      "flow_unit": "m3/year",
+      "stock_unit": "m3",
+      "status": "incomplete-external-interface",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-wwtp|energy": {
+      "asset_id": "nehe-wwtp",
+      "system": "energy",
+      "input": 1223.4850000000006,
+      "output": 0.0,
+      "stock_change": 0,
+      "residual": 1223.4850000000006,
+      "flow_unit": "MWh/year",
+      "stock_unit": "MWh",
+      "status": "incomplete-external-interface",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    },
+    "nehe-wwtp|water": {
+      "asset_id": "nehe-wwtp",
+      "system": "water",
+      "input": 1368750.0,
+      "output": 0.0,
+      "stock_change": 0,
+      "residual": 1368750.0,
+      "flow_unit": "m3/year",
+      "stock_unit": "m3",
+      "status": "incomplete-external-interface",
+      "basis": "Flows and exchanges summed, stock change over the same 365-day year; terminal external interfaces are not modeled as closed processing plants."
+    }
+  },
+  "boundary_balances": {
+    "energy": {
+      "input": 60504.89815789474,
+      "output": 60504.89815789474,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "status": "pass",
+      "qualification": "Operational subsystem only. Complete site material, household electricity and embodied-energy balances remain outside this modeled closure."
+    },
+    "water": {
+      "input": 7054874.382322962,
+      "output": 7054874.382322962,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "status": "pass",
+      "qualification": "Operational subsystem only. Complete site material, household electricity and embodied-energy balances remain outside this modeled closure."
+    },
+    "waste_mass": {
+      "input": 5000.0,
+      "output": 5000.0,
+      "stock_change": 0.0,
+      "residual": 0.0,
+      "status": "pass",
+      "qualification": "Operational subsystem only. Complete site material, household electricity and embodied-energy balances remain outside this modeled closure."
+    }
+  },
+  "monthly_dispatch": {
+    "status": "Illustrative monthly heat feasibility only; not an hourly or temperature-dependent simulation",
+    "basis": "A13",
+    "records": [
+      {
+        "month": "Jan",
+        "days": 31,
+        "delivered_heat_MWh": 6557.054794520548,
+        "waste_heat_MWh": 764.3835616438356,
+        "wastewater_heat_MWh": 1297.908,
+        "boiler_heat_MWh": 8.408219178082192,
+        "harbor_heat_MWh": 4835.7097361211245,
+        "buffer_loss_MWh": 4.2465753424657535,
+        "network_loss_MWh": 345.1081470800291,
+        "harbor_electricity_MWh": 1381.6313531774642,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Feb",
+        "days": 28,
+        "delivered_heat_MWh": 5611.130136986301,
+        "waste_heat_MWh": 690.4109589041096,
+        "wastewater_heat_MWh": 1172.3039999999999,
+        "boiler_heat_MWh": 7.594520547945206,
+        "harbor_heat_MWh": 4039.9789127613544,
+        "buffer_loss_MWh": 3.835616438356164,
+        "network_loss_MWh": 295.32263878875256,
+        "harbor_electricity_MWh": 1154.279689360387,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Mar",
+        "days": 31,
+        "delivered_heat_MWh": 5072.054794520548,
+        "waste_heat_MWh": 764.3835616438356,
+        "wastewater_heat_MWh": 1297.908,
+        "boiler_heat_MWh": 8.408219178082192,
+        "harbor_heat_MWh": 3272.551841384283,
+        "buffer_loss_MWh": 4.2465753424657535,
+        "network_loss_MWh": 266.95025234318655,
+        "harbor_electricity_MWh": 935.0148118240808,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Apr",
+        "days": 30,
+        "delivered_heat_MWh": 4014.246575342466,
+        "waste_heat_MWh": 739.7260273972603,
+        "wastewater_heat_MWh": 1256.04,
+        "boiler_heat_MWh": 8.136986301369863,
+        "harbor_heat_MWh": 2225.729286229273,
+        "buffer_loss_MWh": 4.109589041095891,
+        "network_loss_MWh": 211.27613554434083,
+        "harbor_electricity_MWh": 635.9226532083637,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "May",
+        "days": 31,
+        "delivered_heat_MWh": 2844.554794520548,
+        "waste_heat_MWh": 764.3835616438356,
+        "wastewater_heat_MWh": 1297.908,
+        "boiler_heat_MWh": 8.408219178082192,
+        "harbor_heat_MWh": 927.81499927902,
+        "buffer_loss_MWh": 4.2465753424657535,
+        "network_loss_MWh": 149.71341023792365,
+        "harbor_electricity_MWh": 265.0899997940057,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Jun",
+        "days": 30,
+        "delivered_heat_MWh": 2157.996575342466,
+        "waste_heat_MWh": 739.7260273972603,
+        "wastewater_heat_MWh": 1256.04,
+        "boiler_heat_MWh": 8.136986301369863,
+        "harbor_heat_MWh": 271.7819178082198,
+        "buffer_loss_MWh": 4.109589041095891,
+        "network_loss_MWh": 113.57876712328789,
+        "harbor_electricity_MWh": 77.65197651663424,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Jul",
+        "days": 31,
+        "delivered_heat_MWh": 2102.054794520548,
+        "waste_heat_MWh": 764.3835616438356,
+        "wastewater_heat_MWh": 1297.908,
+        "boiler_heat_MWh": 8.408219178082192,
+        "harbor_heat_MWh": 146.23605191059912,
+        "buffer_loss_MWh": 4.2465753424657535,
+        "network_loss_MWh": 110.63446286950284,
+        "harbor_electricity_MWh": 41.781729117314036,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Aug",
+        "days": 31,
+        "delivered_heat_MWh": 2225.804794520548,
+        "waste_heat_MWh": 764.3835616438356,
+        "wastewater_heat_MWh": 1297.908,
+        "boiler_heat_MWh": 8.408219178082192,
+        "harbor_heat_MWh": 276.4992098053358,
+        "buffer_loss_MWh": 4.2465753424657535,
+        "network_loss_MWh": 117.14762076423949,
+        "harbor_electricity_MWh": 78.99977423009594,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Sep",
+        "days": 30,
+        "delivered_heat_MWh": 2776.746575342466,
+        "waste_heat_MWh": 739.7260273972603,
+        "wastewater_heat_MWh": 1256.04,
+        "boiler_heat_MWh": 8.136986301369863,
+        "harbor_heat_MWh": 923.0977072819039,
+        "buffer_loss_MWh": 4.109589041095891,
+        "network_loss_MWh": 146.14455659697205,
+        "harbor_electricity_MWh": 263.74220208054396,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Oct",
+        "days": 31,
+        "delivered_heat_MWh": 4329.554794520548,
+        "waste_heat_MWh": 764.3835616438356,
+        "wastewater_heat_MWh": 1297.908,
+        "boiler_heat_MWh": 8.408219178082192,
+        "harbor_heat_MWh": 2490.972894015862,
+        "buffer_loss_MWh": 4.2465753424657535,
+        "network_loss_MWh": 227.87130497476574,
+        "harbor_electricity_MWh": 711.7065411473892,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Nov",
+        "days": 30,
+        "delivered_heat_MWh": 5499.246575342466,
+        "waste_heat_MWh": 739.7260273972603,
+        "wastewater_heat_MWh": 1256.04,
+        "boiler_heat_MWh": 8.136986301369863,
+        "harbor_heat_MWh": 3788.887180966114,
+        "buffer_loss_MWh": 4.109589041095891,
+        "network_loss_MWh": 289.43403028118246,
+        "harbor_electricity_MWh": 1082.5391945617469,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      },
+      {
+        "month": "Dec",
+        "days": 31,
+        "delivered_heat_MWh": 6309.554794520548,
+        "waste_heat_MWh": 764.3835616438356,
+        "wastewater_heat_MWh": 1297.908,
+        "boiler_heat_MWh": 8.408219178082192,
+        "harbor_heat_MWh": 4575.183420331651,
+        "buffer_loss_MWh": 4.2465753424657535,
+        "network_loss_MWh": 332.0818312905558,
+        "harbor_electricity_MWh": 1307.1952629519003,
+        "net_buffer_stock_change_MWh": 0.0,
+        "all_source_heat_used": true,
+        "flow_refs": {
+          "delivered_heat_MWh": "nehe-f-heat-homes",
+          "waste_heat_MWh": "nehe-f-waste-heat",
+          "wastewater_heat_MWh": "nehe-f-ww-heat",
+          "boiler_heat_MWh": "nehe-f-boiler-heat",
+          "harbor_heat_MWh": "nehe-f-harbor-heat",
+          "buffer_loss_MWh": "nehe-x-buffer-loss",
+          "network_loss_MWh": "nehe-x-network-loss",
+          "harbor_electricity_MWh": "nehe-f-elec-harbor"
+        }
+      }
+    ]
+  },
+  "sensitivity_scenarios": {
+    "reference": {
+      "ww_COP": 4.0,
+      "harbor_COP": 3.5,
+      "shift_to_boiler_MWh_heat": 0.0,
+      "onsite_electricity_MWh": 21666.010187969925,
+      "onsite_electricity_kWh_per_m2": 21.8848587757272,
+      "including_offsite_aux_kWh_per_m2": 22.03637392724235,
+      "purchased_energy_kWh_per_m2": 30.97576786663629,
+      "passes_25_limit": true,
+      "scenario_flow_refs": [
+        "nehe-f-elec-services",
+        "nehe-f-elec-ww",
+        "nehe-f-elec-harbor",
+        "nehe-f-elec-boiler",
+        "nehe-f-ww-heat",
+        "nehe-f-harbor-heat",
+        "nehe-f-boiler-heat"
+      ]
+    },
+    "earlier_services_10": {
+      "ww_COP": 4.0,
+      "harbor_COP": 3.5,
+      "shift_to_boiler_MWh_heat": 0.0,
+      "onsite_electricity_MWh": 22656.010187969925,
+      "onsite_electricity_kWh_per_m2": 22.8848587757272,
+      "including_offsite_aux_kWh_per_m2": 23.03637392724235,
+      "purchased_energy_kWh_per_m2": 31.97576786663629,
+      "passes_25_limit": true,
+      "scenario_flow_refs": [
+        "nehe-f-elec-services",
+        "nehe-f-elec-ww",
+        "nehe-f-elec-harbor",
+        "nehe-f-elec-boiler",
+        "nehe-f-ww-heat",
+        "nehe-f-harbor-heat",
+        "nehe-f-boiler-heat"
+      ]
+    },
+    "both_COP_3": {
+      "ww_COP": 3,
+      "harbor_COP": 3,
+      "shift_to_boiler_MWh_heat": 0.0,
+      "onsite_electricity_MWh": 24262.087719298244,
+      "onsite_electricity_kWh_per_m2": 24.50715931242247,
+      "including_offsite_aux_kWh_per_m2": 24.65867446393762,
+      "purchased_energy_kWh_per_m2": 33.59806840333156,
+      "passes_25_limit": true,
+      "scenario_flow_refs": [
+        "nehe-f-elec-services",
+        "nehe-f-elec-ww",
+        "nehe-f-elec-harbor",
+        "nehe-f-elec-boiler",
+        "nehe-f-ww-heat",
+        "nehe-f-harbor-heat",
+        "nehe-f-boiler-heat"
+      ]
+    },
+    "cold_COP_3_and_2_5": {
+      "ww_COP": 3,
+      "harbor_COP": 2.5,
+      "shift_to_boiler_MWh_heat": 0.0,
+      "onsite_electricity_MWh": 25986.368763157894,
+      "onsite_electricity_kWh_per_m2": 26.248857336523123,
+      "including_offsite_aux_kWh_per_m2": 26.400372488038276,
+      "purchased_energy_kWh_per_m2": 35.33976642743222,
+      "passes_25_limit": false,
+      "scenario_flow_refs": [
+        "nehe-f-elec-services",
+        "nehe-f-elec-ww",
+        "nehe-f-elec-harbor",
+        "nehe-f-elec-boiler",
+        "nehe-f-ww-heat",
+        "nehe-f-harbor-heat",
+        "nehe-f-boiler-heat"
+      ]
+    },
+    "extra_boiler_3000_MWh": {
+      "ww_COP": 4.0,
+      "harbor_COP": 3.5,
+      "shift_to_boiler_MWh_heat": 3000,
+      "onsite_electricity_MWh": 23839.1703611301,
+      "onsite_electricity_kWh_per_m2": 24.07997006174758,
+      "including_offsite_aux_kWh_per_m2": 24.23148521326273,
+      "purchased_energy_kWh_per_m2": 33.170879152656674,
+      "passes_25_limit": true,
+      "scenario_flow_refs": [
+        "nehe-f-elec-services",
+        "nehe-f-elec-ww",
+        "nehe-f-elec-harbor",
+        "nehe-f-elec-boiler",
+        "nehe-f-ww-heat",
+        "nehe-f-harbor-heat",
+        "nehe-f-boiler-heat"
+      ]
+    },
+    "extra_boiler_4500_MWh": {
+      "ww_COP": 4.0,
+      "harbor_COP": 3.5,
+      "shift_to_boiler_MWh_heat": 4500,
+      "onsite_electricity_MWh": 24925.750447710183,
+      "onsite_electricity_kWh_per_m2": 25.17752570475776,
+      "including_offsite_aux_kWh_per_m2": 25.32904085627291,
+      "purchased_energy_kWh_per_m2": 34.268434795666856,
+      "passes_25_limit": false,
+      "scenario_flow_refs": [
+        "nehe-f-elec-services",
+        "nehe-f-elec-ww",
+        "nehe-f-elec-harbor",
+        "nehe-f-elec-boiler",
+        "nehe-f-ww-heat",
+        "nehe-f-harbor-heat",
+        "nehe-f-boiler-heat"
+      ]
+    }
+  },
+  "design_revision": [
+    {
+      "candidate": "85% waste hub recovery and 10 kWh/m2 building services",
+      "finding": "Waste delivered-source recovery only 80.67%; both heat-pump COPs at 3 exceed electric cap.",
+      "revision": "Require 90% net waste heat recovery and reduce service-electric design target to 9 kWh/m2. Final reference scenario and both-COP-3 scenario pass numerically; colder scenario remains a miss."
+    }
+  ],
+  "validation": {
+    "local_json_schema_and_graph_checks": "Passed calculations.py custom checks; not an official DTDL parser",
+    "numeric_balances": "Passed calculations.py for on-site modeled annual balances and external waste-hub energy; open external interfaces remain incomplete",
+    "monthly_heat_use": "All months have nonnegative harbor trim, so no modeled waste or wastewater heat dumping",
+    "peak_capacity": "42.789 MW demand at plant versus 45 MW boiler-only capacity if common harbor intake unavailable; connection and hydraulics unverified",
+    "official_DTDL_parser": "Not run",
+    "Azure_import": "Not performed; no Azure instance supplied",
+    "PDF_visual_check": "Passed: final 7-page PDF reopened, text checked, all pages rendered with Poppler and visually inspected; no observed clipping or overlap.",
+    "model_identity": "Byte-for-byte match to bundled references/model.json verified by SHA-256.",
+    "local_check_counts": {
+      "models": 5,
+      "twins": 19,
+      "relationships": 53,
+      "stocks": 6,
+      "flows": 26,
+      "boundary_exchanges": 14,
+      "unresolved_records": 23
+    }
+  },
+  "requirement_results": [
+    {
+      "requirement": "Purchased energy <=80 kWh/m2/year",
+      "modeled_value": 30.97576786663629,
+      "unit": "kWh/m2/year",
+      "status": "conditional numerical pass",
+      "evidence_gate": [
+        "u-area",
+        "u-building",
+        "u-cop",
+        "u-backup"
+      ]
+    },
+    {
+      "requirement": "Electricity <=25 kWh/m2/year",
+      "modeled_value": 21.8848587757272,
+      "unit": "kWh/m2/year",
+      "status": "conditional numerical pass",
+      "conservative_value": 22.03637392724235,
+      "evidence_gate": [
+        "u-cop",
+        "u-backup",
+        "u-grid"
+      ]
+    },
+    {
+      "requirement": "All heating renewable or waste",
+      "modeled_value": 1.0,
+      "unit": "share by design",
+      "status": "contractual target; not verified",
+      "evidence_gate": [
+        "u-label",
+        "u-waste-contract",
+        "u-sea"
+      ]
+    },
+    {
+      "requirement": "Recognized green electricity label",
+      "status": "unverified procurement requirement",
+      "evidence_gate": [
+        "u-label",
+        "u-households"
+      ]
+    },
+    {
+      "requirement": "Use 80% of extractable waste energy",
+      "modeled_value": 0.8541803320046419,
+      "unit": "share",
+      "status": "conditional pass for declared residual-waste scope; broad scope unverified",
+      "evidence_gate": [
+        "u-waste-audit",
+        "u-waste-contract"
+      ]
+    },
+    {
+      "requirement": "Use 80% of extractable wastewater energy",
+      "modeled_value": 0.8541803320046419,
+      "unit": "share",
+      "status": "conditional pass for sensible heat; chemical-energy scope unresolved",
+      "evidence_gate": [
+        "u-ww-temp",
+        "u-ww-chemical"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "nehe-u-area",
+      "asset": "nehe-residential-services",
+      "direction": "state",
+      "system": "energy",
+      "quantity": "Verified regulatory heated area",
+      "unit": "m2",
+      "reason": "No area schedule or jurisdictional denominator definition supplied.",
+      "affected_check": "Purchased-energy and electricity intensities",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-building",
+      "asset": "nehe-residential-services",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Weather-normalized space, DHW and service loads",
+      "unit": "MWh/year",
+      "reason": "No city, building forms, envelope data, design temperature or occupancy profiles supplied.",
+      "affected_check": "Annual energy targets and peak capacity",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-households",
+      "asset": "nehe-residential-services",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Household electricity",
+      "unit": "MWh/year",
+      "reason": "Excluded from numerical purchase cap by brief; no demand or label certificates supplied. Not set to zero.",
+      "affected_check": "Whole-site electricity and green-label compliance",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-other-loads",
+      "asset": "nehe-residential-services",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Active cooling, commercial uses, EV charging and shore power",
+      "unit": "MWh/year",
+      "reason": "These programs and demands are not provided. Any loads inside the final regulated boundary must be added rather than presumed zero.",
+      "affected_check": "Final energy scope and electricity cap",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-label",
+      "asset": "nehe-grid",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Recognized green-label electricity supplied and retired",
+      "unit": "MWh/year",
+      "reason": "No jurisdiction, accepted certification scheme or procurement records; 100% is a requirement only.",
+      "affected_check": "Recognized green label and all-renewable/waste heating evidence",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-waste-audit",
+      "asset": "nehe-refuse-stations",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Energy in all eligible waste fractions",
+      "unit": "MWh/year",
+      "reason": "5000 tonne/year and 2 MWh/tonne are assumed. Unknown composition, recycling split, separately collected organics and omitted fractions could change denominator.",
+      "affected_check": "80% waste recovery requirement",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-waste-contract",
+      "asset": "nehe-waste-hub",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Guaranteed delivered waste heat and availability",
+      "unit": "MWh/year",
+      "reason": "No located hub, heat-main route, 90% net efficiency guarantee, allocation proof or monthly offtake contract.",
+      "affected_check": "Waste heat and waste energy utilization",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-waste-mass",
+      "asset": "nehe-waste-hub",
+      "direction": "outflow",
+      "system": "waste_mass",
+      "quantity": "Combustion flue gas, ash, oxygen and reagent flows",
+      "unit": "tonne/year",
+      "reason": "No material composition or combustion design. Model does not close external hub mass balance.",
+      "affected_check": "Full material and air-pollution balance",
+      "status": "unresolved",
+      "severity": "incomplete-supporting-balance"
+    },
+    {
+      "id": "nehe-u-transport",
+      "asset": "nehe-refuse-stations",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Off-site waste transport energy",
+      "unit": "MWh/year",
+      "reason": "Collection station electricity is included but route, mode and external haul energy unknown.",
+      "affected_check": "Extended energy and emissions account",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-ww-temp",
+      "asset": "nehe-wastewater-station",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Measured recoverable wastewater heat",
+      "unit": "MWh/year",
+      "reason": "No measured seasonal flow, temperature, fouling or minimum permitted downstream temperature.",
+      "affected_check": "80% wastewater utilization and COP",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-ww-chemical",
+      "asset": "nehe-wwtp",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Recoverable wastewater chemical energy",
+      "unit": "MWh/year",
+      "reason": "No COD/sludge inventory or digestion information. Thermal denominator alone cannot certify 80% of all extractable wastewater energy.",
+      "affected_check": "Broad interpretation of wastewater recovery target",
+      "status": "unresolved",
+      "severity": "potential-target-miss"
+    },
+    {
+      "id": "nehe-u-water",
+      "asset": "nehe-residential-services",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Potable losses, evaporation and other water uses",
+      "unit": "m3/year",
+      "reason": "Simplified supply=sewage assumption used for the thermal calculation. Other water flows and actual in-pipe inventories unknown.",
+      "affected_check": "Complete district water balance",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-sea",
+      "asset": "nehe-harbor-intake",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Winter sustainable harbor heat extraction",
+      "unit": "MWh/year",
+      "reason": "No harbor temperature, bathymetry, circulation, icing, contamination, thermal-plume or ecological permit evidence.",
+      "affected_check": "Annual harbor supply and operating permission",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-cop",
+      "asset": "nehe-harbor-hp",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Measured seasonal electricity and defrost/fouling penalties",
+      "unit": "MWh/year",
+      "reason": "No performance curves or hourly simulation; cold COP scenario breaches electric cap.",
+      "affected_check": "25 kWh/m2 electricity limit",
+      "status": "unresolved",
+      "severity": "modeled-sensitivity-failure"
+    },
+    {
+      "id": "nehe-u-backup",
+      "asset": "nehe-boilers",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Actual annual backup electricity",
+      "unit": "MWh/year",
+      "reason": "100 MWh assumed dispatch; prolonged source outages may breach annual cap despite installed capacity.",
+      "affected_check": "25 kWh/m2 electricity limit",
+      "status": "unresolved",
+      "severity": "modeled-sensitivity-failure"
+    },
+    {
+      "id": "nehe-u-grid",
+      "asset": "nehe-grid",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Firm utility power and household coincident capacity",
+      "unit": "MW",
+      "reason": "55 MW energy-service connection not offered or studied; household load additional.",
+      "affected_check": "Peak and contingency supply",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-hydraulics",
+      "asset": "nehe-network",
+      "direction": "state",
+      "system": "energy",
+      "quantity": "Hydraulic, thermal and hourly dispatch performance",
+      "unit": "MW",
+      "reason": "Monthly and static peak checks only; no pipe routing, pressure model or 8760 simulation.",
+      "affected_check": "Deliverability, summer/winter behavior and losses",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-stocks",
+      "asset": "nehe-site",
+      "direction": "state",
+      "system": "energy",
+      "quantity": "Pipe, building-fabric and plant retained heat; embodied energy",
+      "unit": "MWh",
+      "reason": "Only design-relevant cyclic buffer and waste inventory quantified. Other stocks and construction energy not defensibly known.",
+      "affected_check": "Whole-asset and lifecycle inventory completeness",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-brownfield",
+      "asset": "nehe-site",
+      "direction": "state",
+      "system": "energy",
+      "quantity": "Foundations, flood levels, contamination and buried conflicts",
+      "unit": "not yet defined",
+      "reason": "No ground investigation, flood level or surveyed utilities.",
+      "affected_check": "Constructability and land reservations",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-economics",
+      "asset": "nehe-site",
+      "direction": "state",
+      "system": "energy",
+      "quantity": "Capital cost, tariffs, lifecycle cost and household burden",
+      "unit": "currency/year",
+      "reason": "No local price, vendor quotation or tariff basis permitted/provided.",
+      "affected_check": "Economic and distributional feasibility",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-outside-grid",
+      "asset": "nehe-grid",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Upstream generation and network losses",
+      "unit": "MWh/year",
+      "reason": "External substation is a delivery interface, not a complete generation system.",
+      "affected_check": "External asset balance completeness",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-outside-sinks",
+      "asset": "nehe-waste-outlet",
+      "direction": "outflow",
+      "system": "energy",
+      "quantity": "Dispersal beyond external outlet and treatment interfaces",
+      "unit": "MWh/year",
+      "reason": "Known terminal transfers are in graph; subsequent fate not modeled.",
+      "affected_check": "External receiving-asset balance completeness",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    },
+    {
+      "id": "nehe-u-offsite-water",
+      "asset": "nehe-waterworks",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Upstream water supply and treatment outflow",
+      "unit": "m3/year",
+      "reason": "Supply and treatment assets represented only at district interfaces.",
+      "affected_check": "External water balances",
+      "status": "unresolved",
+      "severity": "evidence-gate"
+    }
+  ],
+  "source_attribution": {
+    "physical_flow_ref": "nehe-f-heat-homes",
+    "not_additional_transfers": true,
+    "method": "Allocate delivered building heat in proportion to annual plant-heat inputs; split each heat-pump contribution into source heat and drive electricity before allocation. Auxiliary dissipation is not recovered source energy.",
+    "waste_source_MWh": 8541.80332004642,
+    "wastewater_source_MWh": 10877.858401029314,
+    "harbor_source_MWh": 18828.875458614748,
+    "ww_drive_MWh": 3625.9528003431046,
+    "harbor_drive_MWh": 7531.5501834459,
+    "boiler_heat_MWh": 93.95983652051062
+  },
+  "schema_limitations": [
+    {
+      "id": "L01",
+      "limitation": "Bundled DTDL has no quantity timestamps, assumptions, capacity, carriers or evidence fields.",
+      "resolution": "Linked ledger entries keyed by asset, stock, flow or exchange IDs; no undeclared graph properties."
+    },
+    {
+      "id": "L02",
+      "limitation": "Asset stock map is tied to a single system and common unit convention.",
+      "resolution": "Physical water vessel and waste bunker subassemblies hold m3 and tonne stocks; parent assemblies hold thermal and chemical MWh stocks."
+    },
+    {
+      "id": "L03",
+      "limitation": "Single annual graph cannot express alternative scenario trajectories without ambiguous periods.",
+      "resolution": "Monthly disaggregations and sensitivity scenarios reside in ledger with baseline flow-ID references. Graph represents only final reference year."
+    },
+    {
+      "id": "L04",
+      "limitation": "External terminal receiving/supplying assets lack a complete modeled external environment.",
+      "resolution": "Known transfers are graph flows. Upstream/downstream and mass balances are explicitly incomplete in ledger; no artificial zero exchanges."
+    }
+  ],
+  "import_instructions": {
+    "models": "model.json is byte-for-byte the bundled agreed DTDL v2 model. graph.json embeds the same definitions. Upload all five models together if needed, or ensure identical definitions already loaded.",
+    "graph": "Use Twin Graph > Import Graph, choose graph.json, review and Save. This delivery has not performed that action.",
+    "query_all": "SELECT * FROM digitaltwins",
+    "query_scoped": "SELECT * FROM digitaltwins T WHERE STARTSWITH(T.$dtId, 'nehe-')",
+    "existing_data": "Import is additive; do not delete unrelated twins. Inspect any existing nehe- IDs before import to avoid unintended update."
+  }
+}

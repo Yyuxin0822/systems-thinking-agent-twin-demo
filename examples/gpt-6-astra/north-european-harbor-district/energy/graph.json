@@ -1,0 +1,1269 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "nehe-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "North European former industrial harbor district: 200 ha total; 150 ha land and 50 ha water. Site assets and their operational energy services are in scope. Off-site grid, water supply, waste recovery and wastewater treatment are explicit dependencies. Household electricity is outside the purchased-energy KPI and remains unquantified.",
+        "period": "Reference operating year Y1, 365 days; start Y1 day 0 00:00, end Y1 day 365 00:00; full occupancy and cyclic stores",
+        "isEnvironment": true,
+        "stockIds": {
+          "nehe-s-buffer-heat": true,
+          "nehe-s-buffer-water": true,
+          "nehe-s-waste-energy": true,
+          "nehe-s-ww-water": true,
+          "nehe-s-ww-heat": true,
+          "nehe-s-waste-mass": true
+        },
+        "flowIds": {
+          "nehe-f-heat-homes": true,
+          "nehe-f-ww-thermal": true,
+          "nehe-f-ww-source": true,
+          "nehe-f-ww-residual": true,
+          "nehe-f-ww-heat": true,
+          "nehe-f-harbor-source": true,
+          "nehe-f-harbor-heat": true,
+          "nehe-f-boiler-heat": true,
+          "nehe-f-store-charge": true,
+          "nehe-f-store-discharge": true,
+          "nehe-f-waste-export": true,
+          "nehe-f-waste-heat": true,
+          "nehe-f-elec-services": true,
+          "nehe-f-elec-ww": true,
+          "nehe-f-elec-harbor": true,
+          "nehe-f-elec-boiler": true,
+          "nehe-f-elec-network": true,
+          "nehe-f-elec-ww-aux": true,
+          "nehe-f-elec-intake": true,
+          "nehe-f-elec-refuse": true,
+          "nehe-f-water-supply": true,
+          "nehe-f-water-waste": true,
+          "nehe-f-water-treatment": true,
+          "nehe-f-waste-mass": true
+        },
+        "boundarySystemDefinition": {
+          "energy": {
+            "flowUnit": "MWh/year",
+            "stockUnit": "MWh",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "nehe-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "North European harbor district energy infrastructure",
+        "displayName": "Harbor district",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-residential-services",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Heating, hot-water and common electrical installations for 11000 apartments",
+        "displayName": "Residential services",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-network",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "District heat pipes, heat exchangers, pumps and control meters",
+        "displayName": "Heat network",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-buffer",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Insulated hot-water buffer tank and charge/discharge equipment",
+        "displayName": "Hot-water buffer",
+        "system": "energy",
+        "stock": {
+          "nehe-s-buffer-heat": {
+            "quantityName": "Sensible heat retained above the defined cold state",
+            "displayName": "Stored thermal energy",
+            "opening": 50.0,
+            "closing": 50.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "nehe-buffer-vessel",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Water-filled vessel within the thermal buffer",
+        "displayName": "Buffer water vessel",
+        "system": "water",
+        "stock": {
+          "nehe-s-buffer-water": {
+            "quantityName": "Water retained in the buffer vessel",
+            "displayName": "Tank water inventory",
+            "opening": 2870.0,
+            "closing": 2870.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehe-wastewater-station",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "District wastewater interception, heat exchangers and screening station",
+        "displayName": "Wastewater station",
+        "system": "energy",
+        "stock": {
+          "nehe-s-ww-heat": {
+            "quantityName": "Sensible heat held in equalization wastewater above 7 degC",
+            "displayName": "Equalization stored heat",
+            "opening": 2.7912000000000003,
+            "closing": 2.7912000000000003,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "nehe-ww-equalization",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Wastewater equalization tank within recovery station",
+        "displayName": "Sewage equalization tank",
+        "system": "water",
+        "stock": {
+          "nehe-s-ww-water": {
+            "quantityName": "Wastewater held in equalization vessel at reference endpoints",
+            "displayName": "Equalization water",
+            "opening": 300.0,
+            "closing": 300.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "nehe-ww-hp",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Three wastewater-source heat-pump modules",
+        "displayName": "Wastewater heat pumps",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-harbor-intake",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Harbor water intake, outfall and isolated heat-exchanger train",
+        "displayName": "Harbor intake",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-harbor-hp",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Three harbor-source heat-pump modules",
+        "displayName": "Harbor heat pumps",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-boilers",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Three green-electric resistance boiler modules",
+        "displayName": "Electric backup boilers",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-refuse-stations",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "District residual-waste collection and transfer stations",
+        "displayName": "Refuse transfer stations",
+        "system": "energy",
+        "stock": {
+          "nehe-s-waste-energy": {
+            "quantityName": "Chemical energy retained in collected waste at 2 MWh/tonne",
+            "displayName": "Waste energy inventory",
+            "opening": 80.0,
+            "closing": 80.0,
+            "unit": "MWh"
+          }
+        }
+      },
+      {
+        "$dtId": "nehe-waste-bunkers",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Weighed waste receiving bunkers within transfer stations",
+        "displayName": "Waste receiving bunkers",
+        "system": "waste_mass",
+        "stock": {
+          "nehe-s-waste-mass": {
+            "quantityName": "Mass retained in waste receiving bunkers",
+            "displayName": "Waste mass inventory",
+            "opening": 40.0,
+            "closing": 40.0,
+            "unit": "tonne"
+          }
+        }
+      },
+      {
+        "$dtId": "nehe-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Off-site utility substation and contracted renewable electricity delivery",
+        "displayName": "Green power substation",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-waste-hub",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Off-site residual-waste heat recovery hub and return heat main",
+        "displayName": "Waste heat recovery hub",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-waste-outlet",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Stack, cooler and return-main heat rejection surfaces of the waste hub",
+        "displayName": "Waste hub outlets",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-waterworks",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Off-site drinking-water distribution connection serving residential services",
+        "displayName": "Water supply connection",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "nehe-wwtp",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Receiving municipal wastewater treatment inlet",
+        "displayName": "Treatment plant inlet",
+        "system": "energy",
+        "stock": {}
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "nehe-contains-residential-services",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-residential-services",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-network",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-network",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-buffer",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-buffer",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-buffer-vessel",
+        "$sourceId": "nehe-buffer",
+        "$targetId": "nehe-buffer-vessel",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-wastewater-station",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-wastewater-station",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-ww-equalization",
+        "$sourceId": "nehe-wastewater-station",
+        "$targetId": "nehe-ww-equalization",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-ww-hp",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-ww-hp",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-harbor-intake",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-harbor-intake",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-harbor-hp",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-harbor-hp",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-boilers",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-boilers",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-refuse-stations",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-refuse-stations",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-contains-waste-bunkers",
+        "$sourceId": "nehe-refuse-stations",
+        "$targetId": "nehe-waste-bunkers",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "nehe-r-f-heat-homes",
+        "$sourceId": "nehe-network",
+        "$targetId": "nehe-residential-services",
+        "$relationshipName": "flowsTo",
+        "name": "Delivered space and domestic hot-water heat",
+        "system": "energy",
+        "flow": {
+          "nehe-f-heat-homes": {
+            "quantityName": "Delivered space and domestic hot-water heat",
+            "displayName": "Delivered building heat",
+            "value": 49500.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-ww-thermal",
+        "$sourceId": "nehe-residential-services",
+        "$targetId": "nehe-wastewater-station",
+        "$relationshipName": "flowsTo",
+        "name": "Wastewater sensible heat above 7 degC reference floor",
+        "system": "energy",
+        "flow": {
+          "nehe-f-ww-thermal": {
+            "quantityName": "Wastewater sensible heat above 7 degC reference floor",
+            "displayName": "Wastewater heat potential",
+            "value": 12734.85,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-ww-source",
+        "$sourceId": "nehe-wastewater-station",
+        "$targetId": "nehe-ww-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Extracted wastewater-source heat",
+        "system": "energy",
+        "flow": {
+          "nehe-f-ww-source": {
+            "quantityName": "Extracted wastewater-source heat",
+            "displayName": "Recovered wastewater heat",
+            "value": 11461.365,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-ww-residual",
+        "$sourceId": "nehe-wastewater-station",
+        "$targetId": "nehe-wwtp",
+        "$relationshipName": "flowsTo",
+        "name": "Wastewater heat not extracted above reference floor",
+        "system": "energy",
+        "flow": {
+          "nehe-f-ww-residual": {
+            "quantityName": "Wastewater heat not extracted above reference floor",
+            "displayName": "Residual wastewater heat",
+            "value": 1223.4850000000006,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-ww-heat",
+        "$sourceId": "nehe-ww-hp",
+        "$targetId": "nehe-network",
+        "$relationshipName": "flowsTo",
+        "name": "Useful upgraded wastewater-source heat",
+        "system": "energy",
+        "flow": {
+          "nehe-f-ww-heat": {
+            "quantityName": "Useful upgraded wastewater-source heat",
+            "displayName": "Wastewater pump heat",
+            "value": 15281.82,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-harbor-source",
+        "$sourceId": "nehe-harbor-intake",
+        "$targetId": "nehe-harbor-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Ambient harbor-water source heat",
+        "system": "energy",
+        "flow": {
+          "nehe-f-harbor-source": {
+            "quantityName": "Ambient harbor-water source heat",
+            "displayName": "Harbor source heat",
+            "value": 19838.887969924814,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-harbor-heat",
+        "$sourceId": "nehe-harbor-hp",
+        "$targetId": "nehe-network",
+        "$relationshipName": "flowsTo",
+        "name": "Useful upgraded harbor-water heat",
+        "system": "energy",
+        "flow": {
+          "nehe-f-harbor-heat": {
+            "quantityName": "Useful upgraded harbor-water heat",
+            "displayName": "Harbor pump heat",
+            "value": 27774.44315789474,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-boiler-heat",
+        "$sourceId": "nehe-boilers",
+        "$targetId": "nehe-network",
+        "$relationshipName": "flowsTo",
+        "name": "Electric boiler output during test and allocated peak operation",
+        "system": "energy",
+        "flow": {
+          "nehe-f-boiler-heat": {
+            "quantityName": "Electric boiler output during test and allocated peak operation",
+            "displayName": "Backup boiler heat",
+            "value": 99.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-store-charge",
+        "$sourceId": "nehe-network",
+        "$targetId": "nehe-buffer",
+        "$relationshipName": "flowsTo",
+        "name": "Thermal energy charged into buffer",
+        "system": "energy",
+        "flow": {
+          "nehe-f-store-charge": {
+            "quantityName": "Thermal energy charged into buffer",
+            "displayName": "Buffer charge",
+            "value": 5000.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-store-discharge",
+        "$sourceId": "nehe-buffer",
+        "$targetId": "nehe-network",
+        "$relationshipName": "flowsTo",
+        "name": "Thermal energy discharged from buffer",
+        "system": "energy",
+        "flow": {
+          "nehe-f-store-discharge": {
+            "quantityName": "Thermal energy discharged from buffer",
+            "displayName": "Buffer discharge",
+            "value": 4950.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-waste-export",
+        "$sourceId": "nehe-refuse-stations",
+        "$targetId": "nehe-waste-hub",
+        "$relationshipName": "flowsTo",
+        "name": "Chemical energy of district waste exported for recovery",
+        "system": "energy",
+        "flow": {
+          "nehe-f-waste-export": {
+            "quantityName": "Chemical energy of district waste exported for recovery",
+            "displayName": "Waste fuel energy",
+            "value": 10000.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-waste-heat",
+        "$sourceId": "nehe-waste-hub",
+        "$targetId": "nehe-network",
+        "$relationshipName": "flowsTo",
+        "name": "Waste heat purchased at district inlet including return-main loss",
+        "system": "energy",
+        "flow": {
+          "nehe-f-waste-heat": {
+            "quantityName": "Waste heat purchased at district inlet including return-main loss",
+            "displayName": "Returned waste heat",
+            "value": 9000.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-waste-loss",
+        "$sourceId": "nehe-waste-hub",
+        "$targetId": "nehe-waste-outlet",
+        "$relationshipName": "flowsTo",
+        "name": "Conversion, return-main and auxiliary energy discharged at external hub",
+        "system": "energy",
+        "flow": {
+          "nehe-f-waste-loss": {
+            "quantityName": "Conversion, return-main and auxiliary energy discharged at external hub",
+            "displayName": "Waste hub energy loss",
+            "value": 1150.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-elec-services",
+        "$sourceId": "nehe-grid",
+        "$targetId": "nehe-residential-services",
+        "$relationshipName": "flowsTo",
+        "name": "Recognized-green-label electricity supplied to residential-services",
+        "system": "energy",
+        "flow": {
+          "nehe-f-elec-services": {
+            "quantityName": "Recognized-green-label electricity supplied to residential-services",
+            "displayName": "Building services power",
+            "value": 8910.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-elec-ww",
+        "$sourceId": "nehe-grid",
+        "$targetId": "nehe-ww-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Recognized-green-label electricity supplied to ww-hp",
+        "system": "energy",
+        "flow": {
+          "nehe-f-elec-ww": {
+            "quantityName": "Recognized-green-label electricity supplied to ww-hp",
+            "displayName": "Wastewater pump power",
+            "value": 3820.455,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-elec-harbor",
+        "$sourceId": "nehe-grid",
+        "$targetId": "nehe-harbor-hp",
+        "$relationshipName": "flowsTo",
+        "name": "Recognized-green-label electricity supplied to harbor-hp",
+        "system": "energy",
+        "flow": {
+          "nehe-f-elec-harbor": {
+            "quantityName": "Recognized-green-label electricity supplied to harbor-hp",
+            "displayName": "Harbor pump power",
+            "value": 7935.555187969926,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-elec-boiler",
+        "$sourceId": "nehe-grid",
+        "$targetId": "nehe-boilers",
+        "$relationshipName": "flowsTo",
+        "name": "Recognized-green-label electricity supplied to boilers",
+        "system": "energy",
+        "flow": {
+          "nehe-f-elec-boiler": {
+            "quantityName": "Recognized-green-label electricity supplied to boilers",
+            "displayName": "Backup boiler power",
+            "value": 100.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-elec-network",
+        "$sourceId": "nehe-grid",
+        "$targetId": "nehe-network",
+        "$relationshipName": "flowsTo",
+        "name": "Recognized-green-label electricity supplied to network",
+        "system": "energy",
+        "flow": {
+          "nehe-f-elec-network": {
+            "quantityName": "Recognized-green-label electricity supplied to network",
+            "displayName": "Heat network power",
+            "value": 500.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-elec-ww-aux",
+        "$sourceId": "nehe-grid",
+        "$targetId": "nehe-wastewater-station",
+        "$relationshipName": "flowsTo",
+        "name": "Recognized-green-label electricity supplied to wastewater-station",
+        "system": "energy",
+        "flow": {
+          "nehe-f-elec-ww-aux": {
+            "quantityName": "Recognized-green-label electricity supplied to wastewater-station",
+            "displayName": "Wastewater station power",
+            "value": 150.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-elec-intake",
+        "$sourceId": "nehe-grid",
+        "$targetId": "nehe-harbor-intake",
+        "$relationshipName": "flowsTo",
+        "name": "Recognized-green-label electricity supplied to harbor-intake",
+        "system": "energy",
+        "flow": {
+          "nehe-f-elec-intake": {
+            "quantityName": "Recognized-green-label electricity supplied to harbor-intake",
+            "displayName": "Harbor intake power",
+            "value": 200.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-elec-refuse",
+        "$sourceId": "nehe-grid",
+        "$targetId": "nehe-refuse-stations",
+        "$relationshipName": "flowsTo",
+        "name": "Recognized-green-label electricity supplied to refuse-stations",
+        "system": "energy",
+        "flow": {
+          "nehe-f-elec-refuse": {
+            "quantityName": "Recognized-green-label electricity supplied to refuse-stations",
+            "displayName": "Waste collection power",
+            "value": 50.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-elec-waste-hub",
+        "$sourceId": "nehe-grid",
+        "$targetId": "nehe-waste-hub",
+        "$relationshipName": "flowsTo",
+        "name": "Recognized-green-label electricity supplied to waste-hub",
+        "system": "energy",
+        "flow": {
+          "nehe-f-elec-waste-hub": {
+            "quantityName": "Recognized-green-label electricity supplied to waste-hub",
+            "displayName": "Off-site waste hub power",
+            "value": 150.0,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-water-supply",
+        "$sourceId": "nehe-waterworks",
+        "$targetId": "nehe-residential-services",
+        "$relationshipName": "flowsTo",
+        "name": "Water supplied to modeled domestic hot-water and sanitary services",
+        "system": "water",
+        "flow": {
+          "nehe-f-water-supply": {
+            "quantityName": "Water supplied to modeled domestic hot-water and sanitary services",
+            "displayName": "Water supply",
+            "value": 1368750.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-water-waste",
+        "$sourceId": "nehe-residential-services",
+        "$targetId": "nehe-wastewater-station",
+        "$relationshipName": "flowsTo",
+        "name": "Wastewater discharged by residential services",
+        "system": "water",
+        "flow": {
+          "nehe-f-water-waste": {
+            "quantityName": "Wastewater discharged by residential services",
+            "displayName": "Wastewater collected",
+            "value": 1368750.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-water-treatment",
+        "$sourceId": "nehe-wastewater-station",
+        "$targetId": "nehe-wwtp",
+        "$relationshipName": "flowsTo",
+        "name": "Cooled wastewater conveyed to municipal treatment",
+        "system": "water",
+        "flow": {
+          "nehe-f-water-treatment": {
+            "quantityName": "Cooled wastewater conveyed to municipal treatment",
+            "displayName": "Wastewater to treatment",
+            "value": 1368750.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-r-f-waste-mass",
+        "$sourceId": "nehe-refuse-stations",
+        "$targetId": "nehe-waste-hub",
+        "$relationshipName": "flowsTo",
+        "name": "Residual waste mass transferred to recovery hub",
+        "system": "waste_mass",
+        "flow": {
+          "nehe-f-waste-mass": {
+            "quantityName": "Residual waste mass transferred to recovery hub",
+            "displayName": "Waste for recovery",
+            "value": 5000.0,
+            "unit": "tonne/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "nehe-x-waste-energy",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-refuse-stations",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Chemical energy in waste entering the energy-recovery subsystem",
+        "displayName": "Waste energy received",
+        "value": 10000.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-waste-mass",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-refuse-stations",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "waste_mass",
+        "quantityName": "Residual waste entering energy-recovery subsystem after materials recovery",
+        "displayName": "Waste mass received",
+        "value": 5000.0,
+        "unit": "tonne/year"
+      },
+      {
+        "$relationshipId": "nehe-x-harbor-heat",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-harbor-intake",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Heat extracted from the harbor water environment",
+        "displayName": "Ambient harbor heat",
+        "value": 19838.887969924814,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-seawater-in",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-harbor-intake",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Harbor water drawn through heat-exchanger train",
+        "displayName": "Seawater intake",
+        "value": 5686124.382322962,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehe-x-seawater-out",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-harbor-intake",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Cooled harbor water returned to the same waterbody",
+        "displayName": "Seawater return",
+        "value": 5686124.382322962,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "nehe-x-building-dissipation",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-residential-services",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Delivered heat and service electricity ultimately dissipated excluding wastewater heat",
+        "displayName": "Building heat release",
+        "value": 45675.15,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-network-loss",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-network",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "District distribution thermal loss",
+        "displayName": "Network heat loss",
+        "value": 2605.2631578947403,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-buffer-loss",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-buffer",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Buffer standing and cycling heat loss",
+        "displayName": "Buffer heat loss",
+        "value": 50.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-ww-tank-loss",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-wastewater-station",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Standing thermal loss from wastewater equalization tank",
+        "displayName": "Equalization heat loss",
+        "value": 50.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-boiler-loss",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-boilers",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Boiler conversion loss during modeled annual duty",
+        "displayName": "Boiler heat loss",
+        "value": 1.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-aux-network",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-network",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Dissipation of auxiliary electricity for network",
+        "displayName": "Network motor heat",
+        "value": 500.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-aux-wastewater-station",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-wastewater-station",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Dissipation of auxiliary electricity for wastewater-station",
+        "displayName": "Station motor heat",
+        "value": 150.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-aux-harbor-intake",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-harbor-intake",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Dissipation of auxiliary electricity for harbor-intake",
+        "displayName": "Intake motor heat",
+        "value": 200.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-x-aux-refuse-stations",
+        "$sourceId": "nehe-boundary",
+        "$targetId": "nehe-refuse-stations",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Dissipation of auxiliary electricity for refuse-stations",
+        "displayName": "Collection motor heat",
+        "value": 50.0,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "nehe-site-boundary",
+        "$sourceId": "nehe-site",
+        "$targetId": "nehe-boundary",
+        "$relationshipName": "boundedBy"
+      }
+    ]
+  }
+}
