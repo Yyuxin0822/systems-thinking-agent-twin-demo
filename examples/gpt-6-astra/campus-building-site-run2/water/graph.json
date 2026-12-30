@@ -1,0 +1,1372 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "cbsr2w_site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Water-service assets within the campus building and site",
+        "displayName": "Campus water assets",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_roof",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Existing building roof with proposed compatible gutters, leaf screens and first-flush diversion",
+        "displayName": "Roof and rain gutters",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_canopy",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "600 m2 watertight underdeck and gutters below existing canopy modules; no additional PV or canopy land counted",
+        "displayName": "PV canopy rain deck",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_raw_tank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Two isolatable 235 m3 cells, 450 m3 combined usable water, under existing hardscape",
+        "displayName": "Rainwater cistern",
+        "system": "water",
+        "stock": {
+          "cbsr2w_s_rain": {
+            "quantityName": "Total liquid inventory, including 20 m3 retained dead water; daily cyclic reservoir simulation",
+            "displayName": "Stored rainwater",
+            "opening": 447.8619416958702,
+            "closing": 447.8619416958702,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2w_potable_plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Protected rainwater train: fine filtration, ultrafiltration, activated carbon as required, UV and residual disinfection, isolated quality-gated outlet and controller",
+        "displayName": "Potable rainwater plant",
+        "system": "water",
+        "stock": {
+          "cbsr2w_s_potable_plant": {
+            "quantityName": "Assumed matched opening/closing liquid hold-up in filter vessel water",
+            "displayName": "Filter vessel water",
+            "opening": 0.5,
+            "closing": 0.5,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2w_potable_tank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Sealed 10 m3 potable day tank and dedicated duty/standby distribution pumps",
+        "displayName": "Potable tank and pumps",
+        "system": "water",
+        "stock": {
+          "cbsr2w_s_potable_tank": {
+            "quantityName": "Assumed matched opening/closing liquid hold-up in potable stored water",
+            "displayName": "Potable stored water",
+            "opening": 5.0,
+            "closing": 5.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2w_dhw_tank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Existing saved-energy-design 2 m3 DHW tank; same asset assembly, represented only for water mass",
+        "displayName": "Existing hot-water tank",
+        "system": "water",
+        "stock": {
+          "cbsr2w_s_dhw_tank": {
+            "quantityName": "Assumed matched opening/closing liquid hold-up in hot-water inventory",
+            "displayName": "Hot-water inventory",
+            "opening": 2.0,
+            "closing": 2.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2w_fixtures",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Drinking, pantry, washbasin and compatible shower fixtures with separated greywater drains",
+        "displayName": "Potable plumbing fixtures",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_grey_eq",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Screened 5 m3 greywater equalization tank; reject kitchen and toilet connections",
+        "displayName": "Greywater equalization",
+        "system": "water",
+        "stock": {
+          "cbsr2w_s_grey_eq": {
+            "quantityName": "Assumed matched opening/closing liquid hold-up in greywater held",
+            "displayName": "Greywater held",
+            "opening": 2.5,
+            "closing": 2.5,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2w_grey_plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Aerated biological greywater treatment, membrane filtration and disinfection, with off-spec diversion to sewer",
+        "displayName": "Greywater treatment",
+        "system": "water",
+        "stock": {
+          "cbsr2w_s_grey_plant": {
+            "quantityName": "Assumed matched opening/closing liquid hold-up in reactor water",
+            "displayName": "Reactor water",
+            "opening": 2.0,
+            "closing": 2.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2w_nonpotable_plant",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Separate filtered and disinfected rainwater make-up train, air-gapped into reuse tank",
+        "displayName": "Rain makeup filter",
+        "system": "water",
+        "stock": {
+          "cbsr2w_s_nonpotable_plant": {
+            "quantityName": "Assumed matched opening/closing liquid hold-up in makeup filter water",
+            "displayName": "Makeup filter water",
+            "opening": 0.1,
+            "closing": 0.1,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2w_reuse_tank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Covered nonpotable tank, residual-disinfection monitoring and dedicated labeled distribution network",
+        "displayName": "Reuse tank and pumps",
+        "system": "water",
+        "stock": {
+          "cbsr2w_s_reuse_tank": {
+            "quantityName": "Assumed matched opening/closing liquid hold-up in reuse stored water",
+            "displayName": "Reuse stored water",
+            "opening": 5.0,
+            "closing": 5.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbsr2w_toilets",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Toilets supplied exclusively by the nonpotable network, 12 L per occupied person-day budget",
+        "displayName": "Low-flush toilets",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_cleaning",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Controlled-access cleaning outlets, compatible uses only; aerosol/contact restrictions require local approval",
+        "displayName": "Cleaning outlets",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_irrigation",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Metered zoned subsurface drip network with soil-moisture interlock",
+        "displayName": "Drip irrigation network",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_landscape",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Existing landscape soil and planting receiving irrigation; diffuse rainfall and evapotranspiration not predicted",
+        "displayName": "Campus planting beds",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_storm",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Receiving stormwater network; capacity and discharge consent unresolved",
+        "displayName": "Receiving storm drain",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_sewer",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Receiving sanitary sewer for wastewater and liquid treatment residuals; no municipal water supply credit",
+        "displayName": "Sanitary sewer network",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_switchboard",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Saved energy-design switchboard supplying water equipment; upstream PV/grid balance is not duplicated",
+        "displayName": "Existing site switchboard",
+        "system": "energy",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_fire_main",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Municipal fire-only source; emergency quantities unresolved and exempt from service-water KPI",
+        "displayName": "Municipal fire main",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_fire_assembly",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Independent fire service with required backflow and isolation; no domestic or irrigation connection",
+        "displayName": "Fire sprinkler assembly",
+        "system": "water",
+        "stock": {}
+      },
+      {
+        "$dtId": "cbsr2w_boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "Operational building and site water-service assets on the 5000 m2 campus site. All routine demand included. Receiving soils, off-site drains, municipal fire service and existing electrical source are outside the functional water boundary; unmanaged rainfall and full soil hydrology are not quantified.",
+        "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+        "isEnvironment": true,
+        "stockIds": {
+          "cbsr2w_s_rain": true,
+          "cbsr2w_s_potable_tank": true,
+          "cbsr2w_s_grey_eq": true,
+          "cbsr2w_s_reuse_tank": true,
+          "cbsr2w_s_dhw_tank": true,
+          "cbsr2w_s_potable_plant": true,
+          "cbsr2w_s_grey_plant": true,
+          "cbsr2w_s_nonpotable_plant": true
+        },
+        "flowIds": {
+          "cbsr2w_f_roof_capture": true,
+          "cbsr2w_f_roof_flush": true,
+          "cbsr2w_f_canopy_capture": true,
+          "cbsr2w_f_canopy_flush": true,
+          "cbsr2w_f_potable_feed": true,
+          "cbsr2w_f_rain_makeup_feed": true,
+          "cbsr2w_f_raw_overflow": true,
+          "cbsr2w_f_potable_product": true,
+          "cbsr2w_f_potable_reject": true,
+          "cbsr2w_f_hot_feed": true,
+          "cbsr2w_f_hot_draw": true,
+          "cbsr2w_f_cold_draw": true,
+          "cbsr2w_f_grey_collection": true,
+          "cbsr2w_f_potable_sewage": true,
+          "cbsr2w_f_grey_feed": true,
+          "cbsr2w_f_grey_reuse": true,
+          "cbsr2w_f_grey_reject": true,
+          "cbsr2w_f_rain_makeup": true,
+          "cbsr2w_f_makeup_reject": true,
+          "cbsr2w_f_toilets_supply": true,
+          "cbsr2w_f_cleaning_supply": true,
+          "cbsr2w_f_irrigation_supply": true,
+          "cbsr2w_f_toilet_drain": true,
+          "cbsr2w_f_cleaning_drain": true,
+          "cbsr2w_f_landscape_delivery": true,
+          "cbsr2w_f_potable_plant_electricity": true,
+          "cbsr2w_f_grey_plant_electricity": true,
+          "cbsr2w_f_nonpotable_plant_electricity": true,
+          "cbsr2w_f_potable_tank_electricity": true,
+          "cbsr2w_f_reuse_tank_electricity": true
+        },
+        "boundarySystemDefinition": {
+          "water": {
+            "flowUnit": "m3/year",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          }
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "cbsr2w_contains_roof",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_roof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_canopy",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_canopy",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_raw_tank",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_raw_tank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_potable_plant",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_potable_plant",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_potable_tank",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_potable_tank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_dhw_tank",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_dhw_tank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_fixtures",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_fixtures",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_grey_eq",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_grey_eq",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_grey_plant",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_grey_plant",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_nonpotable_plant",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_nonpotable_plant",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_reuse_tank",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_reuse_tank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_toilets",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_toilets",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_cleaning",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_cleaning",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_contains_irrigation",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_irrigation",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbsr2w_bounded",
+        "$sourceId": "cbsr2w_site",
+        "$targetId": "cbsr2w_boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "cbsr2w_x_roof_rain",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain depth times effective collection area",
+        "displayName": "Rainfall on roof",
+        "value": 2550.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_roof_capture",
+        "$sourceId": "cbsr2w_roof",
+        "$targetId": "cbsr2w_raw_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Gross collection-area rainfall times 0.85 capture fraction",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_roof_capture": {
+            "quantityName": "Gross collection-area rainfall times 0.85 capture fraction",
+            "displayName": "Harvest from roof",
+            "value": 2167.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_roof_flush",
+        "$sourceId": "cbsr2w_roof",
+        "$targetId": "cbsr2w_storm",
+        "$relationshipName": "flowsTo",
+        "name": "Gross collection-area rainfall times assumed 0.05 first-flush fraction",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_roof_flush": {
+            "quantityName": "Gross collection-area rainfall times assumed 0.05 first-flush fraction",
+            "displayName": "First flush roof",
+            "value": 127.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_x_roof_evap",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Gross collection-area rainfall times assumed 0.10 wetting/evaporation loss",
+        "displayName": "Wetting loss roof",
+        "value": 255.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_x_canopy_rain",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_canopy",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain depth times effective collection area",
+        "displayName": "Rainfall on canopy",
+        "value": 900.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_canopy_capture",
+        "$sourceId": "cbsr2w_canopy",
+        "$targetId": "cbsr2w_raw_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Gross collection-area rainfall times 0.85 capture fraction",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_canopy_capture": {
+            "quantityName": "Gross collection-area rainfall times 0.85 capture fraction",
+            "displayName": "Harvest from canopy",
+            "value": 765.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_canopy_flush",
+        "$sourceId": "cbsr2w_canopy",
+        "$targetId": "cbsr2w_storm",
+        "$relationshipName": "flowsTo",
+        "name": "Gross collection-area rainfall times assumed 0.05 first-flush fraction",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_canopy_flush": {
+            "quantityName": "Gross collection-area rainfall times assumed 0.05 first-flush fraction",
+            "displayName": "First flush canopy",
+            "value": 45.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_x_canopy_evap",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_canopy",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Gross collection-area rainfall times assumed 0.10 wetting/evaporation loss",
+        "displayName": "Wetting loss canopy",
+        "value": 90.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_potable_feed",
+        "$sourceId": "cbsr2w_raw_tank",
+        "$targetId": "cbsr2w_potable_plant",
+        "$relationshipName": "flowsTo",
+        "name": "Potable demand divided by 0.98 treatment recovery",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_potable_feed": {
+            "quantityName": "Potable demand divided by 0.98 treatment recovery",
+            "displayName": "Potable treatment feed",
+            "value": 1147.9591836734694,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_rain_makeup_feed",
+        "$sourceId": "cbsr2w_raw_tank",
+        "$targetId": "cbsr2w_nonpotable_plant",
+        "$relationshipName": "flowsTo",
+        "name": "Nonpotable deficit divided by 0.99 treatment recovery",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_rain_makeup_feed": {
+            "quantityName": "Nonpotable deficit divided by 0.99 treatment recovery",
+            "displayName": "Rain makeup feed",
+            "value": 297.979797979798,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_raw_overflow",
+        "$sourceId": "cbsr2w_raw_tank",
+        "$targetId": "cbsr2w_storm",
+        "$relationshipName": "flowsTo",
+        "name": "Captured rain minus raw treatment feed, matched annual stored volume",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_raw_overflow": {
+            "quantityName": "Captured rain minus raw treatment feed, matched annual stored volume",
+            "displayName": "Cistern overflow",
+            "value": 1486.5610183467327,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_potable_product",
+        "$sourceId": "cbsr2w_potable_plant",
+        "$targetId": "cbsr2w_potable_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Potable rainwater output at 0.98 recovery",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_potable_product": {
+            "quantityName": "Potable rainwater output at 0.98 recovery",
+            "displayName": "Treated potable water",
+            "value": 1125.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_potable_reject",
+        "$sourceId": "cbsr2w_potable_plant",
+        "$targetId": "cbsr2w_sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Potable feed minus potable product, liquid backwash/reject water",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_potable_reject": {
+            "quantityName": "Potable feed minus potable product, liquid backwash/reject water",
+            "displayName": "Potable filter reject",
+            "value": 22.959183673469397,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_hot_feed",
+        "$sourceId": "cbsr2w_potable_tank",
+        "$targetId": "cbsr2w_dhw_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Water mass compatible with 26.76 MWh delivered at a 40 K lift",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_hot_feed": {
+            "quantityName": "Water mass compatible with 26.76 MWh delivered at a 40 K lift",
+            "displayName": "DHW cold feed",
+            "value": 575.3463927376971,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_hot_draw",
+        "$sourceId": "cbsr2w_dhw_tank",
+        "$targetId": "cbsr2w_fixtures",
+        "$relationshipName": "flowsTo",
+        "name": "Equivalent 60 C draw delivered through mixing valves; no extra demand",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_hot_draw": {
+            "quantityName": "Equivalent 60 C draw delivered through mixing valves; no extra demand",
+            "displayName": "Hot-water draw",
+            "value": 575.3463927376971,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_cold_draw",
+        "$sourceId": "cbsr2w_potable_tank",
+        "$targetId": "cbsr2w_fixtures",
+        "$relationshipName": "flowsTo",
+        "name": "Total potable demand minus equivalent 60 C hot-water draw",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_cold_draw": {
+            "quantityName": "Total potable demand minus equivalent 60 C hot-water draw",
+            "displayName": "Cold potable draw",
+            "value": 549.6536072623029,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_grey_collection",
+        "$sourceId": "cbsr2w_fixtures",
+        "$targetId": "cbsr2w_grey_eq",
+        "$relationshipName": "flowsTo",
+        "name": "80 percent of delivered potable water assumed recoverable separated greywater",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_grey_collection": {
+            "quantityName": "80 percent of delivered potable water assumed recoverable separated greywater",
+            "displayName": "Separated greywater",
+            "value": 900.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_potable_sewage",
+        "$sourceId": "cbsr2w_fixtures",
+        "$targetId": "cbsr2w_sewer",
+        "$relationshipName": "flowsTo",
+        "name": "10 percent of potable use excluded from greywater collection",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_potable_sewage": {
+            "quantityName": "10 percent of potable use excluded from greywater collection",
+            "displayName": "Other sanitary drain",
+            "value": 112.5,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_x_potable_consumption",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_fixtures",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "10 percent of potable use leaves service system by ingestion, evaporation or occupants",
+        "displayName": "Consumptive potable use",
+        "value": 112.5,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_grey_feed",
+        "$sourceId": "cbsr2w_grey_eq",
+        "$targetId": "cbsr2w_grey_plant",
+        "$relationshipName": "flowsTo",
+        "name": "Equalized collected greywater; matched annual equalization inventory",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_grey_feed": {
+            "quantityName": "Equalized collected greywater; matched annual equalization inventory",
+            "displayName": "Grey treatment feed",
+            "value": 900.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_grey_reuse",
+        "$sourceId": "cbsr2w_grey_plant",
+        "$targetId": "cbsr2w_reuse_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Greywater feed times 0.95 recovery",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_grey_reuse": {
+            "quantityName": "Greywater feed times 0.95 recovery",
+            "displayName": "Recycled greywater",
+            "value": 855.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_grey_reject",
+        "$sourceId": "cbsr2w_grey_plant",
+        "$targetId": "cbsr2w_sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Residual liquid and membrane backwash, 5 percent of greywater feed",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_grey_reject": {
+            "quantityName": "Residual liquid and membrane backwash, 5 percent of greywater feed",
+            "displayName": "Greywater residual liquid",
+            "value": 45.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_rain_makeup",
+        "$sourceId": "cbsr2w_nonpotable_plant",
+        "$targetId": "cbsr2w_reuse_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Toilet, cleaning and irrigation demand minus treated greywater",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_rain_makeup": {
+            "quantityName": "Toilet, cleaning and irrigation demand minus treated greywater",
+            "displayName": "Treated rain makeup",
+            "value": 295.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_makeup_reject",
+        "$sourceId": "cbsr2w_nonpotable_plant",
+        "$targetId": "cbsr2w_sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Rain makeup feed minus 99 percent product",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_makeup_reject": {
+            "quantityName": "Rain makeup feed minus 99 percent product",
+            "displayName": "Rain filter reject",
+            "value": 2.9797979797979792,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_toilets_supply",
+        "$sourceId": "cbsr2w_reuse_tank",
+        "$targetId": "cbsr2w_toilets",
+        "$relationshipName": "flowsTo",
+        "name": "Toilet supply annual end-use delivery",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_toilets_supply": {
+            "quantityName": "Toilet supply annual end-use delivery",
+            "displayName": "Toilet supply",
+            "value": 900.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_cleaning_supply",
+        "$sourceId": "cbsr2w_reuse_tank",
+        "$targetId": "cbsr2w_cleaning",
+        "$relationshipName": "flowsTo",
+        "name": "Cleaning supply annual end-use delivery",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_cleaning_supply": {
+            "quantityName": "Cleaning supply annual end-use delivery",
+            "displayName": "Cleaning supply",
+            "value": 100.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_irrigation_supply",
+        "$sourceId": "cbsr2w_reuse_tank",
+        "$targetId": "cbsr2w_irrigation",
+        "$relationshipName": "flowsTo",
+        "name": "Irrigation supply annual end-use delivery",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_irrigation_supply": {
+            "quantityName": "Irrigation supply annual end-use delivery",
+            "displayName": "Irrigation supply",
+            "value": 150.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_toilet_drain",
+        "$sourceId": "cbsr2w_toilets",
+        "$targetId": "cbsr2w_sewer",
+        "$relationshipName": "flowsTo",
+        "name": "Toilet flush carrier-water volume; solids mass not modeled as water",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_toilet_drain": {
+            "quantityName": "Toilet flush carrier-water volume; solids mass not modeled as water",
+            "displayName": "Toilet wastewater",
+            "value": 900.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_cleaning_drain",
+        "$sourceId": "cbsr2w_cleaning",
+        "$targetId": "cbsr2w_sewer",
+        "$relationshipName": "flowsTo",
+        "name": "90 percent cleaning return fraction",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_cleaning_drain": {
+            "quantityName": "90 percent cleaning return fraction",
+            "displayName": "Cleaning wastewater",
+            "value": 90.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_x_cleaning_evap",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_cleaning",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "10 percent cleaning consumptive loss",
+        "displayName": "Cleaning evaporation",
+        "value": 10.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_landscape_delivery",
+        "$sourceId": "cbsr2w_irrigation",
+        "$targetId": "cbsr2w_landscape",
+        "$relationshipName": "flowsTo",
+        "name": "Supplementary irrigation delivered; landscape water and rainfall balance outside supply boundary",
+        "system": "water",
+        "flow": {
+          "cbsr2w_f_landscape_delivery": {
+            "quantityName": "Supplementary irrigation delivered; landscape water and rainfall balance outside supply boundary",
+            "displayName": "Water to planting beds",
+            "value": 150.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_r_potable_plant_electricity",
+        "$sourceId": "cbsr2w_switchboard",
+        "$targetId": "cbsr2w_potable_plant",
+        "$relationshipName": "flowsTo",
+        "name": "Allocated annual electricity for potable plant",
+        "system": "energy",
+        "flow": {
+          "cbsr2w_f_potable_plant_electricity": {
+            "quantityName": "Allocated annual electricity for potable plant",
+            "displayName": "Electricity to potable",
+            "value": 1.2259693877551021,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_x_potable_plant_heat",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_potable_plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+        "displayName": "Equipment heat potable",
+        "value": 1.2259693877551021,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_grey_plant_electricity",
+        "$sourceId": "cbsr2w_switchboard",
+        "$targetId": "cbsr2w_grey_plant",
+        "$relationshipName": "flowsTo",
+        "name": "Allocated annual electricity for grey plant",
+        "system": "energy",
+        "flow": {
+          "cbsr2w_f_grey_plant_electricity": {
+            "quantityName": "Allocated annual electricity for grey plant",
+            "displayName": "Electricity to greywater",
+            "value": 0.9,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_x_grey_plant_heat",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_grey_plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+        "displayName": "Equipment heat grey",
+        "value": 0.9,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_nonpotable_plant_electricity",
+        "$sourceId": "cbsr2w_switchboard",
+        "$targetId": "cbsr2w_nonpotable_plant",
+        "$relationshipName": "flowsTo",
+        "name": "Allocated annual electricity for nonpotable plant",
+        "system": "energy",
+        "flow": {
+          "cbsr2w_f_nonpotable_plant_electricity": {
+            "quantityName": "Allocated annual electricity for nonpotable plant",
+            "displayName": "Electricity to rain filter",
+            "value": 0.0595959595959596,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_x_nonpotable_plant_heat",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_nonpotable_plant",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+        "displayName": "Equipment heat makeup",
+        "value": 0.0595959595959596,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_potable_tank_electricity",
+        "$sourceId": "cbsr2w_switchboard",
+        "$targetId": "cbsr2w_potable_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Allocated annual electricity for potable tank",
+        "system": "energy",
+        "flow": {
+          "cbsr2w_f_potable_tank_electricity": {
+            "quantityName": "Allocated annual electricity for potable tank",
+            "displayName": "Electricity to potable pumps",
+            "value": 0.39375,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_x_potable_tank_heat",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_potable_tank",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+        "displayName": "Equipment heat pot pumps",
+        "value": 0.39375,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_reuse_tank_electricity",
+        "$sourceId": "cbsr2w_switchboard",
+        "$targetId": "cbsr2w_reuse_tank",
+        "$relationshipName": "flowsTo",
+        "name": "Allocated annual electricity for reuse tank",
+        "system": "energy",
+        "flow": {
+          "cbsr2w_f_reuse_tank_electricity": {
+            "quantityName": "Allocated annual electricity for reuse tank",
+            "displayName": "Electricity to reuse pumps",
+            "value": 0.4025,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbsr2w_x_reuse_tank_heat",
+        "$sourceId": "cbsr2w_boundary",
+        "$targetId": "cbsr2w_reuse_tank",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+        "displayName": "Equipment heat reuse pumps",
+        "value": 0.4025,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbsr2w_r_fire",
+        "$sourceId": "cbsr2w_fire_main",
+        "$targetId": "cbsr2w_fire_assembly",
+        "$relationshipName": "flowsTo",
+        "name": "Separate municipal fire-only connection; quantity unresolved",
+        "system": "water",
+        "flow": {}
+      }
+    ]
+  }
+}

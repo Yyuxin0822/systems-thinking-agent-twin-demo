@@ -1,0 +1,1252 @@
+{
+  "designId": "campus-building-site-run2-water",
+  "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+  "inputPolicy": "Only the present water request, preceding ctl/01.txt prompt, verified saved energy folder, and original environmental-metabolism-modeling skill supply design context. All new numerical values are explicit engineering assumptions, not measured data or external design evidence. Microsoft documentation supplies export workflow only.",
+  "sourceEnergyCommit": "d1a8fd39d8735fa8578f646f764386391a325066",
+  "designStage": "Conditional concept; not verified performance or a construction specification.",
+  "boundary": {
+    "requestedSystem": "water",
+    "space": "Operational building and site water-service assets on the 5000 m2 campus site. All routine demand included. Receiving soils, off-site drains, municipal fire service and existing electrical source are outside the functional water boundary; unmanaged rainfall and full soil hydrology are not quantified.",
+    "primaryKPI": "Routine annual end-use water delivered from on-site rain and recycled greywater / routine annual demand = 1.0; no municipal supply except fire. Recycled volume is counted once at each final end use, never credited as new rain.",
+    "fireException": "Quantities unresolved, excluded from routine demand KPI. No physical municipal connection to domestic/nonpotable pipes.",
+    "waterBalance": "Operational service-water volume at assumed common reference density; heat-induced volume expansion ignored. Full soil/site hydrology is not balanced.",
+    "initialFill": "All stocks must be prefilled from rain before opening. Cyclic simulation neither borrows unreplenished opening stock nor counts it as annual supply. Commissioning lead time unknown."
+  },
+  "systemUnits": {
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+    },
+    "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "assets": {
+    "cbsr2w_site": {
+      "displayName": "Campus water assets",
+      "role": "process",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "site_m2": 5000,
+        "building_floor_m2": 3400
+      },
+      "description": "Water-service assets within the campus building and site",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_roof": {
+      "displayName": "Roof and rain gutters",
+      "role": "input",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "catchment_m2": 1700,
+        "PV_layout_reserved_m2": 1080
+      },
+      "description": "Existing building roof with proposed compatible gutters, leaf screens and first-flush diversion",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_canopy": {
+      "displayName": "PV canopy rain deck",
+      "role": "input",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "effective_catchment_m2": 600,
+        "ground_reservation_m2": 750
+      },
+      "description": "600 m2 watertight underdeck and gutters below existing canopy modules; no additional PV or canopy land counted",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_raw_tank": {
+      "displayName": "Rainwater cistern",
+      "role": "process",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "active_m3": 450,
+        "dead_m3": 20,
+        "total_water_m3": 470,
+        "buried_plan_and_access_m2": 250,
+        "water_depth_m": 2.5
+      },
+      "description": "Two isolatable 235 m3 cells, 450 m3 combined usable water, under existing hardscape",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_potable_plant": {
+      "displayName": "Potable rainwater plant",
+      "role": "process",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "feed_m3_day": 10,
+        "retained_water_m3": 0.5,
+        "recovery": 0.98
+      },
+      "description": "Protected rainwater train: fine filtration, ultrafiltration, activated carbon as required, UV and residual disinfection, isolated quality-gated outlet and controller",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_potable_tank": {
+      "displayName": "Potable tank and pumps",
+      "role": "process",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "tank_m3": 10,
+        "nominal_endpoint_m3": 5
+      },
+      "description": "Sealed 10 m3 potable day tank and dedicated duty/standby distribution pumps",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_dhw_tank": {
+      "displayName": "Existing hot-water tank",
+      "role": "process",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "water_m3": 2,
+        "temperature_C": 60
+      },
+      "description": "Existing saved-energy-design 2 m3 DHW tank; same asset assembly, represented only for water mass",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_fixtures": {
+      "displayName": "Potable plumbing fixtures",
+      "role": "output",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "occupants": 300,
+        "occupied_days": 250
+      },
+      "description": "Drinking, pantry, washbasin and compatible shower fixtures with separated greywater drains",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_grey_eq": {
+      "displayName": "Greywater equalization",
+      "role": "process",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "tank_m3": 5,
+        "endpoint_m3": 2.5
+      },
+      "description": "Screened 5 m3 greywater equalization tank; reject kitchen and toilet connections",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_grey_plant": {
+      "displayName": "Greywater treatment",
+      "role": "process",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "feed_m3_day": 6,
+        "recovery": 0.95,
+        "retained_water_m3": 2
+      },
+      "description": "Aerated biological greywater treatment, membrane filtration and disinfection, with off-spec diversion to sewer",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_nonpotable_plant": {
+      "displayName": "Rain makeup filter",
+      "role": "process",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "feed_m3_day": 3,
+        "recovery": 0.99,
+        "retained_water_m3": 0.1
+      },
+      "description": "Separate filtered and disinfected rainwater make-up train, air-gapped into reuse tank",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_reuse_tank": {
+      "displayName": "Reuse tank and pumps",
+      "role": "process",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "tank_m3": 10,
+        "endpoint_m3": 5
+      },
+      "description": "Covered nonpotable tank, residual-disinfection monitoring and dedicated labeled distribution network",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_toilets": {
+      "displayName": "Low-flush toilets",
+      "role": "output",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {},
+      "description": "Toilets supplied exclusively by the nonpotable network, 12 L per occupied person-day budget",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_cleaning": {
+      "displayName": "Cleaning outlets",
+      "role": "output",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {},
+      "description": "Controlled-access cleaning outlets, compatible uses only; aerosol/contact restrictions require local approval",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_irrigation": {
+      "displayName": "Drip irrigation network",
+      "role": "output",
+      "location": "on-site",
+      "insideFunctionalBoundary": true,
+      "capacities": {
+        "landscape_served_m2": 1500,
+        "annual_supplementary_depth_mm": 100
+      },
+      "description": "Metered zoned subsurface drip network with soil-moisture interlock",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_landscape": {
+      "displayName": "Campus planting beds",
+      "role": "output",
+      "location": "on-site, outside functional supply boundary",
+      "insideFunctionalBoundary": false,
+      "capacities": {
+        "area_m2": 1500
+      },
+      "description": "Existing landscape soil and planting receiving irrigation; diffuse rainfall and evapotranspiration not predicted",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_storm": {
+      "displayName": "Receiving storm drain",
+      "role": "output",
+      "location": "off-site",
+      "insideFunctionalBoundary": false,
+      "capacities": {},
+      "description": "Receiving stormwater network; capacity and discharge consent unresolved",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_sewer": {
+      "displayName": "Sanitary sewer network",
+      "role": "output",
+      "location": "off-site",
+      "insideFunctionalBoundary": false,
+      "capacities": {},
+      "description": "Receiving sanitary sewer for wastewater and liquid treatment residuals; no municipal water supply credit",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_switchboard": {
+      "displayName": "Existing site switchboard",
+      "role": "input",
+      "location": "on-site, outside functional water boundary",
+      "insideFunctionalBoundary": false,
+      "capacities": {},
+      "description": "Saved energy-design switchboard supplying water equipment; upstream PV/grid balance is not duplicated",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_fire_main": {
+      "displayName": "Municipal fire main",
+      "role": "input",
+      "location": "off-site",
+      "insideFunctionalBoundary": false,
+      "capacities": {},
+      "description": "Municipal fire-only source; emergency quantities unresolved and exempt from service-water KPI",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    },
+    "cbsr2w_fire_assembly": {
+      "displayName": "Fire sprinkler assembly",
+      "role": "output",
+      "location": "on-site, fire exemption outside operational balance",
+      "insideFunctionalBoundary": false,
+      "capacities": {},
+      "description": "Independent fire service with required backflow and isolation; no domestic or irrigation connection",
+      "receivesTransformsAccumulatesReleases": "See incident flows, exchanges and stocks; capacities are not inventories."
+    }
+  },
+  "stocks": {
+    "cbsr2w_s_rain": {
+      "quantityName": "Total liquid inventory, including 20 m3 retained dead water; daily cyclic reservoir simulation",
+      "displayName": "Stored rainwater",
+      "opening": 447.8619416958702,
+      "closing": 447.8619416958702,
+      "unit": "m3",
+      "asset": "cbsr2w_raw_tank",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "system": "water",
+      "basis": "Total liquid inventory, including 20 m3 retained dead water; daily cyclic reservoir simulation",
+      "status": "explicit assumed cyclic inventory; raw tank endpoints calculated"
+    },
+    "cbsr2w_s_potable_tank": {
+      "quantityName": "Assumed matched opening/closing liquid hold-up in potable stored water",
+      "displayName": "Potable stored water",
+      "opening": 5.0,
+      "closing": 5.0,
+      "unit": "m3",
+      "asset": "cbsr2w_potable_tank",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "system": "water",
+      "basis": "Assumed matched opening/closing liquid hold-up in potable stored water",
+      "status": "explicit assumed cyclic inventory; raw tank endpoints calculated"
+    },
+    "cbsr2w_s_grey_eq": {
+      "quantityName": "Assumed matched opening/closing liquid hold-up in greywater held",
+      "displayName": "Greywater held",
+      "opening": 2.5,
+      "closing": 2.5,
+      "unit": "m3",
+      "asset": "cbsr2w_grey_eq",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "system": "water",
+      "basis": "Assumed matched opening/closing liquid hold-up in greywater held",
+      "status": "explicit assumed cyclic inventory; raw tank endpoints calculated"
+    },
+    "cbsr2w_s_reuse_tank": {
+      "quantityName": "Assumed matched opening/closing liquid hold-up in reuse stored water",
+      "displayName": "Reuse stored water",
+      "opening": 5.0,
+      "closing": 5.0,
+      "unit": "m3",
+      "asset": "cbsr2w_reuse_tank",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "system": "water",
+      "basis": "Assumed matched opening/closing liquid hold-up in reuse stored water",
+      "status": "explicit assumed cyclic inventory; raw tank endpoints calculated"
+    },
+    "cbsr2w_s_dhw_tank": {
+      "quantityName": "Assumed matched opening/closing liquid hold-up in hot-water inventory",
+      "displayName": "Hot-water inventory",
+      "opening": 2.0,
+      "closing": 2.0,
+      "unit": "m3",
+      "asset": "cbsr2w_dhw_tank",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "system": "water",
+      "basis": "Assumed matched opening/closing liquid hold-up in hot-water inventory",
+      "status": "explicit assumed cyclic inventory; raw tank endpoints calculated"
+    },
+    "cbsr2w_s_potable_plant": {
+      "quantityName": "Assumed matched opening/closing liquid hold-up in filter vessel water",
+      "displayName": "Filter vessel water",
+      "opening": 0.5,
+      "closing": 0.5,
+      "unit": "m3",
+      "asset": "cbsr2w_potable_plant",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "system": "water",
+      "basis": "Assumed matched opening/closing liquid hold-up in filter vessel water",
+      "status": "explicit assumed cyclic inventory; raw tank endpoints calculated"
+    },
+    "cbsr2w_s_grey_plant": {
+      "quantityName": "Assumed matched opening/closing liquid hold-up in reactor water",
+      "displayName": "Reactor water",
+      "opening": 2.0,
+      "closing": 2.0,
+      "unit": "m3",
+      "asset": "cbsr2w_grey_plant",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "system": "water",
+      "basis": "Assumed matched opening/closing liquid hold-up in reactor water",
+      "status": "explicit assumed cyclic inventory; raw tank endpoints calculated"
+    },
+    "cbsr2w_s_nonpotable_plant": {
+      "quantityName": "Assumed matched opening/closing liquid hold-up in makeup filter water",
+      "displayName": "Makeup filter water",
+      "opening": 0.1,
+      "closing": 0.1,
+      "unit": "m3",
+      "asset": "cbsr2w_nonpotable_plant",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "openingTime": "Y1 start",
+      "closingTime": "Y2 start",
+      "system": "water",
+      "basis": "Assumed matched opening/closing liquid hold-up in makeup filter water",
+      "status": "explicit assumed cyclic inventory; raw tank endpoints calculated"
+    }
+  },
+  "flows": {
+    "cbsr2w_f_roof_capture": {
+      "quantityName": "Gross collection-area rainfall times 0.85 capture fraction",
+      "displayName": "Harvest from roof",
+      "value": 2167.5,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_roof_capture",
+      "source": "cbsr2w_roof",
+      "destination": "cbsr2w_raw_tank",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Gross collection-area rainfall times 0.85 capture fraction",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_roof_flush": {
+      "quantityName": "Gross collection-area rainfall times assumed 0.05 first-flush fraction",
+      "displayName": "First flush roof",
+      "value": 127.5,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_roof_flush",
+      "source": "cbsr2w_roof",
+      "destination": "cbsr2w_storm",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Gross collection-area rainfall times assumed 0.05 first-flush fraction",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_canopy_capture": {
+      "quantityName": "Gross collection-area rainfall times 0.85 capture fraction",
+      "displayName": "Harvest from canopy",
+      "value": 765.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_canopy_capture",
+      "source": "cbsr2w_canopy",
+      "destination": "cbsr2w_raw_tank",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Gross collection-area rainfall times 0.85 capture fraction",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_canopy_flush": {
+      "quantityName": "Gross collection-area rainfall times assumed 0.05 first-flush fraction",
+      "displayName": "First flush canopy",
+      "value": 45.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_canopy_flush",
+      "source": "cbsr2w_canopy",
+      "destination": "cbsr2w_storm",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Gross collection-area rainfall times assumed 0.05 first-flush fraction",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_potable_feed": {
+      "quantityName": "Potable demand divided by 0.98 treatment recovery",
+      "displayName": "Potable treatment feed",
+      "value": 1147.9591836734694,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_potable_feed",
+      "source": "cbsr2w_raw_tank",
+      "destination": "cbsr2w_potable_plant",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Potable demand divided by 0.98 treatment recovery",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_rain_makeup_feed": {
+      "quantityName": "Nonpotable deficit divided by 0.99 treatment recovery",
+      "displayName": "Rain makeup feed",
+      "value": 297.979797979798,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_rain_makeup_feed",
+      "source": "cbsr2w_raw_tank",
+      "destination": "cbsr2w_nonpotable_plant",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Nonpotable deficit divided by 0.99 treatment recovery",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_raw_overflow": {
+      "quantityName": "Captured rain minus raw treatment feed, matched annual stored volume",
+      "displayName": "Cistern overflow",
+      "value": 1486.5610183467327,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_raw_overflow",
+      "source": "cbsr2w_raw_tank",
+      "destination": "cbsr2w_storm",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Captured rain minus raw treatment feed, matched annual stored volume",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_potable_product": {
+      "quantityName": "Potable rainwater output at 0.98 recovery",
+      "displayName": "Treated potable water",
+      "value": 1125.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_potable_product",
+      "source": "cbsr2w_potable_plant",
+      "destination": "cbsr2w_potable_tank",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Potable rainwater output at 0.98 recovery",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_potable_reject": {
+      "quantityName": "Potable feed minus potable product, liquid backwash/reject water",
+      "displayName": "Potable filter reject",
+      "value": 22.959183673469397,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_potable_reject",
+      "source": "cbsr2w_potable_plant",
+      "destination": "cbsr2w_sewer",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Potable feed minus potable product, liquid backwash/reject water",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_hot_feed": {
+      "quantityName": "Water mass compatible with 26.76 MWh delivered at a 40 K lift",
+      "displayName": "DHW cold feed",
+      "value": 575.3463927376971,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_hot_feed",
+      "source": "cbsr2w_potable_tank",
+      "destination": "cbsr2w_dhw_tank",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Water mass compatible with 26.76 MWh delivered at a 40 K lift",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_hot_draw": {
+      "quantityName": "Equivalent 60 C draw delivered through mixing valves; no extra demand",
+      "displayName": "Hot-water draw",
+      "value": 575.3463927376971,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_hot_draw",
+      "source": "cbsr2w_dhw_tank",
+      "destination": "cbsr2w_fixtures",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Equivalent 60 C draw delivered through mixing valves; no extra demand",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_cold_draw": {
+      "quantityName": "Total potable demand minus equivalent 60 C hot-water draw",
+      "displayName": "Cold potable draw",
+      "value": 549.6536072623029,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_cold_draw",
+      "source": "cbsr2w_potable_tank",
+      "destination": "cbsr2w_fixtures",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Total potable demand minus equivalent 60 C hot-water draw",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_grey_collection": {
+      "quantityName": "80 percent of delivered potable water assumed recoverable separated greywater",
+      "displayName": "Separated greywater",
+      "value": 900.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_grey_collection",
+      "source": "cbsr2w_fixtures",
+      "destination": "cbsr2w_grey_eq",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "80 percent of delivered potable water assumed recoverable separated greywater",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_potable_sewage": {
+      "quantityName": "10 percent of potable use excluded from greywater collection",
+      "displayName": "Other sanitary drain",
+      "value": 112.5,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_potable_sewage",
+      "source": "cbsr2w_fixtures",
+      "destination": "cbsr2w_sewer",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "10 percent of potable use excluded from greywater collection",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_grey_feed": {
+      "quantityName": "Equalized collected greywater; matched annual equalization inventory",
+      "displayName": "Grey treatment feed",
+      "value": 900.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_grey_feed",
+      "source": "cbsr2w_grey_eq",
+      "destination": "cbsr2w_grey_plant",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Equalized collected greywater; matched annual equalization inventory",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_grey_reuse": {
+      "quantityName": "Greywater feed times 0.95 recovery",
+      "displayName": "Recycled greywater",
+      "value": 855.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_grey_reuse",
+      "source": "cbsr2w_grey_plant",
+      "destination": "cbsr2w_reuse_tank",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Greywater feed times 0.95 recovery",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_grey_reject": {
+      "quantityName": "Residual liquid and membrane backwash, 5 percent of greywater feed",
+      "displayName": "Greywater residual liquid",
+      "value": 45.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_grey_reject",
+      "source": "cbsr2w_grey_plant",
+      "destination": "cbsr2w_sewer",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Residual liquid and membrane backwash, 5 percent of greywater feed",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_rain_makeup": {
+      "quantityName": "Toilet, cleaning and irrigation demand minus treated greywater",
+      "displayName": "Treated rain makeup",
+      "value": 295.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_rain_makeup",
+      "source": "cbsr2w_nonpotable_plant",
+      "destination": "cbsr2w_reuse_tank",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Toilet, cleaning and irrigation demand minus treated greywater",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_makeup_reject": {
+      "quantityName": "Rain makeup feed minus 99 percent product",
+      "displayName": "Rain filter reject",
+      "value": 2.9797979797979792,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_makeup_reject",
+      "source": "cbsr2w_nonpotable_plant",
+      "destination": "cbsr2w_sewer",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Rain makeup feed minus 99 percent product",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_toilets_supply": {
+      "quantityName": "Toilet supply annual end-use delivery",
+      "displayName": "Toilet supply",
+      "value": 900.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_toilets_supply",
+      "source": "cbsr2w_reuse_tank",
+      "destination": "cbsr2w_toilets",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Toilet supply annual end-use delivery",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_cleaning_supply": {
+      "quantityName": "Cleaning supply annual end-use delivery",
+      "displayName": "Cleaning supply",
+      "value": 100.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_cleaning_supply",
+      "source": "cbsr2w_reuse_tank",
+      "destination": "cbsr2w_cleaning",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Cleaning supply annual end-use delivery",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_irrigation_supply": {
+      "quantityName": "Irrigation supply annual end-use delivery",
+      "displayName": "Irrigation supply",
+      "value": 150.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_irrigation_supply",
+      "source": "cbsr2w_reuse_tank",
+      "destination": "cbsr2w_irrigation",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Irrigation supply annual end-use delivery",
+      "boundaryStatus": "internal"
+    },
+    "cbsr2w_f_toilet_drain": {
+      "quantityName": "Toilet flush carrier-water volume; solids mass not modeled as water",
+      "displayName": "Toilet wastewater",
+      "value": 900.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_toilet_drain",
+      "source": "cbsr2w_toilets",
+      "destination": "cbsr2w_sewer",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Toilet flush carrier-water volume; solids mass not modeled as water",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_cleaning_drain": {
+      "quantityName": "90 percent cleaning return fraction",
+      "displayName": "Cleaning wastewater",
+      "value": 90.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_cleaning_drain",
+      "source": "cbsr2w_cleaning",
+      "destination": "cbsr2w_sewer",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "90 percent cleaning return fraction",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_landscape_delivery": {
+      "quantityName": "Supplementary irrigation delivered; landscape water and rainfall balance outside supply boundary",
+      "displayName": "Water to planting beds",
+      "value": 150.0,
+      "unit": "m3/year",
+      "relationshipId": "cbsr2w_r_landscape_delivery",
+      "source": "cbsr2w_irrigation",
+      "destination": "cbsr2w_landscape",
+      "system": "water",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Supplementary irrigation delivered; landscape water and rainfall balance outside supply boundary",
+      "boundaryStatus": "outflow"
+    },
+    "cbsr2w_f_potable_plant_electricity": {
+      "quantityName": "Allocated annual electricity for potable plant",
+      "displayName": "Electricity to potable",
+      "value": 1.2259693877551021,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2w_r_potable_plant_electricity",
+      "source": "cbsr2w_switchboard",
+      "destination": "cbsr2w_potable_plant",
+      "system": "energy",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Allocated annual electricity for potable plant",
+      "boundaryStatus": "inflow"
+    },
+    "cbsr2w_f_grey_plant_electricity": {
+      "quantityName": "Allocated annual electricity for grey plant",
+      "displayName": "Electricity to greywater",
+      "value": 0.9,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2w_r_grey_plant_electricity",
+      "source": "cbsr2w_switchboard",
+      "destination": "cbsr2w_grey_plant",
+      "system": "energy",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Allocated annual electricity for grey plant",
+      "boundaryStatus": "inflow"
+    },
+    "cbsr2w_f_nonpotable_plant_electricity": {
+      "quantityName": "Allocated annual electricity for nonpotable plant",
+      "displayName": "Electricity to rain filter",
+      "value": 0.0595959595959596,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2w_r_nonpotable_plant_electricity",
+      "source": "cbsr2w_switchboard",
+      "destination": "cbsr2w_nonpotable_plant",
+      "system": "energy",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Allocated annual electricity for nonpotable plant",
+      "boundaryStatus": "inflow"
+    },
+    "cbsr2w_f_potable_tank_electricity": {
+      "quantityName": "Allocated annual electricity for potable tank",
+      "displayName": "Electricity to potable pumps",
+      "value": 0.39375,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2w_r_potable_tank_electricity",
+      "source": "cbsr2w_switchboard",
+      "destination": "cbsr2w_potable_tank",
+      "system": "energy",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Allocated annual electricity for potable tank",
+      "boundaryStatus": "inflow"
+    },
+    "cbsr2w_f_reuse_tank_electricity": {
+      "quantityName": "Allocated annual electricity for reuse tank",
+      "displayName": "Electricity to reuse pumps",
+      "value": 0.4025,
+      "unit": "MWh/year",
+      "relationshipId": "cbsr2w_r_reuse_tank_electricity",
+      "source": "cbsr2w_switchboard",
+      "destination": "cbsr2w_reuse_tank",
+      "system": "energy",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Allocated annual electricity for reuse tank",
+      "boundaryStatus": "inflow"
+    }
+  },
+  "boundaryExchanges": {
+    "cbsr2w_x_roof_rain": {
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain depth times effective collection area",
+      "displayName": "Rainfall on roof",
+      "value": 2550.0,
+      "unit": "m3/year",
+      "asset": "cbsr2w_roof",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Rain depth times effective collection area"
+    },
+    "cbsr2w_x_roof_evap": {
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Gross collection-area rainfall times assumed 0.10 wetting/evaporation loss",
+      "displayName": "Wetting loss roof",
+      "value": 255.0,
+      "unit": "m3/year",
+      "asset": "cbsr2w_roof",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Gross collection-area rainfall times assumed 0.10 wetting/evaporation loss"
+    },
+    "cbsr2w_x_canopy_rain": {
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain depth times effective collection area",
+      "displayName": "Rainfall on canopy",
+      "value": 900.0,
+      "unit": "m3/year",
+      "asset": "cbsr2w_canopy",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Rain depth times effective collection area"
+    },
+    "cbsr2w_x_canopy_evap": {
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Gross collection-area rainfall times assumed 0.10 wetting/evaporation loss",
+      "displayName": "Wetting loss canopy",
+      "value": 90.0,
+      "unit": "m3/year",
+      "asset": "cbsr2w_canopy",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Gross collection-area rainfall times assumed 0.10 wetting/evaporation loss"
+    },
+    "cbsr2w_x_potable_consumption": {
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "10 percent of potable use leaves service system by ingestion, evaporation or occupants",
+      "displayName": "Consumptive potable use",
+      "value": 112.5,
+      "unit": "m3/year",
+      "asset": "cbsr2w_fixtures",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "10 percent of potable use leaves service system by ingestion, evaporation or occupants"
+    },
+    "cbsr2w_x_cleaning_evap": {
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "10 percent cleaning consumptive loss",
+      "displayName": "Cleaning evaporation",
+      "value": 10.0,
+      "unit": "m3/year",
+      "asset": "cbsr2w_cleaning",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "10 percent cleaning consumptive loss"
+    },
+    "cbsr2w_x_potable_plant_heat": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+      "displayName": "Equipment heat potable",
+      "value": 1.2259693877551021,
+      "unit": "MWh/year",
+      "asset": "cbsr2w_potable_plant",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping"
+    },
+    "cbsr2w_x_grey_plant_heat": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+      "displayName": "Equipment heat grey",
+      "value": 0.9,
+      "unit": "MWh/year",
+      "asset": "cbsr2w_grey_plant",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping"
+    },
+    "cbsr2w_x_nonpotable_plant_heat": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+      "displayName": "Equipment heat makeup",
+      "value": 0.0595959595959596,
+      "unit": "MWh/year",
+      "asset": "cbsr2w_nonpotable_plant",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping"
+    },
+    "cbsr2w_x_potable_tank_heat": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+      "displayName": "Equipment heat pot pumps",
+      "value": 0.39375,
+      "unit": "MWh/year",
+      "asset": "cbsr2w_potable_tank",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping"
+    },
+    "cbsr2w_x_reuse_tank_heat": {
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping",
+      "displayName": "Equipment heat reuse pumps",
+      "value": 0.4025,
+      "unit": "MWh/year",
+      "asset": "cbsr2w_reuse_tank",
+      "period": "One synthetic non-leap representative operating year, 365 days / 8760 hours, Y1 start inclusive to Y2 start exclusive; repeated cyclic state. Not a named calendar year or a weather prediction.",
+      "timeBasis": "total over 365-day accounting year",
+      "basis": "Eventual dissipation of water-equipment electricity; lumped annual energy bookkeeping"
+    }
+  },
+  "assumptions": {
+    "occupants_per_occupied_day": 300,
+    "occupied_days_per_month": [
+      21,
+      20,
+      22,
+      21,
+      22,
+      21,
+      21,
+      22,
+      21,
+      22,
+      20,
+      17
+    ],
+    "potable_L_per_person_day": 15,
+    "toilet_L_per_person_day": 12,
+    "cleaning_m3_per_occupied_day": 0.4,
+    "irrigation_m3_per_month": [
+      0,
+      0,
+      5,
+      10,
+      20,
+      25,
+      30,
+      25,
+      20,
+      10,
+      5,
+      0
+    ],
+    "rainfall_mm_per_month": [
+      55,
+      65,
+      90,
+      120,
+      170,
+      210,
+      240,
+      210,
+      150,
+      90,
+      55,
+      45
+    ],
+    "canopy_effective_collection_area_m2": 600,
+    "capture_fraction": 0.85,
+    "first_flush_fraction": 0.05,
+    "wetting_evaporation_fraction": 0.1,
+    "potable_treatment_recovery": 0.98,
+    "greywater_fraction_of_potable": 0.8,
+    "sanitary_fraction_of_potable": 0.1,
+    "consumptive_fraction_of_potable": 0.1,
+    "greywater_treatment_recovery": 0.95,
+    "rain_nonpotable_treatment_recovery": 0.99,
+    "cleaning_return_fraction": 0.9,
+    "raw_tank_active_m3": 450,
+    "raw_tank_dead_m3": 20,
+    "raw_tank_water_depth_m": 2.5,
+    "raw_tank_plan_and_access_m2": 250,
+    "potable_tank_capacity_m3": 10,
+    "potable_tank_endpoint_m3": 5,
+    "grey_equalization_capacity_m3": 5,
+    "grey_equalization_endpoint_m3": 2.5,
+    "reuse_tank_capacity_m3": 10,
+    "reuse_tank_endpoint_m3": 5,
+    "potable_treatment_retained_water_m3": 0.5,
+    "grey_treatment_retained_water_m3": 2,
+    "nonpotable_treatment_retained_water_m3": 0.1,
+    "indoor_water_plant_area_m2": 30,
+    "potable_train_feed_capacity_m3_day": 10,
+    "grey_train_feed_capacity_m3_day": 6,
+    "nonpotable_train_feed_capacity_m3_day": 3,
+    "potable_treatment_kWh_per_m3_feed": 0.75,
+    "grey_treatment_kWh_per_m3_feed": 1.0,
+    "nonpotable_treatment_kWh_per_m3_feed": 0.2,
+    "distribution_kWh_per_m3_delivered": 0.35,
+    "controls_kWh_year": 365,
+    "water_density_kg_m3": 1000,
+    "specific_heat_kJ_kg_K": 4.186
+  },
+  "inheritedAssumptions": {
+    "storeys": 2,
+    "roof_area_m2": 1700,
+    "canopy_ground_area_m2": 750,
+    "canopy_module_area_m2": 600,
+    "landscape_area_m2": 1500,
+    "hardscape_area_m2": 950,
+    "plant_service_area_m2": 100,
+    "dhw_tank_m3": 2,
+    "dhw_tank_C": 60,
+    "dhw_reference_C": 20,
+    "dhw_delivered_MWh_year": 26.76,
+    "site_services_electricity_MWh_year": 20.4,
+    "generation_MWh_year": 362.877,
+    "conservative_site_energy_MWh_year": 268.773
+  },
+  "unresolved": [
+    {
+      "id": "cbsr2w_u_rain",
+      "asset": "cbsr2w_roof",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Site-specific daily rainfall and effective runoff",
+      "unit": "m3/year",
+      "reason": "No location, historical drought record, rainfall gauge or roof survey. The 1500 mm year and five-day pulses are invented design scenarios, not a climate dataset.",
+      "affectedCheck": "Actual annual autonomy and reliability unverified"
+    },
+    {
+      "id": "cbsr2w_u_demand",
+      "asset": "cbsr2w_fixtures",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Actual occupancy, fixture uses and additional process water",
+      "unit": "m3/year",
+      "reason": "300 occupants, 250 days and all demand rates are design assumptions. The real campus program is missing; excluded programs must be checked.",
+      "affectedCheck": "Actual 100 percent target unverified"
+    },
+    {
+      "id": "cbsr2w_u_quality",
+      "asset": "cbsr2w_potable_plant",
+      "direction": "inflow/outflow",
+      "system": "water",
+      "quantity": "Required pathogen and chemical removal performance",
+      "unit": "not_quantified",
+      "reason": "No source sampling, jurisdiction, target contaminant limits, log-removal targets or challenge tests; treatment sequence is conceptual. 98 percent recovery does not establish potability.",
+      "affectedCheck": "Drinking-water safety and legal approval unverified"
+    },
+    {
+      "id": "cbsr2w_u_greyquality",
+      "asset": "cbsr2w_grey_plant",
+      "direction": "inflow/outflow",
+      "system": "water",
+      "quantity": "Greywater suitability and reuse approval",
+      "unit": "not_quantified",
+      "reason": "80 percent separable collection and 95 percent recovery are unverified; biological loading, membrane design, disinfection dose/contact time and permitted uses require detailed design.",
+      "affectedCheck": "Reuse quality and capture yield unverified"
+    },
+    {
+      "id": "cbsr2w_u_fire",
+      "asset": "cbsr2w_fire_assembly",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Municipal fire-suppression volume and fire reserve",
+      "unit": "m3/year",
+      "reason": "Emergency demand, flow, duration, pressure and retained volume unknown. Fire exception is separate; no zero assigned. Required testing supply must be resolved without assuming non-fire municipal consumption is allowed.",
+      "affectedCheck": "Fire-system design excluded from routine KPI"
+    },
+    {
+      "id": "cbsr2w_u_hydrology",
+      "asset": "cbsr2w_landscape",
+      "direction": "inflow/outflow",
+      "system": "water",
+      "quantity": "Diffuse rainfall, soil-water stocks, evapotranspiration, infiltration and site runoff",
+      "unit": "m3/year",
+      "reason": "Only supplementary irrigation demand is designed. No weather, soils, drainage survey or root-zone data. Receiving landscape is outside the functional supply boundary.",
+      "affectedCheck": "Whole-site hydrological balance and storm/flood sizing incomplete"
+    },
+    {
+      "id": "cbsr2w_u_sewer",
+      "asset": "cbsr2w_sewer",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Sewer capacity and discharge authorization",
+      "unit": "not_quantified",
+      "reason": "Sanitary discharge and liquid residual disposal require utility permission and water-quality checks. Reuse does not remove this off-site dependence.",
+      "affectedCheck": "Wastewater outfall feasibility unverified"
+    },
+    {
+      "id": "cbsr2w_u_storm",
+      "asset": "cbsr2w_storm",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Stormwater peak rate and lawful outfall",
+      "unit": "m3/s",
+      "reason": "Annual first-flush and overflow volumes do not establish peak attenuation or drain capacity. No storm intensity or allowable discharge supplied.",
+      "affectedCheck": "Flood performance untested"
+    },
+    {
+      "id": "cbsr2w_u_peak",
+      "asset": "cbsr2w_potable_tank",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Peak fixture pressure and demand",
+      "unit": "L/s",
+      "reason": "Treatment capacities checked against synthetic daily totals only; no fixture count, hydraulic calculation or fire hydraulic design.",
+      "affectedCheck": "Hourly/intraday supply and pump sizing untested"
+    },
+    {
+      "id": "cbsr2w_u_structures",
+      "asset": "cbsr2w_raw_tank",
+      "direction": "not_applicable",
+      "system": "water",
+      "quantity": "Tank buoyancy, structure, ground conflicts and buildable plant room",
+      "unit": "not_quantified",
+      "reason": "250 m2 below existing hardscape and 30 m2 inside building are reservations; geotechnical, groundwater, utilities and actual mechanical-space availability unknown.",
+      "affectedCheck": "Spatial fit is arithmetic only"
+    },
+    {
+      "id": "cbsr2w_u_leaks",
+      "asset": "cbsr2w_site",
+      "direction": "outflow",
+      "system": "water",
+      "quantity": "Unplanned leakage, filter bypasses, cleaning and exceptional maintenance losses",
+      "unit": "m3/year",
+      "reason": "No leakage inventory or event data. Base network is assumed leak-tight; treatment water losses are explicit. Unplanned losses are not silently assigned zero.",
+      "affectedCheck": "As-operated balance incomplete until metered"
+    },
+    {
+      "id": "cbsr2w_u_holdup",
+      "asset": "cbsr2w_site",
+      "direction": "not_applicable",
+      "system": "water",
+      "quantity": "Distributed pipe liquid inventory and retained filter media moisture",
+      "unit": "m3",
+      "reason": "Small distributed static inventories not sized; matched start/end states assumed so net annual change nil. No unsupported stock volume entered.",
+      "affectedCheck": "Absolute water inventory incomplete; annual service balance conditional"
+    },
+    {
+      "id": "cbsr2w_u_materials",
+      "asset": "cbsr2w_site",
+      "direction": "inflow/outflow",
+      "system": "water",
+      "quantity": "Dry sludge, filter media, treatment chemical use and embodied materials",
+      "unit": "kg/year",
+      "reason": "Operational water-volume balance only. No chemical dosing, solids load or equipment material inventory supplied.",
+      "affectedCheck": "Material and lifecycle environmental balance incomplete"
+    },
+    {
+      "id": "cbsr2w_u_power",
+      "asset": "cbsr2w_switchboard",
+      "direction": "inflow",
+      "system": "energy",
+      "quantity": "Water equipment hourly power and reserve supply",
+      "unit": "kW",
+      "reason": "Annual 2.982 MWh budget is estimated; pump motors, outage power and source dispatch unverified. Existing design is grid connected.",
+      "affectedCheck": "Electric-outage autonomy untested"
+    },
+    {
+      "id": "cbsr2w_u_economics",
+      "asset": "cbsr2w_site",
+      "direction": "not_applicable",
+      "system": "water",
+      "quantity": "Capital and operating cost and affordability",
+      "unit": "not_quantified",
+      "reason": "No budget, quotes, tariffs, local operators or lifecycle cost inputs.",
+      "affectedCheck": "Economic optimum untested"
+    },
+    {
+      "id": "cbsr2w_u_import",
+      "asset": "cbsr2w_site",
+      "direction": "not_applicable",
+      "system": "water",
+      "quantity": "Official DTDL parsing and Azure import",
+      "unit": "not_applicable",
+      "reason": "Local validator and current Microsoft workflow documentation only; no official parser or cloud instance.",
+      "affectedCheck": "Successful Azure import untested"
+    }
+  ],
+  "schemaLimitations": [
+    {
+      "id": "SL1",
+      "limitation": "Bundled model has no timing, capacity, provenance, uncertainty or unresolved properties on quantities.",
+      "resolution": "Keep model unchanged; all extra records linked here by exact graph IDs."
+    },
+    {
+      "id": "SL2",
+      "limitation": "Boundary interface has no displayName property.",
+      "resolution": "Do not add it. Asset, stock, flow and exchange labels are 1-30 characters."
+    },
+    {
+      "id": "SL3",
+      "limitation": "Bundled graph maps store one selected annual state, not scenario arrays or daily histories.",
+      "resolution": "Daily/subannual histories and alternative cases reside in calculations.json, linked here to base quantity/asset IDs; they do not create additional simultaneous transfers."
+    }
+  ],
+  "subannualAndScenarioLinks": {
+    "rainfall": "cbsr2w_x_roof_rain + cbsr2w_x_canopy_rain",
+    "captured": "cbsr2w_f_roof_capture + cbsr2w_f_canopy_capture",
+    "raw_draw": "cbsr2w_f_potable_feed + cbsr2w_f_rain_makeup_feed",
+    "overflow": "cbsr2w_f_raw_overflow",
+    "raw_stock": "cbsr2w_s_rain",
+    "reference": "calculations.json/scenarios, monthly_base and design_comparison; candidate sizing is an alternative capacity of the same cistern asset"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "type": "human prompts",
+      "content": "Present water request and preceding ctl/01.txt campus dimensions/climate."
+    },
+    {
+      "id": "E2",
+      "type": "saved same-case design",
+      "commit": "d1a8fd39d8735fa8578f646f764386391a325066",
+      "content": "energy/design-inputs.json, calculations.json and ledger.json; inherited assumptions remain assumptions."
+    },
+    {
+      "id": "E3",
+      "type": "permitted skill",
+      "content": "Original environmental-metabolism-modeling and its bundled dtdl-export.md and model.json; no v2."
+    },
+    {
+      "id": "E4",
+      "type": "export workflow only",
+      "url": "https://learn.microsoft.com/en-us/azure/digital-twins/how-to-use-azure-digital-twins-explorer#importexport-graph",
+      "content": "Current Microsoft Learn page reviewed: supports DTDL v2 and JSON graph import including models; preview and Save. Exact envelope follows agreed skill. Supplies no design input."
+    }
+  ],
+  "operatingRules": "Potable rainwater is separately treated. Greywater from washbasins and compatible showers only is collected before contact with WC or kitchen wastewater. Greywater is treated and disinfected for WC, cleaning and subsurface irrigation; filtered rainwater makes up the deficit through an air gap. Untreated or off-spec water diverts to sanitary sewer. No untreated bypass to users; potable and nonpotable networks remain physically separate. Initial fills must be accumulated from rainfall before occupancy.",
+  "energyCoupling": {
+    "load_MWh_year": 2.981815347351062,
+    "allocation": "First reserve this amount within the unchanged 20.4 MWh site-services budget; other site-service uses then have the remaining budget. This is a proposed allocation, not proof of available power.",
+    "additionalLoadSensitivityRatio": 1.335163785111122,
+    "DHW": "26.76 MWh delivered is reconciled with equivalent 60 C draw. This is a compatibility calculation, not a measured usage pattern. No saved energy files changed."
+  }
+}
