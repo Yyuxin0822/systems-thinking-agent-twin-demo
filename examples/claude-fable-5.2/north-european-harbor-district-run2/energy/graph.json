@@ -1,0 +1,1303 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "nehd2-en-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "New urban district on a former industrial harbor, North European harbor city: 200 ha (150 ha land, 50 ha water)",
+    "period": "2035-01-01/2035-12-31 (one year at full build-out)",
+    "isEnvironment": true,
+    "stockIds": {
+     "nehd2-en-s-silo": true,
+     "nehd2-en-s-tank": true,
+     "nehd2-en-s-batt": true
+    },
+    "flowIds": {
+     "nehd2-en-f-fuel-residual": true,
+     "nehd2-en-f-foodwaste": true,
+     "nehd2-en-f-wwheat": true,
+     "nehd2-en-f-wwcod": true,
+     "nehd2-en-f-dh-apts": true,
+     "nehd2-en-f-st-apts": true,
+     "nehd2-en-f-pv-sub": true,
+     "nehd2-en-f-wwtp-wwhp": true,
+     "nehd2-en-f-bchp-sub": true,
+     "nehd2-en-f-bchp-dh": true,
+     "nehd2-en-f-wte-dh": true,
+     "nehd2-en-f-wte-sub": true,
+     "nehd2-en-f-sub-wwhp": true,
+     "nehd2-en-f-wwhp-dh": true,
+     "nehd2-en-f-sub-swhp": true,
+     "nehd2-en-f-swhp-dh": true,
+     "nehd2-en-f-pel-boiler": true,
+     "nehd2-en-f-boiler-dh": true,
+     "nehd2-en-f-dh-tank": true,
+     "nehd2-en-f-tank-dh": true,
+     "nehd2-en-f-sub-dh": true,
+     "nehd2-en-f-dh-citydh": true,
+     "nehd2-en-f-sub-apts-bld": true,
+     "nehd2-en-f-sub-apts-hh": true,
+     "nehd2-en-f-sub-batt": true,
+     "nehd2-en-f-batt-sub": true,
+     "nehd2-en-f-grid-sub": true
+    },
+    "boundarySystemDefinition": {
+     "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+     }
+    }
+   },
+   {
+    "$dtId": "nehd2-en-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Harbor district site (200 ha: 150 ha land, 50 ha water)",
+    "displayName": "Harbor district site",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-apts",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Apartment buildings (11,000 dwellings, 1,000,000 m² heated floor area, 25,000 residents)",
+    "displayName": "Apartment buildings",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-wte",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "City waste-to-energy combined heat and power plant (off-site)",
+    "displayName": "Waste-to-energy CHP plant",
+    "system": "energy",
+    "stock": {
+     "nehd2-en-s-wte-bunker": {
+      "quantityName": "Fuel energy in waste bunker (district share)",
+      "displayName": "Waste bunker",
+      "opening": 168.7671232876712,
+      "closing": 168.7671232876712,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "nehd2-en-dig",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Anaerobic digesters for sludge and food waste (at the treatment plant)",
+    "displayName": "Anaerobic digesters",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-wwtp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Wastewater treatment plant, dedicated district line (off-site, adjacent)",
+    "displayName": "Wastewater treatment plant",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-dh",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "District heating network (low-temperature, 70/40 °C)",
+    "displayName": "District heating network",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-st",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop solar thermal collectors (10,000 m²)",
+    "displayName": "Solar thermal collectors",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-pv",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Rooftop photovoltaic arrays (50,000 m², about 9 MWp)",
+    "displayName": "Rooftop PV arrays",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-sub",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "District substation and low-voltage microgrid",
+    "displayName": "District substation",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-grid",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional electricity grid with green-labelled supply contract",
+    "displayName": "Green-label grid supply",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-ecentre",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Harbor energy centre (heat pumps, peak boiler, heat storage; about 1 ha on the quay)",
+    "displayName": "Harbor energy centre",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-wwhp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Treated-wastewater heat pump",
+    "displayName": "Wastewater heat pump",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-bchp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Biogas combined heat and power engine (at the treatment plant)",
+    "displayName": "Biogas CHP engine",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-farm",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Regional farmland receiving digestate",
+    "displayName": "Farmland (digestate)",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-swhp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Seawater heat pump with harbor intake (7 MW heat)",
+    "displayName": "Seawater heat pump",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-pellets",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional wood-pellet supplier depot",
+    "displayName": "Wood-pellet supplier",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-boiler",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Wood-pellet peak boiler with silo (12 MW)",
+    "displayName": "Pellet peak boiler",
+    "system": "energy",
+    "stock": {
+     "nehd2-en-s-silo": {
+      "quantityName": "Pellet energy in silo",
+      "displayName": "Pellet silo",
+      "opening": 480.0,
+      "closing": 480.0,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "nehd2-en-tank",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Hot-water accumulator tank (5,000 m³)",
+    "displayName": "Heat storage tank",
+    "system": "energy",
+    "stock": {
+     "nehd2-en-s-tank": {
+      "quantityName": "Heat in accumulator tank",
+      "displayName": "Stored heat",
+      "opening": 116.0,
+      "closing": 116.0,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "nehd2-en-citydh",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "City district heating network (off-site)",
+    "displayName": "City heating network",
+    "system": "energy"
+   },
+   {
+    "$dtId": "nehd2-en-batt",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "District battery storage (10 MWh)",
+    "displayName": "District battery",
+    "system": "energy",
+    "stock": {
+     "nehd2-en-s-batt": {
+      "quantityName": "Electricity stored in battery",
+      "displayName": "Battery charge",
+      "opening": 5.0,
+      "closing": 5.0,
+      "unit": "MWh"
+     }
+    }
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "nehd2-en-contains-apts",
+    "$sourceId": "nehd2-en-site",
+    "$targetId": "nehd2-en-apts",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-dh",
+    "$sourceId": "nehd2-en-site",
+    "$targetId": "nehd2-en-dh",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-st",
+    "$sourceId": "nehd2-en-site",
+    "$targetId": "nehd2-en-st",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-pv",
+    "$sourceId": "nehd2-en-site",
+    "$targetId": "nehd2-en-pv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-sub",
+    "$sourceId": "nehd2-en-site",
+    "$targetId": "nehd2-en-sub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-ecentre",
+    "$sourceId": "nehd2-en-site",
+    "$targetId": "nehd2-en-ecentre",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-wwhp",
+    "$sourceId": "nehd2-en-ecentre",
+    "$targetId": "nehd2-en-wwhp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-swhp",
+    "$sourceId": "nehd2-en-ecentre",
+    "$targetId": "nehd2-en-swhp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-boiler",
+    "$sourceId": "nehd2-en-ecentre",
+    "$targetId": "nehd2-en-boiler",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-tank",
+    "$sourceId": "nehd2-en-ecentre",
+    "$targetId": "nehd2-en-tank",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-contains-batt",
+    "$sourceId": "nehd2-en-site",
+    "$targetId": "nehd2-en-batt",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "nehd2-en-boundedBy-site",
+    "$sourceId": "nehd2-en-site",
+    "$targetId": "nehd2-en-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-apts-wte-energy",
+    "$sourceId": "nehd2-en-apts",
+    "$targetId": "nehd2-en-wte",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Apartment buildings to Waste-to-energy CHP plant",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-fuel-residual": {
+      "quantityName": "Chemical energy in residual combustible waste (LHV)",
+      "displayName": "Waste fuel energy",
+      "value": 15399.999999999998,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-apts-dig-energy",
+    "$sourceId": "nehd2-en-apts",
+    "$targetId": "nehd2-en-dig",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Apartment buildings to Anaerobic digesters",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-foodwaste": {
+      "quantityName": "Chemical energy in source-separated food waste",
+      "displayName": "Food-waste energy",
+      "value": 2250.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-apts-wwtp-energy",
+    "$sourceId": "nehd2-en-apts",
+    "$targetId": "nehd2-en-wwtp",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Apartment buildings to Wastewater treatment plant",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-wwheat": {
+      "quantityName": "Sensible heat in wastewater above discharge temperature",
+      "displayName": "Wastewater heat",
+      "value": 12734.85,
+      "unit": "MWh/year"
+     },
+     "nehd2-en-f-wwcod": {
+      "quantityName": "Chemical energy in wastewater organics",
+      "displayName": "Wastewater organics energy",
+      "value": 4224.875,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-dh-apts-energy",
+    "$sourceId": "nehd2-en-dh",
+    "$targetId": "nehd2-en-apts",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from District heating network to Apartment buildings",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-dh-apts": {
+      "quantityName": "District heat delivered to buildings",
+      "displayName": "District heat",
+      "value": 49000.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-st-apts-energy",
+    "$sourceId": "nehd2-en-st",
+    "$targetId": "nehd2-en-apts",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Solar thermal collectors to Apartment buildings",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-st-apts": {
+      "quantityName": "Solar heat for hot water",
+      "displayName": "Solar heat",
+      "value": 4000.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-pv-sub-energy",
+    "$sourceId": "nehd2-en-pv",
+    "$targetId": "nehd2-en-sub",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Rooftop PV arrays to District substation",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-pv-sub": {
+      "quantityName": "PV electricity",
+      "displayName": "PV electricity",
+      "value": 7650.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-grid-wwtp-energy",
+    "$sourceId": "nehd2-en-grid",
+    "$targetId": "nehd2-en-wwtp",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Green-label grid supply to Wastewater treatment plant",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-grid-wwtp": {
+      "quantityName": "Electricity for wastewater treatment (district share)",
+      "displayName": "Treatment electricity",
+      "value": 821.25,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-wwtp-wwhp-energy",
+    "$sourceId": "nehd2-en-wwtp",
+    "$targetId": "nehd2-en-wwhp",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Wastewater treatment plant to Wastewater heat pump",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-wwtp-wwhp": {
+      "quantityName": "Heat extracted from treated wastewater",
+      "displayName": "Effluent heat",
+      "value": 12098.1075,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-wwtp-dig-energy",
+    "$sourceId": "nehd2-en-wwtp",
+    "$targetId": "nehd2-en-dig",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Wastewater treatment plant to Anaerobic digesters",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-wwtp-dig": {
+      "quantityName": "Chemical energy in sludge",
+      "displayName": "Sludge energy",
+      "value": 2534.9249999999997,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-dig-bchp-energy",
+    "$sourceId": "nehd2-en-dig",
+    "$targetId": "nehd2-en-bchp",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Anaerobic digesters to Biogas CHP engine",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-dig-bchp": {
+      "quantityName": "Biogas (chemical energy)",
+      "displayName": "Biogas",
+      "value": 2820.2564999999995,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-dig-farm-energy",
+    "$sourceId": "nehd2-en-dig",
+    "$targetId": "nehd2-en-farm",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Anaerobic digesters to Farmland (digestate)",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-dig-farm": {
+      "quantityName": "Residual chemical energy in digestate",
+      "displayName": "Digestate energy",
+      "value": 1964.6684999999998,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-bchp-dig-energy",
+    "$sourceId": "nehd2-en-bchp",
+    "$targetId": "nehd2-en-dig",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Biogas CHP engine to Anaerobic digesters",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-bchp-dig": {
+      "quantityName": "Heat for digester",
+      "displayName": "Digester heating",
+      "value": 282.02565,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-bchp-sub-energy",
+    "$sourceId": "nehd2-en-bchp",
+    "$targetId": "nehd2-en-sub",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Biogas CHP engine to District substation",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-bchp-sub": {
+      "quantityName": "Biogas CHP electricity",
+      "displayName": "Biogas electricity",
+      "value": 1071.6974699999998,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-bchp-dh-energy",
+    "$sourceId": "nehd2-en-bchp",
+    "$targetId": "nehd2-en-dh",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Biogas CHP engine to District heating network",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-bchp-dh": {
+      "quantityName": "Biogas CHP heat",
+      "displayName": "Biogas heat",
+      "value": 1043.4949049999998,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-wte-dh-energy",
+    "$sourceId": "nehd2-en-wte",
+    "$targetId": "nehd2-en-dh",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Waste-to-energy CHP plant to District heating network",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-wte-dh": {
+      "quantityName": "Waste CHP heat",
+      "displayName": "Waste heat",
+      "value": 11087.999999999998,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-wte-sub-energy",
+    "$sourceId": "nehd2-en-wte",
+    "$targetId": "nehd2-en-sub",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Waste-to-energy CHP plant to District substation",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-wte-sub": {
+      "quantityName": "Waste CHP electricity",
+      "displayName": "Waste electricity",
+      "value": 2771.9999999999995,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-sub-wwhp-energy",
+    "$sourceId": "nehd2-en-sub",
+    "$targetId": "nehd2-en-wwhp",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from District substation to Wastewater heat pump",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-sub-wwhp": {
+      "quantityName": "Electricity for wastewater heat pump",
+      "displayName": "Heat pump electricity",
+      "value": 5499.139772727272,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-wwhp-dh-energy",
+    "$sourceId": "nehd2-en-wwhp",
+    "$targetId": "nehd2-en-dh",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Wastewater heat pump to District heating network",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-wwhp-dh": {
+      "quantityName": "Wastewater heat pump heat",
+      "displayName": "Wastewater heat pump heat",
+      "value": 17597.247272727273,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-sub-swhp-energy",
+    "$sourceId": "nehd2-en-sub",
+    "$targetId": "nehd2-en-swhp",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from District substation to Seawater heat pump",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-sub-swhp": {
+      "quantityName": "Electricity for seawater heat pump",
+      "displayName": "Heat pump electricity",
+      "value": 8369.03839206202,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-swhp-dh-energy",
+    "$sourceId": "nehd2-en-swhp",
+    "$targetId": "nehd2-en-dh",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Seawater heat pump to District heating network",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-swhp-dh": {
+      "quantityName": "Seawater heat pump heat",
+      "displayName": "Seawater heat pump heat",
+      "value": 24270.21133697986,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-pellets-boiler-energy",
+    "$sourceId": "nehd2-en-pellets",
+    "$targetId": "nehd2-en-boiler",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Wood-pellet supplier to Pellet peak boiler",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-pel-boiler": {
+      "quantityName": "Wood pellets (chemical energy)",
+      "displayName": "Wood pellets",
+      "value": 2215.808840196487,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-boiler-dh-energy",
+    "$sourceId": "nehd2-en-boiler",
+    "$targetId": "nehd2-en-dh",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Pellet peak boiler to District heating network",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-boiler-dh": {
+      "quantityName": "Peak boiler heat",
+      "displayName": "Peak boiler heat",
+      "value": 1994.2279561768382,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-dh-tank-energy",
+    "$sourceId": "nehd2-en-dh",
+    "$targetId": "nehd2-en-tank",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from District heating network to Heat storage tank",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-dh-tank": {
+      "quantityName": "Heat charged to storage",
+      "displayName": "Storage charging",
+      "value": 3000.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-tank-dh-energy",
+    "$sourceId": "nehd2-en-tank",
+    "$targetId": "nehd2-en-dh",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Heat storage tank to District heating network",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-tank-dh": {
+      "quantityName": "Heat discharged from storage",
+      "displayName": "Storage discharge",
+      "value": 2940.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-sub-dh-energy",
+    "$sourceId": "nehd2-en-sub",
+    "$targetId": "nehd2-en-dh",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from District substation to District heating network",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-sub-dh": {
+      "quantityName": "Electricity for network pumps",
+      "displayName": "Pump electricity",
+      "value": 245.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-dh-citydh-energy",
+    "$sourceId": "nehd2-en-dh",
+    "$targetId": "nehd2-en-citydh",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from District heating network to City heating network",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-dh-citydh": {
+      "quantityName": "Surplus heat exported to city network",
+      "displayName": "Surplus heat export",
+      "value": 2672.3119056665755,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-sub-apts-energy",
+    "$sourceId": "nehd2-en-sub",
+    "$targetId": "nehd2-en-apts",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from District substation to Apartment buildings",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-sub-apts-bld": {
+      "quantityName": "Building-services electricity",
+      "displayName": "Building electricity",
+      "value": 13000.0,
+      "unit": "MWh/year"
+     },
+     "nehd2-en-f-sub-apts-hh": {
+      "quantityName": "Household electricity",
+      "displayName": "Household electricity",
+      "value": 27500.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-sub-batt-energy",
+    "$sourceId": "nehd2-en-sub",
+    "$targetId": "nehd2-en-batt",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from District substation to District battery",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-sub-batt": {
+      "quantityName": "Battery charging",
+      "displayName": "Battery charging",
+      "value": 1460.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-batt-sub-energy",
+    "$sourceId": "nehd2-en-batt",
+    "$targetId": "nehd2-en-sub",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from District battery to District substation",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-batt-sub": {
+      "quantityName": "Battery discharge",
+      "displayName": "Battery discharge",
+      "value": 1314.0,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-flow-grid-sub-energy",
+    "$sourceId": "nehd2-en-grid",
+    "$targetId": "nehd2-en-sub",
+    "$relationshipName": "flowsTo",
+    "name": "energy flow from Green-label grid supply to District substation",
+    "system": "energy",
+    "flow": {
+     "nehd2-en-f-grid-sub": {
+      "quantityName": "Green-labelled grid electricity",
+      "displayName": "Green grid electricity",
+      "value": 44386.94425808508,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "nehd2-en-x-apts-goods",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-apts",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Chemical energy in food and goods that become waste and wastewater organics",
+    "displayName": "Energy in goods and food",
+    "value": 21874.875,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-apts-heatloss",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-apts",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Heat dissipated from buildings to outdoor air",
+    "displayName": "Building heat loss",
+    "value": 80765.15,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-st-sun",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-st",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on collectors",
+    "displayName": "Solar irradiation",
+    "value": 10000.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-st-loss",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-st",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Optical and thermal collector losses",
+    "displayName": "Collector losses",
+    "value": 6000.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-pv-sun",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-pv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Solar irradiation on PV modules",
+    "displayName": "Solar irradiation",
+    "value": 50000.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-pv-loss",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-pv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Reflected light and module heat",
+    "displayName": "PV conversion losses",
+    "value": 42350.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-sw-heat",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-swhp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "Heat taken from harbor seawater",
+    "displayName": "Seawater heat",
+    "value": 15901.17294491784,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-boiler-loss",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-boiler",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Flue-gas loss",
+    "displayName": "Boiler flue loss",
+    "value": 221.5808840196487,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-tank-loss",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-tank",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Storage standing loss",
+    "displayName": "Storage heat loss",
+    "value": 60.00000000000006,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-dh-loss",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-dh",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Pipe heat loss to ground (incl. pump heat)",
+    "displayName": "Network heat loss",
+    "value": 4505.869565217391,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-batt-loss",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-batt",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Battery conversion loss",
+    "displayName": "Battery loss",
+    "value": 145.99999999999997,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "nehd2-en-x-sub-loss",
+    "$sourceId": "nehd2-en-boundary",
+    "$targetId": "nehd2-en-sub",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "Transformer and cable losses",
+    "displayName": "Distribution loss",
+    "value": 1121.463563295786,
+    "unit": "MWh/year"
+   }
+  ]
+ }
+}
