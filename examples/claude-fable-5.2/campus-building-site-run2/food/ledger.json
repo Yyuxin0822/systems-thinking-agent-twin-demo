@@ -1,0 +1,1066 @@
+{
+  "design": "Campus building site (run 2) - food system",
+  "idPrefix": "cbs2f",
+  "boundary": "cbs2f-boundary",
+  "spaceExtent": "0.5 ha (5,000 m2) campus site with one 3-storey, 3,400 m2 GFA building; humid subtropical (Cfa) climate; analysis boundary = site property line",
+  "period": "One typical operating year with the food forest at maturity (about year 8 onward)",
+  "requestedSystems": {
+    "food": {
+      "flowUnit": "t/year",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "systemUnits": {
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+    },
+    "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "twins": [
+    {
+      "id": "cbs2f-site",
+      "role": "process",
+      "name": "Campus building site, 0.5 ha",
+      "system": "food",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": "Site container twin; linked to the boundary with boundedBy. Carries no stocks or flows."
+    },
+    {
+      "id": "cbs2f-beds",
+      "role": "input",
+      "name": "Market garden, 700 m2 plot with 500 m2 of raised beds, three crop seasons a year",
+      "system": "food",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2f-gh",
+      "role": "input",
+      "name": "Passive polytunnel greenhouse, 100 m2 with 75 m2 of beds, roll-up sides and summer shade cloth",
+      "system": "food",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2f-orchard",
+      "role": "input",
+      "name": "Food forest, 300 m2: fruit and nut trees, berries and perennial herbs",
+      "system": "food",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2f-pack",
+      "role": "process",
+      "name": "Wash-pack station with 6 m2 cold room and electric cart",
+      "system": "food",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2f-cafe",
+      "role": "output",
+      "name": "Campus cafe kitchen and servery in the building, about 190 lunches a day",
+      "system": "food",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2f-compost",
+      "role": "process",
+      "name": "In-vessel rotating-drum composter with three curing bays",
+      "system": "food",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2f-cistern",
+      "role": "input",
+      "name": "Rainwater cistern of the site water system (150 m3)",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": "Supporting asset of the water system."
+    },
+    {
+      "id": "cbs2f-rtank",
+      "role": "input",
+      "name": "Reclaimed-water tank of the site water system (20 m3)",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": "Supporting asset of the water system."
+    },
+    {
+      "id": "cbs2f-msb",
+      "role": "input",
+      "name": "Main switchboard of the site energy system (PV, battery, grid)",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": "Supporting asset of the energy system."
+    },
+    {
+      "id": "cbs2f-farms",
+      "role": "input",
+      "name": "Regional farms and food hub supplying the cafe (within about 250 km)",
+      "system": "food",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2f-grounds",
+      "role": "input",
+      "name": "Campus grounds maintenance yard supplying shredded leaves and wood chips",
+      "system": "food",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2f-pantry",
+      "role": "output",
+      "name": "Campus food pantry and summer produce-share scheme",
+      "system": "food",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    }
+  ],
+  "stocks": [
+    {
+      "id": "cbs2f-s-beds-amend",
+      "asset": "cbs2f-beds",
+      "system": "food",
+      "quantityName": "Compost-derived organic amendment retained in bed soil (wet-mass equivalent)",
+      "opening": 25.0,
+      "closing": 25.3,
+      "unit": "t",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Opening = establishment dressing of 50 kg/m2 (assumption); 20 % of each year's compost is retained."
+    },
+    {
+      "id": "cbs2f-s-gh-amend",
+      "asset": "cbs2f-gh",
+      "system": "food",
+      "quantityName": "Compost-derived organic amendment retained in greenhouse soil (wet-mass equivalent)",
+      "opening": 3.75,
+      "closing": 3.81,
+      "unit": "t",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Opening = 50 kg/m2 establishment dressing (assumption); 20 % retained."
+    },
+    {
+      "id": "cbs2f-s-orch-amend",
+      "asset": "cbs2f-orchard",
+      "system": "food",
+      "quantityName": "Compost and mulch retained in food-forest soil (wet-mass equivalent)",
+      "opening": 3.0,
+      "closing": 3.0609,
+      "unit": "t",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Opening = 10 kg/m2 mulch (assumption); 20 % retained."
+    },
+    {
+      "id": "cbs2f-s-orch-wood",
+      "asset": "cbs2f-orchard",
+      "system": "food",
+      "quantityName": "Standing woody biomass of trees and shrubs (fresh mass)",
+      "opening": 1.5,
+      "closing": 1.6,
+      "unit": "t",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "About 25 trees at 60 kg fresh mass; growth 0.1 t/yr (assumption)."
+    },
+    {
+      "id": "cbs2f-s-cold-room",
+      "asset": "cbs2f-pack",
+      "system": "food",
+      "quantityName": "Produce held in cold room",
+      "opening": 0.05,
+      "closing": 0.05,
+      "unit": "t",
+      "capacity": "about 0.5 t",
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "About four days of harvest; same at start and end."
+    },
+    {
+      "id": "cbs2f-s-curing",
+      "asset": "cbs2f-compost",
+      "system": "food",
+      "quantityName": "Material in composter and curing bays",
+      "opening": 0.9,
+      "closing": 0.9,
+      "unit": "t",
+      "capacity": "about 3 m3 drum + 3 bays",
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Roughly two months of throughput; steady state assumed."
+    }
+  ],
+  "flows": [
+    {
+      "id": "cbs2f-f-beds-harvest",
+      "source": "cbs2f-beds",
+      "target": "cbs2f-pack",
+      "system": "food",
+      "quantityName": "Fresh produce harvested from market garden",
+      "value": 2.25,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "bed area x yield",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-beds-residue",
+      "source": "cbs2f-beds",
+      "target": "cbs2f-compost",
+      "system": "food",
+      "quantityName": "Crop residues and prunings from market garden",
+      "value": 0.75,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "area x residue rate",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-compost-beds",
+      "source": "cbs2f-compost",
+      "target": "cbs2f-beds",
+      "system": "food",
+      "quantityName": "Finished compost applied to market garden",
+      "value": 1.5,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "calculated",
+      "basis": "allocation of finished compost",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-gh-harvest",
+      "source": "cbs2f-gh",
+      "target": "cbs2f-pack",
+      "system": "food",
+      "quantityName": "Fresh produce harvested from greenhouse",
+      "value": 1.05,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "bed area x yield",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-gh-residue",
+      "source": "cbs2f-gh",
+      "target": "cbs2f-compost",
+      "system": "food",
+      "quantityName": "Crop residues and prunings from greenhouse",
+      "value": 0.225,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "area x residue rate",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-compost-gh",
+      "source": "cbs2f-compost",
+      "target": "cbs2f-gh",
+      "system": "food",
+      "quantityName": "Finished compost applied to greenhouse",
+      "value": 0.3,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "calculated",
+      "basis": "allocation of finished compost",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-orchard-harvest",
+      "source": "cbs2f-orchard",
+      "target": "cbs2f-pack",
+      "system": "food",
+      "quantityName": "Fresh produce harvested from food forest",
+      "value": 0.3,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "bed area x yield",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-orchard-residue",
+      "source": "cbs2f-orchard",
+      "target": "cbs2f-compost",
+      "system": "food",
+      "quantityName": "Crop residues and prunings from food forest",
+      "value": 0.15,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "area x residue rate",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-compost-orchard",
+      "source": "cbs2f-compost",
+      "target": "cbs2f-orchard",
+      "system": "food",
+      "quantityName": "Finished compost applied to food forest",
+      "value": 0.3044999999999998,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "calculated",
+      "basis": "allocation of finished compost",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-produce-cafe",
+      "source": "cbs2f-pack",
+      "target": "cbs2f-cafe",
+      "system": "food",
+      "quantityName": "Washed and packed site produce delivered to cafe",
+      "value": 3.2327999999999997,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "calculated",
+      "basis": "monthly minimum of packed harvest and cafe produce demand",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-produce-pantry",
+      "source": "cbs2f-pack",
+      "target": "cbs2f-pantry",
+      "system": "food",
+      "quantityName": "Summer surplus produce to campus food pantry",
+      "value": 0.007200000000000095,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "calculated",
+      "basis": "packed harvest above cafe demand in low-occupancy months",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2f-f-cull",
+      "source": "cbs2f-pack",
+      "target": "cbs2f-compost",
+      "system": "food",
+      "quantityName": "Culled and trimmed produce to composter",
+      "value": 0.36,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "10 % of harvest",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-food-imported",
+      "source": "cbs2f-farms",
+      "target": "cbs2f-cafe",
+      "system": "food",
+      "quantityName": "Food purchased from regional farms and food hub",
+      "value": 17.9422,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "calculated",
+      "basis": "cafe food demand - site produce",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2f-f-scraps",
+      "source": "cbs2f-cafe",
+      "target": "cbs2f-compost",
+      "system": "food",
+      "quantityName": "Kitchen preparation scraps and plate waste",
+      "value": 3.17625,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "15 % of food handled",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-bulking",
+      "source": "cbs2f-grounds",
+      "target": "cbs2f-compost",
+      "system": "food",
+      "quantityName": "Shredded leaves and wood chips as carbon-rich bulking agent",
+      "value": 0.6,
+      "unit": "t/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "about 11 % of composter input",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2f-f-water-beds",
+      "source": "cbs2f-cistern",
+      "target": "cbs2f-beds",
+      "system": "water",
+      "quantityName": "Filtered rainwater for drip irrigation of market garden",
+      "value": 175.0,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "350 mm net on 500 m2",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-water-gh",
+      "source": "cbs2f-cistern",
+      "target": "cbs2f-gh",
+      "system": "water",
+      "quantityName": "Filtered rainwater for greenhouse irrigation",
+      "value": 67.5,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "900 mm on 75 m2 (no rain under cover)",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-water-wash",
+      "source": "cbs2f-cistern",
+      "target": "cbs2f-pack",
+      "system": "water",
+      "quantityName": "Potable-grade rainwater for produce washing",
+      "value": 10.799999999999999,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "3 L per kg harvested",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-water-orchard",
+      "source": "cbs2f-rtank",
+      "target": "cbs2f-orchard",
+      "system": "water",
+      "quantityName": "Reclaimed water for subsurface drip irrigation of food forest",
+      "value": 30.0,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "100 mm on 300 m2",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-elec-gh",
+      "source": "cbs2f-msb",
+      "target": "cbs2f-gh",
+      "system": "energy",
+      "quantityName": "Electricity to greenhouse ventilation fans and controls",
+      "value": 0.5,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "0.3 kW fans x about 1,700 h",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-elec-pack",
+      "source": "cbs2f-msb",
+      "target": "cbs2f-pack",
+      "system": "energy",
+      "quantityName": "Electricity to cold room and electric cart",
+      "value": 3.4,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "cold room 3.0 + cart 0.4",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2f-f-elec-compost",
+      "source": "cbs2f-msb",
+      "target": "cbs2f-compost",
+      "system": "energy",
+      "quantityName": "Electricity to composter drum and blower",
+      "value": 0.8,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year with the food forest at maturity (about year 8 onward)",
+      "evidenceClass": "assumption",
+      "basis": "0.4 kW x about 2,000 h",
+      "crossesBoundary": false
+    }
+  ],
+  "boundaryExchanges": [
+    {
+      "id": "cbs2f-x-beds-growth",
+      "asset": "cbs2f-beds",
+      "direction": "inflow",
+      "system": "food",
+      "quantityName": "Biomass built from air, water and sunlight in market garden (fresh mass)",
+      "value": 3.0,
+      "unit": "t/year",
+      "evidenceClass": "closure",
+      "basis": "Closure term: equals harvest + residues + standing-biomass growth"
+    },
+    {
+      "id": "cbs2f-x-beds-mineral",
+      "asset": "cbs2f-beds",
+      "direction": "outflow",
+      "system": "food",
+      "quantityName": "Compost decomposed to carbon dioxide, water and plant nutrients in market garden soil",
+      "value": 1.2000000000000002,
+      "unit": "t/year",
+      "evidenceClass": "assumption",
+      "basis": "80 % of compost applied in the year"
+    },
+    {
+      "id": "cbs2f-x-gh-growth",
+      "asset": "cbs2f-gh",
+      "direction": "inflow",
+      "system": "food",
+      "quantityName": "Biomass built from air, water and sunlight in greenhouse (fresh mass)",
+      "value": 1.2750000000000001,
+      "unit": "t/year",
+      "evidenceClass": "closure",
+      "basis": "Closure term: equals harvest + residues + standing-biomass growth"
+    },
+    {
+      "id": "cbs2f-x-gh-mineral",
+      "asset": "cbs2f-gh",
+      "direction": "outflow",
+      "system": "food",
+      "quantityName": "Compost decomposed to carbon dioxide, water and plant nutrients in greenhouse soil",
+      "value": 0.24,
+      "unit": "t/year",
+      "evidenceClass": "assumption",
+      "basis": "80 % of compost applied in the year"
+    },
+    {
+      "id": "cbs2f-x-orchard-growth",
+      "asset": "cbs2f-orchard",
+      "direction": "inflow",
+      "system": "food",
+      "quantityName": "Biomass built from air, water and sunlight in food forest (fresh mass)",
+      "value": 0.5499999999999999,
+      "unit": "t/year",
+      "evidenceClass": "closure",
+      "basis": "Closure term: equals harvest + residues + standing-biomass growth"
+    },
+    {
+      "id": "cbs2f-x-orchard-mineral",
+      "asset": "cbs2f-orchard",
+      "direction": "outflow",
+      "system": "food",
+      "quantityName": "Compost decomposed to carbon dioxide, water and plant nutrients in food forest soil",
+      "value": 0.24359999999999987,
+      "unit": "t/year",
+      "evidenceClass": "assumption",
+      "basis": "80 % of compost applied in the year"
+    },
+    {
+      "id": "cbs2f-x-eaten",
+      "asset": "cbs2f-cafe",
+      "direction": "outflow",
+      "system": "food",
+      "quantityName": "Food eaten by building occupants",
+      "value": 17.99875,
+      "unit": "t/year",
+      "evidenceClass": "calculated",
+      "basis": "food handled - scraps"
+    },
+    {
+      "id": "cbs2f-x-compost-loss",
+      "asset": "cbs2f-compost",
+      "direction": "outflow",
+      "system": "food",
+      "quantityName": "Water vapour and carbon dioxide released during composting",
+      "value": 3.1567499999999997,
+      "unit": "t/year",
+      "evidenceClass": "assumption",
+      "basis": "60 % of input mass"
+    },
+    {
+      "id": "cbs2f-x-rain-alloc",
+      "asset": "cbs2f-cistern",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rainwater allocated from site water system to food growing",
+      "value": 253.3,
+      "unit": "m3/year",
+      "evidenceClass": "calculated",
+      "basis": "sum of bed, greenhouse and wash water"
+    },
+    {
+      "id": "cbs2f-x-recl-alloc",
+      "asset": "cbs2f-rtank",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Reclaimed water allocated from site water system to food forest",
+      "value": 30.0,
+      "unit": "m3/year",
+      "evidenceClass": "calculated",
+      "basis": "= food-forest irrigation"
+    },
+    {
+      "id": "cbs2f-x-et-beds",
+      "asset": "cbs2f-beds",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Irrigation water transpired, evaporated or held in harvested crops (market garden)",
+      "value": 175.0,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "= irrigation"
+    },
+    {
+      "id": "cbs2f-x-et-gh",
+      "asset": "cbs2f-gh",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Irrigation water transpired, evaporated or held in harvested crops (greenhouse)",
+      "value": 67.5,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "= irrigation"
+    },
+    {
+      "id": "cbs2f-x-et-orchard",
+      "asset": "cbs2f-orchard",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Irrigation water transpired by food forest",
+      "value": 30.0,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "= irrigation"
+    },
+    {
+      "id": "cbs2f-x-wash-drain",
+      "asset": "cbs2f-pack",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Wash water drained to rain garden",
+      "value": 10.799999999999999,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "= wash water"
+    },
+    {
+      "id": "cbs2f-x-elec-alloc",
+      "asset": "cbs2f-msb",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Electricity allocated from site energy system to food system",
+      "value": 4.7,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "sum of three loads"
+    },
+    {
+      "id": "cbs2f-x-heat-gh",
+      "asset": "cbs2f-gh",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Heat dissipated by greenhouse fans",
+      "value": 0.5,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "= electricity"
+    },
+    {
+      "id": "cbs2f-x-heat-pack",
+      "asset": "cbs2f-pack",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Heat rejected by cold room and cart",
+      "value": 3.4,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "= electricity"
+    },
+    {
+      "id": "cbs2f-x-heat-compost",
+      "asset": "cbs2f-compost",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Heat dissipated by composter drive",
+      "value": 0.8,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "= electricity"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "cbs2f-u-nutrients",
+      "asset": "cbs2f-beds",
+      "direction": "inflow",
+      "system": "food",
+      "quantity": "Nitrogen, phosphorus and potassium supplied by compost and legumes versus crop removal",
+      "unit": "kg/year",
+      "reason": "No nutrient budget was modelled; fertility is judged only by compost application rate.",
+      "affectedCheck": "Soil-fertility check is qualitative"
+    },
+    {
+      "id": "cbs2f-u-seed-inputs",
+      "asset": "cbs2f-beds",
+      "direction": "inflow",
+      "system": "food",
+      "quantity": "Seeds, transplants and potting mix brought on site",
+      "unit": "t/year",
+      "reason": "Small mass, not estimated.",
+      "affectedCheck": "Garden balances (effect well under 1 %)"
+    },
+    {
+      "id": "cbs2f-u-rain-on-beds",
+      "asset": "cbs2f-beds",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Rain falling directly on growing areas and its evapotranspiration",
+      "unit": "m3/year",
+      "reason": "Belongs to the site water balance; only supplied irrigation is recorded here.",
+      "affectedCheck": "Water balance of growing areas covers irrigation only"
+    }
+  ],
+  "schemaLimitations": [
+    "Plant growth from air, water and light has no source asset; it is recorded as a boundaryExchange inflow sized by closure.",
+    "Food, compost and crop residues share the system name 'food' in tonnes of wet mass; dry-matter and nutrient content cannot be carried in the Quantity record."
+  ],
+  "assetBalances": [
+    {
+      "twin": "cbs2f-beds",
+      "name": "Market garden beds",
+      "system": "food",
+      "inflow": 4.5,
+      "outflow": 4.2,
+      "stockChange": 0.3,
+      "residual": -0.0,
+      "unit": "t/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-beds",
+      "name": "Market garden beds",
+      "system": "water",
+      "inflow": 175.0,
+      "outflow": 175.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-gh",
+      "name": "Greenhouse",
+      "system": "energy",
+      "inflow": 0.5,
+      "outflow": 0.5,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-gh",
+      "name": "Greenhouse",
+      "system": "food",
+      "inflow": 1.575,
+      "outflow": 1.515,
+      "stockChange": 0.06,
+      "residual": 0.0,
+      "unit": "t/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-gh",
+      "name": "Greenhouse",
+      "system": "water",
+      "inflow": 67.5,
+      "outflow": 67.5,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-orchard",
+      "name": "Food forest",
+      "system": "food",
+      "inflow": 0.8545,
+      "outflow": 0.6936,
+      "stockChange": 0.1609,
+      "residual": -0.0,
+      "unit": "t/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-orchard",
+      "name": "Food forest",
+      "system": "water",
+      "inflow": 30.0,
+      "outflow": 30.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-pack",
+      "name": "Wash-pack and cold room",
+      "system": "energy",
+      "inflow": 3.4,
+      "outflow": 3.4,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-pack",
+      "name": "Wash-pack and cold room",
+      "system": "food",
+      "inflow": 3.6,
+      "outflow": 3.6,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "t/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-pack",
+      "name": "Wash-pack and cold room",
+      "system": "water",
+      "inflow": 10.8,
+      "outflow": 10.8,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-cafe",
+      "name": "Campus cafe",
+      "system": "food",
+      "inflow": 21.175,
+      "outflow": 21.175,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "t/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-compost",
+      "name": "Composter and curing bays",
+      "system": "energy",
+      "inflow": 0.8,
+      "outflow": 0.8,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-compost",
+      "name": "Composter and curing bays",
+      "system": "food",
+      "inflow": 5.2612,
+      "outflow": 5.2612,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "t/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-cistern",
+      "name": "Rainwater cistern",
+      "system": "water",
+      "inflow": 253.3,
+      "outflow": 253.3,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-rtank",
+      "name": "Reclaimed-water tank",
+      "system": "water",
+      "inflow": 30.0,
+      "outflow": 30.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2f-msb",
+      "name": "Main switchboard",
+      "system": "energy",
+      "inflow": 4.7,
+      "outflow": 4.7,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    }
+  ],
+  "boundaryBalances": [
+    {
+      "system": "energy",
+      "inflowAcrossBoundary": 4.7,
+      "outflowAcrossBoundary": 4.7,
+      "onSiteStockChange": 0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "system": "food",
+      "inflowAcrossBoundary": 23.3672,
+      "outflowAcrossBoundary": 22.8463,
+      "onSiteStockChange": 0.5209,
+      "residual": 0.0,
+      "unit": "t/year",
+      "closes": true
+    },
+    {
+      "system": "water",
+      "inflowAcrossBoundary": 283.3,
+      "outflowAcrossBoundary": 283.3,
+      "onSiteStockChange": 0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    }
+  ],
+  "kpis": {
+    "food_land_m2": 1200.0,
+    "food_land_share_of_site": 0.24,
+    "harvest_t": 3.5999999999999996,
+    "packed_t": 3.2399999999999998,
+    "to_cafe_t": 3.2327999999999997,
+    "to_pantry_t": 0.007200000000000095,
+    "cafe_food_t": 21.175,
+    "cafe_produce_demand_t": 8.47,
+    "site_share_of_cafe_produce": 0.3816765053128689,
+    "site_share_of_cafe_food_mass": 0.15267060212514755,
+    "site_share_of_cafe_calories": 0.02732332602462472,
+    "share_of_produce_low_yield_60pct": 0.22951593860684766,
+    "packed_t_young_orchard": 3.0509999999999997,
+    "organic_waste_composted_on_site_share": 1.0,
+    "organics_to_landfill_t": 0.0,
+    "compost_t": 2.1045,
+    "compost_rate_kg_m2": {
+      "beds": 3.0,
+      "greenhouse": 4.0,
+      "food_forest": 1.0149999999999995
+    },
+    "irrigation_and_wash_m3": 283.3,
+    "electricity_MWh": 4.7,
+    "meals": 42350.0
+  },
+  "localStructuralChecks": [
+    {
+      "check": "twin IDs unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship IDs unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every twin references a bundled model ID",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship endpoints exist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship names declared in model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stock IDs and flow IDs unique across graph",
+      "passed": true,
+      "detail": "6 stocks, 22 flows"
+    },
+    {
+      "check": "map entries have exactly the declared fields",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all numeric values finite doubles, flows/exchanges nonnegative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "displayName labels <= 30 characters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary stockIds reference existing stocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary flowIds reference existing flows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "one boundarySystemDefinition entry per requested system",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "exactly one boundedBy link from the site twin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "containment is a tree (single parent, no cycles)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stocks/flows attached to assets, none on the site container",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every unit matches its system's declared flow/stock unit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger flow values equal graph flow values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger stock values equal graph stock values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every on-site asset balance closes (in - out - stock change = 0)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary balance closes for every system",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "validationScope": "Checks were run locally in Python (JSON structure, IDs, units, ledger agreement, balances). Not run: the official DTDL parser and an actual import into an Azure Digital Twins instance."
+}
