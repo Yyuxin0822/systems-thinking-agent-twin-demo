@@ -1,0 +1,1350 @@
+{
+  "design": "Campus building site (run 2) - materials system",
+  "idPrefix": "cbs2m",
+  "boundary": "cbs2m-boundary",
+  "spaceExtent": "0.5 ha (5,000 m2) campus site with one 3-storey, 3,400 m2 GFA building; humid subtropical (Cfa) climate; analysis boundary = site property line during construction",
+  "period": "Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+  "requestedSystems": {
+    "materials": {
+      "flowUnit": "t/construction phase",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "systemUnits": {
+    "embodied-carbon": {
+      "flowUnit": "tCO2e/construction phase",
+      "stockUnit": "tCO2e",
+      "flowToStockFactor": 1.0
+    },
+    "biogenic-carbon": {
+      "flowUnit": "tCO2/construction phase",
+      "stockUnit": "tCO2",
+      "flowToStockFactor": 1.0
+    },
+    "energy": {
+      "flowUnit": "MWh/construction phase",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "twins": [
+    {
+      "id": "cbs2m-site",
+      "role": "process",
+      "name": "Campus building site, 0.5 ha",
+      "system": "materials",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": "Site container twin; linked to the boundary with boundedBy. Carries no stocks or flows."
+    },
+    {
+      "id": "cbs2m-yard",
+      "role": "process",
+      "name": "Construction logistics yard with segregated waste-sorting station (seven streams)",
+      "system": "materials",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-bldg",
+      "role": "output",
+      "name": "Campus building, 3 storeys, 3,400 m2 GFA: mass-timber frame on low-carbon concrete substructure, demountable connections",
+      "system": "materials",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-sitew",
+      "role": "output",
+      "name": "Site works: permeable paving, PV canopy, cistern, earth berms, raised garden beds and benches",
+      "system": "materials",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-readymix",
+      "role": "input",
+      "name": "Regional ready-mix plant supplying low-carbon concrete",
+      "system": "materials",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-recycler",
+      "role": "process",
+      "name": "Regional construction-and-demolition recycling yard (supplies recycled aggregate, takes back inert waste)",
+      "system": "materials",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-timber",
+      "role": "input",
+      "name": "Mass-timber fabrication plant using certified forest timber",
+      "system": "materials",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-steel",
+      "role": "process",
+      "name": "Electric-arc-furnace steel mill and fabricator (supplies recycled steel, takes back scrap)",
+      "system": "materials",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-products",
+      "role": "process",
+      "name": "Building-product manufacturers and distributors with take-back schemes (envelope, fit-out, services, PV)",
+      "system": "materials",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-salvage",
+      "role": "input",
+      "name": "Regional salvage and reuse depot",
+      "system": "materials",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-mrf",
+      "role": "output",
+      "name": "Regional materials recovery facility (wood to board mill, cardboard, plastics, plasterboard)",
+      "system": "materials",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-landfill",
+      "role": "output",
+      "name": "Regional landfill",
+      "system": "materials",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2m-biochar",
+      "role": "output",
+      "name": "Biochar carbon-removal plant issuing durable removal credits",
+      "system": "embodied-carbon",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": "Off-site offset supplier; 30 % of the residual."
+    },
+    {
+      "id": "cbs2m-forest",
+      "role": "output",
+      "name": "Regional reforestation project issuing verified removal credits",
+      "system": "embodied-carbon",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": "Off-site offset supplier; 70 % of the residual."
+    },
+    {
+      "id": "cbs2m-grid",
+      "role": "input",
+      "name": "Utility distribution grid supplying the all-electric construction site",
+      "system": "energy",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    }
+  ],
+  "stocks": [
+    {
+      "id": "cbs2m-s-bldg-materials",
+      "asset": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "Materials incorporated in the building",
+      "opening": 0.0,
+      "closing": 2566.0,
+      "unit": "t",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Sum of incorporated mass by category."
+    },
+    {
+      "id": "cbs2m-s-sitew-materials",
+      "asset": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Materials incorporated in site works, incl. reused timber offcuts",
+      "opening": 0.0,
+      "closing": 1123.9183673469388,
+      "unit": "t",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Incorporated mass + offcuts reused on site."
+    },
+    {
+      "id": "cbs2m-s-sitew-soil",
+      "asset": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Excavated soil reused in berms and garden beds",
+      "opening": 0.0,
+      "closing": 1400.0,
+      "unit": "t",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "All excavated soil stays on site."
+    },
+    {
+      "id": "cbs2m-s-bldg-soil",
+      "asset": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "In-situ soil within foundation and cistern excavation",
+      "opening": 1400.0,
+      "closing": 0.0,
+      "unit": "t",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "About 780 m3 at 1.8 t/m3 (assumption); removed during the period."
+    },
+    {
+      "id": "cbs2m-s-yard-materials",
+      "asset": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Materials and waste held in the logistics yard",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "t",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Empty at mobilisation and at completion."
+    },
+    {
+      "id": "cbs2m-s-bldg-carbon",
+      "asset": "cbs2m-bldg",
+      "system": "embodied-carbon",
+      "quantityName": "Un-offset embodied carbon liability of the building (A1-A5)",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "tCO2e",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Accounting stock: attributed emissions minus retired removals."
+    },
+    {
+      "id": "cbs2m-s-sitew-carbon",
+      "asset": "cbs2m-sitew",
+      "system": "embodied-carbon",
+      "quantityName": "Un-offset embodied carbon liability of site works (A1-A5)",
+      "opening": 0.0,
+      "closing": 0.0,
+      "unit": "tCO2e",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Accounting stock: attributed emissions minus retired removals."
+    },
+    {
+      "id": "cbs2m-s-bldg-biogenic",
+      "asset": "cbs2m-bldg",
+      "system": "biogenic-carbon",
+      "quantityName": "Biogenic carbon dioxide stored in building timber",
+      "opening": 0.0,
+      "closing": 596.9333333333333,
+      "unit": "tCO2",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Reported separately; not counted as an offset."
+    },
+    {
+      "id": "cbs2m-s-sitew-biogenic",
+      "asset": "cbs2m-sitew",
+      "system": "biogenic-carbon",
+      "quantityName": "Biogenic carbon dioxide stored in canopy timber and reused offcuts",
+      "opening": 0.0,
+      "closing": 28.908299319727874,
+      "unit": "tCO2",
+      "capacity": null,
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Reported separately; not counted as an offset."
+    }
+  ],
+  "flows": [
+    {
+      "id": "cbs2m-f-deliv-concrete",
+      "source": "cbs2m-readymix",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: Low-carbon concrete (50 % cement replacement)",
+      "value": 1804.1237113402062,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 1750 t / (1 - 3% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-bldg-concrete",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "Incorporated in building: Low-carbon concrete (50 % cement replacement)",
+      "value": 1650.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-inc-sitew-concrete",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Incorporated in site works: Low-carbon concrete (50 % cement replacement)",
+      "value": 100.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-aggregate",
+      "source": "cbs2m-recycler",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: Recycled crushed aggregate (sub-base, paving base)",
+      "value": 867.3469387755102,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 850 t / (1 - 2% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-sitew-aggregate",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Incorporated in site works: Recycled crushed aggregate (sub-base, paving base)",
+      "value": 850.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-timber",
+      "source": "cbs2m-timber",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: Mass timber (CLT floors, glulam frame, canopy)",
+      "value": 391.83673469387753,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 384 t / (1 - 2% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-bldg-timber",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "Incorporated in building: Mass timber (CLT floors, glulam frame, canopy)",
+      "value": 370.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-inc-sitew-timber",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Incorporated in site works: Mass timber (CLT floors, glulam frame, canopy)",
+      "value": 14.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-steel",
+      "source": "cbs2m-steel",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: Steel (recycled rebar, connectors, sections)",
+      "value": 96.93877551020408,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 95 t / (1 - 2% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-bldg-steel",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "Incorporated in building: Steel (recycled rebar, connectors, sections)",
+      "value": 90.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-inc-sitew-steel",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Incorporated in site works: Steel (recycled rebar, connectors, sections)",
+      "value": 5.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-envelope",
+      "source": "cbs2m-products",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: Envelope (timber-frame walls, wood-fibre insulation, cladding, glazing)",
+      "value": 200.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 190 t / (1 - 5% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-bldg-envelope",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "Incorporated in building: Envelope (timber-frame walls, wood-fibre insulation, cladding, glazing)",
+      "value": 190.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-fitout",
+      "source": "cbs2m-products",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: Interior fit-out (partitions, finishes, ceilings, joinery)",
+      "value": 163.04347826086956,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 150 t / (1 - 8% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-bldg-fitout",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "Incorporated in building: Interior fit-out (partitions, finishes, ceilings, joinery)",
+      "value": 150.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-services",
+      "source": "cbs2m-products",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: Building services (heat pumps, ducts, pipes, cables)",
+      "value": 61.855670103092784,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 60 t / (1 - 3% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-bldg-services",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "Incorporated in building: Building services (heat pumps, ducts, pipes, cables)",
+      "value": 60.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-pv",
+      "source": "cbs2m-products",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: PV arrays, mounting and battery (220 kWp, 200 kWh)",
+      "value": 22.22222222222222,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 22 t / (1 - 1% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-bldg-pv",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "Incorporated in building: PV arrays, mounting and battery (220 kWp, 200 kWh)",
+      "value": 16.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-inc-sitew-pv",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Incorporated in site works: PV arrays, mounting and battery (220 kWp, 200 kWh)",
+      "value": 6.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-waterinfra",
+      "source": "cbs2m-products",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: Water infrastructure (precast cistern, tanks, pipework)",
+      "value": 76.53061224489797,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 75 t / (1 - 2% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-sitew-waterinfra",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Incorporated in site works: Water infrastructure (precast cistern, tanks, pipework)",
+      "value": 75.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-reclaimed",
+      "source": "cbs2m-salvage",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered: Reclaimed components (brick paving, doors, raised floor, joinery)",
+      "value": 115.78947368421053,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "incorporated 110 t / (1 - 5% waste)",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-inc-bldg-reclaimed",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "materials",
+      "quantityName": "Incorporated in building: Reclaimed components (brick paving, doors, raised floor, joinery)",
+      "value": 40.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-inc-sitew-reclaimed",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Incorporated in site works: Reclaimed components (brick paving, doors, raised floor, joinery)",
+      "value": 70.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "early-design take-off",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-deliv-packaging",
+      "source": "cbs2m-products",
+      "target": "cbs2m-yard",
+      "system": "materials",
+      "quantityName": "Delivered packaging (pallets, crates, film, cardboard)",
+      "value": 12.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "about 3.5 kg per m2 GFA",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-waste-recycler",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-recycler",
+      "system": "materials",
+      "quantityName": "Sorted construction waste to C&D recycling yard",
+      "value": 76.43501611170794,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "sum of category waste x routing share",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-waste-landfill",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-landfill",
+      "system": "materials",
+      "quantityName": "Sorted construction waste to landfill",
+      "value": 6.098341069424539,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "sum of category waste x routing share",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-waste-reuse-sitew",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Timber offcuts reused on site for raised beds and benches",
+      "value": 3.9183673469387656,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "50 % of timber offcuts",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-waste-mrf",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-mrf",
+      "system": "materials",
+      "quantityName": "Sorted construction waste to materials recovery facility",
+      "value": 14.85418637199388,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "sum of category waste x routing share",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-waste-steel",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-steel",
+      "system": "materials",
+      "quantityName": "Sorted construction waste to steel mill",
+      "value": 3.23774458236903,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "sum of category waste x routing share",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-waste-products",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-products",
+      "system": "materials",
+      "quantityName": "Sorted construction waste to manufacturer take-back",
+      "value": 21.143961352657,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "sum of category waste x routing share",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-soil",
+      "source": "cbs2m-bldg",
+      "target": "cbs2m-sitew",
+      "system": "materials",
+      "quantityName": "Excavated soil moved to berms and garden beds",
+      "value": 1400.0,
+      "unit": "t/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "balanced cut and fill",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-c-a13-readymix",
+      "source": "cbs2m-readymix",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+      "value": 135.30927835051546,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "delivered mass x factor",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a4-readymix",
+      "source": "cbs2m-readymix",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+      "value": 5.953608247422681,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "mass x distance x 0.11 kg/tkm",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a13-recycler",
+      "source": "cbs2m-recycler",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+      "value": 4.336734693877552,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "delivered mass x factor",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a4-recycler",
+      "source": "cbs2m-recycler",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+      "value": 2.862244897959184,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "mass x distance x 0.11 kg/tkm",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a13-timber",
+      "source": "cbs2m-timber",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+      "value": 97.95918367346938,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "delivered mass x factor",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a4-timber",
+      "source": "cbs2m-timber",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+      "value": 25.861224489795916,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "mass x distance x 0.11 kg/tkm",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a13-steel",
+      "source": "cbs2m-steel",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+      "value": 84.33673469387755,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "delivered mass x factor",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a4-steel",
+      "source": "cbs2m-steel",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+      "value": 4.26530612244898,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "mass x distance x 0.11 kg/tkm",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a13-products",
+      "source": "cbs2m-products",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+      "value": 725.7861183020946,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "delivered mass x factor",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a4-products",
+      "source": "cbs2m-products",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+      "value": 29.460859055709545,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "mass x distance x 0.11 kg/tkm",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a13-salvage",
+      "source": "cbs2m-salvage",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+      "value": 2.3157894736842106,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "delivered mass x factor",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-a4-salvage",
+      "source": "cbs2m-salvage",
+      "target": "cbs2m-yard",
+      "system": "embodied-carbon",
+      "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+      "value": 0.636842105263158,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "mass x distance x 0.11 kg/tkm",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-c-bldg",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "embodied-carbon",
+      "quantityName": "Embodied carbon attributed to the building (A1-A5)",
+      "value": 1052.73451928096,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "category carbon by incorporated share",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-c-sitew",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "embodied-carbon",
+      "quantityName": "Embodied carbon attributed to site works (A1-A5)",
+      "value": 89.26315716185991,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "remainder",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-off-bldg-biochar",
+      "source": "cbs2m-bldg",
+      "target": "cbs2m-biochar",
+      "system": "embodied-carbon",
+      "quantityName": "Building carbon liability neutralised by retired removal credits (biochar)",
+      "value": 315.820355784288,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "30% of liability",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-off-sitew-biochar",
+      "source": "cbs2m-sitew",
+      "target": "cbs2m-biochar",
+      "system": "embodied-carbon",
+      "quantityName": "Site-works carbon liability neutralised by retired removal credits (biochar)",
+      "value": 26.77894714855797,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "30% of liability",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-off-bldg-forest",
+      "source": "cbs2m-bldg",
+      "target": "cbs2m-forest",
+      "system": "embodied-carbon",
+      "quantityName": "Building carbon liability neutralised by retired removal credits (forest)",
+      "value": 736.914163496672,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "70% of liability",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-off-sitew-forest",
+      "source": "cbs2m-sitew",
+      "target": "cbs2m-forest",
+      "system": "embodied-carbon",
+      "quantityName": "Site-works carbon liability neutralised by retired removal credits (forest)",
+      "value": 62.48421001330193,
+      "unit": "tCO2e/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "70% of liability",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-bio-deliv",
+      "source": "cbs2m-timber",
+      "target": "cbs2m-yard",
+      "system": "biogenic-carbon",
+      "quantityName": "Biogenic carbon dioxide stored in delivered timber",
+      "value": 632.1632653061224,
+      "unit": "tCO2/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "timber mass x 1.61 tCO2/t",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-bio-bldg",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-bldg",
+      "system": "biogenic-carbon",
+      "quantityName": "Biogenic carbon dioxide stored in building timber",
+      "value": 596.9333333333333,
+      "unit": "tCO2/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "timber mass x 1.61",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-bio-sitew",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-sitew",
+      "system": "biogenic-carbon",
+      "quantityName": "Biogenic carbon dioxide stored in canopy timber and reused offcuts",
+      "value": 28.908299319727874,
+      "unit": "tCO2/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "timber mass x 1.61",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2m-f-bio-mrf",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-mrf",
+      "system": "biogenic-carbon",
+      "quantityName": "Biogenic carbon dioxide in offcuts sent to board mill",
+      "value": 5.6894693877550875,
+      "unit": "tCO2/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "offcut mass x 1.61",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-bio-landfill",
+      "source": "cbs2m-yard",
+      "target": "cbs2m-landfill",
+      "system": "biogenic-carbon",
+      "quantityName": "Biogenic carbon dioxide in offcuts sent to landfill",
+      "value": 0.6321632653061209,
+      "unit": "tCO2/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "calculated",
+      "basis": "offcut mass x 1.61",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2m-f-site-elec",
+      "source": "cbs2m-grid",
+      "target": "cbs2m-yard",
+      "system": "energy",
+      "quantityName": "Electricity for the all-electric construction site (cranes, tools, cabins)",
+      "value": 51.0,
+      "unit": "MWh/construction phase",
+      "timing": "total over period: Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+      "evidenceClass": "assumption",
+      "basis": "15 kWh per m2 GFA",
+      "crossesBoundary": true
+    }
+  ],
+  "boundaryExchanges": [
+    {
+      "id": "cbs2m-x-c-a5",
+      "asset": "cbs2m-yard",
+      "direction": "inflow",
+      "system": "embodied-carbon",
+      "quantityName": "Construction-process emissions attributed to the project (A5: site electricity and waste handling)",
+      "value": 22.913752336701826,
+      "unit": "tCO2e/construction phase",
+      "evidenceClass": "calculated",
+      "basis": "51 MWh x 0.40 + waste x 0.02"
+    },
+    {
+      "id": "cbs2m-x-site-heat",
+      "asset": "cbs2m-yard",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Heat dissipated by site plant and cabins",
+      "value": 51.0,
+      "unit": "MWh/construction phase",
+      "evidenceClass": "calculated",
+      "basis": "= electricity"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "cbs2m-u-b-c-modules",
+      "asset": "cbs2m-bldg",
+      "direction": "inflow",
+      "system": "embodied-carbon",
+      "quantity": "Life-cycle emissions after completion (maintenance, replacement, end of life: modules B and C)",
+      "unit": "tCO2e",
+      "reason": "Outside the construction-phase boundary; not estimated. PV, battery and services replacement will add to whole-life carbon.",
+      "affectedCheck": "Whole-life carbon not assessed"
+    },
+    {
+      "id": "cbs2m-u-demolition",
+      "asset": "cbs2m-yard",
+      "direction": "inflow",
+      "system": "materials",
+      "quantity": "Demolition or site-clearance arisings from any existing structures",
+      "unit": "t",
+      "reason": "The brief describes no existing buildings; the site is assumed clear. Would need its own diversion plan.",
+      "affectedCheck": "Diversion KPI covers new-build waste only"
+    },
+    {
+      "id": "cbs2m-u-water-construction",
+      "asset": "cbs2m-yard",
+      "direction": "inflow",
+      "system": "materials",
+      "quantity": "Water used in construction (concrete curing, dust suppression)",
+      "unit": "m3",
+      "reason": "Not a material mass flow of this system and not estimated.",
+      "affectedCheck": "none"
+    }
+  ],
+  "schemaLimitations": [
+    "Embodied carbon is an attribute of material flows, not a physical transfer between assets. It is exported as flows of the supporting system 'embodied-carbon' and as zero-balance accounting stocks; offsets appear as liability handed to the removal projects because flow values must be nonnegative.",
+    "The Quantity record cannot tag a flow with its material category or waste stream; the category is carried in flow IDs, quantityName and ledger.json."
+  ],
+  "assetBalances": [
+    {
+      "twin": "cbs2m-yard",
+      "name": "Logistics and sorting yard",
+      "system": "biogenic-carbon",
+      "inflow": 632.1633,
+      "outflow": 632.1633,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "tCO2/construction phase",
+      "closes": true
+    },
+    {
+      "twin": "cbs2m-yard",
+      "name": "Logistics and sorting yard",
+      "system": "embodied-carbon",
+      "inflow": 1141.9977,
+      "outflow": 1141.9977,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "tCO2e/construction phase",
+      "closes": true
+    },
+    {
+      "twin": "cbs2m-yard",
+      "name": "Logistics and sorting yard",
+      "system": "energy",
+      "inflow": 51.0,
+      "outflow": 51.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/construction phase",
+      "closes": true
+    },
+    {
+      "twin": "cbs2m-yard",
+      "name": "Logistics and sorting yard",
+      "system": "materials",
+      "inflow": 3811.6876,
+      "outflow": 3811.6876,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "t/construction phase",
+      "closes": true
+    },
+    {
+      "twin": "cbs2m-bldg",
+      "name": "Campus building",
+      "system": "biogenic-carbon",
+      "inflow": 596.9333,
+      "outflow": 0.0,
+      "stockChange": 596.9333,
+      "residual": 0.0,
+      "unit": "tCO2/construction phase",
+      "closes": true
+    },
+    {
+      "twin": "cbs2m-bldg",
+      "name": "Campus building",
+      "system": "embodied-carbon",
+      "inflow": 1052.7345,
+      "outflow": 1052.7345,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "tCO2e/construction phase",
+      "closes": true
+    },
+    {
+      "twin": "cbs2m-bldg",
+      "name": "Campus building",
+      "system": "materials",
+      "inflow": 2566.0,
+      "outflow": 1400.0,
+      "stockChange": 1166.0,
+      "residual": 0.0,
+      "unit": "t/construction phase",
+      "closes": true
+    },
+    {
+      "twin": "cbs2m-sitew",
+      "name": "Site works and landscape",
+      "system": "biogenic-carbon",
+      "inflow": 28.9083,
+      "outflow": 0.0,
+      "stockChange": 28.9083,
+      "residual": 0.0,
+      "unit": "tCO2/construction phase",
+      "closes": true
+    },
+    {
+      "twin": "cbs2m-sitew",
+      "name": "Site works and landscape",
+      "system": "embodied-carbon",
+      "inflow": 89.2632,
+      "outflow": 89.2632,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "tCO2e/construction phase",
+      "closes": true
+    },
+    {
+      "twin": "cbs2m-sitew",
+      "name": "Site works and landscape",
+      "system": "materials",
+      "inflow": 2523.9184,
+      "outflow": 0.0,
+      "stockChange": 2523.9184,
+      "residual": 0.0,
+      "unit": "t/construction phase",
+      "closes": true
+    }
+  ],
+  "boundaryBalances": [
+    {
+      "system": "biogenic-carbon",
+      "inflowAcrossBoundary": 632.1633,
+      "outflowAcrossBoundary": 6.3216,
+      "onSiteStockChange": 625.8416,
+      "residual": 0.0,
+      "unit": "tCO2/construction phase",
+      "closes": true
+    },
+    {
+      "system": "embodied-carbon",
+      "inflowAcrossBoundary": 1141.9977,
+      "outflowAcrossBoundary": 1141.9977,
+      "onSiteStockChange": 0.0,
+      "residual": 0.0,
+      "unit": "tCO2e/construction phase",
+      "closes": true
+    },
+    {
+      "system": "energy",
+      "inflowAcrossBoundary": 51.0,
+      "outflowAcrossBoundary": 51.0,
+      "onSiteStockChange": 0,
+      "residual": 0.0,
+      "unit": "MWh/construction phase",
+      "closes": true
+    },
+    {
+      "system": "materials",
+      "inflowAcrossBoundary": 3811.6876,
+      "outflowAcrossBoundary": 121.7692,
+      "onSiteStockChange": 3689.9184,
+      "residual": -0.0,
+      "unit": "t/construction phase",
+      "closes": true
+    }
+  ],
+  "kpis": {
+    "waste_total_t": 125.68761683509115,
+    "landfill_t": 6.098341069424539,
+    "diversion_rate": 0.9514801758280939,
+    "target_diversion": 0.92,
+    "diversion_excl_inert": 0.9174680916330327,
+    "diversion_if_landfill_fraction_doubles": 0.9029603516561876,
+    "waste_share_of_delivered": 0.03297427005297242,
+    "delivered_t": 3811.687616835091,
+    "incorporated_t": 3686.0,
+    "incorporated_t_per_m2": 1.0841176470588236,
+    "excavated_soil_reused_share": 1.0,
+    "embodied_carbon_tCO2e": 1141.99767644282,
+    "A1_A3": 1050.0438391875186,
+    "A4": 69.04008491859946,
+    "A5": 22.913752336701826,
+    "intensity_kgCO2e_m2": 335.88166954200585,
+    "intensity_excl_pv_battery": 295.13003555507777,
+    "baseline_tCO2e": 2040.0,
+    "reduction_vs_baseline": 0.4401972174299902,
+    "offsets_retired_tCO2e": 1141.99767644282,
+    "offset_share_of_residual": 1.0,
+    "offsets": {
+      "biochar": 342.599302932846,
+      "forest": 799.3983735099739
+    },
+    "biogenic_storage_tCO2_not_counted": 625.8416326530612,
+    "recycled_or_reused_content_share": 0.35257731958762883,
+    "carbon_at_plus20pct_factors": 1370.397211731384,
+    "site_electricity_MWh": 51.0
+  },
+  "localStructuralChecks": [
+    {
+      "check": "twin IDs unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship IDs unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every twin references a bundled model ID",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship endpoints exist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship names declared in model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stock IDs and flow IDs unique across graph",
+      "passed": true,
+      "detail": "9 stocks, 57 flows"
+    },
+    {
+      "check": "map entries have exactly the declared fields",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all numeric values finite doubles, flows/exchanges nonnegative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "displayName labels <= 30 characters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary stockIds reference existing stocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary flowIds reference existing flows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "one boundarySystemDefinition entry per requested system",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "exactly one boundedBy link from the site twin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "containment is a tree (single parent, no cycles)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stocks/flows attached to assets, none on the site container",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every unit matches its system's declared flow/stock unit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger flow values equal graph flow values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger stock values equal graph stock values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every on-site asset balance closes (in - out - stock change = 0)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary balance closes for every system",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "validationScope": "Checks were run locally in Python (JSON structure, IDs, units, ledger agreement, balances). Not run: the official DTDL parser and an actual import into an Azure Digital Twins instance."
+}

@@ -1,0 +1,1329 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "cbs2m-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "0.5 ha (5,000 m2) campus site with one 3-storey, 3,400 m2 GFA building; humid subtropical (Cfa) climate; analysis boundary = site property line during construction",
+        "period": "Construction phase, 18 months from site mobilisation to practical completion (life-cycle modules A1-A5)",
+        "isEnvironment": true,
+        "stockIds": {
+          "cbs2m-s-bldg-materials": true,
+          "cbs2m-s-sitew-materials": true,
+          "cbs2m-s-sitew-soil": true,
+          "cbs2m-s-bldg-soil": true,
+          "cbs2m-s-yard-materials": true,
+          "cbs2m-s-bldg-carbon": true,
+          "cbs2m-s-sitew-carbon": true,
+          "cbs2m-s-bldg-biogenic": true,
+          "cbs2m-s-sitew-biogenic": true
+        },
+        "flowIds": {
+          "cbs2m-f-deliv-concrete": true,
+          "cbs2m-f-inc-bldg-concrete": true,
+          "cbs2m-f-inc-sitew-concrete": true,
+          "cbs2m-f-deliv-aggregate": true,
+          "cbs2m-f-inc-sitew-aggregate": true,
+          "cbs2m-f-deliv-timber": true,
+          "cbs2m-f-inc-bldg-timber": true,
+          "cbs2m-f-inc-sitew-timber": true,
+          "cbs2m-f-deliv-steel": true,
+          "cbs2m-f-inc-bldg-steel": true,
+          "cbs2m-f-inc-sitew-steel": true,
+          "cbs2m-f-deliv-envelope": true,
+          "cbs2m-f-inc-bldg-envelope": true,
+          "cbs2m-f-deliv-fitout": true,
+          "cbs2m-f-inc-bldg-fitout": true,
+          "cbs2m-f-deliv-services": true,
+          "cbs2m-f-inc-bldg-services": true,
+          "cbs2m-f-deliv-pv": true,
+          "cbs2m-f-inc-bldg-pv": true,
+          "cbs2m-f-inc-sitew-pv": true,
+          "cbs2m-f-deliv-waterinfra": true,
+          "cbs2m-f-inc-sitew-waterinfra": true,
+          "cbs2m-f-deliv-reclaimed": true,
+          "cbs2m-f-inc-bldg-reclaimed": true,
+          "cbs2m-f-inc-sitew-reclaimed": true,
+          "cbs2m-f-deliv-packaging": true,
+          "cbs2m-f-waste-recycler": true,
+          "cbs2m-f-waste-landfill": true,
+          "cbs2m-f-waste-reuse-sitew": true,
+          "cbs2m-f-waste-mrf": true,
+          "cbs2m-f-waste-steel": true,
+          "cbs2m-f-waste-products": true,
+          "cbs2m-f-soil": true,
+          "cbs2m-f-c-a13-readymix": true,
+          "cbs2m-f-c-a4-readymix": true,
+          "cbs2m-f-c-a13-recycler": true,
+          "cbs2m-f-c-a4-recycler": true,
+          "cbs2m-f-c-a13-timber": true,
+          "cbs2m-f-c-a4-timber": true,
+          "cbs2m-f-c-a13-steel": true,
+          "cbs2m-f-c-a4-steel": true,
+          "cbs2m-f-c-a13-products": true,
+          "cbs2m-f-c-a4-products": true,
+          "cbs2m-f-c-a13-salvage": true,
+          "cbs2m-f-c-a4-salvage": true,
+          "cbs2m-f-c-bldg": true,
+          "cbs2m-f-c-sitew": true,
+          "cbs2m-f-off-bldg-biochar": true,
+          "cbs2m-f-off-sitew-biochar": true,
+          "cbs2m-f-off-bldg-forest": true,
+          "cbs2m-f-off-sitew-forest": true,
+          "cbs2m-f-bio-deliv": true,
+          "cbs2m-f-bio-bldg": true,
+          "cbs2m-f-bio-sitew": true,
+          "cbs2m-f-bio-mrf": true,
+          "cbs2m-f-bio-landfill": true,
+          "cbs2m-f-site-elec": true
+        },
+        "boundarySystemDefinition": {
+          "materials": {
+            "flowUnit": "t/construction phase",
+            "stockUnit": "t",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2m-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus building site, 0.5 ha",
+        "displayName": "Campus site",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2m-yard",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Construction logistics yard with segregated waste-sorting station (seven streams)",
+        "displayName": "Logistics and sorting yard",
+        "system": "materials",
+        "stock": {
+          "cbs2m-s-yard-materials": {
+            "quantityName": "Materials and waste held in the logistics yard",
+            "displayName": "Yard inventory",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "t"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2m-bldg",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Campus building, 3 storeys, 3,400 m2 GFA: mass-timber frame on low-carbon concrete substructure, demountable connections",
+        "displayName": "Campus building",
+        "system": "materials",
+        "stock": {
+          "cbs2m-s-bldg-materials": {
+            "quantityName": "Materials incorporated in the building",
+            "displayName": "Building material stock",
+            "opening": 0.0,
+            "closing": 2566.0,
+            "unit": "t"
+          },
+          "cbs2m-s-bldg-soil": {
+            "quantityName": "In-situ soil within foundation and cistern excavation",
+            "displayName": "Soil in excavation zone",
+            "opening": 1400.0,
+            "closing": 0.0,
+            "unit": "t"
+          },
+          "cbs2m-s-bldg-carbon": {
+            "quantityName": "Un-offset embodied carbon liability of the building (A1-A5)",
+            "displayName": "Un-offset carbon, building",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "tCO2e"
+          },
+          "cbs2m-s-bldg-biogenic": {
+            "quantityName": "Biogenic carbon dioxide stored in building timber",
+            "displayName": "Carbon stored in timber",
+            "opening": 0.0,
+            "closing": 596.9333333333333,
+            "unit": "tCO2"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2m-sitew",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Site works: permeable paving, PV canopy, cistern, earth berms, raised garden beds and benches",
+        "displayName": "Site works and landscape",
+        "system": "materials",
+        "stock": {
+          "cbs2m-s-sitew-materials": {
+            "quantityName": "Materials incorporated in site works, incl. reused timber offcuts",
+            "displayName": "Site-works material stock",
+            "opening": 0.0,
+            "closing": 1123.9183673469388,
+            "unit": "t"
+          },
+          "cbs2m-s-sitew-soil": {
+            "quantityName": "Excavated soil reused in berms and garden beds",
+            "displayName": "Reused excavated soil",
+            "opening": 0.0,
+            "closing": 1400.0,
+            "unit": "t"
+          },
+          "cbs2m-s-sitew-carbon": {
+            "quantityName": "Un-offset embodied carbon liability of site works (A1-A5)",
+            "displayName": "Un-offset carbon, site works",
+            "opening": 0.0,
+            "closing": 0.0,
+            "unit": "tCO2e"
+          },
+          "cbs2m-s-sitew-biogenic": {
+            "quantityName": "Biogenic carbon dioxide stored in canopy timber and reused offcuts",
+            "displayName": "Carbon stored, site timber",
+            "opening": 0.0,
+            "closing": 28.908299319727874,
+            "unit": "tCO2"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2m-readymix",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Regional ready-mix plant supplying low-carbon concrete",
+        "displayName": "Low-carbon concrete plant",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2m-recycler",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Regional construction-and-demolition recycling yard (supplies recycled aggregate, takes back inert waste)",
+        "displayName": "C&D recycling yard",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2m-timber",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Mass-timber fabrication plant using certified forest timber",
+        "displayName": "Mass-timber plant",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2m-steel",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Electric-arc-furnace steel mill and fabricator (supplies recycled steel, takes back scrap)",
+        "displayName": "Recycled-steel mill",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2m-products",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Building-product manufacturers and distributors with take-back schemes (envelope, fit-out, services, PV)",
+        "displayName": "Product manufacturers",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2m-salvage",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Regional salvage and reuse depot",
+        "displayName": "Salvage depot",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2m-mrf",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Regional materials recovery facility (wood to board mill, cardboard, plastics, plasterboard)",
+        "displayName": "Materials recovery facility",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2m-landfill",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Regional landfill",
+        "displayName": "Landfill",
+        "system": "materials"
+      },
+      {
+        "$dtId": "cbs2m-biochar",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Biochar carbon-removal plant issuing durable removal credits",
+        "displayName": "Biochar removal plant",
+        "system": "embodied-carbon"
+      },
+      {
+        "$dtId": "cbs2m-forest",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Regional reforestation project issuing verified removal credits",
+        "displayName": "Reforestation project",
+        "system": "embodied-carbon"
+      },
+      {
+        "$dtId": "cbs2m-grid",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Utility distribution grid supplying the all-electric construction site",
+        "displayName": "Utility grid",
+        "system": "energy"
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "cbs2m-r-boundedby-site",
+        "$sourceId": "cbs2m-site",
+        "$targetId": "cbs2m-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "cbs2m-r-contains-yard",
+        "$sourceId": "cbs2m-site",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2m-r-contains-bldg",
+        "$sourceId": "cbs2m-site",
+        "$targetId": "cbs2m-bldg",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2m-r-contains-sitew",
+        "$sourceId": "cbs2m-site",
+        "$targetId": "cbs2m-sitew",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-readymix-yard-materials",
+        "$sourceId": "cbs2m-readymix",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Low-carbon concrete plant to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-deliv-concrete": {
+            "quantityName": "Delivered: Low-carbon concrete (50 % cement replacement)",
+            "displayName": "Delivered concrete",
+            "value": 1804.1237113402062,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-bldg-materials",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Campus building (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-inc-bldg-concrete": {
+            "quantityName": "Incorporated in building: Low-carbon concrete (50 % cement replacement)",
+            "displayName": "Installed concrete",
+            "value": 1650.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-bldg-timber": {
+            "quantityName": "Incorporated in building: Mass timber (CLT floors, glulam frame, canopy)",
+            "displayName": "Installed timber",
+            "value": 370.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-bldg-steel": {
+            "quantityName": "Incorporated in building: Steel (recycled rebar, connectors, sections)",
+            "displayName": "Installed steel",
+            "value": 90.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-bldg-envelope": {
+            "quantityName": "Incorporated in building: Envelope (timber-frame walls, wood-fibre insulation, cladding, glazing)",
+            "displayName": "Installed envelope",
+            "value": 190.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-bldg-fitout": {
+            "quantityName": "Incorporated in building: Interior fit-out (partitions, finishes, ceilings, joinery)",
+            "displayName": "Installed fitout",
+            "value": 150.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-bldg-services": {
+            "quantityName": "Incorporated in building: Building services (heat pumps, ducts, pipes, cables)",
+            "displayName": "Installed services",
+            "value": 60.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-bldg-pv": {
+            "quantityName": "Incorporated in building: PV arrays, mounting and battery (220 kWp, 200 kWh)",
+            "displayName": "Installed pv",
+            "value": 16.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-bldg-reclaimed": {
+            "quantityName": "Incorporated in building: Reclaimed components (brick paving, doors, raised floor, joinery)",
+            "displayName": "Installed reclaimed",
+            "value": 40.0,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-sitew-materials",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-sitew",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Site works and landscape (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-inc-sitew-concrete": {
+            "quantityName": "Incorporated in site works: Low-carbon concrete (50 % cement replacement)",
+            "displayName": "Installed concrete (site)",
+            "value": 100.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-sitew-aggregate": {
+            "quantityName": "Incorporated in site works: Recycled crushed aggregate (sub-base, paving base)",
+            "displayName": "Installed aggregate (site)",
+            "value": 850.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-sitew-timber": {
+            "quantityName": "Incorporated in site works: Mass timber (CLT floors, glulam frame, canopy)",
+            "displayName": "Installed timber (site)",
+            "value": 14.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-sitew-steel": {
+            "quantityName": "Incorporated in site works: Steel (recycled rebar, connectors, sections)",
+            "displayName": "Installed steel (site)",
+            "value": 5.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-sitew-pv": {
+            "quantityName": "Incorporated in site works: PV arrays, mounting and battery (220 kWp, 200 kWh)",
+            "displayName": "Installed pv (site)",
+            "value": 6.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-sitew-waterinfra": {
+            "quantityName": "Incorporated in site works: Water infrastructure (precast cistern, tanks, pipework)",
+            "displayName": "Installed waterinfra (site)",
+            "value": 75.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-inc-sitew-reclaimed": {
+            "quantityName": "Incorporated in site works: Reclaimed components (brick paving, doors, raised floor, joinery)",
+            "displayName": "Installed reclaimed (site)",
+            "value": 70.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-waste-reuse-sitew": {
+            "quantityName": "Timber offcuts reused on site for raised beds and benches",
+            "displayName": "Offcuts reused on site",
+            "value": 3.9183673469387656,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-recycler-yard-materials",
+        "$sourceId": "cbs2m-recycler",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "C&D recycling yard to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-deliv-aggregate": {
+            "quantityName": "Delivered: Recycled crushed aggregate (sub-base, paving base)",
+            "displayName": "Delivered aggregate",
+            "value": 867.3469387755102,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-timber-yard-materials",
+        "$sourceId": "cbs2m-timber",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Mass-timber plant to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-deliv-timber": {
+            "quantityName": "Delivered: Mass timber (CLT floors, glulam frame, canopy)",
+            "displayName": "Delivered timber",
+            "value": 391.83673469387753,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-steel-yard-materials",
+        "$sourceId": "cbs2m-steel",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Recycled-steel mill to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-deliv-steel": {
+            "quantityName": "Delivered: Steel (recycled rebar, connectors, sections)",
+            "displayName": "Delivered steel",
+            "value": 96.93877551020408,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-products-yard-materials",
+        "$sourceId": "cbs2m-products",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Product manufacturers to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-deliv-envelope": {
+            "quantityName": "Delivered: Envelope (timber-frame walls, wood-fibre insulation, cladding, glazing)",
+            "displayName": "Delivered envelope",
+            "value": 200.0,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-deliv-fitout": {
+            "quantityName": "Delivered: Interior fit-out (partitions, finishes, ceilings, joinery)",
+            "displayName": "Delivered fitout",
+            "value": 163.04347826086956,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-deliv-services": {
+            "quantityName": "Delivered: Building services (heat pumps, ducts, pipes, cables)",
+            "displayName": "Delivered services",
+            "value": 61.855670103092784,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-deliv-pv": {
+            "quantityName": "Delivered: PV arrays, mounting and battery (220 kWp, 200 kWh)",
+            "displayName": "Delivered pv",
+            "value": 22.22222222222222,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-deliv-waterinfra": {
+            "quantityName": "Delivered: Water infrastructure (precast cistern, tanks, pipework)",
+            "displayName": "Delivered waterinfra",
+            "value": 76.53061224489797,
+            "unit": "t/construction phase"
+          },
+          "cbs2m-f-deliv-packaging": {
+            "quantityName": "Delivered packaging (pallets, crates, film, cardboard)",
+            "displayName": "Delivered packaging",
+            "value": 12.0,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-salvage-yard-materials",
+        "$sourceId": "cbs2m-salvage",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Salvage depot to Logistics and sorting yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-deliv-reclaimed": {
+            "quantityName": "Delivered: Reclaimed components (brick paving, doors, raised floor, joinery)",
+            "displayName": "Delivered reclaimed",
+            "value": 115.78947368421053,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-recycler-materials",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-recycler",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to C&D recycling yard (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-waste-recycler": {
+            "quantityName": "Sorted construction waste to C&D recycling yard",
+            "displayName": "Waste to recycler",
+            "value": 76.43501611170794,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-landfill-materials",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Landfill (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-waste-landfill": {
+            "quantityName": "Sorted construction waste to landfill",
+            "displayName": "Waste to landfill",
+            "value": 6.098341069424539,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-mrf-materials",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-mrf",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Materials recovery facility (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-waste-mrf": {
+            "quantityName": "Sorted construction waste to materials recovery facility",
+            "displayName": "Waste to mrf",
+            "value": 14.85418637199388,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-steel-materials",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-steel",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Recycled-steel mill (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-waste-steel": {
+            "quantityName": "Sorted construction waste to steel mill",
+            "displayName": "Waste to steel",
+            "value": 3.23774458236903,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-products-materials",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-products",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Product manufacturers (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-waste-products": {
+            "quantityName": "Sorted construction waste to manufacturer take-back",
+            "displayName": "Waste to products",
+            "value": 21.143961352657,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-bldg-sitew-materials",
+        "$sourceId": "cbs2m-bldg",
+        "$targetId": "cbs2m-sitew",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building to Site works and landscape (materials)",
+        "system": "materials",
+        "flow": {
+          "cbs2m-f-soil": {
+            "quantityName": "Excavated soil moved to berms and garden beds",
+            "displayName": "Excavated soil reused",
+            "value": 1400.0,
+            "unit": "t/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-readymix-yard-embodied-carbon",
+        "$sourceId": "cbs2m-readymix",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Low-carbon concrete plant to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-c-a13-readymix": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 135.30927835051546,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2m-f-c-a4-readymix": {
+            "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+            "displayName": "Transport carbon",
+            "value": 5.953608247422681,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-recycler-yard-embodied-carbon",
+        "$sourceId": "cbs2m-recycler",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "C&D recycling yard to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-c-a13-recycler": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 4.336734693877552,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2m-f-c-a4-recycler": {
+            "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+            "displayName": "Transport carbon",
+            "value": 2.862244897959184,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-timber-yard-embodied-carbon",
+        "$sourceId": "cbs2m-timber",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Mass-timber plant to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-c-a13-timber": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 97.95918367346938,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2m-f-c-a4-timber": {
+            "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+            "displayName": "Transport carbon",
+            "value": 25.861224489795916,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-steel-yard-embodied-carbon",
+        "$sourceId": "cbs2m-steel",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Recycled-steel mill to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-c-a13-steel": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 84.33673469387755,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2m-f-c-a4-steel": {
+            "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+            "displayName": "Transport carbon",
+            "value": 4.26530612244898,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-products-yard-embodied-carbon",
+        "$sourceId": "cbs2m-products",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Product manufacturers to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-c-a13-products": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 725.7861183020946,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2m-f-c-a4-products": {
+            "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+            "displayName": "Transport carbon",
+            "value": 29.460859055709545,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-salvage-yard-embodied-carbon",
+        "$sourceId": "cbs2m-salvage",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Salvage depot to Logistics and sorting yard (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-c-a13-salvage": {
+            "quantityName": "Product-stage emissions attributed to delivered materials (A1-A3)",
+            "displayName": "Product-stage carbon",
+            "value": 2.3157894736842106,
+            "unit": "tCO2e/construction phase"
+          },
+          "cbs2m-f-c-a4-salvage": {
+            "quantityName": "Transport-to-site emissions attributed to delivered materials (A4)",
+            "displayName": "Transport carbon",
+            "value": 0.636842105263158,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-bldg-embodied-carbon",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Campus building (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-c-bldg": {
+            "quantityName": "Embodied carbon attributed to the building (A1-A5)",
+            "displayName": "Carbon attributed, building",
+            "value": 1052.73451928096,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-sitew-embodied-carbon",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-sitew",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Site works and landscape (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-c-sitew": {
+            "quantityName": "Embodied carbon attributed to site works (A1-A5)",
+            "displayName": "Carbon attributed, site works",
+            "value": 89.26315716185991,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-bldg-biochar-embodied-carbon",
+        "$sourceId": "cbs2m-bldg",
+        "$targetId": "cbs2m-biochar",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building to Biochar removal plant (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-off-bldg-biochar": {
+            "quantityName": "Building carbon liability neutralised by retired removal credits (biochar)",
+            "displayName": "Offset, building",
+            "value": 315.820355784288,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-sitew-biochar-embodied-carbon",
+        "$sourceId": "cbs2m-sitew",
+        "$targetId": "cbs2m-biochar",
+        "$relationshipName": "flowsTo",
+        "name": "Site works and landscape to Biochar removal plant (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-off-sitew-biochar": {
+            "quantityName": "Site-works carbon liability neutralised by retired removal credits (biochar)",
+            "displayName": "Offset, site works",
+            "value": 26.77894714855797,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-bldg-forest-embodied-carbon",
+        "$sourceId": "cbs2m-bldg",
+        "$targetId": "cbs2m-forest",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building to Reforestation project (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-off-bldg-forest": {
+            "quantityName": "Building carbon liability neutralised by retired removal credits (forest)",
+            "displayName": "Offset, building",
+            "value": 736.914163496672,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-sitew-forest-embodied-carbon",
+        "$sourceId": "cbs2m-sitew",
+        "$targetId": "cbs2m-forest",
+        "$relationshipName": "flowsTo",
+        "name": "Site works and landscape to Reforestation project (embodied-carbon)",
+        "system": "embodied-carbon",
+        "flow": {
+          "cbs2m-f-off-sitew-forest": {
+            "quantityName": "Site-works carbon liability neutralised by retired removal credits (forest)",
+            "displayName": "Offset, site works",
+            "value": 62.48421001330193,
+            "unit": "tCO2e/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-timber-yard-biogenic-carbon",
+        "$sourceId": "cbs2m-timber",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Mass-timber plant to Logistics and sorting yard (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2m-f-bio-deliv": {
+            "quantityName": "Biogenic carbon dioxide stored in delivered timber",
+            "displayName": "Stored carbon delivered",
+            "value": 632.1632653061224,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-bldg-biogenic-carbon",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Campus building (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2m-f-bio-bldg": {
+            "quantityName": "Biogenic carbon dioxide stored in building timber",
+            "displayName": "Stored carbon to building",
+            "value": 596.9333333333333,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-sitew-biogenic-carbon",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-sitew",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Site works and landscape (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2m-f-bio-sitew": {
+            "quantityName": "Biogenic carbon dioxide stored in canopy timber and reused offcuts",
+            "displayName": "Stored carbon to site works",
+            "value": 28.908299319727874,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-mrf-biogenic-carbon",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-mrf",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Materials recovery facility (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2m-f-bio-mrf": {
+            "quantityName": "Biogenic carbon dioxide in offcuts sent to board mill",
+            "displayName": "Stored carbon to recovery",
+            "value": 5.6894693877550875,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-yard-landfill-biogenic-carbon",
+        "$sourceId": "cbs2m-yard",
+        "$targetId": "cbs2m-landfill",
+        "$relationshipName": "flowsTo",
+        "name": "Logistics and sorting yard to Landfill (biogenic-carbon)",
+        "system": "biogenic-carbon",
+        "flow": {
+          "cbs2m-f-bio-landfill": {
+            "quantityName": "Biogenic carbon dioxide in offcuts sent to landfill",
+            "displayName": "Stored carbon to landfill",
+            "value": 0.6321632653061209,
+            "unit": "tCO2/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-r-flow-grid-yard-energy",
+        "$sourceId": "cbs2m-grid",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "flowsTo",
+        "name": "Utility grid to Logistics and sorting yard (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2m-f-site-elec": {
+            "quantityName": "Electricity for the all-electric construction site (cranes, tools, cabins)",
+            "displayName": "Site electricity",
+            "value": 51.0,
+            "unit": "MWh/construction phase"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2m-x-c-a5",
+        "$sourceId": "cbs2m-boundary",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "embodied-carbon",
+        "quantityName": "Construction-process emissions attributed to the project (A5: site electricity and waste handling)",
+        "displayName": "Construction-process carbon",
+        "value": 22.913752336701826,
+        "unit": "tCO2e/construction phase"
+      },
+      {
+        "$relationshipId": "cbs2m-x-site-heat",
+        "$sourceId": "cbs2m-boundary",
+        "$targetId": "cbs2m-yard",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Heat dissipated by site plant and cabins",
+        "displayName": "Site plant heat",
+        "value": 51.0,
+        "unit": "MWh/construction phase"
+      }
+    ]
+  }
+}
