@@ -1,0 +1,998 @@
+{
+  "design": "Campus building site (run 2) - water system",
+  "idPrefix": "cbs2w",
+  "boundary": "cbs2w-boundary",
+  "spaceExtent": "0.5 ha (5,000 m2) campus site with one 3-storey, 3,400 m2 GFA building; humid subtropical (Cfa) climate; analysis boundary = site property line, ground surface to root zone",
+  "period": "One typical operating year (mean rainfall 1,200 mm), 365 days",
+  "requestedSystems": {
+    "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "systemUnits": {
+    "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 1.0
+    }
+  },
+  "twins": [
+    {
+      "id": "cbs2w-site",
+      "role": "process",
+      "name": "Campus building site, 0.5 ha",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": "Site container twin; linked to the boundary with boundedBy. Carries no stocks or flows."
+    },
+    {
+      "id": "cbs2w-bldg",
+      "role": "output",
+      "name": "Campus building, 3,400 m2 GFA: taps, showers, pantry, WCs and urinals for 350 occupants",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-roof",
+      "role": "input",
+      "name": "Building roof rainwater catchment, 1,150 m2, with gutters, leaf screens and first-flush diverters",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-cistern",
+      "role": "process",
+      "name": "Buried rainwater cistern, 150 m3, under the entrance plaza",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-ptp",
+      "role": "process",
+      "name": "Potable treatment plant: 5 micron and carbon filtration, ultrafiltration, UV, chlorine residual dosing",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-coils",
+      "role": "input",
+      "name": "Cooling-coil condensate collection on the dedicated outdoor-air units",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-wwt",
+      "role": "process",
+      "name": "Wastewater reclamation plant: membrane bioreactor, UV, and 60 m2 planted polishing wetland",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-rtank",
+      "role": "process",
+      "name": "Reclaimed-water tank, 20 m3, with booster set and purple-pipe network",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-land",
+      "role": "output",
+      "name": "Planted landscape and permeable paving, 3,150 m2, with 900 m2 drip-irrigated planting",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-canopy",
+      "role": "input",
+      "name": "Parking and bike-court PV canopy used as rain catchment, 400 m2",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-rg",
+      "role": "output",
+      "name": "Rain gardens and infiltration basin, 300 m2, with overflow weir",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-ftank",
+      "role": "process",
+      "name": "Fire-water tank, 90 m3, feeding sprinklers and hydrants",
+      "system": "water",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-msb",
+      "role": "input",
+      "name": "Main switchboard of the site energy system (PV, battery, grid)",
+      "system": "energy",
+      "boundaryStatus": "on-site (inside boundary)",
+      "note": "Supporting asset of the energy system; supplies pumps and treatment."
+    },
+    {
+      "id": "cbs2w-main",
+      "role": "input",
+      "name": "Municipal water main (fire service connection only)",
+      "system": "water",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-storm",
+      "role": "output",
+      "name": "Municipal storm sewer receiving rain-garden overflow in large storms",
+      "system": "water",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    },
+    {
+      "id": "cbs2w-biosolids",
+      "role": "output",
+      "name": "Regional biosolids composting facility receiving hauled membrane-bioreactor sludge",
+      "system": "water",
+      "boundaryStatus": "off-site (outside boundary)",
+      "note": ""
+    }
+  ],
+  "stocks": [
+    {
+      "id": "cbs2w-s-cistern-water",
+      "asset": "cbs2w-cistern",
+      "system": "water",
+      "quantityName": "Rainwater held in cistern",
+      "opening": 129.6200982163454,
+      "closing": 129.6200982163454,
+      "unit": "m3",
+      "capacity": "150 m3",
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Daily simulation of the typical year after one spin-up year."
+    },
+    {
+      "id": "cbs2w-s-rtank-water",
+      "asset": "cbs2w-rtank",
+      "system": "water",
+      "quantityName": "Reclaimed water held in tank",
+      "opening": 10.0,
+      "closing": 10.0,
+      "unit": "m3",
+      "capacity": "20 m3",
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Assumed half full at start and end of year."
+    },
+    {
+      "id": "cbs2w-s-ftank-water",
+      "asset": "cbs2w-ftank",
+      "system": "water",
+      "quantityName": "Fire-water reserve",
+      "opening": 90.0,
+      "closing": 90.0,
+      "unit": "m3",
+      "capacity": "90 m3",
+      "timing": "opening = start of period, closing = end of period",
+      "basis": "Kept full; first fill is before the period. 60 min at 1,500 L/min (assumption, to be confirmed with fire authority)."
+    }
+  ],
+  "flows": [
+    {
+      "id": "cbs2w-f-roof-cistern",
+      "source": "cbs2w-roof",
+      "target": "cbs2w-cistern",
+      "system": "water",
+      "quantityName": "Roof runoff delivered to cistern",
+      "value": 1153.68,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "daily simulation (synthetic rainfall)",
+      "basis": "roof runoff less first flush; the part arriving when the cistern is full leaves as overflow",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-roof-firstflush",
+      "source": "cbs2w-roof",
+      "target": "cbs2w-rg",
+      "system": "water",
+      "quantityName": "First-flush roof runoff diverted to rain gardens",
+      "value": 60.720000000000006,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "5 % of roof runoff",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-cistern-overflow",
+      "source": "cbs2w-cistern",
+      "target": "cbs2w-rg",
+      "system": "water",
+      "quantityName": "Cistern overflow to rain gardens",
+      "value": 459.9299999999994,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "daily simulation (synthetic rainfall)",
+      "basis": "runoff arriving when cistern is full",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-cistern-ptp",
+      "source": "cbs2w-cistern",
+      "target": "cbs2w-ptp",
+      "system": "water",
+      "quantityName": "Raw rainwater drawn to potable treatment",
+      "value": 693.7499999999999,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "daily simulation (synthetic rainfall)",
+      "basis": "potable demand / (1 - 4 % backwash)",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-potable",
+      "source": "cbs2w-ptp",
+      "target": "cbs2w-bldg",
+      "system": "water",
+      "quantityName": "Potable water to building fixtures and cleaning",
+      "value": 666.0,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "8 L/person/day x 350 x 220 d + 50 m3 cleaning",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-backwash",
+      "source": "cbs2w-ptp",
+      "target": "cbs2w-wwt",
+      "system": "water",
+      "quantityName": "Filter backwash to wastewater reclamation",
+      "value": 27.749999999999996,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "4 % of raw water",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-flush",
+      "source": "cbs2w-rtank",
+      "target": "cbs2w-bldg",
+      "system": "water",
+      "quantityName": "Reclaimed water for WC and urinal flushing",
+      "value": 847.0,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "11 L/person/day x 350 x 220 d",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-wastewater",
+      "source": "cbs2w-bldg",
+      "target": "cbs2w-wwt",
+      "system": "water",
+      "quantityName": "Greywater and blackwater from building",
+      "value": 1446.4,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "calculated",
+      "basis": "potable - consumed + flushing",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-reclaimed",
+      "source": "cbs2w-wwt",
+      "target": "cbs2w-rtank",
+      "system": "water",
+      "quantityName": "Reclaimed water (unrestricted non-potable reuse quality)",
+      "value": 1326.7350000000001,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "90 % recovery",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-sludge",
+      "source": "cbs2w-wwt",
+      "target": "cbs2w-biosolids",
+      "system": "water",
+      "quantityName": "Waste sludge hauled off site",
+      "value": 29.483000000000004,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "2 % of plant inflow",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2w-f-condensate",
+      "source": "cbs2w-coils",
+      "target": "cbs2w-rtank",
+      "system": "water",
+      "quantityName": "Condensate to reclaimed-water tank",
+      "value": 79.34175727299443,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "calculated",
+      "basis": "all condensate collected",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-irrigation",
+      "source": "cbs2w-rtank",
+      "target": "cbs2w-land",
+      "system": "water",
+      "quantityName": "Reclaimed water for subsurface drip irrigation",
+      "value": 80.0,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "calculated",
+      "basis": "monthly deficit (0.5 x ET0 - 0.6 x rain) / 0.9 on 900 m2 + 60 m3 dry-spell allowance",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-reclaimed-surplus",
+      "source": "cbs2w-rtank",
+      "target": "cbs2w-rg",
+      "system": "water",
+      "quantityName": "Surplus reclaimed water released to rain gardens for infiltration",
+      "value": 479.07675727299466,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "calculated",
+      "basis": "tank balance",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-land-runoff",
+      "source": "cbs2w-land",
+      "target": "cbs2w-rg",
+      "system": "water",
+      "quantityName": "Surface runoff from landscape and paving to rain gardens",
+      "value": 567.0,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "15 % of rain",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-canopy-runoff",
+      "source": "cbs2w-canopy",
+      "target": "cbs2w-rg",
+      "system": "water",
+      "quantityName": "Canopy runoff to rain gardens",
+      "value": 432.0,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "runoff coefficient 0.90",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-storm-overflow",
+      "source": "cbs2w-rg",
+      "target": "cbs2w-storm",
+      "system": "water",
+      "quantityName": "Rain-garden overflow to municipal storm sewer",
+      "value": 141.88360543637964,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "6 % of rain-garden inflow, in large storms",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2w-f-fire-makeup",
+      "source": "cbs2w-main",
+      "target": "cbs2w-ftank",
+      "system": "water",
+      "quantityName": "Municipal water for fire-system testing and top-up",
+      "value": 6.0,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "quarterly flow tests",
+      "crossesBoundary": true
+    },
+    {
+      "id": "cbs2w-f-fire-test",
+      "source": "cbs2w-ftank",
+      "target": "cbs2w-rg",
+      "system": "water",
+      "quantityName": "Fire-system test discharge to rain gardens",
+      "value": 6.0,
+      "unit": "m3/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "= top-up",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-elec-ptp",
+      "source": "cbs2w-msb",
+      "target": "cbs2w-ptp",
+      "system": "energy",
+      "quantityName": "Electricity to potable treatment and pumping",
+      "value": 0.5549999999999999,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "0.8 kWh/m3",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-elec-wwt",
+      "source": "cbs2w-msb",
+      "target": "cbs2w-wwt",
+      "system": "energy",
+      "quantityName": "Electricity to membrane bioreactor and UV",
+      "value": 2.6534700000000004,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "1.8 kWh/m3",
+      "crossesBoundary": false
+    },
+    {
+      "id": "cbs2w-f-elec-reuse",
+      "source": "cbs2w-msb",
+      "target": "cbs2w-rtank",
+      "system": "energy",
+      "quantityName": "Electricity to reclaimed-water booster pumps",
+      "value": 0.3708,
+      "unit": "MWh/year",
+      "timing": "total over period: One typical operating year (mean rainfall 1,200 mm), 365 days",
+      "evidenceClass": "assumption",
+      "basis": "0.4 kWh/m3",
+      "crossesBoundary": false
+    }
+  ],
+  "boundaryExchanges": [
+    {
+      "id": "cbs2w-x-rain-roof",
+      "asset": "cbs2w-roof",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain falling on building roof",
+      "value": 1380.0,
+      "unit": "m3/year",
+      "evidenceClass": "calculated",
+      "basis": "1,200 mm x 1,150 m2"
+    },
+    {
+      "id": "cbs2w-x-roof-evap",
+      "asset": "cbs2w-roof",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Roof wetting and evaporation loss",
+      "value": 165.6,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "12 % of roof rain (runoff coefficient 0.88)"
+    },
+    {
+      "id": "cbs2w-x-consumed",
+      "asset": "cbs2w-bldg",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Water drunk, evaporated or carried out of building",
+      "value": 66.60000000000001,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "10 % of potable supply"
+    },
+    {
+      "id": "cbs2w-x-wetland-et",
+      "asset": "cbs2w-wwt",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Evapotranspiration from polishing wetland",
+      "value": 117.93199999999996,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "8 % of plant inflow"
+    },
+    {
+      "id": "cbs2w-x-vapour",
+      "asset": "cbs2w-coils",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Water vapour condensed from outdoor air on cooling coils",
+      "value": 79.34175727299443,
+      "unit": "m3/year",
+      "evidenceClass": "calculated",
+      "basis": "180 MWh cooling x 30 % latent / 0.6806 kWh/kg"
+    },
+    {
+      "id": "cbs2w-x-rain-land",
+      "asset": "cbs2w-land",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain falling on landscape and permeable paving",
+      "value": 3780.0,
+      "unit": "m3/year",
+      "evidenceClass": "calculated",
+      "basis": "1,200 mm x 3,150 m2"
+    },
+    {
+      "id": "cbs2w-x-land-et",
+      "asset": "cbs2w-land",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Evapotranspiration from landscape and paving",
+      "value": 1781.0,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "45 % of rain + all irrigation"
+    },
+    {
+      "id": "cbs2w-x-land-infil",
+      "asset": "cbs2w-land",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Infiltration below root zone under landscape and paving",
+      "value": 1512.0,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "40 % of rain"
+    },
+    {
+      "id": "cbs2w-x-rain-canopy",
+      "asset": "cbs2w-canopy",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain falling on PV canopy",
+      "value": 480.0,
+      "unit": "m3/year",
+      "evidenceClass": "calculated",
+      "basis": "1,200 mm x 400 m2"
+    },
+    {
+      "id": "cbs2w-x-canopy-evap",
+      "asset": "cbs2w-canopy",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Canopy wetting and evaporation loss",
+      "value": 48.0,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "10 % of canopy rain"
+    },
+    {
+      "id": "cbs2w-x-rain-rg",
+      "asset": "cbs2w-rg",
+      "direction": "inflow",
+      "system": "water",
+      "quantityName": "Rain falling on rain gardens",
+      "value": 360.0,
+      "unit": "m3/year",
+      "evidenceClass": "calculated",
+      "basis": "1,200 mm x 300 m2"
+    },
+    {
+      "id": "cbs2w-x-rg-infil",
+      "asset": "cbs2w-rg",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Infiltration from rain gardens to groundwater",
+      "value": 2080.959546400235,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "88 % of rain-garden inflow"
+    },
+    {
+      "id": "cbs2w-x-rg-et",
+      "asset": "cbs2w-rg",
+      "direction": "outflow",
+      "system": "water",
+      "quantityName": "Evapotranspiration from rain gardens",
+      "value": 141.88360543637964,
+      "unit": "m3/year",
+      "evidenceClass": "assumption",
+      "basis": "6 % of rain-garden inflow"
+    },
+    {
+      "id": "cbs2w-x-elec-alloc",
+      "asset": "cbs2w-msb",
+      "direction": "inflow",
+      "system": "energy",
+      "quantityName": "Electricity allocated from site energy system to water plant",
+      "value": 3.5792700000000006,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "sum of the three plant loads; source is the PV-battery-grid system of the energy design"
+    },
+    {
+      "id": "cbs2w-x-heat-ptp",
+      "asset": "cbs2w-ptp",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Heat dissipated by potable plant",
+      "value": 0.5549999999999999,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "= electricity"
+    },
+    {
+      "id": "cbs2w-x-heat-wwt",
+      "asset": "cbs2w-wwt",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Heat dissipated by reclamation plant",
+      "value": 2.6534700000000004,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "= electricity"
+    },
+    {
+      "id": "cbs2w-x-heat-reuse",
+      "asset": "cbs2w-rtank",
+      "direction": "outflow",
+      "system": "energy",
+      "quantityName": "Heat dissipated by booster pumps",
+      "value": 0.3708,
+      "unit": "MWh/year",
+      "evidenceClass": "calculated",
+      "basis": "= electricity"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "cbs2w-u-soil-moisture",
+      "asset": "cbs2w-land",
+      "direction": "stock",
+      "system": "water",
+      "quantity": "Soil moisture held in root zone (opening and closing level)",
+      "unit": "m3",
+      "reason": "No soil-water model was run; annual change assumed zero and the stock is left out of the graph.",
+      "affectedCheck": "Landscape balance closes on assumed ET, infiltration and runoff fractions"
+    },
+    {
+      "id": "cbs2w-u-fire-event",
+      "asset": "cbs2w-ftank",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Municipal water used in an actual fire",
+      "unit": "m3/year",
+      "reason": "Event-dependent; zero in a typical year. A fire would draw the 90 m3 reserve and then the main.",
+      "affectedCheck": "none in typical year"
+    },
+    {
+      "id": "cbs2w-u-occupant-liquids",
+      "asset": "cbs2w-bldg",
+      "direction": "inflow",
+      "system": "water",
+      "quantity": "Water brought in as drinks and food and added to wastewater by occupants",
+      "unit": "m3/year",
+      "reason": "Small relative to fixture flows and not estimated.",
+      "affectedCheck": "Building fixture balance (under 2 % effect expected)"
+    }
+  ],
+  "schemaLimitations": [
+    "Stock records carry no capacity field; cistern, tank and fire-reserve capacities are in ledger.json.",
+    "The electricity dependency uses the supporting system name 'energy' (MWh/year), declared under systemUnits in ledger.json rather than in boundarySystemDefinition."
+  ],
+  "assetBalances": [
+    {
+      "twin": "cbs2w-bldg",
+      "name": "Campus building fixtures",
+      "system": "water",
+      "inflow": 1513.0,
+      "outflow": 1513.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-roof",
+      "name": "Roof rain catchment",
+      "system": "water",
+      "inflow": 1380.0,
+      "outflow": 1380.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-cistern",
+      "name": "Rainwater cistern",
+      "system": "water",
+      "inflow": 1153.68,
+      "outflow": 1153.68,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-ptp",
+      "name": "Potable treatment plant",
+      "system": "energy",
+      "inflow": 0.555,
+      "outflow": 0.555,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-ptp",
+      "name": "Potable treatment plant",
+      "system": "water",
+      "inflow": 693.75,
+      "outflow": 693.75,
+      "stockChange": 0.0,
+      "residual": -0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-coils",
+      "name": "Cooling-coil condensate",
+      "system": "water",
+      "inflow": 79.3418,
+      "outflow": 79.3418,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-wwt",
+      "name": "Wastewater reclamation plant",
+      "system": "energy",
+      "inflow": 2.6535,
+      "outflow": 2.6535,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-wwt",
+      "name": "Wastewater reclamation plant",
+      "system": "water",
+      "inflow": 1474.15,
+      "outflow": 1474.15,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-rtank",
+      "name": "Reclaimed-water tank",
+      "system": "energy",
+      "inflow": 0.3708,
+      "outflow": 0.3708,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-rtank",
+      "name": "Reclaimed-water tank",
+      "system": "water",
+      "inflow": 1406.0768,
+      "outflow": 1406.0768,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-land",
+      "name": "Landscape and paving",
+      "system": "water",
+      "inflow": 3860.0,
+      "outflow": 3860.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-canopy",
+      "name": "Canopy rain catchment",
+      "system": "water",
+      "inflow": 480.0,
+      "outflow": 480.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-rg",
+      "name": "Rain gardens",
+      "system": "water",
+      "inflow": 2364.7268,
+      "outflow": 2364.7268,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-ftank",
+      "name": "Fire-water tank",
+      "system": "water",
+      "inflow": 6.0,
+      "outflow": 6.0,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    },
+    {
+      "twin": "cbs2w-msb",
+      "name": "Main switchboard",
+      "system": "energy",
+      "inflow": 3.5793,
+      "outflow": 3.5793,
+      "stockChange": 0.0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    }
+  ],
+  "boundaryBalances": [
+    {
+      "system": "energy",
+      "inflowAcrossBoundary": 3.5793,
+      "outflowAcrossBoundary": 3.5793,
+      "onSiteStockChange": 0,
+      "residual": 0.0,
+      "unit": "MWh/year",
+      "closes": true
+    },
+    {
+      "system": "water",
+      "inflowAcrossBoundary": 6085.3418,
+      "outflowAcrossBoundary": 6085.3418,
+      "onSiteStockChange": 0.0,
+      "residual": 0.0,
+      "unit": "m3/year",
+      "closes": true
+    }
+  ],
+  "kpis": {
+    "municipal_non_fire_m3": 0.0,
+    "municipal_fire_m3": 6.0,
+    "demand_m3": 1593.0,
+    "potable_m3": 666.0,
+    "flushing_m3": 847.0,
+    "irrigation_m3": 80.0,
+    "share_demand_from_site_sources": 1.0,
+    "typical_year_potable_deficit_m3": 0.0,
+    "ensemble_reliability_occupied_days": 1.0,
+    "ensemble_years_with_deficit": 0,
+    "dry_year_deficit_m3": 0.0,
+    "dry_year_deficit_days": 0,
+    "dry_year_reclaimed_surplus_m3": 333.8754936820453,
+    "no_rain_supply_calendar_days_from_80pct": 53.275675675675664,
+    "site_rain_retained_fraction": 0.97635273242727,
+    "reclaimed_surplus_m3": 479.07675727299466,
+    "electricity_MWh": 3.5792700000000006
+  },
+  "localStructuralChecks": [
+    {
+      "check": "twin IDs unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship IDs unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every twin references a bundled model ID",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship endpoints exist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "relationship names declared in model",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stock IDs and flow IDs unique across graph",
+      "passed": true,
+      "detail": "3 stocks, 21 flows"
+    },
+    {
+      "check": "map entries have exactly the declared fields",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all numeric values finite doubles, flows/exchanges nonnegative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "displayName labels <= 30 characters",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary stockIds reference existing stocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary flowIds reference existing flows",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "one boundarySystemDefinition entry per requested system",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "exactly one boundedBy link from the site twin",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "containment is a tree (single parent, no cycles)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "stocks/flows attached to assets, none on the site container",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every unit matches its system's declared flow/stock unit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger flow values equal graph flow values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger stock values equal graph stock values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "every on-site asset balance closes (in - out - stock change = 0)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary balance closes for every system",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "validationScope": "Checks were run locally in Python (JSON structure, IDs, units, ledger agreement, balances). Not run: the official DTDL parser and an actual import into an Azure Digital Twins instance."
+}

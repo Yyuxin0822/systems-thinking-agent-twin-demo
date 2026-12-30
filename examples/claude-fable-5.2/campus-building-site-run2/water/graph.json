@@ -1,0 +1,1162 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsModels": [
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:Twin;2",
+      "displayName": "Twin",
+      "comment": "Assign globally unique stockId and flowId keys across the graph.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "name",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "displayName",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "system",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stock",
+          "writable": true,
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "record",
+              "schema": "dtmi:com:example:StockRecord;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "spatiallyContains",
+          "target": "dtmi:com:example:Twin;2"
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundedBy",
+          "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+          "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+        },
+        {
+          "@type": "Relationship",
+          "name": "flowsTo",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "name",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "flow",
+              "writable": true,
+              "schema": {
+                "@type": "Map",
+                "mapKey": {
+                  "name": "flowId",
+                  "schema": "string"
+                },
+                "mapValue": {
+                  "name": "record",
+                  "schema": "dtmi:com:example:Quantity;2"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:StockRecord;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "opening",
+              "schema": "double"
+            },
+            {
+              "name": "closing",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        },
+        {
+          "@id": "dtmi:com:example:Quantity;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "quantityName",
+              "schema": "string"
+            },
+            {
+              "name": "displayName",
+              "schema": "string"
+            },
+            {
+              "name": "value",
+              "schema": "double"
+            },
+            {
+              "name": "unit",
+              "schema": "string"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:InputTwin;2",
+      "displayName": "Input Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:ProcessTwin;2",
+      "displayName": "Process Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:OutputTwin;2",
+      "displayName": "Output Twin",
+      "extends": "dtmi:com:example:Twin;2"
+    },
+    {
+      "@context": "dtmi:dtdl:context;2",
+      "@type": "Interface",
+      "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+      "displayName": "Spatiotemporal Boundary",
+      "comment": "Use the boundary's $dtId as boundary_id.",
+      "contents": [
+        {
+          "@type": "Property",
+          "name": "spaceExtent",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "period",
+          "schema": "string",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "isEnvironment",
+          "schema": "boolean",
+          "writable": true
+        },
+        {
+          "@type": "Property",
+          "name": "stockIds",
+          "writable": true,
+          "comment": "Set selected stock IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "stockId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "flowIds",
+          "writable": true,
+          "comment": "Set selected flow IDs to true. Omit all others.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "flowId",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "included",
+              "schema": "boolean"
+            }
+          }
+        },
+        {
+          "@type": "Property",
+          "name": "boundarySystemDefinition",
+          "writable": true,
+          "comment": "One entry per system asked for, with its most common units.",
+          "schema": {
+            "@type": "Map",
+            "mapKey": {
+              "name": "system",
+              "schema": "string"
+            },
+            "mapValue": {
+              "name": "definition",
+              "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+            }
+          }
+        },
+        {
+          "@type": "Relationship",
+          "name": "boundaryExchange",
+          "target": "dtmi:com:example:Twin;2",
+          "comment": "Use $relationshipId as exchange_id within this boundary.",
+          "properties": [
+            {
+              "@type": "Property",
+              "name": "direction",
+              "writable": true,
+              "schema": {
+                "@type": "Enum",
+                "valueSchema": "string",
+                "enumValues": [
+                  {
+                    "name": "inflow",
+                    "enumValue": "inflow"
+                  },
+                  {
+                    "name": "outflow",
+                    "enumValue": "outflow"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Property",
+              "name": "system",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "quantityName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "displayName",
+              "schema": "string",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "value",
+              "schema": "double",
+              "writable": true
+            },
+            {
+              "@type": "Property",
+              "name": "unit",
+              "schema": "string",
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "schemas": [
+        {
+          "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+          "@type": "Object",
+          "fields": [
+            {
+              "name": "flowUnit",
+              "schema": "string"
+            },
+            {
+              "name": "stockUnit",
+              "schema": "string"
+            },
+            {
+              "name": "flowToStockFactor",
+              "schema": "double"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "cbs2w-boundary",
+        "$metadata": {
+          "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+        },
+        "spaceExtent": "0.5 ha (5,000 m2) campus site with one 3-storey, 3,400 m2 GFA building; humid subtropical (Cfa) climate; analysis boundary = site property line, ground surface to root zone",
+        "period": "One typical operating year (mean rainfall 1,200 mm), 365 days",
+        "isEnvironment": true,
+        "stockIds": {
+          "cbs2w-s-cistern-water": true,
+          "cbs2w-s-rtank-water": true,
+          "cbs2w-s-ftank-water": true
+        },
+        "flowIds": {
+          "cbs2w-f-roof-cistern": true,
+          "cbs2w-f-roof-firstflush": true,
+          "cbs2w-f-cistern-overflow": true,
+          "cbs2w-f-cistern-ptp": true,
+          "cbs2w-f-potable": true,
+          "cbs2w-f-backwash": true,
+          "cbs2w-f-flush": true,
+          "cbs2w-f-wastewater": true,
+          "cbs2w-f-reclaimed": true,
+          "cbs2w-f-sludge": true,
+          "cbs2w-f-condensate": true,
+          "cbs2w-f-irrigation": true,
+          "cbs2w-f-reclaimed-surplus": true,
+          "cbs2w-f-land-runoff": true,
+          "cbs2w-f-canopy-runoff": true,
+          "cbs2w-f-storm-overflow": true,
+          "cbs2w-f-fire-makeup": true,
+          "cbs2w-f-fire-test": true,
+          "cbs2w-f-elec-ptp": true,
+          "cbs2w-f-elec-wwt": true,
+          "cbs2w-f-elec-reuse": true
+        },
+        "boundarySystemDefinition": {
+          "water": {
+            "flowUnit": "m3/year",
+            "stockUnit": "m3",
+            "flowToStockFactor": 1.0
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2w-site",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Campus building site, 0.5 ha",
+        "displayName": "Campus site",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-bldg",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Campus building, 3,400 m2 GFA: taps, showers, pantry, WCs and urinals for 350 occupants",
+        "displayName": "Campus building fixtures",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-roof",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Building roof rainwater catchment, 1,150 m2, with gutters, leaf screens and first-flush diverters",
+        "displayName": "Roof rain catchment",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-cistern",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Buried rainwater cistern, 150 m3, under the entrance plaza",
+        "displayName": "Rainwater cistern",
+        "system": "water",
+        "stock": {
+          "cbs2w-s-cistern-water": {
+            "quantityName": "Rainwater held in cistern",
+            "displayName": "Cistern water",
+            "opening": 129.6200982163454,
+            "closing": 129.6200982163454,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2w-ptp",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Potable treatment plant: 5 micron and carbon filtration, ultrafiltration, UV, chlorine residual dosing",
+        "displayName": "Potable treatment plant",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-coils",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Cooling-coil condensate collection on the dedicated outdoor-air units",
+        "displayName": "Cooling-coil condensate",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-wwt",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Wastewater reclamation plant: membrane bioreactor, UV, and 60 m2 planted polishing wetland",
+        "displayName": "Wastewater reclamation plant",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-rtank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Reclaimed-water tank, 20 m3, with booster set and purple-pipe network",
+        "displayName": "Reclaimed-water tank",
+        "system": "water",
+        "stock": {
+          "cbs2w-s-rtank-water": {
+            "quantityName": "Reclaimed water held in tank",
+            "displayName": "Reclaimed water in tank",
+            "opening": 10.0,
+            "closing": 10.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2w-land",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Planted landscape and permeable paving, 3,150 m2, with 900 m2 drip-irrigated planting",
+        "displayName": "Landscape and paving",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-canopy",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Parking and bike-court PV canopy used as rain catchment, 400 m2",
+        "displayName": "Canopy rain catchment",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-rg",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Rain gardens and infiltration basin, 300 m2, with overflow weir",
+        "displayName": "Rain gardens",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-ftank",
+        "$metadata": {
+          "$model": "dtmi:com:example:ProcessTwin;2"
+        },
+        "name": "Fire-water tank, 90 m3, feeding sprinklers and hydrants",
+        "displayName": "Fire-water tank",
+        "system": "water",
+        "stock": {
+          "cbs2w-s-ftank-water": {
+            "quantityName": "Fire-water reserve",
+            "displayName": "Fire-water reserve",
+            "opening": 90.0,
+            "closing": 90.0,
+            "unit": "m3"
+          }
+        }
+      },
+      {
+        "$dtId": "cbs2w-msb",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Main switchboard of the site energy system (PV, battery, grid)",
+        "displayName": "Main switchboard",
+        "system": "energy"
+      },
+      {
+        "$dtId": "cbs2w-main",
+        "$metadata": {
+          "$model": "dtmi:com:example:InputTwin;2"
+        },
+        "name": "Municipal water main (fire service connection only)",
+        "displayName": "Municipal water main",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-storm",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Municipal storm sewer receiving rain-garden overflow in large storms",
+        "displayName": "Municipal storm sewer",
+        "system": "water"
+      },
+      {
+        "$dtId": "cbs2w-biosolids",
+        "$metadata": {
+          "$model": "dtmi:com:example:OutputTwin;2"
+        },
+        "name": "Regional biosolids composting facility receiving hauled membrane-bioreactor sludge",
+        "displayName": "Biosolids facility",
+        "system": "water"
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "cbs2w-r-boundedby-site",
+        "$sourceId": "cbs2w-site",
+        "$targetId": "cbs2w-boundary",
+        "$relationshipName": "boundedBy"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-bldg",
+        "$sourceId": "cbs2w-site",
+        "$targetId": "cbs2w-bldg",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-roof",
+        "$sourceId": "cbs2w-bldg",
+        "$targetId": "cbs2w-roof",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-cistern",
+        "$sourceId": "cbs2w-site",
+        "$targetId": "cbs2w-cistern",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-ptp",
+        "$sourceId": "cbs2w-bldg",
+        "$targetId": "cbs2w-ptp",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-coils",
+        "$sourceId": "cbs2w-bldg",
+        "$targetId": "cbs2w-coils",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-wwt",
+        "$sourceId": "cbs2w-site",
+        "$targetId": "cbs2w-wwt",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-rtank",
+        "$sourceId": "cbs2w-site",
+        "$targetId": "cbs2w-rtank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-land",
+        "$sourceId": "cbs2w-site",
+        "$targetId": "cbs2w-land",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-canopy",
+        "$sourceId": "cbs2w-site",
+        "$targetId": "cbs2w-canopy",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-rg",
+        "$sourceId": "cbs2w-site",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-ftank",
+        "$sourceId": "cbs2w-site",
+        "$targetId": "cbs2w-ftank",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-contains-msb",
+        "$sourceId": "cbs2w-bldg",
+        "$targetId": "cbs2w-msb",
+        "$relationshipName": "spatiallyContains"
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-roof-cistern-water",
+        "$sourceId": "cbs2w-roof",
+        "$targetId": "cbs2w-cistern",
+        "$relationshipName": "flowsTo",
+        "name": "Roof rain catchment to Rainwater cistern (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-roof-cistern": {
+            "quantityName": "Roof runoff delivered to cistern",
+            "displayName": "Roof runoff to cistern",
+            "value": 1153.68,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-roof-rg-water",
+        "$sourceId": "cbs2w-roof",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Roof rain catchment to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-roof-firstflush": {
+            "quantityName": "First-flush roof runoff diverted to rain gardens",
+            "displayName": "First-flush diversion",
+            "value": 60.720000000000006,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-cistern-rg-water",
+        "$sourceId": "cbs2w-cistern",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Rainwater cistern to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-cistern-overflow": {
+            "quantityName": "Cistern overflow to rain gardens",
+            "displayName": "Cistern overflow",
+            "value": 459.9299999999994,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-cistern-ptp-water",
+        "$sourceId": "cbs2w-cistern",
+        "$targetId": "cbs2w-ptp",
+        "$relationshipName": "flowsTo",
+        "name": "Rainwater cistern to Potable treatment plant (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-cistern-ptp": {
+            "quantityName": "Raw rainwater drawn to potable treatment",
+            "displayName": "Raw rainwater to treatment",
+            "value": 693.7499999999999,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-ptp-bldg-water",
+        "$sourceId": "cbs2w-ptp",
+        "$targetId": "cbs2w-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Potable treatment plant to Campus building fixtures (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-potable": {
+            "quantityName": "Potable water to building fixtures and cleaning",
+            "displayName": "Potable water supply",
+            "value": 666.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-ptp-wwt-water",
+        "$sourceId": "cbs2w-ptp",
+        "$targetId": "cbs2w-wwt",
+        "$relationshipName": "flowsTo",
+        "name": "Potable treatment plant to Wastewater reclamation plant (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-backwash": {
+            "quantityName": "Filter backwash to wastewater reclamation",
+            "displayName": "Filter backwash",
+            "value": 27.749999999999996,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-rtank-bldg-water",
+        "$sourceId": "cbs2w-rtank",
+        "$targetId": "cbs2w-bldg",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed-water tank to Campus building fixtures (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-flush": {
+            "quantityName": "Reclaimed water for WC and urinal flushing",
+            "displayName": "Flushing water",
+            "value": 847.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-bldg-wwt-water",
+        "$sourceId": "cbs2w-bldg",
+        "$targetId": "cbs2w-wwt",
+        "$relationshipName": "flowsTo",
+        "name": "Campus building fixtures to Wastewater reclamation plant (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-wastewater": {
+            "quantityName": "Greywater and blackwater from building",
+            "displayName": "Building wastewater",
+            "value": 1446.4,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-wwt-rtank-water",
+        "$sourceId": "cbs2w-wwt",
+        "$targetId": "cbs2w-rtank",
+        "$relationshipName": "flowsTo",
+        "name": "Wastewater reclamation plant to Reclaimed-water tank (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-reclaimed": {
+            "quantityName": "Reclaimed water (unrestricted non-potable reuse quality)",
+            "displayName": "Reclaimed water",
+            "value": 1326.7350000000001,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-wwt-biosolids-water",
+        "$sourceId": "cbs2w-wwt",
+        "$targetId": "cbs2w-biosolids",
+        "$relationshipName": "flowsTo",
+        "name": "Wastewater reclamation plant to Biosolids facility (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-sludge": {
+            "quantityName": "Waste sludge hauled off site",
+            "displayName": "Hauled sludge",
+            "value": 29.483000000000004,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-coils-rtank-water",
+        "$sourceId": "cbs2w-coils",
+        "$targetId": "cbs2w-rtank",
+        "$relationshipName": "flowsTo",
+        "name": "Cooling-coil condensate to Reclaimed-water tank (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-condensate": {
+            "quantityName": "Condensate to reclaimed-water tank",
+            "displayName": "Recovered condensate",
+            "value": 79.34175727299443,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-rtank-land-water",
+        "$sourceId": "cbs2w-rtank",
+        "$targetId": "cbs2w-land",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed-water tank to Landscape and paving (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-irrigation": {
+            "quantityName": "Reclaimed water for subsurface drip irrigation",
+            "displayName": "Irrigation water",
+            "value": 80.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-rtank-rg-water",
+        "$sourceId": "cbs2w-rtank",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Reclaimed-water tank to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-reclaimed-surplus": {
+            "quantityName": "Surplus reclaimed water released to rain gardens for infiltration",
+            "displayName": "Surplus reclaimed water",
+            "value": 479.07675727299466,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-land-rg-water",
+        "$sourceId": "cbs2w-land",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Landscape and paving to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-land-runoff": {
+            "quantityName": "Surface runoff from landscape and paving to rain gardens",
+            "displayName": "Landscape runoff",
+            "value": 567.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-canopy-rg-water",
+        "$sourceId": "cbs2w-canopy",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Canopy rain catchment to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-canopy-runoff": {
+            "quantityName": "Canopy runoff to rain gardens",
+            "displayName": "Canopy runoff",
+            "value": 432.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-rg-storm-water",
+        "$sourceId": "cbs2w-rg",
+        "$targetId": "cbs2w-storm",
+        "$relationshipName": "flowsTo",
+        "name": "Rain gardens to Municipal storm sewer (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-storm-overflow": {
+            "quantityName": "Rain-garden overflow to municipal storm sewer",
+            "displayName": "Storm overflow",
+            "value": 141.88360543637964,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-main-ftank-water",
+        "$sourceId": "cbs2w-main",
+        "$targetId": "cbs2w-ftank",
+        "$relationshipName": "flowsTo",
+        "name": "Municipal water main to Fire-water tank (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-fire-makeup": {
+            "quantityName": "Municipal water for fire-system testing and top-up",
+            "displayName": "Fire-system top-up",
+            "value": 6.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-ftank-rg-water",
+        "$sourceId": "cbs2w-ftank",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "flowsTo",
+        "name": "Fire-water tank to Rain gardens (water)",
+        "system": "water",
+        "flow": {
+          "cbs2w-f-fire-test": {
+            "quantityName": "Fire-system test discharge to rain gardens",
+            "displayName": "Fire test discharge",
+            "value": 6.0,
+            "unit": "m3/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-msb-ptp-energy",
+        "$sourceId": "cbs2w-msb",
+        "$targetId": "cbs2w-ptp",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Potable treatment plant (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2w-f-elec-ptp": {
+            "quantityName": "Electricity to potable treatment and pumping",
+            "displayName": "Potable plant electricity",
+            "value": 0.5549999999999999,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-msb-wwt-energy",
+        "$sourceId": "cbs2w-msb",
+        "$targetId": "cbs2w-wwt",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Wastewater reclamation plant (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2w-f-elec-wwt": {
+            "quantityName": "Electricity to membrane bioreactor and UV",
+            "displayName": "Reclamation plant electricity",
+            "value": 2.6534700000000004,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-r-flow-msb-rtank-energy",
+        "$sourceId": "cbs2w-msb",
+        "$targetId": "cbs2w-rtank",
+        "$relationshipName": "flowsTo",
+        "name": "Main switchboard to Reclaimed-water tank (energy)",
+        "system": "energy",
+        "flow": {
+          "cbs2w-f-elec-reuse": {
+            "quantityName": "Electricity to reclaimed-water booster pumps",
+            "displayName": "Reuse pumping electricity",
+            "value": 0.3708,
+            "unit": "MWh/year"
+          }
+        }
+      },
+      {
+        "$relationshipId": "cbs2w-x-rain-roof",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain falling on building roof",
+        "displayName": "Rain on roof",
+        "value": 1380.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-roof-evap",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-roof",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Roof wetting and evaporation loss",
+        "displayName": "Roof evaporation loss",
+        "value": 165.6,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-consumed",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-bldg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Water drunk, evaporated or carried out of building",
+        "displayName": "Water consumed or evaporated",
+        "value": 66.60000000000001,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-wetland-et",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-wwt",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration from polishing wetland",
+        "displayName": "Wetland evapotranspiration",
+        "value": 117.93199999999996,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-vapour",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-coils",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Water vapour condensed from outdoor air on cooling coils",
+        "displayName": "Condensed air moisture",
+        "value": 79.34175727299443,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-rain-land",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-land",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain falling on landscape and permeable paving",
+        "displayName": "Rain on landscape",
+        "value": 3780.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-land-et",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-land",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration from landscape and paving",
+        "displayName": "Landscape evapotranspiration",
+        "value": 1781.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-land-infil",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-land",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Infiltration below root zone under landscape and paving",
+        "displayName": "Landscape infiltration",
+        "value": 1512.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-rain-canopy",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-canopy",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain falling on PV canopy",
+        "displayName": "Rain on canopy",
+        "value": 480.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-canopy-evap",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-canopy",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Canopy wetting and evaporation loss",
+        "displayName": "Canopy evaporation loss",
+        "value": 48.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-rain-rg",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "water",
+        "quantityName": "Rain falling on rain gardens",
+        "displayName": "Rain on rain gardens",
+        "value": 360.0,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-rg-infil",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Infiltration from rain gardens to groundwater",
+        "displayName": "Rain-garden infiltration",
+        "value": 2080.959546400235,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-rg-et",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-rg",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "water",
+        "quantityName": "Evapotranspiration from rain gardens",
+        "displayName": "Rain-garden evapotranspiration",
+        "value": 141.88360543637964,
+        "unit": "m3/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-elec-alloc",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-msb",
+        "$relationshipName": "boundaryExchange",
+        "direction": "inflow",
+        "system": "energy",
+        "quantityName": "Electricity allocated from site energy system to water plant",
+        "displayName": "Electricity for water plant",
+        "value": 3.5792700000000006,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-heat-ptp",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-ptp",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Heat dissipated by potable plant",
+        "displayName": "Potable plant heat",
+        "value": 0.5549999999999999,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-heat-wwt",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-wwt",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Heat dissipated by reclamation plant",
+        "displayName": "Reclamation plant heat",
+        "value": 2.6534700000000004,
+        "unit": "MWh/year"
+      },
+      {
+        "$relationshipId": "cbs2w-x-heat-reuse",
+        "$sourceId": "cbs2w-boundary",
+        "$targetId": "cbs2w-rtank",
+        "$relationshipName": "boundaryExchange",
+        "direction": "outflow",
+        "system": "energy",
+        "quantityName": "Heat dissipated by booster pumps",
+        "displayName": "Booster pump heat",
+        "value": 0.3708,
+        "unit": "MWh/year"
+      }
+    ]
+  }
+}
