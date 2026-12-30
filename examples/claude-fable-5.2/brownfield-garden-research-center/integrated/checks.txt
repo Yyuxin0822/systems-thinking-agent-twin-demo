@@ -1,0 +1,128 @@
+STRUCTURAL CHECKS ON EXPORTED graph.json / ledger.json (local; not an Azure import, not the official DTDL parser)
+[PASS] Explorer envelope fileVersion 1.0.0
+[PASS] twin IDs unique (60)
+[PASS] every twin references a model ID defined in model.json
+[PASS] exactly one SpatiotemporalBoundary
+[PASS] twins carry only declared properties
+[PASS] twin name/system are strings; displayName <= 30 chars
+[PASS] stock map entries well-formed with finite opening/closing (49 stocks)
+[PASS] relationship IDs unique (225)
+[PASS] relationship endpoints exist
+[PASS] relationship names declared in model
+[PASS] flowsTo relationships and flow map entries well-formed (151 flows)
+[PASS] stock and flow IDs unique across the graph
+[PASS] boundary exchanges run boundary -> asset with direction and nonnegative value (58)
+[PASS] site twin linked to the boundary with boundedBy
+[PASS] boundary stockIds/flowIds reference existing IDs, all true
+[PASS] containment has no cycles and one parent per asset
+[PASS] no stocks attached to the site container twin
+[PASS] boundary stockIds = all stocks of contained (on-site) assets
+[PASS] boundary flowIds = all flows with at least one end inside
+[PASS] boundarySystemDefinition entries: ['energy', 'habitat', 'materials', 'water']
+[PASS] ledger.json lists the same stocks, flows and exchanges with identical values
+[PASS] every system name used on a relationship has units recorded in the ledger
+
+MASS / ENERGY BALANCES (inflows - outflows - stock change)
+[PASS] energy | Research center building: in 217.734 - out 217.734 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | Roof PV array: in 458.915 - out 458.915 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | Slope PV array: in 337.769 - out 337.769 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | PV inverters: in 147.386 - out 147.386 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | Main switchboard: in 170.469 - out 170.469 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | Battery: in 21.497 - out 21.497 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | Ground-source heat pumps: in 53.296 - out 53.296 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | Geo-exchange borefield: in 26.031 - out 20.470 - dStock 55.607/10 = +0.0000 MWh/year
+[PASS] energy | Outdoor air unit with ERV: in 46.899 - out 46.899 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | Site loads panel: in 10.007 - out 10.007 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | Water pumps and UV: in 2.007 - out 2.007 - dStock 0.000/10 = +0.0000 MWh/year
+[PASS] energy | WHOLE BOUNDARY: in 889.356 - out 883.796 - dStock 55.607/10 = -0.0000 MWh/year
+[PASS] water | Roof catchment: in 725.847 - out 725.847 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Rainwater cistern: in 505.601 - out 505.601 - dStock 0.000/10 = -0.0000 m3/year
+[PASS] water | Potable fixtures: in 167.232 - out 167.232 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Toilets and urinals: in 172.786 - out 172.786 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Janitorial sinks: in 12.480 - out 12.480 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Primary settling tank: in 324.106 - out 324.106 - dStock 0.000/10 = -0.0000 m3/year
+[PASS] water | Treatment wetland: in 466.286 - out 466.286 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Sand filter and UV: in 334.886 - out 334.886 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Reclaimed water tank: in 334.886 - out 334.886 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Dispersal bed: in 162.100 - out 162.100 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Irrigation network: in 140.780 - out 140.780 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Demonstration gardens: in 678.400 - out 678.400 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Restored slopes: in 8284.033 - out 8284.033 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Permeable paving: in 855.000 - out 855.000 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Lagoon: in 1993.816 - out 1993.816 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] water | Rain gardens: in 2274.031 - out 2274.031 - dStock 0.000/10 = -0.0000 m3/year
+[PASS] water | WHOLE BOUNDARY: in 11567.232 - out 11567.232 - dStock 0.000/10 = +0.0000 m3/year
+[PASS] materials | Existing yard structures: in 0.000 - out 2325.000 - dStock -2325.000/1 = +0.0000 t/period
+[PASS] materials | Sorting and crushing yard: in 2405.315 - out 2405.315 - dStock 0.000/1 = +0.0000 t/period
+[PASS] materials | Substructure and concrete: in 1541.336 - out 43.306 - dStock 1498.030/1 = +0.0000 t/period
+[PASS] materials | Mass-timber structure: in 239.124 - out 4.689 - dStock 234.435/1 = +0.0000 t/period
+[PASS] materials | Building envelope: in 170.922 - out 6.369 - dStock 164.553/1 = +0.0000 t/period
+[PASS] materials | Interiors and finishes: in 104.489 - out 6.081 - dStock 98.408/1 = +0.0000 t/period
+[PASS] materials | Services and PV: in 80.509 - out 2.075 - dStock 78.433/1 = +0.0000 t/period
+[PASS] materials | Site works: in 1675.312 - out 9.912 - dStock 1665.400/1 = +0.0000 t/period
+[PASS] materials | WHOLE BOUNDARY: in 2580.875 - out 1166.615 - dStock 1414.259/1 = -0.0000 t/period
+[PASS] habitat | Treatment wetland: in 0.225 - out 0.195 - dStock 0.300/10 = +0.0000 t DM/year
+[PASS] habitat | Demonstration gardens: in 0.481 - out 0.433 - dStock 0.480/10 = -0.0000 t DM/year
+[PASS] habitat | Lagoon: in 0.321 - out 0.297 - dStock 0.241/10 = +0.0000 t DM/year
+[PASS] habitat | Rain gardens: in 0.451 - out 0.381 - dStock 0.700/10 = +0.0000 t DM/year
+[PASS] habitat | Existing ruderal vegetation: in 0.000 - out 0.288 - dStock -2.880/10 = +0.0000 t DM/year
+[PASS] habitat | Oak-hickory woodland: in 2.890 - out 1.630 - dStock 12.600/10 = +0.0000 t DM/year
+[PASS] habitat | Shrubland and edge: in 0.750 - out 0.476 - dStock 2.743/10 = +0.0000 t DM/year
+[PASS] habitat | Native meadow: in 2.455 - out 2.070 - dStock 3.850/10 = +0.0000 t DM/year
+[PASS] habitat | Meadow under solar array: in 0.147 - out 0.124 - dStock 0.231/10 = -0.0000 t DM/year
+[PASS] habitat | Green roof planting: in 0.085 - out 0.077 - dStock 0.085/10 = -0.0000 t DM/year
+[PASS] habitat | Atrium planting: in 0.019 - out 0.017 - dStock 0.018/10 = -0.0000 t DM/year
+[PASS] habitat | Rebuilt soil profile: in 13.177 - out 8.839 - dStock 43.383/10 = +0.0000 t DM/year
+[PASS] habitat | WHOLE BOUNDARY: in 16.515 - out 10.339 - dStock 61.751/10 = -0.0000 t DM/year
+[PASS] storm-event | Roof catchment: in 67.800 - out 57.454 - dStock 10.346/1 = +0.0000 m3/event
+[PASS] storm-event | Rainwater cistern: in 57.454 - out 57.454 - dStock 0.000/1 = +0.0000 m3/event
+[PASS] storm-event | Treatment wetland: in 13.500 - out 0.000 - dStock 13.500/1 = +0.0000 m3/event
+[PASS] storm-event | Restored slopes: in 836.700 - out 299.866 - dStock 536.834/1 = +0.0000 m3/event
+[PASS] storm-event | Permeable paving: in 81.000 - out 0.000 - dStock 81.000/1 = +0.0000 m3/event
+[PASS] storm-event | Lagoon: in 393.320 - out 123.320 - dStock 270.000/1 = +0.0000 m3/event
+[PASS] storm-event | Rain gardens: in 168.320 - out 24.000 - dStock 144.320/1 = +0.0000 m3/event
+[PASS] storm-event | WHOLE BOUNDARY: in 1080.000 - out 24.000 - dStock 1056.000/1 = +0.0000 m3/event
+[PASS] embodied-carbon | Sorting and crushing yard: in 6.250 - out 6.250 - dStock 0.000/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Substructure and concrete: in 115.124 - out 0.000 - dStock 115.124/1 = -0.0000 tCO2e/period
+[PASS] embodied-carbon | Mass-timber structure: in 73.273 - out 0.000 - dStock 73.273/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Building envelope: in 126.414 - out 0.000 - dStock 126.414/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Interiors and finishes: in 25.960 - out 0.000 - dStock 25.960/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Services and PV: in 215.010 - out 0.000 - dStock 215.010/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Site works: in 65.420 - out 0.000 - dStock 65.420/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | WHOLE BOUNDARY: in 621.202 - out 0.000 - dStock 621.202/1 = +0.0000 tCO2e/period
+[PASS] materials-100y | Site works: in 208.400 - out 208.400 - dStock 0.000/1 = +0.0000 t/100 years
+[PASS] materials-100y | WHOLE BOUNDARY: in 208.400 - out 208.400 - dStock 0.000/1 = +0.0000 t/100 years
+[SKIP] habitat-quality: state indicator, not a conserved quantity - no balance applies
+
+DESIGN AND PERFORMANCE CHECKS
+-- system goals, re-checked with integrated values --
+[PASS] ENERGY net-positive: 10-year mean generation 143.0 MWh/yr / use 93.9 MWh/yr = 152.2% (target >= 100 %); net export +46.9 MWh/yr
+[PASS] WATER non-potable supply: irrigation 141, flushing 173, cleaning 12 m3/yr with 0 % municipal water; municipal potable 167 m3/yr
+[PASS] WATER treatment: peak day 1.56 <= 1.57 m3/day; liquid treated and reused on site; 0.32 m3/yr of sludge hauled
+[PASS] WATER storm: 0 m3 off site for the 90 mm storm, also with establishing vegetation (curve number 80); holds up to 107 mm
+[PASS] MATERIALS carbon: concrete 44% below benchmark per m3; upfront 621 tCO2e = 275 kgCO2e/m2 (target <= 350)
+[PASS] MATERIALS sourcing and waste: 34% salvaged, 88% within 500 km, 99.5% of waste diverted, 11 t to landfill
+[PASS] MATERIALS service life: structure designed for 150 years; 100 % of wood FSC or salvaged by specification; Red List by specification (untested)
+[PASS] HABITAT: condition score 0.08 -> 0.54; live biomass 2.9 -> 21.2 t DM; 84% of site in native communities
+-- shared assets and competing demands --
+[PASS] one land allocation serves all four systems and sums to 12000 m2
+[PASS] roof: PV zone needs 412 m2 + green roof 339 m2 <= 753 m2 roof; the PV zone is also the 414 m2 clean rain catchment
+[PASS] paving: paths 630 + classroom 80 + EV bays and turning 152 = 862 m2 <= 900 m2 (was 988 m2 before revision)
+[PASS] borefield footprint 252 m2 fits under the paved terrace; bore heads must be sealed against infiltrating water
+[PASS] dispersal bed and solar array both sit in meadow without overlapping each other
+[PASS] energy for water: 2.01 MWh/yr modelled <= 6.0 MWh/yr first reserved; freed 4.0 MWh/yr goes to export
+[PASS] lagoon serves storm storage, establishment water and aquatic life: dry-year minimum 374 m3 >= 300 m3 with woody planting phased over two seasons
+[PASS] habitat planting schedule matches the water supply: 500 woody plants per season for two seasons
+[PASS] materials take-off uses the water design's cistern volume, lined area and paving area
+[PASS] materials take-off uses the energy design's PV capacity, battery size and borefield length
+[PASS] habitat soil organic matter uses the same 280 t compost delivery as the materials design
+-- double counting --
+[PASS] water-system electricity appears once (site panel -> water plant); placeholder supply removed
+[PASS] each shared physical asset is one twin (lagoon, treatment wetland, rain gardens, gardens, compost facility, building, site panel)
+[PASS] compost delivery is cross-referenced between materials (fresh tonnes) and habitat (organic dry matter)
+[INFO] carbon, not netted: upfront embodied 621 tCO2e (of which energy equipment 89, water infrastructure about 21); stored in wood products 514 tCO2; held in new live biomass 37 tCO2 and added to soil organic matter 80 tCO2 by 2039 (soil gain is mostly imported compost)
+[INFO] net export 46.9 MWh/yr displaces about 16 tCO2e/yr at an assumed grid factor of 0.35 tCO2e/MWh: about 5 years to repay the energy equipment, 38 years for the whole project (the factor will fall as the grid decarbonises)
+[INFO] considered, not adopted: sending the treated-water surplus to subsurface irrigation instead of the dispersal bed (needs health-authority approval); using the lagoon as a heat sink (would warm aquatic habitat)
+[UNTESTED] everything listed as untested in the four system reports (inputs/*-checks.txt) remains untested
+[UNTESTED] one site assessment governs four systems: contamination limits infiltration (water), borehole siting (energy), reuse of crushed fill (materials) and soil depth for trees (habitat)
+[UNTESTED] cost, construction sequence and structural design across systems

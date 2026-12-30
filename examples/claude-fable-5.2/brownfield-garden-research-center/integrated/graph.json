@@ -1,0 +1,4620 @@
+{
+ "digitalTwinsFileInfo": {
+  "fileVersion": "1.0.0"
+ },
+ "digitalTwinsModels": [
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:Twin;2",
+   "displayName": "Twin",
+   "comment": "Assign globally unique stockId and flowId keys across the graph.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "name",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "displayName",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "system",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stock",
+     "writable": true,
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "record",
+       "schema": "dtmi:com:example:StockRecord;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "spatiallyContains",
+     "target": "dtmi:com:example:Twin;2"
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundedBy",
+     "target": "dtmi:com:example:SpatiotemporalBoundary;2",
+     "comment": "One link per (twin_id, boundary_id) pair in TwinBoundedBy."
+    },
+    {
+     "@type": "Relationship",
+     "name": "flowsTo",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use a globally unique $relationshipId. Each flowId identifies one transfer between the two twins.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "name",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "flow",
+       "writable": true,
+       "schema": {
+        "@type": "Map",
+        "mapKey": {
+         "name": "flowId",
+         "schema": "string"
+        },
+        "mapValue": {
+         "name": "record",
+         "schema": "dtmi:com:example:Quantity;2"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:StockRecord;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "opening",
+       "schema": "double"
+      },
+      {
+       "name": "closing",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    },
+    {
+     "@id": "dtmi:com:example:Quantity;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "quantityName",
+       "schema": "string"
+      },
+      {
+       "name": "displayName",
+       "schema": "string"
+      },
+      {
+       "name": "value",
+       "schema": "double"
+      },
+      {
+       "name": "unit",
+       "schema": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:InputTwin;2",
+   "displayName": "Input Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:ProcessTwin;2",
+   "displayName": "Process Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:OutputTwin;2",
+   "displayName": "Output Twin",
+   "extends": "dtmi:com:example:Twin;2"
+  },
+  {
+   "@context": "dtmi:dtdl:context;2",
+   "@type": "Interface",
+   "@id": "dtmi:com:example:SpatiotemporalBoundary;2",
+   "displayName": "Spatiotemporal Boundary",
+   "comment": "Use the boundary's $dtId as boundary_id.",
+   "contents": [
+    {
+     "@type": "Property",
+     "name": "spaceExtent",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "period",
+     "schema": "string",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "isEnvironment",
+     "schema": "boolean",
+     "writable": true
+    },
+    {
+     "@type": "Property",
+     "name": "stockIds",
+     "writable": true,
+     "comment": "Set selected stock IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "stockId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "flowIds",
+     "writable": true,
+     "comment": "Set selected flow IDs to true. Omit all others.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "flowId",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "included",
+       "schema": "boolean"
+      }
+     }
+    },
+    {
+     "@type": "Property",
+     "name": "boundarySystemDefinition",
+     "writable": true,
+     "comment": "One entry per system asked for, with its most common units.",
+     "schema": {
+      "@type": "Map",
+      "mapKey": {
+       "name": "system",
+       "schema": "string"
+      },
+      "mapValue": {
+       "name": "definition",
+       "schema": "dtmi:com:example:BoundarySystemDefinition;2"
+      }
+     }
+    },
+    {
+     "@type": "Relationship",
+     "name": "boundaryExchange",
+     "target": "dtmi:com:example:Twin;2",
+     "comment": "Use $relationshipId as exchange_id within this boundary.",
+     "properties": [
+      {
+       "@type": "Property",
+       "name": "direction",
+       "writable": true,
+       "schema": {
+        "@type": "Enum",
+        "valueSchema": "string",
+        "enumValues": [
+         {
+          "name": "inflow",
+          "enumValue": "inflow"
+         },
+         {
+          "name": "outflow",
+          "enumValue": "outflow"
+         }
+        ]
+       }
+      },
+      {
+       "@type": "Property",
+       "name": "system",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "quantityName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "displayName",
+       "schema": "string",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "value",
+       "schema": "double",
+       "writable": true
+      },
+      {
+       "@type": "Property",
+       "name": "unit",
+       "schema": "string",
+       "writable": true
+      }
+     ]
+    }
+   ],
+   "schemas": [
+    {
+     "@id": "dtmi:com:example:BoundarySystemDefinition;2",
+     "@type": "Object",
+     "fields": [
+      {
+       "name": "flowUnit",
+       "schema": "string"
+      },
+      {
+       "name": "stockUnit",
+       "schema": "string"
+      },
+      {
+       "name": "flowToStockFactor",
+       "schema": "double"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "digitalTwinsGraph": {
+  "digitalTwins": [
+   {
+    "$dtId": "bgrc-int-boundary",
+    "$metadata": {
+     "$model": "dtmi:com:example:SpatiotemporalBoundary;2"
+    },
+    "spaceExtent": "1.2 ha brownfield extension site of the botanical garden and conservatory campus (building, slopes and landscape inside the property line)",
+    "period": "2028-01-01/2039-12-31 (construction 2028-2029 and the first ten operating years 2030-2039)",
+    "isEnvironment": true,
+    "stockIds": {
+     "bgrc-int-stk-en-bess-soc": true,
+     "bgrc-int-stk-en-bore-heat": true,
+     "bgrc-int-stk-wa-ev-roof": true,
+     "bgrc-int-stk-wa-cistern": true,
+     "bgrc-int-stk-wa-septic-water": true,
+     "bgrc-int-stk-wa-septic-sludge": true,
+     "bgrc-int-stk-wa-wetland-pore": true,
+     "bgrc-int-stk-wa-ev-wet": true,
+     "bgrc-int-stk-ha-live-wetland": true,
+     "bgrc-int-stk-ha-q-wetland": true,
+     "bgrc-int-stk-wa-reclaim": true,
+     "bgrc-int-stk-ha-live-gardens": true,
+     "bgrc-int-stk-ha-q-gardens": true,
+     "bgrc-int-stk-wa-ev-slope": true,
+     "bgrc-int-stk-wa-ev-pave": true,
+     "bgrc-int-stk-wa-lagoon": true,
+     "bgrc-int-stk-wa-ev-lag": true,
+     "bgrc-int-stk-ha-live-lagoon": true,
+     "bgrc-int-stk-ha-q-lagoon": true,
+     "bgrc-int-stk-ha-fauna": true,
+     "bgrc-int-stk-wa-ev-rg": true,
+     "bgrc-int-stk-ha-live-raing": true,
+     "bgrc-int-stk-ha-q-raing": true,
+     "bgrc-int-stk-ma-existing": true,
+     "bgrc-int-stk-ma-mass-found": true,
+     "bgrc-int-stk-ma-ec-found": true,
+     "bgrc-int-stk-ma-mass-frame": true,
+     "bgrc-int-stk-ma-ec-frame": true,
+     "bgrc-int-stk-ma-mass-env": true,
+     "bgrc-int-stk-ma-ec-env": true,
+     "bgrc-int-stk-ma-mass-int": true,
+     "bgrc-int-stk-ma-ec-int": true,
+     "bgrc-int-stk-ma-mass-mep": true,
+     "bgrc-int-stk-ma-ec-mep": true,
+     "bgrc-int-stk-ma-mass-sitew": true,
+     "bgrc-int-stk-ma-ec-sitew": true,
+     "bgrc-int-stk-ha-ruderal": true,
+     "bgrc-int-stk-ha-live-woodland": true,
+     "bgrc-int-stk-ha-q-woodland": true,
+     "bgrc-int-stk-ha-live-shrub": true,
+     "bgrc-int-stk-ha-q-shrub": true,
+     "bgrc-int-stk-ha-live-meadow": true,
+     "bgrc-int-stk-ha-q-meadow": true,
+     "bgrc-int-stk-ha-live-pvmeadow": true,
+     "bgrc-int-stk-ha-q-pvmeadow": true,
+     "bgrc-int-stk-ha-live-groof": true,
+     "bgrc-int-stk-ha-q-groof": true,
+     "bgrc-int-stk-ha-live-atrium": true,
+     "bgrc-int-stk-ha-som": true
+    },
+    "flowIds": {
+     "bgrc-int-flw-en-pvroof-dc": true,
+     "bgrc-int-flw-en-pvslope-dc": true,
+     "bgrc-int-flw-en-inv-ac": true,
+     "bgrc-int-flw-en-el-bldg": true,
+     "bgrc-int-flw-en-el-erv": true,
+     "bgrc-int-flw-en-el-gshp": true,
+     "bgrc-int-flw-en-el-site": true,
+     "bgrc-int-flw-en-el-charge": true,
+     "bgrc-int-flw-en-el-discharge": true,
+     "bgrc-int-flw-en-el-export": true,
+     "bgrc-int-flw-en-el-import": true,
+     "bgrc-int-flw-en-heat-space": true,
+     "bgrc-int-flw-en-heat-dhw": true,
+     "bgrc-int-flw-en-heat-cooling": true,
+     "bgrc-int-flw-en-heat-ground-ext": true,
+     "bgrc-int-flw-en-heat-ground-rej": true,
+     "bgrc-int-flw-en-heat-exhaust": true,
+     "bgrc-int-flw-en-heat-recovered": true,
+     "bgrc-int-flw-wa-muni-potable": true,
+     "bgrc-int-flw-wa-grey": true,
+     "bgrc-int-flw-wa-reclaim-wc": true,
+     "bgrc-int-flw-wa-black": true,
+     "bgrc-int-flw-wa-cist-jan": true,
+     "bgrc-int-flw-wa-jan-ww": true,
+     "bgrc-int-flw-wa-settled": true,
+     "bgrc-int-flw-wa-wet-out": true,
+     "bgrc-int-flw-wa-polished": true,
+     "bgrc-int-flw-wa-surplus": true,
+     "bgrc-int-flw-wa-harvest": true,
+     "bgrc-int-flw-wa-firstflush": true,
+     "bgrc-int-flw-wa-cist-irr": true,
+     "bgrc-int-flw-wa-cist-over": true,
+     "bgrc-int-flw-wa-lag-irr": true,
+     "bgrc-int-flw-wa-irr-gard": true,
+     "bgrc-int-flw-wa-irr-green": true,
+     "bgrc-int-flw-wa-irr-est": true,
+     "bgrc-int-flw-wa-gard-run": true,
+     "bgrc-int-flw-wa-slope-run": true,
+     "bgrc-int-flw-wa-pave-over": true,
+     "bgrc-int-flw-wa-lag-over": true,
+     "bgrc-int-flw-wa-ev-roof-cist": true,
+     "bgrc-int-flw-wa-ev-cist-lag": true,
+     "bgrc-int-flw-wa-ev-slope-lag": true,
+     "bgrc-int-flw-wa-ev-lag-rg": true,
+     "bgrc-int-flw-wa-el-water": true,
+     "bgrc-int-flw-ma-m01": true,
+     "bgrc-int-flw-ma-c01": true,
+     "bgrc-int-flw-ma-m02": true,
+     "bgrc-int-flw-ma-c02": true,
+     "bgrc-int-flw-ma-m03": true,
+     "bgrc-int-flw-ma-c03": true,
+     "bgrc-int-flw-ma-m04": true,
+     "bgrc-int-flw-ma-c04": true,
+     "bgrc-int-flw-ma-m05": true,
+     "bgrc-int-flw-ma-c05": true,
+     "bgrc-int-flw-ma-m06": true,
+     "bgrc-int-flw-ma-c06": true,
+     "bgrc-int-flw-ma-m07": true,
+     "bgrc-int-flw-ma-c07": true,
+     "bgrc-int-flw-ma-m08": true,
+     "bgrc-int-flw-ma-c08": true,
+     "bgrc-int-flw-ma-m09": true,
+     "bgrc-int-flw-ma-c09": true,
+     "bgrc-int-flw-ma-m10": true,
+     "bgrc-int-flw-ma-c10": true,
+     "bgrc-int-flw-ma-m11": true,
+     "bgrc-int-flw-ma-c11": true,
+     "bgrc-int-flw-ma-m12": true,
+     "bgrc-int-flw-ma-c12": true,
+     "bgrc-int-flw-ma-m13": true,
+     "bgrc-int-flw-ma-c13": true,
+     "bgrc-int-flw-ma-m14": true,
+     "bgrc-int-flw-ma-c14": true,
+     "bgrc-int-flw-ma-m15": true,
+     "bgrc-int-flw-ma-c15": true,
+     "bgrc-int-flw-ma-m16": true,
+     "bgrc-int-flw-ma-c16": true,
+     "bgrc-int-flw-ma-m17": true,
+     "bgrc-int-flw-ma-c17": true,
+     "bgrc-int-flw-ma-m18": true,
+     "bgrc-int-flw-ma-c18": true,
+     "bgrc-int-flw-ma-m19": true,
+     "bgrc-int-flw-ma-c19": true,
+     "bgrc-int-flw-ma-m20": true,
+     "bgrc-int-flw-ma-c20": true,
+     "bgrc-int-flw-ma-m21": true,
+     "bgrc-int-flw-ma-c21": true,
+     "bgrc-int-flw-ma-m22": true,
+     "bgrc-int-flw-ma-c22": true,
+     "bgrc-int-flw-ma-m23": true,
+     "bgrc-int-flw-ma-c23": true,
+     "bgrc-int-flw-ma-m24": true,
+     "bgrc-int-flw-ma-c24": true,
+     "bgrc-int-flw-ma-m25": true,
+     "bgrc-int-flw-ma-c25": true,
+     "bgrc-int-flw-ma-m26": true,
+     "bgrc-int-flw-ma-c26": true,
+     "bgrc-int-flw-ma-m27": true,
+     "bgrc-int-flw-ma-c27": true,
+     "bgrc-int-flw-ma-m28": true,
+     "bgrc-int-flw-ma-c28": true,
+     "bgrc-int-flw-ma-m29": true,
+     "bgrc-int-flw-ma-c29": true,
+     "bgrc-int-flw-ma-m30": true,
+     "bgrc-int-flw-ma-c30": true,
+     "bgrc-int-flw-ma-m31": true,
+     "bgrc-int-flw-ma-c31": true,
+     "bgrc-int-flw-ma-m32": true,
+     "bgrc-int-flw-ma-c32": true,
+     "bgrc-int-flw-ma-m33": true,
+     "bgrc-int-flw-ma-c33": true,
+     "bgrc-int-flw-ma-w-found": true,
+     "bgrc-int-flw-ma-w-frame": true,
+     "bgrc-int-flw-ma-w-env": true,
+     "bgrc-int-flw-ma-w-int": true,
+     "bgrc-int-flw-ma-w-mep": true,
+     "bgrc-int-flw-ma-w-sitew": true,
+     "bgrc-int-flw-ma-r-in-sitew": true,
+     "bgrc-int-flw-ma-r-out-sitew": true,
+     "bgrc-int-flw-ma-demo": true,
+     "bgrc-int-flw-ma-recycle-demo": true,
+     "bgrc-int-flw-ma-recycle-cw": true,
+     "bgrc-int-flw-ma-landfill": true,
+     "bgrc-int-flw-ha-clear": true,
+     "bgrc-int-flw-ha-plant-woodland": true,
+     "bgrc-int-flw-ha-litter-woodland": true,
+     "bgrc-int-flw-ha-plant-shrub": true,
+     "bgrc-int-flw-ha-litter-shrub": true,
+     "bgrc-int-flw-ha-plant-meadow": true,
+     "bgrc-int-flw-ha-cut-meadow": true,
+     "bgrc-int-flw-ha-litter-meadow": true,
+     "bgrc-int-flw-ha-plant-pvmeadow": true,
+     "bgrc-int-flw-ha-cut-pvmeadow": true,
+     "bgrc-int-flw-ha-litter-pvmeadow": true,
+     "bgrc-int-flw-ha-plant-raing": true,
+     "bgrc-int-flw-ha-cut-raing": true,
+     "bgrc-int-flw-ha-litter-raing": true,
+     "bgrc-int-flw-ha-plant-wetland": true,
+     "bgrc-int-flw-ha-cut-wetland": true,
+     "bgrc-int-flw-ha-plant-lagoon": true,
+     "bgrc-int-flw-ha-cut-lagoon": true,
+     "bgrc-int-flw-ha-plant-gardens": true,
+     "bgrc-int-flw-ha-cut-gardens": true,
+     "bgrc-int-flw-ha-litter-gardens": true,
+     "bgrc-int-flw-ha-plant-groof": true,
+     "bgrc-int-flw-ha-fish": true,
+     "bgrc-int-flw-ha-plant-atrium": true,
+     "bgrc-int-flw-ha-cut-atrium": true,
+     "bgrc-int-flw-ha-compost-back": true,
+     "bgrc-int-flw-wa-haul": true,
+     "bgrc-int-flw-ha-compost-build": true
+    },
+    "boundarySystemDefinition": {
+     "energy": {
+      "flowUnit": "MWh/year",
+      "stockUnit": "MWh",
+      "flowToStockFactor": 10.0
+     },
+     "water": {
+      "flowUnit": "m3/year",
+      "stockUnit": "m3",
+      "flowToStockFactor": 10.0
+     },
+     "materials": {
+      "flowUnit": "t/period",
+      "stockUnit": "t",
+      "flowToStockFactor": 1.0
+     },
+     "habitat": {
+      "flowUnit": "t DM/year",
+      "stockUnit": "t DM",
+      "flowToStockFactor": 10.0
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-site",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Brownfield garden research center site (1.2 ha)",
+    "displayName": "Research center site",
+    "system": "integrated",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-grid",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "City electric distribution feeder (net-metered service connection)",
+    "displayName": "City grid feeder",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-bldg",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Education, research and office building, 2,260 m2 (conditioned volume, end uses; contains fixtures, plant and assemblies)",
+    "displayName": "Research center building",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-pvroof",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Roof photovoltaic array, 72.6 kWp, 10 deg tilt",
+    "displayName": "Roof PV array",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-pvslope",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "South-slope ground-mount photovoltaic array, 50.6 kWp, 30 deg tilt, over meadow",
+    "displayName": "Slope PV array",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-inv",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "String inverters, 110 kW AC total",
+    "displayName": "PV inverters",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-swbd",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Main switchboard with bidirectional revenue meter",
+    "displayName": "Main switchboard",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-bess",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lithium iron phosphate battery, 120 kWh / 60 kW",
+    "displayName": "Battery",
+    "system": "energy",
+    "stock": {
+     "bgrc-int-stk-en-bess-soc": {
+      "quantityName": "electricity stored in battery (midnight state of charge)",
+      "displayName": "Battery charge",
+      "opening": 0.012,
+      "closing": 0.012,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-gshp",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Ground-source heat pump plant (water-to-water, heating, cooling and hot water)",
+    "displayName": "Ground-source heat pumps",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-bore",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Geo-exchange borefield, 7 x 135 m closed-loop bores under the entry terrace",
+    "displayName": "Geo-exchange borefield",
+    "system": "energy",
+    "stock": {
+     "bgrc-int-stk-en-bore-heat": {
+      "quantityName": "net heat stored in borefield ground volume relative to undisturbed ground",
+      "displayName": "Borefield stored heat",
+      "opening": 0.0,
+      "closing": 55.60669193855958,
+      "unit": "MWh"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-erv",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Dedicated outdoor air unit with energy-recovery wheel",
+    "displayName": "Outdoor air unit with ERV",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-sitepanel",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Site distribution panel (path lighting, EV chargers, water-system pumps)",
+    "displayName": "Site loads panel",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-muni",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Municipal potable water main (campus service connection)",
+    "displayName": "Municipal water main",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-roof",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Building roof: 414 m2 PV/hard roof and 339 m2 green roof",
+    "displayName": "Roof catchment",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-wa-ev-roof": {
+      "quantityName": "storm water held on roof (green roof substrate, surface wetting)",
+      "displayName": "Roof retention",
+      "opening": 0.0,
+      "closing": 10.346333333333334,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-cistern",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter",
+    "displayName": "Rainwater cistern",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-wa-cistern": {
+      "quantityName": "rainwater stored in cistern",
+      "displayName": "Cistern water",
+      "opening": 60.0,
+      "closing": 60.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-potfix",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Potable fixtures: taps, kitchenettes, showers, lab sinks, drinking fountains",
+    "displayName": "Potable fixtures",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-wc",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Dual-flush toilets and low-flow urinals",
+    "displayName": "Toilets and urinals",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-jan",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Janitorial sinks and cleaning taps",
+    "displayName": "Janitorial sinks",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-septic",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Two-chamber primary settling tank, 6 m3",
+    "displayName": "Primary settling tank",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-wa-septic-water": {
+      "quantityName": "wastewater in settling tank",
+      "displayName": "Tank liquid",
+      "opening": 5.0,
+      "closing": 4.2,
+      "unit": "m3"
+     },
+     "bgrc-int-stk-wa-septic-sludge": {
+      "quantityName": "settled sludge and scum",
+      "displayName": "Sludge and scum",
+      "opening": 1.0,
+      "closing": 1.7999999999999998,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-wetland",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Subsurface-flow constructed treatment wetland, 150 m2, with bulrush and sedge planting",
+    "displayName": "Treatment wetland",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-wa-wetland-pore": {
+      "quantityName": "water in wetland gravel bed",
+      "displayName": "Wetland pore water",
+      "opening": 34.2,
+      "closing": 34.2,
+      "unit": "m3"
+     },
+     "bgrc-int-stk-wa-ev-wet": {
+      "quantityName": "storm water held in wetland freeboard",
+      "displayName": "Wetland freeboard",
+      "opening": 0.0,
+      "closing": 13.5,
+      "unit": "m3"
+     },
+     "bgrc-int-stk-ha-live-wetland": {
+      "quantityName": "live plant biomass (above and below ground) in treatment wetland plants",
+      "displayName": "Wetland biomass",
+      "opening": 0.0,
+      "closing": 0.3,
+      "unit": "t DM"
+     },
+     "bgrc-int-stk-ha-q-wetland": {
+      "quantityName": "habitat quality of treatment wetland plants (area x condition score)",
+      "displayName": "Wetland quality",
+      "opening": 0.0012000000000000001,
+      "closing": 0.0075,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-polish",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Recirculating sand filter and UV disinfection unit (water plant room)",
+    "displayName": "Sand filter and UV",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-reclaim",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Reclaimed water tank, 8 m3, with booster pump",
+    "displayName": "Reclaimed water tank",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-wa-reclaim": {
+      "quantityName": "treated water held for toilet flushing",
+      "displayName": "Reclaimed water",
+      "opening": 6.0,
+      "closing": 6.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-disp",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Planted subsurface dispersal bed, 150 m2, under meadow in clean fill",
+    "displayName": "Dispersal bed",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-irr",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Drip irrigation network and lagoon irrigation pump",
+    "displayName": "Irrigation network",
+    "system": "water",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-gardens",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Demonstration gardens, 600 m2: irrigated native cultivar, pollinator and edible beds",
+    "displayName": "Demonstration gardens",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-ha-live-gardens": {
+      "quantityName": "live plant biomass (above and below ground) in demonstration gardens",
+      "displayName": "Gardens biomass",
+      "opening": 0.0,
+      "closing": 0.48,
+      "unit": "t DM"
+     },
+     "bgrc-int-stk-ha-q-gardens": {
+      "quantityName": "habitat quality of demonstration gardens (area x condition score)",
+      "displayName": "Gardens quality",
+      "opening": 0.0048000000000000004,
+      "closing": 0.024,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-slopes",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Restored slopes: meadow, woodland, shrubland and under-array meadow, 8697 m2",
+    "displayName": "Restored slopes",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-wa-ev-slope": {
+      "quantityName": "storm water retained in slope and garden soils",
+      "displayName": "Slope soil retention",
+      "opening": 0.0,
+      "closing": 536.8340090506474,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-paving",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Permeable paving with open-graded sub-base, 900 m2",
+    "displayName": "Permeable paving",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-wa-ev-pave": {
+      "quantityName": "storm water held in paving sub-base",
+      "displayName": "Sub-base storage",
+      "opening": 0.0,
+      "closing": 81.0,
+      "unit": "m3"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-lagoon",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat",
+    "displayName": "Lagoon",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-wa-lagoon": {
+      "quantityName": "water in lagoon",
+      "displayName": "Lagoon water",
+      "opening": 400.0,
+      "closing": 400.0,
+      "unit": "m3"
+     },
+     "bgrc-int-stk-wa-ev-lag": {
+      "quantityName": "storm water held above lagoon normal pool",
+      "displayName": "Lagoon storm storage",
+      "opening": 0.0,
+      "closing": 270.0,
+      "unit": "m3"
+     },
+     "bgrc-int-stk-ha-live-lagoon": {
+      "quantityName": "live plant biomass (above and below ground) in lagoon aquatic community",
+      "displayName": "Lagoon biomass",
+      "opening": 0.0,
+      "closing": 0.24,
+      "unit": "t DM"
+     },
+     "bgrc-int-stk-ha-q-lagoon": {
+      "quantityName": "habitat quality of lagoon aquatic community (area x condition score)",
+      "displayName": "Lagoon quality",
+      "opening": 0.0032000000000000006,
+      "closing": 0.024,
+      "unit": "habitat-ha"
+     },
+     "bgrc-int-stk-ha-fauna": {
+      "quantityName": "fish, amphibian and aquatic invertebrate biomass in the lagoon",
+      "displayName": "Lagoon fauna",
+      "opening": 0.0,
+      "closing": 0.0015,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-raing",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Rain gardens / bioretention cells, 500 m2, with wet meadow planting and fishless amphibian pools",
+    "displayName": "Rain gardens",
+    "system": "water",
+    "stock": {
+     "bgrc-int-stk-wa-ev-rg": {
+      "quantityName": "storm water held in rain garden ponding, soil and gravel",
+      "displayName": "Rain garden storage",
+      "opening": 0.0,
+      "closing": 144.31965761601913,
+      "unit": "m3"
+     },
+     "bgrc-int-stk-ha-live-raing": {
+      "quantityName": "live plant biomass (above and below ground) in rain garden wet meadow",
+      "displayName": "Rain garden biomass",
+      "opening": 0.0,
+      "closing": 0.7000000000000001,
+      "unit": "t DM"
+     },
+     "bgrc-int-stk-ha-q-raing": {
+      "quantityName": "habitat quality of rain garden wet meadow (area x condition score)",
+      "displayName": "Rain garden quality",
+      "opening": 0.004000000000000001,
+      "closing": 0.03,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-plant",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Water plant room pumps, UV lamp, lagoon circulator and controls",
+    "displayName": "Water pumps and UV",
+    "system": "energy",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-readymix",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional ready-mix concrete plant (about 45 km)",
+    "displayName": "Ready-mix plant",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-steelmill",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km)",
+    "displayName": "Steel mini-mill",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-timberfab",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km)",
+    "displayName": "FSC timber fabricator",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-salvage",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km)",
+    "displayName": "Salvage yards",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-quarry",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Local stone quarry and clay pit (about 60 km)",
+    "displayName": "Local quarry and clay pit",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-products",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km)",
+    "displayName": "Building product makers",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-mepmfr",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Mechanical, electrical and plumbing equipment manufacturers (about 1200 km)",
+    "displayName": "MEP equipment makers",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-pvmfr",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Photovoltaic module and battery manufacturers (about 9000 km)",
+    "displayName": "PV and battery makers",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-compost",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings",
+    "displayName": "Campus compost facility",
+    "system": "habitat",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-existing",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing public-works structures and pavements on the brownfield",
+    "displayName": "Existing yard structures",
+    "system": "materials",
+    "stock": {
+     "bgrc-int-stk-ma-existing": {
+      "quantityName": "materials in existing structures and pavements",
+      "displayName": "Existing structures",
+      "opening": 2325.0,
+      "closing": 0.0,
+      "unit": "t"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-yard",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "On-site deconstruction, crushing and waste-sorting yard",
+    "displayName": "Sorting and crushing yard",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-found",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Substructure: foundations, ground slab, retaining walls, cistern, floor toppings",
+    "displayName": "Substructure and concrete",
+    "system": "materials",
+    "stock": {
+     "bgrc-int-stk-ma-mass-found": {
+      "quantityName": "materials incorporated in substructure and concrete",
+      "displayName": "Substructure and concrete mass",
+      "opening": 0.0,
+      "closing": 1498.0299999999997,
+      "unit": "t"
+     },
+     "bgrc-int-stk-ma-ec-found": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for substructure and concrete",
+      "displayName": "Substructure and con CO2e",
+      "opening": 0.0,
+      "closing": 115.123815,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-frame",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Mass-timber superstructure: CLT floors and roof, glulam frame, connectors",
+    "displayName": "Mass-timber structure",
+    "system": "materials",
+    "stock": {
+     "bgrc-int-stk-ma-mass-frame": {
+      "quantityName": "materials incorporated in mass-timber structure",
+      "displayName": "Mass-timber structure mass",
+      "opening": 0.0,
+      "closing": 234.435,
+      "unit": "t"
+     },
+     "bgrc-int-stk-ma-ec-frame": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for mass-timber structure",
+      "displayName": "Mass-timber structur CO2e",
+      "opening": 0.0,
+      "closing": 73.272975,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-env",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Building envelope: walls, cladding, windows, roof build-up, green roof",
+    "displayName": "Building envelope",
+    "system": "materials",
+    "stock": {
+     "bgrc-int-stk-ma-mass-env": {
+      "quantityName": "materials incorporated in building envelope",
+      "displayName": "Building envelope mass",
+      "opening": 0.0,
+      "closing": 164.55296733333336,
+      "unit": "t"
+     },
+     "bgrc-int-stk-ma-ec-env": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for building envelope",
+      "displayName": "Building envelope CO2e",
+      "opening": 0.0,
+      "closing": 126.41443609360002,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-int",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Interiors: partitions, finishes, fitted furniture",
+    "displayName": "Interiors and finishes",
+    "system": "materials",
+    "stock": {
+     "bgrc-int-stk-ma-mass-int": {
+      "quantityName": "materials incorporated in interiors and finishes",
+      "displayName": "Interiors and finishes mass",
+      "opening": 0.0,
+      "closing": 98.408,
+      "unit": "t"
+     },
+     "bgrc-int-stk-ma-ec-int": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for interiors and finishes",
+      "displayName": "Interiors and finish CO2e",
+      "opening": 0.0,
+      "closing": 25.9602,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-mep",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Building services: MEP, photovoltaics, battery, borefield",
+    "displayName": "Services and PV",
+    "system": "materials",
+    "stock": {
+     "bgrc-int-stk-ma-mass-mep": {
+      "quantityName": "materials incorporated in services and pv",
+      "displayName": "Services and PV mass",
+      "opening": 0.0,
+      "closing": 78.43333982893354,
+      "unit": "t"
+     },
+     "bgrc-int-stk-ma-ec-mep": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for services and pv",
+      "displayName": "Services and PV CO2e",
+      "opening": 0.0,
+      "closing": 215.0101480047603,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-sitew",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Site works: paving, gabion walls, stone, liners, boardwalk, soils",
+    "displayName": "Site works",
+    "system": "materials",
+    "stock": {
+     "bgrc-int-stk-ma-mass-sitew": {
+      "quantityName": "materials incorporated in site works",
+      "displayName": "Site works mass",
+      "opening": 0.0,
+      "closing": 1665.4,
+      "unit": "t"
+     },
+     "bgrc-int-stk-ma-ec-sitew": {
+      "quantityName": "embodied carbon (A1-A3) of materials bought for site works",
+      "displayName": "Site works CO2e",
+      "opening": 0.0,
+      "closing": 65.42024,
+      "unit": "tCO2e"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-recycler",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Regional recycling processors and manufacturer take-back (aggregate, asphalt, metals, wood, gypsum, cardboard)",
+    "displayName": "Recyclers and take-back",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-landfill",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Regional landfill and licensed disposal facility",
+    "displayName": "Landfill",
+    "system": "materials",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-nursery",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock)",
+    "displayName": "Native plant nursery",
+    "system": "habitat",
+    "stock": {}
+   },
+   {
+    "$dtId": "bgrc-int-ruderal",
+    "$metadata": {
+     "$model": "dtmi:com:example:InputTwin;2"
+    },
+    "name": "Existing ruderal and invasive vegetation on the brownfield",
+    "displayName": "Existing ruderal vegetation",
+    "system": "habitat",
+    "stock": {
+     "bgrc-int-stk-ha-ruderal": {
+      "quantityName": "live biomass of ruderal and invasive vegetation",
+      "displayName": "Ruderal biomass",
+      "opening": 2.8800000000000003,
+      "closing": 0.0,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-woodland",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Oak-hickory woodland on steep slopes, 3600 m2",
+    "displayName": "Oak-hickory woodland",
+    "system": "habitat",
+    "stock": {
+     "bgrc-int-stk-ha-live-woodland": {
+      "quantityName": "live plant biomass (above and below ground) in oak-hickory woodland",
+      "displayName": "Woodland biomass",
+      "opening": 0.0,
+      "closing": 12.6,
+      "unit": "t DM"
+     },
+     "bgrc-int-stk-ha-q-woodland": {
+      "quantityName": "habitat quality of oak-hickory woodland (area x condition score)",
+      "displayName": "Woodland quality",
+      "opening": 0.028800000000000006,
+      "closing": 0.216,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-shrub",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Native shrubland and woodland edge, 1247 m2",
+    "displayName": "Shrubland and edge",
+    "system": "habitat",
+    "stock": {
+     "bgrc-int-stk-ha-live-shrub": {
+      "quantityName": "live plant biomass (above and below ground) in shrubland and edge",
+      "displayName": "Shrubland biomass",
+      "opening": 0.0,
+      "closing": 2.7426666666666653,
+      "unit": "t DM"
+     },
+     "bgrc-int-stk-ha-q-shrub": {
+      "quantityName": "habitat quality of shrubland and edge (area x condition score)",
+      "displayName": "Shrubland quality",
+      "opening": 0.00997333333333333,
+      "closing": 0.07479999999999996,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-meadow",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Native tallgrass and forb meadow on slopes, 3500 m2",
+    "displayName": "Native meadow",
+    "system": "habitat",
+    "stock": {
+     "bgrc-int-stk-ha-live-meadow": {
+      "quantityName": "live plant biomass (above and below ground) in native meadow",
+      "displayName": "Meadow biomass",
+      "opening": 0.0,
+      "closing": 3.8499999999999996,
+      "unit": "t DM"
+     },
+     "bgrc-int-stk-ha-q-meadow": {
+      "quantityName": "habitat quality of native meadow (area x condition score)",
+      "displayName": "Meadow quality",
+      "opening": 0.028000000000000004,
+      "closing": 0.24499999999999997,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-pvmeadow",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Shade-tolerant meadow under the solar slope array, 350 m2",
+    "displayName": "Meadow under solar array",
+    "system": "habitat",
+    "stock": {
+     "bgrc-int-stk-ha-live-pvmeadow": {
+      "quantityName": "live plant biomass (above and below ground) in meadow under solar array",
+      "displayName": "Array meadow biomass",
+      "opening": 0.0,
+      "closing": 0.231,
+      "unit": "t DM"
+     },
+     "bgrc-int-stk-ha-q-pvmeadow": {
+      "quantityName": "habitat quality of meadow under solar array (area x condition score)",
+      "displayName": "Array meadow quality",
+      "opening": 0.002800000000000001,
+      "closing": 0.015750000000000004,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-groof",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Green roof: native sedge, forb and sedum mix, 339 m2",
+    "displayName": "Green roof planting",
+    "system": "habitat",
+    "stock": {
+     "bgrc-int-stk-ha-live-groof": {
+      "quantityName": "live plant biomass (above and below ground) in green roof planting",
+      "displayName": "Green roof biomass",
+      "opening": 0.0,
+      "closing": 0.08483333333333334,
+      "unit": "t DM"
+     },
+     "bgrc-int-stk-ha-q-groof": {
+      "quantityName": "habitat quality of green roof planting (area x condition score)",
+      "displayName": "Green roof quality",
+      "opening": 0.0027146666666666673,
+      "closing": 0.013573333333333335,
+      "unit": "habitat-ha"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-atrium",
+    "$metadata": {
+     "$model": "dtmi:com:example:ProcessTwin;2"
+    },
+    "name": "Atrium planting beds and green wall, 60 m2",
+    "displayName": "Atrium planting",
+    "system": "habitat",
+    "stock": {
+     "bgrc-int-stk-ha-live-atrium": {
+      "quantityName": "live plant biomass in atrium beds and green wall",
+      "displayName": "Atrium plant biomass",
+      "opening": 0.0,
+      "closing": 0.018,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-soil",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m",
+    "displayName": "Rebuilt soil profile",
+    "system": "habitat",
+    "stock": {
+     "bgrc-int-stk-ha-som": {
+      "quantityName": "soil organic matter in rebuilt soil profile",
+      "displayName": "Soil organic matter",
+      "opening": 41.145999999999994,
+      "closing": 84.52886005502086,
+      "unit": "t DM"
+     }
+    }
+   },
+   {
+    "$dtId": "bgrc-int-septage",
+    "$metadata": {
+     "$model": "dtmi:com:example:OutputTwin;2"
+    },
+    "name": "Municipal wastewater plant septage receiving station",
+    "displayName": "Septage receiving station",
+    "system": "water",
+    "stock": {}
+   }
+  ],
+  "relationships": [
+   {
+    "$relationshipId": "bgrc-int-rel-bounded",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-boundary",
+    "$relationshipName": "boundedBy"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-bldg",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-bldg",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-pvroof",
+    "$sourceId": "bgrc-int-roof",
+    "$targetId": "bgrc-int-pvroof",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-pvslope",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-pvslope",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-inv",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-inv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-swbd",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-swbd",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-bess",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-bess",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-gshp",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-gshp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-bore",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-bore",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-erv",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-erv",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-sitepanel",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-sitepanel",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-roof",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-roof",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-cistern",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-cistern",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-potfix",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-potfix",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-wc",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-wc",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-jan",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-jan",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-septic",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-septic",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-wetland",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-wetland",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-polish",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-polish",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-reclaim",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-reclaim",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-disp",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-disp",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-irr",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-irr",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-gardens",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-gardens",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-slopes",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-slopes",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-paving",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-paving",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-lagoon",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-raing",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-plant",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-plant",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-existing",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-existing",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-yard",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-found",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-found",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-frame",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-frame",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-env",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-env",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-int",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-int",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-mep",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-mep",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-sitew",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-ruderal",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-ruderal",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-woodland",
+    "$sourceId": "bgrc-int-slopes",
+    "$targetId": "bgrc-int-woodland",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-shrub",
+    "$sourceId": "bgrc-int-slopes",
+    "$targetId": "bgrc-int-shrub",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-meadow",
+    "$sourceId": "bgrc-int-slopes",
+    "$targetId": "bgrc-int-meadow",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-pvmeadow",
+    "$sourceId": "bgrc-int-slopes",
+    "$targetId": "bgrc-int-pvmeadow",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-groof",
+    "$sourceId": "bgrc-int-roof",
+    "$targetId": "bgrc-int-groof",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-atrium",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-atrium",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-contains-soil",
+    "$sourceId": "bgrc-int-site",
+    "$targetId": "bgrc-int-soil",
+    "$relationshipName": "spatiallyContains"
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-pvroof--inv--energy",
+    "$sourceId": "bgrc-int-pvroof",
+    "$targetId": "bgrc-int-inv",
+    "$relationshipName": "flowsTo",
+    "name": "Roof photovoltaic array, 72.6 kWp, 10 deg tilt to String inverters, 110 kW AC total (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-pvroof-dc": {
+      "quantityName": "DC electricity from roof array",
+      "displayName": "Roof DC power",
+      "value": 84.8990289517448,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-pvslope--inv--energy",
+    "$sourceId": "bgrc-int-pvslope",
+    "$targetId": "bgrc-int-inv",
+    "$relationshipName": "flowsTo",
+    "name": "South-slope ground-mount photovoltaic array, 50.6 kWp, 30 deg tilt, over meadow to String inverters, 110 kW AC total (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-pvslope-dc": {
+      "quantityName": "DC electricity from slope array",
+      "displayName": "Slope DC power",
+      "value": 62.487107834442625,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-inv--swbd--energy",
+    "$sourceId": "bgrc-int-inv",
+    "$targetId": "bgrc-int-swbd",
+    "$relationshipName": "flowsTo",
+    "name": "String inverters, 110 kW AC total to Main switchboard with bidirectional revenue meter (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-inv-ac": {
+      "quantityName": "AC electricity from inverters",
+      "displayName": "PV AC power",
+      "value": 142.9645526826018,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-swbd--bldg--energy",
+    "$sourceId": "bgrc-int-swbd",
+    "$targetId": "bgrc-int-bldg",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Education, research and office building, 2,260 m2 (conditioned volume, end uses; contains fixtures, plant and assemblies) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-el-bldg": {
+      "quantityName": "electricity for lighting, plug loads, IT and hydronic pumps",
+      "displayName": "Building electricity",
+      "value": 69.51312,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-swbd--erv--energy",
+    "$sourceId": "bgrc-int-swbd",
+    "$targetId": "bgrc-int-erv",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Dedicated outdoor air unit with energy-recovery wheel (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-el-erv": {
+      "quantityName": "electricity for outdoor-air fans",
+      "displayName": "Fan electricity",
+      "value": 3.5942399999999997,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-swbd--gshp--energy",
+    "$sourceId": "bgrc-int-swbd",
+    "$targetId": "bgrc-int-gshp",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Ground-source heat pump plant (water-to-water, heating, cooling and hot water) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-el-gshp": {
+      "quantityName": "electricity for heat pumps and source pumps",
+      "displayName": "Heat pump electricity",
+      "value": 10.800169262948916,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-swbd--sitepanel--energy",
+    "$sourceId": "bgrc-int-swbd",
+    "$targetId": "bgrc-int-sitepanel",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Site distribution panel (path lighting, EV chargers, water-system pumps) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-el-site": {
+      "quantityName": "electricity for site lighting, EV charging and water-system pumps",
+      "displayName": "Site electricity",
+      "value": 10.00714384,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-swbd--bess--energy",
+    "$sourceId": "bgrc-int-swbd",
+    "$targetId": "bgrc-int-bess",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to Lithium iron phosphate battery, 120 kWh / 60 kW (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-el-charge": {
+      "quantityName": "electricity charging the battery",
+      "displayName": "Battery charging",
+      "value": 21.497317775954418,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-bess--swbd--energy",
+    "$sourceId": "bgrc-int-bess",
+    "$targetId": "bgrc-int-swbd",
+    "$relationshipName": "flowsTo",
+    "name": "Lithium iron phosphate battery, 120 kWh / 60 kW to Main switchboard with bidirectional revenue meter (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-el-discharge": {
+      "quantityName": "electricity discharged from the battery",
+      "displayName": "Battery discharge",
+      "value": 19.347585998358976,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-swbd--grid--energy",
+    "$sourceId": "bgrc-int-swbd",
+    "$targetId": "bgrc-int-grid",
+    "$relationshipName": "flowsTo",
+    "name": "Main switchboard with bidirectional revenue meter to City electric distribution feeder (net-metered service connection) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-el-export": {
+      "quantityName": "surplus electricity exported to the grid",
+      "displayName": "Grid export",
+      "value": 55.05711865546323,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-grid--swbd--energy",
+    "$sourceId": "bgrc-int-grid",
+    "$targetId": "bgrc-int-swbd",
+    "$relationshipName": "flowsTo",
+    "name": "City electric distribution feeder (net-metered service connection) to Main switchboard with bidirectional revenue meter (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-el-import": {
+      "quantityName": "electricity imported from the grid",
+      "displayName": "Grid import",
+      "value": 8.156970853405793,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-gshp--bldg--energy",
+    "$sourceId": "bgrc-int-gshp",
+    "$targetId": "bgrc-int-bldg",
+    "$relationshipName": "flowsTo",
+    "name": "Ground-source heat pump plant (water-to-water, heating, cooling and hot water) to Education, research and office building, 2,260 m2 (conditioned volume, end uses; contains fixtures, plant and assemblies) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-heat-space": {
+      "quantityName": "space heating delivered to the building",
+      "displayName": "Space heating",
+      "value": 23.184112881629936,
+      "unit": "MWh/year"
+     },
+     "bgrc-int-flw-en-heat-dhw": {
+      "quantityName": "domestic hot water heat",
+      "displayName": "Hot water heat",
+      "value": 4.0813500000000005,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-bldg--gshp--energy",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-gshp",
+    "$relationshipName": "flowsTo",
+    "name": "Education, research and office building, 2,260 m2 (conditioned volume, end uses; contains fixtures, plant and assemblies) to Ground-source heat pump plant (water-to-water, heating, cooling and hot water) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-heat-cooling": {
+      "quantityName": "heat removed from the building by cooling (sensible and latent)",
+      "displayName": "Cooling heat removed",
+      "value": 22.02596281253698,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-bore--gshp--energy",
+    "$sourceId": "bgrc-int-bore",
+    "$targetId": "bgrc-int-gshp",
+    "$relationshipName": "flowsTo",
+    "name": "Geo-exchange borefield, 7 x 135 m closed-loop bores under the entry terrace to Ground-source heat pump plant (water-to-water, heating, cooling and hot water) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-heat-ground-ext": {
+      "quantityName": "heat extracted from the ground",
+      "displayName": "Ground heat extracted",
+      "value": 20.470014130051382,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-gshp--bore--energy",
+    "$sourceId": "bgrc-int-gshp",
+    "$targetId": "bgrc-int-bore",
+    "$relationshipName": "flowsTo",
+    "name": "Ground-source heat pump plant (water-to-water, heating, cooling and hot water) to Geo-exchange borefield, 7 x 135 m closed-loop bores under the entry terrace (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-heat-ground-rej": {
+      "quantityName": "heat rejected to the ground",
+      "displayName": "Heat rejected to ground",
+      "value": 26.03068332390734,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-bldg--erv--energy",
+    "$sourceId": "bgrc-int-bldg",
+    "$targetId": "bgrc-int-erv",
+    "$relationshipName": "flowsTo",
+    "name": "Education, research and office building, 2,260 m2 (conditioned volume, end uses; contains fixtures, plant and assemblies) to Dedicated outdoor air unit with energy-recovery wheel (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-heat-exhaust": {
+      "quantityName": "heat in exhaust air above outdoor temperature",
+      "displayName": "Exhaust air heat",
+      "value": 43.30491428571429,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-erv--bldg--energy",
+    "$sourceId": "bgrc-int-erv",
+    "$targetId": "bgrc-int-bldg",
+    "$relationshipName": "flowsTo",
+    "name": "Dedicated outdoor air unit with energy-recovery wheel to Education, research and office building, 2,260 m2 (conditioned volume, end uses; contains fixtures, plant and assemblies) (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-en-heat-recovered": {
+      "quantityName": "recovered heat and fan heat in supply air",
+      "displayName": "Recovered supply heat",
+      "value": 36.441051428571434,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-muni--potfix--water",
+    "$sourceId": "bgrc-int-muni",
+    "$targetId": "bgrc-int-potfix",
+    "$relationshipName": "flowsTo",
+    "name": "Municipal potable water main (campus service connection) to Potable fixtures: taps, kitchenettes, showers, lab sinks, drinking fountains (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-muni-potable": {
+      "quantityName": "municipal potable water",
+      "displayName": "Municipal potable",
+      "value": 167.23199999999997,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-potfix--septic--water",
+    "$sourceId": "bgrc-int-potfix",
+    "$targetId": "bgrc-int-septic",
+    "$relationshipName": "flowsTo",
+    "name": "Potable fixtures: taps, kitchenettes, showers, lab sinks, drinking fountains to Two-chamber primary settling tank, 6 m3 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-grey": {
+      "quantityName": "greywater from taps, showers, kitchenettes and lab sinks",
+      "displayName": "Greywater",
+      "value": 138.83999999999997,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-reclaim--wc--water",
+    "$sourceId": "bgrc-int-reclaim",
+    "$targetId": "bgrc-int-wc",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed water tank, 8 m3, with booster pump to Dual-flush toilets and low-flow urinals (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-reclaim-wc": {
+      "quantityName": "reclaimed water for flushing",
+      "displayName": "Flush water",
+      "value": 172.78559999999996,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-wc--septic--water",
+    "$sourceId": "bgrc-int-wc",
+    "$targetId": "bgrc-int-septic",
+    "$relationshipName": "flowsTo",
+    "name": "Dual-flush toilets and low-flow urinals to Two-chamber primary settling tank, 6 m3 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-black": {
+      "quantityName": "toilet and urinal wastewater",
+      "displayName": "Blackwater",
+      "value": 172.78559999999996,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-cistern--jan--water",
+    "$sourceId": "bgrc-int-cistern",
+    "$targetId": "bgrc-int-jan",
+    "$relationshipName": "flowsTo",
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter to Janitorial sinks and cleaning taps (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-cist-jan": {
+      "quantityName": "rainwater for cleaning",
+      "displayName": "Cleaning water",
+      "value": 12.479999999999997,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-jan--septic--water",
+    "$sourceId": "bgrc-int-jan",
+    "$targetId": "bgrc-int-septic",
+    "$relationshipName": "flowsTo",
+    "name": "Janitorial sinks and cleaning taps to Two-chamber primary settling tank, 6 m3 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-jan-ww": {
+      "quantityName": "janitorial wastewater",
+      "displayName": "Cleaning wastewater",
+      "value": 12.479999999999997,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-septic--wetland--water",
+    "$sourceId": "bgrc-int-septic",
+    "$targetId": "bgrc-int-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "Two-chamber primary settling tank, 6 m3 to Subsurface-flow constructed treatment wetland, 150 m2, with bulrush and sedge planting (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-settled": {
+      "quantityName": "settled wastewater",
+      "displayName": "Settled wastewater",
+      "value": 323.7856,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-wetland--polish--water",
+    "$sourceId": "bgrc-int-wetland",
+    "$targetId": "bgrc-int-polish",
+    "$relationshipName": "flowsTo",
+    "name": "Subsurface-flow constructed treatment wetland, 150 m2, with bulrush and sedge planting to Recirculating sand filter and UV disinfection unit (water plant room) (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-wet-out": {
+      "quantityName": "wetland effluent",
+      "displayName": "Wetland effluent",
+      "value": 334.8856,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-polish--reclaim--water",
+    "$sourceId": "bgrc-int-polish",
+    "$targetId": "bgrc-int-reclaim",
+    "$relationshipName": "flowsTo",
+    "name": "Recirculating sand filter and UV disinfection unit (water plant room) to Reclaimed water tank, 8 m3, with booster pump (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-polished": {
+      "quantityName": "filtered and disinfected water",
+      "displayName": "Treated water",
+      "value": 334.8856,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-reclaim--disp--water",
+    "$sourceId": "bgrc-int-reclaim",
+    "$targetId": "bgrc-int-disp",
+    "$relationshipName": "flowsTo",
+    "name": "Reclaimed water tank, 8 m3, with booster pump to Planted subsurface dispersal bed, 150 m2, under meadow in clean fill (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-surplus": {
+      "quantityName": "treated water surplus to flushing",
+      "displayName": "Treated surplus",
+      "value": 162.1,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-roof--cistern--water",
+    "$sourceId": "bgrc-int-roof",
+    "$targetId": "bgrc-int-cistern",
+    "$relationshipName": "flowsTo",
+    "name": "Building roof: 414 m2 PV/hard roof and 339 m2 green roof to Buried rainwater cistern, 60 m3, with first-flush diverter and filter (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-harvest": {
+      "quantityName": "roof runoff harvested",
+      "displayName": "Harvested rain",
+      "value": 505.6011,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-roof--raing--water",
+    "$sourceId": "bgrc-int-roof",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Building roof: 414 m2 PV/hard roof and 339 m2 green roof to Rain gardens / bioretention cells, 500 m2, with wet meadow planting and fishless amphibian pools (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-firstflush": {
+      "quantityName": "first-flush diversion",
+      "displayName": "First flush",
+      "value": 19.665000000000003,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-cistern--irr--water",
+    "$sourceId": "bgrc-int-cistern",
+    "$targetId": "bgrc-int-irr",
+    "$relationshipName": "flowsTo",
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter to Drip irrigation network and lagoon irrigation pump (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-cist-irr": {
+      "quantityName": "rainwater for drip irrigation",
+      "displayName": "Irrigation rainwater",
+      "value": 118.58000000000007,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-cistern--lagoon--water",
+    "$sourceId": "bgrc-int-cistern",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter to Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-cist-over": {
+      "quantityName": "cistern overflow",
+      "displayName": "Cistern overflow",
+      "value": 374.5411,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-lagoon--irr--water",
+    "$sourceId": "bgrc-int-lagoon",
+    "$targetId": "bgrc-int-irr",
+    "$relationshipName": "flowsTo",
+    "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat to Drip irrigation network and lagoon irrigation pump (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-lag-irr": {
+      "quantityName": "lagoon water for first-season establishment watering",
+      "displayName": "Establishment water",
+      "value": 22.200000000000003,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-irr--gardens--water",
+    "$sourceId": "bgrc-int-irr",
+    "$targetId": "bgrc-int-gardens",
+    "$relationshipName": "flowsTo",
+    "name": "Drip irrigation network and lagoon irrigation pump to Demonstration gardens, 600 m2: irrigated native cultivar, pollinator and edible beds (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-irr-gard": {
+      "quantityName": "drip irrigation to demonstration gardens",
+      "displayName": "Garden irrigation",
+      "value": 108.40000000000006,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-irr--roof--water",
+    "$sourceId": "bgrc-int-irr",
+    "$targetId": "bgrc-int-roof",
+    "$relationshipName": "flowsTo",
+    "name": "Drip irrigation network and lagoon irrigation pump to Building roof: 414 m2 PV/hard roof and 339 m2 green roof (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-irr-green": {
+      "quantityName": "drought irrigation to green roof",
+      "displayName": "Green roof irrigation",
+      "value": 10.180000000000001,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-irr--slopes--water",
+    "$sourceId": "bgrc-int-irr",
+    "$targetId": "bgrc-int-slopes",
+    "$relationshipName": "flowsTo",
+    "name": "Drip irrigation network and lagoon irrigation pump to Restored slopes: meadow, woodland, shrubland and under-array meadow, 8697 m2 (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-irr-est": {
+      "quantityName": "establishment watering of new woodland and shrub plantings",
+      "displayName": "Establishment watering",
+      "value": 22.200000000000003,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-gardens--raing--water",
+    "$sourceId": "bgrc-int-gardens",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Demonstration gardens, 600 m2: irrigated native cultivar, pollinator and edible beds to Rain gardens / bioretention cells, 500 m2, with wet meadow planting and fishless amphibian pools (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-gard-run": {
+      "quantityName": "garden runoff",
+      "displayName": "Garden runoff",
+      "value": 57.0,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-slopes--lagoon--water",
+    "$sourceId": "bgrc-int-slopes",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Restored slopes: meadow, woodland, shrubland and under-array meadow, 8697 m2 to Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-slope-run": {
+      "quantityName": "slope runoff collected by swales",
+      "displayName": "Slope runoff",
+      "value": 1239.2749999999999,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-paving--raing--water",
+    "$sourceId": "bgrc-int-paving",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Permeable paving with open-graded sub-base, 900 m2 to Rain gardens / bioretention cells, 500 m2, with wet meadow planting and fishless amphibian pools (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-pave-over": {
+      "quantityName": "paving overflow",
+      "displayName": "Paving overflow",
+      "value": 42.75,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-lagoon--raing--water",
+    "$sourceId": "bgrc-int-lagoon",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat to Rain gardens / bioretention cells, 500 m2, with wet meadow planting and fishless amphibian pools (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-lag-over": {
+      "quantityName": "lagoon overflow above normal pool",
+      "displayName": "Lagoon overflow",
+      "value": 1679.6160999999997,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-roof--cistern--storm-event",
+    "$sourceId": "bgrc-int-roof",
+    "$targetId": "bgrc-int-cistern",
+    "$relationshipName": "flowsTo",
+    "name": "Building roof: 414 m2 PV/hard roof and 339 m2 green roof to Buried rainwater cistern, 60 m3, with first-flush diverter and filter (storm-event)",
+    "system": "storm-event",
+    "flow": {
+     "bgrc-int-flw-wa-ev-roof-cist": {
+      "quantityName": "storm roof runoff",
+      "displayName": "Storm roof runoff",
+      "value": 57.45366666666666,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-cistern--lagoon--storm-event",
+    "$sourceId": "bgrc-int-cistern",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Buried rainwater cistern, 60 m3, with first-flush diverter and filter to Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat (storm-event)",
+    "system": "storm-event",
+    "flow": {
+     "bgrc-int-flw-wa-ev-cist-lag": {
+      "quantityName": "storm overflow of a full cistern",
+      "displayName": "Storm cistern overflow",
+      "value": 57.45366666666666,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-slopes--lagoon--storm-event",
+    "$sourceId": "bgrc-int-slopes",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Restored slopes: meadow, woodland, shrubland and under-array meadow, 8697 m2 to Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat (storm-event)",
+    "system": "storm-event",
+    "flow": {
+     "bgrc-int-flw-wa-ev-slope-lag": {
+      "quantityName": "storm runoff from slopes and gardens",
+      "displayName": "Storm slope runoff",
+      "value": 299.86599094935247,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-lagoon--raing--storm-event",
+    "$sourceId": "bgrc-int-lagoon",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat to Rain gardens / bioretention cells, 500 m2, with wet meadow planting and fishless amphibian pools (storm-event)",
+    "system": "storm-event",
+    "flow": {
+     "bgrc-int-flw-wa-ev-lag-rg": {
+      "quantityName": "storm overflow from lagoon to rain gardens",
+      "displayName": "Storm lagoon overflow",
+      "value": 123.31965761601913,
+      "unit": "m3/event"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-sitepanel--plant--energy",
+    "$sourceId": "bgrc-int-sitepanel",
+    "$targetId": "bgrc-int-plant",
+    "$relationshipName": "flowsTo",
+    "name": "Site distribution panel (path lighting, EV chargers, water-system pumps) to Water plant room pumps, UV lamp, lagoon circulator and controls (energy)",
+    "system": "energy",
+    "flow": {
+     "bgrc-int-flw-wa-el-water": {
+      "quantityName": "electricity for water-system pumps, UV and controls",
+      "displayName": "Water-system electricity",
+      "value": 2.00714384,
+      "unit": "MWh/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-readymix--found--materials",
+    "$sourceId": "bgrc-int-readymix",
+    "$targetId": "bgrc-int-found",
+    "$relationshipName": "flowsTo",
+    "name": "Regional ready-mix concrete plant (about 45 km) to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m01": {
+      "quantityName": "low-carbon ready-mix concrete",
+      "displayName": "low-carbon ready-mix concrete",
+      "value": 1099.2383999999997,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-readymix--found--embodied-carbon",
+    "$sourceId": "bgrc-int-readymix",
+    "$targetId": "bgrc-int-found",
+    "$relationshipName": "flowsTo",
+    "name": "Regional ready-mix concrete plant (about 45 km) to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c01": {
+      "quantityName": "embodied carbon of low-carbon ready-mix concrete",
+      "displayName": "CO2e: low-carbon ready-mix con",
+      "value": 87.02303999999998,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-steelmill--found--materials",
+    "$sourceId": "bgrc-int-steelmill",
+    "$targetId": "bgrc-int-found",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m02": {
+      "quantityName": "reinforcing steel, 97 % recycled",
+      "displayName": "reinforcing steel, 97 % rec...",
+      "value": 35.298100000000005,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-steelmill--found--embodied-carbon",
+    "$sourceId": "bgrc-int-steelmill",
+    "$targetId": "bgrc-int-found",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c02": {
+      "quantityName": "embodied carbon of reinforcing steel, 97 % recycled",
+      "displayName": "CO2e: reinforcing steel, 97 % ",
+      "value": 26.473575000000004,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-yard--found--materials",
+    "$sourceId": "bgrc-int-yard",
+    "$targetId": "bgrc-int-found",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m03": {
+      "quantityName": "crushed site concrete as sub-slab fill",
+      "displayName": "crushed site concrete as su...",
+      "value": 406.8,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-yard--found--embodied-carbon",
+    "$sourceId": "bgrc-int-yard",
+    "$targetId": "bgrc-int-found",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Substructure: foundations, ground slab, retaining walls, cistern, floor toppings (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c03": {
+      "quantityName": "embodied carbon of crushed site concrete as sub-slab fill",
+      "displayName": "CO2e: crushed site concrete as",
+      "value": 1.6272,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-timberfab--frame--materials",
+    "$sourceId": "bgrc-int-timberfab",
+    "$targetId": "bgrc-int-frame",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Mass-timber superstructure: CLT floors and roof, glulam frame, connectors (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m04": {
+      "quantityName": "FSC cross-laminated timber panels",
+      "displayName": "FSC cross-laminated timber ...",
+      "value": 189.6027,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m05": {
+      "quantityName": "FSC glulam columns and beams",
+      "displayName": "FSC glulam columns and beams",
+      "value": 40.34100000000001,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-timberfab--frame--embodied-carbon",
+    "$sourceId": "bgrc-int-timberfab",
+    "$targetId": "bgrc-int-frame",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Mass-timber superstructure: CLT floors and roof, glulam frame, connectors (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c04": {
+      "quantityName": "embodied carbon of FSC cross-laminated timber panels",
+      "displayName": "CO2e: FSC cross-laminated timb",
+      "value": 47.400675,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c05": {
+      "quantityName": "embodied carbon of FSC glulam columns and beams",
+      "displayName": "CO2e: FSC glulam columns and b",
+      "value": 12.102300000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-steelmill--frame--materials",
+    "$sourceId": "bgrc-int-steelmill",
+    "$targetId": "bgrc-int-frame",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Mass-timber superstructure: CLT floors and roof, glulam frame, connectors (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m06": {
+      "quantityName": "steel connectors and fasteners",
+      "displayName": "steel connectors and fasteners",
+      "value": 9.18,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-steelmill--frame--embodied-carbon",
+    "$sourceId": "bgrc-int-steelmill",
+    "$targetId": "bgrc-int-frame",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Mass-timber superstructure: CLT floors and roof, glulam frame, connectors (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c06": {
+      "quantityName": "embodied carbon of steel connectors and fasteners",
+      "displayName": "CO2e: steel connectors and fas",
+      "value": 13.77,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-timberfab--env--materials",
+    "$sourceId": "bgrc-int-timberfab",
+    "$targetId": "bgrc-int-env",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m07": {
+      "quantityName": "FSC timber wall framing",
+      "displayName": "FSC timber wall framing",
+      "value": 13.461084000000003,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-timberfab--env--embodied-carbon",
+    "$sourceId": "bgrc-int-timberfab",
+    "$targetId": "bgrc-int-env",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c07": {
+      "quantityName": "embodied carbon of FSC timber wall framing",
+      "displayName": "CO2e: FSC timber wall framing",
+      "value": 3.365271000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-products--env--materials",
+    "$sourceId": "bgrc-int-products",
+    "$targetId": "bgrc-int-env",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m08": {
+      "quantityName": "FSC wood-fibre insulation",
+      "displayName": "FSC wood-fibre insulation",
+      "value": 46.68308400000001,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m10": {
+      "quantityName": "triple-glazed windows",
+      "displayName": "triple-glazed windows",
+      "value": 27.888604800000003,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m11": {
+      "quantityName": "PVC-free roof membrane and cover board",
+      "displayName": "PVC-free roof membrane and ...",
+      "value": 3.1640000000000006,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m12": {
+      "quantityName": "sheathing, air and vapour membranes, tapes",
+      "displayName": "sheathing, air and vapour m...",
+      "value": 13.845686400000004,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-products--env--embodied-carbon",
+    "$sourceId": "bgrc-int-products",
+    "$targetId": "bgrc-int-env",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c08": {
+      "quantityName": "embodied carbon of FSC wood-fibre insulation",
+      "displayName": "CO2e: FSC wood-fibre insulatio",
+      "value": 21.007387800000004,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c10": {
+      "quantityName": "embodied carbon of triple-glazed windows",
+      "displayName": "CO2e: triple-glazed windows",
+      "value": 78.08809344000001,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c11": {
+      "quantityName": "embodied carbon of PVC-free roof membrane and cover board",
+      "displayName": "CO2e: PVC-free roof membrane a",
+      "value": 11.074000000000002,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c12": {
+      "quantityName": "embodied carbon of sheathing, air and vapour membranes, tapes",
+      "displayName": "CO2e: sheathing, air and vapou",
+      "value": 8.307411840000002,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-salvage--env--materials",
+    "$sourceId": "bgrc-int-salvage",
+    "$targetId": "bgrc-int-env",
+    "$relationshipName": "flowsTo",
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m09": {
+      "quantityName": "salvaged barn-wood rainscreen cladding",
+      "displayName": "salvaged barn-wood rainscre...",
+      "value": 13.961067120000004,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-salvage--env--embodied-carbon",
+    "$sourceId": "bgrc-int-salvage",
+    "$targetId": "bgrc-int-env",
+    "$relationshipName": "flowsTo",
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c09": {
+      "quantityName": "embodied carbon of salvaged barn-wood rainscreen cladding",
+      "displayName": "CO2e: salvaged barn-wood rains",
+      "value": 0.4188320136000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-quarry--env--materials",
+    "$sourceId": "bgrc-int-quarry",
+    "$targetId": "bgrc-int-env",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m13": {
+      "quantityName": "green roof growing medium (local shale and compost blend)",
+      "displayName": "green roof growing medium (...",
+      "value": 51.918000000000006,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-quarry--env--embodied-carbon",
+    "$sourceId": "bgrc-int-quarry",
+    "$targetId": "bgrc-int-env",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Building envelope: walls, cladding, windows, roof build-up, green roof (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c13": {
+      "quantityName": "embodied carbon of green roof growing medium (local shale and compost blend)",
+      "displayName": "CO2e: green roof growing mediu",
+      "value": 4.153440000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-products--int--materials",
+    "$sourceId": "bgrc-int-products",
+    "$targetId": "bgrc-int-int",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Interiors: partitions, finishes, fitted furniture (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m14": {
+      "quantityName": "recycled-content gypsum board",
+      "displayName": "recycled-content gypsum board",
+      "value": 26.8488,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m18": {
+      "quantityName": "linoleum, cork and low-emission finishes",
+      "displayName": "linoleum, cork and low-emis...",
+      "value": 5.4,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-products--int--embodied-carbon",
+    "$sourceId": "bgrc-int-products",
+    "$targetId": "bgrc-int-int",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Interiors: partitions, finishes, fitted furniture (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c14": {
+      "quantityName": "embodied carbon of recycled-content gypsum board",
+      "displayName": "CO2e: recycled-content gypsum ",
+      "value": 6.7122,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c18": {
+      "quantityName": "embodied carbon of linoleum, cork and low-emission finishes",
+      "displayName": "CO2e: linoleum, cork and low-e",
+      "value": 8.100000000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-salvage--int--materials",
+    "$sourceId": "bgrc-int-salvage",
+    "$targetId": "bgrc-int-int",
+    "$relationshipName": "flowsTo",
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km) to Interiors: partitions, finishes, fitted furniture (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m15": {
+      "quantityName": "salvaged doors, millwork and wood flooring",
+      "displayName": "salvaged doors, millwork an...",
+      "value": 6.300000000000001,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m20": {
+      "quantityName": "reused access floor and furniture systems",
+      "displayName": "reused access floor and fur...",
+      "value": 12.24,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-salvage--int--embodied-carbon",
+    "$sourceId": "bgrc-int-salvage",
+    "$targetId": "bgrc-int-int",
+    "$relationshipName": "flowsTo",
+    "name": "Regional architectural salvage yards and deconstruction contractors (about 150 km) to Interiors: partitions, finishes, fitted furniture (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c15": {
+      "quantityName": "embodied carbon of salvaged doors, millwork and wood flooring",
+      "displayName": "CO2e: salvaged doors, millwork",
+      "value": 0.189,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c20": {
+      "quantityName": "embodied carbon of reused access floor and furniture systems",
+      "displayName": "CO2e: reused access floor and ",
+      "value": 0.6120000000000001,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-yard--int--materials",
+    "$sourceId": "bgrc-int-yard",
+    "$targetId": "bgrc-int-int",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Interiors: partitions, finishes, fitted furniture (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m16": {
+      "quantityName": "site timber re-milled for millwork",
+      "displayName": "site timber re-milled for m...",
+      "value": 3.3000000000000003,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m17": {
+      "quantityName": "salvaged site brick for feature walls and plinths",
+      "displayName": "salvaged site brick for fea...",
+      "value": 42.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-yard--int--embodied-carbon",
+    "$sourceId": "bgrc-int-yard",
+    "$targetId": "bgrc-int-int",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Interiors: partitions, finishes, fitted furniture (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c16": {
+      "quantityName": "embodied carbon of site timber re-milled for millwork",
+      "displayName": "CO2e: site timber re-milled fo",
+      "value": 0.099,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c17": {
+      "quantityName": "embodied carbon of salvaged site brick for feature walls and plinths",
+      "displayName": "CO2e: salvaged site brick for ",
+      "value": 0.168,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-steelmill--int--materials",
+    "$sourceId": "bgrc-int-steelmill",
+    "$targetId": "bgrc-int-int",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Interiors: partitions, finishes, fitted furniture (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m19": {
+      "quantityName": "recycled steel studs and misc. metals",
+      "displayName": "recycled steel studs and mi...",
+      "value": 8.4,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-steelmill--int--embodied-carbon",
+    "$sourceId": "bgrc-int-steelmill",
+    "$targetId": "bgrc-int-int",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Interiors: partitions, finishes, fitted furniture (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c19": {
+      "quantityName": "embodied carbon of recycled steel studs and misc. metals",
+      "displayName": "CO2e: recycled steel studs and",
+      "value": 10.08,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-mepmfr--mep--materials",
+    "$sourceId": "bgrc-int-mepmfr",
+    "$targetId": "bgrc-int-mep",
+    "$relationshipName": "flowsTo",
+    "name": "Mechanical, electrical and plumbing equipment manufacturers (about 1200 km) to Building services: MEP, photovoltaics, battery, borefield (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m21": {
+      "quantityName": "MEP equipment, ducts, PP/HDPE pipe, halogen-free cable",
+      "displayName": "MEP equipment, ducts, PP/HD...",
+      "value": 41.9004,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m24": {
+      "quantityName": "borefield HDPE loops and bentonite grout",
+      "displayName": "borefield HDPE loops and be...",
+      "value": 25.248740023801545,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-mepmfr--mep--embodied-carbon",
+    "$sourceId": "bgrc-int-mepmfr",
+    "$targetId": "bgrc-int-mep",
+    "$relationshipName": "flowsTo",
+    "name": "Mechanical, electrical and plumbing equipment manufacturers (about 1200 km) to Building services: MEP, photovoltaics, battery, borefield (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c21": {
+      "quantityName": "embodied carbon of MEP equipment, ducts, PP/HDPE pipe, halogen-free cable",
+      "displayName": "CO2e: MEP equipment, ducts, PP",
+      "value": 125.7012,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c24": {
+      "quantityName": "embodied carbon of borefield HDPE loops and bentonite grout",
+      "displayName": "CO2e: borefield HDPE loops and",
+      "value": 5.04974800476031,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-pvmfr--mep--materials",
+    "$sourceId": "bgrc-int-pvmfr",
+    "$targetId": "bgrc-int-mep",
+    "$relationshipName": "flowsTo",
+    "name": "Photovoltaic module and battery manufacturers (about 9000 km) to Building services: MEP, photovoltaics, battery, borefield (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m22": {
+      "quantityName": "photovoltaic modules and racking",
+      "displayName": "photovoltaic modules and ra...",
+      "value": 12.0594,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m23": {
+      "quantityName": "lithium iron phosphate battery",
+      "displayName": "lithium iron phosphate battery",
+      "value": 1.3,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-pvmfr--mep--embodied-carbon",
+    "$sourceId": "bgrc-int-pvmfr",
+    "$targetId": "bgrc-int-mep",
+    "$relationshipName": "flowsTo",
+    "name": "Photovoltaic module and battery manufacturers (about 9000 km) to Building services: MEP, photovoltaics, battery, borefield (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c22": {
+      "quantityName": "embodied carbon of photovoltaic modules and racking",
+      "displayName": "CO2e: photovoltaic modules and",
+      "value": 74.6592,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c23": {
+      "quantityName": "embodied carbon of lithium iron phosphate battery",
+      "displayName": "CO2e: lithium iron phosphate b",
+      "value": 9.6,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-yard--sitew--materials",
+    "$sourceId": "bgrc-int-yard",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m25": {
+      "quantityName": "crushed site concrete as paving sub-base and gabion fill",
+      "displayName": "crushed site concrete as pa...",
+      "value": 774.0,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m26": {
+      "quantityName": "site structural steel reused for canopy and trellis",
+      "displayName": "site structural steel reuse...",
+      "value": 12.600000000000001,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-yard--sitew--embodied-carbon",
+    "$sourceId": "bgrc-int-yard",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c25": {
+      "quantityName": "embodied carbon of crushed site concrete as paving sub-base and gabion fill",
+      "displayName": "CO2e: crushed site concrete as",
+      "value": 3.096,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c26": {
+      "quantityName": "embodied carbon of site structural steel reused for canopy and trellis",
+      "displayName": "CO2e: site structural steel re",
+      "value": 1.2600000000000002,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-steelmill--sitew--materials",
+    "$sourceId": "bgrc-int-steelmill",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m27": {
+      "quantityName": "galvanised gabion baskets",
+      "displayName": "galvanised gabion baskets",
+      "value": 4.08,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-steelmill--sitew--embodied-carbon",
+    "$sourceId": "bgrc-int-steelmill",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Electric-arc steel mini-mill and fabricator (about 400 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c27": {
+      "quantityName": "embodied carbon of galvanised gabion baskets",
+      "displayName": "CO2e: galvanised gabion basket",
+      "value": 10.2,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-quarry--sitew--materials",
+    "$sourceId": "bgrc-int-quarry",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m28": {
+      "quantityName": "permeable unit pavers",
+      "displayName": "permeable unit pavers",
+      "value": 163.15200000000002,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m29": {
+      "quantityName": "local stone for steps, seat walls and lagoon edge",
+      "displayName": "local stone for steps, seat...",
+      "value": 123.60000000000001,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-m30": {
+      "quantityName": "clay liner for lagoon and treatment wetland",
+      "displayName": "clay liner for lagoon and t...",
+      "value": 297.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-quarry--sitew--embodied-carbon",
+    "$sourceId": "bgrc-int-quarry",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c28": {
+      "quantityName": "embodied carbon of permeable unit pavers",
+      "displayName": "CO2e: permeable unit pavers",
+      "value": 19.57824,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c29": {
+      "quantityName": "embodied carbon of local stone for steps, seat walls and lagoon edge",
+      "displayName": "CO2e: local stone for steps, s",
+      "value": 7.416,
+      "unit": "tCO2e/period"
+     },
+     "bgrc-int-flw-ma-c30": {
+      "quantityName": "embodied carbon of clay liner for lagoon and treatment wetland",
+      "displayName": "CO2e: clay liner for lagoon an",
+      "value": 2.97,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-compost--sitew--materials",
+    "$sourceId": "bgrc-int-compost",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m31": {
+      "quantityName": "campus compost for soil rebuilding",
+      "displayName": "campus compost for soil reb...",
+      "value": 280.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-compost--sitew--embodied-carbon",
+    "$sourceId": "bgrc-int-compost",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c31": {
+      "quantityName": "embodied carbon of campus compost for soil rebuilding",
+      "displayName": "CO2e: campus compost for soil ",
+      "value": 5.6000000000000005,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-timberfab--sitew--materials",
+    "$sourceId": "bgrc-int-timberfab",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m32": {
+      "quantityName": "FSC black locust boardwalk, decks and benches",
+      "displayName": "FSC black locust boardwalk,...",
+      "value": 14.700000000000001,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-timberfab--sitew--embodied-carbon",
+    "$sourceId": "bgrc-int-timberfab",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "FSC-certified mass-timber and lumber fabricator (about 700 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c32": {
+      "quantityName": "embodied carbon of FSC black locust boardwalk, decks and benches",
+      "displayName": "CO2e: FSC black locust boardwa",
+      "value": 2.9400000000000004,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-products--sitew--materials",
+    "$sourceId": "bgrc-int-products",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-m33": {
+      "quantityName": "HDPE site pipe, tanks and liners",
+      "displayName": "HDPE site pipe, tanks and l...",
+      "value": 6.18,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-products--sitew--embodied-carbon",
+    "$sourceId": "bgrc-int-products",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Envelope and interior product manufacturers (Red List-free, declared products) (about 600 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (embodied-carbon)",
+    "system": "embodied-carbon",
+    "flow": {
+     "bgrc-int-flw-ma-c33": {
+      "quantityName": "embodied carbon of HDPE site pipe, tanks and liners",
+      "displayName": "CO2e: HDPE site pipe, tanks an",
+      "value": 12.36,
+      "unit": "tCO2e/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-found--yard--materials",
+    "$sourceId": "bgrc-int-found",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Substructure: foundations, ground slab, retaining walls, cistern, floor toppings to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-w-found": {
+      "quantityName": "offcuts and site waste from substructure and concrete",
+      "displayName": "Substructure and concr offcuts",
+      "value": 43.30649999999999,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-frame--yard--materials",
+    "$sourceId": "bgrc-int-frame",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Mass-timber superstructure: CLT floors and roof, glulam frame, connectors to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-w-frame": {
+      "quantityName": "offcuts and site waste from mass-timber structure",
+      "displayName": "Mass-timber structure offcuts",
+      "value": 4.6887,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-env--yard--materials",
+    "$sourceId": "bgrc-int-env",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Building envelope: walls, cladding, windows, roof build-up, green roof to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-w-env": {
+      "quantityName": "offcuts and site waste from building envelope",
+      "displayName": "Building envelope offcuts",
+      "value": 6.368558986666668,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-int--yard--materials",
+    "$sourceId": "bgrc-int-int",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Interiors: partitions, finishes, fitted furniture to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-w-int": {
+      "quantityName": "offcuts and site waste from interiors and finishes",
+      "displayName": "Interiors and finishes offcuts",
+      "value": 6.0808,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-mep--yard--materials",
+    "$sourceId": "bgrc-int-mep",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Building services: MEP, photovoltaics, battery, borefield to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-w-mep": {
+      "quantityName": "offcuts and site waste from services and pv",
+      "displayName": "Services and PV offcuts",
+      "value": 2.075200194868006,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-sitew--yard--materials",
+    "$sourceId": "bgrc-int-sitew",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Site works: paving, gabion walls, stone, liners, boardwalk, soils to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-w-sitew": {
+      "quantityName": "offcuts and site waste from site works",
+      "displayName": "Site works offcuts",
+      "value": 9.911999999999999,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-quarry--sitew--materials-100y",
+    "$sourceId": "bgrc-int-quarry",
+    "$targetId": "bgrc-int-sitew",
+    "$relationshipName": "flowsTo",
+    "name": "Local stone quarry and clay pit (about 60 km) to Site works: paving, gabion walls, stone, liners, boardwalk, soils (materials-100y)",
+    "system": "materials-100y",
+    "flow": {
+     "bgrc-int-flw-ma-r-in-sitew": {
+      "quantityName": "replacement materials for site works over 100 years",
+      "displayName": "Site works replacement",
+      "value": 208.4,
+      "unit": "t/100 years"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-sitew--recycler--materials-100y",
+    "$sourceId": "bgrc-int-sitew",
+    "$targetId": "bgrc-int-recycler",
+    "$relationshipName": "flowsTo",
+    "name": "Site works: paving, gabion walls, stone, liners, boardwalk, soils to Regional recycling processors and manufacturer take-back (aggregate, asphalt, metals, wood, gypsum, cardboard) (materials-100y)",
+    "system": "materials-100y",
+    "flow": {
+     "bgrc-int-flw-ma-r-out-sitew": {
+      "quantityName": "materials removed from site works at replacement over 100 years",
+      "displayName": "Site works removed",
+      "value": 208.4,
+      "unit": "t/100 years"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-existing--yard--materials",
+    "$sourceId": "bgrc-int-existing",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "flowsTo",
+    "name": "Existing public-works structures and pavements on the brownfield to On-site deconstruction, crushing and waste-sorting yard (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-demo": {
+      "quantityName": "deconstructed structures and lifted pavements",
+      "displayName": "Deconstructed materials",
+      "value": 2325.0,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-yard--recycler--materials",
+    "$sourceId": "bgrc-int-yard",
+    "$targetId": "bgrc-int-recycler",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Regional recycling processors and manufacturer take-back (aggregate, asphalt, metals, wood, gypsum, cardboard) (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-recycle-demo": {
+      "quantityName": "deconstruction materials sent to recycling",
+      "displayName": "Demolition recycling",
+      "value": 1076.3,
+      "unit": "t/period"
+     },
+     "bgrc-int-flw-ma-recycle-cw": {
+      "quantityName": "sorted construction waste and packaging sent to recycling or take-back",
+      "displayName": "Construction recycling",
+      "value": 78.8827226547405,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-yard--landfill--materials",
+    "$sourceId": "bgrc-int-yard",
+    "$targetId": "bgrc-int-landfill",
+    "$relationshipName": "flowsTo",
+    "name": "On-site deconstruction, crushing and waste-sorting yard to Regional landfill and licensed disposal facility (materials)",
+    "system": "materials",
+    "flow": {
+     "bgrc-int-flw-ma-landfill": {
+      "quantityName": "residual waste to landfill or licensed disposal",
+      "displayName": "Residual to landfill",
+      "value": 11.432760515151188,
+      "unit": "t/period"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-ruderal--compost--habitat",
+    "$sourceId": "bgrc-int-ruderal",
+    "$targetId": "bgrc-int-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Existing ruderal and invasive vegetation on the brownfield to Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-clear": {
+      "quantityName": "cleared ruderal and invasive vegetation sent for hot composting",
+      "displayName": "Cleared vegetation",
+      "value": 0.28800000000000003,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--woodland--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-woodland",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Oak-hickory woodland on steep slopes, 3600 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-woodland": {
+      "quantityName": "nursery plants and seed for oak-hickory woodland",
+      "displayName": "Woodland planting",
+      "value": 0.01,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-woodland--soil--habitat",
+    "$sourceId": "bgrc-int-woodland",
+    "$targetId": "bgrc-int-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Oak-hickory woodland on steep slopes, 3600 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-litter-woodland": {
+      "quantityName": "leaf, stem and root litter from oak-hickory woodland",
+      "displayName": "Woodland litter",
+      "value": 1.6299999999999997,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--shrub--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-shrub",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Native shrubland and woodland edge, 1247 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-shrub": {
+      "quantityName": "nursery plants and seed for shrubland and edge",
+      "displayName": "Shrubland planting",
+      "value": 0.002,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-shrub--soil--habitat",
+    "$sourceId": "bgrc-int-shrub",
+    "$targetId": "bgrc-int-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Native shrubland and woodland edge, 1247 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-litter-shrub": {
+      "quantityName": "leaf, stem and root litter from shrubland and edge",
+      "displayName": "Shrubland litter",
+      "value": 0.4757333333333331,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--meadow--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-meadow",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Native tallgrass and forb meadow on slopes, 3500 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-meadow": {
+      "quantityName": "nursery plants and seed for native meadow",
+      "displayName": "Meadow planting",
+      "value": 0.0047,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-meadow--compost--habitat",
+    "$sourceId": "bgrc-int-meadow",
+    "$targetId": "bgrc-int-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Native tallgrass and forb meadow on slopes, 3500 m2 to Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-cut-meadow": {
+      "quantityName": "mowings, harvest and cut-back from native meadow",
+      "displayName": "Meadow cuttings",
+      "value": 0.35,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-meadow--soil--habitat",
+    "$sourceId": "bgrc-int-meadow",
+    "$targetId": "bgrc-int-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Native tallgrass and forb meadow on slopes, 3500 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-litter-meadow": {
+      "quantityName": "leaf, stem and root litter from native meadow",
+      "displayName": "Meadow litter",
+      "value": 1.7196999999999998,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--pvmeadow--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-pvmeadow",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Shade-tolerant meadow under the solar slope array, 350 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-pvmeadow": {
+      "quantityName": "nursery plants and seed for meadow under solar array",
+      "displayName": "Array meadow planting",
+      "value": 0.0004,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-pvmeadow--compost--habitat",
+    "$sourceId": "bgrc-int-pvmeadow",
+    "$targetId": "bgrc-int-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Shade-tolerant meadow under the solar slope array, 350 m2 to Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-cut-pvmeadow": {
+      "quantityName": "mowings, harvest and cut-back from meadow under solar array",
+      "displayName": "Array meadow cuttings",
+      "value": 0.021,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-pvmeadow--soil--habitat",
+    "$sourceId": "bgrc-int-pvmeadow",
+    "$targetId": "bgrc-int-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Shade-tolerant meadow under the solar slope array, 350 m2 to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-litter-pvmeadow": {
+      "quantityName": "leaf, stem and root litter from meadow under solar array",
+      "displayName": "Array meadow litter",
+      "value": 0.10330000000000003,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--raing--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Rain gardens / bioretention cells, 500 m2, with wet meadow planting and fishless amphibian pools (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-raing": {
+      "quantityName": "nursery plants and seed for rain garden wet meadow",
+      "displayName": "Rain garden planting",
+      "value": 0.0008,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-raing--compost--habitat",
+    "$sourceId": "bgrc-int-raing",
+    "$targetId": "bgrc-int-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Rain gardens / bioretention cells, 500 m2, with wet meadow planting and fishless amphibian pools to Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-cut-raing": {
+      "quantityName": "mowings, harvest and cut-back from rain garden wet meadow",
+      "displayName": "Rain garden cuttings",
+      "value": 0.07500000000000001,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-raing--soil--habitat",
+    "$sourceId": "bgrc-int-raing",
+    "$targetId": "bgrc-int-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Rain gardens / bioretention cells, 500 m2, with wet meadow planting and fishless amphibian pools to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-litter-raing": {
+      "quantityName": "leaf, stem and root litter from rain garden wet meadow",
+      "displayName": "Rain garden litter",
+      "value": 0.3058,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--wetland--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-wetland",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Subsurface-flow constructed treatment wetland, 150 m2, with bulrush and sedge planting (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-wetland": {
+      "quantityName": "nursery plants and seed for treatment wetland plants",
+      "displayName": "Wetland planting",
+      "value": 0.00045000000000000004,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-wetland--compost--habitat",
+    "$sourceId": "bgrc-int-wetland",
+    "$targetId": "bgrc-int-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Subsurface-flow constructed treatment wetland, 150 m2, with bulrush and sedge planting to Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-cut-wetland": {
+      "quantityName": "mowings, harvest and cut-back from treatment wetland plants",
+      "displayName": "Wetland cuttings",
+      "value": 0.06,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--lagoon--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-lagoon": {
+      "quantityName": "nursery plants and seed for lagoon aquatic community",
+      "displayName": "Lagoon planting",
+      "value": 0.00075,
+      "unit": "t DM/year"
+     },
+     "bgrc-int-flw-ha-fish": {
+      "quantityName": "native small-bodied fish and invertebrates introduced",
+      "displayName": "Native fish stocking",
+      "value": 2.9999999999999997e-05,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-lagoon--compost--habitat",
+    "$sourceId": "bgrc-int-lagoon",
+    "$targetId": "bgrc-int-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Lagoon, 400 m2, 400 m3 normal pool, clay-lined: storm storage, establishment water source and aquatic habitat to Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-cut-lagoon": {
+      "quantityName": "mowings, harvest and cut-back from lagoon aquatic community",
+      "displayName": "Lagoon cuttings",
+      "value": 0.02,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--gardens--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-gardens",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Demonstration gardens, 600 m2: irrigated native cultivar, pollinator and edible beds (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-gardens": {
+      "quantityName": "nursery plants and seed for demonstration gardens",
+      "displayName": "Gardens planting",
+      "value": 0.0015,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-gardens--compost--habitat",
+    "$sourceId": "bgrc-int-gardens",
+    "$targetId": "bgrc-int-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Demonstration gardens, 600 m2: irrigated native cultivar, pollinator and edible beds to Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-cut-gardens": {
+      "quantityName": "mowings, harvest and cut-back from demonstration gardens",
+      "displayName": "Gardens cuttings",
+      "value": 0.18,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-gardens--soil--habitat",
+    "$sourceId": "bgrc-int-gardens",
+    "$targetId": "bgrc-int-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Demonstration gardens, 600 m2: irrigated native cultivar, pollinator and edible beds to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-litter-gardens": {
+      "quantityName": "leaf, stem and root litter from demonstration gardens",
+      "displayName": "Gardens litter",
+      "value": 0.2535,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--groof--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-groof",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Green roof: native sedge, forb and sedum mix, 339 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-groof": {
+      "quantityName": "nursery plants and seed for green roof planting",
+      "displayName": "Green roof planting",
+      "value": 0.0005,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-nursery--atrium--habitat",
+    "$sourceId": "bgrc-int-nursery",
+    "$targetId": "bgrc-int-atrium",
+    "$relationshipName": "flowsTo",
+    "name": "Regional native plant nursery (local-ecotype seed, plugs, trees, native fish stock) to Atrium planting beds and green wall, 60 m2 (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-plant-atrium": {
+      "quantityName": "indoor plants for atrium",
+      "displayName": "Atrium planting",
+      "value": 0.0012000000000000001,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-atrium--compost--habitat",
+    "$sourceId": "bgrc-int-atrium",
+    "$targetId": "bgrc-int-compost",
+    "$relationshipName": "flowsTo",
+    "name": "Atrium planting beds and green wall, 60 m2 to Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-cut-atrium": {
+      "quantityName": "prunings and collected litter from atrium",
+      "displayName": "Atrium prunings",
+      "value": 0.0174,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-compost--soil--habitat",
+    "$sourceId": "bgrc-int-compost",
+    "$targetId": "bgrc-int-soil",
+    "$relationshipName": "flowsTo",
+    "name": "Botanical garden campus composting facility (about 2 km): supplies compost, receives cuttings to Rebuilt soil profile under ground communities, 9797 m2 x 0.3 m (habitat)",
+    "system": "habitat",
+    "flow": {
+     "bgrc-int-flw-ha-compost-back": {
+      "quantityName": "finished compost returned as top-dressing for garden beds",
+      "displayName": "Compost top-dressing",
+      "value": 0.28936,
+      "unit": "t DM/year"
+     },
+     "bgrc-int-flw-ha-compost-build": {
+      "quantityName": "organic matter in the construction-stage compost dose",
+      "displayName": "Soil-building compost",
+      "value": 8.4,
+      "unit": "t DM/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-rel-flow-septic--septage--water",
+    "$sourceId": "bgrc-int-septic",
+    "$targetId": "bgrc-int-septage",
+    "$relationshipName": "flowsTo",
+    "name": "Two-chamber primary settling tank, 6 m3 to Municipal wastewater plant septage receiving station (water)",
+    "system": "water",
+    "flow": {
+     "bgrc-int-flw-wa-haul": {
+      "quantityName": "settled sludge pumped out and hauled to the municipal septage station",
+      "displayName": "Sludge hauled",
+      "value": 0.32,
+      "unit": "m3/year"
+     }
+    }
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-sun-roof",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-pvroof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "solar irradiation on roof module plane",
+    "displayName": "Sun on roof modules",
+    "value": 458.91549,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-sun-slope",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-pvslope",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "solar irradiation on slope module plane",
+    "displayName": "Sun on slope modules",
+    "value": 337.76949,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-pvroof-loss",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-pvroof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "reflected light and module heat from roof array",
+    "displayName": "Roof array heat loss",
+    "value": 374.01646104825517,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-pvslope-loss",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-pvslope",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "reflected light and module heat from slope array",
+    "displayName": "Slope array heat loss",
+    "value": 275.2823821655574,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-inv-loss",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-inv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "inverter conversion heat",
+    "displayName": "Inverter heat loss",
+    "value": 4.4215841035856265,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-bess-loss",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-bess",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "battery round-trip heat loss",
+    "displayName": "Battery heat loss",
+    "value": 2.1497317775954414,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-erv-exhaust",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-erv",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "heat leaving in exhaust air after recovery",
+    "displayName": "Exhaust heat to outdoors",
+    "value": 10.458102857142855,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-solar-gain",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "solar heat gain through glazing",
+    "displayName": "Solar gain through glass",
+    "value": 56.93153552016001,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-people-gain",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "sensible heat from occupants",
+    "displayName": "Occupant heat",
+    "value": 22.5,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-latent-gain",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "energy",
+    "quantityName": "latent heat of moisture from outdoor air and occupants",
+    "displayName": "Moisture latent heat",
+    "value": 5.082914495200843,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-envelope-loss",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "heat lost through envelope, infiltration and night-flush ventilation",
+    "displayName": "Envelope and flush loss",
+    "value": 148.32185722731094,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-dhw-drain",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-bldg",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "hot water heat leaving in drains",
+    "displayName": "Hot water heat to drain",
+    "value": 4.0813500000000005,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-site-heat",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-sitepanel",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "site lighting energy dissipated outdoors",
+    "displayName": "Site lighting heat",
+    "value": 2.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-en-ev-out",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-sitepanel",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "electricity leaving the site in vehicle batteries",
+    "displayName": "EV energy driven away",
+    "value": 6.0,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-drunk",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-potfix",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "drinking water consumed by people",
+    "displayName": "Water drunk",
+    "value": 28.392,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-rain-wet",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on treatment wetland",
+    "displayName": "Rain on wetland",
+    "value": 142.50000000000003,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-et-wet",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration from treatment wetland",
+    "displayName": "Wetland ET",
+    "value": 131.4,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-disp-inf",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-disp",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "infiltration and plant uptake from dispersal bed",
+    "displayName": "Dispersal infiltration",
+    "value": 162.1,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-rain-roof",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-roof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on roof",
+    "displayName": "Rain on roof",
+    "value": 715.6666666666667,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-et-roof",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-roof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation from roof and green roof evapotranspiration",
+    "displayName": "Roof evaporation and ET",
+    "value": 200.58056666666667,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-rain-gard",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-gardens",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on gardens",
+    "displayName": "Rain on gardens",
+    "value": 570.0000000000001,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-et-gard",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-gardens",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "garden evapotranspiration",
+    "displayName": "Garden ET",
+    "value": 350.40000000000003,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-perc-gard",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-gardens",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "percolation below garden root zone",
+    "displayName": "Garden percolation",
+    "value": 271.00000000000006,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-rain-slope",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-slopes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on restored slopes",
+    "displayName": "Rain on slopes",
+    "value": 8261.833333333332,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-et-slope",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-slopes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evapotranspiration from restored slopes",
+    "displayName": "Slope ET",
+    "value": 4929.729,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-perc-slope",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-slopes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "percolation below root zone on slopes",
+    "displayName": "Slope percolation",
+    "value": 2115.029333333333,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-rain-pave",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-paving",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on permeable paving",
+    "displayName": "Rain on paving",
+    "value": 855.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-evap-pave",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-paving",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "evaporation from paving",
+    "displayName": "Paving evaporation",
+    "value": 128.25,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-perc-pave",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-paving",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "infiltration below paving sub-base",
+    "displayName": "Paving infiltration",
+    "value": 684.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-rain-lag",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on lagoon",
+    "displayName": "Rain on lagoon",
+    "value": 380.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-evap-lag",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "lagoon evaporation",
+    "displayName": "Lagoon evaporation",
+    "value": 292.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-rain-rg",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "water",
+    "quantityName": "rain on rain gardens",
+    "displayName": "Rain on rain gardens",
+    "value": 475.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-et-rg",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "rain garden evapotranspiration",
+    "displayName": "Rain garden ET",
+    "value": 365.0,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-inf-rg",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "water",
+    "quantityName": "infiltration from rain gardens",
+    "displayName": "Rain garden infiltration",
+    "value": 1909.0311,
+    "unit": "m3/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-ev-rain-roof",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-roof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on roof",
+    "displayName": "Storm rain on roof",
+    "value": 67.8,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-ev-rain-slope",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-slopes",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on slopes and gardens",
+    "displayName": "Storm rain on slopes",
+    "value": 836.6999999999999,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-ev-rain-pave",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-paving",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on paving",
+    "displayName": "Storm rain on paving",
+    "value": 81.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-ev-rain-wet",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on treatment wetland",
+    "displayName": "Storm rain on wetland",
+    "value": 13.5,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-ev-rain-lag",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on lagoon",
+    "displayName": "Storm rain on lagoon",
+    "value": 36.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-ev-rain-rg",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "storm-event",
+    "quantityName": "design-storm rain on rain gardens",
+    "displayName": "Storm rain on rain gardens",
+    "value": 45.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-ev-inf-rg",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "storm-event",
+    "quantityName": "infiltration from rain gardens during the storm",
+    "displayName": "Storm infiltration",
+    "value": 24.0,
+    "unit": "m3/event"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-wa-el-heat",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-plant",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "energy",
+    "quantityName": "pump and lamp energy dissipated as heat",
+    "displayName": "Pump and UV heat",
+    "value": 2.00714384,
+    "unit": "MWh/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ma-packaging",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "materials",
+    "quantityName": "packaging arriving with delivered products",
+    "displayName": "Packaging delivered",
+    "value": 7.883723988357024,
+    "unit": "t/period"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ma-processing-co2e",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-yard",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "embodied-carbon",
+    "quantityName": "emissions of crushing, sorting and re-milling salvaged site materials",
+    "displayName": "Salvage processing CO2e",
+    "value": 6.2502,
+    "unit": "tCO2e/period"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-woodland",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-woodland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of oak-hickory woodland",
+    "displayName": "Woodland growth",
+    "value": 2.88,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-shrub",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-shrub",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of shrubland and edge",
+    "displayName": "Shrubland growth",
+    "value": 0.7479999999999997,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-meadow",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-meadow",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of native meadow",
+    "displayName": "Meadow growth",
+    "value": 2.4499999999999997,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-pvmeadow",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-pvmeadow",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of meadow under solar array",
+    "displayName": "Array meadow growth",
+    "value": 0.14700000000000002,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-raing",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-raing",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of rain garden wet meadow",
+    "displayName": "Rain garden growth",
+    "value": 0.45,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-wetland",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of treatment wetland plants",
+    "displayName": "Wetland growth",
+    "value": 0.22499999999999998,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-decay-wetland",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-wetland",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "litter decomposed in place in treatment wetland plants",
+    "displayName": "Wetland litter decay",
+    "value": 0.13545,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-lagoon",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of lagoon aquatic community",
+    "displayName": "Lagoon growth",
+    "value": 0.32,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-decay-lagoon",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-lagoon",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "litter decomposed in place in lagoon aquatic community",
+    "displayName": "Lagoon litter decay",
+    "value": 0.27662999999999993,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-gardens",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-gardens",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of demonstration gardens",
+    "displayName": "Gardens growth",
+    "value": 0.48,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-groof",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-groof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of green roof planting",
+    "displayName": "Green roof growth",
+    "value": 0.08483333333333334,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-decay-groof",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-groof",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "litter decomposed in place in green roof planting",
+    "displayName": "Green roof litter decay",
+    "value": 0.07685000000000002,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-npp-atrium",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-atrium",
+    "$relationshipName": "boundaryExchange",
+    "direction": "inflow",
+    "system": "habitat",
+    "quantityName": "net primary production of atrium planting",
+    "displayName": "Atrium growth",
+    "value": 0.018,
+    "unit": "t DM/year"
+   },
+   {
+    "$relationshipId": "bgrc-int-exc-ha-decomp",
+    "$sourceId": "bgrc-int-boundary",
+    "$targetId": "bgrc-int-soil",
+    "$relationshipName": "boundaryExchange",
+    "direction": "outflow",
+    "system": "habitat",
+    "quantityName": "soil organic matter decomposed to carbon dioxide",
+    "displayName": "Soil decomposition",
+    "value": 8.839107327831245,
+    "unit": "t DM/year"
+   }
+  ]
+ }
+}

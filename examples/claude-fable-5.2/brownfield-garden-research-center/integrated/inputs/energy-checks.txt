@@ -1,0 +1,59 @@
+STRUCTURAL CHECKS ON EXPORTED graph.json / ledger.json (local; not an Azure import, not the official DTDL parser)
+[PASS] Explorer envelope fileVersion 1.0.0
+[PASS] twin IDs unique (13)
+[PASS] every twin references a model ID defined in model.json
+[PASS] exactly one SpatiotemporalBoundary
+[PASS] twins carry only declared properties
+[PASS] twin name/system are strings; displayName <= 30 chars
+[PASS] stock map entries well-formed with finite opening/closing (2 stocks)
+[PASS] relationship IDs unique (42)
+[PASS] relationship endpoints exist
+[PASS] relationship names declared in model
+[PASS] flowsTo relationships and flow map entries well-formed (18 flows)
+[PASS] stock and flow IDs unique across the graph
+[PASS] boundary exchanges run boundary -> asset with direction and nonnegative value (14)
+[PASS] site twin linked to the boundary with boundedBy
+[PASS] boundary stockIds/flowIds reference existing IDs, all true
+[PASS] containment has no cycles and one parent per asset
+[PASS] no stocks attached to the site container twin
+[PASS] boundary stockIds = all stocks of contained (on-site) assets
+[PASS] boundary flowIds = all flows with at least one end inside
+[PASS] boundarySystemDefinition entries: ['energy']
+[PASS] ledger.json lists the same stocks, flows and exchanges with identical values
+[PASS] every system name used on a relationship has units recorded in the ledger
+
+MASS / ENERGY BALANCES (inflows - outflows - stock change)
+[PASS] energy | Research center building: in 217.734 - out 217.734 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | Roof PV array: in 458.915 - out 458.915 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | Slope PV array: in 337.769 - out 337.769 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | PV inverters: in 150.733 - out 150.733 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | Main switchboard: in 175.896 - out 175.896 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | Battery: in 23.021 - out 23.021 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | Ground-source heat pumps: in 53.296 - out 53.296 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | Geo-exchange borefield: in 26.031 - out 20.470 - dStock 5.561/1 = +0.0000 MWh/year
+[PASS] energy | Outdoor air unit with ERV: in 46.899 - out 46.899 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | Site loads panel: in 14.000 - out 14.000 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | WHOLE BOUNDARY: in 890.165 - out 884.605 - dStock 5.561/1 = -0.0000 MWh/year
+
+DESIGN AND PERFORMANCE CHECKS
+[PASS] KPI net-positive energy: on-site generation 146.2 MWh / site energy use 97.9 MWh = 149.3% (target >= 100 %)
+[PASS] net grid exchange: export 55.0 - import 9.0 = +46.0 MWh/yr
+[PASS] net export = generation - use - battery loss (cross-check of two calculations)
+[PASS] year 25 with 0.5%/yr module degradation: 132.4% (target >= 100 %)
+[PASS] stress case (-8 % irradiation, +10 % load): 124.9% (target >= 100 %)
+[PASS] roof PV fits: 412 m2 needed <= 414 m2 roof PV zone of 753 m2 roof
+[PASS] slope PV fits: 348 m2 needed <= 350 m2 allocated
+[PASS] inverter DC/AC ratio 1.12 (1.0-1.3)
+[PASS] mean-day peak PV output 63 kW <= 110 kW inverter rating
+[PASS] borefield peak extraction 44 W/m <= 50 W/m (design heating peak 56 kW at -17 C)
+[PASS] borefield annual extraction 22 kWh/m <= 100 kWh/m guideline
+[PASS] ground heat balance: rejected 26.0, extracted 20.5 MWh, net +5.6 MWh = +0.26 K/yr drift of the bore volume before conduction (|x| <= 0.5 K/yr)
+[PASS] closure envelope loss 148.3 MWh lies inside the independent bracket 94.8-168.0 MWh
+[PASS] building EUI 37 kWh/m2/yr (design ceiling 70; all-electric, no combustion)
+[INFO] break-even: the 100 % target still holds if measured building use rises to 59 kWh/m2/yr (modelled 37)
+[INFO] battery: 192 equivalent full cycles/yr; direct + battery self-consumption 91% of use on mean days
+[INFO] 10-year mean generation with degradation: 143.0 MWh/yr (146.0% of year-1 use)
+[UNTESTED] hourly dynamic simulation with a local TMY file (monthly method and mean-day dispatch used instead)
+[UNTESTED] structural capacity of roof for PV + green roof, glare, utility interconnection and net-metering terms
+[UNTESTED] geotechnical/contamination suitability of the brownfield for boreholes; slope stability under the ground-mount array
+[UNTESTED] capital and operating cost (indicative only, see report)

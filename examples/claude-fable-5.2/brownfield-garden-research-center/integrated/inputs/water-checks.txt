@@ -1,0 +1,81 @@
+STRUCTURAL CHECKS ON EXPORTED graph.json / ledger.json (local; not an Azure import, not the official DTDL parser)
+[PASS] Explorer envelope fileVersion 1.0.0
+[PASS] twin IDs unique (22)
+[PASS] every twin references a model ID defined in model.json
+[PASS] exactly one SpatiotemporalBoundary
+[PASS] twins carry only declared properties
+[PASS] twin name/system are strings; displayName <= 30 chars
+[PASS] stock map entries well-formed with finite opening/closing (12 stocks)
+[PASS] relationship IDs unique (76)
+[PASS] relationship endpoints exist
+[PASS] relationship names declared in model
+[PASS] flowsTo relationships and flow map entries well-formed (27 flows)
+[PASS] stock and flow IDs unique across the graph
+[PASS] boundary exchanges run boundary -> asset with direction and nonnegative value (29)
+[PASS] site twin linked to the boundary with boundedBy
+[PASS] boundary stockIds/flowIds reference existing IDs, all true
+[PASS] containment has no cycles and one parent per asset
+[PASS] no stocks attached to the site container twin
+[PASS] boundary stockIds = all stocks of contained (on-site) assets
+[PASS] boundary flowIds = all flows with at least one end inside
+[PASS] boundarySystemDefinition entries: ['water']
+[PASS] ledger.json lists the same stocks, flows and exchanges with identical values
+[PASS] every system name used on a relationship has units recorded in the ledger
+
+MASS / ENERGY BALANCES (inflows - outflows - stock change)
+[PASS] water | Roof catchment: in 725.847 - out 725.847 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Rainwater cistern: in 505.601 - out 505.601 - dStock 0.000/1 = -0.0000 m3/year
+[PASS] water | Potable fixtures: in 167.232 - out 167.232 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Toilets and urinals: in 172.786 - out 172.786 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Janitorial sinks: in 12.480 - out 12.480 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Primary settling tank: in 324.106 - out 324.106 - dStock -0.000/1 = -0.0000 m3/year
+[PASS] water | Treatment wetland: in 466.606 - out 466.606 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Sand filter and UV: in 335.206 - out 335.206 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Reclaimed water tank: in 335.206 - out 335.206 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Dispersal bed: in 162.420 - out 162.420 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Irrigation network: in 229.580 - out 229.580 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Demonstration gardens: in 678.400 - out 678.400 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Restored slopes: in 8372.833 - out 8372.833 - dStock 0.000/1 = -0.0000 m3/year
+[PASS] water | Permeable paving: in 855.000 - out 855.000 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | Lagoon: in 1993.816 - out 1993.816 - dStock 0.000/1 = -0.0000 m3/year
+[PASS] water | Rain gardens: in 2185.231 - out 2185.231 - dStock 0.000/1 = +0.0000 m3/year
+[PASS] water | WHOLE BOUNDARY: in 11567.232 - out 11567.232 - dStock -0.000/1 = +0.0000 m3/year
+[PASS] storm-event | Roof catchment: in 67.800 - out 57.454 - dStock 10.346/1 = +0.0000 m3/event
+[PASS] storm-event | Rainwater cistern: in 57.454 - out 57.454 - dStock 0.000/1 = +0.0000 m3/event
+[PASS] storm-event | Treatment wetland: in 13.500 - out 0.000 - dStock 13.500/1 = +0.0000 m3/event
+[PASS] storm-event | Restored slopes: in 836.700 - out 299.866 - dStock 536.834/1 = +0.0000 m3/event
+[PASS] storm-event | Permeable paving: in 81.000 - out 0.000 - dStock 81.000/1 = +0.0000 m3/event
+[PASS] storm-event | Lagoon: in 393.320 - out 123.320 - dStock 270.000/1 = +0.0000 m3/event
+[PASS] storm-event | Rain gardens: in 168.320 - out 24.000 - dStock 144.320/1 = +0.0000 m3/event
+[PASS] storm-event | WHOLE BOUNDARY: in 1080.000 - out 24.000 - dStock 1056.000/1 = +0.0000 m3/event
+[PASS] energy | Site loads panel: in 2.052 - out 2.052 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | Water pumps and UV: in 2.052 - out 2.052 - dStock 0.000/1 = +0.0000 MWh/year
+[PASS] energy | WHOLE BOUNDARY: in 2.052 - out 2.052 - dStock 0.000/1 = +0.0000 MWh/year
+
+DESIGN AND PERFORMANCE CHECKS
+[PASS] KPI non-potable supply: irrigation 230, flushing 173, cleaning 12 m3/yr all met from rainwater, lagoon and reclaimed water; municipal share 0 %
+[PASS] reclaimed water covers flushing in every month (lowest month 1.24 x demand)
+[PASS] cistern never empties in the average year (lowest month end 60 m3 of 60)
+[PASS] lagoon stays above 300 m3 (lowest month end 400 m3)
+[PASS] dry year (70 % rain, 130 % irrigation): flushing fully met with 0.9 m3 rainwater make-up; 70 m3 of irrigation is drawn from the lagoon, which stays at 374 m3 or more (minimum 300); no municipal water
+[PASS] rainless peak month: garden, green roof and cleaning demand 78 m3 <= full cistern 60 m3 + allowed lagoon drawdown 100 m3
+[PASS] KPI treatment: peak-day wastewater 1.56 m3/day <= 1.57 m3/day capacity (average 1.04); 100 % of grey and sanitary water enters the on-site train
+[PASS] wetland organic loading 1.6 g BOD/m2/day <= 6 (subsurface-flow guideline)
+[PASS] wetland hydraulic loading 1.0 cm/day <= 5
+[PASS] retention time: settling tank 3.8 days (>= 2), wetland 22 days (>= 5) at capacity flow
+[PASS] dispersal bed: 0.44 m3/day average <= 1.50 m3/day acceptance (10 L/m2/day)
+[PASS] KPI storm: 90 mm in 24 h = 1080 m3 of rain, 438 m3 to manage, off-site discharge 0 m3
+[PASS] lagoon and rain garden storage used 414 of 555 m3 (75%)
+[PASS] permeable paving holds its own storm rain (81 of 94 m3)
+[PASS] rain garden surface ponding 19 mm drains in 9 h (<= 72 h)
+[PASS] sensitivity, poorer soils (curve number 80): off-site discharge 0 m3
+[PASS] largest 24 h storm held with no discharge: 107 mm (design 90 mm)
+[PASS] water-system electricity 2.1 MWh/yr <= 6.0 MWh/yr reserved in the energy design
+[PASS] land areas used here sum to the 12,000 m2 site
+[INFO] municipal potable use 167 m3/yr (74 L/m2/yr); without reuse and harvesting the same building and site would draw 582 m3/yr (71% saved)
+[INFO] before redevelopment (compacted yard, curve number 92) the same storm would send about 816 m3 off site
+[INFO] full recovery of storm storage takes about 7 days at 2 mm/h; a second design storm inside that window would spill by the emergency overflow
+[UNTESTED] local 5-year 24-hour rainfall depth (90 mm assumed) and peak-rate routing
+[UNTESTED] field infiltration rates, groundwater depth and contamination limits on infiltration
+[UNTESTED] effluent quality against the local reuse standard; winter performance of the wetland; health-authority approval of reclaimed-water flushing
+[UNTESTED] daily or hourly behaviour of cistern and lagoon (monthly steps used)

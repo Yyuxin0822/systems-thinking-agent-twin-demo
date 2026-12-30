@@ -1,0 +1,67 @@
+STRUCTURAL CHECKS ON EXPORTED graph.json / ledger.json (local; not an Azure import, not the official DTDL parser)
+[PASS] Explorer envelope fileVersion 1.0.0
+[PASS] twin IDs unique (22)
+[PASS] every twin references a model ID defined in model.json
+[PASS] exactly one SpatiotemporalBoundary
+[PASS] twins carry only declared properties
+[PASS] twin name/system are strings; displayName <= 30 chars
+[PASS] stock map entries well-formed with finite opening/closing (13 stocks)
+[PASS] relationship IDs unique (65)
+[PASS] relationship endpoints exist
+[PASS] relationship names declared in model
+[PASS] flowsTo relationships and flow map entries well-formed (78 flows)
+[PASS] stock and flow IDs unique across the graph
+[PASS] boundary exchanges run boundary -> asset with direction and nonnegative value (2)
+[PASS] site twin linked to the boundary with boundedBy
+[PASS] boundary stockIds/flowIds reference existing IDs, all true
+[PASS] containment has no cycles and one parent per asset
+[PASS] no stocks attached to the site container twin
+[PASS] boundary stockIds = all stocks of contained (on-site) assets
+[PASS] boundary flowIds = all flows with at least one end inside
+[PASS] boundarySystemDefinition entries: ['materials']
+[PASS] ledger.json lists the same stocks, flows and exchanges with identical values
+[PASS] every system name used on a relationship has units recorded in the ledger
+
+MASS / ENERGY BALANCES (inflows - outflows - stock change)
+[PASS] materials | Existing yard structures: in 0.000 - out 2325.000 - dStock -2325.000/1 = +0.0000 t/period
+[PASS] materials | Sorting and crushing yard: in 2405.315 - out 2405.315 - dStock 0.000/1 = +0.0000 t/period
+[PASS] materials | Substructure and concrete: in 1541.336 - out 43.306 - dStock 1498.030/1 = +0.0000 t/period
+[PASS] materials | Mass-timber structure: in 239.124 - out 4.689 - dStock 234.435/1 = +0.0000 t/period
+[PASS] materials | Building envelope: in 170.922 - out 6.369 - dStock 164.553/1 = +0.0000 t/period
+[PASS] materials | Interiors and finishes: in 104.489 - out 6.081 - dStock 98.408/1 = +0.0000 t/period
+[PASS] materials | Services and PV: in 80.509 - out 2.075 - dStock 78.433/1 = +0.0000 t/period
+[PASS] materials | Site works: in 1675.312 - out 9.912 - dStock 1665.400/1 = +0.0000 t/period
+[PASS] materials | WHOLE BOUNDARY: in 2580.875 - out 1166.615 - dStock 1414.259/1 = -0.0000 t/period
+[PASS] embodied-carbon | Sorting and crushing yard: in 6.250 - out 6.250 - dStock 0.000/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Substructure and concrete: in 115.124 - out 0.000 - dStock 115.124/1 = -0.0000 tCO2e/period
+[PASS] embodied-carbon | Mass-timber structure: in 73.273 - out 0.000 - dStock 73.273/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Building envelope: in 126.414 - out 0.000 - dStock 126.414/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Interiors and finishes: in 25.960 - out 0.000 - dStock 25.960/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Services and PV: in 215.010 - out 0.000 - dStock 215.010/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | Site works: in 65.420 - out 0.000 - dStock 65.420/1 = +0.0000 tCO2e/period
+[PASS] embodied-carbon | WHOLE BOUNDARY: in 621.202 - out 0.000 - dStock 621.202/1 = +0.0000 tCO2e/period
+[PASS] materials-100y | Site works: in 208.400 - out 208.400 - dStock 0.000/1 = +0.0000 t/100 years
+[PASS] materials-100y | WHOLE BOUNDARY: in 208.400 - out 208.400 - dStock 0.000/1 = +0.0000 t/100 years
+
+DESIGN AND PERFORMANCE CHECKS
+[PASS] KPI concrete carbon: mix at 190 vs benchmark 340 kgCO2e/m3 = 44% lower (target >= 40 %); 69 tCO2e avoided on 440 m3
+[PASS] concrete volume also cut by using a mass-timber frame: frame and toppings 91 tCO2e vs about 286 tCO2e for a concrete frame (678 m3)
+[PASS] KPI upfront embodied carbon (A1-A3, building and site): 621 tCO2e = 275 kgCO2e/m2 (target <= 350)
+[PASS] KPI salvage: 8 salvaged material types (target >= 5, one per 500 m2 floor area)
+[PASS] salvaged share of installed mass 34% (1267 of 3739 t; target >= 25 %)
+[PASS] KPI wood: 100 % of wood is FSC-certified (297 t new) or salvaged (22 t) by specification
+[PASS] KPI local: 88% of installed mass from within 500 km, 98% within 1,000 km (target >= 50 % within 500 km)
+[PASS] KPI zero waste: 2394 of 2405 t of deconstruction and construction waste reused or recycled = 99.5% (target >= 95 %; goal 100 %)
+[PASS] construction waste alone: 98.2% diverted (1.4 t of 80 t to landfill)
+[PASS] KPI service life: every structural and substructure element has a design life of at least 150 years (target > 100)
+[PASS] 90% of installed mass is in elements designed for 100 years or more (target >= 80 %)
+[PASS] planned replacement over 100 years: 556 t = 15% of initial mass (target <= 25 %)
+[PASS] land areas used here sum to the 12,000 m2 site
+[INFO] Red List: 12 of 33 material lines (390 t, 10% of mass) are product families that often contain Red List chemicals and need manufacturer ingredient disclosure; the rest are single-substance mineral, metal, soil or untreated wood
+[INFO] biogenic carbon stored in wood products: about 514 tCO2 (reported separately, not netted against embodied carbon)
+[INFO] transport to site (A4) adds about 47 tCO2e; new materials within 500 km: 82% by mass
+[INFO] residual to landfill 11.4 t, so the site is not yet zero waste; largest remaining streams are mixed and plastic offcuts and assumed regulated demolition residue
+[UNTESTED] Red List compliance of actual products (needs ingredient disclosure at procurement; small electrical components usually need documented exceptions)
+[UNTESTED] FSC chain-of-custody certificates and supplier EPDs
+[UNTESTED] quantities in the existing structures (pre-demolition audit) and soil contamination (site assessment)
+[UNTESTED] structural design, fire and moisture durability detailing for the 100-year life; cost
